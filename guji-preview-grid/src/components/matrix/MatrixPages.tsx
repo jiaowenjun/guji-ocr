@@ -226,7 +226,7 @@ const MatrixBand = memo(function MatrixBand({
   const overflowLabel = `第 ${bandIndex + 1} 大列向下溢出，超出 ${config.rowCap} 小格的文字已隐藏`;
   return (
     <div
-      className={`m-band${active ? " m-band-active" : ""}${atLeftEdge ? " m-band-last" : ""}`}
+      className={`m-band${active ? " m-band-active" : ""}${activeItem ? " m-band-cursor" : ""}${atLeftEdge ? " m-band-last" : ""}`}
       title={warning || undefined}
       onClick={onBandClick ? () => onBandClick(pageNo, bandIndex) : undefined}
       style={{ gridColumn: `${colStart + 1} / span ${band.cols}`, gridRow: "1 / -1" }}

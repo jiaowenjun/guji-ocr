@@ -44,12 +44,17 @@
    （25px→24px、文字中心偏右 0.5px，实测 public/rules-test.html）。
    层序：band 指定 z-index（grid item 无需 position 即成层叠上下文），
    界栏 z-index:-1 压到 band 背景之下（高亮时被半透明橙色罩着透出），
-   书名框 z-index:1 在界栏之上——框边线与界栏共线处由框线着色。 */
+   书名框 z-index:1 在界栏之上——框边线与界栏共线处由框线着色。
+   含光标字格的列再抬到 z:4（压过书名框 1 与溢出红条 3），保证字格
+   描边永不被框线遮挡；列内字格透明，抬起不遮书名框线。 */
 .m-band {
   display: grid;
   grid-template-columns: subgrid;
   grid-template-rows: subgrid;
   z-index: 0;
+}
+.m-band.m-band-cursor {
+  z-index: 4;
 }
 .m-lines[data-rules="on"] .m-band {
   position: relative;
@@ -279,6 +284,8 @@
   background: rgba(217, 119, 6, 0.3);
 }
 .m-char-active {
+  position: relative;
+  z-index: 3;
   box-shadow: inset 0 0 0 2px rgb(29 78 216);
 }
 
@@ -287,5 +294,6 @@
 .scan-char-active {
   position: absolute;
   pointer-events: none;
+  z-index: 1;
   box-shadow: inset 0 0 0 2px rgb(29 78 216);
 }
