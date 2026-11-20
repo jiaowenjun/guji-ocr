@@ -127,8 +127,10 @@
   z-index: -2;
   pointer-events: none;
 }
+/* 匹配空格与原图检测绿同款（同底色同描边）：绿=两侧皆空，红=仅一侧空 */
 .m-blank-cell-match {
-  background: rgb(96 165 250 / 45%);
+  background: rgb(16 185 129 / 28%);
+  box-shadow: inset 0 0 0 1px rgb(5 150 105 / 35%);
 }
 .m-blank-cell-mismatch {
   background: rgb(248 113 113 / 40%);
