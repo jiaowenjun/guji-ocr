@@ -1,9 +1,11 @@
 import type { PageCellRect, ScanGrid } from "./scan-grid";
 import type { ScanGridState } from "./use-scan-grid";
 
-export function ScanGridOverlay({ state, cells = true, active }: { state: ScanGridState; cells?: boolean; active?: PageCellRect | null }) {
-  if (state.grid) return <ScanGridLines grid={state.grid} cells={cells} active={active} />;
-  return <ScanGridStatus state={state} label={cells ? "原图字格" : "原图空格"} />;
+export function ScanGridOverlay({ state, cells = true, blanks = true, active }: { state: ScanGridState; cells?: boolean; blanks?: boolean; active?: PageCellRect | null }) {
+  if (state.grid) return <ScanGridLines grid={state.grid} cells={cells} blanks={blanks} active={active} />;
+  // 格线/空格两档都关时只剩光标描边：静默等待识别，不弹「正在定位」状态条
+  if (cells || blanks) return <ScanGridStatus state={state} label={cells ? "原图字格" : "原图空格"} />;
+  return null;
 }
 
 export function ScanGridStatus({ state, label }: { state: ScanGridState; label: string }) {
@@ -16,7 +18,7 @@ export function ScanGridStatus({ state, label }: { state: ScanGridState; label: 
 }
 
 /** 整列均匀投影所有网格线，包含空列/空格；不使用 region 或 glyph 候选框。 */
-export function ScanGridLines({ grid, cells = true, active }: { grid: ScanGrid; cells?: boolean; active?: PageCellRect | null }) {
+export function ScanGridLines({ grid, cells = true, blanks = true, active }: { grid: ScanGrid; cells?: boolean; blanks?: boolean; active?: PageCellRect | null }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" data-scan-grid aria-hidden="true">
       {grid.bands.map(([x1, y1, x2, y2], band) => (
@@ -24,7 +26,7 @@ export function ScanGridLines({ grid, cells = true, active }: { grid: ScanGrid; 
           left: `${x1 / grid.width * 100}%`, top: `${y1 / grid.height * 100}%`,
           width: `${(x2 - x1) / grid.width * 100}%`, height: `${(y2 - y1) / grid.height * 100}%`,
         }}>
-          {grid.blank_cells.filter((cell) => cell.band === band).map(({ col, row }) => (
+          {blanks && grid.blank_cells.filter((cell) => cell.band === band).map(({ col, row }) => (
             <span key={`blank-${col}-${row}`} data-scan-blank={`${band}:${col}:${row}`} className="scan-blank-cell"
               style={{ left: `${col / 2 * 100}%`, top: `${row / 24 * 100}%`, width: "50%", height: `${100 / 24}%` }} />
           ))}

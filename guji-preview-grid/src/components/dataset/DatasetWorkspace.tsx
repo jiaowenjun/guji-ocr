@@ -90,9 +90,10 @@ export function DatasetWorkspace({
     return config ? applyBookLayout(parsed, config.layout) : parsed;
   }, [text, config]);
   const laidPages = useMemo(() => config ? layout3(irDoc) : [], [irDoc, config]);
-  // 空格高亮与格线独立；两栏共用一次识别，所有显示开关关闭才取消。
+  // 空格高亮与格线独立；网格识别常开——光标字格描边需要大列锚点，
+  // 与格线/空格显示开关解耦，识别结果按页缓存。
   const showRenderBlanks = cells || blanksOnly;
-  const scanGrid = useScanGrid(entry, laidPages[0], showRenderBlanks || scanCells);
+  const scanGrid = useScanGrid(entry, laidPages[0], true);
   const blankCells = useMemo(() => {
     const current = laidPages[0];
     return showRenderBlanks && scanGrid.grid && current?.no === page
@@ -184,7 +185,12 @@ export function DatasetWorkspace({
                   className="block w-full select-none"
                   draggable={false}
                 />
-                {scanCells || blanksOnly ? <ScanGridOverlay state={scanGrid} cells={!blanksOnly} active={scanActive} /> : null}
+                <ScanGridOverlay
+                  state={scanGrid}
+                  cells={scanCells && !blanksOnly}
+                  blanks={scanCells || blanksOnly}
+                  active={scanActive}
+                />
               </div>
             ) : null}
           </div>

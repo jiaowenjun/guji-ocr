@@ -186,7 +186,9 @@ describe("数据集预览使用当前文档快照", () => {
     expect(container.querySelector("[data-render-blank], [data-scan-blank]")).toBeNull();
     await act(async () => button("字格关").click());
     expect(match("15:22")).toBe("yes");
-    expect(container.querySelector("[data-scan-grid]")).toBeNull();
+    // 原图两档全关时网格仍常驻（光标字格描边的锚点），只剩空 band，无格线与空格
+    expect(container.querySelectorAll("[data-scan-band]")).toHaveLength(8);
+    expect(container.querySelector(".scan-cell-rule, [data-scan-blank]")).toBeNull();
     await act(async () => button("原图字格关").click());
     await act(async () => { await vi.advanceTimersByTimeAsync(250); });
     expect(pending).toHaveLength(1);
@@ -221,10 +223,13 @@ describe("数据集预览使用当前文档快照", () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(250); });
     expect(pending).toHaveLength(3);
     await act(async () => button("字格开").click());
-    expect(pending[2].signal.aborted).toBe(true);
+    // 识别与显示开关解耦：显示全关也不中止在途识别（光标描边锚点需要网格常驻）
+    expect(pending[2].signal.aborted).toBe(false);
     await respond(2);
     expect(container.querySelector("[data-render-blank]")).toBeNull();
-    expect(container.querySelector('[role="status"]')).toBeNull();
+    // 识别成功后原图侧常驻空 band 锚点（供光标描边定位），格线/空格/状态条仍全无
+    expect(container.querySelectorAll("[data-scan-band]")).toHaveLength(8);
+    expect(container.querySelector(".scan-cell-rule, [data-scan-blank], [role='status']")).toBeNull();
   });
 
   it("插字和插入大列后，布局、高亮与点击定位同时更新", async () => {
