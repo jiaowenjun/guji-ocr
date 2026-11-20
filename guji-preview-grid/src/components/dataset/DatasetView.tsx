@@ -116,9 +116,9 @@ export function DatasetView({
   const [idx, setIdx] = useState(0);
   const [edits, setEdits] = useState<Record<number, string>>({});
   const { texts, ensure, put } = useDatasetText();
-  const [cells, setCells] = useState(true); // 整页字格默认开
-  const [scanCells, setScanCells] = useState(true); // 原图投影字格独立开关，默认开
-  const [blanksOnly, setBlanksOnly] = useState(false); // 暂时隐藏两栏格线，保留原开关状态
+  const [cells, setCells] = useState(false); // 整页字格（默认关，让位「只显示空格」）
+  const [scanCells, setScanCells] = useState(false); // 原图投影字格独立开关（默认关，同上）
+  const [blanksOnly, setBlanksOnly] = useState(true); // 默认只显示空格，两栏格线隐藏
   const [busy, setBusy] = useState(false);
   const [ocrView, setOcrView] = useState<string | null>(null); // OCR 结果弹窗内容
   const [addBusy, setAddBusy] = useState(false); // 添加新页进行中
