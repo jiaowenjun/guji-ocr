@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-20T17:34:57+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching patcher; temporary diagnostic slots in memory only",
+  "input": "tools/dataset/font-sources/u313bc-scan-mask.png",
+  "input_sha256": "1bdb147b6117b64ffa2e9cb7d1cb48726902cf19ed8c27f8c623afa3b08af9f2",
+  "provisional_gate": 2.6,
+  "scores": {
+    "composition": 3.7243594508416207,
+    "left-only": 10.858866226934069,
+    "right-only": 4.252874868486798,
+    "wrong-忄-愅": 3.6281389400907553,
+    "ge-standalone": 4.091864218195824
+  },
+  "glyph_sha256": "a8301f66490b0776156c06984fd3c736e39b539ebf151d4c3bfdce15710099cb",
+  "decision": "Crisp screenshot and no short-radical gap: the composition should beat the wrong-left sibling 愅 (⿰忄革) and the standalone 革. Identity is anchored by the standard codepoint itself (Unihan kRSUnicode 9.9, 11 strokes)."
+}

@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-20T17:48:16+08:00",
+  "environment": "ProductVersion:\t\t27.2.1",
+  "python": "Python 3.9.6",
+  "fontTools": "4.60.2",
+  "commands": [
+    "python3 tools/dataset/guji_ren_ge_components.py  (frozen recipe rebuild: PASS, digest a8301f66...)",
+    "python3 tools/dataset/verify_u313bc.py  (structure+glyph verification: PASS)",
+    "npm test / npm run build / dist-font hash checks: results below"
+  ],
+  "registry_untouched": true
+}

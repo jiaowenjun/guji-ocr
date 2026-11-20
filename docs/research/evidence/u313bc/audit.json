@@ -1,0 +1,308 @@
+{
+  "captured_at": "2026-11-20T17:44:23+08:00",
+  "page": 523,
+  "headword": "𠎹",
+  "headword_codepoint": "U+203B9",
+  "context": "【荀子·禮論篇】〈亻革〉詭唈𠎹",
+  "target_ids": "⿰亻革",
+  "unicode_status": "standard-codepoint-confirmed",
+  "unihan_identity": {
+    "U+313BC": [
+      "kIRG_GSource",
+      "kIRG_USource",
+      "kRSUnicode",
+      "kTotalStrokes",
+      "kMandarin"
+    ]
+  },
+  "distinction": "U+313BC (Ext-G) carries kRSUnicode 9.9, kTotalStrokes 11, kMandarin gě, GCESI-00505 + UTC-02973 — exactly 亻2+革9. It was absent from every project font cmap (small stack had no TIP coverage at all), so the char rendered as tofu before this insert. 愅 U+6105 is ⿰忄革, 佮 U+4F6E is ⿰亻合 — neither whole glyph is the target.",
+  "site_record": {
+    "sword": "𠎹",
+    "unicode": "U+203B9",
+    "pua_other": [],
+    "context": "禮論篇】〈亻革〉詭唈𠎹，而不",
+    "context_codepoints": [
+      "U+79AE",
+      "U+8AD6",
+      "U+7BC7",
+      "U+3011",
+      "U+3008",
+      "U+4EBB",
+      "U+9769",
+      "U+3009",
+      "U+8A6D",
+      "U+5508",
+      "U+203B9",
+      "U+FF0C",
+      "U+800C",
+      "U+4E0D"
+    ],
+    "note": "Real-component descriptive transcription 〈亻革〉 (both BMP); the station does not use U+313BC, which its fonts could not render before this insert either."
+  },
+  "source": {
+    "page_path": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0523.jpg",
+    "page_sha256": "dfe22583fa472b27adc943ab16d2eec364cb1a19403ff6697ce3d2d02ebfff77",
+    "screenshot": "tools/dataset/font-sources/u313bc-scan-original.png",
+    "screenshot_sha256": "88ec10dcdde136a82dbd4934877121676b30c29d87ebecc441a704172cfb5305",
+    "screenshot_note": "User-provided site-zoom crop (crisp); archived per the E708/E710-E713 precedent.",
+    "mask": "tools/dataset/font-sources/u313bc-scan-mask.png",
+    "mask_sha256": "1bdb147b6117b64ffa2e9cb7d1cb48726902cf19ed8c27f8c623afa3b08af9f2",
+    "mask_method": "grayscale < 128, discard connected ink components smaller than 8 pixels"
+  },
+  "fonts_before": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "eb3791216daa8cebbcf7973f4870e65e66adf8e8e6a8152c5e674bbebfc7d5c2",
+      "bytes": 17256940,
+      "cmap": 30717,
+      "glyph_order": 30813,
+      "contains_313BC": false,
+      "unmapped_count": 96,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "80df094a2e63091b222706696a8b244c9dba45219af866226a097d0fbb2bf28d",
+      "bytes": 42717516,
+      "cmap": 61228,
+      "glyph_order": 61229,
+      "contains_313BC": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": [],
+      "baseline_source": "pre-insert hash backup guji-plane2.ttf.80df094a2e63091b222706696a8b244c9dba45219af866226a097d0fbb2bf28d.ttf"
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "contains_313BC": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199",
+      "bytes": 46625740,
+      "cmap": 49410,
+      "glyph_order": 49413,
+      "contains_313BC": false,
+      "unmapped_count": 3,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    }
+  ],
+  "ids_search": {
+    "queries": [
+      "⿰亻革"
+    ],
+    "sources": [
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Basic.txt",
+        "sha256": "2ee31dafadcc7985ae7b29d854bceb906ef587a4feeb4ea3ec1469c7d69428bf",
+        "entries": 20992,
+        "target_matches": [],
+        "sibling_entries": [
+          "U+4F6E\t佮\t⿰亻合",
+          "U+6105\t愅\t⿰忄革"
+        ],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Compat-Supplement.txt",
+        "sha256": "c1d265a791a24a8b4d7d963cb7cf31a6a3b1b234b630477d3f27798c9ccab930",
+        "entries": 542,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Compat.txt",
+        "sha256": "7683730c8213ecb3a2b3e85daa6b7b913c43b44a81a9af7900671bca4d091391",
+        "entries": 355,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-A.txt",
+        "sha256": "d58c5b21054d1ba07fd2621f0892b36c088009d7890b136f42f8c5a5af21f495",
+        "entries": 6604,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-1.txt",
+        "sha256": "3e847635a97e618e447ec25d143c3827640ab9e30e7ff6b58f078009fef113a1",
+        "entries": 8192,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-2.txt",
+        "sha256": "551150fa2bd8886c17b5af40ad1d7876026d477349e7d636b0fbfc7306d26b81",
+        "entries": 8192,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-3.txt",
+        "sha256": "33a51a09a18d06fb666e72f13d3854c41a1d06207f0f0c4ac43f3687a0bea6fb",
+        "entries": 8192,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-4.txt",
+        "sha256": "f68fac9ed5f86953b574eacae17be49c57f270caa4a590339ba4d3f668f6596b",
+        "entries": 8192,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-5.txt",
+        "sha256": "21cf28e9e4aeb3d98e8c7739899270b13a6d080a2f65f0d4287710d71e72901a",
+        "entries": 8192,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-6.txt",
+        "sha256": "a732d18a27f418cb4610b7a1e1674487485111734cbd131220caa1baf23b630a",
+        "entries": 1760,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-C.txt",
+        "sha256": "74dcff528d54508225e587384f132cac508b97a866969ebbeea848a030910225",
+        "entries": 4160,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-D.txt",
+        "sha256": "c300f9ace1ffd9526fe3c17a12c94b3823e1a97cd507bd4b85b784bf269a3234",
+        "entries": 223,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-E.txt",
+        "sha256": "aab22be5a0ba07d3830f37f344b08950c566286171539c08ce6d0d0a5f3a635b",
+        "entries": 5774,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-F.txt",
+        "sha256": "dfede4731416ad43a084d0ecdc86562607e9057735e9ac43114870fa5dbf9f5e",
+        "entries": 7473,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-G.txt",
+        "sha256": "1f8f8cc7d911ccf86c196ce4de43d7e4ca03689ee83d4e3e380120eac336c64d",
+        "entries": 4939,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-H.txt",
+        "sha256": "e239d31373777a953c755ba99ae7a502a33823bddd0fc9af4e61e3cd8f209e0c",
+        "entries": 4192,
+        "target_matches": [
+          "U+313BC\t𱎼\t⿰亻革"
+        ],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-I.txt",
+        "sha256": "a84694c801290033b7e3f79303c71fcdcae595afc3a47481496dc051832369d0",
+        "entries": 622,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-J.txt",
+        "sha256": "0910def2870d1e4cb38c4064f060de5efc48bb73fee6d5f7447657fa121fa260",
+        "entries": 4298,
+        "target_matches": [],
+        "sibling_entries": [],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0373/babelstone-ids.txt",
+        "sha256": "cc2a0a97e6a51ed6ebe59870ef2af66e83f3c3c27387d79b4441bb2d791d78b1",
+        "entries": 97680,
+        "target_matches": [
+          "U+313BC\t𱎼\t^⿰亻革$(U)"
+        ],
+        "sibling_entries": [
+          "U+4F6E\t佮\t^⿰亻合$(GHTJKP)",
+          "U+6105\t愅\t^⿰忄革$(GHTKP)"
+        ],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      },
+      {
+        "path": "var/font-audit/0367/cjkvi-ids.txt",
+        "sha256": "bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6",
+        "entries": 88937,
+        "target_matches": [],
+        "sibling_entries": [
+          "U+4F6E\t佮\t⿰亻合",
+          "U+6105\t愅\t⿰忄革"
+        ],
+        "note": "Local IDS snapshots predate Ext-G and do not cover U+313BC; identity comes from Unihan."
+      }
+    ]
+  },
+  "shape_search": {
+    "counts": {
+      "guji-plane0.ttf": 29006,
+      "guji-plane2.ttf": 61119,
+      "guji-planef.ttf": 42520
+    },
+    "reviewed": "Top 48 of each small font via figures/u313bc/font-candidates.png.",
+    "result": "No matching target found",
+    "limitation": "Candidate ranking plus finite visual review."
+  },
+  "calibration": "chamfer-calibration.json: coarse-resolution 亻/忄 confusion lets the wrong-left sibling 愅 (3.628) edge out the composition (3.724); weak gate 4.2 only rejects gross breakage. Identity is anchored by the codepoint itself.",
+  "allocation": {
+    "cp": "U+313BC",
+    "note": "Standard codepoint — NOT a PUA slot; per spec v1 principle 2 it goes into the official cmap of guji-plane2 (format-12, first TIP codepoint of the small stack) and is not listed in the PUA registry."
+  },
+  "annotation_before": {
+    "path": "kangxi-gold/annotations/0523.gj",
+    "sha256": "177094623bc88461f37a4c5a3776b9cd351f5ee9083872de51e5e6e245febd1f",
+    "tracked": false,
+    "target_occurrences": 1
+  },
+  "rollback": {
+    "git_head": "0bbd798afb9f0f2575929473bea1954adadf556a",
+    "font_git_blob": "a1df4d9745e77c6574a64b5ac171e47d30c17276"
+  }
+}

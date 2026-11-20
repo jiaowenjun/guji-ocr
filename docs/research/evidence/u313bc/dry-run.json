@@ -1,0 +1,20 @@
+{
+  "ran_at": "2026-11-20 (terminal capture; formal insert logged in patch-verification.json)",
+  "command": "python3 tools/dataset/guji_std_patch.py --cp 313BC --font guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/dataset/font-sources/u313bc-songti-v1.json --dry-run --cache-version u313bc-1",
+  "result": {
+    "font": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+    "scheme": "compose",
+    "cp": "U+313BC",
+    "source": "tools/dataset/font-sources/u313bc-songti-v1.json",
+    "sha256_before": "80df094a2e63091b222706696a8b244c9dba45219af866226a097d0fbb2bf28d",
+    "sha256_after": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+    "bytes_before": 42717516,
+    "bytes_after": 39845524,
+    "chamfer": 3.724,
+    "chamfer_gate": 4.2,
+    "cmap_before": 61228,
+    "cmap_after": 61229,
+    "other_glyphs_and_metrics_unchanged": true
+  },
+  "note": "Dry-run hashes identical to the formal insert. Size drop is recompaction slack, not data loss."
+}

@@ -29,7 +29,8 @@
 }
 @font-face {
     font-family: "GujiPlane2";
-    src: url("/fonts/guji-plane2.ttf") format("truetype"),
+    /* U+313BC 〈亻革〉（Ext-G/TIP，首个 plane-3 标准码位；@523 𠎹条引荀子），compose 自 plane0 佮亻+愅革部。 */
+    src: url("/fonts/guji-plane2.ttf?v=u313bc-1") format("truetype"),
         local("FZSONG_ZHSJ_02--GB1-5"), local("中华书局宋体02平面");
     font-display: swap;
 }
