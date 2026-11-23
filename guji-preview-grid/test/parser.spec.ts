@@ -60,6 +60,17 @@ describe("generic line-scoped large text", () => {
     expect(parseInline("#(𠀀)甲")[0]).toEqual({ t: "𠀀", si: "large", st: "circle" });
     expect(parseInline("#(增甲")).toEqual(parseInline("#(增)甲"));
   });
+  it("three-character circles lex whole (page 540: 二十一/二十二/二十四)", () => {
+    // 速记 (21) 归一成三字「二十一」；规范拼写必须被词法整体再认成一个圈，
+    // 否则裂成「圈(二) + 大字 十一)」并连带拆散字头簇
+    expect(parseInline("#(二十一)#𠑪")).toEqual([{ t: "二十一", si: "large", st: "circle" }, { t: "𠑪", si: "large" }]);
+    expect(parseInline("#（21）𠑪")).toEqual(parseInline("#(二十一)𠑪"));
+    expect(parseInline("#(24)(增)㒪")).toEqual([
+      { t: "二十四", si: "large", st: "circle" }, { t: "增", si: "large", st: "circle" }, { t: "㒪", si: "large" },
+    ]);
+    // 上限三码点：四字不闭合，沿用未闭合圈只取首字
+    expect(parseInline("#(甲乙丙丁)甲")).toEqual(parseInline("#(甲)乙丙丁)甲"));
+  });
   it("legacy PageModel is an adapter over the canonical grammar", () => {
     const content = (pages: ReturnType<typeof parsePages>) => pages.map(p => ({ p: p.p,
       text: p.l.flatMap(l => "c" in l ? l.c.map(b => b.t ?? "") : []).join("") }));
@@ -82,6 +93,9 @@ describe("formatGj", () => {
     expect(formatGj("#*#*甲乙")).toBe("#**甲乙\n");
     expect(formatGj("#（z）#甲")).toBe("#(增)甲\n");
     expect(formatGj("#(增#甲")).toBe("#(增)甲\n");
+    // 三字圈（@540）：规范拼写再过一遍仍是同一个圈
+    expect(formatGj("#（21）#𠑪")).toBe("#(二十一)𠑪\n");
+    expect(formatGj(formatGj("#（21）#𠑪"))).toBe("#(二十一)𠑪\n");
   });
   it("preserves ordinary words and annotations without dictionary rewrites", () => {
     expect(formatGj("#甲古文乙丙")).toBe("#甲古文乙丙\n");

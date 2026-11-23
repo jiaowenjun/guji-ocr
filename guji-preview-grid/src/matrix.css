@@ -207,7 +207,8 @@
 }
 .m-ring .stack {
   display: block;
-  transform: scale(1, 0.5);
+  /* 合字 n 字纵向均分同一环高（--guji-stack = 1/字数，由 MatrixPages 注入；两字即 0.5） */
+  transform: scale(1, var(--guji-stack, 0.5));
   transform-origin: 0 calc(var(--guji-unit) * 0.2);
   line-height: calc(var(--guji-unit) * 1.3);
 }

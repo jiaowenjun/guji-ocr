@@ -175,3 +175,17 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
     expect(root.querySelector(".m-over-left, .m-layout-warning")).toBeNull();
   });
 });
+
+describe("带圈合字的环内纵向压缩", () => {
+  function squash(source: string) {
+    const stack = render(source).querySelector<HTMLElement>(".m-ring .stack");
+    return stack && { text: stack.textContent, squash: Number(stack.style.getPropertyValue("--guji-stack")) };
+  }
+  it("按字数均分同一环高：两字各半、三字各三分之一，单字不堆叠", () => {
+    expect(squash("@1\n\n#(十一)甲\n")).toEqual({ text: "十一", squash: 0.5 });
+    // @540：二十一/二十二/二十四 三字合字，压缩比不再写死 0.5（否则末字戳出圆环）
+    expect(squash("@1\n\n#(二十一)𠑪\n")).toEqual({ text: "二十一", squash: 1 / 3 });
+    expect(squash("@1\n\n#(二十四)(增)㒪\n")).toEqual({ text: "二十四", squash: 1 / 3 });
+    expect(squash("@1\n\n#(增)甲\n")).toBeNull();
+  });
+});

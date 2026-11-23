@@ -148,6 +148,16 @@ describe("v3 合字", () => {
     // 文本抽取保留两个字符
     expect(irToText(doc)).toContain("十一");
   });
+  it("#(二十一)：三字合字同占一个大字格（@540 韻目二十一…二十九）", () => {
+    const doc = gj2ir("@6\n\n#甲#(二十一)\n音義\n");
+    const els = doc.pages[0].bands[0].lines[0].elements;
+    expect(els.find((e) => e.ligature)).toMatchObject({ class: "large", text: "二十一" });
+    // 与两字合字同形：甲 + 合字 = 2 个大字格，占格不随字数增加
+    const band = layout3(doc)[0].bands[0];
+    expect(band.rows).toBe(5);
+    expect(band.items.filter((i) => i.kind === "large")).toHaveLength(2);
+    expect(irToText(doc)).toContain("二十一");
+  });
 });
 
 describe("v3 标题入骨架与码点区间", () => {
@@ -267,7 +277,7 @@ describe("v3 JSON 序列化稳定", () => {
 describe(".gj/2 repeated markers and circle spelling", () => {
   const noSource = (s: string) => JSON.parse(JSON.stringify(gj2ir(`@1\n\n${s}\n`)),
     (k, v) => k === "src" || k === "cpSrcs" ? undefined : v);
-  for (const [a, b] of [["#甲#乙#丙", "#甲乙丙"], ["#*#*甲", "#**甲"], ["#(五)#(增)#𠂂", "#(五)(增)𠂂"], ["#（15）𠀀", "#(十五)𠀀"]]) {
+  for (const [a, b] of [["#甲#乙#丙", "#甲乙丙"], ["#*#*甲", "#**甲"], ["#(五)#(增)#𠂂", "#(五)(增)𠂂"], ["#（15）𠀀", "#(十五)𠀀"], ["#（21）#𠑪", "#(二十一)𠑪"], ["#(24)(增)㒪", "#(二十四)(增)㒪"]]) {
     it(`${a} and ${b} have identical skeletons and overlays`, () => expect(noSource(a)).toEqual(noSource(b)));
   }
   it("古文 and book markers no longer reset large type", () => {

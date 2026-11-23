@@ -335,7 +335,10 @@ function ItemView({
     if (span <= 0) return null;
     const clipped = span < largeRows;
     const text = item.text;
-    const stacked = item.ligature && [...text].length > 1;
+    const chars = [...text].length;
+    const stacked = item.ligature && chars > 1;
+    // 合字在环内纵向均分：压缩比 = 1/字数（两字各半、三字如「二十一」各三分之一）。
+    const stackStyle = { "--guji-stack": 1 / chars } as CSSProperties;
     const gridPos = {
       gridRow: `${item.r + 1} / span ${span}`,
       gridColumn: `${item.c + 1} / span ${largeCols}`,
@@ -345,13 +348,13 @@ function ItemView({
     if (circled.has(item.elId)) {
       return (
         <div className={`m-circle${active}${cut}`} style={gridPos} {...charEvents({ kind: "large", elId: item.elId })}>
-          <div className="m-ring">{stacked ? <span className="stack">{text}</span> : text}</div>
+          <div className="m-ring">{stacked ? <span className="stack" style={stackStyle}>{text}</span> : text}</div>
         </div>
       );
     }
     return (
       <div className={`m-large${active}${cut}`} style={gridPos} {...charEvents({ kind: "large", elId: item.elId })}>
-        {stacked ? <span className="stack">{text}</span> : text}
+        {stacked ? <span className="stack" style={stackStyle}>{text}</span> : text}
       </div>
     );
   }

@@ -51,7 +51,9 @@ export function scanInline(line: string, inBook = false): { tokens: InlineToken[
     if (ch === "】") { push("book-close", "", i + 1); book = false; continue; }
     if (size === "large" && (ch === "(" || ch === "（")) {
       const rest = line.slice(i + 1);
-      const closed = /^([^()（）#【】$¥\n]{1,2})[)）]/u.exec(rest);
+      // Up to three code points: normalizeCircle spells 21–99 as 二十一…九十九, and
+      // the canonical spelling must lex back as one circle instead of a stray 二.
+      const closed = /^([^()（）#【】$¥\n]{1,3})[)）]/u.exec(rest);
       const inner = closed?.[1] ?? (/^[^()（）#【】$¥\n]/u.exec(rest)?.[0] ?? "");
       if (inner) {
         push("circle", normalizeCircle(inner.replace(/[*　]/g, " ")), i + 1 + (closed?.[0].length ?? inner.length), i + 1);

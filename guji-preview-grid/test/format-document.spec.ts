@@ -50,6 +50,18 @@ describe("formatDocument preserves type-size scopes", () => {
   it("normalizes circle shorthand and redundant size markers", () => {
     expect(fmt("@1\n\n#（z）#丹\n古文：\n#𠁿#㣋\n")).toBe("@1\n\n#(增)丹\n古文：\n#𠁿㣋\n");
   });
+  it("keeps three-character circles whole through the second lexer pass (page 540)", () => {
+    // 速记 (21) 先归一为 (二十一)，流式排版会再扫一遍：三字圈必须整体成立，
+    // 不能裂成 #(二)十一) 并把字头挤到下一条带
+    const source = "@540\n\n#(21)#𠑪\n【玉篇】許驕切，\n#(22)#儾\n【廣韻】緩也。\n#(24)#(增)#㒪\n【字彙補】古文\n";
+    const formatted = "@540\n\n#(二十一)𠑪\n【玉篇】許\n驕切，\n#(二十二)儾\n【廣韻】\n緩也。\n#(二十四)(增)㒪\n【字彙補】\n古文\n";
+    expect(fmt(source)).toBe(formatted);
+    expect(fmt(formatted)).toBe(formatted);
+    const circles = gj2ir(formatted).overlays.filter((o) => o.kind === "circle");
+    expect(circles).toHaveLength(4);
+    const large = gj2ir(formatted).pages[0].bands.flatMap((b) => b.lines.flatMap((l) => l.elements.filter((e) => e.class === "large").map((e) => e.text)));
+    expect(large).toEqual(["二十一", "𠑪", "二十二", "儾", "二十四", "增", "㒪"]);
+  });
   it("keeps the page 409 Zhuangzi opening mark with its title without changing the 17/16 split", () => {
     const expected = "@409\n\n今度之一寸，又減二分，應劭之說據漢尺也。\n"
       + "《莊子·庚桑楚》步仞之丘註：七尺曰仞，亦非。\n"
