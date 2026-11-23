@@ -1,0 +1,112 @@
+{
+  "checked_at": "2026-11-23T14:24:28+08:00",
+  "operation": {
+    "version": 1,
+    "at": "2026-11-23T14:23:19+08:00",
+    "operation": "insert",
+    "results": [
+      {
+        "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+        "scheme": "compose",
+        "source": "tools/dataset/font-sources/e715-songti-v1.json",
+        "sha256_before": "c81b212f86739dd442b702fc7e1aef437f384246ef52ae25a474c67f2caa2c43",
+        "sha256_after": "4e86aa076fcf26764ee1d74c755c4147e60bc5e5837b86465ea65801f914ed30",
+        "bytes_before": 17257380,
+        "bytes_after": 17257940,
+        "chamfer": 4.088,
+        "chamfer_gate": 4.25,
+        "cmap_before": 30718,
+        "cmap_after": 30719,
+        "other_glyphs_and_metrics_unchanged": true,
+        "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.c81b212f86739dd442b702fc7e1aef437f384246ef52ae25a474c67f2caa2c43.ttf"
+      }
+    ],
+    "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1"
+  },
+  "final_font": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "4e86aa076fcf26764ee1d74c755c4147e60bc5e5837b86465ea65801f914ed30",
+    "bytes": 17257940,
+    "cmap": 30719,
+    "glyph_order": 30815,
+    "contains_E715": true,
+    "unmapped_count": 96,
+    "format14": false,
+    "gsub_features": [
+      "vert"
+    ]
+  },
+  "final_glyph": {
+    "name": "uniE715",
+    "contours": 7,
+    "points": 178,
+    "bbox": [
+      21,
+      -134,
+      1010,
+      848
+    ],
+    "hmtx": [
+      1024,
+      21
+    ],
+    "vmtx": [
+      1024,
+      22
+    ],
+    "compiled_sha256": "316e2dbc160f0b044267e3ef4b4c554b31b0f627fc9fee22b40d340c0795295e"
+  },
+  "preserved_glyphs": 30814,
+  "all_previous_glyphs_and_metrics_unchanged": true,
+  "other_fonts": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "contains_E715": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "contains_E715": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199",
+      "bytes": 46625740,
+      "cmap": 49410,
+      "glyph_order": 49413,
+      "contains_E715": false,
+      "unmapped_count": 3,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    }
+  ],
+  "complete_donor_contours": true,
+  "component_gap_units": 17.23809523809524,
+  "non_overlap": "Disjoint x bounds with at least 17 units of gap; both donors internal to plane0.",
+  "rebuild_matches_production": true,
+  "corruption_rejected": [
+    "donor-hash-344E",
+    "donor-hash-60F1",
+    "frozen-outline"
+  ],
+  "registry_shared_hashes_match": true,
+  "rollback": {
+    "git_head": "f69d8b3451bdb4b2f431a43cf9dae2a07d2db444",
+    "font_git_blob": "d744af01fb7d53dc888ec9237c913fbff05703a3"
+  }
+}

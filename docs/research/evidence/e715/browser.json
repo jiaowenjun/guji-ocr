@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-11-23T14:32:57+08:00",
+  "app": "guji-preview-grid dev (vite, localhost:5173), page @452 (picker text: 第 141/251 页 · @452)",
+  "tab_policy": "Verification ran in a newly opened agent-controlled tab; the user's own active app tab was neither claimed nor reloaded.",
+  "cache_stamp_first": "index.css stamp was bumped to …-e715-1 BEFORE the browser gate (E713 lesson); the dev server served 17,257,940 bytes under the new URL before the probe.",
+  "cell": {
+    "selector": ".m-cell containing U+E715",
+    "count": 1,
+    "font_size_px": 16.9023,
+    "cell_rect": [
+      505.5,
+      472.6,
+      21.1,
+      22.1
+    ],
+    "css_font_stack_head": "GujiPlane0",
+    "total_cells_on_page": 371,
+    "station_wrong_char_U+21FF8_in_page": false
+  },
+  "canvas_probe": {
+    "method": "page canvas, font 100px GujiPlane0 only (no fallback); ink = alpha>40 pixels in 128x128",
+    "E715": {
+      "ink": 2762,
+      "verdict": "real glyph"
+    },
+    "E716_unmapped_control": {
+      "ink": 0,
+      "verdict": "blank"
+    },
+    "U+344E 㑎 control": {
+      "ink": 2475
+    },
+    "U+60F1 惱 control": {
+      "ink": 2727
+    },
+    "conclusion": "E715 renders real ink through GujiPlane0 while the unmapped E716 draws zero; the single cell displays the patched glyph itself, not a fallback or tofu."
+  },
+  "screenshot": "evidence/e715/browser-cell.png (90x90 clip around the cell)"
+}

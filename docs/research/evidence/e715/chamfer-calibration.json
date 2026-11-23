@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-23T14:17:12+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching patcher; temporary diagnostic slots in memory only",
+  "input": "tools/dataset/font-sources/e715-scan-mask.png",
+  "input_sha256": "1e049a3c1fc82d612d1d01cb7a2615696cf43af3e5c773a99f551b18aed38681",
+  "provisional_gate": 4.0,
+  "scores": {
+    "composition": 4.087524286644307,
+    "left-only": 12.550183329995276,
+    "right-only": 5.865875648161582,
+    "station-form-亻𡿸": 5.637436420972454,
+    "headword-㑎": 4.659421948323937,
+    "wrong-left-惱": 4.394368528319722,
+    "𡿺-alone-plane2": 5.452682771536885,
+    "𡿸-alone-plane2": 5.384035365516303
+  },
+  "glyph_sha256": "316e2dbc160f0b044267e3ef4b4c554b31b0f627fc9fee22b40d340c0795295e",
+  "decision": "The decisive control is station-form-亻𡿸: it shares the identical 亻 with the composition, so any score gap is attributable to the bottom-right component alone (囟 versus 一囚). Identity still rests on the user transcription and stroke-level review; the score is corroboration."
+}
