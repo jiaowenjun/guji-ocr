@@ -11,11 +11,12 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { ChevronLeft, ChevronRight, Database, Plus, ScanText } from "lucide-react";
+import { ChevronLeft, ChevronRight, Database, ListFilter, Plus, ScanText } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -114,6 +115,19 @@ export function DatasetView({
 }) {
   const { index, config, error, reload } = useDatasetIndex();
   const [idx, setIdx] = useState(0);
+  // 页清单状态筛选（默认全显；只作用于清单列表，翻页仍在全集循环）
+  const [statusFilter, setStatusFilter] = useState<Set<NonNullable<PageEntry["status"]>>>(
+    () => new Set(Object.keys(STATUS_META) as NonNullable<PageEntry["status"]>[]),
+  );
+  const statusCounts = useMemo(() => {
+    const c: Record<NonNullable<PageEntry["status"]>, number> = { draft: 0, first: 0, final: 0 };
+    for (const p of index ?? []) c[p.status ?? "first"]++;
+    return c;
+  }, [index]);
+  const visiblePages = useMemo(
+    () => (index ?? []).map((p, i) => ({ p, i })).filter(({ p }) => statusFilter.has(p.status ?? "first")),
+    [index, statusFilter],
+  );
   const [edits, setEdits] = useState<Record<number, string>>({});
   const { texts, ensure, put } = useDatasetText();
   const [cells, setCells] = useState(false); // 整页字格（默认关，让位「只显示空格」）
@@ -335,12 +349,44 @@ export function DatasetView({
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm">{entry ? `第 ${idx + 1}/${index.length} 页 · @${page}` : "页码"}</Button>
+            <Button variant="outline" size="sm">
+              {statusFilter.size < Object.keys(STATUS_META).length ? (
+                <ListFilter className="size-3.5 text-amber-600" aria-label="状态筛选生效中" />
+              ) : null}
+              {entry ? `第 ${idx + 1}/${index.length} 页 · @${page}` : "页码"}
+            </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
-            <DropdownMenuLabel>{config?.title ?? "数据集"} 页清单</DropdownMenuLabel>
+            <DropdownMenuLabel className="flex items-center justify-between gap-3">
+              <span>{config?.title ?? "数据集"} 页清单</span>
+              <span className="text-xs font-normal text-muted-foreground">
+                {visiblePages.length}/{index.length}
+              </span>
+            </DropdownMenuLabel>
+            <div className="flex items-center gap-1 px-1 pb-1">
+              {(Object.keys(STATUS_META) as NonNullable<PageEntry["status"]>[]).map((s) => (
+                <DropdownMenuCheckboxItem
+                  key={s}
+                  checked={statusFilter.has(s)}
+                  onCheckedChange={(checked) =>
+                    setStatusFilter((prev) => {
+                      const next = new Set(prev);
+                      if (checked) next.add(s);
+                      else next.delete(s);
+                      return next;
+                    })
+                  }
+                  onSelect={(e) => e.preventDefault()} // 切筛选不关菜单
+                  className="gap-1.5 py-1 pr-6 text-xs"
+                >
+                  <span className={`inline-block size-1.5 shrink-0 rounded-full ${STATUS_META[s].dot}`} />
+                  {STATUS_META[s].label}
+                  <span className="text-muted-foreground">{statusCounts[s]}</span>
+                </DropdownMenuCheckboxItem>
+              ))}
+            </div>
             <DropdownMenuSeparator />
-                  {index.map((p, i) => (
+                  {visiblePages.map(({ p, i }) => (
                     <DropdownMenuItem key={p.page} onClick={() => setIdx(i)}>
                       <span
                         className={`inline-block size-1.5 shrink-0 rounded-full ${STATUS_META[p.status ?? "first"].dot}`}
@@ -348,6 +394,11 @@ export function DatasetView({
                       @{p.page} · {STATUS_META[p.status ?? "first"].label} · {p.image}
                     </DropdownMenuItem>
                   ))}
+                  {visiblePages.length === 0 ? (
+                    <div className="px-2 py-4 text-center text-xs text-muted-foreground">
+                      无匹配页：状态已全部滤除
+                    </div>
+                  ) : null}
                 </DropdownMenuContent>
               </DropdownMenu>
 
