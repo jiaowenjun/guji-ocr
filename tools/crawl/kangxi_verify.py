@@ -112,14 +112,21 @@ def verify(db_path: Path, verbose: bool = False) -> bool:
             pua_pages.append(f"{r['char']}:{','.join(rec['pua_other'])}")
         nth_by_page.setdefault(r["page"], []).append(
             (r["ord"], ed.get("nth_char"), ed.get("page")))
-    # nth_char 沿 ord 严格递增（仅校验回指页一致的记录，避免重出字头级联误报）
+    # nth_char 沿 ord 递增（仅校验回指页一致的记录，避免重出字头级联误报）；
+    # 回退到「已见过的字位」= 简繁变体并列共字位（p4701 脈/脉同第3字、
+    # p3185 灾重复災的第1字），属站点特性；回退到未见过的字位才是问题
     for page, seq in nth_by_page.items():
         prev = 0
+        seen: set[int] = set()
         for _ord, nth, edpage in seq:
             if nth is None or edpage != page:
                 continue
-            if nth < prev:  # 并列=站点简繁共字位特性（如 p4701 脈/脉同第3字），仅下降才是问题
-                ed_bad.append(f"页 {page} 第{nth}字 未随 ord 递增（前值 {prev}）")
+            if nth < prev:
+                if nth in seen:
+                    quirks.append(f"页 {page} 字位 {nth} 被简繁变体并列重复")
+                else:
+                    ed_bad.append(f"页 {page} 第{nth}字 未随 ord 递增（前值 {prev}）")
+            seen.add(nth)
             prev = nth
     problems += [f"[详情] 缺 entries: {x}" for x in miss_entry]
     problems += [f"[详情] {x}" for x in ed_bad + text_bad]
