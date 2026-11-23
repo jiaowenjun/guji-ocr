@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'tools/dataset'))
 import build_ocr_dataset as builder
 from ocr_render import pixel_annotation, render, Fonts
-from ocr_scan import validate_box
+from ocr_scan import locate_scan, validate_box
 
 
 def layout(source, page, config=None):
@@ -54,6 +54,15 @@ class LayoutContracts(unittest.TestCase):
         builder.validate_annotation(ann)
         self.assertEqual(ann['glyphs'][0]['bbox'], [290,10,330,50])
         with self.assertRaises(ValueError): validate_box([0, 0, 450, 20], 400, 600)
+
+    def test_slanted_scan_export_preserves_local_band_heights(self):
+        out = layout('@567\n\n' + '\n'.join(['甲' * 24] * 16) + '\n', 567)
+        ann = locate_scan(out, Path(__file__).parent / 'fixtures' / 'kangxi-0567.jpg')
+        builder.validate_annotation(ann)
+        self.assertEqual(ann['geometry_status'], 'proposed')
+        right, left = ann['bands'][0]['bbox'], ann['bands'][-1]['bbox']
+        self.assertGreater(right[1] - left[1], 25)
+        self.assertGreater((left[3] - left[1]) - (right[3] - right[1]), 10)
 
     def test_short_page_aligns_text_and_book_frames_to_the_right(self):
         out = layout('@1\n\n#甲\n【乙丙】\n丁戊\n\n#己\n', 1)

@@ -11,10 +11,73 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'dataset'))
 from scan_grid import scan_grid
-from ocr_scan import _scan_centered_rows, detect_blank_cells, detect_grid, select_body_grid, slanted_body_candidates
+from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, select_body_grid,
+                      segmentation, slanted_body_candidates, slanted_horizontal_border)
 
 
 class ScanGridTests(unittest.TestCase):
+    def test_p567_trapezoid_uses_independent_top_and_bottom_edges(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0567.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < 140).astype(float)
+        # The original fixed-row check cannot see this long sloping top rule.
+        self.assertLess(dark[83:419, 104:1030].mean(axis=1).max(), .5)
+        detected = detect_grid(dark)
+        right, left = detected['majors'][0], detected['majors'][-1]
+        self.assertAlmostEqual(right['y1'] - left['y1'], 32.8, delta=2)
+        self.assertAlmostEqual(right['y2'] - left['y2'], 11.5, delta=2)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 567, 'image': fixture.name}]}))
+            result = scan_grid({'page': 567}, manifest)
+        self.assertTrue(result['ok'])
+        self.assertEqual(len(result['bands']), 8)
+        right, left = result['bands'][0], result['bands'][-1]
+        self.assertGreater(right[1] - left[1], 25)
+        self.assertGreater((left[3] - left[1]) - (right[3] - right[1]), 10)
+        # Measured glyph rows at the two extremes remain inside their cells.
+        self.assertTrue(180 < right[1] < 195 and 1540 < right[3] < 1560)
+        self.assertTrue(145 < left[1] < 165 and 1520 < left[3] < 1545)
+
+    def test_trapezoid_without_any_fixed_row_frame_evidence(self):
+        for direction in (-1, 1):
+            with self.subTest(direction=direction):
+                image = Image.new('L', (1130, 1679), 255)
+                draw = ImageDraw.Draw(image)
+                left, right = 80, 1040
+                top = lambda x: 155 + direction * (x - 560) * .05
+                bottom = lambda x: 1550 - direction * (x - 560) * .03
+                draw.line([(left, top(left)), (right, top(right)),
+                           (right, bottom(right)), (left, bottom(left)),
+                           (left, top(left))], fill=0, width=6)
+                for col in range(16):
+                    x = 100 + col * 59
+                    for row in range(24):
+                        y = top(x) + 12 + row * (bottom(x) - top(x) - 24) / 24
+                        draw.rectangle((x, y, x + 20, y + 16), fill=0)
+                dark = (np.asarray(image) < 140).astype(float)
+                self.assertEqual(segmentation.frame_candidates(dark), [])
+                detected = detect_grid(dark)
+                self.assertEqual(len(detected['majors']), 8)
+                for major in detected['majors']:
+                    center = (major['x1'] + major['x2']) / 2
+                    self.assertAlmostEqual(major['y1'], top(center) + 5, delta=3)
+                    self.assertAlmostEqual(major['y2'], bottom(center) - 5, delta=3)
+
+    def test_slanted_border_requires_ink_across_the_full_width(self):
+        for variant in ('absent', 'half-rule', 'disconnected'):
+            with self.subTest(variant=variant):
+                dark = np.zeros((500, 1000))
+                for x in range(80, 920):
+                    if variant == 'absent' or (variant == 'half-rule' and x > 500):
+                        continue
+                    if variant == 'disconnected' and x % 60 >= 35:
+                        continue
+                    y = round(150 + .05 * x)
+                    dark[y:y + 6, x] = 1
+                self.assertIsNone(slanted_horizontal_border(dark, 80, 920, 80, 250, True))
+
     def test_p445_centered_small_text_does_not_create_a_corner_space(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0445.jpg'
         with tempfile.TemporaryDirectory() as temp:

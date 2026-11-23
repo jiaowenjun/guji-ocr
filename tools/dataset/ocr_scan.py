@@ -119,10 +119,61 @@ def slanted_body_candidates(dark, box, fit):
     return candidates
 
 
+def slanted_horizontal_border(dark, left, right, lo, hi, top):
+    """Measure a long frame stroke along a slope, returning y = slope*x + b.
+
+    A trapezoid's top and bottom need independent slopes. Search at one pixel
+    of end-to-end drift per step, up to 8%; require continuous ink across the
+    whole width and in every quarter, rather than accepting text-row peaks.
+    The chosen edge is three pixels inside the measured stroke, as in the
+    horizontal projection. No page number or transcription enters the fit.
+    """
+    xs = np.arange(left, right)
+    if len(xs) < 4:
+        return None
+    center = (left + right - 1) / 2
+    best = None
+    limit = int(len(xs) * .08)
+    for drift in range(-limit, limit + 1):
+        slope = drift / len(xs)
+        ys = np.arange(lo, hi)[:, None] + np.rint((xs - center) * slope).astype(int)
+        if ys.min() < 0 or ys.max() >= dark.shape[0]:
+            continue
+        sampled = dark[ys, xs]
+        profile = sampled.mean(axis=1)
+        groups = []
+        for y in np.flatnonzero(profile > .5):
+            if not groups or y > groups[-1][-1] + 2:
+                groups.append([])
+            groups[-1].append(int(y))
+        for group in groups:
+            peak = max(group, key=lambda y: profile[y])
+            if (profile[peak] < .85
+                    or any(part.mean() < .75 for part in np.array_split(sampled[peak], 4))):
+                continue
+            # Reward aligned thickness; a wider smear from the wrong slope
+            # must not beat a narrow, fully supported frame stroke.
+            score = float(np.maximum(0, profile[group] - .5).sum())
+            edge = lo + (group[-1] + 3 if top else group[0] - 3)
+            if best is None or score > best[0]:
+                best = (score, slope, edge - slope * center)
+    return None if best is None else best[1:]
+
+
 def detect_grid(dark):
     """Use frame evidence only, explicitly exclude the spine/fishtail strip."""
     height, width = dark.shape
     raw_candidates = segmentation.frame_candidates(dark, 960)
+    if not raw_candidates:
+        # Both sloping rules can disappear from fixed-row projections. Keep
+        # the existing measured vertical-rule pairing, supplying only y bounds.
+        left, right = int(width * .2), int(width * .8)
+        top_edge = slanted_horizontal_border(dark, left, right, int(height*.05), int(height*.25), True)
+        bottom_edge = slanted_horizontal_border(dark, left, right, int(height*.78), int(height*.97), False)
+        if top_edge is not None and bottom_edge is not None:
+            center = (left + right - 1) / 2
+            bounds = tuple(round(slope * center + intercept) for slope, intercept in (top_edge, bottom_edge))
+            raw_candidates = segmentation.frame_candidates(dark, 960, y_bounds=bounds)
     tail = segmentation.fishtail_x(dark, width*.55)
     candidates = [b for b in raw_candidates if tail is None or b[2] < tail-12]
     fits = [(b, segmentation._fit_for_block(dark, b, segmentation.PITCH_RANGE)) for b in candidates]
@@ -147,23 +198,41 @@ def detect_grid(dark):
     box, fit = select_body_grid(fits)
     # The old locator may pick the footer as bottom; locate long horizontal frame strokes.
     left, _, right, _ = box
-    profile = dark[:, max(left+20, 80):min(right-20, width-80)].mean(axis=1)
+    sample_left, sample_right = max(left+20, 80), min(right-20, width-80)
+    profile = dark[:, sample_left:sample_right].mean(axis=1)
     def border(lo, hi, top):
         groups = []
         for y in np.where(profile[lo:hi] > .50)[0]+lo:
             if not groups or y > groups[-1][-1]+2: groups.append([])
             groups[-1].append(int(y))
-        if not groups: raise ValueError('Horizontal frame edge is ambiguous; review required')
+        if not groups: return None
         group = max(groups, key=lambda g: float(profile[g].sum()))
         return group[-1]+3 if top else group[0]-3
     y0 = border(int(height*.05), int(height*.25), True)
     y1 = border(int(height*.78), int(height*.97), False)
+    edges = None
+    if y0 is None or y1 is None:
+        # Once either rule is ambiguous, measure both slopes: rotating the
+        # whole page would incorrectly force a trapezoid's rules to be parallel.
+        top_edge = slanted_horizontal_border(dark, sample_left, sample_right, int(height*.05), int(height*.25), True)
+        bottom_edge = slanted_horizontal_border(dark, sample_left, sample_right, int(height*.78), int(height*.97), False)
+        top_edge = top_edge if top_edge is not None else ((0., float(y0)) if y0 is not None else None)
+        bottom_edge = bottom_edge if bottom_edge is not None else ((0., float(y1)) if y1 is not None else None)
+        if top_edge is None or bottom_edge is None:
+            raise ValueError('Horizontal frame edge is ambiguous; review required')
+        edges = (top_edge, bottom_edge)
+        center = (sample_left + sample_right - 1) / 2
+        y0, y1 = [round(slope * center + intercept) for slope, intercept in edges]
     boundaries = [float(v+fit['bx0']) for v in fit['lines']]
     majors = []
     for j in range(8):
         minors = [{'bound': 'detected' if fit['evidence'][k] and fit['evidence'][k+1] else 'grid'}
                   for k in (2*j, 2*j+1)]
-        majors.append({'x1': boundaries[2*j+2], 'x2': boundaries[2*j], 'minors': minors})
+        major = {'x1': boundaries[2*j+2], 'x2': boundaries[2*j], 'minors': minors}
+        if edges is not None:
+            center = (major['x1'] + major['x2']) / 2
+            major['y1'], major['y2'] = [float(slope * center + intercept) for slope, intercept in edges]
+        majors.append(major)
     return {'block': [left, y0, right, y1], 'block_src': 'scan-frame', 'pitch': fit['pitch'],
             'lines_evidence': f"{fit['n_ev']}/17", 'fishtail_x': tail, 'majors': majors}
 
@@ -480,9 +549,10 @@ def locate_scan(layout, image_path, review=None):
     # No mutable OCR cache/database participates in a reproducible dataset build.
     detected = detect_grid(dark)
     _, y0, _, y1 = detected['block']
-    top = y0; pitch = (y1-y0)/layout['rows']
     band_boxes = {}; evidence = []
     for band, major in zip(layout['bands'], detected['majors']):
+        top, bottom = major.get('y1', y0), major.get('y2', y1)
+        pitch = (bottom - top) / layout['rows']
         glyphs = [g for g in layout['glyphs'] if g['band_id'] == band['id']]
         bt, bp, score = fit_vertical(dark, glyphs, major['x1'], major['x2'], top, pitch, layout['rows'])
         box = [major['x1'], bt, major['x2'], bt+bp*layout['rows']]

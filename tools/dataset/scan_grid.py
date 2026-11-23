@@ -37,14 +37,15 @@ def scan_grid(request, manifest_path=MANIFEST):
         dark = (gray < segmentation.DARK_THR).astype(float)
     detected = detect_grid(dark)
     _, top, _, bottom = detected['block']
-    pitch = (bottom - top) / 24
     boxes = []
     glyphs = [{'grid_bbox': [0, row, 1, row + 1]} for row in range(24)]
     for major in detected['majors']:
+        band_top, band_bottom = major.get('y1', top), major.get('y2', bottom)
+        pitch = (band_bottom - band_top) / 24
         # An empty scan has no phase evidence; retain its measured frame.
         x1, x2 = max(0, round(major['x1'])), min(width, round(major['x2']))
-        targets = glyphs if dark[max(0, top):min(height, bottom), x1:x2].any() else []
-        bt, bp, _ = fit_vertical(dark, targets, major['x1'], major['x2'], top, pitch, 24)
+        targets = glyphs if dark[max(0, int(band_top)):min(height, int(np.ceil(band_bottom))), x1:x2].any() else []
+        bt, bp, _ = fit_vertical(dark, targets, major['x1'], major['x2'], band_top, pitch, 24)
         boxes.append([major['x1'], bt, major['x2'], bt + 24 * bp])
     return {'ok': True, 'width': width, 'height': height, 'bands': boxes,
             'blank_cells': detect_blank_cells(gray, boxes)}

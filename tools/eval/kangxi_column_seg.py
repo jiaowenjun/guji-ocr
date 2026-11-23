@@ -158,20 +158,21 @@ def snap_lines(lines, valleys):
     return out, ev
 
 
-def frame_candidates(dark, expected_w=960):
+def frame_candidates(dark, expected_w=960, *, y_bounds=None):
     """版框线检测 → 候选框列表（按配对宽度接近 expected_w 排序）。
 
     不能只取最外线：版心鱼尾栏（@323 在 x 1023–1117 之间）夹在外线与文本框
     右线之间；也不能只按宽度配对：@330 的 1026 线配对更近但真右线是 1041
     （差 15px 即令网格拟合崩塌）。故每个右半线簇都出一个候选框，交由
-    segment() 的拟合证据仲裁。左线缺失（@312 裁切）回退 x0 = x1 − expected_w。"""
+    segment() 的拟合证据仲裁。左线缺失（@312 裁切）回退 x0 = x1 − expected_w。
+    y_bounds 可由斜横框检测提供；左右框仍须通过本函数的竖线墨迹检测。"""
     H, W = dark.shape
     band = dark[int(H * 0.2):int(H * 0.8)]
     colr = band.mean(axis=0)
     xc = np.where(colr > 0.5)[0]
     rowr = dark[:, int(W * 0.2):int(W * 0.8)].mean(axis=1)
     yc = np.where(rowr > 0.5)[0]
-    if len(xc) < 2 or len(yc) < 2:
+    if len(xc) < 2 or (y_bounds is None and len(yc) < 2):
         return []
 
     def clusters(idx):
@@ -183,8 +184,12 @@ def frame_candidates(dark, expected_w=960):
                 out.append([i])
         return [int(np.mean(c)) for c in out]
 
-    xs, ys = clusters(xc), clusters(yc)
-    y_t, y_b = ys[0], ys[-1]
+    xs = clusters(xc)
+    if y_bounds is None:
+        ys = clusters(yc)
+        y_t, y_b = ys[0], ys[-1]
+    else:
+        y_t, y_b = y_bounds
     cands = []  # (cost, x_l, x_r)
     for x_r in xs:
         if x_r < expected_w * 0.5:
