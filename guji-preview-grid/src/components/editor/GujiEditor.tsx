@@ -32,6 +32,7 @@ export function GujiEditor({
   onFormat,
   vimMode = false,
   hints,
+  onDismissHint,
 }: {
   ref?: Ref<GujiEditorHandle>;
   value: string;
@@ -44,8 +45,10 @@ export function GujiEditor({
   onFormat?: () => void;
   /** vim 模式（normal/insert 双模态，normal 为初始模态）；默认关 */
   vimMode?: boolean;
-  /** 行内提示（偏移相对当前 value）；点击标记可插入文本或定位 */
+  /** 行内提示（偏移相对当前 value）；左键点标记可插入文本或定位 */
   hints?: readonly InlineHint[];
+  /** 右键点提示时调用，由外部决定如何删除；缺省时右键照常弹系统菜单 */
+  onDismissHint?: (hint: InlineHint) => void;
 }) {
   const codeMirrorRef = useRef<ReactCodeMirrorRef>(null);
   useImperativeHandle(ref, () => ({
@@ -97,7 +100,7 @@ export function GujiEditor({
         gujiLargeCharDecoration,
         // 提示随 extensions 每次渲染重配进入编辑器；@uiw 重配不影响状态字段里已映射的位置
         gujiInlineHints,
-        inlineHintsOf(hints ?? []),
+        inlineHintsOf(hints ?? [], onDismissHint),
         EditorView.lineWrapping,
       ]}
       onUpdate={(vu) => {

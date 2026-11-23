@@ -244,8 +244,8 @@
   font-family: 'GujiLarge', 'GujiPlane2', 'GujiPlaneF', 'GujiPlane0', serif;
 }
 
-/* 行内提示标记（inline-hints.ts）：标出转写缺 * 的位置。琥珀 * = 点击补上；
-   浅色 *? = 落点在此附近不能确定，点击只定位。亮/暗两套。 */
+/* 行内提示标记（inline-hints.ts）：标出转写缺 * 的位置。左键补上，右键删除提示；
+   浅色 *? = 落点在此附近不能确定（补在区间开头）。亮/暗两套。 */
 .cm-editor .cm-guji-hint {
   color: #b45309;
   font-weight: 700;

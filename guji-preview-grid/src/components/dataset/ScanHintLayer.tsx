@@ -2,10 +2,13 @@
 import { hintTitle, type MissingStarHint } from "./missing-stars";
 import type { ScanGrid } from "./scan-grid";
 
-export function ScanHintLayer({ grid, hints, onHint }: {
+export function ScanHintLayer({ grid, hints, onHint, onDismiss }: {
   grid: ScanGrid;
   hints: readonly MissingStarHint[];
+  /** 左键：补上 */
   onHint: (hint: MissingStarHint) => void;
+  /** 右键：删除这个提示 */
+  onDismiss: (hint: MissingStarHint) => void;
 }) {
   if (!hints.length) return null;
   return (
@@ -28,6 +31,8 @@ export function ScanHintLayer({ grid, hints, onHint }: {
                 aria-label={hintTitle(hint)}
                 style={{ left: `${hint.scan.col / 2 * 100}%`, top: `${hint.scan.row / 24 * 100}%`, width: "50%", height: `${100 / 24}%` }}
                 onClick={() => onHint(hint)}
+                // 右键（mac 上还有 Ctrl-点按）：删除提示，不弹系统菜单
+                onContextMenu={(event) => { event.preventDefault(); onDismiss(hint); }}
               />
             ))}
           </div>

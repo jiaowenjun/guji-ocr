@@ -109,8 +109,8 @@ export function hintTitle(hint: MissingStarHint): string {
   const { band, col, row } = hint.scan;
   const where = `右起第${band + 1}大列 · ${col ? "右" : "左"}小列 · 第${row + 1}行`;
   return hint.certain
-    ? `原图此格为空，转写缺 ${hint.count > 1 ? `${hint.count} 个` : "一个"} *（${where}）—— 点击补上`
-    : `原图此格为空，转写缺一个 *，落点在此区间内不能确定（${where}）—— 点击定位`;
+    ? `原图此格为空，转写缺 ${hint.count > 1 ? `${hint.count} 个` : "一个"} *（${where}）—— 左键补上，右键删除提示`
+    : `原图此格为空，转写缺一个 *，落点在此区间内不能确定（${where}）—— 左键补在区间开头（补后核对位置），右键删除提示`;
 }
 
 type Loose = { start: boolean; end: boolean };

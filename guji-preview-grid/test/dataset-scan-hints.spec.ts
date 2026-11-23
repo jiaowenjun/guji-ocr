@@ -28,40 +28,52 @@ vi.mock("../src/components/ui/resizable", () => {
   return { ResizablePanelGroup: panel, ResizablePanel: panel, ResizableHandle: () => null };
 });
 
-let source = "";
-let image = "";
-let scanGrid: ScanGrid | null = null;
+interface Book { image: string; source: string; grid: ScanGrid }
+const books = new Map<number, Book>();
 let root: Root | null = null;
 let container: HTMLDivElement;
 
 const scanHints = () => [...container.querySelectorAll<HTMLElement>("[data-scan-hint]")];
 const button = (label: string) => [...document.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent === label)!;
+// 翻页按钮经工具栏插槽渲染在校对区之外
+const pageButton = (label: string) => document.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
 let opened = 0;
-/** 数据集里的 .gj 与原图字格检测结果一致（都不缺 *）；等到识别结果到位 */
-async function openPage(reference: string) {
-  // 每条用例换一个图片名：识别结果按图片名缓存在模块里，同一页沿用上一条用例的结果。
-  image = `p${++opened}.jpg`;
-  source = reference;
-  scanGrid = gridFor(layout3(parseKangxiDocument(reference))[0]);
+/** 等原图字格识别的防抖请求（切页后同样要等） */
+const settle = () => act(async () => { await vi.advanceTimersByTimeAsync(250); });
+/** 打开若干页：source 是数据集里的 .gj，原图字格检测与 reference（缺省即 source）一致 */
+async function openPages(list: Array<{ source: string; reference?: string }>) {
+  // 每页换一个图片名：识别结果按图片名缓存在模块里，同一页会沿用上一条用例的结果。
+  books.clear();
+  for (const [k, { source, reference = source }] of list.entries()) {
+    books.set(k + 1, { image: `p${++opened}.jpg`, source, grid: gridFor(layout3(parseKangxiDocument(reference))[0]) });
+  }
   const toolbar = document.createElement("div");
   toolbar.id = "app-toolbar-slot";
   container = document.createElement("div");
   document.body.append(toolbar, container);
   root = createRoot(container);
   await act(async () => root!.render(createElement(DatasetView)));
-  await act(async () => { await vi.advanceTimersByTimeAsync(250); }); // 挂载时那次防抖请求
+  await settle(); // 挂载时那次防抖请求
   expect(container.querySelectorAll("[data-scan-band]")).toHaveLength(8);
 }
+const openPage = (source: string) => openPages([{ source }]);
+const rightClick = (el: HTMLElement) => el.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2 }));
 
 beforeEach(() => {
   revealPosition.mockReset().mockImplementation((position: number) => editor.onCursor?.(position));
   insertText.mockReset();
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
-  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
-    if (url === "/dataset/page-tool") return { ok: true, json: async () => ({ ok: true, config: KANGXI_DATASET, pages: [{ page: 1, image, width: 1130, height: 1679 }] }) };
-    if (url === "/dataset/scan-grid") return { ok: true, json: async () => ({ ok: true, ...scanGrid }) };
-    if (/\/\d+\.gj$/.test(url)) return { ok: true, text: async () => source };
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+    if (url === "/dataset/page-tool") {
+      return { ok: true, json: async () => ({ ok: true, config: KANGXI_DATASET, pages: [...books].map(([page, { image }]) => ({ page, image, width: 1130, height: 1679 })) }) };
+    }
+    if (url === "/dataset/scan-grid") {
+      const { grid } = books.get(JSON.parse(String(init?.body)).page as number)!;
+      return { ok: true, json: async () => ({ ok: true, ...grid }) };
+    }
+    const gj = /\/(\d+)\.gj$/.exec(url);
+    if (gj) return { ok: true, text: async () => books.get(Number(gj[1]))!.source };
     throw new Error(`Unexpected fetch: ${url}`);
   }));
   vi.useFakeTimers();
@@ -86,7 +98,7 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     await act(async () => editor.onChange(edited));
     const at = edited.indexOf("又");
     expect(scanHints().map((mark) => mark.dataset.scanHint)).toEqual(["certain"]);
-    expect(editor.hints).toEqual([{ pos: at, insert: "*", title: scanHints()[0].title }]);
+    expect(editor.hints).toEqual([{ id: "0:1:5", pos: at, insert: "*", title: scanHints()[0].title, uncertain: false }]);
     expect(scanHints()[0].title).toContain("右起第1大列 · 右小列 · 第6行");
 
     await act(async () => scanHints()[0].click());
@@ -106,14 +118,54 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     expect(scanHints()).toHaveLength(1);
   });
 
-  it("落点不确定的提示：原图侧点击只定位光标，不补 *", async () => {
+  it("落点不确定的提示：左键在区间开头补上，两侧都仍是浅色并写明不能确定", async () => {
     const reference = "@1\n\n#甲\n乙乙*乙乙\n#乙\n丙\n";
     await openPage(reference);
-    await act(async () => editor.onChange(reference.replace("*", "乙乙")));
-    expect(scanHints().map((mark) => mark.dataset.scanHint)).toEqual(["uncertain"]);
-    expect(editor.hints![0].insert).toBeUndefined();
-    await act(async () => scanHints()[0].click());
-    expect(insertText).not.toHaveBeenCalled();
-    expect(revealPosition).toHaveBeenLastCalledWith(editor.hints![0].pos);
+    const edited = reference.replace("*", "乙乙");
+    await act(async () => editor.onChange(edited));
+    const [mark] = scanHints();
+    expect(mark!.dataset.scanHint).toBe("uncertain");
+    expect(mark!.title).toContain("落点在此区间内不能确定");
+    const [hint] = editor.hints!;
+    expect(hint).toMatchObject({ id: "0:1:4", insert: "*", uncertain: true });
+    expect(edited.slice(hint!.pos, hint!.pos + 1)).toBe("乙");
+
+    await act(async () => mark!.click());
+    expect(insertText.mock.calls).toEqual([[hint!.pos, "*"]]);
+    expect(editor.value).toBe(edited);
+  });
+
+  it("右键删除提示：两侧一起消失、不动文本，继续编辑不再出现；换页后恢复显示", async () => {
+    const reference = "@1\n\n#甲\n乙乙乙*又乙乙乙\n", next = "@2\n\n#乙\n丙丙丙*又丙丙丙\n";
+    await openPages([{ source: reference.replace("*", ""), reference }, { source: next.replace("*", ""), reference: next }]);
+    expect(scanHints()).toHaveLength(1);
+    expect(editor.hints).toHaveLength(1);
+
+    // 原图侧右键
+    await act(async () => rightClick(scanHints()[0]));
+    expect(scanHints()).toEqual([]);
+    expect(editor.hints).toEqual([]);
+    expect(container.textContent).toContain(".gj 编辑器 · @1 · 与数据集一致"); // 没有改动文本
+
+    // 继续编辑：同一原图格不再报
+    await act(async () => editor.onChange(reference.replace("*", "").replace("甲", "丁")));
+    expect(editor.value).toContain("#丁");
+    expect(editor.hints).toEqual([]);
+
+    // 编辑器侧右键（第二页）：标记把提示交还编辑器的回调
+    await act(async () => pageButton("下一页").click());
+    await settle();
+    expect(container.textContent).toContain(".gj 编辑器 · @2");
+    expect(editor.hints).toHaveLength(1);
+    await act(async () => editor.onDismissHint!(editor.hints![0]));
+    expect(scanHints()).toEqual([]);
+    expect(editor.hints).toEqual([]);
+
+    // 换页即清：回到第一页，提示重新出现
+    await act(async () => pageButton("上一页").click());
+    await settle();
+    expect(container.textContent).toContain(".gj 编辑器 · @1");
+    expect(scanHints()).toHaveLength(1);
+    expect(editor.hints).toHaveLength(1);
   });
 });

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { GujiEditor, type GujiEditorHandle } from "@/components/editor/GujiEditor";
+import type { InlineHint } from "@/components/editor/inline-hints";
 import { MatrixPages } from "@/components/matrix/MatrixPages";
 import { getPageFrame } from "@/ir/page-frame";
 import { gj2ir } from "@/ir/gj2ir";
@@ -22,6 +23,10 @@ import { findMissingStars, hintTitle, type MissingStarHint } from "./missing-sta
 
 const SAVE_SHORTCUT_HINT = /Mac|iPod|iPhone|iPad/.test(navigator.platform) ? "⌘S" : "Ctrl+S";
 const stem = (page: number) => String(page).padStart(4, "0");
+const cellKey = ({ band, col, row }: MissingStarHint["scan"]) => `${band}:${col}:${row}`;
+/** 右键删除的提示，按原图格记；只属于记下时的那一页 */
+interface Dismissed { page: number | undefined; cells: ReadonlySet<string> }
+const NO_CELLS: ReadonlySet<string> = new Set();
 
 /** 量取元素内容宽高（跟随面板拖动/窗口缩放）；回调 ref 模式：
  *  元素挂到 state 后才建立 ResizeObserver，规避挂载时序与节点重建问题 */
@@ -104,12 +109,21 @@ export function DatasetWorkspace({
   const frame = laidPages[0] ? getPageFrame(laidPages[0]) : null;
   const cols = frame?.cols ?? 0;
   // 原图空格 → 转写缺 * 的位置（阅读序对齐，不随光标变化）；只改编辑缓冲，不自动保存
-  const starHints = useMemo(() => {
+  const found = useMemo(() => {
     const current = laidPages[0];
     return scanGrid.grid && current?.no === page ? findMissingStars(irDoc, current, scanGrid.grid, text ?? "") : [];
   }, [irDoc, laidPages, page, scanGrid.grid, text]);
+  // 右键删除的提示：同一原图格在继续编辑后不再出现，换页即清
+  const [dismissed, setDismissed] = useState<Dismissed>({ page: undefined, cells: NO_CELLS });
+  const dismissedCells = dismissed.page === page ? dismissed.cells : NO_CELLS;
+  const starHints = useMemo(
+    () => (dismissedCells.size ? found.filter((hint) => !dismissedCells.has(cellKey(hint.scan))) : found),
+    [found, dismissedCells],
+  );
   const inlineHints = useMemo(
-    () => starHints.map((hint) => ({ pos: hint.insertAt, title: hintTitle(hint), insert: hint.certain ? "*".repeat(hint.count) : undefined })),
+    () => starHints.map((hint) => ({
+      id: cellKey(hint.scan), pos: hint.insertAt, title: hintTitle(hint), insert: "*".repeat(hint.count), uncertain: !hint.certain,
+    })),
     [starHints],
   );
 
@@ -144,11 +158,19 @@ export function DatasetWorkspace({
     },
     [charIndex, text],
   );
-  // 原图侧点提示：落点确定就直接补 *，不确定只把光标移过去
+  // 标记：左键补上（不确定的补在区间开头）；右键删除提示——只是不再显示，不动文本
   const onScanHint = useCallback((hint: MissingStarHint) => {
-    if (hint.certain) editorRef.current?.insertText(hint.insertAt, "*".repeat(hint.count));
-    else editorRef.current?.revealPosition(hint.insertAt);
+    editorRef.current?.insertText(hint.insertAt, "*".repeat(hint.count));
   }, []);
+  const dismissCell = useCallback((cell: string) => {
+    setDismissed((prev) => {
+      const cells = new Set(prev.page === page ? prev.cells : []);
+      cells.add(cell);
+      return { page, cells };
+    });
+  }, [page]);
+  const dismissScanHint = useCallback((hint: MissingStarHint) => dismissCell(cellKey(hint.scan)), [dismissCell]);
+  const dismissInlineHint = useCallback((hint: InlineHint) => { if (hint.id !== undefined) dismissCell(hint.id); }, [dismissCell]);
   // 渲染 unit 对齐版框内容宽（而非整图宽），矩阵视图下渲染页宽 = frameWidth
 
   // 原图列内容宽高 → 显示宽 → 渲染 unit（同宽联动）
@@ -208,7 +230,7 @@ export function DatasetWorkspace({
                   active={scanActive}
                 />
                 {scanGrid.grid && (scanCells || blanksOnly) ? (
-                  <ScanHintLayer grid={scanGrid.grid} hints={starHints} onHint={onScanHint} />
+                  <ScanHintLayer grid={scanGrid.grid} hints={starHints} onHint={onScanHint} onDismiss={dismissScanHint} />
                 ) : null}
               </div>
             ) : null}
@@ -299,6 +321,7 @@ export function DatasetWorkspace({
                 onFormat={onFormat}
                 vimMode={vimMode}
                 hints={inlineHints}
+                onDismissHint={dismissInlineHint}
               />
             ) : (
               <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
