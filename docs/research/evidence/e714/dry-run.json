@@ -1,0 +1,19 @@
+{
+  "ran_at": "2026-11-23 (terminal capture; formal insert logged in patch-verification.json)",
+  "command": "python3 tools/dataset/guji_pua_patch.py --cp E714 --dry-run --cache-version e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1",
+  "result": {
+    "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "scheme": "compose",
+    "source": "tools/dataset/font-sources/e714-songti-v1.json",
+    "sha256_before": "eb3791216daa8cebbcf7973f4870e65e66adf8e8e6a8152c5e674bbebfc7d5c2",
+    "sha256_after": "c81b212f86739dd442b702fc7e1aef437f384246ef52ae25a474c67f2caa2c43",
+    "bytes_before": 17256940,
+    "bytes_after": 17257380,
+    "chamfer": 5.09,
+    "chamfer_gate": 6.0,
+    "cmap_before": 30717,
+    "cmap_after": 30718,
+    "other_glyphs_and_metrics_unchanged": true
+  },
+  "note": "Dry-run hashes identical to the formal insert."
+}

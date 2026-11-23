@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-23T10:51:25+08:00",
+  "environment": "ProductVersion:\t\t27.2.1",
+  "python": "Python 3.9.6",
+  "fontTools": "4.60.2",
+  "commands": [
+    "python3 tools/dataset/guji_gu_ji_components.py  (frozen recipe rebuild: PASS, digest 82ae1c3a...)",
+    "python3 tools/dataset/verify_e714.py  (structure+glyph verification: PASS)",
+    "npm test  (22 files: 1290 passed, 2 failed — see failure_attribution)",
+    "npm run build  (passed; pre-existing large-chunk warning retained)",
+    "dist/fonts vs public/fonts: all sha256-equal",
+    "git diff --check: clean"
+  ],
+  "registry_json_valid": true,
+  "failure_attribution": "Both failures are in format-document.spec.ts asserting the 0540.gj round-trip invariant. 0540.gj is a brand-new user page draft (untracked, created during this E714 run alongside manifest.json and DatasetView.tsx edits) — not part of the E714 change set (plane0.ttf, pua-registry.json, index.css, 0463.gj). The E714-specific surface is the verification scripts above, all green."
+}

@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-11-23T10:51:25+08:00",
+  "app": "guji-preview-grid dev (vite, localhost:5173), page @463 草稿",
+  "cell": {
+    "selector": ".m-cell containing U+E714",
+    "count": 2,
+    "font_size_px": 16.0242
+  },
+  "canvas_probe": {
+    "method": "page canvas, font 100px GujiPlane0 only (no fallback); ink = alpha>40 pixels in 128x128",
+    "E714": {
+      "ink": 2356,
+      "verdict": "real glyph"
+    },
+    "E715_unmapped_control": {
+      "ink": 0,
+      "verdict": "blank"
+    },
+    "conclusion": "E714 renders real ink; unmapped E715 draws zero. Both .m-cell occurrences (main text + 按语 當作) display the patched glyph."
+  },
+  "screenshot": "evidence/e714/browser-cell.png"
+}

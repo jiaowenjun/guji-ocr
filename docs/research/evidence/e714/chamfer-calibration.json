@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-23T10:43:30+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching patcher; temporary diagnostic slots in memory only",
+  "input": "tools/dataset/font-sources/e714-scan-mask.png",
+  "input_sha256": "1c3872ec61c665ed4800e415b6eec095059d19423abdcc4414b52fd6b5b498c3",
+  "provisional_gate": 4.0,
+  "scores": {
+    "composition": 5.089971900517926,
+    "left-only": 6.771102449385941,
+    "right-only": 7.288742898665077,
+    "wrong-欠-𧮭": 3.9747695801745015,
+    "wrong-𠙆-whole": 3.4244963262777217
+  },
+  "glyph_sha256": "82ae1c3ac3cdd5b3cc52a702bfb1118fbfaa5c88b755c3655c32206f9c77a810",
+  "decision": "Controls include the donor 𧮭 (⿰谷欠, wrong right) and 𠙆 whole (wrong left composition). Identity rests on the site paragraph 〈谷几〉, the user transcription and complete-component provenance."
+}

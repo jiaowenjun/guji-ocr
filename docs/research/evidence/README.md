@@ -1,5 +1,7 @@
 # 资料核查证据说明
 
+新增字体证据：**[E714〈谷几〉补录报告](../2026-11-23-U+E714谷几补录报告.md)**（@463 𠈻条「與𠠶𤸁〈谷几〉極劇字別義通」），对应 [补前审计](e714/audit.json)、[候选检索](e714/font-search.json)、[干跑](e714/dry-run.json)、[校准](e714/chamfer-calibration.json)、[写入验证](e714/patch-verification.json)、[463 页替换](e714/annotation.json)、[浏览器渲染](e714/browser.json)、[工程回归](e714/engineering.json)。双外部供体：𧮭的完整谷＋𠙆的完整几。
+
 新增字体证据：**[U+313BC〈亻革〉补录报告](../2026-11-20-U+313BC亻革补录报告.md)**（@523 𠎹条引荀子，**首例标准码位小字**），对应 [补前身份／字体审计](u313bc/audit.json)（Unihan kRSUnicode 9.9 身份锚、小字栈 TIP 整段空白的覆盖证明）、[候选检索](u313bc/font-search.json)、[干跑](u313bc/dry-run.json)、[扫描距离校准](u313bc/chamfer-calibration.json)、[正式写入／-2.87MB 重编译压实的逐表归因](u313bc/patch-verification.json)、[523 页单点替换](u313bc/annotation.json)、[浏览器渲染与 canvas 分族探针](u313bc/browser.json)、[工程回归](u313bc/engineering.json)。标准码位不入 PUA 注册表（规范第 2 条）。
 
 新增字体证据：**[E713〈忄棠〉补录报告](../2026-11-20-U+E713忄棠补录报告.md)**（@519 㒉条「同惝。或作〈忄棠〉。」），对应 [补前身份／字体审计](e713/audit.json)（真实字符描述式：忄棠均为 BMP 常规字）、[候选检索](e713/font-search.json)、[干跑](e713/dry-run.json)、[扫描距离校准（清晰截图具判别力）](e713/chamfer-calibration.json)、[正式写入／完整供体／全量保护](e713/patch-verification.json)、[519 页单点替换](e713/annotation.json)、[浏览器渲染与 canvas 墨迹探针（含缓存戳先行教训）](e713/browser.json)、[工程回归](e713/engineering.json)。左取惝的完整忄，右取㒉的完整棠部件形。
