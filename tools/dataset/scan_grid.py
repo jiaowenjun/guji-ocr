@@ -13,7 +13,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-from ocr_scan import detect_blank_cells, detect_grid, fit_vertical, segmentation
+from ocr_scan import detect_blank_cells, detect_grid, fit_vertical, protected_rows, segmentation
 
 MANIFEST = Path(__file__).resolve().parents[2] / 'kangxi-gold' / 'manifest.json'
 
@@ -47,8 +47,12 @@ def scan_grid(request, manifest_path=MANIFEST):
         targets = glyphs if dark[max(0, int(band_top)):min(height, int(np.ceil(band_bottom))), x1:x2].any() else []
         bt, bp, _ = fit_vertical(dark, targets, major['x1'], major['x2'], band_top, pitch, 24)
         boxes.append([major['x1'], bt, major['x2'], bt + 24 * bp])
+    protected = protected_rows(gray, boxes)
     return {'ok': True, 'width': width, 'height': height, 'bands': boxes,
-            'blank_cells': detect_blank_cells(gray, boxes)}
+            'blank_cells': detect_blank_cells(gray, boxes, protected),
+            # 字头/居中标签所在行：阅读序对齐的锚点，只来自原图墨迹。
+            'large_rows': [rows['large'] for rows in protected],
+            'centered_rows': [rows['centered'] for rows in protected]}
 
 
 def main():

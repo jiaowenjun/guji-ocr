@@ -243,6 +243,26 @@
 .cm-editor .cm-guji-large-char {
   font-family: 'GujiLarge', 'GujiPlane2', 'GujiPlaneF', 'GujiPlane0', serif;
 }
+
+/* 行内提示标记（inline-hints.ts）：标出转写缺 * 的位置。琥珀 * = 点击补上；
+   浅色 *? = 落点在此附近不能确定，点击只定位。亮/暗两套。 */
+.cm-editor .cm-guji-hint {
+  color: #b45309;
+  font-weight: 700;
+  padding: 0 1px;
+  cursor: pointer;
+  user-select: none;
+}
+.cm-editor .cm-guji-hint-uncertain {
+  color: rgb(180 83 9 / 55%);
+  font-weight: 500;
+}
+.dark .cm-editor .cm-guji-hint {
+  color: #fbbf24;
+}
+.dark .cm-editor .cm-guji-hint-uncertain {
+  color: rgb(251 191 36 / 60%);
+}
 .cm-editor.cm-focused {
   outline: none;
 }

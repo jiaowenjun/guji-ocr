@@ -15,8 +15,10 @@ import type { CharHighlight } from "@/ir/types";
 import { resolvePageScan, type DatasetConfig } from "@/datasets/config";
 import type { PageEntry } from "./DatasetView";
 import { ScanGridOverlay, ScanGridStatus } from "./ScanGridOverlay";
+import { ScanHintLayer } from "./ScanHintLayer";
 import { useScanGrid } from "./use-scan-grid";
 import { activeCellRect, compareBlankCells } from "./scan-grid";
+import { findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 
 const SAVE_SHORTCUT_HINT = /Mac|iPod|iPhone|iPad/.test(navigator.platform) ? "⌘S" : "Ctrl+S";
 const stem = (page: number) => String(page).padStart(4, "0");
@@ -101,6 +103,15 @@ export function DatasetWorkspace({
   }, [showRenderBlanks, scanGrid.grid, laidPages, page]);
   const frame = laidPages[0] ? getPageFrame(laidPages[0]) : null;
   const cols = frame?.cols ?? 0;
+  // 原图空格 → 转写缺 * 的位置（阅读序对齐，不随光标变化）；只改编辑缓冲，不自动保存
+  const starHints = useMemo(() => {
+    const current = laidPages[0];
+    return scanGrid.grid && current?.no === page ? findMissingStars(irDoc, current, scanGrid.grid, text ?? "") : [];
+  }, [irDoc, laidPages, page, scanGrid.grid, text]);
+  const inlineHints = useMemo(
+    () => starHints.map((hint) => ({ pos: hint.insertAt, title: hintTitle(hint), insert: hint.certain ? "*".repeat(hint.count) : undefined })),
+    [starHints],
+  );
 
   // ---- 编辑器 ↔ 渲染列联动（当前 IR 的 src 偏移） ----
   const [cursor, setCursor] = useState<number | null>(null);
@@ -133,6 +144,11 @@ export function DatasetWorkspace({
     },
     [charIndex, text],
   );
+  // 原图侧点提示：落点确定就直接补 *，不确定只把光标移过去
+  const onScanHint = useCallback((hint: MissingStarHint) => {
+    if (hint.certain) editorRef.current?.insertText(hint.insertAt, "*".repeat(hint.count));
+    else editorRef.current?.revealPosition(hint.insertAt);
+  }, []);
   // 渲染 unit 对齐版框内容宽（而非整图宽），矩阵视图下渲染页宽 = frameWidth
 
   // 原图列内容宽高 → 显示宽 → 渲染 unit（同宽联动）
@@ -191,6 +207,9 @@ export function DatasetWorkspace({
                   blanks={scanCells || blanksOnly}
                   active={scanActive}
                 />
+                {scanGrid.grid && (scanCells || blanksOnly) ? (
+                  <ScanHintLayer grid={scanGrid.grid} hints={starHints} onHint={onScanHint} />
+                ) : null}
               </div>
             ) : null}
           </div>
@@ -279,6 +298,7 @@ export function DatasetWorkspace({
                 ref={editorRef}
                 onFormat={onFormat}
                 vimMode={vimMode}
+                hints={inlineHints}
               />
             ) : (
               <div className="text-muted-foreground flex h-full items-center justify-center text-sm">

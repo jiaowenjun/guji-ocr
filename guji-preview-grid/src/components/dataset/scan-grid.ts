@@ -12,6 +12,9 @@ export interface ScanGrid {
   bands: ScanBandBox[];
   /** 原图墨迹识别的空白小格；col 从左到右，row 从上到下，均从 0 开始。 */
   blank_cells: Array<{ band: number; col: number; row: number }>;
+  /** 各大列的大字所在行、居中小字（古文标签）所在行；只来自原图墨迹。旧缓存与测试桩可缺省。 */
+  large_rows?: number[][];
+  centered_rows?: number[][];
 }
 
 /** 双向比较固定版框内的空格：两侧都空为匹配，仅一侧空为不匹配。

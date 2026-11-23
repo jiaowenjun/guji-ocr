@@ -6,6 +6,7 @@ import { syntaxHighlighting } from "@codemirror/language";
 import { vim } from "@replit/codemirror-vim";
 import { gujiHighlight, gujiLanguage } from "./guji-language";
 import { gujiKeymap } from "./keymap";
+import { gujiInlineHints, inlineHintsOf, type InlineHint } from "./inline-hints";
 import { gujiLargeCharDecoration } from "./large-char-decoration";
 import { vimInputGuard } from "./vim-input";
 
@@ -18,6 +19,8 @@ const VIM = [vim({ status: true }), vimInputGuard];
 export interface GujiEditorHandle {
   /** 每次调用都定位、滚入视口并聚焦；重复位置也作为一次新命令执行。 */
   revealPosition(position: number): void;
+  /** 在指定位置插入文本，光标落在插入文本之后；位置按当前文档范围截取。 */
+  insertText(position: number, text: string): void;
 }
 
 export function GujiEditor({
@@ -28,6 +31,7 @@ export function GujiEditor({
   onCursor,
   onFormat,
   vimMode = false,
+  hints,
 }: {
   ref?: Ref<GujiEditorHandle>;
   value: string;
@@ -40,6 +44,8 @@ export function GujiEditor({
   onFormat?: () => void;
   /** vim 模式（normal/insert 双模态，normal 为初始模态）；默认关 */
   vimMode?: boolean;
+  /** 行内提示（偏移相对当前 value）；点击标记可插入文本或定位 */
+  hints?: readonly InlineHint[];
 }) {
   const codeMirrorRef = useRef<ReactCodeMirrorRef>(null);
   useImperativeHandle(ref, () => ({
@@ -48,6 +54,17 @@ export function GujiEditor({
       if (!view) return;
       view.dispatch({
         selection: { anchor: Math.max(0, Math.min(position, view.state.doc.length)) },
+        scrollIntoView: true,
+      });
+      view.focus();
+    },
+    insertText(position, text) {
+      const view = codeMirrorRef.current?.view;
+      if (!view) return;
+      const from = Math.max(0, Math.min(position, view.state.doc.length));
+      view.dispatch({
+        changes: { from, insert: text },
+        selection: { anchor: from + text.length },
         scrollIntoView: true,
       });
       view.focus();
@@ -78,6 +95,9 @@ export function GujiEditor({
         gujiLanguage,
         syntaxHighlighting(gujiHighlight),
         gujiLargeCharDecoration,
+        // 提示随 extensions 每次渲染重配进入编辑器；@uiw 重配不影响状态字段里已映射的位置
+        gujiInlineHints,
+        inlineHintsOf(hints ?? []),
         EditorView.lineWrapping,
       ]}
       onUpdate={(vu) => {

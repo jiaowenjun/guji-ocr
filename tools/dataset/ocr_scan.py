@@ -497,20 +497,37 @@ def _book_rule_mask(gray, cell, core_box, threshold):
     return result
 
 
-def detect_blank_cells(gray, band_boxes):
+def protected_rows(gray, band_boxes):
+    """Rows holding large or centred glyphs, from scan evidence only.
+
+    One ``{'large': [...], 'centered': [...]}`` per band, rows ascending. These are the
+    rows detect_blank_cells never reports blank; the reading-order comparison uses them
+    as anchors that no transcription can move.
+    """
+    result = []
+    for box in band_boxes:
+        result.append({'large': sorted(_scan_large_rows(gray, box)),
+                       'centered': sorted(_scan_centered_rows(gray, box))})
+    return result
+
+
+def detect_blank_cells(gray, band_boxes, protected=None):
     """Image-derived empty small cells, not transcribed gaps.
 
     Large/centred-glyph protection and book-rule removal require scan evidence, never
     draft row spans. Includes untranscribed empty areas. Inset 16% avoids adjacent ink;
     local paper tone limits the dark threshold. Sparse compact marks need a
     darker coherent core; extended fine strokes retain the softer threshold.
+    ``protected`` is a caller's protected_rows() result for the same boxes.
     """
     height, width = gray.shape
     blanks = []
+    if protected is None:
+        protected = protected_rows(gray, band_boxes)
     for band, (left, top, right, bottom) in enumerate(band_boxes):
         cw, ch = (right - left) / 2, (bottom - top) / 24
-        occupied_rows = (_scan_large_rows(gray, (left, top, right, bottom))
-                         | _scan_centered_rows(gray, (left, top, right, bottom)))
+        protected_band = protected[band]
+        occupied_rows = set(protected_band['large']) | set(protected_band['centered'])
         for col in range(2):
             for row in range(24):
                 if row in occupied_rows:

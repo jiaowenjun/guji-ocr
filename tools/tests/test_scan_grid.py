@@ -11,8 +11,9 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'dataset'))
 from scan_grid import scan_grid
-from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, select_body_grid,
-                      segmentation, slanted_body_candidates, slanted_horizontal_border)
+from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, protected_rows,
+                      select_body_grid, segmentation, slanted_body_candidates,
+                      slanted_horizontal_border)
 
 
 class ScanGridTests(unittest.TestCase):
@@ -355,7 +356,10 @@ class ScanGridTests(unittest.TestCase):
                 result = scan_grid({'page': 312}, manifest)
             self.assertEqual(result['bands'], [[880 - i * 120, 160, 1000 - i * 120, 1560] for i in range(8)])
             self.assertEqual(len(result['blank_cells']), 8 * 2 * 24)
-            self.assertEqual(set(result), {'ok', 'width', 'height', 'bands', 'blank_cells'})
+            self.assertEqual(set(result), {'ok', 'width', 'height', 'bands', 'blank_cells',
+                                           'large_rows', 'centered_rows'})
+            self.assertEqual(result['large_rows'], [[] for _ in range(8)])
+            self.assertEqual(result['centered_rows'], [[] for _ in range(8)])
             self.assertEqual(sorted(p.name for p in root.iterdir()), ['0312.png', 'manifest.json'])
 
     def test_invalid_pages_are_rejected_before_image_access(self):
@@ -382,6 +386,9 @@ class ScanGridTests(unittest.TestCase):
         for row in (4, 5, 6):
             self.assertIn((0, row), found)
         self.assertIn((1, 2), found)  # Empty image cell with no source-space requirement.
+        # The same glyph rows are reported as anchors and are exactly the protected ones.
+        self.assertEqual(protected_rows(gray, [[0, 0, 120, 1440]]), [{'large': [0, 1], 'centered': []}])
+        self.assertEqual(detect_blank_cells(gray, [[0, 0, 120, 1440]], [{'large': [0, 1], 'centered': []}]), cells)
 
     def test_clipped_cells_are_unknown_not_blank(self):
         gray = np.full((1440, 120), 220, dtype=np.uint8)
