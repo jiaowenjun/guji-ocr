@@ -1,0 +1,59 @@
+{
+  "retrieved": "2026-11-24T14:50:42+08:00",
+  "database": "IRG WS2024",
+  "page_version": "WS2024v5.0",
+  "url_pattern": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=<URL-encoded IDS substring>",
+  "method": "IDS Substring search form of the WS2024 app (parameter ids); responses fetched with curl and stripped of markup",
+  "queries": {
+    "⿱共巾": {
+      "result": "Record Not Found",
+      "response_bytes": 3955,
+      "response_sha256": "1d1c42feed9a5c35bf7310cd87eeb1740fd85d5fcbfd4444e34fc86a9c3843b0"
+    },
+    "共巾": {
+      "result": "Record Not Found",
+      "response_bytes": 3952,
+      "response_sha256": "d2db646927d45baeb0516956d38e43c307ab148f65639ce12b17cb379c333390"
+    },
+    "⿱龹巾": {
+      "result": "Record Not Found",
+      "response_bytes": 3955,
+      "response_sha256": "9a5c2630d006fa8329b78b0db30e16ece215667bdfbed3b6c4f6ff9164d55325"
+    }
+  },
+  "control": {
+    "query": "⿱丷丁",
+    "result": "serial 00035, GZHSJ-0056, IDS ⿱丷丁 (E716 candidate) — confirms the endpoint and syntax",
+    "response_sha256": "47636a4bbc893d08c731089398aa2df2ddf559036a01a7686120dde3aa7c39a7"
+  },
+  "ids_with_共_on_top": [
+    {
+      "serial": "00216",
+      "ids": "⿱㐅共",
+      "source": "VN-F066F"
+    },
+    {
+      "serial": "01374",
+      "ids": "⿱共廾",
+      "source": "TC-3B2C"
+    },
+    {
+      "serial": "00224",
+      "ids": "⿱殿共",
+      "source": "TB-7A4D"
+    },
+    {
+      "serial": "03445",
+      "ids": "⿱蝦共",
+      "source": "GZ-2091203"
+    },
+    {
+      "serial": "03810",
+      "ids": "⿺辶⿱𭕄共",
+      "source": "UTC-03389"
+    }
+  ],
+  "ids_with_共_on_top_response_sha256": "8090e4a396e5a3e1eb7519a754f31be467f75b8d2e96b29dd45c25d7d4d61217",
+  "conclusion": "No WS2024 candidate carries ⿱共巾, the substring 共巾, or ⿱龹巾 in its IDS. The target has no IRG candidate on record; it stays an unconfirmed project form.",
+  "limitation": "Substring search on the current WS2024 v5.0 database only; it says nothing about earlier working sets, other expert groups' internal lists, or future submissions."
+}

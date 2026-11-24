@@ -1,0 +1,336 @@
+{
+  "checked_at": "2026-11-24T14:57:13+08:00",
+  "method": "Every glyph of each small font rendered with PIL at 220 px on a 440 canvas (patcher convention), norm_ink128, symmetric chamfer against the composed U+E717 glyph built in memory by tools/dataset/guji_gong_jin_components.py; glyph against glyph, no scan involved.",
+  "why": "The 64-grid search ranks glyphs against the crop; E716 showed that a same-form glyph in guji-planef.ttf can be missed if only the search leaders are read. This sweep ranks against the composition itself with the patcher metric.",
+  "swept": {
+    "guji-plane0.ttf": {
+      "glyphs_compared": 29009,
+      "top25": [
+        {
+          "cp": "U+86EC",
+          "score": 0.7922
+        },
+        {
+          "cp": "U+3B5F",
+          "score": 1.9338
+        },
+        {
+          "cp": "U+8395",
+          "score": 1.9724
+        },
+        {
+          "cp": "U+990A",
+          "score": 2.0244
+        },
+        {
+          "cp": "U+44D0",
+          "score": 2.0343
+        },
+        {
+          "cp": "U+44A5",
+          "score": 2.1268
+        },
+        {
+          "cp": "U+FE52",
+          "score": 2.1762
+        },
+        {
+          "cp": "U+FF0E",
+          "score": 2.1762
+        },
+        {
+          "cp": "U+44E0",
+          "score": 2.1987
+        },
+        {
+          "cp": "U+828B",
+          "score": 2.2538
+        },
+        {
+          "cp": "U+671E",
+          "score": 2.2727
+        },
+        {
+          "cp": "U+9925",
+          "score": 2.3221
+        },
+        {
+          "cp": "U+8B07",
+          "score": 2.3345
+        },
+        {
+          "cp": "U+83F7",
+          "score": 2.3558
+        },
+        {
+          "cp": "U+8482",
+          "score": 2.3886
+        },
+        {
+          "cp": "U+5959",
+          "score": 2.39
+        },
+        {
+          "cp": "U+485E",
+          "score": 2.4046
+        },
+        {
+          "cp": "U+4B25",
+          "score": 2.4142
+        },
+        {
+          "cp": "U+992E",
+          "score": 2.4204
+        },
+        {
+          "cp": "U+2EE9",
+          "score": 2.4212
+        },
+        {
+          "cp": "U+9EC4",
+          "score": 2.4212
+        },
+        {
+          "cp": "U+9C9E",
+          "score": 2.4224
+        },
+        {
+          "cp": "U+5E23",
+          "score": 2.4281
+        },
+        {
+          "cp": "U+84D2",
+          "score": 2.4308
+        },
+        {
+          "cp": "U+6C6C",
+          "score": 2.4362
+        }
+      ],
+      "reviewed_notes": {}
+    },
+    "guji-plane2.ttf": {
+      "glyphs_compared": 61120,
+      "top25": [
+        {
+          "cp": "U+24C7A",
+          "score": 1.2081
+        },
+        {
+          "cp": "U+25187",
+          "score": 1.2814
+        },
+        {
+          "cp": "U+2E20D",
+          "score": 1.7547
+        },
+        {
+          "cp": "U+2203C",
+          "score": 1.8904
+        },
+        {
+          "cp": "U+26B22",
+          "score": 1.9547
+        },
+        {
+          "cp": "U+22040",
+          "score": 1.9888
+        },
+        {
+          "cp": "U+26BB9",
+          "score": 2.0945
+        },
+        {
+          "cp": "U+29A31",
+          "score": 2.1435
+        },
+        {
+          "cp": "U+270CA",
+          "score": 2.178
+        },
+        {
+          "cp": "U+2006C",
+          "score": 2.2136
+        },
+        {
+          "cp": "U+26C85",
+          "score": 2.2495
+        },
+        {
+          "cp": "U+297A4",
+          "score": 2.2691
+        },
+        {
+          "cp": "U+26D08",
+          "score": 2.2983
+        },
+        {
+          "cp": "U+24BC3",
+          "score": 2.3022
+        },
+        {
+          "cp": "U+2F990",
+          "score": 2.304
+        },
+        {
+          "cp": "U+26BDE",
+          "score": 2.3132
+        },
+        {
+          "cp": "U+2A950",
+          "score": 2.3426
+        },
+        {
+          "cp": "U+26B24",
+          "score": 2.3466
+        },
+        {
+          "cp": "U+29728",
+          "score": 2.3511
+        },
+        {
+          "cp": "U+27336",
+          "score": 2.362
+        },
+        {
+          "cp": "U+223B5",
+          "score": 2.3855
+        },
+        {
+          "cp": "U+29755",
+          "score": 2.4121
+        },
+        {
+          "cp": "U+2A264",
+          "score": 2.4284
+        },
+        {
+          "cp": "U+283D0",
+          "score": 2.4309
+        },
+        {
+          "cp": "U+25798",
+          "score": 2.4347
+        }
+      ],
+      "reviewed_notes": {}
+    },
+    "guji-planef.ttf": {
+      "glyphs_compared": 42520,
+      "top25": [
+        {
+          "cp": "U+F0933",
+          "score": 1.6368
+        },
+        {
+          "cp": "U+F5F74",
+          "score": 1.8761
+        },
+        {
+          "cp": "U+F79ED",
+          "score": 1.9906
+        },
+        {
+          "cp": "U+F2CF3",
+          "score": 2.0199
+        },
+        {
+          "cp": "U+F0AD4",
+          "score": 2.0569
+        },
+        {
+          "cp": "U+F05B4",
+          "score": 2.0597
+        },
+        {
+          "cp": "U+F103F",
+          "score": 2.078
+        },
+        {
+          "cp": "U+F265B",
+          "score": 2.0948
+        },
+        {
+          "cp": "U+F0D65",
+          "score": 2.2242
+        },
+        {
+          "cp": "U+F71F5",
+          "score": 2.233
+        },
+        {
+          "cp": "U+F5966",
+          "score": 2.2888
+        },
+        {
+          "cp": "U+F1040",
+          "score": 2.2911
+        },
+        {
+          "cp": "U+F8638",
+          "score": 2.294
+        },
+        {
+          "cp": "U+F16A0",
+          "score": 2.3046
+        },
+        {
+          "cp": "U+F237B",
+          "score": 2.331
+        },
+        {
+          "cp": "U+F1FE4",
+          "score": 2.3327
+        },
+        {
+          "cp": "U+F8C19",
+          "score": 2.3425
+        },
+        {
+          "cp": "U+FCCA1",
+          "score": 2.3576
+        },
+        {
+          "cp": "U+F3DCA",
+          "score": 2.365
+        },
+        {
+          "cp": "U+F3E05",
+          "score": 2.3701
+        },
+        {
+          "cp": "U+FC669",
+          "score": 2.3741
+        },
+        {
+          "cp": "U+F011B",
+          "score": 2.3755
+        },
+        {
+          "cp": "U+F29B8",
+          "score": 2.38
+        },
+        {
+          "cp": "U+F1845",
+          "score": 2.3815
+        },
+        {
+          "cp": "U+F1447",
+          "score": 2.3855
+        }
+      ],
+      "reviewed_notes": {
+        "F0933": "regular Songti form, 共 over 其 (visual reading)",
+        "F5F74": "regular Songti form, 共 over a 甘-like lower part (visual reading)",
+        "F79ED": "regular Songti form, ⿱共寸: horizontal + hooked vertical + right dot, not 巾",
+        "F0AD4": "regular Songti form, 共 over a 巳-like lower part (visual reading)",
+        "F05B4": "regular Songti form, 共 over a 日-like lower part (visual reading)",
+        "F265B": "regular Songti form, 共 over 糸 (visual reading)",
+        "F71F5": "regular Songti form, 共 over a 革-like lower part (visual reading)"
+      }
+    }
+  },
+  "review": "figures/e717/full-sweep-candidates.png shows the leading 12 of each font; the planef leaders were re-rendered at 360-420 px and compared with 巾, 寸 and 帣 (scratch images, not archived).",
+  "conclusion": "No glyph of guji-plane0, guji-plane2 or guji-planef is ⿱共巾. Nearest by structure: 蛬 U+86EC (same top, 虫 below, 0.792), 𤱺 U+24C7A ⿱共田 (1.208), U+25187 ⿱共目 (1.281), 㭟 U+3B5F ⿱共朩 (1.934), U+2E20D ⿱共糸 (1.755). planef holds regular Songti forms of other 共-topped characters under vendor PUA codes (共 over 其/甘/寸/巳/日/糸/革) but none over 巾.",
+  "limitation": "Similarity ranking plus visual review of the leaders; it is not a proof that no other glyph in the fonts is the target, and the lower components of the planef forms are read from their outlines, not from a vendor IDS table."
+}

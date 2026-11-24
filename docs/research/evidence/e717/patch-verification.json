@@ -1,0 +1,120 @@
+{
+  "checked_at": "2026-11-24T15:03:45+08:00",
+  "operation": {
+    "version": 1,
+    "at": "2026-11-24T15:01:24+08:00",
+    "operation": "insert",
+    "results": [
+      {
+        "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+        "scheme": "compose",
+        "source": "tools/dataset/font-sources/e717-songti-v1.json",
+        "sha256_before": "8cfd7eb09e0a33884c48dc817bbd2b74e664391548359ea6ea14b97a0708a1db",
+        "sha256_after": "4c039d9d795bc6b97f04c220d19d1143d5921fc89dd401fbe68025ae80149a94",
+        "bytes_before": 17258144,
+        "bytes_after": 17258536,
+        "chamfer": 2.15,
+        "chamfer_gate": 2.4,
+        "cmap_before": 30720,
+        "cmap_after": 30721,
+        "other_glyphs_and_metrics_unchanged": true,
+        "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.8cfd7eb09e0a33884c48dc817bbd2b74e664391548359ea6ea14b97a0708a1db.ttf"
+      }
+    ],
+    "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1"
+  },
+  "final_font": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "4c039d9d795bc6b97f04c220d19d1143d5921fc89dd401fbe68025ae80149a94",
+    "bytes": 17258536,
+    "cmap": 30721,
+    "glyph_order": 30817,
+    "contains_E717": true,
+    "unmapped_count": 96,
+    "format14": false,
+    "gsub_features": [
+      "vert"
+    ]
+  },
+  "final_glyph": {
+    "name": "uniE717",
+    "contours": 3,
+    "points": 134,
+    "bbox": [
+      13,
+      -126,
+      998,
+      848
+    ],
+    "hmtx": [
+      1024,
+      13
+    ],
+    "vmtx": [
+      1024,
+      22
+    ],
+    "compiled_sha256": "b5362da6724cef6f026f14d5c6c1ac19d510fcf3d690fbb48910a3207cbd0351"
+  },
+  "preserved_glyphs": 30816,
+  "all_previous_glyphs_and_metrics_unchanged": true,
+  "other_fonts": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "contains_E717": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "contains_E717": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199",
+      "bytes": 46625740,
+      "cmap": 49410,
+      "glyph_order": 49413,
+      "contains_E717": false,
+      "unmapped_count": 3,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    }
+  ],
+  "complete_donor_contours": true,
+  "part_gap_units": {
+    "centre_vertical_to_horizontal": 9.7,
+    "minimum_anywhere": 9.7,
+    "donor_蛬_reference": 26.0,
+    "gate": [
+      2.0,
+      66.0
+    ]
+  },
+  "structure": "Top-bottom composition: the 共 stays strictly separated from the 巾 everywhere and the 巾's centre vertical sits at the long horizontal, within the tolerance around the clearance 蛬 itself keeps; no separation gate applies as in left-right cases.",
+  "rebuild_matches_production": true,
+  "corruption_rejected": [
+    "donor-hash-86EC",
+    "donor-hash-5E23",
+    "frozen-outline"
+  ],
+  "registry_shared_hashes_match": true,
+  "rollback": {
+    "git_head": "09111aac1f7b04230af45f5359a5c2c1401ca5a9",
+    "font_git_blob": "4bc9de3d7730a881ab7beab22fecb716df53a9e6"
+  }
+}

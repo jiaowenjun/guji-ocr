@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-11-24T15:15:03+08:00",
+  "app": "guji-preview-grid dev (vite, localhost:5173), page @602 (picker text: 第 291/302 页 · @602)",
+  "cache_stamp_first": "index.css stamp was bumped to …-e716-1-e717-1 BEFORE the browser gate. A hand-typing slip first dropped the e709-1 segment; it was caught by comparing the CSS stamp with the dry-run command character by character and corrected before the formal insert. The dev server on 5173 (the only listener there; a second server on 5180 was left alone) served 17,258,536 bytes, sha256 4c039d9d795bc6b97f04c220d19d1143d5921fc89dd401fbe68025ae80149a94, under the new URL before the probe.",
+  "tab_policy": "No controlled or user tabs existed beforehand. Verification ran in a newly opened agent-controlled tab which was closed afterwards; tab lists before and after were compared and both were empty.",
+  "cell": {
+    "selector": ".m-cell containing U+E717",
+    "count": 2,
+    "font_size_px": 15.226,
+    "cell_rects": [
+      [
+        549.59,
+        529.07,
+        19.03,
+        21.03
+      ],
+      [
+        549.59,
+        592.16,
+        19.03,
+        21.03
+      ]
+    ],
+    "css_font_stack_head": "GujiPlane0",
+    "total_cells_on_page": 263,
+    "context": [
+      "禮天官冪人掌<U+E717>冪註<U+E717>可",
+      "冪人掌<U+E717>冪註<U+E717>可以覆物"
+    ],
+    "two_character_form_in_page": 0,
+    "size_note": "The page lays out its cells at about 15 px in a 1280x720 viewport. The canvas probe below is the reliable rendering check; legibility at normal sizes is covered by figures/e717/small-text-context.png (16-48 px)."
+  },
+  "canvas_probe": {
+    "method": "page canvas, 100px font, single family (no fallback); ink = alpha>40 pixels in 128x128",
+    "E717": {
+      "ink": 2237,
+      "bbox": [
+        15,
+        9,
+        111,
+        104
+      ],
+      "verdict": "real glyph via GujiPlane0"
+    },
+    "E718_unmapped_control": {
+      "ink": 0,
+      "verdict": "blank; GujiPlane0's .notdef is empty"
+    },
+    "蛬_U+86EC_top_donor": {
+      "ink": 2493
+    },
+    "帣_U+5E23_bottom_donor": {
+      "ink": 2271
+    },
+    "㭟_U+3B5F_nearest_encoded": {
+      "ink": 2421
+    },
+    "𤱺_U+24C7A_plane2_lookalike": {
+      "ink": 2231
+    },
+    "missing_glyph_note": "E717 drawn with GujiPlane2 alone also gives ink (1660), but that is the missing-glyph box: GujiPlane2, serif/Songti SC, Arial Unicode MS, monospace and GujiLarge return one identical signature for E716, E717, E718 and E719 alike (the .notdef box of each family). No system font maps U+E717 specifically.",
+    "conclusion": "E717 renders real ink through GujiPlane0 while the unmapped E718 draws zero; both cells display the patched glyph itself, not a fallback or tofu."
+  },
+  "screenshot": "evidence/e717/browser-cell.png (70x70 clip around the first cell) and evidence/e717/browser-context.png (130x190 clip around both cells, overlaid on the page scan)"
+}

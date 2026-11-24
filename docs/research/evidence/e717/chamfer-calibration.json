@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-24T14:41:48+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching patcher; temporary diagnostic slots in memory only",
+  "input": "tools/dataset/font-sources/e717-scan-mask.png",
+  "input_sha256": "0cdb5aaa89555fcb84b551ad8848a239ce363a7a02a671a7a7cd2e0eb25ddd28",
+  "final_weak_regression_gate": 2.4,
+  "scores": {
+    "composition": 2.149500917912457,
+    "top-only": 5.997378318272411,
+    "bottom-only": 5.441658105681778,
+    "native-donor-positions-rejected": 3.049666261791472,
+    "蛬-same-top-wrong-bottom-虫": 2.8797804922829076,
+    "帣-same-bottom-wrong-top-龹": 3.226542326415033,
+    "恭-⿱共⺗": 2.7846205022483552,
+    "巷-⿱共巳": 3.342501907975265,
+    "拲-⿱共手": 3.6151628521835706,
+    "輂-⿱共車": 3.745559323782124,
+    "共-standalone": 5.922815367017383,
+    "巾-standalone": 5.041878781574724,
+    "headword-冪": 3.723817611569838
+  },
+  "glyph_sha256": "b5362da6724cef6f026f14d5c6c1ac19d510fcf3d690fbb48910a3207cbd0351",
+  "decision": "The composition (2.150) is the best of every control, which confirms both halves are present and placed like the woodblock; the nearest relatives are 恭 (2.785, the same 共 over ⺗) and 蛬 (2.880, the same 共 over 虫). Composing the donors at their native positions instead of the measured box scores 3.050, worse than 恭, which is why that layout was rejected. The woodblock strokes are bolder and its 冂 shorter than any affine of 帣's 巾 can be, so the residual is expected; identity rests on the user transcription, the woodblock stroke reading and the CHISE donor structures."
+}

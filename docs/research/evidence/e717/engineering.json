@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-24T15:16:18+08:00",
+  "environment": {
+    "macOS": "27.2.1",
+    "python": "3.9.6",
+    "fontTools": "4.60.2",
+    "Pillow": "11.3.0",
+    "numpy": "1.26.2",
+    "scipy": "1.13.1"
+  },
+  "commands": [
+    "python3 tools/dataset/guji_gong_jin_components.py  (frozen recipe rebuild: PASS, digest b5362da6...)",
+    "python3 tools/dataset/verify_e717.py  (structure + glyph + part-spacing + annotation verification: PASS; corruption rejected for donor-hash-86EC, donor-hash-5E23, frozen-outline)",
+    "python3 tools/dataset/guji_font_shape_search.py  (font-search.json: 29,009 / 61,120 / 42,520 glyphs ranked against the crop)",
+    "full sweep of the three small fonts against the composed glyph (full-sweep.json)",
+    "npm test  (28 files, 1656 tests passed)",
+    "npm run build  (passed; pre-existing large-chunk warning retained)",
+    "dist/fonts vs public/fonts: plane0/plane2/planef/large all sha256-equal",
+    "git diff --check on the tracked files of this change: clean"
+  ],
+  "registry_json_valid": true,
+  "note": "Tests ran on the current workspace, which carries parallel uncommitted work (the ring-highlight application code, scan-grid tools and several page drafts with the manifest); not a clean-tree result. None of those files are imported by the E717 verification scripts."
+}

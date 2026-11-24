@@ -1,0 +1,674 @@
+{
+  "captured_at": "2026-11-24T14:58:50+08:00",
+  "page": 602,
+  "headword": "冪",
+  "headword_codepoint": "U+51AA",
+  "context": "【周禮·天官】冪人掌共巾冪。\n【註】共巾可以覆\n\n物。",
+  "target_ids": "⿱共巾",
+  "unicode_status": "independent-codepoint-not-confirmed",
+  "unihan_identity": {
+    "station_char_共_U+5171": {
+      "Unihan_IRGSources.txt": [
+        "U+5171\tkIICore\tAGTJHKMP",
+        "U+5171\tkIRG_GSource\tG0-3932",
+        "U+5171\tkIRG_HSource\tHB1-A640",
+        "U+5171\tkIRG_JSource\tJ0-3626",
+        "U+5171\tkIRG_KPSource\tKP0-D0B8",
+        "U+5171\tkIRG_KSource\tK0-4D6C",
+        "U+5171\tkIRG_TSource\tT1-4741",
+        "U+5171\tkIRG_VSource\tV1-4C4B",
+        "U+5171\tkRSUnicode\t12.4",
+        "U+5171\tkTotalStrokes\t6"
+      ],
+      "Unihan_RadicalStrokeCounts.txt": [
+        "U+5171\tkRSAdobe_Japan1_6\tC+1694+12.2.4"
+      ],
+      "Unihan_Readings.txt": [
+        "U+5171\tkCantonese\tgung6",
+        "U+5171\tkDefinition\ttogether with, all, total; to share",
+        "U+5171\tkFanqie\t九容 渠用",
+        "U+5171\tkHangul\t공:0E",
+        "U+5171\tkHanyuPinlu\tgòng(1298)",
+        "U+5171\tkHanyuPinyin\t10243.020:gòng,gōng,gǒng,hóng",
+        "U+5171\tkJapanese\tキョウ コウ ク グ とも ともに ともにする ども",
+        "U+5171\tkJapaneseKun\tTOMO TOMONI DOMO",
+        "U+5171\tkJapaneseOn\tKYOU",
+        "U+5171\tkKorean\tKONG",
+        "U+5171\tkMandarin\tgòng",
+        "U+5171\tkSMSZD2003Readings\tgòng粵gung6",
+        "U+5171\tkTGHZ2013\t114.170:gòng",
+        "U+5171\tkTang\t*ghiòng ghiòng",
+        "U+5171\tkVietnamese\tcộng",
+        "U+5171\tkXHC1983\t0388.020:gòng"
+      ]
+    },
+    "station_char_巾_U+5DFE": {
+      "Unihan_IRGSources.txt": [
+        "U+5DFE\tkIICore\tAGTJHKMP",
+        "U+5DFE\tkIRG_GSource\tG0-3D6D",
+        "U+5DFE\tkIRG_HSource\tHB1-A479",
+        "U+5DFE\tkIRG_JSource\tJ0-3652",
+        "U+5DFE\tkIRG_KPSource\tKP0-CED5",
+        "U+5DFE\tkIRG_KSource\tK0-4B6E",
+        "U+5DFE\tkIRG_TSource\tT1-445A",
+        "U+5DFE\tkIRG_VSource\tV1-5364",
+        "U+5DFE\tkRSUnicode\t50.0",
+        "U+5DFE\tkTotalStrokes\t3"
+      ],
+      "Unihan_RadicalStrokeCounts.txt": [
+        "U+5DFE\tkRSAdobe_Japan1_6\tC+1738+50.3.0"
+      ],
+      "Unihan_Readings.txt": [
+        "U+5DFE\tkCantonese\tgan1",
+        "U+5DFE\tkDefinition\tkerchief; towel; turban; Kangxi radical 50",
+        "U+5DFE\tkFanqie\t居銀",
+        "U+5DFE\tkHangul\t건:0N",
+        "U+5DFE\tkHanyuPinlu\tjīn(86)",
+        "U+5DFE\tkHanyuPinyin\t10727.170:jīn",
+        "U+5DFE\tkJapanese\tキン コン はば おおい きれ ちきり",
+        "U+5DFE\tkJapaneseKun\tFUKIN OOI HABA",
+        "U+5DFE\tkJapaneseOn\tKIN",
+        "U+5DFE\tkKorean\tKEN",
+        "U+5DFE\tkMandarin\tjīn",
+        "U+5DFE\tkSMSZD2003Readings\tjīn粵gan1",
+        "U+5DFE\tkTGHZ2013\t175.110:jīn",
+        "U+5DFE\tkTang\t*gin",
+        "U+5DFE\tkVietnamese\tcân",
+        "U+5DFE\tkXHC1983\t0585.040:jīn"
+      ]
+    }
+  },
+  "transcription_divergence": {
+    "station_and_draft": "共巾 — two real characters 共 U+5171 巾 U+5DFE, no brackets",
+    "woodblock": "One glyph cell, 共 over 巾, in the text (冪人掌⿱共巾冪) and again in the commentary (⿱共巾可以覆物)",
+    "corroboration": [
+      "The user supplied the woodblock crop of a single glyph and named the IDS ⿱共巾.",
+      "Raw page 0602: the crop matches the text occurrence at rows 1199-1247, x 493-546 (128-grid chamfer 0.225) and not the commentary one at rows 1381-1428 (2.761); both are single cells between 掌/冪 and 註/可.",
+      "CHISE 蛬 U+86EC = ⿱共虫 and 帣 U+5E23 = ⿱龹巾, so 蛬's top half is the 共 and 帣's bottom half the 巾 the user named as donors."
+    ],
+    "limitation": "The two woodblock occurrences differ slightly in layout (the text one has the narrower 龷); the crop is the text one and is the only scan evidence used for scoring."
+  },
+  "distinction": "No encoded character has IDS ⿱共巾 in the local CHISE snapshot (Basic + Ext-B). ⿱共X entries pair 共 with another component: 𢀼 ⿱共巴, 𢁀 ⿱共包, 𢙄 ⿱共心, 巷 ⿱共巳, 恭 ⿱共⺗, 拲 ⿱共手, 蛬 ⿱共虫, 輂 ⿱共車, 㭟 ⿱共朩, 㳟 ⿱共氺, 𤱺 ⿱共田, U+25187 ⿱共目, U+2E20D ⿱共糸. The only IDS with both 共 and 巾 is the left-right 𢂔 U+22094 ⿰巾共.",
+  "near_neighbor": {
+    "char": "㭟",
+    "cp": "U+3B5F",
+    "ids": "⿱共朩",
+    "why_not_target": "木/朩 below instead of 巾",
+    "patcher_metric_score": 2.468,
+    "composition_score": 2.15
+  },
+  "lookalikes": [
+    {
+      "char": "𢎵",
+      "cp": "U+223B5",
+      "font": "guji-plane2.ttf",
+      "ids": "⿻弗丨",
+      "why_not_target": "弗 plus a vertical; no 八 strokes",
+      "patcher_metric_score": 2.639
+    },
+    {
+      "char": "𤱺",
+      "cp": "U+24C7A",
+      "font": "guji-plane2.ttf",
+      "ids": "⿱共田",
+      "why_not_target": "田 below instead of 巾",
+      "sweep_distance": 1.208
+    }
+  ],
+  "site_record": [
+    {
+      "codepoint": "U+51AA",
+      "unicode": "U+51AA",
+      "sword": "冪",
+      "pua_other": [],
+      "two_character_form": [
+        {
+          "paragraph": 2,
+          "context": "·天官】冪人掌共巾冪。",
+          "context_codepoints": [
+            "U+00B7",
+            "U+5929",
+            "U+5B98",
+            "U+3011",
+            "U+51AA",
+            "U+4EBA",
+            "U+638C",
+            "U+5171",
+            "U+5DFE",
+            "U+51AA",
+            "U+3002"
+          ]
+        },
+        {
+          "paragraph": 3,
+          "context": "【註】共巾可以覆物。",
+          "context_codepoints": [
+            "U+3010",
+            "U+8A3B",
+            "U+3011",
+            "U+5171",
+            "U+5DFE",
+            "U+53EF",
+            "U+4EE5",
+            "U+8986",
+            "U+7269",
+            "U+3002"
+          ]
+        }
+      ]
+    },
+    {
+      "codepoint": "U+5E42",
+      "unicode": "U+5E42",
+      "sword": "幂",
+      "pua_other": [],
+      "two_character_form": [
+        {
+          "paragraph": 0,
+          "context": "。〔又〕幂人掌共巾幂。祭祀以",
+          "context_codepoints": [
+            "U+3002",
+            "U+3014",
+            "U+53C8",
+            "U+3015",
+            "U+5E42",
+            "U+4EBA",
+            "U+638C",
+            "U+5171",
+            "U+5DFE",
+            "U+5E42",
+            "U+3002",
+            "U+796D",
+            "U+7940",
+            "U+4EE5"
+          ]
+        },
+        {
+          "paragraph": 2,
+          "context": "·天官】冪人掌共巾冪。",
+          "context_codepoints": [
+            "U+00B7",
+            "U+5929",
+            "U+5B98",
+            "U+3011",
+            "U+51AA",
+            "U+4EBA",
+            "U+638C",
+            "U+5171",
+            "U+5DFE",
+            "U+51AA",
+            "U+3002"
+          ]
+        },
+        {
+          "paragraph": 3,
+          "context": "【註】共巾可以覆物。",
+          "context_codepoints": [
+            "U+3010",
+            "U+8A3B",
+            "U+3011",
+            "U+5171",
+            "U+5DFE",
+            "U+53EF",
+            "U+4EE5",
+            "U+8986",
+            "U+7269",
+            "U+3002"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "page_path": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0602.jpg",
+    "page_sha256": "efd51b01047ac1f22ea6d3f26d798e35fcdb6d2e8432afa4a4d48051fe7734ed",
+    "screenshot": "tools/dataset/font-sources/e717-scan-original.png",
+    "screenshot_sha256": "21098be7e5669d1cd2f5aff7324e0f0e98d8fa53bc61e8424ec5d8470b5271b5",
+    "screenshot_note": "User-provided site-zoom crop (crisp) of the text occurrence; archived per the E708/E710-E716 precedent.",
+    "mask": "tools/dataset/font-sources/e717-scan-mask.png",
+    "mask_sha256": "0cdb5aaa89555fcb84b551ad8848a239ce363a7a02a671a7a7cd2e0eb25ddd28",
+    "mask_method": "grayscale < 128, discard connected ink components smaller than 8 pixels"
+  },
+  "fonts_before": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "8cfd7eb09e0a33884c48dc817bbd2b74e664391548359ea6ea14b97a0708a1db",
+      "bytes": 17258144,
+      "cmap": 30720,
+      "glyph_order": 30816,
+      "contains_E717": false,
+      "unmapped_count": 96,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "contains_E717": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "contains_E717": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199",
+      "bytes": 46625740,
+      "cmap": 49410,
+      "glyph_order": 49413,
+      "contains_E717": false,
+      "unmapped_count": 3,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    }
+  ],
+  "ids_search": {
+    "queries": [
+      "⿱共巾"
+    ],
+    "sources": [
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Basic.txt",
+        "sha256": "2ee31dafadcc7985ae7b29d854bceb906ef587a4feeb4ea3ec1469c7d69428bf",
+        "entries": 20992,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U+5DF7\t巷\t⿱共巳",
+          "U+606D\t恭\t⿱共⺗",
+          "U+62F2\t拲\t⿱共手",
+          "U+86EC\t蛬\t⿱共虫",
+          "U+8F02\t輂\t⿱共車"
+        ],
+        "donor_entries": [
+          "U+5E23\t帣\t⿱龹巾",
+          "U+86EC\t蛬\t⿱共虫"
+        ]
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Compat-Supplement.txt",
+        "sha256": "c1d265a791a24a8b4d7d963cb7cf31a6a3b1b234b630477d3f27798c9ccab930",
+        "entries": 542,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U-0002F908\t港\t⿰氵⿱共己"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Compat.txt",
+        "sha256": "7683730c8213ecb3a2b3e85daa6b7b913c43b44a81a9af7900671bca4d091391",
+        "entries": 355,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-A.txt",
+        "sha256": "d58c5b21054d1ba07fd2621f0892b36c088009d7890b136f42f8c5a5af21f495",
+        "entries": 6604,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U+37DF\t㟟\t⿱山⿱共㔾",
+          "U+3CDF\t㳟\t⿱共氺",
+          "U+48BD\t䢽\t⿱共邑"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-1.txt",
+        "sha256": "3e847635a97e618e447ec25d143c3827640ab9e30e7ff6b58f078009fef113a1",
+        "entries": 8192,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U-000203DB\t𠏛\t⿰亻⿸广⿱共方",
+          "U-00020AA4\t𠪤\t⿸厂⿱共圭",
+          "U-00020AB5\t𠪵\t⿸厂⿱共重",
+          "U-00020B82\t𠮂\t⿰⿱共内友",
+          "U-000213CF\t𡏏\t⿰土⿱共水"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-2.txt",
+        "sha256": "551150fa2bd8886c17b5af40ad1d7876026d477349e7d636b0fbfc7306d26b81",
+        "entries": 8192,
+        "target_matches": [],
+        "ids_with_共_and_巾": [
+          "U-00022094\t𢂔\t⿰巾共"
+        ],
+        "ids_on_top_共": [
+          "U-0002203C\t𢀼\t⿱共巴",
+          "U-00022040\t𢁀\t⿱共包",
+          "U-00022644\t𢙄\t⿱共心",
+          "U-0002384B\t𣡋\t⿰木⿱共爾",
+          "U-00023E99\t𣺙\t⿰氵⿱共?"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-3.txt",
+        "sha256": "33a51a09a18d06fb666e72f13d3854c41a1d06207f0f0c4ac43f3687a0bea6fb",
+        "entries": 8192,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U-00024208\t𤈈\t⿱共火",
+          "U-00024C7A\t𤱺\t⿱共田",
+          "U-00024C85\t𤲅\t⿱共电",
+          "U-00025187\t𥆇\t⿱共目",
+          "U-0002523B\t𥈻\t⿰目⿱共土",
+          "U-00025F09\t𥼉\t⿰米⿱共冉"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-4.txt",
+        "sha256": "f68fac9ed5f86953b574eacae17be49c57f270caa4a590339ba4d3f668f6596b",
+        "entries": 8192,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U-000266B4\t𦚴\t⿱共⺼",
+          "U-00026E55\t𦹕\t⿱艹⿱共&CDP-8BE8;",
+          "U-00027829\t𧠩\t⿱共見"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-5.txt",
+        "sha256": "21cf28e9e4aeb3d98e8c7739899270b13a6d080a2f65f0d4287710d71e72901a",
+        "entries": 8192,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U-0002892C\t𨤬\t⿱共里",
+          "U-000290FD\t𩃽\t⿸广⿱共雨",
+          "U-0002923F\t𩈿\t⿰面⿱共电",
+          "U-00029F2E\t𩼮\t⿰⿱共魚⿱又有"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-6.txt",
+        "sha256": "a732d18a27f418cb4610b7a1e1674487485111734cbd131220caa1baf23b630a",
+        "entries": 1760,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-C.txt",
+        "sha256": "74dcff528d54508225e587384f132cac508b97a866969ebbeea848a030910225",
+        "entries": 4160,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-D.txt",
+        "sha256": "c300f9ace1ffd9526fe3c17a12c94b3823e1a97cd507bd4b85b784bf269a3234",
+        "entries": 223,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U-0002B799\t𫞙\t⿰氵⿱共⿸サ丶"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-E.txt",
+        "sha256": "aab22be5a0ba07d3830f37f344b08950c566286171539c08ce6d0d0a5f3a635b",
+        "entries": 5774,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U+2C218\t𬈘\t⿰氵⿱共水"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-F.txt",
+        "sha256": "dfede4731416ad43a084d0ecdc86562607e9057735e9ac43114870fa5dbf9f5e",
+        "entries": 7473,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U+2DC44\t𭱄\t⿰氵⿱共廾",
+          "U+2E1A2\t𮆢\t⿱竹⿰扌⿱共𡗗",
+          "U+2E20D\t𮈍\t⿱共糸"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-G.txt",
+        "sha256": "1f8f8cc7d911ccf86c196ce4de43d7e4ca03689ee83d4e3e380120eac336c64d",
+        "entries": 4939,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U+301A8\t𰆨\t⿸厂⿱共⿻王丷",
+          "U+30608\t𰘈\t⿰木⿱共车",
+          "U+30696\t𰚖\t⿱共毛",
+          "U+307D1\t𰟑\t⿱共⿹⿺㇉三灬",
+          "U+30DCB\t𰷋\t⿰貝⿱共开",
+          "U+30E1D\t𰸝\t⿰𧾷⿱共亐",
+          "U+30E85\t𰺅\t⿱共车"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-H.txt",
+        "sha256": "e239d31373777a953c755ba99ae7a502a33823bddd0fc9af4e61e3cd8f209e0c",
+        "entries": 4192,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U+313F7\t𱏷\t⿱共⿰共共",
+          "U+31C1E\t𱰞\t⿱共用"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-I.txt",
+        "sha256": "a84694c801290033b7e3f79303c71fcdcae595afc3a47481496dc051832369d0",
+        "entries": 622,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-J.txt",
+        "sha256": "0910def2870d1e4cb38c4064f060de5efc48bb73fee6d5f7447657fa121fa260",
+        "entries": 4298,
+        "target_matches": [],
+        "ids_with_共_and_巾": [],
+        "ids_on_top_共": [
+          "U+329A5\t𲦥\t⿰木⿱共未"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/babelstone-ids.txt",
+        "sha256": "cc2a0a97e6a51ed6ebe59870ef2af66e83f3c3c27387d79b4441bb2d791d78b1",
+        "entries": 97680,
+        "target_matches": [],
+        "ids_with_共_and_巾": [
+          "U+22094\t𢂔\t^⿰巾共$(GT)"
+        ],
+        "ids_on_top_共": [
+          "U+5DF7\t巷\t^⿱共巳$(GHTKP)\t^⿱共己$(J)",
+          "U+606D\t恭\t^⿱共⺗$(GHTJKPV)",
+          "U+62F2\t拲\t^⿱共手$(GHTJKP)",
+          "U+86EC\t蛬\t^⿱共虫$(GHTJKP)",
+          "U+8F02\t輂\t^⿱共車$(GHTJKP)",
+          "U+3B5F\t㭟\t^⿱共木$(GTKP)",
+          "U+3CDF\t㳟\t^⿱共水$(T)\t^⿱共氺$(JP)",
+          "U+48BD\t䢽\t^⿱共邑$(GTK)",
+          "U+203DB\t𠏛\t^⿰亻⿸广⿱共方$(G)",
+          "U+20AA4\t𠪤\t^⿸厂⿱共圭$(GT)",
+          "U+20B82\t𠮂\t^⿰⿱共内友$(T)\t^⿰⿱共內友$(Z)",
+          "U+212CD\t𡋍\t^⿱共土$(T)",
+          "U+2203C\t𢀼\t^⿱共巴$(G)",
+          "U+22040\t𢁀\t^⿱共包$(GT)",
+          "U+222CD\t𢋍\t^⿸广⿱共貝$(T)",
+          "U+22644\t𢙄\t^⿱共心$(GTP)",
+          "U+232B4\t𣊴\t^⿱日⿱共𠦂$(GT)",
+          "U+2384B\t𣡋\t^⿰木⿱共爾$(G)",
+          "U+23E99\t𣺙\t^⿰氵⿱共⿻冂丄$(T)",
+          "U+24208\t𤈈\t^⿱共火$(T)",
+          "U+24209\t𤈉\t^⿱共灬$(T)",
+          "U+24C7A\t𤱺\t^⿱共田$(G)",
+          "U+24C85\t𤲅\t^⿱共电$(T)",
+          "U+25187\t𥆇\t^⿱共目$(GT)",
+          "U+25F09\t𥼉\t^⿰米⿱共冉$(GT)",
+          "U+266B4\t𦚴\t^⿱共⺼$(T)",
+          "U+27829\t𧠩\t^⿱共見$(GT)",
+          "U+2892C\t𨤬\t^⿱共⿻里一$(T)",
+          "U+29042\t𩁂\t^⿱共𨾴$(GT)",
+          "U+290FD\t𩃽\t^⿸广⿱共雨$(GT)",
+          "U+29F2E\t𩼮\t^⿰⿱共魚⿱又有$(GT)",
+          "U+2B799\t𫞙\t^⿰氵⿱共⿸卄丶$(J)",
+          "U+2DC44\t𭱄\t^⿰氵⿱共廾$(J)",
+          "U+2E1A2\t𮆢\t^⿱𥫗⿰扌⿱共⿻三人$(K)",
+          "U+2E20D\t𮈍\t^⿱共糸$(S)",
+          "U+301A8\t𰆨\t^⿸厂⿱共⿻王丷$(G)",
+          "U+30696\t𰚖\t^⿱共毛$(S)",
+          "U+307D1\t𰟑\t^⿱共⿹⿺㇉三灬$(S)",
+          "U+30DCB\t𰷋\t^⿰貝⿱共开$(G)",
+          "U+30E1D\t𰸝\t^⿰𧾷⿱共亐$(G)\t^⿰𧾷⿱共亏$(Z)",
+          "U+30E85\t𰺅\t^⿱共车$(B)",
+          "U+313F7\t𱏷\t^⿱共⿰共共$(G)",
+          "U+31C1E\t𱰞\t^⿱共⿻⺝丨$(K)\t^〾⿱共用$(X)"
+        ],
+        "donor_entries": [
+          "U+5E23\t帣\t^⿱龹巾$(GHT)\t^⿱𠔉巾$(KP)",
+          "U+86EC\t蛬\t^⿱共虫$(GHTJKP)"
+        ]
+      },
+      {
+        "path": "var/font-audit/0367/cjkvi-ids.txt",
+        "sha256": "bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6",
+        "entries": 88937,
+        "target_matches": [],
+        "ids_with_共_and_巾": [
+          "U+22094\t𢂔\t⿰巾共"
+        ],
+        "ids_on_top_共": [
+          "U+5DF7\t巷\t⿱共巳[GTK]\t⿱共己[J]",
+          "U+606D\t恭\t⿱共㣺",
+          "U+62F2\t拲\t⿱共手",
+          "U+86EC\t蛬\t⿱共虫",
+          "U+8F02\t輂\t⿱共車",
+          "U+3B5F\t㭟\t⿱共朩[T]\t⿱共木[K]",
+          "U+3CDF\t㳟\t⿱共氺",
+          "U+48BD\t䢽\t⿱共邑",
+          "U+203DB\t𠏛\t⿰亻⿸广⿱共方",
+          "U+20AA4\t𠪤\t⿸厂⿱共圭",
+          "U+20AB5\t𠪵\t⿸厂⿱共重",
+          "U+20B82\t𠮂\t⿰⿱共内友",
+          "U+213CF\t𡏏\t⿰土⿱共水\t⿰土㳟[X]",
+          "U+2203C\t𢀼\t⿱共巴",
+          "U+22040\t𢁀\t⿱共包",
+          "U+222CD\t𢋍\t⿸广⿱共貝",
+          "U+22644\t𢙄\t⿱共心",
+          "U+2384B\t𣡋\t⿰木⿱共爾",
+          "U+23E99\t𣺙\t⿰氵⿱共⿻丄冂",
+          "U+24208\t𤈈\t⿱共火",
+          "U+24209\t𤈉\t⿱共灬",
+          "U+24C7A\t𤱺\t⿱共田",
+          "U+24C85\t𤲅\t⿱共电",
+          "U+25187\t𥆇\t⿱共目",
+          "U+25F09\t𥼉\t⿰米⿱共冉",
+          "U+266B4\t𦚴\t⿱共月",
+          "U+27829\t𧠩\t⿱共見",
+          "U+2892C\t𨤬\t⿱共里",
+          "U+29042\t𩁂\t⿱共𨾴",
+          "U+290FD\t𩃽\t⿸广⿱共雨",
+          "U+29F2E\t𩼮\t⿰⿱共魚⿱又有",
+          "U+2B799\t𫞙\t⿰氵⿱共⿸卄丶",
+          "U+2C218\t𬈘\t⿰氵⿱共水\t⿰氵㳟[X]",
+          "U+2DC44\t𭱄\t⿰氵⿱共廾",
+          "U+2E1A2\t𮆢\t⿱竹⿰扌⿱共𡗗",
+          "U+2E20D\t𮈍\t⿱共糸",
+          "U+2F908\t港\t⿰氵⿱共己"
+        ],
+        "donor_entries": [
+          "U+5E23\t帣\t⿱龹巾[GT]\t⿱𠔉巾[K]",
+          "U+86EC\t蛬\t⿱共虫"
+        ]
+      }
+    ]
+  },
+  "shape_search": {
+    "counts": {
+      "guji-plane0.ttf": 29009,
+      "guji-plane2.ttf": 61120,
+      "guji-planef.ttf": 42520
+    },
+    "reviewed": "Top 16 of each small font via figures/e717/font-candidates.png and the top 100 rescoped with the patcher metric via figures/e717/font-candidates-rescored.png.",
+    "result": "No matching target found",
+    "limitation": "Candidate ranking plus finite visual review; not manual examination of every glyph or proof of global Unicode absence."
+  },
+  "full_sweep": {
+    "swept": {
+      "guji-plane0.ttf": 29009,
+      "guji-plane2.ttf": 61120,
+      "guji-planef.ttf": 42520
+    },
+    "reviewed": "figures/e717/full-sweep-candidates.png (leading 12 of each font); planef leaders re-rendered at 360-420 px against 巾, 寸 and 帣.",
+    "result": "No glyph of guji-plane0, guji-plane2 or guji-planef is ⿱共巾. Nearest by structure: 蛬 U+86EC (same top, 虫 below, 0.792), 𤱺 U+24C7A ⿱共田 (1.208), U+25187 ⿱共目 (1.281), 㭟 U+3B5F ⿱共朩 (1.934), U+2E20D ⿱共糸 (1.755). planef holds regular Songti forms of other 共-topped characters under vendor PUA codes (共 over 其/甘/寸/巳/日/糸/革) but none over 巾.",
+    "limitation": "Similarity ranking plus visual review of the leaders; it is not a proof that no other glyph in the fonts is the target, and the lower components of the planef forms are read from their outlines, not from a vendor IDS table.",
+    "evidence": "docs/research/evidence/e717/full-sweep.json"
+  },
+  "irg_lookup": {
+    "database": "IRG WS2024",
+    "page_version": "WS2024v5.0",
+    "queries": [
+      "⿱共巾",
+      "共巾",
+      "⿱龹巾"
+    ],
+    "result": "Record Not Found for all three queries; control ⿱丷丁 returns 00035",
+    "evidence": "docs/research/evidence/e717/irg-lookup.json"
+  },
+  "calibration": "chamfer-calibration.json: composition 2.150 is the best of every control; nearest are 恭 2.785, 蛬 2.880, the donors composed at their native positions 3.050, 帣 with the wrong top 3.227, 巷 3.343, headword 冪 3.724, standalone 巾 5.042, bottom-only 5.442, standalone 共 5.923, top-only 5.997; gate 2.4.",
+  "allocation": {
+    "cp": "E717",
+    "note": "E701, E704-E716 occupied; E702/E703 reserved historical slots; E717 absent from all four cmap tables."
+  },
+  "annotation_before": {
+    "path": "kangxi-gold/annotations/0602.gj",
+    "sha256": "cf7c408f8d02bdc2e6d98c6554776948f5247d59690a10fbea15dcea705636a9",
+    "tracked": false,
+    "target_occurrences": 2
+  },
+  "rollback": {
+    "git_head": "09111aac1f7b04230af45f5359a5c2c1401ca5a9",
+    "font_git_blob": "4bc9de3d7730a881ab7beab22fecb716df53a9e6"
+  }
+}
