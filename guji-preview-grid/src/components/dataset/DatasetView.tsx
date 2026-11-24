@@ -297,7 +297,7 @@ export function DatasetView({
       codepoints > 0 ? `<U+xxxx>→字符 ${codepoints} 处` : "",
       spaces > 0 ? `占位空格→* ${spaces} 处` : "",
       circles > 0 ? `◎→〇 ${circles} 处` : "",
-      dots > 0 ? `•→· ${dots} 处` : "",
+      dots > 0 ? `•・→· ${dots} 处` : "",
       "流式＋均式排版、括号归一、字头独占一行",
     ]
       .filter(Boolean)

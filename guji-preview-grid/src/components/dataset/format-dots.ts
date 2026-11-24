@@ -8,7 +8,7 @@ export function formatDots(text: string): { text: string; count: number } {
       const ci = line.indexOf("//");
       const head = ci >= 0 ? line.slice(0, ci) : line;
       const tail = ci >= 0 ? line.slice(ci) : "";
-      const next = head.replace(/•/g, () => {
+      const next = head.replace(/[•・]/g, () => {
         count += 1;
         return "·";
       });

@@ -100,6 +100,13 @@ describe("formatDocument preserves type-size scopes", () => {
     expect(r).toEqual({ text: "@2\n\n甲*乙〇\n丙*丁·戊\n", spaces: 2, circles: 1, dots: 1, codepoints: 0 });
     expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, circles: 0, dots: 0, codepoints: 0 });
   });
+  it("converts the site's ・ interval dot to · like • (page 588 唐書・李石傳), comments untouched", () => {
+    // 正文小字照常均式折行（9 字折 5+4），整行注释前留空行；注释区内的 ・ 不转写
+    const r = formatDocument("@588\n\n《唐書・李石傳》晉\n君臣 // 注・釋\n// ・整行注\n");
+    expect(r.text).toBe("@588\n\n《唐書·李石\n傳》晉君臣 // 注・釋\n\n// ・整行注\n");
+    expect(r.dots).toBe(1);
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, circles: 0, dots: 0, codepoints: 0 });
+  });
   it("converts <U+xxxx> notation to the actual character (page 504 E708)", () => {
     const e708 = String.fromCodePoint(0xe708);
     // 3 格小字（。随末格）按均式折 2+1：本作｜E708。两列，与「甲乙丙。」同形
@@ -128,7 +135,7 @@ describe("formatDocument 全语料不变量：字符流/大字/overlay/带数不
     ...files.map((f) => [f, readFileSync(`${dir}/${f}`, "utf-8")] as [string, string]),
   ];
 
-  // 字符流按 profile 清洗口径比对：•→· 在渲染/评测口径下剔除；◎〇同归○。
+  // 字符流按 profile 清洗口径比对：•・→· 在渲染/评测口径下剔除；◎〇同归○。
   const charStream = (doc: IRDocument) =>
     doc.pages
       .flatMap((p) => p.bands.flatMap((b) => b.lines.flatMap((l) => l.elements.map((e) => e.text))))
@@ -136,7 +143,7 @@ describe("formatDocument 全语料不变量：字符流/大字/overlay/带数不
       .replace(/\s/g, "")
       .split("")
       .map((ch) => (ch === "◎" || ch === "〇" ? "○" : ch))
-      .filter((ch) => !"。，·•\":：、《》".includes(ch))
+      .filter((ch) => !"。，·•・\":：、《》".includes(ch))
       .join("");
   const largeSeq = (doc: IRDocument) =>
     JSON.stringify(

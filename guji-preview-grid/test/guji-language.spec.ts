@@ -47,6 +47,10 @@ describe("line-scoped large highlighting", () => {
     expect(nextGujiToken("補】古文", 0, true)).toMatchObject({ next: 2, tok: "link", inBookAfter: false });
     expect(segments("史記儒】續")).toEqual([["史記儒】", "link"], ["續", "plain"]]);
   });
+  it("colors • and ・ interval dots as punctuation outside book titles, like ·", () => {
+    for (const dot of ["·", "•", "・"])
+      expect(segments(`甲${dot}乙`)).toEqual([["甲", "plain"], [dot, "comment"], ["乙", "plain"]]);
+  });
   it("book style does not cancel large type after the closing bracket", () => {
     expect(segments("#甲【書】乙")).toEqual([["#甲", "strong"], ["【書】", "link"], ["乙", "strong"]]);
   });

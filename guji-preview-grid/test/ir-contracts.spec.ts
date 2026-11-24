@@ -16,7 +16,7 @@ import { visibleLayout } from "./helpers/visible-layout";
 import { getPageFrame } from "../src/ir/page-frame";
 import { nextGujiToken } from "../src/components/editor/guji-language";
 import { MatrixPages } from "../src/components/matrix/MatrixPages";
-import type { IRBookOverlay } from "../src/ir/types";
+import type { IRBookOverlay, IRDocument } from "../src/ir/types";
 import migrationBaseline from "./fixtures/gj2-migration-baseline.json";
 const root = new URL("../../", import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -59,6 +59,16 @@ describe("document profile and provenance", () => {
     const dot = parseKangxiDocument("@454\n\n【爾雅·釋詁】公侯，君也。\n");
     expect(visibleLayout(bullet)).toEqual(visibleLayout(dot));
     expect(visibleLayout(bullet).pages[0].bands.flatMap((b) => b.cells.map((c) => c.text))).not.toContain("•");
+  });
+  it("ignores the site's ・ interval-dot spelling exactly like · (page 588 唐書・李石傳)", () => {
+    const source = "@588\n\n《唐書・李石傳》晉\n君臣以夷\n曠致顛。\n";
+    const katakana = parseKangxiDocument(source);
+    const dot = parseKangxiDocument(source.replace("・", "·"));
+    expect(visibleLayout(katakana)).toEqual(visibleLayout(dot));
+    expect(visibleLayout(katakana).pages[0].bands.flatMap((b) => b.cells.map((c) => c.text))).not.toContain("・");
+    // 组件输出（字格 DOM）与标准写法逐字节相同：・ 不占格
+    const markup = (doc: IRDocument) => renderToStaticMarkup(createElement(MatrixPages, { pages: layout3(doc), overlays: doc.overlays }));
+    expect(markup(katakana)).toBe(markup(dot));
   });
 });
 

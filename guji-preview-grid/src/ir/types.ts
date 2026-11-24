@@ -31,6 +31,7 @@ export const GUJI_PROFILE: IRProfile = {
     ["◎", "○"],
     ["〇", "○"],
     ["•", "·"],
+    ["・", "·"],
   ],
 };
 
