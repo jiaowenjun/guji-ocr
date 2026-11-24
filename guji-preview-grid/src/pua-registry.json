@@ -1086,6 +1086,11 @@
           "char": "丅",
           "cp": "4E05",
           "relation": "站方误写所用字（无钩）；形近排除记录，不得代替目标"
+        },
+        {
+          "char": "U+F1965（plane15 私用码）",
+          "cp": "F1965",
+          "relation": "plane15 字体（guji-planef.ttf）里的同形字，厂商私用码；仅作参考记录，不得代替 E716 写入正文"
         }
       ],
       "report": "docs/research/2026-11-24-U+E716丷丁补录报告.md",
@@ -1150,7 +1155,17 @@
         "retrieved": "2026-11-24",
         "evidence": "docs/research/evidence/e716/irg-record.json",
         "migration": "docs/research/2026-11-24-U+E716丷丁补录报告.md §5.3"
-      }
+      },
+      "vendor_pua_lookalikes": [
+        {
+          "font": "guji-preview-grid/public/fonts/guji-planef.ttf",
+          "cp": "F1965",
+          "ids": "⿱丷丁",
+          "note": "中华书局宋体 15 平面的厂商私用码；字形与 E716 同构（丷＋横＋带钩竖），对 @582 原刻截图的扫描距离 1.780（E716 为 2.046）。仅作参考记录，正文不使用该码；E716 按用户指示保持不变（2026-11-24）。",
+          "evidence": "docs/research/evidence/e716/planef-f1965.json",
+          "report": "docs/research/2026-11-24-U+E716丷丁补录报告.md §6"
+        }
+      ]
     }
   ]
 }

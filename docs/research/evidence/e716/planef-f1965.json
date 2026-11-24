@@ -1,0 +1,128 @@
+{
+  "captured_at": "2026-11-24T11:28:52+08:00",
+  "request": "用户要求把候选图里 plane15 字体的头名 U+F1965 记入补录文档；已完成的补录不更改、不撤回。",
+  "scope": "Documentation only. guji-plane0.ttf, the E716 slot, the CSS cache stamp and the page draft are unchanged.",
+  "font": {
+    "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+    "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "description": "中华书局宋体 15 平面；原始入库，项目未改动",
+    "cmap_entries": 42620,
+    "codepoint_kind": "Supplementary Private Use Area-B (U+F0000-U+FFFFD): the code is private to this font. No public code-to-Unicode mapping was found, so the reading of this glyph as ⿱丷丁 rests on its shape alone."
+  },
+  "rank_in_shape_search": {
+    "evidence": "docs/research/evidence/e716/font-search.json",
+    "planef_rank": 1,
+    "search_score": 1.188
+  },
+  "glyph": {
+    "name": "uF1965",
+    "contours": 2,
+    "points": 46,
+    "bbox": [
+      71,
+      -122,
+      970,
+      829
+    ],
+    "hmtx": [
+      1024,
+      71
+    ],
+    "compiled_glyf_sha256": "313c4f8eadaf2b6d234a71ee8a8d739902418a5adba2e1dad01299097d5ad75b",
+    "contour_boxes": [
+      [
+        71,
+        -122,
+        968.3,
+        829
+      ],
+      [
+        250,
+        618,
+        422.7,
+        821
+      ]
+    ],
+    "structure": "⿱丷丁: 丷 (left dot, right falling stroke) over a horizontal and a hooked vertical. The right falling stroke is joined to the horizontal (one outline); the left dot is separate.",
+    "width_em": 0.88,
+    "height_em": 0.93
+  },
+  "comparison_with_E716": {
+    "patcher_metric_vs_the_582_crop": {
+      "method": "norm_ink128 + PIL 220 px, the same measure as the patcher and report §3, computed separately for this record",
+      "U+F1965": 1.78,
+      "E716 composed": 2.046,
+      "亇 U+4E87": 3.05,
+      "noise_floor": {
+        "same glyph rendered at 220 and 180 px": 0.164,
+        "crop shifted by 1 px": 0.107
+      },
+      "reading": "U+F1965 is closer to the woodblock crop than the composed E716, by a margin above the noise floor but not a large one."
+    },
+    "same_em_box_overlay": {
+      "method": "both rendered at 512 px with a common origin, no normalisation",
+      "iou": 0.484,
+      "symmetric_chamfer_em": 0.007,
+      "ink_px": {
+        "U+F1965": 18755,
+        "E716": 22703
+      },
+      "bands": {
+        "U+F1965": {
+          "width_over_height": 0.94,
+          "horizontal_from_top": 0.257,
+          "horizontal_width_px": 440
+        },
+        "E716": {
+          "width_over_height": 1.0,
+          "horizontal_from_top": 0.289,
+          "horizontal_width_px": 480
+        },
+        "crop": {
+          "width_over_height": 0.91,
+          "horizontal_from_top": 0.284
+        }
+      },
+      "reading": "Same structure and placement (mean deviation 0.7% of an em). E716 carries about 21% more ink because it is wider."
+    },
+    "E716_glyph": {
+      "contours": 3,
+      "points": 57,
+      "bbox": [
+        24,
+        -125,
+        1002,
+        848
+      ],
+      "hmtx": [
+        1024,
+        24
+      ]
+    }
+  },
+  "other_planef_candidates_examined": [
+    {
+      "cp": "U+F5862",
+      "crop_score": 2.186,
+      "structure": "a narrow component-form ⿱丷丁, 1 contour / 50 points, bbox [177,-152,844,857]"
+    },
+    {
+      "cp": "U+F0DD7",
+      "crop_score": 3.133,
+      "structure": "an ancient horned form, unrelated"
+    },
+    {
+      "cp": "U+F2579",
+      "crop_score": 3.302,
+      "structure": "unrelated"
+    }
+  ],
+  "corpus_use_of_plane15_codes": {
+    "annotations_with_U+F0000_U+FFFFD": 0,
+    "note": "GujiPlaneF is third in the small-text stack and is only loaded when the text contains such codes."
+  },
+  "decision": "Per the user's instruction (2026-11-24) the completed replenishment is neither changed nor withdrawn: E716 stays in guji-plane0.ttf and the draft keeps U+E716. U+F1965 is recorded for reference only and is not used in the text.",
+  "corrects": "E716 report §1 'shape search: no match in any of the three small fonts' was wrong for planef, whose top-ranked candidate is this glyph; the montage row had not been checked at a legible size. It also qualifies §3 'best of every control', which holds only for the controls listed there.",
+  "review_of_other_slots": "A visual screening of the top-6 planef candidates of E708-E715 (same search outputs) showed seal-script or unrelated glyphs and no regular-form match. It covers only the top 6; E701 and E704-E707 use earlier search outputs and were not screened. A glyph-to-glyph IoU audit over all 42,520 planef glyphs was tried and discarded: it did not rank U+F1965 among the top 5 for E716, so it cannot detect same-structure glyphs with different proportions. The 'no match in planef' statements of the other reports therefore rest on their top-48 visual review only.",
+  "figure": "docs/research/figures/e716/planef-f1965-comparison.png"
+}
