@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-11-24T15:45:28+08:00",
+  "requested_by": "用户，2026-11-24：将校勘信息记入补录文档，但不更改不撤回已有补录工作",
+  "proposed_annotation": {
+    "source": "康熙字典·冪",
+    "originalGlyph": "⿱共巾",
+    "classification": "刻印讹误",
+    "correction": "共巾",
+    "evidence": "康熙字典考证明确指出共下巾字乃共巾二字之讹"
+  },
+  "kangxi_kaozheng": {
+    "where": "《康熙字典》冪条释文之后的「考證」按语（中國哲學書電子化計劃 ctext 字典页）",
+    "url": "https://ctext.org/dictionary.pl?if=gb&char=%E5%86%AA",
+    "retrieved": "2026-11-24T15:45:28+08:00",
+    "response_sha256": "be87410e9eeb93b355f3161275ed755a006938d10447da269362d5621d90e9b1",
+    "response_bytes": 29407,
+    "quote_verbatim": "考證：〔《周禮·天官》冪人掌〈共下巾〉冪。《註》〈共下巾〉可以覆物。祭祀以疏布巾冪八尊，以畫布巾冪八彝。〕謹按〈共下巾〉字乃共巾二字之譌。謹照原文掌〈共下巾〉冪改掌共巾冪。共巾可以覆物。八彝改六彝。",
+    "corrupted_form_as_written": "〈共下巾〉——纯文本的方位描述（共下巾，即 ⿱共巾），不是图片，也不是私用码字符",
+    "entry_text_on_the_page": "《周禮·天官》冪人掌共巾冪。《註》共巾可以覆物。祭祀以疏布巾冪八尊，以畫布巾冪八彝。",
+    "character_check": "原始 HTML 中「謹按」1 处、「之譌」1 处、「之訛」0 处；一次摘要式抓取曾把「譌」转述成「訛」，以原始页面为准。",
+    "note_on_the_user_quote": "用户贴来的引文作「謹照原文掌共巾冪改掌共巾冪」，是粘贴时前一个〈共下巾〉被摊平所致；页面上原改正并存。"
+  },
+  "agreement_with_page_602": [
+    "考證方括号里引的原书作〈共下巾〉的两处，正是 @602 原刻刻成合体形的两处：正文「冪人掌⿱共巾冪」与注文「⿱共巾可以覆物」（补录时已逐处核对原始页图，各占一个字格）。",
+    "ctext 页面的正文已按考證写作「共巾」两个字符，与站方段落、幂 U+5E42 词条的写法相同——站方的两字符写法就是考證改正后的文本。",
+    "补录时（本报告 §1）把站方写法只当作与原刻不同的转写形态来描述，没有查考證；本记录更正这一点。"
+  ],
+  "verdict": {
+    "独立 Unicode 码位": "未发现",
+    "是否冪 U+51AA 的异体字": "否",
+    "是否有独立汉字身份的文献依据": "没有——《康熙字典》考證明言「乃共巾二字之譌」",
+    "校订后的正确文本": "共巾（U+5171 U+5DFE，两个字符）",
+    "classification": "刻印讹误"
+  },
+  "same_note_other_item": {
+    "text": "八彝改六彝",
+    "meaning": "同一按语另把注文「以畫布巾冪八彝」的「八彝」改为「六彝」，属文字校勘，与字形无关。",
+    "action": "只留档。0602.gj 第 39 行仍是原刻的「八彝」，未改动。"
+  },
+  "recorded_in": [
+    "docs/research/2026-11-24-U+E717共巾补录报告.md：报告开头的后续校勘信息、§1 的日期增补、§7",
+    "guji-preview-grid/src/pua-registry.json：E717 条新增 kangxi_kaozheng 字段；description、usage_note 各追加一句日期增补",
+    "docs/font-changelog.md：状态表 E717 行与一条日期说明",
+    "docs/README.md、docs/research/evidence/README.md、guji-preview-grid/README.md 的 E717 条目"
+  ],
+  "not_changed": [
+    "guji-plane0.ttf 的字节（SHA-256 4c039d9d795bc6b97f04c220d19d1143d5921fc89dd401fbe68025ae80149a94）",
+    "冻结配方 e717-songti-v1.json 与生成器",
+    "CSS 缓存戳",
+    "注册表的 version、history 与共享哈希",
+    "0602.gj 草稿两处 U+E717 的使用（未跟踪草稿，原样留给校对批次）",
+    "注册表 unicode_status 字段的原值（见 status_note）"
+  ],
+  "status_note": "注册表 unicode_status 仍为补录时记的 independent-codepoint-not-confirmed：「没有独立码位」这一事实不变。按考證，此形不是独立汉字，也不作冪的异体；这层含义记在同一条目的 kangxi_kaozheng 字段与追加说明里。",
+  "open_decision": "金标草稿里这两处是照录原刻印形（U+E717，一个字格），还是采用考證校订后的文本（共巾，两个字符），由用户决定；本次两种都没有动。",
+  "recorded_in_commit": "待提交"
+}
