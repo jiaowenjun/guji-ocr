@@ -249,8 +249,8 @@ class TestMapGroupOffsets(unittest.TestCase):
 
 class TestApplyFolds(unittest.TestCase):
     def test_open_bracket_moves_before(self):
-        """两种开书名号都随下文起行，句号留在上文。"""
-        for opening, closing in [("【", "】"), ("《", "》")]:
+        """三种开书名号都随下文起行，句号留在上文。"""
+        for opening, closing in [("【", "】"), ("〔", "〕"), ("《", "》")]:
             with self.subTest(opening=opening):
                 title = f"{opening}說文{closing}丙丁"
                 # 归一化序：甲0 乙1 說2 文3 丙4 丁5；折点 2 位于书名首字。
@@ -259,7 +259,7 @@ class TestApplyFolds(unittest.TestCase):
 
     def test_close_bracket_moves_after(self):
         """闭书名号随上文收尾。"""
-        for opening, closing in [("【", "】"), ("《", "》")]:
+        for opening, closing in [("【", "】"), ("〔", "〕"), ("《", "》")]:
             with self.subTest(opening=opening):
                 prefix = f"甲乙{opening}說文{closing}。"
                 pieces = kpt._apply_folds(prefix + "丙丁", [4], [])
@@ -294,6 +294,22 @@ class TestApplyFolds(unittest.TestCase):
 
     def test_no_effective_cut_returns_none(self):
         self.assertIsNone(kpt._apply_folds("甲乙丙", [5], []))
+
+
+class TestTortoiseShellBrackets(unittest.TestCase):
+    """〔书名〕 与 【书名】 同义：站点转录对黑框标签的另一种写法（@622 凶条
+    〔徐曰〕〔疏〕〔註〕），匹配口径、折点贴字须与 【】 一视同仁。"""
+
+    def test_norm_strips_both_spellings(self):
+        """括号本身不计入匹配口径，框内标签文字保留。"""
+        self.assertEqual(kpt._norm("〔註〕甲〔疏〕乙"), "註甲疏乙")
+        self.assertEqual(kpt._norm("〔註〕甲〔疏〕乙"), kpt._norm("【註】甲【疏】乙"))
+
+    def test_dangling_open_bracket_stripped_for_every_spelling(self):
+        """页界孤悬的开书名号属下页，页尾一律剥掉（@347 实测尾巴「…共三乏。【」）。"""
+        for opening in kpt._OPEN_BRACKETS:
+            with self.subTest(opening=opening):
+                self.assertEqual(kpt._strip_dangling_open("共三乏。" + opening), "共三乏。")
 
 
 class TestRebuildBands(unittest.TestCase):

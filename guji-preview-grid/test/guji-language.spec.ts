@@ -47,6 +47,16 @@ describe("line-scoped large highlighting", () => {
     expect(nextGujiToken("補】古文", 0, true)).toMatchObject({ next: 2, tok: "link", inBookAfter: false });
     expect(segments("史記儒】續")).toEqual([["史記儒】", "link"], ["續", "plain"]]);
   });
+  it("colors 〔書名〕 exactly like 【書名】, including the orphan closing bracket", () => {
+    // 站点转录对黑框标签的另一种写法（@622 凶条 〔徐曰〕〔疏〕〔註〕）；分段边界与配色相同，只有括号字符本身不同
+    const kinds = (line: string): Array<[string, string]> =>
+      segments(line).map(([text, kind]) => [text.replace(/[〔〕]/g, (m) => (m === "〔" ? "【" : "】")), kind]);
+    for (const line of ["#甲【書】乙", "史記儒】續", "甲【乙【丙】丁"])
+      expect(kinds(line.replace(/[【】]/g, (m) => (m === "【" ? "〔" : "〕")))).toEqual(segments(line));
+    // 行首孤儿闭括号：其前的文字仍是延续段（普通文字按码点逐字分段，便于光标回放）
+    expect(segments("疏〕謂咎惡")).toEqual([["疏〕", "link"], ...[..."謂咎惡"].map((ch) => [ch, "plain"] as [string, string])]);
+    expect(nextGujiToken("補〕古文", 0, true)).toMatchObject({ next: 2, tok: "link", inBookAfter: false });
+  });
   it("colors • and ・ interval dots as punctuation outside book titles, like ·", () => {
     for (const dot of ["·", "•", "・"])
       expect(segments(`甲${dot}乙`)).toEqual([["甲", "plain"], [dot, "comment"], ["乙", "plain"]]);

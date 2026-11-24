@@ -37,6 +37,10 @@ class OcrTextTest(unittest.TestCase):
         self.assertIsNone(ocr_text.whole_text(None))
         self.assertEqual(ocr_text.whole_text({'markdown': f'{TEXT}\n\n乙，丙。*'}), TEXT + '乙丙')
 
+    def test_whole_ignores_both_book_bracket_spellings(self):
+        """OCR 会把黑框读成 〔〕；与 【】 同为书名框，两种写法都不计入正文。"""
+        self.assertEqual(ocr_text.whole_text({'markdown': f'{TEXT}〔乙〕【丙】'}), TEXT + '乙丙')
+
     def test_columns_need_all_eight_and_keep_han_only(self):
         self.assertEqual(ocr_text.columns_text(COLUMNS), '字' + '第列韻' * 7)
         missing = [dict(c, markdown=None) if c['index'] == 4 else c for c in COLUMNS['columns']]

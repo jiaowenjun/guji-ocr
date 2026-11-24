@@ -31,6 +31,8 @@ describe("OCR 文本归一（与 tools/dataset/ocr_text.py 同口径）", () => 
     expect(ocrText(null, null)).toEqual({ whole: null, columns: null });
     // model 缺省按 paddle；标点与占位符不计入正文
     expect(ocrText({ markdown: `${pad("甲")}\n\n乙，丙。*` }, null).whole).toBe(`${pad("甲")}乙丙`);
+    // 书名框的两种写法都不计入：OCR 会把黑框读成 〔〕
+    expect(ocrText({ markdown: `${pad("甲")}〔乙〕【丙】` }, null).whole).toBe(`${pad("甲")}乙丙`);
   });
 
   it("分列缓存：8 列须齐全、每列都有结果；只留汉字与私用区字", () => {

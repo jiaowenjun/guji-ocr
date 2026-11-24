@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { formatDocument } from "../src/components/dataset/format-document";
+import { formatBrackets } from "../src/components/dataset/format-brackets";
 import { formatCodepoints } from "../src/components/dataset/format-codepoints";
 import { parseKangxiDocument as gj2ir } from "../src/datasets/kangxi";
 import type { IRDocument } from "../src/ir/types";
@@ -97,15 +98,35 @@ describe("formatDocument preserves type-size scopes", () => {
   });
   it("reports normalization counts and is idempotent", () => {
     const r = formatDocument("@2\n\n甲　乙◎丙　丁•戊\n");
-    expect(r).toEqual({ text: "@2\n\n甲*乙〇\n丙*丁·戊\n", spaces: 2, circles: 1, dots: 1, codepoints: 0 });
-    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, circles: 0, dots: 0, codepoints: 0 });
+    expect(r).toEqual({ text: "@2\n\n甲*乙〇\n丙*丁·戊\n", spaces: 2, circles: 1, dots: 1, brackets: 0, codepoints: 0 });
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
   });
   it("converts the site's ・ interval dot to · like • (page 588 唐書・李石傳), comments untouched", () => {
     // 正文小字照常均式折行（9 字折 5+4），整行注释前留空行；注释区内的 ・ 不转写
     const r = formatDocument("@588\n\n《唐書・李石傳》晉\n君臣 // 注・釋\n// ・整行注\n");
     expect(r.text).toBe("@588\n\n《唐書·李石\n傳》晉君臣 // 注・釋\n\n// ・整行注\n");
     expect(r.dots).toBe(1);
-    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, circles: 0, dots: 0, codepoints: 0 });
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
+  });
+  it("converts 〔書名〕 to the standard 【書名】 like the page 622 labels 〔徐曰〕〔疏〕〔註〕", () => {
+    // 站点转录对黑框标签的另一种写法：渲染上本就等同 【】，格式化只改拼写
+    const source = "@622\n\n𡘋音胷。《說文》象地穿交陷其中。〔徐曰〕惡不可居。\n〔疏〕謂咎惡也。〔註〕凶猶凶凶。\n";
+    const standard = source.replace(/[〔〕]/g, (m) => (m === "〔" ? "【" : "】"));
+    const r = formatDocument(source);
+    // 与直接写成标准形的页面格式化结果逐字相同（折行位置也不例外）
+    expect(r.text).toBe(formatDocument(standard).text);
+    expect(r.text).toMatch(/【徐曰】\n?惡不可居/);
+    expect(r.text).not.toMatch(/[〔〕]/);
+    expect(r.brackets).toBe(3);
+    expect(visibleLayout(gj2ir(r.text))).toEqual(visibleLayout(gj2ir(source)));
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
+  });
+  it("leaves comments untouched; an unpaired bracket still counts as one pair", () => {
+    // 跨页续框：开框在前页、本页行首只有闭括号——照样转写，计一处；未闭合的开框同理
+    expect(formatBrackets("〔註〕甲 // 注〔釋〕\n// 〔整行注〕")).toEqual({ text: "【註】甲 // 注〔釋〕\n// 〔整行注〕", count: 1 });
+    expect(formatBrackets("@2\n\n丙〕丁")).toEqual({ text: "@2\n\n丙】丁", count: 1 });
+    expect(formatBrackets("甲〔乙")).toEqual({ text: "甲【乙", count: 1 });
+    expect(formatBrackets("甲【乙〕丙")).toEqual({ text: "甲【乙】丙", count: 1 });
   });
   it("converts <U+xxxx> notation to the actual character (page 504 E708)", () => {
     const e708 = String.fromCodePoint(0xe708);

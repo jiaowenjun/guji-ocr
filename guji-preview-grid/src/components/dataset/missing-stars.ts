@@ -3,6 +3,7 @@
 import type { IRDocument, IRLine } from "@/ir/types";
 import type { L3Page } from "@/ir/layout3";
 import type { ScanGrid } from "./scan-grid";
+import { BOOK_OPEN } from "@/parser/inline-tokens";
 
 export interface MissingStarHint {
   /** 在当前编辑缓冲的此 UTF-16 偏移处插入（已退到紧邻的书名开框之前） */
@@ -215,16 +216,16 @@ export function findMissingStars(doc: IRDocument, page: L3Page, scan: ScanGrid, 
   for (const band of doc.pages.find((p) => p.no === page.no)?.bands ?? []) for (const line of band.lines) lines.set(line.id, line);
   // 文字格自身的源码偏移
   const ownOffset = (cell: TextCell) => lines.get(cell.lineId)?.cpSrcs?.[cell.cp] ?? -1;
-  // 紧邻的书名开框归到 * 之后，保证 * 落在框外
+  // 紧邻的书名开框（【 或未归一的 〔）归到 * 之后，保证 * 落在框外
   const sourceOf = (cell: TextCell) => {
     let at = ownOffset(cell);
-    while (at > 0 && text[at - 1] === "【") at--;
+    while (at > 0 && BOOK_OPEN.includes(text[at - 1])) at--;
     return at;
   };
   // 分隔圈后面几乎总是另起一个义项：又／叶／姓／通／同／按语，或一个书名。只是弱先验（代价略低），不是规则
   const isStarter = (cell: TextCell) => {
     const at = ownOffset(cell);
-    return ("又叶姓通同亦".includes(cell.ch) && cell.ch !== "") || THIN.has(cell.ch) || (at > 0 && text[at - 1] === "【");
+    return ("又叶姓通同亦".includes(cell.ch) && cell.ch !== "") || THIN.has(cell.ch) || (at > 0 && BOOK_OPEN.includes(text[at - 1]));
   };
   const candidates: Candidate[] = [];
   let cells: TextCell[] = [], seq: ScanCell[] = [];

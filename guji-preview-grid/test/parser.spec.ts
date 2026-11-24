@@ -46,11 +46,22 @@ describe("generic line-scoped large text", () => {
       { t: "前" }, ...[..."甲古文Ab𠀀"].map((t) => ({ t, si: "large" })),
     ]);
   });
-  it("newline resets size; punctuation, blanks and book brackets do not", () => {
-    const blocks = parseInline("#甲，*【乙】丙\n古文：\n#丁");
+  it.each([["【", "】"], ["〔", "〕"]])("newline resets size; punctuation, blanks and book brackets (%s) do not", (open, close) => {
+    const blocks = parseInline(`#甲，*${open}乙${close}丙\n古文：\n#丁`);
     expect(blocks.filter((b) => b.si === "large").map((b) => b.t)).toEqual(["甲", "，", " ", "乙", "丙", "丁"]);
     expect(blocks).toContainEqual({ t: "古文：" });
     expect(blocks.filter((b) => b.st === "br")).toHaveLength(2);
+  });
+  it("〔書名〕 lexes exactly like 【書名】; an orphan closing bracket continues the frame", () => {
+    // 站点转录对黑框标签的另一种写法（@622 凶条 〔徐曰〕〔疏〕〔註〕）
+    const standard = "#凶\n《說文》象地穿交陷其中。【徐曰】惡不可居，《爾雅・釋詁》咎也。【疏】謂咎惡也。";
+    expect(parseInline(standard.replace(/[【】]/g, (m) => (m === "【" ? "〔" : "〕")))).toEqual(parseInline(standard));
+    // 跨页续框：行首只有闭括号，其前的文字仍是延续段（上开口）
+    expect(parseInline("疏〕謂咎惡也。")).toEqual([{ t: "疏", st: "book-end" }, { t: "謂咎惡也。" }]);
+    // 未闭合圈注的内文遇到任一书名括号即止：括号不能被吞进圈里（哪怕其后 3 字内有右括号）
+    for (const line of ["#(增〕甲)", "#(〔增〕甲"])
+      expect(parseInline(line)).toEqual(parseInline(line.replace(/[〔〕]/g, (m) => (m === "〔" ? "【" : "】"))));
+    expect(parseInline("#(增〕甲)")[0]).toEqual({ t: "增", si: "large", st: "circle" });
   });
   it("circle groups are local overlays and keep the large scope active", () => {
     expect(parseInline("#(十一)(增)甲")).toEqual([

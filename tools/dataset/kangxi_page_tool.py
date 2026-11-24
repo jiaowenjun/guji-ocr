@@ -134,7 +134,7 @@ def run_fetch(script: str, page: int, label: str) -> str:
     return _fetch_summary(last, label)
 
 
-PUNCT_STRIP = "。，·\"：:、；《》【】*　 \t\n\r"
+PUNCT_STRIP = "。，·\"：:、；《》【】〔〕*　 \t\n\r"
 
 
 def _norm(text: str) -> str:
@@ -320,7 +320,8 @@ def continuation_from_prev(
     pi0, ci0 = idx_map[end]
     if end == 0 or idx_map[end - 1][0] != pi0:
         ci0 = 0  # 余文从新段开始（含前页仅字头），保留开书名号等前导标点
-        if tail_raw.rstrip().endswith(("【", "《")) and paragraphs[pi0].startswith(("【", "《")):
+        opens = tuple(_OPEN_BRACKETS)  # 〔 与 【 同为书名框（站点转录的另一种写法）
+        if tail_raw.rstrip().endswith(opens) and paragraphs[pi0].startswith(opens):
             ci0 = 1  # 开框已排在前页，续页不能再补一次
     out: list[str] = []
     rest = paragraphs[pi0][ci0:].strip()
@@ -1074,7 +1075,7 @@ def ocr_page_cut(
     return end, len(cand_n), why
 
 
-_OPEN_BRACKETS = "【《"
+_OPEN_BRACKETS = "【〔《"
 
 
 def _strip_dangling_open(seg: str) -> str:
@@ -1167,7 +1168,7 @@ def _apply_folds(full: str, cut_norm: list[int], structural: list[tuple[int, int
                 cut = i
                 j = cut
                 while j < len(full) and full[j] in PUNCT_STRIP and full[j] not in _OPEN_BRACKETS:
-                    if full[j] in "】》":
+                    if full[j] in "】〕》":
                         cut = j + 1
                     j += 1
                 j = cut

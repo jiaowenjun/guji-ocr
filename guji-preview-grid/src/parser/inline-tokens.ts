@@ -9,6 +9,10 @@ export interface InlineToken {
   contentFrom: number;
 }
 
+/** Tortoise-shell brackets are the site's spelling of the black label frame (〔註〕〔疏〕〔徐曰〕):
+ *  they lex exactly like 【】; formatting rewrites them to the standard pair. */
+export const BOOK_OPEN = "【〔", BOOK_CLOSE = "】〕";
+
 const CN = [..."零一二三四五六七八九"];
 export function normalizeCircle(inner: string): string {
   return inner.replace(/z/gi, "增").replace(/\d+/g, (raw) => {
@@ -25,7 +29,7 @@ export function scanInline(line: string, inBook = false): { tokens: InlineToken[
   let book = inBook;
   const leading = /^[ \t]*/.exec(line)![0].length;
   // An orphan closing bracket is a continuation even when the caller has no preceding page.
-  const orphan = /^[^【#]*】/.exec(line)?.[0].length ?? 0;
+  const orphan = /^[^【〔#]*[】〕]/.exec(line)?.[0].length ?? 0;
   for (let i = 0; i < line.length;) {
     const from = i;
     const ch = String.fromCodePoint(line.codePointAt(i)!);
@@ -47,14 +51,14 @@ export function scanInline(line: string, inBook = false): { tokens: InlineToken[
       push("text", " ", i + whitespace.length); continue;
     }
     if (ch === "#") { size = "large"; push("size", "", i + 1); continue; }
-    if (ch === "【") { book = true; push("book-open", "", i + 1); continue; }
-    if (ch === "】") { push("book-close", "", i + 1); book = false; continue; }
+    if (BOOK_OPEN.includes(ch)) { book = true; push("book-open", "", i + 1); continue; }
+    if (BOOK_CLOSE.includes(ch)) { push("book-close", "", i + 1); book = false; continue; }
     if (size === "large" && (ch === "(" || ch === "（")) {
       const rest = line.slice(i + 1);
       // Up to three code points: normalizeCircle spells 21–99 as 二十一…九十九, and
       // the canonical spelling must lex back as one circle instead of a stray 二.
-      const closed = /^([^()（）#【】$¥\n]{1,3})[)）]/u.exec(rest);
-      const inner = closed?.[1] ?? (/^[^()（）#【】$¥\n]/u.exec(rest)?.[0] ?? "");
+      const closed = /^([^()（）#【】〔〕$¥\n]{1,3})[)）]/u.exec(rest);
+      const inner = closed?.[1] ?? (/^[^()（）#【】〔〕$¥\n]/u.exec(rest)?.[0] ?? "");
       if (inner) {
         push("circle", normalizeCircle(inner.replace(/[*　]/g, " ")), i + 1 + (closed?.[0].length ?? inner.length), i + 1);
         continue;

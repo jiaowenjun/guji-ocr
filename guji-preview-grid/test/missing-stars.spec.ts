@@ -60,14 +60,15 @@ describe("原图空格 → 转写缺 * 的提示", () => {
     expect(find(two, two, [], (g) => fill([12, 14, 20], g.blank_cells))).toEqual([]);
   });
 
-  it("* 落在书名框之外：指向开框之前", () => {
-    const reference = "@1\n\n#甲\n乙乙乙*【玉篇】乙乙乙\n";
+  // 〔 与 【 同为书名框（站点转录的另一种写法，格式化前会出现）
+  it.each([["【", "】"], ["〔", "〕"]])("* 落在书名框之外：指向开框之前（%s）", (open, close) => {
+    const reference = `@1\n\n#甲\n乙乙乙*${open}玉篇${close}乙乙乙\n`;
     const edited = reference.replace("*", "");
     const hints = find(edited, reference);
     expect(hints).toHaveLength(1);
     expect(hints[0].certain).toBe(true);
-    expect(edited[hints[0].insertAt]).toBe("【");
-    expect(hints[0].insertAt).toBe(at(edited, "【"));
+    expect(edited[hints[0].insertAt]).toBe(open);
+    expect(hints[0].insertAt).toBe(at(edited, open));
   });
 
   it("圈注落在原图锚点行之外（原图只认出字头本身）不产生假提示", () => {

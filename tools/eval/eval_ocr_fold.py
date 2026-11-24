@@ -5,6 +5,8 @@
   -v 打印每个过分裂数的上下文（组文本、金标对齐位置）。
 数据源：kangxi-gold/annotations/*.gj（初校真值）+ var/ocr-cache/*.json。
 口径与 tools/dataset/kangxi_page_tool.py 的 _norm/PUNCT_STRIP 一致。
+例外：2026-11-24 起后者的剔除集另含 〔〕（站点对书名框的另一种写法，与【】同义）；
+本脚本沿用基线口径未跟进（金标页格式化后不含 〔〕，跟进只会让既有基线不可比）。
 2026-11-14 全量基线见 docs/research/evidence/2026-11-14-ocr-bbox-fold-feasibility.json。
 """
 import difflib

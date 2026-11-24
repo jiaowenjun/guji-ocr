@@ -12,7 +12,8 @@ export const OCR_EXTRA_MIN = 8;
 
 // ---- OCR 文本归一（与 tools/dataset/kangxi_page_tool.py 的 _norm / _ocr_groups 同口径） ----
 
-const PUNCT_STRIP = new Set([..."。，·\"：:、；《》【】*　 \t\n\r"]);
+// 〔〕 与 【】 同为书名框（站点转录的另一种写法，OCR 也会把黑框读成 〔）
+const PUNCT_STRIP = new Set([..."。，·\"：:、；《》【】〔〕*　 \t\n\r"]);
 const norm = (text: string) => [...text].filter((ch) => !PUNCT_STRIP.has(ch)).join("");
 
 /** 页缘邊題（「子集上·丂部」一类）物理上是最左一列，OCR 排在末组；其字会与正文伪匹配。 */

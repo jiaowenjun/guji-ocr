@@ -105,6 +105,20 @@ describe("v3 骨架独立（核心原则）", () => {
     expect(stable(stripNo(a))).toBe(stable(stripNo(b)));
   });
 
+  it("〔A〕b 与 【A】b 的 IR 完全一致：骨架、书名 overlay、src 偏移与版面（含跨页的孤儿闭括号）", () => {
+    // 站点转录对黑框标签的另一种写法（@622 凶条 〔徐曰〕〔疏〕〔註〕）；
+    // 两种括号都是单个 BMP 码元，逐字符等长替换后 src / cpSrcs 必须逐项相同
+    const standard = "@1\n\n#凶\n《說文》象地穿交陷其中。【徐曰】惡不可居。《爾雅・釋詁》咎也。【疏】謂咎惡也。\n\n@2\n\n疏】謂咎惡也。\n";
+    const tortoise = standard.replace(/[【】]/g, (m) => (m === "【" ? "〔" : "〕"));
+    expect(tortoise).not.toBe(standard);
+    const a = gj2ir(standard), b = gj2ir(tortoise);
+    expect(a.overlays.map((o) => o.kind)).toEqual(["book-title", "book-title", "book-title"]);
+    expect(a.overlays[2]).toMatchObject({ openedHere: false, closed: true });
+    expect(stable(b)).toBe(stable(a));
+    expect(stable(layout3(b))).toBe(stable(layout3(a)));
+    expect(irToText(b)).toBe(irToText(a));
+  });
+
   it("跨行书名按均式重排，overlay 随字重新分段", () => {
     const doc = gj2ir("@4\n\n【開於甲\n帶內折行\n後段】終\n");
     const band = doc.pages[0].bands[0];
