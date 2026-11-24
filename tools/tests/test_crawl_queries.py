@@ -86,6 +86,20 @@ class CrawlQueriesTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 kpt.cmd_crawl_entry(cp, db_path=self.db)
 
+    def test_strokes_batch_returns_kangxi_fields_and_null_for_missing(self):
+        self.store.save_entry("冓", {"head": "冓", "radical": "冂", "radical_strokes": 2,
+                                     "extra_strokes": 8, "total_strokes": 10})
+        result = kpt.cmd_crawl_strokes([ord("互"), ord("冓")], db_path=self.db)
+        self.assertEqual(result["strokes"], {
+            "互": None,
+            "冓": {"radical": "冂", "radical_strokes": 2, "extra_strokes": 8, "total_strokes": 10},
+        })
+
+    def test_strokes_rejects_invalid_batch(self):
+        for cps in ([0], [0xD800], [0x110000], list(range(65))):
+            with self.assertRaises(ValueError):
+                kpt.cmd_crawl_strokes(cps, db_path=self.db)
+
 
 if __name__ == "__main__":
     unittest.main()

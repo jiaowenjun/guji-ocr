@@ -111,6 +111,9 @@ function datasetPageTool(): Plugin {
         } else if (action === 'crawl-glyphs' && Array.isArray(codepoints) && codepoints.length > 0 && codepoints.length <= 64
           && codepoints.every(cp => Number.isInteger(cp) && cp >= 1 && cp <= 0x10FFFF && !(cp >= 0xD800 && cp <= 0xDFFF))) {
           args = ['crawl-glyphs', '--codepoints', ...codepoints.map(String)]
+        } else if (action === 'crawl-strokes' && Array.isArray(codepoints) && codepoints.length > 0 && codepoints.length <= 64
+          && codepoints.every(cp => Number.isInteger(cp) && cp >= 1 && cp <= 0x10FFFF && !(cp >= 0xD800 && cp <= 0xDFFF))) {
+          args = ['crawl-strokes', '--codepoints', ...codepoints.map(String)]
         } else if (action === 'add' && pageOk) {
           args = ['add', '--page', String(page)]
         } else if (action === 'crawl-heads' && pageOk && Number(page) >= 1 && Number(page) <= 7738) {

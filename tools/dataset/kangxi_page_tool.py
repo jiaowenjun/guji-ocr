@@ -2238,12 +2238,31 @@ def cmd_crawl_glyphs(codepoints: list[int], *, db_path: Path | None = None) -> d
     return {"ok": True, "glyphs": glyph_urls(codepoints, store)}
 
 
+def cmd_crawl_strokes(codepoints: list[int], *, db_path: Path | None = None) -> dict:
+    """字头康熙式笔画批量查询；余画=extra_strokes（.gj #(数字) 徽标同口径，
+    total_strokes=radical_strokes+extra_strokes）。未收录字头值为 None
+    （如站方缺收的 𫵮 U+2BD6E / 𩙎 U+2964E / 𣲝 U+23C9D）。"""
+    if len(codepoints) > 64 or any(not 1 <= cp <= 0x10FFFF or 0xD800 <= cp <= 0xDFFF for cp in codepoints):
+        raise ValueError("无效笔画查询码位（最多 64 字）")
+    store = kangxi_store.KangxiStore(db_path or kangxi_store.DEFAULT_DB, readonly=True)
+    strokes: dict[str, dict | None] = {}
+    for cp in codepoints:
+        row = store.get_entry(cp)
+        record = json.loads(row["record_json"]) if row else None
+        strokes[chr(cp)] = ({k: record.get(k) for k in
+                             ("radical", "radical_strokes", "extra_strokes", "total_strokes")}
+                            if record else None)
+    return {"ok": True, "strokes": strokes}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("dataset-index")
     cg = sub.add_parser("crawl-glyphs")
     cg.add_argument("--codepoints", type=int, nargs="+", required=True)
+    cs = sub.add_parser("crawl-strokes")
+    cs.add_argument("--codepoints", type=int, nargs="+", required=True)
     a = sub.add_parser("add")
     a.add_argument("--page", type=int, required=True)
     s = sub.add_parser("status")
@@ -2282,6 +2301,8 @@ def main() -> int:
             result = cmd_crawl_entry(args.codepoint)
         elif args.cmd == "crawl-glyphs":
             result = cmd_crawl_glyphs(args.codepoints)
+        elif args.cmd == "crawl-strokes":
+            result = cmd_crawl_strokes(args.codepoints)
         elif args.cmd == "ocr-fold":
             result = cmd_ocr_fold(args.page)
         elif args.cmd == "ocr-view":

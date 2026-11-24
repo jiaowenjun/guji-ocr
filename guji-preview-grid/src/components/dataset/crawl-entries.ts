@@ -59,3 +59,23 @@ export function useCrawlGlyphs(chars: Set<string>) {
     chars.size ? JSON.stringify({ action: "crawl-glyphs", codepoints: [...chars].map(ch => ch.codePointAt(0)).sort() }) : null,
   );
 }
+
+/** 字头康熙式笔画四件套；余画=extra_strokes，total=radical+extra 恒成立 */
+export interface HeadwordStrokes {
+  radical: string;
+  radical_strokes: number;
+  extra_strokes: number;
+  total_strokes: number;
+}
+
+/** 按页批量查字头笔画（一次子进程）；未收录字头值为 null（站方缺收如 𫵮/𩙎/𣲝）。 */
+export function useCrawlStrokes(chars: Set<string>) {
+  return usePageToolQuery<{ strokes: Record<string, HeadwordStrokes | null> }>(
+    chars.size ? JSON.stringify({ action: "crawl-strokes", codepoints: [...chars].map(ch => ch.codePointAt(0)).sort() }) : null,
+  );
+}
+
+/** 字头余画（康熙口径，与 .gj `#(数字)` 徽标一致）；未收录返回 null。 */
+export function headwordExtraStrokes(char: string, strokes: Record<string, HeadwordStrokes | null>): number | null {
+  return strokes[char]?.extra_strokes ?? null;
+}
