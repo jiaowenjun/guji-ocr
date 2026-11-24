@@ -1,0 +1,744 @@
+{
+  "captured_at": "2026-11-24T10:15:27+08:00",
+  "page": 582,
+  "headword": "兮",
+  "headword_codepoint": "U+516E",
+  "context": "【史記·樂書】高祖過沛，詩三侯之章。【註】索隱曰：沛詩有三兮，故曰三侯，卽大風歌。【韻會】歐陽氏曰：俗作〈丷下丅〉。",
+  "target_ids": "⿱丷丁",
+  "unicode_status": "independent-codepoint-not-confirmed",
+  "unihan_identity": {
+    "station_char_丅_U+4E05": {
+      "Unihan_IRGSources.txt": [
+        "U+4E05\tkIRG_GSource\tGE-3022",
+        "U+4E05\tkIRG_JSource\tJ1-3023",
+        "U+4E05\tkIRG_TSource\tT3-2125",
+        "U+4E05\tkRSUnicode\t1.1",
+        "U+4E05\tkTotalStrokes\t2"
+      ],
+      "Unihan_RadicalStrokeCounts.txt": [
+        "U+4E05\tkRSAdobe_Japan1_6\tC+14297+1.1.1"
+      ],
+      "Unihan_Readings.txt": [
+        "U+4E05\tkCantonese\thaa6",
+        "U+4E05\tkDefinition\tunder, underneath, below; down; inferior; bring down; used to transliterate the Latin letter 'T'",
+        "U+4E05\tkFanqie\t胡雅",
+        "U+4E05\tkJapanese\tカ",
+        "U+4E05\tkJapaneseKun\tSHIMO",
+        "U+4E05\tkJapaneseOn\tKA",
+        "U+4E05\tkKorean\tHA",
+        "U+4E05\tkMandarin\txià"
+      ]
+    },
+    "target_component_丁_U+4E01": {
+      "Unihan_IRGSources.txt": [
+        "U+4E01\tkIICore\tAGTJHKMP",
+        "U+4E01\tkIRG_GSource\tG0-3621",
+        "U+4E01\tkIRG_HSource\tHB1-A442",
+        "U+4E01\tkIRG_JSource\tJ0-437A",
+        "U+4E01\tkIRG_KPSource\tKP0-E8B9",
+        "U+4E01\tkIRG_KSource\tK0-6F4B",
+        "U+4E01\tkIRG_TSource\tT1-4423",
+        "U+4E01\tkIRG_VSource\tV1-4A22",
+        "U+4E01\tkRSUnicode\t1.1",
+        "U+4E01\tkTotalStrokes\t2"
+      ],
+      "Unihan_RadicalStrokeCounts.txt": [
+        "U+4E01\tkRSAdobe_Japan1_6\tC+3000+1.1.1"
+      ],
+      "Unihan_Readings.txt": [
+        "U+4E01\tkCantonese\tding1",
+        "U+4E01\tkDefinition\tmale adult; robust, vigorous; 4th heavenly stem",
+        "U+4E01\tkFanqie\t中莖 當經",
+        "U+4E01\tkHangul\t정:0E",
+        "U+4E01\tkHanyuPinlu\tdīng(16)",
+        "U+4E01\tkHanyuPinyin\t10002.050:dīng,zhēng",
+        "U+4E01\tkJapanese\tチョウ テイ トウ あたる ひのと よぼろ",
+        "U+4E01\tkJapaneseKun\tHINOTO ATARU YOBORO",
+        "U+4E01\tkJapaneseOn\tTEI CHOU TOU",
+        "U+4E01\tkKorean\tCENG",
+        "U+4E01\tkMandarin\tdīng",
+        "U+4E01\tkSMSZD2003Readings\tdīng粵ding1 zhéng粵zang1",
+        "U+4E01\tkTGHZ2013\t076.190:dīng",
+        "U+4E01\tkTang\t*deng deng",
+        "U+4E01\tkVietnamese\tđinh",
+        "U+4E01\tkXHC1983\t0252.010:dīng 1472.010:zhēng"
+      ]
+    }
+  },
+  "transcription_divergence": {
+    "station": "〈丷下丅〉 — 丷 U+4E37 above 丅 U+4E05, no hook",
+    "user": "〈丷丁〉 i.e. ⿱丷丁 — the woodblock vertical ends in a small leftward hook; the user states the station form is a mis-transcription",
+    "corroboration": [
+      "The user-provided woodblock crop shows the vertical thickening toward the left at its foot (the hook of 丁), not a plain 丅 end.",
+      "CHISE 艼 U+827C = ⿱艹丁, so 艼's lower half is exactly a 丁 — matches the user donor instruction.",
+      "chamfer-calibration.json: the composition scores 2.046 against the crop while 𠔃 (same top, 丂 below) scores 7.082."
+    ],
+    "limitation": "No encoded glyph carries a hook-less 丷-over-vertical form, so neither the component search nor the scan score can arbitrate the hook itself; that rests on the user reading of the woodblock."
+  },
+  "distinction": "No encoded character has IDS ⿱丷丁 in the local CHISE snapshot (Basic + Ext-B). Nearest encoded relative: 亇 U+4E87 (CHISE ⿱[CDP-8DD8]亅; in this font a single top stroke over a 丁-like body) — the woodblock shows two top strokes (丷), so 亇 differs by one stroke. Other ⿱丷X entries pair 丷 with another component: 𠔃 ⿱丷丂, 𢆉 ⿱丷干, 弚 ⿱丷弔, 兯 ⿱丷𰆊, 兰, 兾, 单, 并, 曾, 酋 and the Ext-B 𠔄/𠬠/𠮦/𡇤/𡇷/𡈤/𡰤.",
+  "near_neighbor": {
+    "char": "亇",
+    "cp": "U+4E87",
+    "ids": "⿱&CDP-8DD8;亅",
+    "why_not_target": "Single top stroke; the woodblock crop and the user transcription have two (丷).",
+    "patcher_metric_score": 3.05,
+    "composition_score": 2.046
+  },
+  "site_record": {
+    "sword": "兮",
+    "unicode": "U+516E",
+    "pua_other": [],
+    "context": "俗作〈丷下丅〉。",
+    "context_codepoints": [
+      "U+4FD7",
+      "U+4F5C",
+      "U+3008",
+      "U+4E37",
+      "U+4E0B",
+      "U+4E05",
+      "U+3009",
+      "U+3002"
+    ],
+    "station_form": "〈丷下丅〉 — 丷 U+4E37 above 丅 U+4E05 (no hook), a positional description written with real BMP characters",
+    "note": "Third station-transcription divergence after E712 and E715. The user judged the hook-less 丅 a mis-transcription and supplied the woodblock crop."
+  },
+  "source": {
+    "page_path": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0582.jpg",
+    "page_sha256": "6c132c780cda6c33918987e2a01e5ac2c32ef18f7ca192fff73b7ea76112378f",
+    "screenshot": "tools/dataset/font-sources/e716-scan-original.png",
+    "screenshot_sha256": "eec91fee338abaa58696dcf8747a1f4dca5dfc53bb6deea84c633bcf0251f26f",
+    "screenshot_note": "User-provided site-zoom crop (crisp); archived per the E708/E710-E715 precedent.",
+    "mask": "tools/dataset/font-sources/e716-scan-mask.png",
+    "mask_sha256": "bb83da32221ec2ac210e1ade89864aa16fa845215a2a3169a14945fa46512fcb",
+    "mask_method": "grayscale < 128, discard connected ink components smaller than 8 pixels"
+  },
+  "fonts_before": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "4e86aa076fcf26764ee1d74c755c4147e60bc5e5837b86465ea65801f914ed30",
+      "bytes": 17257940,
+      "cmap": 30719,
+      "glyph_order": 30815,
+      "contains_E716": false,
+      "unmapped_count": 96,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "contains_E716": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "contains_E716": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199",
+      "bytes": 46625740,
+      "cmap": 49410,
+      "glyph_order": 49413,
+      "contains_E716": false,
+      "unmapped_count": 3,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    }
+  ],
+  "ids_search": {
+    "queries": [
+      "⿱丷丁"
+    ],
+    "sources": [
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Basic.txt",
+        "sha256": "2ee31dafadcc7985ae7b29d854bceb906ef587a4feeb4ea3ec1469c7d69428bf",
+        "entries": 20992,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U+5151\t兑\t⿱𠮦儿\t@apparent=⿱丷兄",
+          "U+516F\t兯\t⿱丷𰆊",
+          "U+5170\t兰\t⿱丷三",
+          "U+5173\t关\t⿱䒑大\t@apparent=⿱丷天",
+          "U+517E\t兾\t⿱丷異",
+          "U+5355\t单\t⿱丷&CDP-8BD9;",
+          "U+5914\t夔\t⿱&U-i001+2FFB;⿱首儿⿰止巳夂\t@apparent=⿱丷夒",
+          "U+5E76\t并\t⿱丷开",
+          "U+5F1A\t弚\t⿱丷弔",
+          "U+66FE\t曾\t⿱丷&CDP-8B63;",
+          "U+914B\t酋\t⿱丷酉",
+          "U+9FB9\t龹\t龹\t@apparent=⿱丷夫"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": [
+          "U+827C\t艼\t⿱艹丁"
+        ]
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Compat-Supplement.txt",
+        "sha256": "c1d265a791a24a8b4d7d963cb7cf31a6a3b1b234b630477d3f27798c9ccab930",
+        "entries": 542,
+        "target_matches": [],
+        "ids_with_丷_on_top": [],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Compat.txt",
+        "sha256": "7683730c8213ecb3a2b3e85daa6b7b913c43b44a81a9af7900671bca4d091391",
+        "entries": 355,
+        "target_matches": [],
+        "ids_with_丷_on_top": [],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-A.txt",
+        "sha256": "d58c5b21054d1ba07fd2621f0892b36c088009d7890b136f42f8c5a5af21f495",
+        "entries": 6604,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U+34B8\t㒸\t⿱丷豕"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-1.txt",
+        "sha256": "3e847635a97e618e447ec25d143c3827640ab9e30e7ff6b58f078009fef113a1",
+        "entries": 8192,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U-000200B4\t𠂴\t⿰丰⿻冂⿱丷一",
+          "U-00020503\t𠔃\t⿱丷丂",
+          "U-00020504\t𠔄\t⿱丷匸",
+          "U-00020A56\t𠩖\t⿸⿱丷厂&CDP-8C44;",
+          "U-00020B20\t𠬠\t⿱丷又",
+          "U-00020B76\t𠭶\t⿸⿱丷厂⿳&CDP-88B4;乛友",
+          "U-00020BA6\t𠮦\t⿱丷口",
+          "U-00020D23\t𠴣\t⿰口⿱丷句",
+          "U-000211CF\t𡇏\t⿴囗⿱丷万",
+          "U-000211E4\t𡇤\t⿱丷固",
+          "U-000211EC\t𡇬\t⿴囗⿱丷正",
+          "U-000211F7\t𡇷\t⿱丷⿴囗各",
+          "U-00021224\t𡈤\t⿱丷園",
+          "U-00021614\t𡘔\t⿱⿱丷𠔿大",
+          "U-00021668\t𡙨\t⿱大⿰冫⿱丷⿸厂𠚫",
+          "U-00021C24\t𡰤\t⿱丷尸"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": [
+          "U-00020503\t𠔃\t⿱丷丂"
+        ]
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-2.txt",
+        "sha256": "551150fa2bd8886c17b5af40ad1d7876026d477349e7d636b0fbfc7306d26b81",
+        "entries": 8192,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U-00022189\t𢆉\t⿱丷干",
+          "U-00022321\t𢌡\t⿺廴⿵冂⿱丷口",
+          "U-00022BAA\t𢮪\t⿰扌⿱丷共",
+          "U-000236B1\t𣚱\t⿰⿰⿱丷石大木",
+          "U-00023DE8\t𣷨\t⿰氵⿰⿱丷&CDP-89FD;刂"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-3.txt",
+        "sha256": "33a51a09a18d06fb666e72f13d3854c41a1d06207f0f0c4ac43f3687a0bea6fb",
+        "entries": 8192,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U-00024784\t𤞄\t⿰犭⿱丷旡"
+        ],
+        "ids_with_丷_and_丁": [
+          "U-00025789\t𥞉\t⿰禾⿳丿丷丁"
+        ],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-4.txt",
+        "sha256": "f68fac9ed5f86953b574eacae17be49c57f270caa4a590339ba4d3f668f6596b",
+        "entries": 8192,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U-00026316\t𦌖\t⿱罒⿰⿱丷&CDP-85F6;支",
+          "U-00026CB3\t𦲳\t⿱艹⿸厂⿱丷⿸尸𠃉",
+          "U-0002752D\t𧔭\t⿱⿱丷⿴西人䖵",
+          "U-00027DED\t𧷭\t⿰⿱丷貝亭"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-5.txt",
+        "sha256": "21cf28e9e4aeb3d98e8c7739899270b13a6d080a2f65f0d4287710d71e72901a",
+        "entries": 8192,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U-0002809A\t𨂚\t⿰𧾷⿱丷共",
+          "U-000289C2\t𨧂\t⿰金⿰⿱丷廾刂",
+          "U-000298A3\t𩢣\t⿰馬⿱丷亐"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-B-6.txt",
+        "sha256": "a732d18a27f418cb4610b7a1e1674487485111734cbd131220caa1baf23b630a",
+        "entries": 1760,
+        "target_matches": [],
+        "ids_with_丷_on_top": [],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-C.txt",
+        "sha256": "74dcff528d54508225e587384f132cac508b97a866969ebbeea848a030910225",
+        "entries": 4160,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U-0002AAB0\t𪪰\t⿺廴⿱丷西",
+          "U-0002B0E8\t𫃨\t⿰糸⿱丷电",
+          "U-0002B1E5\t𫇥\t⿱丷下"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-D.txt",
+        "sha256": "c300f9ace1ffd9526fe3c17a12c94b3823e1a97cd507bd4b85b784bf269a3234",
+        "entries": 223,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U-0002B74D\t𫝍\t⿵冂⿱丷正"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-E.txt",
+        "sha256": "aab22be5a0ba07d3830f37f344b08950c566286171539c08ce6d0d0a5f3a635b",
+        "entries": 5774,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U+2B88A\t𫢊\t⿱丷个",
+          "U+2B933\t𫤳\t⿰⿱丷⿳⿴&CDP-8BC8;丨日旡末",
+          "U+2C145\t𬅅\t⿰木⿱艹⿱艹⿱丷未",
+          "U+2C3BF\t𬎿\t⿱丷田"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-F.txt",
+        "sha256": "dfede4731416ad43a084d0ecdc86562607e9057735e9ac43114870fa5dbf9f5e",
+        "entries": 7473,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U+2CF38\t𬼸\t⿱丷亅",
+          "U+2CFB9\t𬾹\t⿰亻⿱丷&A-CDP-i001-8CDE;",
+          "U+2D044\t𭁄\t⿱丷𡕒",
+          "U+2D12B\t𭄫\t⿱丷男",
+          "U+2D150\t𭅐\t⿱丷𠨬",
+          "U+2D275\t𭉵\t⿱丷⿸厂⿳比&CDP-8BC8;口",
+          "U+2D60A\t𭘊\t⿱丷⿸厂巳",
+          "U+2D7F1\t𭟱\t⿱丷⿸厂戈",
+          "U+2D7F9\t𭟹\t⿰冫⿱丷⿵戊&MJ000945;",
+          "U+2DA97\t𭪗\t⿱⿱丷⿹弓②木",
+          "U+2DAAF\t𭪯\t⿰木⿱丷覀",
+          "U+2DC23\t𭰣\t⿱丷&AJ1-02873;",
+          "U+2DF76\t𭽶\t⿱丷⿸厂⿰咠皮",
+          "U+2E30F\t𮌏\t⿰月⿱丷弓",
+          "U+2E379\t𮍹\t⿱丷⿸厂⿱比舌",
+          "U+2E78D\t𮞍\t⿺辶⿱丷万",
+          "U+2E7A7\t𮞧\t⿺辶⿱丷𡰯",
+          "U+2E8DD\t𮣝\t⿰金⿱丷𭴺",
+          "U+2EBDC\t𮯜\t&U-i001+2FFB;⿱⿱丷𠔿乚⿰𢑑𱕻"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-G.txt",
+        "sha256": "1f8f8cc7d911ccf86c196ce4de43d7e4ca03689ee83d4e3e380120eac336c64d",
+        "entries": 4939,
+        "target_matches": [],
+        "ids_with_丷_on_top": [],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-H.txt",
+        "sha256": "e239d31373777a953c755ba99ae7a502a33823bddd0fc9af4e61e3cd8f209e0c",
+        "entries": 4192,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U+31722\t𱜢\t⿱丷帀",
+          "U+31BAB\t𱮫\t⿰⿸&U-i001+864D;⿱丷用犮",
+          "U+31CAD\t𱲭\t⿰目⿱丷于",
+          "U+31D72\t𱵲\t⿰示⿱丷異",
+          "U+3216B\t𲅫\t⿺辶⿰⿱丷兀斤"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-I.txt",
+        "sha256": "a84694c801290033b7e3f79303c71fcdcae595afc3a47481496dc051832369d0",
+        "entries": 622,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U+2EC1C\t𮰜\t⿰土⿱丷了"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/ids/IDS-UCS-Ext-J.txt",
+        "sha256": "0910def2870d1e4cb38c4064f060de5efc48bb73fee6d5f7447657fa121fa260",
+        "entries": 4298,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U+3247E\t𲑾\t⿱丷了"
+        ],
+        "ids_with_丷_and_丁": [],
+        "donor_entries": []
+      },
+      {
+        "path": "var/font-audit/0373/babelstone-ids.txt",
+        "sha256": "cc2a0a97e6a51ed6ebe59870ef2af66e83f3c3c27387d79b4441bb2d791d78b1",
+        "entries": 97680,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U+4E2B\t丫\t^⿱丷丨$(GHTJKPV)",
+          "U+5151\t兑\t^⿱丷兄$(GHMTV)\t*U+5151≡U+514C",
+          "U+516F\t兯\t^⿱丷𰆊$(GK)",
+          "U+5170\t兰\t^⿱丷三$(G)",
+          "U+5173\t关\t^⿱丷天$(G[H][M][T]J[V])\t^⿱八天$(T[K]P)",
+          "U+517C\t兼\t^⿱丷⿻⿳一{43}八⿰丨丨$(GHTJPV)\t^⿱八⿻⿳一{43}八⿰丨丨$(K)",
+          "U+517E\t兾\t^⿱丷異$(G)\t^⿱八異$(TJKP)",
+          "U+5355\t单\t^⿱丷⿻甲一$(GT)",
+          "U+5914\t夔\t^⿱丷夒$(GHTJP)\t^⿱丷⿱⿸⿹𩑋止㔾夊$(K)",
+          "U+5E63\t幣\t^⿱敝巾$(GHTKPV)\t^⿱⿰⿻丨⿱丷{113}攵巾$(J)",
+          "U+5E76\t并\t^⿱丷开$(GHTJKP)",
+          "U+5F0A\t弊\t^⿱敝廾$(GHTKPV)\t^⿱⿰⿻丨⿱丷{113}攵廾$(J)",
+          "U+5F1A\t弚\t^⿱丷弔$(G)\t^⿱八弔$(HTKP)\t^㇯弟㇒$(X)",
+          "U+5F1F\t弟\t^⿱丷𢎨$(GHTJKPV)\t^⿹弚㇒$(X)",
+          "U+66FE\t曾\t^⿱丷𭥴$(GHT)\t^⿱八𭥴$(JKPV)",
+          "U+6E15\t渕\t^⿲氵关刂$(GHTJ)\t^⿲氵⿱丷天刂$(K)\t^⿰浂刂$(X)",
+          "U+7F8A\t羊\t^⿱䒑𰀁$(GHTJKPV)\t^⿱丷⿱一𰀁$(X)",
+          "U+8641\t虁\t^⿱艹夒$(G)\t^⿱艹⿳⿸⿹𦣻止㔾八夊$(T)\t^⿱卝夒$(J)\t^⿱艹⿱丷夒$(K)\t*U+8641(J)=U+21582;U+8641(K)=U+27144;U+8641(K) was ^⿱艹⿳⿸⿹𦣻止匕儿夊$ in Unicode 5.2",
+          "U+914B\t酋\t^⿱丷酉$(GHTV)\t^⿱八酉$(JKP)",
+          "U+95A2\t関\t^⿵門关$(GHTJV)\t^⿵門⿱丷天$(KP)",
+          "U+9996\t首\t^⿱丷𦣻$(GHTJKPV)\t^⿱䒑自$(X)",
+          "U+9B32\t鬲\t^⿱𠮛⿵冂⿱丷丅$(GHT)\t^⿱𠮛⿵𦉪丅$(JKP)",
+          "U+34B8\t㒸\t^⿱丷豕$(GT)",
+          "U+3840\t㡀\t^⿻丨⿱丷{113}$(G[H]T[V][B])\t^⿻丨⿱八{113}$(JK[P])",
+          "U+4491\t䒑\t^⿱丷一$(HJ)",
+          "U+20253\t𠉓\t^⿱𠆢⿻土⿱丷丷$(G)\t^⿱𠆢⿻丨⿱䒑䒑$(X)",
+          "U+202DC\t𠋜\t^⿰亻⿱丷言$(G)",
+          "U+2041A\t𠐚\t^⿰亻䴡$(GT)\t^⿰亻⿱一⿸⿻⿱丷⿸厂{50}⿰丨丨比$(P)",
+          "U+20503\t𠔃\t^⿱丷丂$(GT)",
+          "U+20504\t𠔄\t^⿱丷匸$(T)",
+          "U+2055A\t𠕚\t^⿵冂⿱䒑小$(T)\t^⿵冂⿱丷𡭕$(X)",
+          "U+20658\t𠙘\t^⿵𠘨⿻⿱丷冊十$(GT)",
+          "U+20A56\t𠩖\t^⿱丷⿸厂肀$(GT)",
+          "U+20A95\t𠪕\t^⿱一⿻⿱丷⿸厂⿱{14}八⿰丨丨$(T)\t^⿱一⿻⿱丷⿸厂⿱{50}八⿰丨丨$(UCS2003)",
+          "U+20B20\t𠬠\t^⿱丷又$(V)",
+          "U+20B76\t𠭶\t^⿱丷⿸{81}⿱乛友$(GT)",
+          "U+20B7B\t𠭻\t^⿻⿱丷丅⿱⿰䶹又⺝$(G)\t^⿱⿻⿱丷丅⿰䶹又用$(T)\t^⿻⿱丷丅⿱⿰䶹又月$(UCS2003)",
+          "U+20BA6\t𠮦\t^⿱丷口$(GT)",
+          "U+20D23\t𠴣\t^⿰口⿱丷句$(GT)",
+          "U+211CF\t𡇏\t^⿴囗⿱丷万$(G)",
+          "U+211E4\t𡇤\t^⿱丷固$(GT)",
+          "U+211EC\t𡇬\t^⿴囗⿱丷正$(G)",
+          "U+211F7\t𡇷\t^⿱丷⿴囗各$(GT)",
+          "U+21224\t𡈤\t^⿱丷園$(GT)",
+          "U+21319\t𡌙\t^⿰土⿱丷㠯$(G)\t^⿰土⿱八⿰丨⿱{50}{50}$(T)",
+          "U+21668\t𡙨\t^⿱大⿱丷⿰冫⿸厂𠚫$(GT)",
+          "U+2187D\t𡡽\t^⿰女⿱合⿵冂⿱丷丅$(G)\t^⿰女⿱合⿵𦉪丅$(T)\t^⿰女⿱𠆢鬲$(X)",
+          "U+21C24\t𡰤\t^⿱丷尸$(GT)",
+          "U+21C9E\t𡲞\t^⿰⿱丷凥古$(GT)\t^⿰𠒁古$(Z)",
+          "U+22189\t𢆉\t^⿱丷干$(GTPV)",
+          "U+2234B\t𢍋\t^⿱丷㫒$(G)",
+          "U+2284D\t𢡍\t^⿰忄鬲$(G)\t^⿰忄⿳一{67}⿵冂⿱丷丅$(UCS2003)",
+          "U+22BAA\t𢮪\t^⿰扌⿱丷共$(V)",
+          "U+236B1\t𣚱\t^⿱⿰⿱丷石台木$(T)",
+          "U+2380C\t𣠌\t^⿰木⿳雨口⿵冂⿱丷丅$(GT)\t^⿰木⿳雨口⿵𦉪丅$(Z)",
+          "U+238D4\t𣣔\t^⿰⿱丷𢀛欠$(G)",
+          "U+23DE8\t𣷨\t^⿲氵⿱丷⿻兀一刂$(G)\t^⿲氵⿱䒑⿻儿一刂$(X)",
+          "U+24568\t𤕨\t^⿱𠆢⿻丨⿱丷⿵冂㸚$(GT)\t^⿱𠆢⿻丨⿱八⿵冂㸚$(P)",
+          "U+24784\t𤞄\t^⿰犭⿱丷旡$(T)",
+          "U+25AC0\t𥫀\t^⿰立⿳一吅⿵冂⿱丷丅$(G)\t^⿰立⿳一吅⿵𦉪丅$(Z)",
+          "U+25AC7\t𥫇\t^⿰立⿱⿰夕正⿵冂⿱丷丅$(G)",
+          "U+26316\t𦌖\t^⿱罒⿰⿱丷⿻𬺻丶支$(G)\t^⿱罒⿰⿱八⿻𬺻丶支$(T)",
+          "U+2634C\t𦍌\t^⿱䒑土$(GHTJV)\t^⿱丷王$(X)",
+          "U+269A7\t𦦧\t^⿱⿴𦥑同⿵冂⿱丷丅$(G)\t^⿱⿴𦥑同⿵𦉪丅$(T)",
+          "U+26CB3\t𦲳\t^⿱艹⿸厂⿱丷⿸尸𠃉$(G)",
+          "U+26FB2\t𦾲\t^⿱艹兾$(G)\t^⿱艹⿱丷異$(T)",
+          "U+2753D\t𧔽\t^⿰虫⿱師⿵冂⿱丷丅$(G)\t^⿰虫⿱師⿵𦉪丅$(T)",
+          "U+27B8B\t𧮋\t^⿰訁⿱崔⿵冂⿱丷丅$(T)",
+          "U+27DED\t𧷭\t^⿰⿱丷貝亭$(T)",
+          "U+2809A\t𨂚\t^⿰𧾷⿱丷共$(V)",
+          "U+28636\t𨘶\t^⿺辶⿱一⿸⿻⿱丷戸⿰丨丨比$(T)",
+          "U+289C2\t𨧂\t^⿰釒⿰⿱丷廾刂$(T)",
+          "U+298A3\t𩢣\t^⿰馬⿱丷亐$(T)",
+          "U+29C2C\t𩰬\t^⿳一⿰口㐄⿵冂⿱丷丅$(GT)\t^⿳一⿰口㐄⿵𦉪丅$(Z)",
+          "U+29C40\t𩱀\t^⿱卝⿳{114}口⿵冂⿱丷丅$(G)\t^⿱艹⿳{114}口⿵冂⿱丷丅$(T)\t^⿱艹⿳{114}口⿵𦉪丅$(Z)",
+          "U+2A4CF\t𪓏\t^⿱⿰民支黹$(T)\t^⿱⿰民支⿱业⿻丨⿱丷{113}$(UCS2003)",
+          "U+2A500\t𪔀\t^⿱⿰⿻丷𠕒攵黽$(G)\t^⿱⿰⿻丨⿱丷⿵冂⿰𠄠𠄠攵黽$(T)",
+          "U+2A5F2\t𪗲\t^⿰⿱丷⿴囗⿰𠄠𠄠令$(T)",
+          "U+2A9B3\t𪦳\t^⿰女⿱旦⿻丨⿱丷⿵冂㸚$(G)\t^⿰女𣍓$(Z)\t*GB 18030-2022 shows the Z-form",
+          "U+2AAB0\t𪪰\t^⿺廴⿱丷西$(T)",
+          "U+2AB46\t𪭆\t^⿰忄⿱丷⿱⿸⿹⿱百八止㔾夊$(K)\t^⿰忄⿳䒑⿲止㒵㔾夊$(X)\t^⿰忄夔$(Z)",
+          "U+2B0E8\t𫃨\t^⿰糹⿱丷{46}$(T)",
+          "U+2B743\t𫝃\t^⿻丅⿱丷⿵冂𠈌$(J)\t^⿻𮦆丷$(X)",
+          "U+2B74D\t𫝍\t^⿵冂⿱䒑止$(J)\t^⿵冂⿱丷正$(X)",
+          "U+2B88A\t𫢊\t^⿱丷个$(U)",
+          "U+2BB0B\t𫬋\t^⿱吅⿳一{67}⿵冂⿱丷丅$(G)\t^⿱吅鬲$(Z)",
+          "U+2BC71\t𫱱\t^⿰女⿱业⿻丨⿱丷⿵冂⿰丨丨$(G)\t^⿰女黹$(Z)\t*GB 18030-2022 shows the Z-form",
+          "U+2C3BF\t𬎿\t^⿱丷田$(G)",
+          "U+2C528\t𬔨\t^⿰立⿱一⿻⿱丷⿸厂⿱{50}八⿰丨丨$(J)\t^⿰立𠪕$(Z)",
+          "U+2CA90\t𬪐\t^⿰⿱丷𣅆阝$(V)",
+          "U+2CD33\t𬴳\t^⿳一吅⿵冂⿱丷丅$(G)",
+          "U+2CF38\t𬼸\t^⿱丷亅$(J)",
+          "U+2CFB9\t𬾹\t^⿰亻⿱丷⿻⿱{43}八⿰丨丨$(J)",
+          "U+2D044\t𭁄\t^⿱丷𡕒$(J)",
+          "U+2D063\t𭁣\t^⿱一⿻⿱丷冄丨$(J)",
+          "U+2D150\t𭅐\t^⿸⿱丷厂匕$(J)",
+          "U+2D275\t𭉵\t^⿱丷⿸厂⿳比{14}口$(J)",
+          "U+2D3D8\t𭏘\t^⿰土⿺辶⿱丷天$(S)\t^⿰土送$(Z)",
+          "U+2D47F\t𭑿\t^⿵戊⿱丷女$(J)",
+          "U+2D60A\t𭘊\t^⿸⿱丷厂巳$(J)",
+          "U+2D6B6\t𭚶\t^⿰弓⿱一⿻⿱丷⺝丨$(J)\t^〾⿰弓⿳一⺌用$(X)",
+          "U+2D785\t𭞅\t^⿰忄⿺辶⿱八天$(J)\t^⿰忄⿺辶⿱丷天$(S)\t^⿰忄送$(Z)",
+          "U+2D7F1\t𭟱\t^⿱丷⿸厂戈$(J)",
+          "U+2D7F9\t𭟹\t^⿰冫⿱丷⿵戊㠯$(J)\t^⿰冫⿽⿵戊㠯丷$(X)",
+          "U+2DA97\t𭪗\t^⿱丷𭩲$(J)\t^⿱弟木$(K)",
+          "U+2DAAF\t𭪯\t^⿰木⿱丷覀$(J)",
+          "U+2DC23\t𭰣\t^⿳丷𡗗氺$(J)\t^⿱丷泰$(X)",
+          "U+2DF76\t𭽶\t^⿱丷⿸厂⿰？皮$(S)",
+          "U+2E30F\t𮌏\t^⿰月⿱丷弓$(J)",
+          "U+2E379\t𮍹\t^⿱丷⿸厂⿱比舌$(J)",
+          "U+2E78D\t𮞍\t^⿺辶⿱丷万$(S)",
+          "U+2E7A7\t𮞧\t^⿺辶⿱丷𡰯$(S)",
+          "U+2E8DD\t𮣝\t^⿰釒⿱丷𭴺$(S)",
+          "U+2EBA0\t𮮠\t^⿱龷⿻丨⿱丷{113}$(J)\t^⿱龷㡀$(Z)",
+          "U+2EBDC\t𮯜\t^⿱⿱丷𠔿⿰𢑑⿺乚𱕻$(J)",
+          "U+2EC1C\t𮰜\t^⿰土⿱丷了$(G)",
+          "U+300B8\t𰂸\t^⿰亻⿱丷𬑔$(G)",
+          "U+31722\t𱜢\t^⿱丷帀$(V)\t^⿱䒑巾$(X)",
+          "U+31BAB\t𱮫\t^⿰⿸{96}⿱丷⿵冂𰀁犮$(T)\t^⿰⿸{96}⿱丷用犮$(Z)",
+          "U+31CAD\t𱲭\t^⿰目⿱丷于$(T)",
+          "U+31D42\t𱵂\t^⿲石⿻⿱二口大⿱丷𤴓$(T)",
+          "U+31D72\t𱵲\t^⿰示⿳⿱丷⿻甲⿰十十一八$(T)\t^⿰礻兾$(Z)",
+          "U+3216B\t𲅫\t^⿺辶⿰⿱丷兀斤$(T)"
+        ],
+        "ids_with_丷_and_丁": [
+          "U+26324\t𦌤\t^⿱⿵冂从⿰⿳亠丷⿹丁夕攴$(GT)"
+        ],
+        "donor_entries": [
+          "U+827C\t艼\t^⿱艹丁$(GHTKP)"
+        ]
+      },
+      {
+        "path": "var/font-audit/0367/cjkvi-ids.txt",
+        "sha256": "bfc70a8c09f9f5616ebf0543bd6681e67314e9f7ae2307e5ae8c6f15bdc5c6a6",
+        "entries": 88937,
+        "target_matches": [],
+        "ids_with_丷_on_top": [
+          "U+4E26\t並\t⿱䒑业\t⿱丷亚",
+          "U+4E2B\t丫\t⿱丷丨",
+          "U+5151\t兑\t⿱丷兄",
+          "U+516F\t兯\t⿱丷⿱𠃌丨",
+          "U+5170\t兰\t⿱丷三",
+          "U+5173\t关\t⿱丷天[G]\t⿱八天[T]",
+          "U+517E\t兾\t⿱丷異[G]\t⿱八異[TJK]",
+          "U+51FD\t函\t⿶凵⿻了⿱丷八[GTV]\t⿶凵⿻丂⿱丷八[JK]",
+          "U+534A\t半\t⿱丷⿻二丨[GTJV]\t⿱八⿻二丨[K]",
+          "U+5355\t单\t⿱丷⿻甲一",
+          "U+5841\t塁\t⿳田⿱丷八土",
+          "U+5914\t夔\t⿱丷夒",
+          "U+5C6C\t屬\t⿸尸⿱⿻丨⿱丷八蜀",
+          "U+5E76\t并\t⿱丷开",
+          "U+5F1A\t弚\t⿱丷弔[G]\t⿱八弔[TK]",
+          "U+5F1F\t弟\t⿱丷𢎨",
+          "U+5F93\t従\t⿰彳⿱丷𤴓\t⿰彳⿱䒑龰",
+          "U+6442\t摂\t⿰扌⿱耳⿱丷八",
+          "U+66FE\t曾\t⿱丷𭥴[GTV]\t⿱八𭥴[JK]",
+          "U+697D\t楽\t⿱⿴⿱丷八白木[GJK]\t⿱⿴⿱丷八白朩[T]",
+          "U+6C3A\t氺\t⿻亅⿱丷八",
+          "U+6E0B\t渋\t⿰氵⿱止⿱丷八",
+          "U+7280\t犀\t⿸尸⿱⿻丨⿱丷八牛",
+          "U+7387\t率\t⿱⿻玄⿱丷八十",
+          "U+7582\t疂\t⿳田⿱丷八冝",
+          "U+810A\t脊\t⿱⿻人⿱丷八月[GJK]\t⿱⿻人⿱丷八⺼[T]",
+          "U+8931\t褱\t⿳亠眔𧘇[GT]\t⿳亠⿱罒⿻丨⿱丷八𧘇[JK]",
+          "U+8EE3\t軣\t⿱車⿱丷八",
+          "U+914B\t酋\t⿱丷酉[GTJ]\t⿱八酉[K]",
+          "U+9FB9\t龹\t⿱丷夫",
+          "U+34B8\t㒸\t⿱丷豕\t⿱八豕[X]",
+          "U+3791\t㞑\t⿸尸⿻乚⿱丷八",
+          "U+43EE\t䏮\t⿰月⿱力⿱丷八",
+          "U+4491\t䒑\t⿱丷一",
+          "U+F961\t率\t⿱⿻玄⿱丷八十",
+          "U+F9DB\t率\t⿱⿻玄⿱丷八十",
+          "U+202DC\t𠋜\t⿰亻⿱丷言",
+          "U+20503\t𠔃\t⿱丷丂",
+          "U+20504\t𠔄\t⿱丷匸",
+          "U+20552\t𠕒\t⿻冂⿻丨⿱丷八\t⿻巾⿱丷八",
+          "U+2095B\t𠥛\t⿷匚⿳⿱丷⿻コ丨口⿻匚人\t⿷匚𣍄[X]",
+          "U+20982\t𠦂\t⿻十⿱丷八",
+          "U+209B8\t𠦸\t⿱⿻言⿱丷八十",
+          "U+20A56\t𠩖\t⿱丷⿸厂肀",
+          "U+20B20\t𠬠\t⿱丷又",
+          "U+20B76\t𠭶\t⿱丷⿸厂⿳⿻コ⿰丨丨乛友",
+          "U+20BA6\t𠮦\t⿱丷口",
+          "U+20D23\t𠴣\t⿰口⿱丷句",
+          "U+211CF\t𡇏\t⿴囗⿱丷万",
+          "U+211E4\t𡇤\t⿱丷固",
+          "U+211EC\t𡇬\t⿴囗⿱丷正",
+          "U+211F7\t𡇷\t⿱丷⿴囗各",
+          "U+21224\t𡈤\t⿱丷園",
+          "U+2149B\t𡒛\t⿰土⿸尸⿱⿻丨⿱丷八年",
+          "U+2177C\t𡝼\t⿸尸⿱⿻丨⿱丷八女",
+          "U+21C24\t𡰤\t⿱丷尸",
+          "U+21C55\t𡱕\t⿸尸⿻七⿱丷八",
+          "U+21C67\t𡱧\t⿸尸⿱⿻丨⿱丷八九",
+          "U+21C98\t𡲘\t⿸尸⿱⿻丨⿱丷八水",
+          "U+21C9E\t𡲞\t⿰⿱丷凥古\t⿰𠒁古",
+          "U+21CA9\t𡲩\t⿸尸⿱⿻丨⿱丷八比",
+          "U+21CAC\t𡲬\t⿸尸⿱⿻丨⿱丷八出",
+          "U+22189\t𢆉\t⿱丷干\t⿱䒑十",
+          "U+222D0\t𢋐\t⿸广⿱⿻人⿱丷八貝",
+          "U+2234B\t𢍋\t⿱丷㫒",
+          "U+22BAA\t𢮪\t⿰扌⿱丷共",
+          "U+22D1C\t𢴜\t⿰扌⿱⿴⿱丷八白几",
+          "U+23344\t𣍄\t⿳⿱丷⿻コ丨日⿻匚人",
+          "U+235EB\t𣗫\t⿰木⿱止⿱⿻㇉⿱丷八一",
+          "U+236B1\t𣚱\t⿱⿰⿱丷石台木",
+          "U+238D4\t𣣔\t⿰⿱丷𢀛欠",
+          "U+239B3\t𣦳\t⿰⿳止⿻人⿱丷八目⿱支立",
+          "U+23DE8\t𣷨\t⿲氵⿱丷⿻二儿刂",
+          "U+23F20\t𣼠\t⿰氵⿳亠⿴⿱丷八幺几",
+          "U+2408E\t𤂎\t⿰氵⿸尸⿱⿻丨⿱丷八两",
+          "U+24568\t𤕨\t⿱人⿱丷⿻巾㸚",
+          "U+24784\t𤞄\t⿰犭⿱丷旡",
+          "U+25856\t𥡖\t⿰禾⿸尸⿱⿻丨⿱丷八十",
+          "U+25898\t𥢘\t⿰禾⿸尸⿱⿻丨⿱丷八云",
+          "U+258E1\t𥣡\t⿰禾⿸尸⿱⿻丨⿱丷八舛",
+          "U+26316\t𦌖\t⿱罒⿰⿱丷⿻𬺻丶支",
+          "U+2752D\t𧔭\t⿱⿱丷⿴西人䖵",
+          "U+27536\t𧔶\t⿰舟⿳火⿻人⿱丷八虫",
+          "U+278AA\t𧢪\t⿲⿱丷⿱日小頁見",
+          "U+27DED\t𧷭\t⿰⿱丷貝亭",
+          "U+2809A\t𨂚\t⿰𧾷⿱丷共",
+          "U+28648\t𨙈\t⿺辶⿸尸⿱⿻丨⿱丷八韋",
+          "U+289C2\t𨧂\t⿲金⿱丷廾刂",
+          "U+296FB\t𩛻\t⿸尸⿱⿻丨⿱丷八食",
+          "U+298A3\t𩢣\t⿰馬⿱丷亐",
+          "U+2A5F2\t𪗲\t⿰⿱丷⑦令",
+          "U+2AAB0\t𪪰\t⿺廴⿱丷西",
+          "U+2AF60\t𪽠\t⿰⿱⿴⿱丷八白儿由",
+          "U+2B0E8\t𫃨\t⿰糸⿱丷⿻日乚",
+          "U+2B1E5\t𫇥\t⿱丷下",
+          "U+2B74D\t𫝍\t⿵冂⿱丷正",
+          "U+2B753\t𫝓\t⿰十⿱力⿱丷八",
+          "U+2B88A\t𫢊\t⿱丷个",
+          "U+2B92C\t𫤬\t⿴⿱丷八八",
+          "U+2B933\t𫤳\t⿰⿱丷⿳⿴ユ丨日旡末",
+          "U+2B96E\t𫥮\t⿰㐫⿳⿴⿱丷八同一八",
+          "U+2BBB5\t𫮵\t⿰土⿸尸⿱⿻丨⿱丷八舛",
+          "U+2BBC6\t𫯆\t⿰⿳⿴⿱丷八同一八声",
+          "U+2BD60\t𫵠\t⿸尸⿱⿻丨⿱丷八㐄",
+          "U+2BEE1\t𫻡\t⿰忄⿳亠吅⿱⿻丨⿱丷八𧘇",
+          "U+2C3BF\t𬎿\t⿱丷田",
+          "U+2C5F7\t𬗷\t⿰糹⿲丿⿻𦘒⿱丷八丨",
+          "U+2CC88\t𬲈\t⿱⿻几二⿳⿴⿱丷八同一八",
+          "U+2CF38\t𬼸\t⿱丷亅",
+          "U+2CFB9\t𬾹\t⿰亻⿱丷⿻⿻コ一④",
+          "U+2D044\t𭁄\t⿱丷𡕒",
+          "U+2D0F2\t𭃲\t⿰⿱双⿱丷八刂",
+          "U+2D12B\t𭄫\t⿱丷男",
+          "U+2D150\t𭅐\t⿱丷𠨬",
+          "U+2D275\t𭉵\t⿱丷⿸厂⿳比ユ口",
+          "U+2D3E9\t𭏩\t⿰土⿱⿻人⿱丷八目",
+          "U+2D60A\t𭘊\t⿱丷⿸厂巳",
+          "U+2D7F1\t𭟱\t⿱丷⿸厂戈",
+          "U+2D7F9\t𭟹\t⿰冫⿱丷⿵戊㠯",
+          "U+2D983\t𭦃\t⿱⿻人⿱丷八日",
+          "U+2DA97\t𭪗\t⿱丷𭩲",
+          "U+2DAAF\t𭪯\t⿰木⿱丷覀",
+          "U+2DC23\t𭰣\t⿱丷泰",
+          "U+2DCBE\t𭲾\t⿰氵⿳止冖⿱⿱丷八日",
+          "U+2DD11\t𭴑\t⿱火⿱丷八",
+          "U+2DF76\t𭽶\t⿱丷⿸厂⿰咠皮",
+          "U+2DF89\t𭾉\t⿳由⿱丷八皿",
+          "U+2E30F\t𮌏\t⿰月⿱丷弓",
+          "U+2E379\t𮍹\t⿱丷⿸厂⿱比舌",
+          "U+2E42A\t𮐪\t⿱艹⿳口⿱丷八木",
+          "U+2E4FC\t𮓼\t⿱虫⿱丷八",
+          "U+2E6CE\t𮛎\t⿱足⿱丷八",
+          "U+2E71B\t𮜛\t⿰𧾷⿱⿻人⿱丷八貝",
+          "U+2E78D\t𮞍\t⿺辶⿱丷万",
+          "U+2E8DD\t𮣝\t⿰金⿱丷𭴺",
+          "U+2E914\t𮤔\t⿵門⿱日⿱丷八",
+          "U+2F84E\t噑\t⿰口⿳白⿻丨⿱丷八十"
+        ],
+        "ids_with_丷_and_丁": [
+          "U+26324\t𦌤\t⿱⿵冂从⿰⿱⿱亠丷⿹丁夕攴",
+          "U+28E8A\t𨺊\t⿰阝⿱⿱⿱亠丷冖丁"
+        ],
+        "donor_entries": [
+          "U+827C\t艼\t⿱艹丁"
+        ]
+      }
+    ]
+  },
+  "shape_search": {
+    "counts": {
+      "guji-plane0.ttf": 29008,
+      "guji-plane2.ttf": 61120,
+      "guji-planef.ttf": 42520
+    },
+    "reviewed": "Top 48 of each small font via figures/e716/font-candidates.png; the plane0 leader 亇 U+4E87 was rendered and scored separately as the nearest encoded relative.",
+    "result": "No matching target found",
+    "limitation": "Candidate ranking plus finite visual review; not manual examination of every glyph or proof of global Unicode absence."
+  },
+  "calibration": "chamfer-calibration.json: composition 2.046 is the best of every control; nearest is the encoded relative 亇 3.050, then 𢆉 3.760, 艼 with the wrong top 4.642, bottom-only 5.829, 丁 standalone 6.285, 平 6.367, 𠔃 7.082, headword 兮 8.318, top-only 21.584; gate 2.6.",
+  "allocation": {
+    "cp": "E716",
+    "note": "E701, E704-E715 occupied; E702/E703 reserved historical slots; E716 absent from all four cmap tables."
+  },
+  "annotation_before": {
+    "path": "kangxi-gold/annotations/0582.gj",
+    "sha256": "0d46c6e9f57e1e925cbe71619782b2cea1463ae4855813ec66d056a40db0c6d8",
+    "tracked": false,
+    "target_occurrences": 1
+  },
+  "rollback": {
+    "git_head": "821ec8551527909cc8c479bcdd779acac7e6015a",
+    "font_git_blob": "5c3d10258657777ae20b6c58e21508b9ffdb594c"
+  }
+}

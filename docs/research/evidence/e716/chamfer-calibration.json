@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-24T10:14:02+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching patcher; temporary diagnostic slots in memory only",
+  "input": "tools/dataset/font-sources/e716-scan-mask.png",
+  "input_sha256": "bb83da32221ec2ac210e1ade89864aa16fa845215a2a3169a14945fa46512fcb",
+  "final_weak_regression_gate": 2.6,
+  "scores": {
+    "composition": 2.0458162435462452,
+    "top-only": 21.584423948869883,
+    "bottom-only": 5.8287520502866865,
+    "𠔃-same-top-wrong-bottom": 7.081807054013815,
+    "艼-wrong-top": 4.642322948067908,
+    "丁-standalone": 6.284626020266648,
+    "sibling-平": 6.367215905225809,
+    "headword-兮": 8.317614006047972,
+    "亇-nearest-encoded-single-top-stroke": 3.0502788709823836,
+    "𢆉-⿱丷干-plane2": 3.759949046938835
+  },
+  "glyph_sha256": "0730d24539f336b6ae716110f0e49e0a0cf1ec8a203d9265cd0e949a3f80f767",
+  "decision": "The composition (2.046) is the best of every control, which confirms both halves are present and placed like the woodblock; the nearest encoded relative is 亇 U+4E87 (3.050), which has a single top stroke where the woodblock shows two (丷). The hook itself is a small feature at this resolution and no encoded glyph carries a hook-less 丷-over-vertical form, so the scan metric cannot arbitrate the hook; identity rests on the user transcription and the woodblock stroke reading."
+}

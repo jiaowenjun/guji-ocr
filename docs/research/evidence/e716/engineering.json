@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-24T10:25:56+08:00",
+  "environment": "ProductVersion:\t\t27.2.1",
+  "python": "Python 3.9.6",
+  "fontTools": "4.60.2",
+  "commands": [
+    "python3 tools/dataset/guji_ba_ding_components.py  (frozen recipe rebuild: PASS, digest 0730d245...)",
+    "python3 tools/dataset/verify_e716.py  (structure + glyph + part-spacing verification: PASS)",
+    "npm test  (25 files, 1524 tests passed)",
+    "npm run build  (passed; pre-existing large-chunk warning retained)",
+    "dist/fonts vs public/fonts: plane0/plane2/planef/large all sha256-equal",
+    "git diff --check: clean"
+  ],
+  "registry_json_valid": true,
+  "note": "Tests ran on the current workspace, which carries parallel uncommitted proofreading changes (four page drafts and the manifest); not a clean-tree result. None of those files are imported by the E716 verification scripts."
+}

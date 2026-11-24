@@ -1,5 +1,7 @@
 # 资料核查证据说明
 
+新增字体证据：**[E716〈丷丁〉补录报告](../2026-11-24-U+E716丷丁补录报告.md)**（@582 兮条「俗作〈丷丁〉」，**首个上下结构**；**第三例站方转录分歧**：站方作〈丷下丅〉，用户依原图更正），对应 [补前身份／字体审计](e716/audit.json)（按部件穷举的 ⿱丷X 检索、最近编码近亲 亇 U+4E87）、[候选检索](e716/font-search.json)、[干跑](e716/dry-run.json)、[扫描距离校准（含 亇/𢆉 近亲对照）](e716/chamfer-calibration.json)、[正式写入／完整供体／全量保护／上下间距检查](e716/patch-verification.json)、[582 页单点替换](e716/annotation.json)、[浏览器渲染与 canvas 墨迹探针](e716/browser.json)、[工程回归](e716/engineering.json)。上取𠔃的上半丷，下取艼的下半丁。
+
 新增字体证据：**[E715〈亻𡿺〉补录报告](../2026-11-23-U+E715亻𡿺补录报告.md)**（@452 㑎条「【姓苑】作〈亻𡿺〉」，**第二例站方转录分歧**：站方作〈亻𡿸〉，用户依原图更正），对应 [补前身份／字体审计](e715/audit.json)（含站方写法 U+21FF8 与右部 U+21FFA 的 Unihan 记录、按部件穷举的 IDS 检索、近亲 𠈈 ⿰亻囟）、[候选检索](e715/font-search.json)、[干跑](e715/dry-run.json)、[扫描距离校准（含站方写法对照组）](e715/chamfer-calibration.json)、[正式写入／完整供体／全量保护](e715/patch-verification.json)、[452 页单点替换](e715/annotation.json)、[浏览器渲染与 canvas 墨迹探针](e715/browser.json)、[工程回归](e715/engineering.json)。左取㑎的完整亻，右取惱的完整右部（巛＋囟）。
 
 新增字体证据：**[E714〈谷几〉补录报告](../2026-11-23-U+E714谷几补录报告.md)**（@463 𠈻条「與𠠶𤸁〈谷几〉極劇字別義通」），对应 [补前审计](e714/audit.json)、[候选检索](e714/font-search.json)、[干跑](e714/dry-run.json)、[校准](e714/chamfer-calibration.json)、[写入验证](e714/patch-verification.json)、[463 页替换](e714/annotation.json)、[浏览器渲染](e714/browser.json)、[工程回归](e714/engineering.json)。双外部供体：𧮭的完整谷＋𠙆的完整几。

@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-24T10:24:52+08:00",
+  "app": "guji-preview-grid dev (vite, localhost:5173), page @582 (picker text: 第 271/276 页 · @582)",
+  "cache_stamp_first": "index.css stamp was bumped to …-e716-1 BEFORE the browser gate; the dev server served 17,258,144 bytes under the new URL before the probe (only one dev server was listening).",
+  "tab_policy": "No controlled or user tabs existed beforehand. Verification ran in a newly opened agent-controlled tab which was closed afterwards; tab lists before/after were compared and nothing else disappeared.",
+  "cell": {
+    "selector": ".m-cell containing U+E716",
+    "count": 1,
+    "font_size_px": 7.8823,
+    "cell_rect": [
+      549.1,
+      300.0,
+      9.85,
+      10.59
+    ],
+    "css_font_stack_head": "GujiPlane0",
+    "total_cells_on_page": 342,
+    "station_wrong_char_U+4E05_in_page": false,
+    "size_note": "Page 582 lays out with more columns than earlier pages, so its cells render at about 7.9 px in this viewport; that is the page layout, not a change of this insert. The canvas probe below is the reliable rendering check; legibility at normal sizes is covered by figures/e716/small-text-context.png (16-48 px)."
+  },
+  "canvas_probe": {
+    "method": "page canvas, 100px font, single family (no fallback); ink = alpha>40 pixels in 128x128",
+    "E716": {
+      "ink": 1196,
+      "bbox": [
+        16,
+        16,
+        111,
+        112
+      ],
+      "verdict": "real glyph via GujiPlane0"
+    },
+    "E717_unmapped_control": {
+      "ink": 0,
+      "verdict": "blank"
+    },
+    "U+827C 艼 (bottom donor, GujiPlane0)": {
+      "ink": 1296
+    },
+    "U+20503 𠔃 (top donor, GujiPlane2)": {
+      "ink": 1368
+    },
+    "U+4E87 亇 (nearest encoded relative, GujiPlane0)": {
+      "ink": 1209
+    },
+    "conclusion": "E716 renders real ink through GujiPlane0 while the unmapped E717 draws zero; the single cell displays the patched glyph itself, not a fallback or tofu."
+  },
+  "screenshot": "evidence/e716/browser-cell.png (70x70 clip around the cell)"
+}
