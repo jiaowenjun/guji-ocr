@@ -173,7 +173,7 @@ it("换字、补空格和大字重排都复用同一原图结果，请求不含�
   await show(316, "@316\n");
   await flush();
   expect(fetcher).toHaveBeenCalledTimes(1);
-  expect(JSON.parse((fetcher.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)).toEqual({ page: 316 });
+  expect(JSON.parse((fetcher.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)).toEqual({ page: 316, rings: true });
   expect(container.querySelectorAll("[data-scan-band]")).toHaveLength(8);
 });
 

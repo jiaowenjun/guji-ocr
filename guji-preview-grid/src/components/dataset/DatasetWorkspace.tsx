@@ -18,13 +18,16 @@ import { resolvePageScan, type DatasetConfig } from "@/datasets/config";
 import type { PageEntry } from "./DatasetView";
 import { ScanGridOverlay, ScanGridStatus } from "./ScanGridOverlay";
 import { ScanHintLayer } from "./ScanHintLayer";
+import { ScanRingLayer } from "./ScanRingLayer";
 import { useScanGrid } from "./use-scan-grid";
 import { activeCellRect, compareBlankCells } from "./scan-grid";
 import { findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
+import { resolveRings, type RingHint } from "./circled-labels";
 
 const SAVE_SHORTCUT_HINT = /Mac|iPod|iPhone|iPad/.test(navigator.platform) ? "⌘S" : "Ctrl+S";
 const stem = (page: number) => String(page).padStart(4, "0");
 const cellKey = ({ band, col, row }: MissingStarHint["scan"]) => `${band}:${col}:${row}`;
+const ringKey = ({ band, x, y }: RingHint["ring"]) => `ring:${band}:${x}:${y}`;
 /** 右键删除的提示，按原图格记；只属于记下时的那一页 */
 interface Dismissed { page: number | undefined; cells: ReadonlySet<string> }
 const NO_CELLS: ReadonlySet<string> = new Set();
@@ -128,6 +131,15 @@ export function DatasetWorkspace({
     })),
     [starHints],
   );
+  // 原图圈注 → 转写里对应的圈注（整页阅读序对齐，不随光标变化）；未录的左键补 #(标签)，只改编辑缓冲
+  const ringHints = useMemo(() => {
+    const current = laidPages[0];
+    return scanGrid.grid?.rings?.length && current?.no === page ? resolveRings(irDoc, current, scanGrid.grid, text ?? "") : [];
+  }, [irDoc, laidPages, page, scanGrid.grid, text]);
+  const visibleRings = useMemo(
+    () => (dismissedCells.size ? ringHints.filter((hint) => hint.done || !dismissedCells.has(ringKey(hint.ring))) : ringHints),
+    [ringHints, dismissedCells],
+  );
 
   // ---- 编辑器 ↔ 渲染列联动（当前 IR 的 src 偏移） ----
   const [cursor, setCursor] = useState<number | null>(null);
@@ -173,6 +185,14 @@ export function DatasetWorkspace({
   }, [page]);
   const dismissScanHint = useCallback((hint: MissingStarHint) => dismissCell(cellKey(hint.scan)), [dismissCell]);
   const dismissInlineHint = useCallback((hint: InlineHint) => { if (hint.id !== undefined) dismissCell(hint.id); }, [dismissCell]);
+  const dismissRing = useCallback((hint: RingHint) => dismissCell(ringKey(hint.ring)), [dismissCell]);
+  // 标签读不出时补 #( )，光标落进括号里等用户填；已经补过空的 #( ) 就只把光标放回去
+  const onRingHint = useCallback((hint: RingHint) => {
+    if (hint.insertAt === null) return;
+    if (hint.open) { editorRef.current?.revealPosition(hint.caret ?? hint.insertAt); return; }
+    editorRef.current?.insertText(hint.insertAt, hint.insert);
+    if (hint.ring.label === null) editorRef.current?.revealPosition(hint.caret ?? hint.insertAt + hint.insert.length);
+  }, []);
   // 渲染 unit 对齐版框内容宽（而非整图宽），矩阵视图下渲染页宽 = frameWidth
 
   // 原图列内容宽高 → 显示宽 → 渲染 unit（同宽联动）
@@ -233,6 +253,9 @@ export function DatasetWorkspace({
                 />
                 {scanGrid.grid && (scanCells || blanksOnly) ? (
                   <ScanHintLayer grid={scanGrid.grid} hints={starHints} onHint={onScanHint} onDismiss={dismissScanHint} />
+                ) : null}
+                {scanGrid.grid?.rings?.length ? (
+                  <ScanRingLayer grid={scanGrid.grid} hints={visibleRings} onHint={onRingHint} onDismiss={dismissRing} />
                 ) : null}
               </div>
             ) : null}

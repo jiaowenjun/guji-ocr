@@ -5,6 +5,19 @@ import type { CharHighlight } from "@/ir/types";
 import type { L3Page } from "@/ir/layout3";
 
 export type ScanBandBox = [number, number, number, number];
+/** 原图识别出的圈注（字头上方的带圈序号／增）：细笔画正圆，圆心在大列中轴的行界上。 */
+export interface ScanRing {
+  /** 所在大列，从右数（0 = 最右），与 bands 同序 */
+  band: number;
+  /** 圆心与半径，原图像素 */
+  x: number;
+  y: number;
+  r: number;
+  /** 圆心所在的行界：3 = 第 3、4 行之间（行号从 0 数），圈占这两行 */
+  row: number;
+  /** 与已标注的圈注裁片最相近的标签；null = 读不出或不在已知标签里 */
+  label: string | null;
+}
 export interface ScanGrid {
   width: number;
   height: number;
@@ -15,6 +28,8 @@ export interface ScanGrid {
   /** 各大列的大字所在行、居中小字（古文标签）所在行；只来自原图墨迹。旧缓存与测试桩可缺省。 */
   large_rows?: number[][];
   centered_rows?: number[][];
+  /** 原图里的圈注，按阅读序。旧缓存与测试桩可缺省。 */
+  rings?: ScanRing[];
 }
 
 /** 双向比较固定版框内的空格：两侧都空为匹配，仅一侧空为不匹配。

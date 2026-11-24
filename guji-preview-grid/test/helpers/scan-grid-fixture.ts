@@ -1,5 +1,6 @@
-import type { ScanGrid } from "../../src/components/dataset/scan-grid";
+import type { ScanGrid, ScanRing } from "../../src/components/dataset/scan-grid";
 import type { L3Page } from "../../src/ir/layout3";
+import type { IRDocument } from "../../src/ir/types";
 
 /** 与给定页面完全一致的原图网格，模拟检测器的报告：占位与没有文字的小格 → 空格，大字／居中标签 → 锚点行，
  *  其余有文字的小格视为有墨。ink 额外指定报为有墨的格子（如落在锚点行之外的圈注）。 */
@@ -23,4 +24,22 @@ export function gridFor(page: L3Page, ink: Array<[band: number, col: number, row
     centered_rows.push(centered);
   }
   return { width: 1130, height: 1679, bands, blank_cells, large_rows, centered_rows };
+}
+
+/** reference 页里每个圈注在原图上的圈：圆心在大列中轴、所在大字格两行的行界上，半径 0.8 格。
+ *  labels 按大列序号改写读出的标签（null = 读不出），用来模拟识别结果与转写不一致。 */
+export function ringsFor(doc: IRDocument, page: L3Page, labels: Record<number, string | null> = {}): ScanRing[] {
+  const circled = new Set(doc.overlays.filter((overlay) => overlay.kind === "circle").map((overlay) => overlay.target));
+  const rings: ScanRing[] = [];
+  page.bands.forEach((band, bi) => {
+    const [x1, y1, x2, y2] = [1000 - (bi + 1) * 120, 168 + bi, 1000 - bi * 120, 1564 + bi];
+    const rowHeight = (y2 - y1) / 24;
+    for (const item of band.items) {
+      if (item.kind !== "large" || !circled.has(item.elId)) continue;
+      const row = item.r + 1;
+      rings.push({ band: bi, x: (x1 + x2) / 2, y: y1 + row * rowHeight, r: ((x2 - x1) / 2 + rowHeight) / 2 * .8, row,
+        label: bi in labels ? labels[bi] : item.text });
+    }
+  });
+  return rings;
 }

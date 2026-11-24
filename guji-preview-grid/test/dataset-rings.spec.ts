@@ -1,0 +1,219 @@
+// @vitest-environment jsdom
+// 真实 DatasetView → IR → 原图圈注对齐 → 原图侧的圈与编辑器的插入命令；只替换编辑器输入和无布局能力的外壳。
+import { act, createElement, useImperativeHandle, type ComponentProps, type ReactNode } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { DatasetView } from "../src/components/dataset/DatasetView";
+import type { GujiEditor } from "../src/components/editor/GujiEditor";
+import type { ScanGrid } from "../src/components/dataset/scan-grid";
+import { KANGXI_DATASET, parseKangxiDocument } from "../src/datasets/kangxi";
+import { layout3 } from "../src/ir/layout3";
+import { gridFor, ringsFor } from "./helpers/scan-grid-fixture";
+
+let editor: ComponentProps<typeof GujiEditor>;
+const revealPosition = vi.fn();
+const insertText = vi.fn();
+vi.mock("../src/components/editor/GujiEditor", () => ({
+  GujiEditor: (props: ComponentProps<typeof GujiEditor>) => {
+    editor = props;
+    useImperativeHandle(props.ref, () => ({ revealPosition, insertText }), []);
+    return null;
+  },
+}));
+vi.mock("../src/components/dataset/HeadwordStrip", () => ({ HeadwordStrip: () => null }));
+vi.mock("../src/components/ui/resizable", () => {
+  const panel = ({ children }: { children: ReactNode }) => createElement("div", null, children);
+  return { ResizablePanelGroup: panel, ResizablePanel: panel, ResizableHandle: () => null };
+});
+
+interface Book { image: string; source: string; grid: ScanGrid }
+const books = new Map<number, Book>();
+let root: Root | null = null;
+let container: HTMLDivElement;
+
+const rings = () => [...container.querySelectorAll<HTMLElement>("[data-scan-ring]")];
+const button = (label: string) => [...document.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent === label)!;
+const pageButton = (label: string) => document.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
+let opened = 0;
+/** 等原图字格识别的防抖请求（切页后同样要等） */
+const settle = () => act(async () => { await vi.advanceTimersByTimeAsync(250); });
+/** 打开若干页：source 是数据集里的 .gj；原图的圈照 reference（缺省即 source）里的圈注给出，readLabels 可改写读出的标签 */
+async function openPages(list: Array<{ source: string; reference?: string; labels?: Record<number, string | null> }>) {
+  // 每页换一个图片名：识别结果按图片名缓存在模块里，同一页会沿用上一条用例的结果。
+  books.clear();
+  for (const [k, { source, reference = source, labels = {} }] of list.entries()) {
+    const doc = parseKangxiDocument(reference);
+    books.set(k + 1, { image: `r${++opened}.jpg`, source,
+      grid: { ...gridFor(layout3(doc)[0]), rings: ringsFor(doc, layout3(doc)[0], labels) } });
+  }
+  const toolbar = document.createElement("div");
+  toolbar.id = "app-toolbar-slot";
+  container = document.createElement("div");
+  document.body.append(toolbar, container);
+  root = createRoot(container);
+  await act(async () => root!.render(createElement(DatasetView)));
+  await settle(); // 挂载时那次防抖请求
+}
+const openPage = (source: string, reference = source, labels: Record<number, string | null> = {}) => openPages([{ source, reference, labels }]);
+const rightClick = (el: HTMLElement) => el.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2 }));
+/** 去掉圈注，字头留一个 # */
+const uncircled = (source: string) => source.replace(/#\([^#()\s]+\)/g, "#");
+const typed = (source: string, hint: { insertAt: number | null; insert: string }) =>
+  hint.insertAt === null ? source : source.slice(0, hint.insertAt) + hint.insert + source.slice(hint.insertAt!);
+
+beforeEach(() => {
+  revealPosition.mockReset().mockImplementation((position: number) => editor.onCursor?.(position));
+  insertText.mockReset();
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+    if (url === "/dataset/page-tool") {
+      return { ok: true, json: async () => ({ ok: true, config: KANGXI_DATASET, pages: [...books].map(([page, { image }]) => ({ page, image, width: 1130, height: 1679 })) }) };
+    }
+    if (url === "/dataset/scan-grid") {
+      const { grid } = books.get(JSON.parse(String(init?.body)).page as number)!;
+      return { ok: true, json: async () => ({ ok: true, ...grid }) };
+    }
+    const gj = /\/(\d+)\.gj$/.exec(url);
+    if (gj) return { ok: true, text: async () => books.get(Number(gj[1]))!.source };
+    throw new Error(`Unexpected fetch: ${url}`);
+  }));
+  vi.useFakeTimers();
+});
+
+afterEach(async () => {
+  if (root) await act(async () => root!.unmount());
+  root = null;
+  document.body.replaceChildren();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+describe("原图圈注（数据集校对区）", () => {
+  it("已录的圈是一圈不可点的描边；删去圈注后变成琥珀色带标签，点原图侧即在字头前补 #(增)，补上后回到描边", async () => {
+    const reference = "@1\n\n#(增)甲\n乙乙乙乙\n";
+    await openPage(reference);
+    expect(rings().map((ring) => [ring.dataset.scanRing, ring.tagName])).toEqual([["done", "SPAN"]]);
+    expect(rings()[0].title).toContain("已录入转写");
+
+    const edited = uncircled(reference);
+    await act(async () => editor.onChange(edited));
+    const [ring] = rings();
+    expect(ring!.dataset.scanRing).toBe("pending");
+    expect(ring!.tagName).toBe("BUTTON");
+    expect(ring!.textContent).toBe("增");
+    expect(ring!.title).toContain("右起第1大列 · 第1行上方");
+    expect(ring!.title).toContain("左键在字头前补 #(增)，右键删除提示");
+
+    await act(async () => (ring as HTMLButtonElement).click());
+    const [at, insert] = insertText.mock.calls[0];
+    expect([edited.slice(at, at + 2), insert]).toEqual(["#甲", "#(增)"]);
+    expect(editor.value).toBe(edited); // 组件不替用户改文本，只把命令交给编辑器
+    expect(revealPosition).not.toHaveBeenCalled();
+
+    await act(async () => editor.onChange(typed(edited, { insertAt: at, insert })));
+    expect(rings().map((ring) => ring.dataset.scanRing)).toEqual(["done"]);
+    expect(container.textContent).toContain("未保存");
+  });
+
+  it("草稿里一个圈都没有：每个圈带自己的标签，各指向自己的字头", async () => {
+    const reference = "@1\n\n#(九)(增)甲\n乙乙乙乙$\n#(二)丁\n戊戊戊戊\n";
+    const draft = "@1\n\n#甲\n乙乙乙乙\n#丁\n戊戊戊戊\n";
+    await openPage(draft, reference);
+    expect(rings().map((ring) => [ring.textContent, ring.dataset.scanRing])).toEqual([["九", "pending"], ["增", "pending"], ["二", "pending"]]);
+    for (const ring of rings()) {
+      insertText.mockClear();
+      await act(async () => (ring as HTMLButtonElement).click());
+      const [at, insert] = insertText.mock.calls[0];
+      expect(draft.slice(at, at + 2)).toBe(insert === "#(二)" ? "#丁" : "#甲");
+    }
+    // 先补上圈的 九，再点下圈的 增：增 落在 九 之后、字头之前
+    await act(async () => editor.onChange(draft.replace("#甲", "#(九)#甲")));
+    insertText.mockClear();
+    await act(async () => rings()[1].click());
+    const [at, insert] = insertText.mock.calls[0];
+    expect([insert, draft.replace("#甲", "#(九)#甲").slice(at - 4, at + 2)]).toEqual(["#(增)", "#(九)#甲"]);
+  });
+
+  it("标签读不出：补 #() 并把光标放进括号里", async () => {
+    const reference = "@1\n\n#(增)甲\n乙乙乙乙\n";
+    const edited = uncircled(reference);
+    await openPage(edited, reference, { 0: null });
+    expect(rings()[0].textContent).toBe("?");
+    await act(async () => (rings()[0] as HTMLButtonElement).click());
+    expect(insertText.mock.calls).toEqual([[edited.indexOf("#甲"), "#()"]]);
+    expect(revealPosition).toHaveBeenLastCalledWith(edited.indexOf("#甲") + 2);
+
+    // 没填标签就再点：不重复补，光标回到括号里；填上才算已录
+    const typed = edited.replace("#甲", "#()#甲");
+    await act(async () => editor.onChange(typed));
+    insertText.mockClear();
+    await act(async () => (rings()[0] as HTMLButtonElement).click());
+    expect(insertText).not.toHaveBeenCalled();
+    expect(revealPosition).toHaveBeenLastCalledWith(edited.indexOf("#甲") + 2);
+    await act(async () => editor.onChange(typed.replace("#()", "#(增)")));
+    expect(rings().map((ring) => ring.dataset.scanRing)).toEqual(["done"]);
+  });
+
+  it("原图圈与已录圈注的标签不同仍算已录；转写里找不到对应字头的圈只提示、点了不插", async () => {
+    const reference = "@1\n\n#(增)甲\n乙乙乙乙\n";
+    await openPage(reference, reference, { 0: "古" });
+    expect(rings().map((ring) => ring.dataset.scanRing)).toEqual(["done"]);
+    await openPage("@1\n\n", reference);
+    expect(rings()[0].title).toContain("找不到对应的字头");
+    await act(async () => (rings()[0] as HTMLButtonElement).click());
+    expect(insertText).not.toHaveBeenCalled();
+  });
+
+  it("页尾的圈：点了接在页尾，叠放的下一个跟着接上", async () => {
+    const reference = `@1\n\n#甲\n${"乙".repeat(18)}\n${"乙".repeat(18)}\n#(十九)\n#(增)\n`;
+    const draft = reference.replace("#(十九)\n", "").replace("#(增)\n", "");
+    await openPage(draft, reference);
+    expect(rings().map((ring) => [ring.textContent, ring.title.includes("字头在下一页")])).toEqual([["十九", true], ["增", true]]);
+    await act(async () => (rings()[0] as HTMLButtonElement).click());
+    expect(insertText.mock.calls).toEqual([[draft.length, "#(十九)\n"]]);
+    await act(async () => editor.onChange(draft + "#(十九)\n"));
+    expect(rings().map((ring) => ring.dataset.scanRing)).toEqual(["done", "pending"]);
+    await act(async () => (rings()[1] as HTMLButtonElement).click());
+    expect(insertText.mock.calls).toEqual([[draft.length, "#(十九)\n"], [draft.length + "#(十九)\n".length, "#(增)\n"]]);
+    await act(async () => editor.onChange(reference));
+    expect(rings().map((ring) => ring.dataset.scanRing)).toEqual(["done", "done"]);
+  });
+
+  it("原图空格显示全关时圈注照旧显示", async () => {
+    const reference = "@1\n\n#(增)甲\n乙乙乙乙\n";
+    await openPage(uncircled(reference), reference);
+    expect(rings()).toHaveLength(1);
+    await act(async () => button("仅显示空格").click());
+    expect(rings()).toHaveLength(1);
+    await act(async () => button("仅显示空格").click());
+  });
+
+  it("右键删除提示：圈消失、不动文本，继续编辑不再出现；换页不影响别的页，回来后恢复显示", async () => {
+    const reference = "@1\n\n#(增)甲\n乙乙乙乙\n", next = "@2\n\n#(二)丁\n戊戊戊戊\n";
+    await openPages([{ source: uncircled(reference), reference }, { source: uncircled(next), reference: next }]);
+    expect(rings()).toHaveLength(1);
+    await act(async () => rightClick(rings()[0]));
+    expect(rings()).toEqual([]);
+    expect(insertText).not.toHaveBeenCalled();
+    expect(container.textContent).toContain(".gj 编辑器 · @1 · 与数据集一致"); // 没有改动文本
+
+    // 继续编辑：同一个圈不再报
+    await act(async () => editor.onChange(uncircled(reference).replace("甲", "丁")));
+    expect(rings()).toEqual([]);
+
+    // 第二页的圈照常显示，右键同样只记在那一页
+    await act(async () => pageButton("下一页").click());
+    await settle();
+    expect(container.textContent).toContain(".gj 编辑器 · @2");
+    expect(rings().map((ring) => ring.textContent)).toEqual(["二"]);
+    await act(async () => rightClick(rings()[0]));
+    expect(rings()).toEqual([]);
+
+    // 回到第一页：提示重新出现
+    await act(async () => pageButton("上一页").click());
+    await settle();
+    expect(container.textContent).toContain(".gj 编辑器 · @1");
+    expect(rings().map((ring) => ring.textContent)).toEqual(["增"]);
+  });
+});

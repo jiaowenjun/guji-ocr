@@ -1,0 +1,200 @@
+import { describe, expect, it } from "vitest";
+import { resolveRings, ringTitle, scanBand } from "../src/components/dataset/circled-labels";
+import type { ScanGrid } from "../src/components/dataset/scan-grid";
+import { parseKangxiDocument } from "../src/datasets/kangxi";
+import { layout3 } from "../src/ir/layout3";
+import { gridFor, ringsFor } from "./helpers/scan-grid-fixture";
+
+const laid = (source: string) => layout3(parseKangxiDocument(source))[0];
+/** 用 reference（完整转写）的原图去检查 current 这份转写 */
+const find = (current: string, reference = current, tweak: (grid: ScanGrid) => ScanGrid = (g) => g) => {
+  const doc = parseKangxiDocument(current), ref = parseKangxiDocument(reference);
+  const grid = tweak({ ...gridFor(laid(reference)), rings: ringsFor(ref, laid(reference)) });
+  return resolveRings(doc, layout3(doc)[0], grid, current);
+};
+const at = (source: string, needle: string, from = 0) => source.indexOf(needle, from);
+/** 去掉圈注：字头簇留一个 #；只剩 # 的行删掉（单独的 # 是一列空大字） */
+const uncircle = (source: string) => source.split("\n")
+  .map((line) => line.replace(/#\([^#()\s]{1,3}\)?/g, "#").replace(/\([^#()\s]{1,3}\)/g, ""))
+  .filter((line) => line.trim() !== "#").join("\n");
+const pending = (source: string, reference = source, tweak?: (grid: ScanGrid) => ScanGrid) =>
+  find(source, reference, tweak).filter((hint) => !hint.done);
+/** 按提示插入之后得到的文本 */
+const applied = (source: string, hint: { insertAt: number | null; insert: string }) =>
+  hint.insertAt === null ? source : source.slice(0, hint.insertAt) + hint.insert + source.slice(hint.insertAt!);
+
+// 一条大列：圈注 + 字头 + 两小列文字。
+const one = "@1\n\n#(增)甲\n乙乙乙乙*又乙乙\n丙丙丙丙\n";
+// 两条大列（行尾 $ 是大列界），各有一个圈注和字头。
+const two = "@1\n\n#(增)甲\n乙乙乙乙乙乙\n丙丙丙丙丙丙$\n#(二)丁\n戊戊戊戊戊戊\n";
+
+describe("原图圈注 → 转写里的圈注", () => {
+  it("已录入的圈注不再提示", () => {
+    expect(find(one).map((hint) => [hint.done, hint.insert, hint.stack])).toEqual([[true, "#(增)", 0]]);
+    expect(find(two).every((hint) => hint.done)).toBe(true);
+    expect(find("@1\n\n#甲\n乙乙乙乙\n")).toEqual([]);
+  });
+
+  it("删去圈注：指向字头之前，补上即恢复原文", () => {
+    const edited = uncircle(one);
+    const [hint] = pending(edited, one);
+    expect(hint).toMatchObject({ done: false, certain: true, insert: "#(增)", stack: 0 });
+    expect(hint.insertAt).toBe(at(edited, "#甲"));
+    expect(applied(edited, hint)).toBe("@1\n\n#(增)#甲\n乙乙乙乙*又乙乙\n丙丙丙丙\n"); // 长写法，格式化会并成字头簇
+    expect(ringTitle(hint)).toContain("左键在字头前补 #(增)");
+  });
+
+  it("叠放圈按自上而下的次序插到已有的圈注之间", () => {
+    const reference = "@1\n\n#(九)(增)甲\n乙乙乙乙\n";
+    const lower = "@1\n\n#(增)甲\n乙乙乙乙\n";
+    const [upper] = pending(lower, reference);
+    expect(upper).toMatchObject({ stack: 0, insert: "#(九)", certain: true });
+    expect(upper.insertAt).toBe(at(lower, "#(增)"));
+    const upperTyped = reference.replace("(增)", "");
+    const [low] = pending(upperTyped, reference);
+    expect(low).toMatchObject({ stack: 1, insert: "#(增)", certain: true });
+    expect(applied(upperTyped, low)).toBe("@1\n\n#(九)#(增)甲\n乙乙乙乙\n");
+  });
+
+  it("旧写法：圈注独占一行、叠在字头行上方", () => {
+    const reference = "@1\n\n#(九)\n#(增)\n#甲\n乙乙乙乙\n";
+    const lower = reference.replace("#(九)\n", "");
+    const [hint] = pending(lower, reference);
+    expect(hint.insertAt).toBe(at(lower, "#(增)"));
+    expect(applied(lower, hint)).toBe("@1\n\n#(九)#(增)\n#甲\n乙乙乙乙\n");
+    const none = reference.replace("#(九)\n", "").replace("#(增)\n", "");
+    expect(pending(none, reference).map((hint) => hint.stack)).toEqual([0, 1]);
+  });
+
+  it("草稿没有圈、大列界也与原图不同：每个圈各指向自己的字头", () => {
+    // 草稿按容量流成一条大列，原图是两条
+    const draft = "@1\n\n#甲\n乙乙乙乙乙乙\n丙丙丙丙丙丙\n#丁\n戊戊戊戊戊戊\n";
+    const hints = pending(draft, two);
+    expect(hints.map((hint) => [hint.ring.band, hint.insert, hint.certain])).toEqual([[0, "#(增)", true], [1, "#(二)", true]]);
+    expect(hints[0].insertAt).toBe(at(draft, "#甲"));
+    expect(hints[1].insertAt).toBe(at(draft, "#丁"));
+    for (const hint of hints) {
+      const after = applied(draft, hint);
+      expect(after.slice(hint.insertAt, hint.insertAt + hint.insert.length + 1)).toBe(`${hint.insert}#`);
+    }
+  });
+
+  it("带尾的圈：圈在大列末尾，字头在下一大列顶部", () => {
+    const reference = `@1\n\n#甲\n${"乙".repeat(20)}\n${"乙".repeat(20)}\n#(增)\n\n#丁\n戊戊戊戊\n`;
+    expect(laid(reference).bands[0].rows).toBe(24);
+    const draft = reference.replace("#(增)\n", "");
+    const [hint] = pending(draft, reference);
+    expect(hint).toMatchObject({ insert: "#(增)", certain: true });
+    expect(hint.insertAt).toBe(at(draft, "#丁"));
+  });
+
+  it("没有圈也没有 * 的草稿同样落对", () => {
+    const draft = uncircle(one).replace("*", "");
+    const [hint] = pending(draft, one);
+    expect(hint).toMatchObject({ certain: true, insertAt: at(draft, "#甲") });
+  });
+
+  it("居中的古文标签：圈注补在字头前，标签不动", () => {
+    const reference = "@1\n\n#(增)一，古文：#弌\n乙乙乙乙\n";
+    const draft = "@1\n\n#一\n古文：\n#弌\n乙乙乙乙\n";
+    const [hint] = pending(draft, reference);
+    expect(hint).toMatchObject({ certain: true, insertAt: at(draft, "#一") });
+  });
+
+  it("页尾的圈：字头在下一页，圈注独占一行接在页尾，叠放的依次接上", () => {
+    const reference = `@1\n\n#甲\n${"乙".repeat(18)}\n${"乙".repeat(18)}\n#(十九)\n#(增)\n`;
+    expect(laid(reference).bands[0].rows).toBe(24);
+    const draft = reference.replace("#(十九)\n", "").replace("#(增)\n", "");
+    const [first, second] = pending(draft, reference);
+    expect(first).toMatchObject({ stack: 0, insert: "#(十九)\n", insertAt: draft.length, pageEnd: true, certain: true });
+    expect(ringTitle(first)).toContain("圈在页尾，字头在下一页");
+    expect(second).toMatchObject({ stack: 1, insert: "#(增)\n", insertAt: draft.length, pageEnd: true });
+    const typed = applied(draft, first);
+    const [next] = pending(typed, reference);
+    expect(applied(typed, next)).toBe(reference);
+    // 文本不以换行结尾时先补换行
+    const open = draft.trimEnd();
+    expect(pending(open, reference)[0].insert).toBe("\n#(十九)\n");
+  });
+
+  it("标签读不出：光标停在括号里", () => {
+    const edited = uncircle(one);
+    const [hint] = find(edited, one, (g) => ({ ...g, rings: g.rings!.map((ring) => ({ ...ring, label: null })) }));
+    expect(hint.caret).toBe(hint.insertAt! + hint.insert.indexOf(")"));
+    expect(applied(edited, hint)[hint.caret!]).toBe(")");
+  });
+
+  it("原图大字槽有杂检不影响；槽漏检时仍指向其后的字头，只是落点不确定", () => {
+    const edited = uncircle(one);
+    const extra = pending(edited, one, (g) => ({ ...g, large_rows: [[0, 1, 2, 3, 8, 9], ...g.large_rows.slice(1)] }));
+    expect(extra).toHaveLength(1);
+    expect(extra[0]).toMatchObject({ certain: true, insertAt: at(edited, "#甲") });
+    const missing = pending(edited, one, (g) => ({ ...g, large_rows: [[], ...g.large_rows.slice(1)] }));
+    expect(missing).toHaveLength(1);
+    expect(missing[0]).toMatchObject({ certain: false, insertAt: at(edited, "#甲") });
+  });
+
+  it("圈前转写多几个格、字头后原图多几个格：吸收格的差异，不把圈注和字头一并丢掉", () => {
+    // 圈前转写比原图多 12 个格、字头后原图比转写多 8 个格。把圈、槽、圈注、字头一并丢掉（旧代价合计 10），
+    // 两头的格就都对上了；照实对齐要丢 20 个格（60）。锚点的代价须贵过这些格，算法才吸收差异。
+    const reference = "@1\n\n#甲\n乙丙丁戊\n戊丁丙乙\n#(增)己\n庚辛壬癸\n癸壬辛庚\n甲乙丙丁\n丁丙乙甲\n";
+    const edited = reference.replace("乙丙丁戊\n戊丁丙乙\n", "乙丙丁戊甲乙丙丁戊己\n戊丁丙乙丁丙乙甲乙丙丁\n")
+      .replace("甲乙丙丁\n丁丙乙甲\n", "");
+    expect(find(edited, reference).map((hint) => [hint.done, hint.certain])).toEqual([[true, true]]);
+  });
+
+  it("没有一个槽位、墨迹零散的大列是透印或污点，不产出单元；排满字的照常", () => {
+    const grid = gridFor(laid("@1\n\n#甲\n乙乙乙乙\n"));
+    expect(scanBand(grid, 5, 24)).toEqual([]);                                  // 整列报空
+    const specks = { ...grid, blank_cells: grid.blank_cells.filter((cell) => cell.band !== 5 || (cell.row * 2 + cell.col) % 3 === 0) };
+    expect(scanBand(specks, 5, 24)).toEqual([]);                                 // 三分之二零星报有墨
+    const printed = { ...grid, blank_cells: grid.blank_cells.filter((cell) => cell.band !== 5 || cell.row >= 20) };
+    expect(scanBand(printed, 5, 24)).toHaveLength(40);                           // 排到第 20 行，其后未排字
+  });
+
+  it("空的 #() 已经补在那里：同一个圈不再补，只把光标放回括号里；填上标签即算已录", () => {
+    const edited = uncircle(one);
+    const unread = find(edited, one, (g) => ({ ...g, rings: g.rings!.map((ring) => ({ ...ring, label: null })) }));
+    const typed = applied(edited, unread[0]);
+    expect(typed).toBe(edited.replace("#甲", "#()#甲"));
+    const [again] = find(typed, one, (g) => ({ ...g, rings: g.rings!.map((ring) => ({ ...ring, label: null })) }));
+    expect(again).toMatchObject({ done: false, open: true, insertAt: edited.indexOf("#甲"), caret: edited.indexOf("#甲") + 2 });
+    expect(ringTitle(again)).toContain("已补上空的 #()");
+    expect(find(typed.replace("#()", "#(增)"), one)[0].done).toBe(true);
+    // 页尾同理
+    const end = `@1\n\n#甲\n${"乙".repeat(18)}\n${"乙".repeat(18)}\n#(十九)\n`;
+    const pageEnd = end.replace("#(十九)", "#()");
+    const [last] = find(pageEnd, end, (g) => ({ ...g, rings: g.rings!.map((ring) => ({ ...ring, label: null })) }));
+    // #() 是排在圈之后的两个大字，所以这里走的也是上面的分支
+    expect(last).toMatchObject({ open: true, insertAt: pageEnd.length - 4, caret: pageEnd.length - 2 });
+  });
+
+  it("读不出的标签补 #()；读出的标签与已录的不同仍算已录", () => {
+    const edited = uncircle(one);
+    const [unknown] = find(edited, one, (g) => ({ ...g, rings: g.rings!.map((ring) => ({ ...ring, label: null })) }));
+    expect(unknown).toMatchObject({ done: false, insert: "#()", insertAt: at(edited, "#甲") });
+    expect(find(one, one, (g) => ({ ...g, rings: g.rings!.map((ring) => ({ ...ring, label: "古" })) }))[0].done).toBe(true);
+  });
+
+  it("字头簇里的连写变体：圈在变体上方时补在变体前", () => {
+    const reference = "@1\n\n#丶#(二)宔\n乙乙乙乙\n";
+    const draft = uncircle(reference);
+    const [hint] = pending(draft, reference);
+    expect(hint.insertAt).toBe(at(draft, "#宔"));
+  });
+
+  it("找不到对应的字头时不给落点；版式不是 8×12 时只报圈", () => {
+    const onlyRing = "@1\n\n乙乙乙乙\n";
+    const doc = parseKangxiDocument(onlyRing), ref = parseKangxiDocument(one);
+    const grid = { ...gridFor(laid(one)), rings: ringsFor(ref, laid(one)) };
+    const hints = resolveRings(doc, layout3(doc)[0], grid, onlyRing);
+    expect(hints).toHaveLength(1);
+    expect(hints[0]).toMatchObject({ done: false, insertAt: null, certain: false });
+    expect(ringTitle(hints[0])).toContain("找不到对应的字头");
+    const narrow = { ...grid, large_rows: undefined, centered_rows: undefined };
+    expect(resolveRings(doc, layout3(doc)[0], narrow, onlyRing)[0].insertAt).toBeNull();
+    const other = layout3({ ...doc, meta: { ...doc.meta, layout: { ...doc.meta.layout!, expectedBands: 4 } } })[0];
+    expect(resolveRings({ ...doc, meta: { ...doc.meta, layout: { ...doc.meta.layout!, expectedBands: 4 } } }, other, grid, onlyRing))
+      .toMatchObject([{ done: false, insertAt: null }]);
+  });
+});
