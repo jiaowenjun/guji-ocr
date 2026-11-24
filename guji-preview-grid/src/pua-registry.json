@@ -567,7 +567,31 @@
           ],
           "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1"
         }
-      ]
+      ],
+      "irg_candidate": {
+        "working_set": "WS2024",
+        "serial": "00127",
+        "source_ref": "UK-30044",
+        "ids": "⿰亻亨",
+        "status": "evidence-accepted-not-encoded",
+        "meetings": [
+          {
+            "meeting": "IRG #65",
+            "date": "2025-11-10",
+            "decision": "Evidence accepted, 2025-11."
+          }
+        ],
+        "variants": [
+          "𠆼 U+201BC (alternative)",
+          "悙 U+6059 (alternative)"
+        ],
+        "page": "https://hc.jsecs.org/irg/ws2024/app/?id=00127",
+        "page_version": "WS2024v5.0",
+        "retrieved": "2026-11-24",
+        "evidence": "docs/research/evidence/e709/irg-record.json",
+        "migration": "docs/research/2026-11-20-U+E709亻亨补录报告.md §5.2",
+        "note": "2026-11-24 依 IRG 候选页更正：受理会议为 IRG #65（2025-11-10），《集韻》宋潭州本、宋金州軍本是评审证据；此前文档中的「IRG #63」与「集韵宋本非编码证据」有误。"
+      }
     },
     {
       "cp": "E710",
@@ -1019,7 +1043,7 @@
     {
       "cp": "E716",
       "char": "⿱丷丁",
-      "description": "康熙 @582 兮 U+516E 条「【韻會】歐陽氏曰：俗作〈丷下丅〉」的俗作形，木刻实为 ⿱丷丁；本地 CHISE 快照无 ⿱丷丁 已编码字（最近的编码近亲 亇 U+4E87 顶部只有一笔）。尚未确认独立标准 Unicode 码位。",
+      "description": "康熙 @582 兮 U+516E 条「【韻會】歐陽氏曰：俗作〈丷下丅〉」的俗作形，木刻实为 ⿱丷丁；本地 CHISE 快照无 ⿱丷丁 已编码字（最近的编码近亲 亇 U+4E87 顶部只有一笔）；IRG WS2024 候选 00035（来源 GZHSJ-0056，现行 IDS ⿱丷丁）证据已受理并判定不与兮、𠔃 统一，尚未分配标准 Unicode 码位。",
       "first_seen": "kangxi-gold @582 兮条",
       "scheme": "compose",
       "version": 1,
@@ -1094,7 +1118,39 @@
           ],
           "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1"
         }
-      ]
+      ],
+      "irg_candidate": {
+        "working_set": "WS2024",
+        "serial": "00035",
+        "source_ref": "GZHSJ-0056",
+        "ids": "⿱丷丁",
+        "raw_ids_at_submission": "⿱䒑丨",
+        "status": "evidence-accepted-not-encoded",
+        "meetings": [
+          {
+            "meeting": "IRG #63",
+            "date": "2024-10-22",
+            "decision": "Evidence accepted, IDS=⿱丷丁, Not unified to 兮 U+516E, Not unified to 𠔃 U+20503"
+          },
+          {
+            "meeting": "IRG #65",
+            "date": "2025-10-15",
+            "decision": "New evidences accepted."
+          }
+        ],
+        "not_unified_with": [
+          "兮 U+516E",
+          "𠔃 U+20503"
+        ],
+        "similar_to": [
+          "干 U+5E72"
+        ],
+        "page": "https://hc.jsecs.org/irg/ws2024/app/?id=00035",
+        "page_version": "WS2024v5.0",
+        "retrieved": "2026-11-24",
+        "evidence": "docs/research/evidence/e716/irg-record.json",
+        "migration": "docs/research/2026-11-24-U+E716丷丁补录报告.md §5.3"
+      }
     }
   ]
 }

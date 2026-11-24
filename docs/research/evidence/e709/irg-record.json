@@ -1,0 +1,111 @@
+{
+  "captured_at": "2026-11-24T10:54:35+08:00",
+  "purpose": "IRG record for the character stored at PUA U+E709 (⿰亻亨), fetched to correct three statements in the E709 report and its audit.json. No font bytes changed.",
+  "retrievals": [
+    {
+      "method": "web reader, full page text",
+      "date": "2026-11-24"
+    },
+    {
+      "method": "web fetch, structured extraction",
+      "date": "2026-11-24"
+    },
+    {
+      "method": "curl + HTML strip, raw page text",
+      "date": "2026-11-24",
+      "confirmed": "comment submitters, dates and ids; meeting minutes"
+    }
+  ],
+  "retrievals_consistent": true,
+  "page": {
+    "url": "https://hc.jsecs.org/irg/ws2024/app/?id=00127",
+    "title": "00127 | ⿰亻亨 | WS2024v5.0"
+  },
+  "record": {
+    "working_set": "WS2024",
+    "serial": "00127",
+    "source_reference": "UK-30044",
+    "ids": "⿰亻亨",
+    "status_line": "Evidence accepted, 2025-11.",
+    "meetings": [
+      {
+        "meeting": "IRG #65",
+        "date": "2025-11-10 (Mon) 9:15 am +0800",
+        "recorded_by": "CHEN Zhuang",
+        "text": "evidence accepted, 2025-11."
+      }
+    ],
+    "attribute_changes": [
+      {
+        "version": "4.0",
+        "text": "For 00127, add Discussion Record \"Evidence accepted, 2025-11.\""
+      }
+    ],
+    "raw_info": {
+      "character_reference": "UK-30044",
+      "codepoint": "EFD4",
+      "radical": "9",
+      "stroke_count": 7,
+      "first_stroke": 4,
+      "total_stroke": 9,
+      "ids": "⿰亻亨",
+      "variants": "𠆼 (alternative), 悙 (alternative)",
+      "pronunciation": "N/A",
+      "total_no_of_evidences": 6
+    },
+    "review_comments": [
+      {
+        "type": "NEW_EVIDENCE",
+        "ws_version": "v1.0",
+        "status": "Resolved",
+        "submitter": "YUAN Zhiyu",
+        "date": "2024-11-05",
+        "evidence_images": [
+          "集韻 宋潭州本",
+          "集韻 宋金州軍本"
+        ],
+        "text": "Notice that it also appeared in the annotation of 悙. So it may be a corrupted form of 悙.",
+        "id": 5727
+      },
+      {
+        "type": "NEW_EVIDENCE",
+        "ws_version": "v3.0",
+        "status": "Resolved",
+        "submitter": "Ken LUNDE",
+        "date": "2025-07-12",
+        "text": "Provided by Nick Chan: 汉字海 p. 111",
+        "id": 11208
+      },
+      {
+        "type": "NEW_EVIDENCE",
+        "ws_version": "v3.0",
+        "status": "Resolved",
+        "submitter": "John Knightley (UK)",
+        "date": "2025-10-10",
+        "text": "Thank you both for the new evidences.",
+        "id": 12043
+      }
+    ]
+  },
+  "unicode_codepoint": "None assigned as of the page (WS2024 v5.0). The \"Codepoint EFD4\" in Raw Info is the working-set font's internal code, not a Unicode codepoint.",
+  "not_on_page": [
+    "The original UK submission document (n2686r) and what it cites is not shown on this page; the 江西通志 attribution in the E709 docs comes from a search summary and was not checked against the PDF."
+  ],
+  "corrects": [
+    {
+      "where": "E709 report §1 and §5.1 table, audit.json irg_status",
+      "wrong": "evidence accepted at IRG #63",
+      "right": "IRG #65, 2025-11-10"
+    },
+    {
+      "where": "E709 report §1 and §5.1, audit.json irg_status",
+      "wrong": "the 集韵 Song editions are not the encoding evidence / were not confirmed as evidence",
+      "right": "The IRG page lists 集韻 宋潭州本 and 集韻 宋金州軍本 as review evidence (WS2024 v1.0). The user research was right; the earlier statement rested on a search summary."
+    },
+    {
+      "where": "E709 report §5.2 step 3",
+      "wrong": "write the standard codepoint into guji-plane0.ttf",
+      "right": "A new codepoint is in a supplementary plane; guji-plane0.ttf has only a BMP format-4 subtable. Write it into the small font that covers the block, as with U+313BC (plane2 format-12 via guji_std_patch.py, commit 908a9ed)."
+    }
+  ]
+}

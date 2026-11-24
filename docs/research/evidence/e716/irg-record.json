@@ -1,0 +1,176 @@
+{
+  "captured_at": "2026-11-24T10:54:35+08:00",
+  "purpose": "IRG record for the character stored at PUA U+E716 (⿱丷丁), recorded at the user's request. No font bytes changed.",
+  "retrievals": [
+    {
+      "method": "web reader, full page text",
+      "date": "2026-11-24"
+    },
+    {
+      "method": "web fetch, structured extraction",
+      "date": "2026-11-24"
+    },
+    {
+      "method": "curl + HTML strip, code points extracted",
+      "date": "2026-11-24"
+    }
+  ],
+  "retrievals_consistent": true,
+  "page": {
+    "url": "https://hc.jsecs.org/irg/ws2024/app/?id=00035",
+    "title": "00035 | ⿱丷丁 | WS2024v5.0"
+  },
+  "record": {
+    "working_set": "WS2024",
+    "serial": "00035",
+    "ids": "⿱丷丁",
+    "ids_codepoints": [
+      "U+2FF1",
+      "U+4E37",
+      "U+4E01"
+    ],
+    "radical_and_strokes": "2.0 丨; SC=3, FS=4, TS=4",
+    "source_reference": "GZHSJ-0056",
+    "similar_to": [
+      "干 U+5E72"
+    ],
+    "discussion_record": [
+      "Not unified to 兮 U+516E, not unified to 𠔃 U+20503, evidence accepted, IDS=⿱丷丁, IRG 63.",
+      "New evidences accepted, IRG 65."
+    ],
+    "meetings": [
+      {
+        "meeting": "IRG #63",
+        "date": "2024-10-22 (Tue) 10:08 am +0900",
+        "recorded_by": "CHEN Zhuang",
+        "text": "Evidence accepted, IDS=⿱丷丁, Not unified to 兮 U+516E, Not unified to 𠔃 U+20503"
+      },
+      {
+        "meeting": "IRG #65",
+        "date": "2025-10-15 (Wed) 9:48 am +0800",
+        "recorded_by": "CHEN Zhuang",
+        "text": "new evidences accepted."
+      }
+    ],
+    "attribute_changes": [
+      {
+        "version": "2.0",
+        "text": "For 00035, add Discussion Record \"Not unified to 兮 U+516E, not unified to 𠔃 U+20503, evidence accepted, IDS=⿱丷丁, IRG 63.\""
+      },
+      {
+        "version": "2.0",
+        "text": "For 00035, change IDS to ⿱丷丁"
+      },
+      {
+        "version": "4.0",
+        "text": "For 00035, add Discussion Record \"New evidences accepted, IRG 65.\""
+      }
+    ],
+    "raw_info": {
+      "character_reference": "GZHSJ-0056",
+      "codepoint": "E24C",
+      "radical": "2.3",
+      "stroke_count": 3,
+      "first_stroke": 4,
+      "total_stroke": 4,
+      "ids": "⿱䒑丨",
+      "ids_codepoints": [
+        "U+2FF1",
+        "U+4491",
+        "U+4E28"
+      ],
+      "variants": "干",
+      "pronunciation": "N/A",
+      "total_no_of_evidences": 4
+    },
+    "review_comments": [
+      {
+        "id": 227,
+        "type": "ATTRIBUTES_IDS",
+        "ws_version": "v1.0",
+        "status": "Resolved",
+        "submitter": "Eiso CHAN (Individual)",
+        "date": "2024-08-20 05:58:20 UTC",
+        "text": "⿱丷丁 or ⿱䒑亅"
+      },
+      {
+        "id": 228,
+        "type": "NEW_EVIDENCE",
+        "ws_version": "v1.0",
+        "status": "Resolved",
+        "submitter": "Eiso CHAN (Individual)",
+        "date": "2024-08-20 06:05:33 UTC",
+        "evidence_images": [
+          "《干禄字書》, 夷門廣牘本",
+          "《新集藏經音義隨函録》, 高麗藏, 大乘經音義第一之三, 大方等大集日藏經一部十卷, 第三卷"
+        ]
+      },
+      {
+        "id": 230,
+        "type": "UNIFICATION",
+        "ws_version": "v1.0",
+        "status": "Resolved",
+        "submitter": "Eiso CHAN (Individual)",
+        "date": "2024-08-20 06:20:39 UTC",
+        "text": "Unify to 兮 or 𠔃 based on Evidence 2 and the first piece of evidence in Comment #228? The following pictures show this character is the variant of 兮. The first piece of evidence in Comment #228 show it is the variant of 𠔃. The second piece of evidence in Comment #228 show the fanqie is 胡雞反.",
+        "cited_in_comment": [
+          "《聚學軒叢書 第四集 隋唐石刻拾遺 上》, 揚州: 江蘇廣陵古籍刻印社, 1982.10, p. 29",
+          "黄永年: 《古代文献研究集林 第二集》, 西安: 陕西师范大学出版社, 1992.2, p. 282"
+        ]
+      },
+      {
+        "id": 233,
+        "type": "EVIDENCE",
+        "ws_version": "v1.0",
+        "status": "Resolved",
+        "submitter": "Eiso CHAN (Individual)",
+        "date": "2024-08-20 07:34:50 UTC",
+        "text": "Evidence 4 shows the glyph is ⿱䒑丨, which looks like the error form of 𢆉. 𫯟 (U+2BBDF) is also the variant of 㚔, that means ⿱䒑丨 is non-cognate with ⿱䒑亅."
+      },
+      {
+        "id": 1419,
+        "type": "EVIDENCE",
+        "ws_version": "v1.0",
+        "status": "Resolved",
+        "submitter": "TAO Yang (China)",
+        "date": "2024-08-28 08:37:53 UTC",
+        "text": "⿱䒑亅 and ⿱䒑丨 should be distinguished from each other for they are totally different characters. In this case, China should keep ⿱䒑亅 in WS2024 rather than unify it to 兮. ⿱䒑亅 is quite normally used glyph which is usually exist in same texts with 兮.",
+        "evidence_images": [
+          "干祿字書 清光緒中常熟鮑氏刊本",
+          "干祿字書箋證",
+          "說文字原集注",
+          "字典校錄"
+        ]
+      },
+      {
+        "id": 5586,
+        "type": "NEW_EVIDENCE",
+        "ws_version": "v1.0",
+        "status": "Resolved",
+        "submitter": "Xieyang WANG (China)",
+        "date": "2024-10-22 01:08:06 UTC"
+      },
+      {
+        "id": 10572,
+        "type": "NEW_EVIDENCE",
+        "ws_version": "v2.0",
+        "status": "Resolved",
+        "submitter": "Ken LUNDE (Convenor)",
+        "date": "2025-04-18 19:46:06 UTC",
+        "text": "Provided by 林安玲: 学文化字典（1952), p. 2"
+      }
+    ]
+  },
+  "unicode_codepoint": "None assigned as of the page (WS2024 v5.0). The \"Codepoint E24C\" in Raw Info lies in the Private Use Area and is the working-set font's internal code, not a Unicode codepoint.",
+  "not_on_page": [
+    "No comparison with 亇 U+4E87",
+    "The evidence images were not viewed individually"
+  ],
+  "relation_to_this_slot": {
+    "accepted_ids_is_hooked": "The current IDS ⿱丷丁 matches the user reading of the woodblock and the E716 composition.",
+    "raw_ids_is_hook_less": "Raw Info IDS ⿱䒑丨 expands to ⿳丷一丨 = ⿱丷丅 (CHISE: 䒑 U+4491 = ⿱丷一, 丅 U+4E05 = ⿱一丨), i.e. the same structure as the station's 〈丷下丅〉. The IDS was changed to ⿱丷丁 at v2.0 after IRG #63. This expansion is our derivation from IDS data, not a statement on the IRG page.",
+    "non_unification": "Not unified with 兮 U+516E or 𠔃 U+20503, consistent with keeping a slot separate from the headword and from the top donor.",
+    "limitation": "This is the IRG record for its candidate. It does not replace the user reading of the specific woodblock at @582; comment #233 records that one of the four evidences shows the hook-less form."
+  },
+  "migration_plan": "docs/research/2026-11-24-U+E716丷丁补录报告.md §5.3"
+}

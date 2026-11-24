@@ -1,6 +1,6 @@
 # 资料核查证据说明
 
-新增字体证据：**[E716〈丷丁〉补录报告](../2026-11-24-U+E716丷丁补录报告.md)**（@582 兮条「俗作〈丷丁〉」，**首个上下结构**；**第三例站方转录分歧**：站方作〈丷下丅〉，用户依原图更正），对应 [补前身份／字体审计](e716/audit.json)（按部件穷举的 ⿱丷X 检索、最近编码近亲 亇 U+4E87）、[候选检索](e716/font-search.json)、[干跑](e716/dry-run.json)、[扫描距离校准（含 亇/𢆉 近亲对照）](e716/chamfer-calibration.json)、[正式写入／完整供体／全量保护／上下间距检查](e716/patch-verification.json)、[582 页单点替换](e716/annotation.json)、[浏览器渲染与 canvas 墨迹探针](e716/browser.json)、[工程回归](e716/engineering.json)。上取𠔃的上半丷，下取艼的下半丁。
+新增字体证据：**[E716〈丷丁〉补录报告](../2026-11-24-U+E716丷丁补录报告.md)**（@582 兮条「俗作〈丷丁〉」，**首个上下结构**；**第三例站方转录分歧**：站方作〈丷下丅〉，用户依原图更正），对应 [补前身份／字体审计](e716/audit.json)（按部件穷举的 ⿱丷X 检索、最近编码近亲 亇 U+4E87）、[候选检索](e716/font-search.json)、[干跑](e716/dry-run.json)、[扫描距离校准（含 亇/𢆉 近亲对照）](e716/chamfer-calibration.json)、[正式写入／完整供体／全量保护／上下间距检查](e716/patch-verification.json)、[582 页单点替换](e716/annotation.json)、[浏览器渲染与 canvas 墨迹探针](e716/browser.json)、[工程回归](e716/engineering.json)。上取𠔃的上半丷，下取艼的下半丁。2026-11-24 增补 [IRG WS2024 候选 00035 记录](e716/irg-record.json)（现行 IDS ⿱丷丁、来源 GZHSJ-0056、IRG #63/#65 受理、不与兮和𠔃 统一、尚未编码）。
 
 新增字体证据：**[E715〈亻𡿺〉补录报告](../2026-11-23-U+E715亻𡿺补录报告.md)**（@452 㑎条「【姓苑】作〈亻𡿺〉」，**第二例站方转录分歧**：站方作〈亻𡿸〉，用户依原图更正），对应 [补前身份／字体审计](e715/audit.json)（含站方写法 U+21FF8 与右部 U+21FFA 的 Unihan 记录、按部件穷举的 IDS 检索、近亲 𠈈 ⿰亻囟）、[候选检索](e715/font-search.json)、[干跑](e715/dry-run.json)、[扫描距离校准（含站方写法对照组）](e715/chamfer-calibration.json)、[正式写入／完整供体／全量保护](e715/patch-verification.json)、[452 页单点替换](e715/annotation.json)、[浏览器渲染与 canvas 墨迹探针](e715/browser.json)、[工程回归](e715/engineering.json)。左取㑎的完整亻，右取惱的完整右部（巛＋囟）。
 
@@ -16,7 +16,7 @@
 
 新增字体证据：**[E710〈𠦝一〉补录报告](../2026-11-20-U+E710𠦝一补录报告.md)**（@478 倝条「本作〈𠦝一〉」），对应 [补前身份／字体审计](e710/audit.json)（含站方 E854=𠦝单字槽、整字两字符转写的记录）、[候选检索](e710/font-search.json)、[干跑](e710/dry-run.json)、[扫描距离校准](e710/chamfer-calibration.json)（清晰截图恢复判别力）、[正式写入／完整供体／全量保护](e710/patch-verification.json)、[478 页单点替换](e710/annotation.json)、[浏览器渲染与 canvas 墨迹探针](e710/browser.json)、[工程回归](e710/engineering.json)。左部取朝的完整𠦝，右部取示的顶部短横；倝（⿰𠦝人）、朝、𠦝整字均不能代替目标。
 
-新增字体证据：**[E709〈亻亨〉补录报告](../2026-11-20-U+E709亻亨补录报告.md)**（@471 倀条「倀〈亻亨〉，疎率也」），对应 [补前身份／字体审计](e709/audit.json)（含站方库 pua_other=[] 硬证据）、[候选检索](e709/font-search.json)、[干跑](e709/dry-run.json)、[扫描距离校准（同页真值带）](e709/chamfer-calibration.json)、[正式写入／完整供体／全量保护](e709/patch-verification.json)、[471 页单点替换](e709/annotation.json)、[浏览器渲染与 canvas 墨迹探针](e709/browser.json)、[工程回归](e709/engineering.json)。左部仅取𠆼的完整亻，右部取悙的完整右亨；无标准码位（WS2024 UK-30044），停形经笔画级排除。
+新增字体证据：**[E709〈亻亨〉补录报告](../2026-11-20-U+E709亻亨补录报告.md)**（@471 倀条「倀〈亻亨〉，疎率也」），对应 [补前身份／字体审计](e709/audit.json)（含站方库 pua_other=[] 硬证据）、[候选检索](e709/font-search.json)、[干跑](e709/dry-run.json)、[扫描距离校准（同页真值带）](e709/chamfer-calibration.json)、[正式写入／完整供体／全量保护](e709/patch-verification.json)、[471 页单点替换](e709/annotation.json)、[浏览器渲染与 canvas 墨迹探针](e709/browser.json)、[工程回归](e709/engineering.json)。左部仅取𠆼的完整亻，右部取悙的完整右亨；无标准码位（WS2024 UK-30044），停形经笔画级排除。2026-11-24 增补 [IRG WS2024 候选 00127 记录](e709/irg-record.json)（受理会议为 IRG #65、《集韻》宋本为评审证据，含对原记述三处的更正）。
 
 新增字体证据：**[E708〈彳𢾕〉补录报告](../2026-11-19-U+E708彳𢾕补录报告.md)**（@504 傲条），对应 [补前身份／字体审计](e708/audit.json)、[候选检索](e708/font-search.json)、[干跑](e708/dry-run.json)、[扫描距离反例](e708/chamfer-calibration.json)、[正式写入／完整供体／全量保护](e708/patch-verification.json)、[504 页单点替换](e708/annotation.json)、[实际字体与截图](e708/browser.json)。左部仅取𢕟的完整彳，右部取完整𢾕；上部出形不以敖形替代。
 
