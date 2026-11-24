@@ -7,7 +7,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { GujiEditor, type GujiEditorHandle } from "@/components/editor/GujiEditor";
 import { useVimMode } from "@/hooks/use-vim-mode";
 import type { InlineHint } from "@/components/editor/inline-hints";
-import { MatrixPages } from "@/components/matrix/MatrixPages";
 import { getPageFrame } from "@/ir/page-frame";
 import { gj2ir } from "@/ir/gj2ir";
 import { applyBookLayout } from "@/ir/document-layout";
@@ -16,6 +15,7 @@ import { bandCursorTarget, buildCharIndex, charCursorTarget, charHighlightAt, hi
 import type { CharHighlight } from "@/ir/types";
 import { resolvePageScan, type DatasetConfig } from "@/datasets/config";
 import type { PageEntry } from "./DatasetView";
+import { OcrHintedMatrix } from "./OcrHintedMatrix";
 import { ScanGridOverlay, ScanGridStatus } from "./ScanGridOverlay";
 import { ScanHintLayer } from "./ScanHintLayer";
 import { ScanRingLayer } from "./ScanRingLayer";
@@ -274,7 +274,9 @@ export function DatasetWorkspace({
             <div className="relative flex justify-center p-2">
               {entry && showRenderBlanks && !scanGrid.grid ? <ScanGridStatus state={scanGrid} label="空格对照" /> : null}
               {laidPages.length > 0 ? (
-                <MatrixPages
+                <OcrHintedMatrix
+                  entry={entry}
+                  doc={irDoc}
                   pages={laidPages}
                   overlays={irDoc.overlays}
                   rules={false}

@@ -2,6 +2,7 @@
 # 生成 guji-preview-grid 的 kangxi-gold 数据集本地访问层：
 #   public/dataset/annotations -> <repo>/kangxi-gold/annotations（.gj 文本）
 #   public/dataset/images      -> manifest.images_dir（WD-2T 扫描图）
+#   public/dataset/ocr-cache   -> var/ocr-cache（OCR 识别缓存，渲染图提示用）
 # 爬取字头/词条由本地 API 按需查库，不生成数据快照。
 # public/dataset/ 已 gitignore；重跑安全（ln -sfn 覆盖）。
 set -euo pipefail
@@ -48,6 +49,16 @@ if [ -d "$HEADSVG" ]; then
   ln -sfn "$HEADSVG" "$DEST/head-svg"
 else
   echo "⚠ 缺 $HEADSVG（外置盘未挂载？）——未编码字头格破图回退 □" >&2
+fi
+
+# OCR 识别缓存（整页 NNNN.json 与分列 columns/NNNN.json）：渲染图「可疑额外内容」
+# 提示的依据。前端按页取静态文件、在浏览器内对齐，不经中间件，也不触发识别。
+# 路径事实源 tools/paths.py；缺省只告警——提示不出现，不影响其余功能。
+OCRCACHE="$(python3 -c "import sys; sys.path.insert(0, '$ROOT/tools'); import paths; print(paths.OCR_CACHE_DIR)")"
+if [ -d "$OCRCACHE" ]; then
+  ln -sfn "$OCRCACHE" "$DEST/ocr-cache"
+else
+  echo "⚠ 缺 $OCRCACHE——渲染图不显示可疑额外内容提示" >&2
 fi
 
 echo "✓ $DEST"

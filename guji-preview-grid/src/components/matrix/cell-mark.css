@@ -1,0 +1,16 @@
+/* 版框内的小格色块（MatrixPages 的 marks，如可疑额外内容提示）：
+   绝对定位到实际 Grid 轨道，画在空格对照之上、格线与文字之下，不拦截编辑联动。
+   深红斜纹＋虚线框，区别于空格对照的淡红与缺 * 提示的琥珀色；颜色不随明暗主题变。 */
+.m-cell-mark {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  border: 2px dashed rgb(190 18 60 / 90%);
+  background: repeating-linear-gradient(
+    135deg,
+    rgb(220 38 38 / 22%) 0 6px,
+    rgb(220 38 38 / 8%) 6px 12px
+  );
+  pointer-events: none;
+}
