@@ -107,5 +107,6 @@
       "wrong": "write the standard codepoint into guji-plane0.ttf",
       "right": "A new codepoint is in a supplementary plane; guji-plane0.ttf has only a BMP format-4 subtable. Write it into the small font that covers the block, as with U+313BC (plane2 format-12 via guji_std_patch.py, commit 908a9ed)."
     }
-  ]
+  ],
+  "recorded_in_commit": "0cc407558af844e4087fef5be7a0a52a10f5a7df"
 }
