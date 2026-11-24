@@ -124,5 +124,6 @@
   "decision": "Per the user's instruction (2026-11-24) the completed replenishment is neither changed nor withdrawn: E716 stays in guji-plane0.ttf and the draft keeps U+E716. U+F1965 is recorded for reference only and is not used in the text.",
   "corrects": "E716 report §1 'shape search: no match in any of the three small fonts' was wrong for planef, whose top-ranked candidate is this glyph; the montage row had not been checked at a legible size. It also qualifies §3 'best of every control', which holds only for the controls listed there.",
   "review_of_other_slots": "A visual screening of the top-6 planef candidates of E708-E715 (same search outputs) showed seal-script or unrelated glyphs and no regular-form match. It covers only the top 6; E701 and E704-E707 use earlier search outputs and were not screened. A glyph-to-glyph IoU audit over all 42,520 planef glyphs was tried and discarded: it did not rank U+F1965 among the top 5 for E716, so it cannot detect same-structure glyphs with different proportions. The 'no match in planef' statements of the other reports therefore rest on their top-48 visual review only.",
-  "figure": "docs/research/figures/e716/planef-f1965-comparison.png"
+  "figure": "docs/research/figures/e716/planef-f1965-comparison.png",
+  "recorded_in_commit": "dd4e9f40b137556a90dda02724cc26edd023008f"
 }
