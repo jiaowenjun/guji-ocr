@@ -1603,8 +1603,11 @@ def cmd_ocr_view(page: int) -> dict:
     """只读 OCR 缓存。打开弹窗不提交识别任务。"""
     store = kangxi_store.KangxiStore(readonly=True)
     snapshot = ocr_cache_snapshot(page, _page_sha(page, store))
-    return {"ok": True, "page": page, "markdown": snapshot["markdown"],
-            "hint": f"{snapshot['reason']}；请在 OCR 预取页执行预取" if snapshot["state"] != "valid" else None}
+    hint = None
+    if snapshot["state"] != "valid":
+        hint = (f"{snapshot['reason']}；请在命令行执行预取："
+                f"python3 tools/dataset/kangxi_page_tool.py prefetch-run --page {page}")
+    return {"ok": True, "page": page, "markdown": snapshot["markdown"], "hint": hint}
 
 
 def cmd_ocr_pages() -> dict:

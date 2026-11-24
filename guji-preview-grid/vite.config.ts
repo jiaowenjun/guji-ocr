@@ -98,11 +98,10 @@ function datasetPageTool(): Plugin {
     req.on('end', () => {
       let args: string[] | null = null
       try {
-        const { action, page, status, tail, codepoint, codepoints } = JSON.parse(body) as {
+        const { action, page, status, codepoint, codepoints } = JSON.parse(body) as {
           action?: unknown
           page?: unknown
           status?: unknown
-          tail?: unknown
           codepoint?: unknown
           codepoints?: unknown
         }
@@ -125,20 +124,6 @@ function datasetPageTool(): Plugin {
           args = ['ocr-fold', '--page', String(page)]
         } else if (action === 'ocr-view' && pageOk) {
           args = ['ocr-view', '--page', String(page)]
-        } else if (action === 'ocr-pages') {
-          args = ['ocr-pages']
-        } else if (action === 'prefetch-status' && pageOk) {
-          args = ['prefetch-status', '--page', String(page)]
-        } else if (action === 'prefetch-run' && pageOk) {
-          args = ['prefetch-run', '--page', String(page)]
-        } else if (action === 'prefetch-log' && (tail === undefined || /^\d{1,4}$/.test(String(tail)))) {
-          args = ['prefetch-log', ...(tail === undefined ? [] : ['--tail', String(tail)])]
-        } else if (action === 'replay-pages') {
-          args = ['replay-pages']
-        } else if (action === 'pipeline-replay' && pageOk) {
-          args = ['pipeline-replay', '--page', String(page)]
-        } else if (action === 'ocr-skeleton-replay' && pageOk) {
-          args = ['ocr-skeleton-replay', '--page', String(page)]
         }
       } catch {
         args = null
