@@ -70,6 +70,20 @@ describe("document profile and provenance", () => {
     const markup = (doc: IRDocument) => renderToStaticMarkup(createElement(MatrixPages, { pages: layout3(doc), overlays: doc.overlays }));
     expect(markup(katakana)).toBe(markup(dot));
   });
+  it("ignores the site's ； semicolon exactly like ， (page 622 許容切；)", () => {
+    const source = "@622\n\n【唐韻】、【正韻】許容切；\n【集韻】、【韻會】虛容切，𡘋音胷。\n";
+    const semicolon = parseKangxiDocument(source);
+    const comma = parseKangxiDocument(source.replace("；", "，"));
+    expect(visibleLayout(semicolon)).toEqual(visibleLayout(comma));
+    expect(visibleLayout(semicolon).pages[0].bands.flatMap((b) => b.cells.map((c) => c.text))).not.toContain("；");
+    // 组件输出（字格 DOM）与句读写法逐字节相同：； 不占格；阅读序文本同样不含它
+    const markup = (doc: IRDocument) => renderToStaticMarkup(createElement(MatrixPages, { pages: layout3(doc), overlays: doc.overlays }));
+    expect(markup(semicolon)).toBe(markup(comma));
+    expect(irToText(semicolon)).not.toContain("；");
+    // 评测口径同源：eval_cer.py 读 IR 内嵌的 profile，也不把 ； 计入正文
+    const py = `import sys,runpy,tempfile\nfrom pathlib import Path\nfn=runpy.run_path(sys.argv[1])['ir_reference']\nwith tempfile.TemporaryDirectory() as d:\n p=Path(d)/'doc.json'\n p.write_text(sys.stdin.read())\n sys.stdout.write(fn(p))`;
+    expect(execFileSync("python3", ["-I", "-c", py, fileURLToPath(new URL("kangxi-gold/scripts/eval_cer.py", root))], { input: JSON.stringify(semicolon), encoding: "utf8" })).toBe(irToText(semicolon));
+  });
 });
 
 describe("layout plan and configuration", () => {

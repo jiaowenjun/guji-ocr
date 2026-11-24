@@ -19,6 +19,8 @@ describe("split", () => {
     expect(split("道立於一。造分天地，化成萬物")).toEqual([
       "道立於一造分天地化成萬物",
     ]);
+    // 站点的分号与句读同样不占格（@622 許容切；）
+    expect(split("許容切；虛容切，")).toEqual(["許容切虛容切"]);
   });
 
   it("◎〇 归一为 ○，全角空格转为 *", () => {
@@ -133,7 +135,7 @@ describe("formatGj 全语料不变量：清洗字符流/大字/overlay/带数不
       .replace(/\s/g, "")
       .split("")
       .map((ch) => (ch === "◎" ? "○" : ch))
-      .filter((ch) => !"。，·\":：、《》".includes(ch))
+      .filter((ch) => !"。，；·\":：、《》".includes(ch))
       .join("");
   const largeSeq = (doc: IRDocument) =>
     JSON.stringify(

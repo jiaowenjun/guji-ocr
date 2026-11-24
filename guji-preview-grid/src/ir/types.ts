@@ -26,7 +26,7 @@ export interface IRProfile {
 }
 
 export const GUJI_PROFILE: IRProfile = {
-  stripPunct: [..."。，·\":：、《》"],
+  stripPunct: [..."。，；·\":：、《》"],
   normalize: [
     ["◎", "○"],
     ["〇", "○"],
