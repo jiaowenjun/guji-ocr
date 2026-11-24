@@ -1,0 +1,672 @@
+{
+  "captured_at": "2026-11-24T15:44:20+08:00",
+  "purpose": "U+23C9D 𣲝 补录前的身份、字体覆盖与校准快照（查询动因：用户问大字字体是否含该字；@604 冰字头的古文写法）",
+  "identity": {
+    "char": "𣲝",
+    "codepoint": "U+23C9D",
+    "unicode_status": "standard-codepoint-confirmed",
+    "page": 604,
+    "site_headword": "0000s/0604-11-K0000.svg",
+    "station_index": "K0000（无 entry_no，站方自家字体无此字形）；其前一字头 冰 U+51B0 为 0604-10-01258",
+    "station_detail_guwen": "站方 冰 词条 record_json 的 guwen 字段本身写作 U+23C9D（见 site_records.headword_bing）",
+    "unihan": {
+      "U+51B0": {
+        "kHanYu": "10295.090",
+        "kKangXi": "0131.240",
+        "kMorohashi": "01612",
+        "kSemanticVariant": "U+51AB<kMatthews U+6C37<kLau,kMatthews U+23C9D<kKangXi:T",
+        "kIRG_GSource": "G0-3179",
+        "kRSUnicode": "15.4",
+        "kTotalStrokes": "6",
+        "kCantonese": "bing1",
+        "kDefinition": "ice; ice-cold"
+      },
+      "U+23C9D": {
+        "kHanYu": "31557.020",
+        "kKangXi": "0131.250",
+        "kMorohashi": "49207",
+        "kSemanticVariant": "U+51B0<kKangXi:TZ",
+        "kIRG_GSource": "GHZ-31557.02",
+        "kRSUnicode": "85.4",
+        "kTotalStrokes": "7",
+        "kCantonese": "bing1",
+        "kDefinition": "ice; ice-cold"
+      },
+      "IDS": [
+        "⿰仌水"
+      ]
+    },
+    "conclusion": "Unihan kSemanticVariant U+51B0<kKangXi:TZ>、kKangXi 0131.250 紧随 冰 的 0131.240（ tongwen 第 131 页＝站点 @604 ）；kRSUnicode 85.4、kTotalStrokes 7、kCantonese bing1、kDefinition \"ice; ice-cold\"；CHISE IDS ⿰仌水。站方详情元数据、Unihan 与原图刻形（page-context.png）三者一致。"
+  },
+  "site_records": {
+    "page_chars": [
+      {
+        "page": 604,
+        "ord": 0,
+        "page_seq": 1,
+        "entry_no": "01254",
+        "k_code": null,
+        "codepoint": 20907,
+        "char": "冫",
+        "svg": "0000s/0604-01-01254-51AB.svg"
+      },
+      {
+        "page": 604,
+        "ord": 1,
+        "page_seq": 2,
+        "entry_no": "01255",
+        "k_code": null,
+        "codepoint": 13509,
+        "char": "㓅",
+        "svg": "0000s/0604-02-01255-34C5.svg"
+      },
+      {
+        "page": 604,
+        "ord": 2,
+        "page_seq": 3,
+        "entry_no": "01256",
+        "k_code": null,
+        "codepoint": 20908,
+        "char": "冬",
+        "svg": "0000s/0604-03-01256-51AC.svg"
+      },
+      {
+        "page": 604,
+        "ord": 3,
+        "page_seq": 4,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0604-04-K0000.svg"
+      },
+      {
+        "page": 604,
+        "ord": 4,
+        "page_seq": 5,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0604-05-K0000.svg"
+      },
+      {
+        "page": 604,
+        "ord": 5,
+        "page_seq": 6,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0604-06-K0000.svg"
+      },
+      {
+        "page": 604,
+        "ord": 6,
+        "page_seq": 7,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0604-07-K0000.svg"
+      },
+      {
+        "page": 604,
+        "ord": 7,
+        "page_seq": 8,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0604-08-K0000.svg"
+      },
+      {
+        "page": 604,
+        "ord": 8,
+        "page_seq": 9,
+        "entry_no": "01257",
+        "k_code": null,
+        "codepoint": 20909,
+        "char": "冭",
+        "svg": "0000s/0604-09-01257-51AD.svg"
+      },
+      {
+        "page": 604,
+        "ord": 9,
+        "page_seq": 10,
+        "entry_no": "01258",
+        "k_code": null,
+        "codepoint": 20912,
+        "char": "冰",
+        "svg": "0000s/0604-10-01258-51B0.svg"
+      },
+      {
+        "page": 604,
+        "ord": 10,
+        "page_seq": 11,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0604-11-K0000.svg"
+      }
+    ],
+    "headword_bing": {
+      "sword": "冰",
+      "unicode": "U+51B0",
+      "guwen": "𣲝",
+      "radical": "冫",
+      "total_strokes": 6,
+      "pinyin": [
+        "níng",
+        "bīng"
+      ],
+      "tongwen_edition": {
+        "page": 131,
+        "nth_char": 24
+      },
+      "wuying_edition": {
+        "page": 604,
+        "nth_char": 10
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%E5%86%B0&detail=y",
+      "fetched_at": "2026-11-14T05:16:08"
+    },
+    "anchor_51AD": {
+      "sword": "冭",
+      "unicode": "U+51AD",
+      "guwen": null,
+      "radical": "冫",
+      "total_strokes": 5,
+      "pinyin": [
+        "tài"
+      ],
+      "tongwen_edition": {
+        "page": 131,
+        "nth_char": 23
+      },
+      "wuying_edition": {
+        "page": 604,
+        "nth_char": 9
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%E5%86%AD&detail=y",
+      "fetched_at": "2026-11-14T05:16:05"
+    },
+    "anchor_51AC": {
+      "sword": "冬",
+      "unicode": "U+51AC",
+      "guwen": "𣆼、𣅈、𠘀、𠔙、𠘗",
+      "radical": "冫",
+      "total_strokes": 5,
+      "pinyin": [
+        "dōng"
+      ],
+      "tongwen_edition": {
+        "page": 131,
+        "nth_char": 17
+      },
+      "wuying_edition": {
+        "page": 604,
+        "nth_char": 3
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%E5%86%AC&detail=y",
+      "fetched_at": "2026-11-14T05:16:03"
+    },
+    "entry_for_target": false
+  },
+  "source": {
+    "target_svg": "tools/dataset/font-sources/u23c9d-0604/target-0604-11-K0000.svg",
+    "target_sha256": "cacf0669a0fd4453045d7527c88250793546de3a1a646b1c986cd52330d7be11",
+    "served_copy": "guji-preview-grid/public/dataset/head-svg/0000s/0604-11-K0000.svg",
+    "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0604.jpg",
+    "page_sha256": "98af29b4bd9878e8ac3fd040af575537eecbd74c8dc4f8a1fbabf3244a52053b"
+  },
+  "fonts_before": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199",
+      "bytes": 46625740,
+      "cmap": 49410,
+      "glyph_order": 49413,
+      "num_glyphs": 49413,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 3
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "4c039d9d795bc6b97f04c220d19d1143d5921fc89dd401fbe68025ae80149a94",
+      "bytes": 17258536,
+      "cmap": 30721,
+      "glyph_order": 30817,
+      "num_glyphs": 30817,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 96
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "num_glyphs": 61230,
+      "covers_target": true,
+      "target_glyph": "u23C9D",
+      "unmapped_count": 1
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "num_glyphs": 42621,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 1
+    },
+    {
+      "path": "~/Library/Fonts/KX_47043_14.ttf",
+      "sha256": "7d916ab6e4bcc935894cd372997ebc7536e315a1e8ae7270d39e53e2dbb9c4fa",
+      "bytes": 46623752,
+      "cmap": 49408,
+      "glyph_order": 49411,
+      "num_glyphs": 49411,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 3
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinA.ttf",
+      "sha256": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7",
+      "bytes": 22761228,
+      "cmap": 41494,
+      "glyph_order": 52008,
+      "num_glyphs": 52008,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 10514
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinB.ttf",
+      "sha256": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+      "bytes": 30739236,
+      "cmap": 60418,
+      "glyph_order": 60421,
+      "num_glyphs": 60421,
+      "covers_target": true,
+      "target_glyph": "u23C9D",
+      "unmapped_count": 3
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Songti.ttc",
+      "sha256": "dd2f0628d302f322a2e9c3cf3253d5e73f418275e1f1421c84a7c65ce5a87777",
+      "bytes": 66902744,
+      "covers_target": false,
+      "faces": [
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "STSong",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Fonts/STHeiti Light.ttc",
+      "sha256": "c2ce69631a8100d77e8174da0f719ceff8c6196b9b2abba35e8feb4114138cc5",
+      "bytes": 55775164,
+      "covers_target": false,
+      "faces": [
+        {
+          "name": "Heiti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Heiti SC",
+          "covers_target": false
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+      "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec",
+      "bytes": 23278008,
+      "cmap": 38917,
+      "glyph_order": 50377,
+      "num_glyphs": 50377,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 11460
+    }
+  ],
+  "rendering_before": {
+    "matrix_large_cells": ".m-large / .m-ring：GujiLarge → 康熙傳承版 → HanaMinA → serif，上列字体全缺，补前落系统回退（豆腐块）",
+    "headword_strip": "GujiLarge 判缺后改显站点 SVG 图片（/dataset/head-svg/0000s/0604-11-K0000.svg）",
+    "editor_large_char": ".cm-guji-large-char 栈含 GujiPlane2，补前显示 plane2 的宋体形"
+  },
+  "calibration": {
+    "method": "kangxi_font_patch.calibrate：锚字字形 bbox × 锚字 SVG bbox 对齐求统一 scale；print_measure 把各 SVG 以 0.1 px/单位渲染后与原页扫描做归一化互相关定位，再量墨迹框",
+    "anchors": {
+      "51AB": {
+        "char": "冫",
+        "svg": "anchor-0604-01-51AB.svg",
+        "svg_sha256": "b47fd00ba457d445b96d64858a40ad197c23f80c8604aec7bc6285de68f28294",
+        "svg_wh": [
+          508,
+          874
+        ],
+        "font_bbox": [
+          281,
+          -83,
+          737,
+          699
+        ],
+        "font_wh": [
+          456,
+          782
+        ],
+        "scale_x": 0.8983,
+        "scale_y": 0.8951,
+        "scale": 0.8967,
+        "translate": [
+          -0.73,
+          -186.52
+        ],
+        "target_bbox_if_used": [
+          89,
+          -83,
+          1083,
+          844
+        ]
+      },
+      "34C5": {
+        "char": "㓅",
+        "svg": "anchor-0604-02-34C5.svg",
+        "svg_sha256": "c21588478e0d37528568f4094c760582762030f53a3944ca53ac84f0453b024d",
+        "svg_wh": [
+          905,
+          870
+        ],
+        "font_bbox": [
+          74,
+          -114,
+          950,
+          728
+        ],
+        "font_wh": [
+          876,
+          842
+        ],
+        "scale_x": 0.968,
+        "scale_y": 0.9678,
+        "scale": 0.9679,
+        "translate": [
+          -129.26,
+          -220.47
+        ],
+        "target_bbox_if_used": [
+          -32,
+          -108,
+          1041,
+          891
+        ]
+      },
+      "51AC": {
+        "char": "冬",
+        "svg": "anchor-0604-03-51AC.svg",
+        "svg_sha256": "417cf6ccd4efb86447858b32d1f4f2bf40dc446dd832f1cbdc7f88e500a3b1b1",
+        "svg_wh": [
+          1124,
+          1068
+        ],
+        "font_bbox": [
+          74,
+          -111,
+          951,
+          722
+        ],
+        "font_wh": [
+          877,
+          833
+        ],
+        "scale_x": 0.7801,
+        "scale_y": 0.7797,
+        "scale": 0.7799,
+        "translate": [
+          17.17,
+          -196.79
+        ],
+        "target_bbox_if_used": [
+          95,
+          -106,
+          960,
+          699
+        ]
+      },
+      "51AD": {
+        "char": "冭",
+        "svg": "anchor-0604-09-51AD.svg",
+        "svg_sha256": "9c13024aa6606258f7b81530fe9d404c301afdad3b4374af29680cdee96db414",
+        "svg_wh": [
+          1130,
+          1092
+        ],
+        "font_bbox": [
+          74,
+          -118,
+          950,
+          731
+        ],
+        "font_wh": [
+          876,
+          849
+        ],
+        "scale_x": 0.7752,
+        "scale_y": 0.7778,
+        "scale": 0.7765,
+        "translate": [
+          11.88,
+          -208.28
+        ],
+        "target_bbox_if_used": [
+          90,
+          -118,
+          950,
+          684
+        ]
+      },
+      "51B0": {
+        "char": "冰",
+        "svg": "anchor-0604-10-51B0.svg",
+        "svg_sha256": "da50b645b05bab52b973af3faf613d910ecab7b8ac27711944588f0ad2da18a5",
+        "svg_wh": [
+          937,
+          1011
+        ],
+        "font_bbox": [
+          71,
+          -167,
+          972,
+          782
+        ],
+        "font_wh": [
+          901,
+          949
+        ],
+        "scale_x": 0.9618,
+        "scale_y": 0.9382,
+        "scale": 0.95,
+        "translate": [
+          -120.66,
+          -271.3
+        ],
+        "target_bbox_if_used": [
+          -26,
+          -161,
+          1028,
+          820
+        ]
+      }
+    },
+    "target_svg_bbox": [
+      100.0,
+      115.9,
+      1208.6,
+      1148.7
+    ],
+    "print_measure": [
+      {
+        "codepoint": "U+51AB",
+        "char": "冫",
+        "svg": "anchor-0604-01-51AB.svg",
+        "ncc_peak": 0.8727,
+        "match_xy": [
+          812,
+          158
+        ],
+        "svg_ink_wh": [
+          51,
+          88
+        ],
+        "print_ink_wh": [
+          51,
+          88
+        ]
+      },
+      {
+        "codepoint": "U+34C5",
+        "char": "㓅",
+        "svg": "anchor-0604-02-34C5.svg",
+        "ncc_peak": 0.9191,
+        "match_xy": [
+          673,
+          161
+        ],
+        "svg_ink_wh": [
+          90,
+          87
+        ],
+        "print_ink_wh": [
+          90,
+          87
+        ]
+      },
+      {
+        "codepoint": "U+51AC",
+        "char": "冬",
+        "svg": "anchor-0604-03-51AC.svg",
+        "ncc_peak": 0.9518,
+        "match_xy": [
+          670,
+          768
+        ],
+        "svg_ink_wh": [
+          112,
+          107
+        ],
+        "print_ink_wh": [
+          110,
+          107
+        ]
+      },
+      {
+        "codepoint": "U+51AD",
+        "char": "冭",
+        "svg": "anchor-0604-09-51AD.svg",
+        "ncc_peak": 0.9177,
+        "match_xy": [
+          423,
+          1366
+        ],
+        "svg_ink_wh": [
+          113,
+          109
+        ],
+        "print_ink_wh": [
+          106,
+          110
+        ]
+      },
+      {
+        "codepoint": "U+51B0",
+        "char": "冰",
+        "svg": "anchor-0604-10-51B0.svg",
+        "ncc_peak": 0.9111,
+        "match_xy": [
+          183,
+          1062
+        ],
+        "svg_ink_wh": [
+          94,
+          101
+        ],
+        "print_ink_wh": [
+          93,
+          101
+        ]
+      },
+      {
+        "codepoint": "U+23C9D",
+        "char": "𣲝",
+        "svg": "target-0604-11-K0000.svg",
+        "ncc_peak": 0.9243,
+        "match_xy": [
+          175,
+          1304
+        ],
+        "svg_ink_wh": [
+          111,
+          103
+        ],
+        "print_ink_wh": [
+          108,
+          103
+        ]
+      }
+    ],
+    "conclusion": "SVG 坐标系与原刻一致：六个字全部一次命中，SVG 尺寸与原刻墨迹尺寸逐一吻合。原刻 冭／冬／𣲝 同档（约 113×109、112×107、111×103 px），冰／㓅 刻得较小（94×101、90×87），而字体把小字放大到统一设计框（锚 冰 0.9500、㓅 0.9679 对 冭 0.7765、冬 0.7799）。目标与 冭／冬 同档，故取 冭 为主锚、冬 为交叉验证（互差 0.4%）；若锚 冰 则宽 1054 超出 em 框且左旁距为负。"
+  },
+  "annotation": {
+    "path": "kangxi-gold/annotations/0604.gj",
+    "tracked": false,
+    "sha256": "5b9e20b9f396e312e775e00fc1ba73ded1de14888cf8eebb5c84f8bb94a45bd2",
+    "target_occurrences": 1,
+    "note": "未跟踪的用户新页草稿，已写作 #𣲝；本次不改 .gj"
+  },
+  "rollback": {
+    "git_head": "cbe4c86c1c7013ac5110de204cfe9d7f79fc931c",
+    "font_git_blob": "ef2775a1cd7cacf4190d62d92e5c67d508607a5a",
+    "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-large.ttf.447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199.ttf（按补前哈希命名，gitignore 内）"
+  }
+}

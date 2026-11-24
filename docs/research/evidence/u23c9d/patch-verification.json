@@ -1,0 +1,388 @@
+{
+  "checked_at": "2026-11-24T16:29:50+08:00",
+  "command": "python3 tools/dataset/kangxi_font_patch.py --font guji-preview-grid/public/fonts/guji-large.ttf --svg tools/dataset/font-sources/u23c9d-0604/target-0604-11-K0000.svg --cp 23C9D --anchor-svg tools/dataset/font-sources/u23c9d-0604/anchor-0604-09-51AD.svg --anchor-cp 51AD",
+  "tool": "tools/dataset/kangxi_font_patch.py（HEAD 版本；无 --dry-run 旗标，内置验证闸先于 os.replace 原子替换）",
+  "tool_version": {
+    "fontTools": "4.60.2",
+    "python": "Python 3.9.6"
+  },
+  "args": {
+    "svg": "tools/dataset/font-sources/u23c9d-0604/target-0604-11-K0000.svg",
+    "svg_sha256": "cacf0669a0fd4453045d7527c88250793546de3a1a646b1c986cd52330d7be11",
+    "cp": "23C9D",
+    "anchor_svg": "tools/dataset/font-sources/u23c9d-0604/anchor-0604-09-51AD.svg",
+    "anchor_sha256": "9c13024aa6606258f7b81530fe9d404c301afdad3b4374af29680cdee96db414",
+    "anchor_cp": "51AD",
+    "gate": 0.15
+  },
+  "anchor_choice": "冭 U+51AD：@604 紧邻 冰 之前一字头，与目标在原刻同档（audit.json calibration）；冬 U+51AC 交叉验证 scale 0.7799（互差 0.4%）",
+  "result": {
+    "glyph": {
+      "name": "u23C9D",
+      "contours": 5,
+      "points": 262,
+      "bbox": [
+        90,
+        -120,
+        950,
+        685
+      ],
+      "width_height": [
+        860,
+        805
+      ],
+      "hmtx": [
+        1024,
+        90
+      ],
+      "family_hmtx": {
+        "U+51AB": [
+          1024,
+          281
+        ],
+        "U+34C5": [
+          1024,
+          73
+        ],
+        "U+51AC": [
+          1024,
+          74
+        ],
+        "U+51AD": [
+          1024,
+          73
+        ],
+        "U+51B0": [
+          1024,
+          70
+        ]
+      },
+      "compiled_sha256": "b7c0205a4d7d00f12b4b9d96544e957a93335e8e6d35b202c9e4ef169ec9534d"
+    },
+    "scale": 0.7765,
+    "translate": [
+      11.88,
+      -208.28
+    ],
+    "chamfer_svg_to_font": 0.044,
+    "chamfer_anchor_same_method": 0.025,
+    "chamfer_gate": 0.15,
+    "chamfer_note": "描摹保真回归分，不是字符身份证明；参考值＝锚字 冭 的 SVG 对其字体字形同法得分，以及先例 U+2023F 0.033、U+2BD6E 0.029",
+    "sha256_before": "447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199",
+    "bytes_before": 46625740,
+    "sha256_after": "974754d1bf9c20f01bed1807285893608930bf9181ca003a28de3c30b29cb6e3",
+    "bytes_after": 46626524,
+    "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-large.ttf.447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199.ttf"
+  },
+  "protection": {
+    "glyphs_preserved": 49413,
+    "hmtx_preserved": true,
+    "cmap_preserved": true,
+    "cmap_before": 49410,
+    "cmap_after": 49411,
+    "glyph_order_before": 49413,
+    "glyph_order_after": 49414,
+    "num_glyphs_maxp": 49414,
+    "hhea_number_of_h_metrics": [
+      49411,
+      49411
+    ],
+    "hhea_advance_width_max": [
+      1024,
+      1024
+    ],
+    "has_vmtx": false,
+    "upem": 1024,
+    "tables_before": [
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "GlyphOrder",
+      "OS/2",
+      "cmap",
+      "cvt ",
+      "gasp",
+      "glyf",
+      "head",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post"
+    ],
+    "tables_after": [
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "GlyphOrder",
+      "OS/2",
+      "cmap",
+      "cvt ",
+      "gasp",
+      "glyf",
+      "head",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post"
+    ],
+    "cmap_subtables": [
+      {
+        "subtable": [
+          0,
+          3,
+          4
+        ],
+        "before": 24859,
+        "after": 24859,
+        "has_target": false
+      },
+      {
+        "subtable": [
+          0,
+          4,
+          12
+        ],
+        "before": 49410,
+        "after": 49411,
+        "has_target": true
+      },
+      {
+        "subtable": [
+          1,
+          0,
+          6
+        ],
+        "before": 11,
+        "after": 11,
+        "has_target": false
+      },
+      {
+        "subtable": [
+          3,
+          1,
+          4
+        ],
+        "before": 24859,
+        "after": 24859,
+        "has_target": false
+      },
+      {
+        "subtable": [
+          3,
+          10,
+          12
+        ],
+        "before": 49410,
+        "after": 49411,
+        "has_target": true
+      }
+    ],
+    "head_field_changes": {
+      "checkSumAdjustment": [
+        596066846,
+        3827898655
+      ],
+      "modified": [
+        3877921946,
+        3878351225
+      ]
+    },
+    "x_min_max": [
+      -11,
+      -236,
+      1043,
+      822
+    ]
+  },
+  "tables_changed_by_insert": [
+    "cmap",
+    "glyf",
+    "head",
+    "hmtx",
+    "loca",
+    "maxp",
+    "post"
+  ],
+  "retained_inserts": {
+    "U+2BD6E": true,
+    "U+2E85": true,
+    "U+2023F": true
+  },
+  "dry_run_replay": {
+    "method": "对补前哈希备份的临时副本重放 kangxi_font_patch.patch_font（同一函数路径、含验证闸），逐表比较编译字节",
+    "chamfer_replay": 0.044,
+    "scale_replay": 0.7765,
+    "bbox_replay": [
+      90,
+      -120,
+      950,
+      685
+    ],
+    "bytes_replay": 46626524,
+    "sha256_replay": "9c0d3bfd49b226fd326c31f0b545ae80e5667a2f92b51e0c37a2752e0b6aaa3f",
+    "tables_byte_identical": [
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "OS/2",
+      "cmap",
+      "cvt ",
+      "gasp",
+      "glyf",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post"
+    ],
+    "differing_tables": [
+      "head"
+    ],
+    "head_field_changes_replay_vs_production": {
+      "checkSumAdjustment": [
+        3827893531,
+        3827898655
+      ],
+      "modified": [
+        3878353787,
+        3878351225
+      ]
+    },
+    "whole_file_sha256_identical": false
+  },
+  "final_font": {
+    "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+    "sha256": "974754d1bf9c20f01bed1807285893608930bf9181ca003a28de3c30b29cb6e3",
+    "bytes": 46626524,
+    "cmap": 49411,
+    "glyph_order": 49414,
+    "num_glyphs": 49414,
+    "covers_target": true,
+    "target_glyph": "u23C9D",
+    "unmapped_count": 3
+  },
+  "other_fonts": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": true
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "~/Library/Fonts/KX_47043_14.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinA.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinB.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": true
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Songti.ttc",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "/System/Library/Fonts/STHeiti Light.ttc",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    }
+  ],
+  "annotation_changes": "无。0604.gj 正文已是 #𣲝（U+23C9D），本次不改 .gj；采集时为未跟踪草稿，其后由用户的页面批次入库（见 annotation_now）",
+  "annotation_now": {
+    "path": "kangxi-gold/annotations/0604.gj",
+    "sha256": "5b9e20b9f396e312e775e00fc1ba73ded1de14888cf8eebb5c84f8bb94a45bd2",
+    "tracked": true,
+    "head_blob": "c290a61f374454af736e00d6c90d6cfb251db37d",
+    "target_occurrences": 1
+  },
+  "system_font_synced": false,
+  "cache_version": "001018-2bd6e-2e85-2023f-23c9d",
+  "visual": {
+    "comparison": "figures/u23c9d/comparison.png：站方 SVG / 补录后 guji-large / plane2",
+    "lineup": "figures/u23c9d/lineup-before.png 与 lineup-after.png：冭、冬、𣲝、冰 同字号同基线，补前目标位由 plane2 顶替",
+    "page_context": "figures/u23c9d/page-context.png：原页扫描中的 冰 字头与古文字形（红框）"
+  },
+  "rollback": {
+    "git_head": "cbe4c86c1c7013ac5110de204cfe9d7f79fc931c",
+    "font_git_blob": "ef2775a1cd7cacf4190d62d92e5c67d508607a5a",
+    "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-large.ttf.447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199.ttf（按补前哈希命名，gitignore 内）"
+  },
+  "engineering_regression": {
+    "vitest": {
+      "command": "pnpm test（vitest run）",
+      "files": 30,
+      "passed": 1675,
+      "failed": 0,
+      "note": "工作区含并行会话尚未提交的应用代码与测试文件（ocr-support、cell-marks 等），一并参与运行，全绿",
+      "runs": [
+        {
+          "at": "2026-11-24T16:11:32+08:00",
+          "base": "并行会话提交前的混合工作树",
+          "files": 30,
+          "passed": 1675,
+          "failed": 0,
+          "duration_s": 7.69
+        },
+        {
+          "at": "2026-11-24T16:35:37+08:00",
+          "base": "a754166（提交前在当时的 HEAD 重跑）",
+          "files": 30,
+          "passed": 1675,
+          "failed": 0,
+          "duration_s": 7.01
+        }
+      ]
+    },
+    "build": {
+      "command": "pnpm build（tsc -b && vite build）",
+      "result": "通过",
+      "vite": "8.3.7",
+      "duration_s": 1.43
+    },
+    "dist_font_hashes_match": true,
+    "dist_font_sha256": "974754d1bf9c20f01bed1807285893608930bf9181ca003a28de3c30b29cb6e3",
+    "json_validation": "audit.json / patch-verification.json / browser.json 经 python -m json.tool 通过",
+    "git_diff_check": "git diff --check 对本次改动的已跟踪文件通过；新增的脚本与报告无行尾空白",
+    "link_check": "详报全文及各文档本次新增行的相对链接全部可解析",
+    "scope_note": "字体文件与缓存戳不在测试覆盖面内，全绿是回归确认；字体层面的验证见 protection、dry_run_replay 与 browser"
+  },
+  "browser": {
+    "record": "browser.json",
+    "rendered_fonts": {
+      "matrix_large_cell": "GujiLarge（补录后刻形）",
+      "editor_large_char": "GujiLarge（补录后刻形；补前为 GujiPlane2 宋体形）"
+    },
+    "canvas_font_identity_chamfer": {
+      "vs_guji-large_patched": 0.018,
+      "vs_guji-plane2": 0.668
+    },
+    "control_unmapped_U+E7FF": "空心豆腐框 27×65 px",
+    "screenshot": "figures/u23c9d/browser-verify.png"
+  }
+}
