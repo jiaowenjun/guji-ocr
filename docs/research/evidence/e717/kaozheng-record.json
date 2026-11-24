@@ -52,6 +52,26 @@
     "注册表 unicode_status 字段的原值（见 status_note）"
   ],
   "status_note": "注册表 unicode_status 仍为补录时记的 independent-codepoint-not-confirmed：「没有独立码位」这一事实不变。按考證，此形不是独立汉字，也不作冪的异体；这层含义记在同一条目的 kangxi_kaozheng 字段与追加说明里。",
-  "open_decision": "金标草稿里这两处是照录原刻印形（U+E717，一个字格），还是采用考證校订后的文本（共巾，两个字符），由用户决定；本次两种都没有动。",
-  "recorded_in_commit": "86b625eb817d4c80a39e601afc868a904f970d49"
+  "open_decision": "金标草稿里这两处是照录原刻印形（U+E717，一个字格），还是采用考證校订后的文本（共巾，两个字符），由用户决定；本次两种都没有动。（已由用户决定，见 user_decision）",
+  "recorded_in_commit": "86b625eb817d4c80a39e601afc868a904f970d49",
+  "user_decision": {
+    "decided_at": "2026-11-24T16:13:39+08:00",
+    "gold_draft": "照录原刻印形。0602.gj 两处保留 U+E717（一个字格），不按考證改字；在正文那一行的上一行加一条 // 注释说明刻印讹误。",
+    "unicode_status": "保留原值 independent-codepoint-not-confirmed——「没有独立码位」这一事实不变；刻印讹误的情况在相关文档中说明。",
+    "draft_note": {
+      "file": "kangxi-gold/annotations/0602.gj",
+      "line": "// 刻印讹误，照录原刻：本行「掌」后与下一行「【註】」后的 U+E717（⿱共巾，共上巾下）在原刻上各占一个字格，是「共巾」两字刻成一个字的讹误。《康熙字典》考證：「謹按〈共下巾〉字乃共巾二字之譌。謹照原文掌〈共下巾〉冪改掌共巾冪。」校订文本应作「共巾」两个字符（站方即如此转录），金标不按考證改字。同一按语另校「八彝改六彝」，本页「以畫布巾冪八彝」亦照录原刻。",
+      "sha256_before_note": "d3cd1d69f096e21d3d7cf60470217f83abb7637dba1639d61b241859ae953442",
+      "sha256_after_note": "19ebe8f4f88cad3ac6985cef09394f38ad254c61541a636c21f12bb68b9d4715",
+      "E717_count": 2
+    },
+    "parse_check": "加注释前后用数据集自己的读取器（tools/dataset/annotation_source.mjs）比对：TXT 逐字相同；IR 去掉回指源文本位置的 cpSrcs／src 后全等，其后字符的源位置整体后移 183（＝注释行长度），注释文字不进入任何产物。",
+    "documents_updated": [
+      "docs/research/2026-11-24-U+E717共巾补录报告.md §7",
+      "guji-preview-grid/src/pua-registry.json（E717 条 kangxi_kaozheng.gold_draft）",
+      "docs/font-changelog.md（日期说明）",
+      "kangxi-gold/README.md（标注规范新增一条）"
+    ],
+    "decision_commit": "待提交"
+  }
 }
