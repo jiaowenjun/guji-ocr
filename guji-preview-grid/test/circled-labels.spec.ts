@@ -189,12 +189,96 @@ describe("原图圈注 → 转写里的圈注", () => {
     const grid = { ...gridFor(laid(one)), rings: ringsFor(ref, laid(one)) };
     const hints = resolveRings(doc, layout3(doc)[0], grid, onlyRing);
     expect(hints).toHaveLength(1);
-    expect(hints[0]).toMatchObject({ done: false, insertAt: null, certain: false });
+    expect(hints[0]).toMatchObject({ done: false, insertAt: null, certain: false, head: null, typed: null });
     expect(ringTitle(hints[0])).toContain("找不到对应的字头");
     const narrow = { ...grid, large_rows: undefined, centered_rows: undefined };
     expect(resolveRings(doc, layout3(doc)[0], narrow, onlyRing)[0].insertAt).toBeNull();
     const other = layout3({ ...doc, meta: { ...doc.meta, layout: { ...doc.meta.layout!, expectedBands: 4 } } })[0];
     expect(resolveRings({ ...doc, meta: { ...doc.meta, layout: { ...doc.meta.layout!, expectedBands: 4 } } }, other, grid, onlyRing))
       .toMatchObject([{ done: false, insertAt: null }]);
+  });
+
+  // 叠圈 (九)(增)：只让其中一个圈读不出
+  const stack = "@1\n\n#(九)(增)甲\n乙乙乙乙\n";
+  const unread = (...which: number[]) => (g: ScanGrid) =>
+    ({ ...g, rings: g.rings!.map((ring, k) => ({ ...ring, label: which.includes(k) ? null : ring.label })) });
+
+  it("叠圈里的下圈读不出：填进去的上圈标签归上圈，不会再提示一遍", () => {
+    const edited = uncircle(stack);
+    const [top] = find(edited, stack, unread(1));
+    expect(top).toMatchObject({ stack: 0, insert: "#(九)", insertAt: at(edited, "#甲") });
+    const typed = applied(edited, top);                                 // #(九)#甲
+    const [done, low] = find(typed, stack, unread(1));
+    expect(done).toMatchObject({ done: true, head: "甲", typed: "九" });
+    expect(low).toMatchObject({ stack: 1, done: false, insert: "#()", insertAt: at(typed, "#甲") });
+  });
+
+  it("叠圈里的上圈读不出：补了上圈空的 #() 之后，下圈补在它后面", () => {
+    const edited = uncircle(stack);
+    const [top] = find(edited, stack, unread(0));
+    expect(top).toMatchObject({ stack: 0, insert: "#()", insertAt: at(edited, "#甲") });
+    const typed = applied(edited, top);                                 // #()#甲
+    const [open, low] = find(typed, stack, unread(0));
+    expect(open).toMatchObject({ open: true, insertAt: at(typed, "#()") });
+    expect(ringTitle(open)).toContain("已补上空的 #()");
+    expect(applied(typed, low)).toBe("@1\n\n#()#(增)#甲\n乙乙乙乙\n");
+    const both = applied(typed, low);
+    const [still, done] = find(both, stack, unread(0));
+    expect(still).toMatchObject({ open: true, insertAt: at(both, "#()"), done: false });
+    expect(done).toMatchObject({ done: true, typed: "增", head: "甲" });
+  });
+
+  it("一叠圈都读不出：先补的 #() 是上面那个的，下圈补在它后面；上圈填上标签才算已录", () => {
+    const edited = uncircle(stack);
+    const [top] = find(edited, stack, unread(0, 1));
+    expect(top.insert).toBe("#()");
+    const typed = applied(edited, top);                                 // #()#甲
+    const [open, next] = find(typed, stack, unread(0, 1));
+    expect(open).toMatchObject({ stack: 0, open: true, insertAt: at(typed, "#()") });
+    expect(next.insertAt).toBe(at(typed, "#甲"));
+    const both = applied(typed, next);                                  // #()#()#甲
+    expect(find(both, stack, unread(0, 1)).map((hint) => [hint.stack, hint.open, hint.insertAt])).toEqual([[0, true, at(both, "#()#()#甲")], [1, true, at(both, "#()#()#甲") + 3]]);
+    const filled = both.replace("#()", "#(十二)");                      // 上面那个填了标签
+    const [done, low2] = find(filled, stack, unread(0, 1));
+    expect(done).toMatchObject({ stack: 0, done: true, typed: "十二" }); // 标签归上圈，不是下圈
+    expect(low2).toMatchObject({ stack: 1, done: false, open: true });
+    // 先补下圈再补上圈：上圈的 #() 落在下圈之前
+    const lower = "@1\n\n#(增)#甲\n乙乙乙乙\n";
+    const [upper] = find(lower, stack, unread(0));
+    expect(upper.insertAt).toBe(at(lower, "#(增)"));
+    expect(applied(lower, upper)).toBe("@1\n\n#()#(增)#甲\n乙乙乙乙\n");
+  });
+
+  it("空的 #() 补在那里之后标签才读出来（余画查到了）：仍然只把光标放回括号里，不再补一遍", () => {
+    const typed = "@1\n\n#()#甲\n乙乙乙乙\n";
+    const [open, low] = find(typed, stack);
+    expect(open).toMatchObject({ stack: 0, done: false, open: true, insert: "#(九)", insertAt: at(typed, "#()"), caret: at(typed, "#()") + 2 });
+    expect(ringTitle(open)).toContain("已补上空的 #()");
+    expect(ringTitle(open)).toContain("原图读作「九」");
+    expect(applied(typed, low)).toBe("@1\n\n#()#(增)#甲\n乙乙乙乙\n");
+  });
+
+  it("旧写法：独占一行、叠在字头上方的空 #() 同样算已补", () => {
+    const typed = "@1\n\n#()\n#甲\n乙乙乙乙\n";
+    const [open, low] = find(typed, stack, unread(0, 1));
+    expect(open).toMatchObject({ stack: 0, open: true, insertAt: at(typed, "#()"), caret: at(typed, "#()") + 2 });
+    expect(low.insertAt).toBe(at(typed, "#甲"));
+  });
+
+  it("叠圈跨大列：上圈在上一大列末尾、下圈在下一大列开头（字头在那里），仍是一叠", () => {
+    const reference = `@1\n\n#甲\n${"乙".repeat(20)}\n${"乙".repeat(20)}\n#(九)\n\n#(增)丁\n戊戊戊戊\n`;
+    expect(laid(reference).bands.map((band) => band.rows)).toEqual([24, 6]);
+    const draft = reference.replace("#(九)\n", "").replace("#(增)丁", "#丁");
+    const [top, low] = pending(draft, reference);
+    expect([top.ring.band, top.stack, low.ring.band, low.stack]).toEqual([0, 0, 1, 1]);
+    expect(top).toMatchObject({ certain: true, head: "丁", insertAt: at(draft, "#丁") });
+    const typed = applied(draft, top);                                  // #(九)#丁
+    const [next] = pending(typed, reference);
+    expect(next).toMatchObject({ stack: 1, insert: "#(增)" });
+    expect(applied(typed, next)).toBe(`@1\n\n#甲\n${"乙".repeat(20)}\n${"乙".repeat(20)}\n\n#(九)#(增)#丁\n戊戊戊戊\n`);
+    // 先补下圈：上圈落在下圈之前
+    const lower = applied(draft, low);
+    const [upper] = pending(lower, reference);
+    expect(applied(lower, upper)).toBe(`@1\n\n#甲\n${"乙".repeat(20)}\n${"乙".repeat(20)}\n\n#(九)#(增)#丁\n戊戊戊戊\n`);
   });
 });

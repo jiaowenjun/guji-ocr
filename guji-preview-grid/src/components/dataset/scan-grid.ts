@@ -17,6 +17,13 @@ export interface ScanRing {
   row: number;
   /** 与已标注的圈注裁片最相近的标签；null = 读不出或不在已知标签里 */
   label: string | null;
+  /** 读不出时，圈内的字与各个已知标签的最高相似度（0.72 才算读出）。只有读不出的圈带 */
+  scores?: Record<string, number>;
+  /** 以下两项由前端融合字头余画时加上（ring-strokes.ts），不来自后端。
+   *  by：模板读不出，标签是推定的——strokes 按所标字头的余画，stack 按叠放次序（叠在数字下面的圈是增） */
+  by?: "strokes" | "stack";
+  /** 模板读出的数字与其下字头的余画不一致：两者必有一错，label 留空（null）交给读者 */
+  conflict?: { label: string; extra: number };
 }
 export interface ScanGrid {
   width: number;

@@ -4,7 +4,7 @@
 // 圈在转写里落在哪里，由对齐得出，#(标签) 就补在它后面第一个字头的字头簇里。纯函数。
 import type { IRDocument, IRLine } from "@/ir/types";
 import type { L3LargeItem, L3Page } from "@/ir/layout3";
-import { scanInline } from "../../parser/inline-tokens";
+import { scanInline, type InlineToken } from "../../parser/inline-tokens";
 import type { ScanGrid, ScanRing } from "./scan-grid";
 
 export interface RingHint {
@@ -22,8 +22,12 @@ export interface RingHint {
   certain: boolean;
   /** 圈在页尾、字头在下一页：圈注独占一行接在页尾 */
   pageEnd?: boolean;
-  /** 标签读不出、空的 #() 已经补在那里：再点只是把光标放回括号里，不重复补 */
+  /** 空的 #() 已经补在那里（标签读不出，等读者填）：再点只是把光标放回括号里，不重复补 */
   open?: boolean;
+  /** 这个圈所标的字头：圈下方第一个转写大字的第一个字。页尾圈的字头在下一页；找不到字头时也是 null */
+  head: string | null;
+  /** 已录入的圈注标签（转写里实际填的，可与原图读出的不同）；未录为 null */
+  typed: string | null;
 }
 
 /** 对齐代价。小字格沿用 missing-stars 的取值。大字槽、圈注槽、居中标签是两侧都有的结构：
@@ -32,11 +36,15 @@ export interface RingHint {
  *    没有圈的槽（LANDMARK）则贵过十个小字格：不然字头前后差几个格时，算法宁可把圈、槽、已录圈注和
  *    字头一并丢掉，也不吸收那几个格的差异，圈就落到了别的字头上；原图里多出一列转写没有的文字时
  *    （纸背透印），甚至整组错位去迁就它。
- *  - 已录圈注与原图圈的标签不同（LABEL_OFF）仍按位置对应：识别或录入有误，位置不会因此变。 */
+ *  - 已录圈注与原图圈的标签不同（LABEL_OFF）仍按位置对应：识别或录入有误，位置不会因此变。
+ *  - 已录圈注对到读不出的圈（UNREAD）比读出且相同的贵一点、比跳过这个圈便宜：一叠圈里只有一个圈读不出时，
+ *    填进去的标签归读出且相同的那一个，不会记到读不出的圈上。 */
 const HINT = 3, DROP = 3, DROP_STAR = 4, MISS_INK = 5, EXTRA_ON_BLANK = 7;
-const RING = 2, LABEL_OFF = 8, SLOT_SKIP = 2, LANDMARK = 30, CENTERED = 2, NEVER = 1e6;
+const RING = 2, UNREAD = 1, LABEL_OFF = 8, SLOT_SKIP = 2, LANDMARK = 30, CENTERED = 2, NEVER = 1e6;
 /** 按语的圆圈笔画很细，原图可能判空也可能判有墨，两种状态都算匹配 */
 const THIN = new Set(["〇", "○", "◎"]);
+/** 空的 #() 在转写里是两个普通大字 ( 和 )：一个还没填的圈注 */
+const HOLE = /^[()]+$/;
 
 /** 原图侧的单元：小字格、圈注槽、大字槽（占两行；相接的槽拆开，末尾可以是单行）、居中标签（一行一个） */
 export type ScanTok =
@@ -110,14 +118,15 @@ export function scanBand(scan: ScanGrid, band: number, rowCap: number): ScanTok[
   return out;
 }
 
-/** 转写某大列的单元序列，排法同原图侧；大列之间不留标记，草稿的大列界本就不必与原图重合 */
+/** 转写某大列的单元序列，排法同原图侧；大列之间不留标记，草稿的大列界本就不必与原图重合。
+ *  空的 #() 不产出单元：它是一个还没填的圈注，那个圈仍在待补之列，填上标签才算。 */
 export function textBand(page: L3Page, circled: Set<string>, band: number): TextTok[] {
   const out: TextTok[] = [];
   const { largeRows } = page.config;
   const barriers: Barrier[] = [];
   const cells: Array<{ row: number; col: number; star: boolean; thin: boolean }> = [];
   for (const item of page.bands[band]?.items ?? []) {
-    if (item.kind === "large") barriers.push({ start: item.r, end: item.r + largeRows, kind: "large", item });
+    if (item.kind === "large") { if (!HOLE.test(item.text)) barriers.push({ start: item.r, end: item.r + largeRows, kind: "large", item }); }
     else if (item.halfShift) barriers.push({ start: item.r, end: item.r + item.cells.length, kind: "centered" });
     else item.cells.forEach((ch, k) => cells.push({ row: item.r + k, col: item.c, star: ch !== "" && !ch.trim(), thin: THIN.has(ch) }));
   }
@@ -153,7 +162,7 @@ export function alignRings(T: TextTok[], S: ScanTok[]) {
     if (t.kind === "cell" && s.kind === "cell")
       return t.thin ? 0 : t.star ? (s.blank ? 0 : MISS_INK) : s.blank ? EXTRA_ON_BLANK : 0;
     if (t.kind === "large" && s.kind === "ring")
-      return t.circled ? (s.ring.label && s.ring.label !== t.item.text ? LABEL_OFF : 0) : NEVER;
+      return t.circled ? (s.ring.label === null ? UNREAD : s.ring.label !== t.item.text ? LABEL_OFF : 0) : NEVER;
     if (t.kind === "large" && s.kind === "large") return (t.circled ? LANDMARK : 0) + 2 - s.rows;
     if (t.kind === "centered" && s.kind === "centered") return 0;
     // 转写里的居中标签可以是普通小字（草稿的「古文：」），原图的居中标签也可以没被认出来
@@ -174,15 +183,34 @@ export function alignRings(T: TextTok[], S: ScanTok[]) {
     for (let j = m - 1; j >= 0; j--)
       g[i * W + j] = Math.min(pair(i, j) + g[(i + 1) * W + j + 1], skipS(j) + g[i * W + j + 1], skipT(i) + g[(i + 1) * W + j]);
   }
-  // 回溯一条最优对齐：matchS[j] = 原图单元 j 对上的转写单元（-1 = 跳过）
+  // 回溯一条最优对齐：matchS[j] = 原图单元 j 对上的转写单元（-1 = 跳过）。等代价时先跳过原图单元、再配对：
+  // 一叠圈都读不出时，填进去的标签归最上面那一个（它是数字，下面的是增）。
   const matchS = new Int32Array(m).fill(-1);
   let i = n, j = m;
   while (i > 0 || j > 0) {
-    if (i > 0 && j > 0 && f[i * W + j] === f[(i - 1) * W + j - 1] + pair(i - 1, j - 1)) { matchS[j - 1] = i - 1; i--; j--; }
-    else if (j > 0 && f[i * W + j] === f[i * W + j - 1] + skipS(j - 1)) j--;
+    if (j > 0 && f[i * W + j] === f[i * W + j - 1] + skipS(j - 1)) j--;
+    else if (i > 0 && j > 0 && f[i * W + j] === f[(i - 1) * W + j - 1] + pair(i - 1, j - 1)) { matchS[j - 1] = i - 1; i--; j--; }
     else i--;
   }
   return { f, g, W, n, m, opt: f[n * W + m], skipS, matchS };
+}
+
+/** 空 #() 拆成的半个大字： ( 或 ) */
+const holeHalf = (token: InlineToken, half: string) => token.kind === "text" && token.size === "large" && token.text === half;
+
+/** 一行里某个字之前的圈注在整份文本里的起止。 #(标签) 与字头同行；空的 #() 是还没填的圈注，同样算一个。 */
+function circlesBefore(line: string, lineStart: number, before: number): Array<{ from: number; to: number }> {
+  const own: Array<{ from: number; to: number }> = [];
+  const start = (token: InlineToken) => lineStart + token.from - (line[token.from - 1] === "#" ? 1 : 0);
+  let hole = -1;
+  for (const token of scanInline(line).tokens) {
+    if (token.from >= before) break;
+    if (token.kind === "circle") own.push({ from: start(token), to: lineStart + token.to });
+    else if (holeHalf(token, "(")) hole = start(token);
+    else if (holeHalf(token, ")") && hole >= 0) { own.push({ from: hole, to: lineStart + token.to }); hole = -1; }
+    else if (token.kind === "text" && token.size === "large") { own.length = 0; hole = -1; } // 同行前面另有一个大字：那些圈是它的
+  }
+  return own;
 }
 
 /** 字头簇里插 #(标签) 的位置。圈注自上而下叠放：第 stack 个圈插在已有的第 stack 个圈注之前，
@@ -194,35 +222,55 @@ function clusterAt(text: string, lines: Map<string, IRLine>, item: L3LargeItem, 
   const lineEnd = text.indexOf("\n", char);
   const line = text.slice(lineStart, lineEnd < 0 ? undefined : lineEnd);
   const head = char - (line[char - lineStart - 1] === "#" ? 1 : 0);
-  const own: Array<{ from: number; to: number }> = [];
-  for (const token of scanInline(line).tokens) {
-    if (token.from >= char - lineStart) break;
-    if (token.kind === "circle") own.push({ from: token.from - (line[token.from - 1] === "#" ? 1 : 0), to: token.to });
-    else if (token.kind === "text" && token.size === "large") own.length = 0; // 同行前面另有一个大字：那些圈是它的
-  }
-  const circles = own.map((token) => lineStart + token.from);
+  const own = circlesBefore(line, lineStart, char - lineStart);
+  const circles = own.map((circle) => circle.from);
+  const circleLike = (token: InlineToken) => token.kind === "circle" || holeHalf(token, "(") || holeHalf(token, ")");
   for (let end = lineStart - 1; end > 0;) {
     const start = text.lastIndexOf("\n", end - 1) + 1;
     const above = text.slice(start, end);
     const tokens = scanInline(above).tokens;
-    if (!tokens.some((token) => token.kind === "circle") || tokens.some((token) => token.kind !== "circle" && token.kind !== "size")) break;
-    circles.unshift(...tokens.filter((token) => token.kind === "circle").map((token) => start + token.from - (above[token.from - 1] === "#" ? 1 : 0)));
+    // 上一行只有圈注（或是空的 #()）才是叠在字头上方的圈注
+    if (!tokens.some(circleLike) || tokens.some((token) => token.kind !== "size" && !circleLike(token))) break;
+    circles.unshift(...circlesBefore(above, start, Infinity).map((circle) => circle.from));
     end = start - 1;
   }
   if (stack < circles.length) return circles[stack];
   const last = own.at(-1);
-  return last ? lineStart + last.to : head;
+  return last ? last.to : head;
+}
+
+/** 页尾已有的圈注行（只有 #(…) 的行，空的 #() 也算），自上而下 */
+function tailCircles(text: string): Array<{ line: string; from: number }> {
+  const out: Array<{ line: string; from: number }> = [];
+  let from = text.length;
+  for (const line of [...text.split("\n")].reverse()) {
+    from -= line.length;
+    if (line === "") { from -= 1; continue; }   // 末尾的空行
+    if (!/^#\([^()]*\)$/.test(line)) break;
+    out.unshift({ line, from });
+    from -= 1;
+  }
+  return out;
 }
 
 export function ringTitle(hint: RingHint): string {
   const { band, row } = hint.ring;
-  const label = hint.ring.label ?? "?";
+  const ring = hint.ring;
   const where = `右起第${band + 1}大列 · 第${Math.round(row)}行上方`;
+  // 已录的圈以转写里的标签为准（原图读不出时也说得清录了什么）
+  const label = hint.done ? hint.typed ?? ring.label ?? "?" : ring.label ?? "?";
+  // 标签读不出时它的来路：与字头余画对不上，还是按余画推定的
+  const why = ring.conflict
+    ? `模板读作「${ring.conflict.label}」，其下字头「${hint.head ?? "?"}」的余画是 ${ring.conflict.extra}，两者不一致`
+    : ring.by === "strokes" ? `标签读不出，按字头「${hint.head ?? "?"}」的余画推定`
+    : ring.by === "stack" ? "标签读不出，按叠放次序推定（叠在数字下面的圈是增）" : "";
   if (hint.done) return `原图圈注「${label}」已录入转写（${where}）`;
   if (hint.insertAt === null) return `原图圈注「${label}」（${where}）—— 转写里找不到对应的字头，请对照原图手工补`;
+  if (hint.open)
+    return `原图圈注（${where}）—— 已补上空的 #()，请在括号里填入标签${why ? `（${why}）` : ring.label ? `（原图读作「${ring.label}」）` : ""}；左键把光标放回括号里，右键删除提示`;
   if (hint.pageEnd) return `原图圈注「${label}」（${where}）—— 圈在页尾，字头在下一页，左键把 ${hint.insert.trim()} 接在页尾，右键删除提示`;
-  if (hint.open) return `原图圈注的标签读不出（${where}）—— 已补上空的 #()，请在括号里填入标签；左键把光标放回括号里`;
-  return `原图圈注「${label}」（${where}）—— 转写未录，左键在字头前补 ${hint.insert}，右键删除提示`
+  if (ring.conflict) return `原图圈注（${where}）—— ${why}；左键补上空的 #()，请对照原图填写，右键删除提示`;
+  return `原图圈注「${label}」（${where}）—— ${why ? `${why}；` : ""}转写未录，左键在字头前补 ${hint.insert}，右键删除提示`
     + (hint.certain ? "" : "；对应的字头不能确定，补在候选位置里最靠前的一处，补后核对");
 }
 
@@ -231,7 +279,7 @@ export function resolveRings(doc: IRDocument, page: L3Page, scan: ScanGrid, text
   if (!rings.length) return [];
   const { config } = page;
   if (config.expectedBands !== 8 || config.smallColumnsPerBand !== 2 || config.largeCols !== 2 || config.largeRows !== 2)
-    return rings.map((ring) => ({ ring, stack: 0, done: false, insertAt: null, insert: ringText(ring.label), certain: false }));
+    return rings.map((ring) => ({ ring, stack: 0, done: false, insertAt: null, insert: ringText(ring.label), certain: false, head: null, typed: null }));
   const lines = new Map<string, IRLine>();
   for (const band of doc.pages.find((p) => p.no === page.no)?.bands ?? []) for (const line of band.lines) lines.set(line.id, line);
   const circled = new Set(doc.overlays.filter((overlay) => overlay.kind === "circle").map((overlay) => overlay.target));
@@ -240,14 +288,29 @@ export function resolveRings(doc: IRDocument, page: L3Page, scan: ScanGrid, text
   for (let band = 0; band < page.bands.length; band++) T.push(...textBand(page, circled, band));
   const { f, g, W, n, opt, skipS, matchS } = alignRings(T, S);
   const firstLarge = (from: number) => { for (let i = Math.max(from, 0); i < T.length; i++) if (T[i].kind === "large") return i; return -1; };
+  // 圈所标的字头：圈下方第一个不带圈注的转写大字
+  const headAfter = (from: number): string | null => {
+    for (let i = Math.max(from, 0); i < T.length; i++) {
+      const t = T[i];
+      if (t.kind !== "large" || t.circled) continue;
+      const [first] = Array.from(t.item.text);
+      return first ?? null;
+    }
+    return null;
+  };
   const hints: RingHint[] = [];
   let stack = 0;
   for (const [j, s] of S.entries()) {
     if (s.kind !== "ring") continue;
     const above = S[j - 1];
-    stack = above?.kind === "ring" && above.ring.band === s.ring.band ? stack + 1 : 0;
+    // 相邻的两个圈是一叠，哪怕一个在上一大列末尾、一个在下一大列开头（字头在下一大列顶部）
+    stack = above?.kind === "ring" ? stack + 1 : 0;
     const base = { ring: s.ring, stack, insert: ringText(s.ring.label) };
-    if (matchS[j] >= 0) { hints.push({ ...base, done: true, insertAt: null, certain: true }); continue; }
+    if (matchS[j] >= 0) {
+      const matched = T[matchS[j]];
+      hints.push({ ...base, done: true, insertAt: null, certain: true, head: headAfter(matchS[j] + 1), typed: matched.kind === "large" ? matched.item.text : null });
+      continue;
+    }
     // 圈在转写里的位置：所有最优对齐里跳过它的时候，转写已经用到哪里。代价打平时「跳过圈」和「丢一个转写大字」
     // 先后可以互换，单看一条路径会落到字头之后，所以要取整个区间。圈的正下方就是字头：区间起点之后的第一
     // 个转写大字；区间两端各是不同的大字时，落点不能确定。
@@ -256,14 +319,19 @@ export function resolveRings(doc: IRDocument, page: L3Page, scan: ScanGrid, text
     // 圈在所有文本之后（文本非空）：页尾的圈，字头在下一页，圈注独占一行接在页尾
     if (n > 0 && lo >= n) {
       const insert = (stack > 0 || text.endsWith("\n") ? "" : "\n") + base.insert + "\n";
-      hints.push({ ...base, done: false, insert, insertAt: text.length, caret: text.length + insert.indexOf(")"), certain: true, pageEnd: true });
+      const hole = tailCircles(text)[stack]?.line === "#()" ? tailCircles(text)[stack] : undefined;
+      hints.push({ ...base, done: false, insert, insertAt: hole?.from ?? text.length, caret: hole ? hole.from + 2 : text.length + insert.indexOf(")"),
+        certain: true, pageEnd: true, open: hole !== undefined, head: null, typed: null });
       continue;
     }
     const target = firstLarge(lo);
     const item = target >= 0 && T[target].kind === "large" ? T[target].item : null;
     const insertAt = item ? clusterAt(text, lines, item, stack) : null;
-    const open = insertAt !== null && s.ring.label === null && text.startsWith("#()", insertAt);
-    hints.push({ ...base, done: false, insertAt, open, caret: insertAt === null ? undefined : insertAt + base.insert.indexOf(")"), certain: !open && item !== null && firstLarge(hi) === target });
+    // 这个圈空的 #() 已经补在那里：等读者填，不再补
+    const open = insertAt !== null && text.startsWith("#()", insertAt);
+    // 光标放进括号里：已补的空 #() 是第 2 个字符之后，否则按要插入的 #() 算
+    hints.push({ ...base, done: false, insertAt, open, caret: insertAt === null ? undefined : insertAt + (open ? 2 : base.insert.indexOf(")")),
+      certain: !open && item !== null && firstLarge(hi) === target, head: item ? headAfter(lo) : null, typed: null });
   }
   return hints;
 }

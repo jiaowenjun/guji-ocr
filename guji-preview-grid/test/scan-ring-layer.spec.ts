@@ -11,9 +11,9 @@ const grid: ScanGrid = {
   width: 1000, height: 1500, bands: [[760, 150, 880, 1350], [640, 150, 760, 1350]], blank_cells: [], large_rows: [], centered_rows: [],
 };
 const hints: RingHint[] = [
-  { ring: { band: 0, x: 820, y: 270, r: 48, row: 2, label: "增" }, stack: 0, done: false, insertAt: 10, insert: "#(增)", certain: true },
-  { ring: { band: 0, x: 820, y: 870, r: 48, row: 12, label: null }, stack: 0, done: false, insertAt: 30, insert: "#()", certain: false },
-  { ring: { band: 1, x: 700, y: 1500 - 100, r: 48, row: 22, label: "二十一" }, stack: 0, done: true, insertAt: null, insert: "#(二十一)", certain: true },
+  { ring: { band: 0, x: 820, y: 270, r: 48, row: 2, label: "增" }, stack: 0, done: false, insertAt: 10, insert: "#(增)", certain: true, head: "甲", typed: null },
+  { ring: { band: 0, x: 820, y: 870, r: 48, row: 12, label: null }, stack: 0, done: false, insertAt: 30, insert: "#()", certain: false, head: null, typed: null },
+  { ring: { band: 1, x: 700, y: 1500 - 100, r: 48, row: 22, label: "二十一" }, stack: 0, done: true, insertAt: null, insert: "#(二十一)", certain: true, head: "丁", typed: "二十一" },
 ];
 const marks = (container: HTMLElement) => [...container.querySelectorAll<HTMLElement>("[data-scan-ring]")];
 
@@ -54,6 +54,19 @@ describe("原图侧圈注层", () => {
     expect(b.title).toContain("对应的字头不能确定");
     expect(c.title).toContain("已录入转写");
     expect(a.getAttribute("aria-label")).toBe(a.title);
+  });
+
+  it("标签按字头余画推定的圈：环内点线，提示里写明是推定；与余画对不上的仍显示 ?，提示里说明", () => {
+    const inferred = hints.map((hint) => (hint === hints[1] ? { ...hint, ring: { ...hint.ring, label: "十八", by: "strokes" as const }, insert: "#(十八)", head: "甲" } : hint));
+    container.innerHTML = renderToStaticMarkup(createElement(ScanRingLayer, { grid, hints: inferred, onHint: () => {}, onDismiss: () => {} }));
+    const [a, b] = marks(container);
+    expect(a.className).not.toContain("scan-ring-inferred");
+    expect([b.className, b.dataset.inferred, b.textContent]).toEqual(["scan-ring scan-ring-pending scan-ring-uncertain scan-ring-inferred", "", "十八"]);
+    expect(b.title).toContain("标签读不出，按字头「甲」的余画推定");
+    const clash = hints.map((hint) => (hint === hints[0] ? { ...hint, ring: { ...hint.ring, label: null, conflict: { label: "九", extra: 12 } }, insert: "#()" } : hint));
+    container.innerHTML = renderToStaticMarkup(createElement(ScanRingLayer, { grid, hints: clash, onHint: () => {}, onDismiss: () => {} }));
+    expect([marks(container)[0].textContent, marks(container)[0].hasAttribute("data-inferred")]).toEqual(["?", false]);
+    expect(marks(container)[0].title).toContain("模板读作「九」，其下字头「甲」的余画是 12，两者不一致");
   });
 
   it("三个字以上的标签缩小字号", () => {

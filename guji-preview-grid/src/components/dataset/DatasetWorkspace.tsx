@@ -20,9 +20,11 @@ import { ScanGridOverlay, ScanGridStatus } from "./ScanGridOverlay";
 import { ScanHintLayer } from "./ScanHintLayer";
 import { ScanRingLayer } from "./ScanRingLayer";
 import { useScanGrid } from "./use-scan-grid";
+import { useCrawlStrokes } from "./crawl-entries";
 import { activeCellRect, compareBlankCells } from "./scan-grid";
 import { findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 import { resolveRings, type RingHint } from "./circled-labels";
+import { fuseRingStrokes } from "./ring-strokes";
 
 const SAVE_SHORTCUT_HINT = /Mac|iPod|iPhone|iPad/.test(navigator.platform) ? "⌘S" : "Ctrl+S";
 const stem = (page: number) => String(page).padStart(4, "0");
@@ -132,10 +134,21 @@ export function DatasetWorkspace({
     [starHints],
   );
   // 原图圈注 → 转写里对应的圈注（整页阅读序对齐，不随光标变化）；未录的左键补 #(标签)，只改编辑缓冲
-  const ringHints = useMemo(() => {
+  const ringBase = useMemo(() => {
     const current = laidPages[0];
     return scanGrid.grid?.rings?.length && current?.no === page ? resolveRings(irDoc, current, scanGrid.grid, text ?? "") : [];
   }, [irDoc, laidPages, page, scanGrid.grid, text]);
+  // 圈内数字 = 所标字头的余画：读不出的标签按它补，读出的与它核对。各圈所标字头的笔画一次子进程查完
+  const ringHeadsKey = useMemo(() => [...new Set(ringBase.flatMap((hint) => (hint.head ? [hint.head] : [])))].sort().join(""), [ringBase]);
+  const ringHeads = useMemo(() => new Set([...ringHeadsKey]), [ringHeadsKey]);
+  const { result: ringStrokes } = useCrawlStrokes(ringHeads);
+  const ringHints = useMemo(() => {
+    const current = laidPages[0];
+    if (!scanGrid.grid?.rings?.length || current?.no !== page) return [];
+    const strokes = ringStrokes.status === "ready" ? ringStrokes.data.strokes : undefined;
+    const merged = strokes ? fuseRingStrokes(irDoc, current, scanGrid.grid, text ?? "", strokes) : null;
+    return merged ? resolveRings(irDoc, current, merged, text ?? "") : ringBase;
+  }, [irDoc, laidPages, page, scanGrid.grid, text, ringBase, ringStrokes]);
   const visibleRings = useMemo(
     () => (dismissedCells.size ? ringHints.filter((hint) => hint.done || !dismissedCells.has(ringKey(hint.ring))) : ringHints),
     [ringHints, dismissedCells],

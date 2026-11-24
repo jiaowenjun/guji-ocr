@@ -164,8 +164,8 @@
 }
 
 /* 原图圈注（ScanRingLayer）：识别出的圈画回原图。未录 = 琥珀色圆环加标签，与缺 * 提示同色，
-   左键在字头前补圈注，右键删除提示；落点不确定的画成浅色虚框。已录 = 一圈暗色细描边，不拦截鼠标。
-   颜色叠在扫描图上，不随明暗主题变。 */
+   左键在字头前补圈注，右键删除提示；落点不确定的画成浅色虚框；标签是按字头余画推定（不是从图上读出的）
+   的，环内多一圈点线。已录 = 一圈暗色细描边，不拦截鼠标。颜色叠在扫描图上，不随明暗主题变。 */
 .scan-ring {
   position: absolute;
   box-sizing: border-box;
@@ -201,6 +201,10 @@
   box-shadow: none;
   outline: 2px dashed rgb(180 83 9 / 90%);
   outline-offset: -2px;
+}
+.scan-ring-inferred:not(.scan-ring-uncertain) {
+  outline: 2px dotted rgb(255 247 237 / 95%);
+  outline-offset: -5px;
 }
 .scan-ring:focus-visible {
   outline: 2px solid rgb(29 78 216);

@@ -38,6 +38,15 @@ def scribble(draw, rows):
             draw.rectangle([x - 16, y - 20, x + 16, y + 20], outline=INK, width=2)
 
 
+def broken_label(draw, cx, cy, share, radius=44):
+    """A ring whose stroke is broken in four places: the arcs together cover ``share`` of the circle."""
+    box = [cx - radius, cy - radius, cx + radius, cy + radius]
+    for k in range(4):
+        draw.arc(box, k * 90, k * 90 + 90 * share, fill=INK, width=2)
+    draw.line([cx - 18, cy, cx + 18, cy], fill=INK, width=4)
+    draw.line([cx, cy - 18, cx, cy + 18], fill=INK, width=4)
+
+
 class RingTests(unittest.TestCase):
     def test_label_centred_in_a_two_row_cell_is_found_with_its_row(self):
         image, draw = page()
@@ -109,6 +118,32 @@ class RingTests(unittest.TestCase):
         templates = {'labels': ['增', '九'], 'vectors': np.stack([np.roll(vector, 40), vector])}
         self.assertEqual(ring_label(gray, ring, templates), '九')
         self.assertIsNone(ring_label(gray, ring, load_ring_labels(Path('/nonexistent'))))
+
+    def test_a_faint_ring_is_a_label_while_more_is_stroke_than_gap(self):
+        # Printed thin and broken (康熙字典 @602 「十八」: ring coverage .77) is still a label; a
+        # circle that is mostly gaps is not one.
+        image, draw = page()
+        broken_label(draw, 130, 150, .70)         # ring coverage .78
+        rings = detect_rings(np.asarray(image), [BAND])
+        self.assertEqual(len(rings), 1)
+        self.assertAlmostEqual(rings[0]['x'], 130, delta=3)
+        self.assertAlmostEqual(rings[0]['row'], 2, delta=.2)
+        image, draw = page()
+        broken_label(draw, 130, 150, .64)         # ring coverage .73
+        self.assertEqual(detect_rings(np.asarray(image), [BAND]), [])
+
+    def test_an_unread_label_reports_how_alike_every_known_label_is(self):
+        image, draw = page()
+        label(draw, 130, 150)
+        gray = np.asarray(image)
+        vector = _unit(ring_label_vector(gray, detect_rings(gray, [BAND])[0]))
+        alike = {'labels': ['增', '九'], 'vectors': np.stack([np.roll(vector, 40), np.roll(vector, 80)])}
+        unread = detect_rings(gray, [BAND], alike)[0]
+        self.assertIsNone(unread['label'])
+        self.assertEqual(unread['scores'], {'增': round(float(np.roll(vector, 40) @ vector), 3), '九': round(float(np.roll(vector, 80) @ vector), 3)})
+        read = detect_rings(gray, [BAND], {**alike, 'labels': alike['labels'] + ['增'], 'vectors': np.vstack([alike['vectors'], vector])})[0]
+        self.assertEqual(read['label'], '增')                     # the same glyph with a template of its own: read
+        self.assertNotIn('scores', read)
 
     def test_templates_round_trip_through_the_file_and_the_cli_opt_in(self):
         image, draw = page()

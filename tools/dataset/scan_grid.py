@@ -3,7 +3,8 @@
 
 Uses scan evidence and a fixed 24-row lattice, independent of edited text. Returns the
 eight full band mappings and image-detected blank small cells, never text boxes. With
-``rings``, also the circled labels found in the scan, each with its nearest-template label.
+``rings``, also the circled labels found in the scan, each with its nearest-template label
+(an unread one with the similarity of every known label instead).
 """
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 // 原图侧圈注层：把识别出的圈画回原图。未录的是琥珀色圆环加标签——左键在字头前补 #(标签)，右键删除提示；
-// 已录的只留一圈淡色描边。只有未录的圈可点，其余不拦截鼠标。
+// 标签不是从图上读出、而是按字头余画推定的，环内多一圈点线。已录的只留一圈淡色描边。只有未录的圈可点，其余不拦截鼠标。
 import { ringTitle, type RingHint } from "./circled-labels";
 import type { ScanGrid } from "./scan-grid";
 
@@ -40,7 +40,8 @@ export function ScanRingLayer({ grid, hints, onHint, onDismiss }: {
                   type="button"
                   data-scan-ring={state}
                   data-long={(hint.ring.label?.length ?? 0) >= 3 ? "" : undefined}
-                  className={`scan-ring scan-ring-pending${hint.certain ? "" : " scan-ring-uncertain"}`}
+                  data-inferred={hint.ring.by ? "" : undefined}
+                  className={`scan-ring scan-ring-pending${hint.certain ? "" : " scan-ring-uncertain"}${hint.ring.by ? " scan-ring-inferred" : ""}`}
                   style={place}
                   title={ringTitle(hint)}
                   aria-label={ringTitle(hint)}

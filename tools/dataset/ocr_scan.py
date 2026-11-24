@@ -570,9 +570,10 @@ RING_DARK, RING_DILATE = 130, 2
 RING_RADII = (.62, .92, .03)       # 试的环半径／格长；步长约 1.8 像素，粗搜三像素宽的环道接得住相邻两档
 RING_COARSE_KEEP = .7               # 半分辨率粗搜留下来的圆环覆盖率；是不是圈注到原分辨率再判
 RING_RADIUS = (.64, .90)            # 判定为圈注的环半径／格长
-# 一圈是圈注：圆环本身的墨迹覆盖率（真圈 ≥0.9；密集小字、版心卷名凑出的环不到 0.85），再看紧贴圆环外侧
+# 一圈是圈注：圆环本身的墨迹覆盖率（真圈多数 ≥0.9；密集小字、版心卷名凑出的环不到 0.85），再看紧贴圆环外侧
 # （r+8）与内侧（r−8）两圈上的墨迹——真圈外侧是留白（≤0.13），密集小字凑出的环外侧到处是笔画（≥0.22）。
-RING_COVERAGE, RING_OUTSIDE = .80, .18
+# 下限 0.75 是给印得细淡、断笔的圈留的（@602「十八」的圈 0.77）：放到这里，全书只多检出它一个，没有误检。
+RING_COVERAGE, RING_OUTSIDE = .75, .18
 RING_OUTSIDE_MAX = .25             # 环外墨迹的硬上限：过了它，环内是什么字都不算圈注
 # 环内只有居中的一字，与圆环之间留着空（≤0.46）；版心卷名小字紧贴着环（≥0.59）。密笔画的「增」例外（见 detect_rings）。
 RING_INSIDE = .48
@@ -703,13 +704,25 @@ def load_ring_labels(path=RING_LABEL_FILE):
             'vectors': np.stack([_unit(row * 17) for row in levels])}
 
 
-def ring_label(gray, ring, templates):
-    """Nearest template's label, or None when nothing is close enough (the label is left to the reader)."""
+def ring_label_scores(gray, ring, templates):
+    """The label read and, for every known label, its best similarity to the glyph in the ring.
+    The label is None when nothing is close enough (the label is left to the reader). The scores
+    are what then tells a numeral that fits the headword's strokes from 增, which look nothing alike."""
     if not len(templates['labels']):
-        return None
+        return None, {}
     scores = templates['vectors'] @ _unit(ring_label_vector(gray, ring))
     best = int(scores.argmax())
-    return templates['labels'][best] if scores[best] >= RING_LABEL_FLOOR else None
+    alike = {}
+    for label, score in zip(templates['labels'], scores):
+        score = round(float(score), 3)
+        if score > alike.get(label, -1.):
+            alike[label] = score
+    return (templates['labels'][best] if scores[best] >= RING_LABEL_FLOOR else None), alike
+
+
+def ring_label(gray, ring, templates):
+    """Nearest template's label, or None when nothing is close enough (the label is left to the reader)."""
+    return ring_label_scores(gray, ring, templates)[0]
 
 
 def _ring_fit(dark, cx, cy, radius, coverage, outside, cell, top, row_height):
@@ -745,7 +758,8 @@ def detect_rings(gray, band_boxes, templates=None):
     Circles are looked for at half resolution and judged at full resolution. A label owns a
     two-row large cell, so its centre lies on a row boundary and stays clear of the frame edge,
     where the page rule and scanning stripes form arcs. One dict per label in reading order
-    (band from the right, then top down); ``label`` is None when unread or unknown.
+    (band from the right, then top down); ``label`` is None when unread or unknown, and an unread
+    ring then also carries ``scores``, the best similarity of every known label.
     """
     ink = _dilate(gray < RING_DARK, RING_DILATE)
     dark = gray < RING_DARK
@@ -793,10 +807,12 @@ def detect_rings(gray, band_boxes, templates=None):
                 ring = {'band': band, 'x': int(cx), 'y': int(cy), 'r': float(radius), 'row': row}
                 # Only the first few unclear circles have their glyph read: nothing recognisable
                 # in the best of them means this is not a label.
-                label = ring_label(gray, ring, templates) if templates and (clear or unread < 3) else None
+                label, scores = ring_label_scores(gray, ring, templates) if templates and (clear or unread < 3) else (None, {})
                 unread += not clear
                 if clear or label is not None:
                     ring['label'] = label
+                    if label is None:
+                        ring['scores'] = scores    # unread: how alike every known label is
                     rings.append(ring)
                     break
     return sorted(rings, key=lambda ring: (ring['band'], ring['y']))
