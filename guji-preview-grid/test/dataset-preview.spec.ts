@@ -143,6 +143,35 @@ describe("数据集预览使用当前文档快照", () => {
     expect(container.querySelector(".m-lines")?.getAttribute("data-cells")).toBe("on");
   });
 
+  it("vim 模式开关在编辑器工具栏：切换即作用于编辑器，三栏重新挂载后保持", async () => {
+    const button = () => [...document.querySelectorAll<HTMLButtonElement>("button")].find(b => b.textContent === "Vim 模式")!;
+    expect(button().parentElement?.textContent).toContain("重置");
+    expect(editor.vimMode).toBe(false);
+    expect(button().getAttribute("aria-pressed")).toBe("false");
+    await act(async () => button().click());
+    expect(editor.vimMode).toBe(true);
+    expect(button().getAttribute("aria-pressed")).toBe("true");
+    expect(localStorage.getItem("guji-vim")).toBe("on");
+    // 存储不可写时只在本次会话内记住；三栏会随页清单重读卸载重挂，设置不能弹回存储里的旧值
+    const setItem = vi.spyOn(Object.getPrototypeOf(localStorage), "setItem")
+      .mockImplementation(() => { throw new Error("QuotaExceededError"); });
+    try {
+      await act(async () => button().click());
+    } finally {
+      setItem.mockRestore();
+    }
+    expect(editor.vimMode).toBe(false);
+    expect(localStorage.getItem("guji-vim")).toBe("on");
+    await act(async () => root.unmount());
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+    await act(async () => root.render(createElement(DatasetView)));
+    expect(editor.vimMode).toBe(false);
+    expect(button().getAttribute("aria-pressed")).toBe("false");
+    localStorage.setItem("guji-vim", "off");
+  });
+
   it("渲染空格对照独立显示、与原图共用请求，同占格编辑即时更新且切页清除旧结果", async () => {
     const originalFetch = fetch;
     const pending: { signal: AbortSignal; resolve: (response: unknown) => void }[] = [];

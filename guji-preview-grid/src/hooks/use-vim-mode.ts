@@ -5,7 +5,12 @@ import { useCallback, useState } from "react";
 
 const STORAGE_KEY = "guji-vim";
 
+// 本次会话内切换过的值。开关由 DatasetWorkspace 持有，三栏会随页清单重读卸载重挂；
+// 存储不可写（隐私模式等）时设置只在内存里，重挂载不能把它弹回默认。
+let sessionSetting: boolean | null = null;
+
 function readSetting(): boolean {
+  if (sessionSetting !== null) return sessionSetting;
   try {
     return localStorage.getItem(STORAGE_KEY) === "on";
   } catch {
@@ -17,6 +22,7 @@ export function useVimMode() {
   const [enabled, setEnabled] = useState(readSetting);
 
   const update = useCallback((v: boolean) => {
+    sessionSetting = v;
     try {
       localStorage.setItem(STORAGE_KEY, v ? "on" : "off");
     } catch {

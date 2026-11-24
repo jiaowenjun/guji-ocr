@@ -107,11 +107,8 @@ function useDatasetText() {
 
 export function DatasetView({
   editorTheme = "light",
-  vimMode = false,
 }: {
   editorTheme?: "light" | "dark";
-  /** 编辑器 vim 模式（顶栏开关，默认关） */
-  vimMode?: boolean;
 }) {
   const { index, config, error, reload } = useDatasetIndex();
   const [idx, setIdx] = useState(0);
@@ -482,7 +479,6 @@ export function DatasetView({
         scanCells={scanCells}
         blanksOnly={blanksOnly}
         editorTheme={editorTheme}
-        vimMode={vimMode}
         onChange={onChange}
         onSave={() => void save()}
         onReset={reset}

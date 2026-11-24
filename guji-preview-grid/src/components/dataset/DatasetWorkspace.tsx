@@ -1,10 +1,11 @@
 // 单页校对区：光标与尺寸状态留在三栏内部，数据集工具栏只响应文本和业务操作。
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Save, Wand2 } from "lucide-react";
+import { Save, SquareTerminal, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { GujiEditor, type GujiEditorHandle } from "@/components/editor/GujiEditor";
+import { useVimMode } from "@/hooks/use-vim-mode";
 import type { InlineHint } from "@/components/editor/inline-hints";
 import { MatrixPages } from "@/components/matrix/MatrixPages";
 import { getPageFrame } from "@/ir/page-frame";
@@ -71,7 +72,7 @@ function ColumnHeader({ children }: { children: ReactNode }) {
 
 export function DatasetWorkspace({
   entry, config, text, originalLoaded, dirty, busy, cells, scanCells, blanksOnly,
-  editorTheme, vimMode, onChange, onSave, onReset, onFormat,
+  editorTheme, onChange, onSave, onReset, onFormat,
 }: {
   entry?: PageEntry;
   config: DatasetConfig | null;
@@ -83,13 +84,14 @@ export function DatasetWorkspace({
   scanCells: boolean;
   blanksOnly: boolean;
   editorTheme: "light" | "dark";
-  vimMode: boolean;
   onChange: (text: string) => void;
   onSave: () => void;
   onReset: () => void;
   onFormat: () => void;
 }) {
   const page = entry?.page;
+  // vim 模式开关只属于编辑器：状态留在三栏内部，不经 DatasetView 透传
+  const vimMode = useVimMode();
   // 每次文本更新只解析一次；布局、overlay 与联动共享同一份 IR。
   // ID 按结构位置生成，不能把新文本的高亮套到延迟更新的旧布局上。
   const irDoc = useMemo(() => {
@@ -309,6 +311,18 @@ export function DatasetWorkspace({
             <Button size="sm" variant="outline" disabled={!dirty} onClick={onReset}>
               重置
             </Button>
+            {/* vim 模式开关靠右，与上面的文本操作分开 */}
+            <Button
+              size="sm"
+              variant={vimMode.enabled ? "secondary" : "outline"}
+              aria-pressed={vimMode.enabled}
+              className="ml-auto"
+              onClick={() => vimMode.update(!vimMode.enabled)}
+              title="vim 模式（默认关）：normal/insert 双模态，i/a/A/o/O/c/C 进入 insert，Esc 返回 normal；insert 模态保留 emacs/Alt 快捷键"
+            >
+              <SquareTerminal data-icon="inline-start" />
+              Vim 模式
+            </Button>
           </div>
           <div className="min-h-0 flex-1 overflow-hidden">
             {text !== undefined ? (
@@ -319,7 +333,7 @@ export function DatasetWorkspace({
                 onCursor={setCursor}
                 ref={editorRef}
                 onFormat={onFormat}
-                vimMode={vimMode}
+                vimMode={vimMode.enabled}
                 hints={inlineHints}
                 onDismissHint={dismissInlineHint}
               />
