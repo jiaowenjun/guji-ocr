@@ -234,7 +234,7 @@ def choose_block(page: int, dark, expected_w):
     return "margin", (50, 60, W - 50, H - 60)
 
 
-def _fit_for_block(dark, bbox, pitch_range):
+def _fit_for_block(dark, bbox, pitch_range, *, frame_bounds=False):
     """单候选块的剖面/谷值/网格拟合。失败返回 None。"""
     x0, y0, x1, y1 = bbox
     bx0, by0, bx1, by1 = x0 + 6, y0 + 6, x1 - 6, y1 - 6
@@ -254,6 +254,18 @@ def _fit_for_block(dark, bbox, pitch_range):
     fit = fit_grid(vx, ink_lo, ink_hi, 0, blk.shape[1] - 1, pitch_range)
     if fit is None:
         return None
+    # A mostly empty measured frame still contains all 16 slots (@578).
+    # Its few text columns / book rules cannot stand in for the page edges.
+    # Ignore the horizontal rules when measuring sparsity, and do not apply
+    # this prior to OCR boxes, clipped frames, or implausibly narrow frames.
+    # Keep existing fits that already reach the measured left frame.
+    frame_pitch = (blk.shape[1] - 1) / N_SLOTS
+    if (frame_bounds and x0 > SMOOTH_K and x1 < dark.shape[1] - SMOOTH_K
+            and pitch_range[0] <= frame_pitch <= pitch_range[1]
+            and fit[0][-1] > frame_pitch * .5):
+        interior = blk[len(blk) // 10:len(blk) * 9 // 10]
+        if np.mean(moving_avg(interior.mean(axis=0), SMOOTH_K) > .05) < .5:
+            fit = fit_grid(vx, 0, blk.shape[1] - 1, 0, blk.shape[1] - 1, pitch_range)
     lines, pitch, R = fit
     lines, evidence = snap_lines(lines, vx)
     return dict(bbox=bbox, blk=blk, bx0=bx0, by0=by0, lines=lines, pitch=pitch,

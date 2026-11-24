@@ -17,6 +17,42 @@ from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, prot
 
 
 class ScanGridTests(unittest.TestCase):
+    def test_p578_sparse_text_keeps_the_full_page_width(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 578, 'image': fixture.name}]}))
+            result = scan_grid({'page': 578}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        # Only the two rightmost bands contain text. Book rules in the blank
+        # area used to shrink the small-column pitch to 50 px and put the
+        # left edge at x=224, instead of the measured body rule near x=55.
+        self.assertAlmostEqual(result['bands'][-1][0], 61, delta=4)
+        self.assertAlmostEqual(result['bands'][0][2], 1018, delta=4)
+        self.assertAlmostEqual(result['bands'][0][0], 898, delta=4)
+        self.assertAlmostEqual(result['bands'][1][0], 778, delta=4)
+        for left, _, right, _ in result['bands']:
+            self.assertTrue(116 < right - left < 123)
+        # 十五 / 增 / the large head are in the second band, not split
+        # across its left boundary as in the compressed grid.
+        self.assertEqual(result['large_rows'][1], list(range(6)))
+        blanks = {(c['band'], c['col'], c['row']) for c in result['blank_cells']}
+        self.assertTrue(all((1, col, row) not in blanks for col in (0, 1) for row in range(6)))
+
+    def test_sparse_frame_prior_does_not_expand_clipped_edges(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < 140).astype(float)
+        for cropped, box in ((dark[:, 55:], (0, 165, 976, 1587)),
+                             (dark[:, :1035], (55, 165, 1031, 1587))):
+            with self.subTest(box=box):
+                original = segmentation._fit_for_block(cropped, box, segmentation.PITCH_RANGE)
+                bounded = segmentation._fit_for_block(cropped, box, segmentation.PITCH_RANGE, frame_bounds=True)
+                self.assertIsNotNone(original)
+                self.assertEqual(bounded['lines'], original['lines'])
+                self.assertEqual(bounded['pitch'], original['pitch'])
+
     def test_p567_trapezoid_uses_independent_top_and_bottom_edges(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0567.jpg'
         with Image.open(fixture) as image:

@@ -196,6 +196,10 @@ def detect_grid(dark):
                 fits.append((candidate, recovered))
     if not fits: raise ValueError('No scan frame/grid evidence; provide a reviewed page with supported layout')
     box, fit = select_body_grid(fits)
+    # Apply the sparse-page prior only after frame/spine selection, so blank
+    # margin coverage cannot make an unmeasured or spine frame win selection.
+    if fit['lines'][-1] > fit['pitch'] * .5:
+        fit = segmentation._fit_for_block(dark, box, segmentation.PITCH_RANGE, frame_bounds=True)
     # The old locator may pick the footer as bottom; locate long horizontal frame strokes.
     left, _, right, _ = box
     sample_left, sample_right = max(left+20, 80), min(right-20, width-80)
