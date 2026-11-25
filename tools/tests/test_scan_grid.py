@@ -17,6 +17,28 @@ from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, prot
 
 
 class ScanGridTests(unittest.TestCase):
+    def test_p373_slanted_right_frame_does_not_pull_grid_into_spine(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0373.jpg'
+        with Image.open(fixture) as image:
+            gray = np.asarray(image.convert('L'))
+            width, height = image.size
+        dark = (gray < segmentation.DARK_THR).astype(float)
+        detected = detect_grid(dark)
+        self.assertAlmostEqual(detected['block'][2], 1064, delta=4)
+        self.assertAlmostEqual(detected['pitch'], 59.4, delta=1)
+        self.assertEqual(len(detected['majors']), 8)
+
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 373, 'image': fixture.name}]}))
+            result = scan_grid({'page': 373}, manifest)
+        self.assertEqual((result['width'], result['height']), (width, height))
+        self.assertAlmostEqual(result['bands'][0][2], 1064, delta=4)
+        self.assertAlmostEqual(result['bands'][-1][0], 114, delta=4)
+        for left, _, right, _ in result['bands']:
+            self.assertAlmostEqual(right - left, 2 * detected['pitch'], delta=1)
+
     def test_p578_sparse_text_keeps_the_full_page_width(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'
         with tempfile.TemporaryDirectory() as temp:

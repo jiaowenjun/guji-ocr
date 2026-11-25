@@ -120,6 +120,62 @@ def slanted_body_candidates(dark, box, fit):
     return candidates
 
 
+def slanted_right_body_boundary(dark, box, fit):
+    """Find a slanted body edge one small column inside an outer spine frame.
+
+    Sparse pages can fit the left frame exactly while still stretching the
+    lattice into the spine (@373). In that case the ordinary inward recovery
+    cannot help because it only handles a missing left edge. Require a strong,
+    sustained slanted rule and use its inner edge to close the measured grid.
+    """
+    _, _, right, _ = box
+    pitch = fit['pitch']
+    if fit['lines'][-1] > pitch * .5:
+        return None
+
+    height, width = dark.shape
+    band = dark[int(height * .2):int(height * .8)] > 0
+    fixed_support = band.mean(axis=0)
+    nearby = np.zeros_like(band)
+    radius = 6
+    for offset in range(-radius, radius + 1):
+        dst = slice(max(0, offset), min(width, width + offset))
+        src = slice(max(0, -offset), min(width, width - offset))
+        nearby[:, dst] |= band[:, src]
+    support = nearby.mean(axis=0)
+    half = len(nearby) // 2
+    sustained = np.maximum.reduce([
+        nearby[start:start + half].mean(axis=0)
+        for start in (0, len(nearby) // 4, len(nearby) - half)
+    ])
+    xs = np.flatnonzero((support > .9)
+                        | ((support > .75) & (sustained > .9))
+                        | ((support > .8) & (sustained > .85)))
+    groups = []
+    for x in xs:
+        if not groups or x > groups[-1][-1] + 3:
+            groups.append([])
+        groups[-1].append(int(x))
+
+    grid_left = fit['bx0'] + fit['lines'][-1]
+    fitted_right = fit['bx0'] + fit['lines'][0]
+    for group in groups:
+        strong = [x for x in group if support[x] > .9]
+        if len(strong) < 3 or max(fixed_support[x] for x in strong) >= .5:
+            continue
+        # The corridor grows each side of a thin stroke; this offset estimates
+        # the rule's inner edge, where the text grid should end.
+        inner = strong[0] - 4
+        gap = right - inner
+        new_pitch = (inner - grid_left) / segmentation.N_SLOTS
+        if (.5 * pitch <= gap <= 1.5 * pitch
+                and .5 * pitch <= fitted_right - inner <= 1.5 * pitch
+                and segmentation.PITCH_RANGE[0] <= new_pitch <= segmentation.PITCH_RANGE[1]
+                and pitch - new_pitch >= 2):
+            return float(inner)
+    return None
+
+
 def slanted_horizontal_border(dark, left, right, lo, hi, top):
     """Measure a long frame stroke along a slope, returning y = slope*x + b.
 
@@ -197,6 +253,15 @@ def detect_grid(dark):
                 fits.append((candidate, recovered))
     if not fits: raise ValueError('No scan frame/grid evidence; provide a reviewed page with supported layout')
     box, fit = select_body_grid(fits)
+    right_body = slanted_right_body_boundary(dark, box, fit)
+    if right_body is not None:
+        right_local = right_body - fit['bx0']
+        left_local = fit['lines'][-1]
+        pitch = (right_local - left_local) / segmentation.N_SLOTS
+        fit = {**fit, 'pitch': pitch,
+               'lines': np.linspace(right_local, left_local, segmentation.N_SLOTS + 1).tolist(),
+               'evidence': [False] * (segmentation.N_SLOTS + 1), 'n_ev': 0}
+        box = (box[0], box[1], round(right_body), box[3])
     # Apply the sparse-page prior only after frame/spine selection, so blank
     # margin coverage cannot make an unmeasured or spine frame win selection.
     if fit['lines'][-1] > fit['pitch'] * .5:
