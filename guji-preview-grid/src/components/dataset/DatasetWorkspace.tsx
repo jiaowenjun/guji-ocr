@@ -15,20 +15,19 @@ import { bandCursorTarget, buildCharIndex, charCursorTarget, charHighlightAt, hi
 import type { CharHighlight } from "@/ir/types";
 import { resolvePageScan, type DatasetConfig } from "@/datasets/config";
 import type { PageEntry } from "./DatasetView";
-import { OcrHintedMatrix } from "./OcrHintedMatrix";
+import { StarHintedMatrix } from "./StarHintedMatrix";
 import { ScanGridOverlay, ScanGridStatus } from "./ScanGridOverlay";
 import { ScanHintLayer } from "./ScanHintLayer";
 import { ScanRingLayer } from "./ScanRingLayer";
 import { useScanGrid } from "./use-scan-grid";
 import { useCrawlStrokes } from "./crawl-entries";
 import { activeCellRect, compareBlankCells } from "./scan-grid";
-import { findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
+import { cellKey, findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 import { resolveRings, type RingHint } from "./circled-labels";
 import { fuseRingStrokes } from "./ring-strokes";
 
 const SAVE_SHORTCUT_HINT = /Mac|iPod|iPhone|iPad/.test(navigator.platform) ? "⌘S" : "Ctrl+S";
 const stem = (page: number) => String(page).padStart(4, "0");
-const cellKey = ({ band, col, row }: MissingStarHint["scan"]) => `${band}:${col}:${row}`;
 const ringKey = ({ band, x, y }: RingHint["ring"]) => `ring:${band}:${x}:${y}`;
 /** 右键删除的提示，按原图格记；只属于记下时的那一页 */
 interface Dismissed { page: number | undefined; cells: ReadonlySet<string> }
@@ -287,10 +286,13 @@ export function DatasetWorkspace({
             <div className="relative flex justify-center p-2">
               {entry && showRenderBlanks && !scanGrid.grid ? <ScanGridStatus state={scanGrid} label="空格对照" /> : null}
               {laidPages.length > 0 ? (
-                <OcrHintedMatrix
+                <StarHintedMatrix
                   entry={entry}
                   doc={irDoc}
                   pages={laidPages}
+                  starHints={starHints}
+                  onStarHint={onScanHint}
+                  onStarDismiss={dismissScanHint}
                   overlays={irDoc.overlays}
                   rules={false}
                   cells={cells && !blanksOnly}

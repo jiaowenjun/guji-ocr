@@ -23,6 +23,20 @@ export interface CellMark {
   note?: string;
 }
 
+/** 版框内可点击的字格提示（如缺 *）：与 CellMark 同坐标系，盖在字格之上。
+ *  左键、右键各自回调，key 供调用方找回对应的提示。 */
+export interface CellHint {
+  key: string;
+  /** 悬停说明 */
+  title: string;
+  /** 落点不确定：画成浅色虚框 */
+  uncertain?: boolean;
+  colStart: number;
+  colEnd: number;
+  rowStart: number;
+  rowEnd: number;
+}
+
 export function MatrixPages({
   pages,
   overlays = [],
@@ -30,6 +44,9 @@ export function MatrixPages({
   cells = false,
   blankCells,
   marks,
+  cellHints,
+  onCellHint,
+  onCellHintDismiss,
   highlight,
   onBandClick,
   onCharDoubleClick,
@@ -44,6 +61,10 @@ export function MatrixPages({
   blankCells?: ReadonlyMap<L3Page, readonly { col: number; row: number; match: boolean }[]>;
   /** 版框内的小格色块及其说明；只做提示，不参与布局。 */
   marks?: ReadonlyMap<L3Page, readonly CellMark[]>;
+  /** 可点击的字格提示：左键调用 onCellHint、右键调用 onCellHintDismiss，都不冒泡到大列。 */
+  cellHints?: ReadonlyMap<L3Page, readonly CellHint[]>;
+  onCellHint?: (key: string) => void;
+  onCellHintDismiss?: (key: string) => void;
   highlight?: RenderHighlight;
   onBandClick?: (page: number, index: number) => void;
   onCharDoubleClick?: (char: CharHighlight) => void;
@@ -70,6 +91,9 @@ export function MatrixPages({
             cells={cells}
             blankCells={blankCells?.get(pg)}
             marks={marks?.get(pg)}
+            cellHints={cellHints?.get(pg)}
+            onCellHint={onCellHint}
+            onCellHintDismiss={onCellHintDismiss}
             circled={circled}
             boxes={boxes.get(pg) ?? []}
             activeCell={activeCell}
@@ -89,6 +113,9 @@ function MatrixPageView({
   cells,
   blankCells,
   marks,
+  cellHints,
+  onCellHint,
+  onCellHintDismiss,
   circled,
   boxes,
   activeCell,
@@ -101,6 +128,9 @@ function MatrixPageView({
   cells: boolean;
   blankCells?: readonly { col: number; row: number; match: boolean }[];
   marks?: readonly CellMark[];
+  cellHints?: readonly CellHint[];
+  onCellHint?: (key: string) => void;
+  onCellHintDismiss?: (key: string) => void;
   circled: Set<string>;
   boxes: BookBox[];
   activeCell: ReturnType<typeof locateCell>;
@@ -218,6 +248,22 @@ function MatrixPageView({
           );
         })}
       </div>
+      {/* 提示画在正文之后：压在字格与光标描边之上，只有这些格子接收鼠标 */}
+      {cellHints?.map((hint) => (
+        <button
+          key={`hint-${hint.key}`}
+          type="button"
+          data-cell-hint={hint.uncertain ? "uncertain" : "certain"}
+          data-cell-hint-key={hint.key}
+          className={`m-cell-hint${hint.uncertain ? " m-cell-hint-uncertain" : ""}`}
+          title={hint.title}
+          aria-label={hint.title}
+          style={{ gridColumn: `${hint.colStart + 1} / ${hint.colEnd + 1}`, gridRow: `${hint.rowStart + 1} / ${hint.rowEnd + 1}` }}
+          onClick={(event) => { event.stopPropagation(); onCellHint?.(hint.key); }}
+          // 右键（mac 上还有 Ctrl-点按）：删除提示，不弹系统菜单
+          onContextMenu={(event) => { event.preventDefault(); event.stopPropagation(); onCellHintDismiss?.(hint.key); }}
+        />
+      ))}
       {hiddenCols > 0 && (
         <div className="m-over-left" role="img" aria-label={leftOverflowLabel} title={leftOverflowLabel}>
           <span aria-hidden="true">←</span>

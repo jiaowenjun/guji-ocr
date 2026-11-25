@@ -13,9 +13,14 @@ export interface MissingStarHint {
   rangeEnd: number;
   /** 原图空格位置：band 从右数、col 0=左 1=右、row 从上数，均从 0 开始 */
   scan: { band: number; col: number; row: number };
+  /** 缺的 * 应插在这个字格之前：渲染页（当前转写）上的字格，对齐时直接得出。坐标口径同 scan */
+  cell: { band: number; col: number; row: number };
   /** 同一落点合并的缺格数，点击一次补这么多个 */
   count: number;
 }
+
+/** 提示在原图上的身份：删除提示时按它记（同一原图格在继续编辑后不再出现） */
+export const cellKey = ({ band, col, row }: MissingStarHint["scan"]) => `${band}:${col}:${row}`;
 
 /** 诊断：锚点配不上的大列，以及每个文字段的对齐概况 */
 export interface MissingStarStats {
@@ -38,13 +43,13 @@ const EDGE = 1;
 const THIN = new Set(["〇", "○", "◎"]);
 
 type ScanState = "blank" | "ink";
-interface TextCell { row: number; col: number; star: boolean; ch: string; lineId: string; cp: number; orphan: boolean; starter: boolean }
+interface TextCell { band: number; row: number; col: number; star: boolean; ch: string; lineId: string; cp: number; orphan: boolean; starter: boolean }
 interface ScanCell { state: ScanState; pos: MissingStarHint["scan"]; orphan: boolean; edge: boolean }
 /** 连续的锚点行 [start, end)；centered 表示含居中小字（古文标签） */
 export interface BarrierGroup { start: number; end: number; centered?: boolean }
 interface ModelBand { groups: BarrierGroup[]; cells: TextCell[] }
 interface ScanBand { groups: BarrierGroup[]; blank: Set<string> }
-interface Candidate { i: number; offset: number; certain: boolean; rangeEnd: number; scanPos: MissingStarHint["scan"] }
+interface Candidate { i: number; offset: number; cell: MissingStarHint["cell"]; certain: boolean; rangeEnd: number; scanPos: MissingStarHint["scan"] }
 
 function toGroups(rows: number[], centered: (row: number) => boolean): BarrierGroup[] {
   const groups: BarrierGroup[] = [];
@@ -72,7 +77,7 @@ function modelBand(page: L3Page, band: number): ModelBand {
       continue;
     }
     item.cells.forEach((ch, k) => {
-      if (item.r + k < rowCap) cells.push({ row: item.r + k, col: item.c, star: ch !== "" && !ch.trim(), ch, lineId: item.lineId, cp: item.rawRanges[k][0], orphan: false, starter: false });
+      if (item.r + k < rowCap) cells.push({ band, row: item.r + k, col: item.c, star: ch !== "" && !ch.trim(), ch, lineId: item.lineId, cp: item.rawRanges[k][0], orphan: false, starter: false });
     });
   }
   const centered = new Set(centeredRows);
@@ -202,7 +207,11 @@ function alignStretch(text: TextCell[], scan: ScanCell[], offsets: number[], out
     if (!spots.length) continue;
     const lo = spots[0], hi = spots.at(-1)!;
     // 各落点之间只有占位时，补在哪一侧版式相同
-    out.push({ i: lo, offset: offsets[lo], certain: spots.length === 1 || text.slice(lo, hi).every((cell) => cell.star), rangeEnd: offsets[hi], scanPos: scan[j].pos });
+    const at = text[lo];
+    out.push({
+      i: lo, offset: offsets[lo], cell: { band: at.band, col: at.col, row: at.row },
+      certain: spots.length === 1 || text.slice(lo, hi).every((cell) => cell.star), rangeEnd: offsets[hi], scanPos: scan[j].pos,
+    });
   }
   report(out.length - before);
 }
@@ -291,7 +300,7 @@ export function findMissingStars(doc: IRDocument, page: L3Page, scan: ScanGrid, 
     const key = `${c.certain}:${c.offset}:${c.rangeEnd}`;
     const hint = merged.get(key);
     if (hint) hint.count++;
-    else merged.set(key, { insertAt: c.offset, certain: c.certain, rangeEnd: c.rangeEnd, scan: c.scanPos, count: 1 });
+    else merged.set(key, { insertAt: c.offset, cell: c.cell, certain: c.certain, rangeEnd: c.rangeEnd, scan: c.scanPos, count: 1 });
   }
   return [...merged.values()].sort((a, b) => a.insertAt - b.insertAt);
 }

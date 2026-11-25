@@ -11,9 +11,9 @@ const grid: ScanGrid = {
   width: 1000, height: 1500, bands: [[760, 150, 880, 1350], [640, 150, 760, 1350]], blank_cells: [], large_rows: [], centered_rows: [],
 };
 const hints: MissingStarHint[] = [
-  { insertAt: 10, certain: true, rangeEnd: 10, scan: { band: 0, col: 1, row: 7 }, count: 1 },
-  { insertAt: 30, certain: false, rangeEnd: 33, scan: { band: 0, col: 0, row: 3 }, count: 1 },
-  { insertAt: 50, certain: true, rangeEnd: 50, scan: { band: 1, col: 0, row: 23 }, count: 2 },
+  { insertAt: 10, certain: true, rangeEnd: 10, scan: { band: 0, col: 1, row: 7 }, cell: { band: 0, col: 1, row: 6 }, count: 1 },
+  { insertAt: 30, certain: false, rangeEnd: 33, scan: { band: 0, col: 0, row: 3 }, cell: { band: 0, col: 0, row: 2 }, count: 1 },
+  { insertAt: 50, certain: true, rangeEnd: 50, scan: { band: 1, col: 0, row: 23 }, cell: { band: 1, col: 0, row: 22 }, count: 2 },
 ];
 const buttons = (container: HTMLElement) => [...container.querySelectorAll<HTMLButtonElement>("[data-scan-hint]")];
 

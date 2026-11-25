@@ -34,6 +34,7 @@ let root: Root | null = null;
 let container: HTMLDivElement;
 
 const scanHints = () => [...container.querySelectorAll<HTMLElement>("[data-scan-hint]")];
+const matrixHints = () => [...container.querySelectorAll<HTMLElement>("[data-cell-hint]")];
 const button = (label: string) => [...document.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent === label)!;
 // 翻页按钮经工具栏插槽渲染在校对区之外
 const pageButton = (label: string) => document.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
@@ -88,10 +89,11 @@ afterEach(async () => {
 });
 
 describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
-  it("转写与原图一致时没有提示；删去一个 * 后编辑器与原图两侧都标出，点原图侧即补上", async () => {
+  it("转写与原图一致时没有提示；删去一个 * 后三处都标出，点原图侧或渲染图侧即补上", async () => {
     const reference = "@1\n\n#甲\n乙乙乙*又乙乙乙\n";
     await openPage(reference);
     expect(scanHints()).toEqual([]);
+    expect(matrixHints()).toEqual([]);
     expect(editor.hints).toEqual([]);
 
     const edited = reference.replace("*", "");
@@ -100,13 +102,19 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     expect(scanHints().map((mark) => mark.dataset.scanHint)).toEqual(["certain"]);
     expect(editor.hints).toEqual([{ id: "0:1:5", pos: at, insert: "*", title: scanHints()[0].title, uncertain: false }]);
     expect(scanHints()[0].title).toContain("右起第1大列 · 右小列 · 第6行");
+    // 渲染图：同一个提示盖在「又」的字格上（最右大列的右小列第 6 行 = 版框第 16 列），说明相同
+    expect(matrixHints().map((mark) => [mark.dataset.cellHint, mark.dataset.cellHintKey])).toEqual([["certain", "0:1:5"]]);
+    expect([matrixHints()[0].style.gridColumn, matrixHints()[0].style.gridRow]).toEqual(["16 / 17", "6 / 7"]);
+    expect(matrixHints()[0].title).toBe(scanHints()[0].title);
 
     await act(async () => scanHints()[0].click());
     expect(insertText.mock.calls).toEqual([[at, "*"]]);
+    await act(async () => matrixHints()[0].click());
+    expect(insertText.mock.calls).toEqual([[at, "*"], [at, "*"]]);
     expect(editor.value).toBe(edited); // 组件不替用户改文本，只把命令交给编辑器
   });
 
-  it("原图空格显示全关时原图侧不标，编辑器侧的标记照旧", async () => {
+  it("原图空格显示全关时原图侧不标，渲染图侧与编辑器侧的标记照旧", async () => {
     const reference = "@1\n\n#甲\n乙乙乙*又乙乙乙\n";
     await openPage(reference);
     await act(async () => editor.onChange(reference.replace("*", "")));
@@ -114,11 +122,12 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     await act(async () => button("仅显示空格").click());
     expect(scanHints()).toEqual([]);
     expect(editor.hints).toHaveLength(1);
+    expect(matrixHints()).toHaveLength(1);
     await act(async () => button("仅显示空格").click());
     expect(scanHints()).toHaveLength(1);
   });
 
-  it("落点不确定的提示：左键在区间开头补上，两侧都仍是浅色并写明不能确定", async () => {
+  it("落点不确定的提示：三处都是浅色并写明不能确定，左键在区间开头补上", async () => {
     const reference = "@1\n\n#甲\n乙乙*乙乙\n#乙\n丙\n";
     await openPage(reference);
     const edited = reference.replace("*", "乙乙");
@@ -129,37 +138,57 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     const [hint] = editor.hints!;
     expect(hint).toMatchObject({ id: "0:1:4", insert: "*", uncertain: true });
     expect(edited.slice(hint!.pos, hint!.pos + 1)).toBe("乙");
+    expect(matrixHints().map((cell) => cell.dataset.cellHint)).toEqual(["uncertain"]);
+    expect(matrixHints()[0].title).toBe(mark!.title);
 
     await act(async () => mark!.click());
     expect(insertText.mock.calls).toEqual([[hint!.pos, "*"]]);
     expect(editor.value).toBe(edited);
   });
 
-  it("右键删除提示：两侧一起消失、不动文本，继续编辑不再出现；换页后恢复显示", async () => {
+  it("渲染图侧：右键删除提示，三处一起消失、不动文本", async () => {
+    const reference = "@1\n\n#甲\n乙乙乙*又乙乙乙\n";
+    await openPages([{ source: reference.replace("*", ""), reference }]);
+    expect(matrixHints()).toHaveLength(1);
+
+    await act(async () => rightClick(matrixHints()[0]));
+    expect(matrixHints()).toEqual([]);
+    expect(scanHints()).toEqual([]);
+    expect(editor.hints).toEqual([]);
+    expect(insertText).not.toHaveBeenCalled();
+    expect(container.textContent).toContain(".gj 编辑器 · @1 · 与数据集一致");
+  });
+
+  it("右键删除提示：三处一起消失、不动文本，继续编辑不再出现；换页后恢复显示", async () => {
     const reference = "@1\n\n#甲\n乙乙乙*又乙乙乙\n", next = "@2\n\n#乙\n丙丙丙*又丙丙丙\n";
     await openPages([{ source: reference.replace("*", ""), reference }, { source: next.replace("*", ""), reference: next }]);
     expect(scanHints()).toHaveLength(1);
     expect(editor.hints).toHaveLength(1);
+    expect(matrixHints()).toHaveLength(1);
 
     // 原图侧右键
     await act(async () => rightClick(scanHints()[0]));
     expect(scanHints()).toEqual([]);
     expect(editor.hints).toEqual([]);
+    expect(matrixHints()).toEqual([]);
     expect(container.textContent).toContain(".gj 编辑器 · @1 · 与数据集一致"); // 没有改动文本
 
     // 继续编辑：同一原图格不再报
     await act(async () => editor.onChange(reference.replace("*", "").replace("甲", "丁")));
     expect(editor.value).toContain("#丁");
     expect(editor.hints).toEqual([]);
+    expect(matrixHints()).toEqual([]);
 
     // 编辑器侧右键（第二页）：标记把提示交还编辑器的回调
     await act(async () => pageButton("下一页").click());
     await settle();
     expect(container.textContent).toContain(".gj 编辑器 · @2");
     expect(editor.hints).toHaveLength(1);
+    expect(matrixHints()).toHaveLength(1);
     await act(async () => editor.onDismissHint!(editor.hints![0]));
     expect(scanHints()).toEqual([]);
     expect(editor.hints).toEqual([]);
+    expect(matrixHints()).toEqual([]);
 
     // 换页即清：回到第一页，提示重新出现
     await act(async () => pageButton("上一页").click());
@@ -167,5 +196,6 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     expect(container.textContent).toContain(".gj 编辑器 · @1");
     expect(scanHints()).toHaveLength(1);
     expect(editor.hints).toHaveLength(1);
+    expect(matrixHints()).toHaveLength(1);
   });
 });

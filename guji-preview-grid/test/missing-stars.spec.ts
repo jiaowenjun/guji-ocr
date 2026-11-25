@@ -31,6 +31,28 @@ describe("原图空格 → 转写缺 * 的提示", () => {
     expect(hints).toHaveLength(1);
     expect(hints[0]).toMatchObject({ certain: true, count: 1, insertAt: at(edited, "又"), rangeEnd: at(edited, "又") });
     expect(hints[0].scan).toEqual({ band: 0, col: 1, row: 5 });
+    // 渲染页上「又」顶替了原图空格的位置：* 应插在它之前
+    expect(hints[0].cell).toEqual({ band: 0, col: 1, row: 5 });
+  });
+
+  it("落点字格按渲染页计，可以和原图空格差开：多一个字时差一行；跨小列、跨大列时列号大列号随之", () => {
+    const extra = one.replace("乙*又", "乙乙又");
+    const [shifted, ...none] = find(extra, one);
+    expect(none).toEqual([]);
+    expect(shifted.scan).toEqual({ band: 0, col: 1, row: 5 });
+    expect(shifted.cell).toEqual({ band: 0, col: 1, row: 6 });
+
+    // 均式排版：11 格分 6＋5，圈在左小列第 1 格；漏掉后 10 格分 5＋5，「又」落到左小列第 2 格
+    const left = "@1\n\n#甲\n乙乙乙乙乙乙*又乙乙乙\n";
+    const [onLeft, ...noMore] = find(left.replace("*", ""), left);
+    expect(noMore).toEqual([]);
+    expect(onLeft).toMatchObject({ certain: true, scan: { band: 0, col: 0, row: 2 }, cell: { band: 0, col: 0, row: 3 } });
+
+    // $ 强制换列：第一大列尾部的文字与第二大列开头的文字同属一段，圈落在第二大列
+    const flow = "@1\n\n#甲\n乙乙乙乙$\n*又乙乙\n#乙\n丙\n";
+    const [next, ...rest] = find(flow.replace("*", ""), flow);
+    expect(rest).toEqual([]);
+    expect(next).toMatchObject({ certain: true, count: 1, scan: { band: 1, col: 1, row: 0 }, cell: { band: 1, col: 1, row: 0 } });
   });
 
   it("两个字头各段各缺一处，字头因缺格下移一行仍各自落对", () => {

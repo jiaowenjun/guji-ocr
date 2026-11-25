@@ -14,3 +14,28 @@
   );
   pointer-events: none;
 }
+
+/* 版框内可点击的字格提示（MatrixPages 的 cellHints，如缺 *）：同一坐标系，盖在字格与光标描边之上
+   （z:5，高于含光标的大列 z:4），只有这些格子接收鼠标。半透明琥珀让底下的字仍可读；
+   浅色虚框 = 落点不确定。与原图侧的缺 * 提示同色。 */
+.m-cell-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  border: 0;
+  padding: 0;
+  background: rgb(217 119 6 / 42%);
+  box-shadow: inset 0 0 0 2px rgb(146 64 14 / 90%);
+  cursor: pointer;
+}
+.m-cell-hint-uncertain {
+  background: rgb(245 158 11 / 26%);
+  box-shadow: none;
+  outline: 2px dashed rgb(180 83 9 / 85%);
+  outline-offset: -2px;
+}
+.m-cell-hint:focus-visible {
+  outline: 2px solid rgb(29 78 216);
+  outline-offset: 1px;
+}
