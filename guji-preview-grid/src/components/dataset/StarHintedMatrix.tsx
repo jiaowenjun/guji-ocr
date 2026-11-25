@@ -1,5 +1,5 @@
 // 渲染图 + 缺 * 提示。坐标换算在 star-cell-hints.ts；点击沿用原图侧、编辑器侧的两个回调，三处行为一致。
-// 只改编辑缓冲，不自动保存。
+// 只改编辑缓冲，写盘交给自动保存。
 import { useCallback, useMemo, type ComponentProps } from "react";
 import { MatrixPages } from "@/components/matrix/MatrixPages";
 import { cellKey, type MissingStarHint } from "./missing-stars";

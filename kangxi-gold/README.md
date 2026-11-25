@@ -26,10 +26,12 @@ kangxi-gold/
   annotations/NNNN.gj      单页 .gj 原文（按 @页码 拆分，逐行原样保留）
   annotations/NNNN.json    结构化金标（IR v3 骨架 + overlays）
   annotations/NNNN.txt     阅读序纯文本（CER 参考文本）
+  edit-history/NNNN.jsonl  草稿变动历史：校对页每次保存的逐处改动，只追加（格式见该目录 README）
   scripts/download_pages.py   下载扫描图（限速、校验、断点续传、维护 manifest）
   scripts/build_annotations.ts 从当前 .gj 显式导出 JSON/TXT（不修改源或清单）
   scripts/verify_dataset.py    数据集一致性校验
   scripts/eval_cer.py          严格 CER 评测（对接 paddleocr-baseline 输出）
+  scripts/edit_history.py      草稿变动历史的重放与校验
 图片不在 git 内：/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/NNNN.jpg
 ```
 
@@ -50,7 +52,7 @@ kangxi-gold/
 
 - 经 guji-preview-grid「添加新页」录入：`tools/dataset/kangxi_page_tool.py` 以 sqlite
   （`var/crawl/kangxi-crawl.sqlite3`，已有数据零联网）+ 站点增量爬取生成 .gj 草稿，
-  manifest 记 `status`；校对保存只写 `.gj`。`verify_dataset.py` 和默认 CER 评测
+  manifest 记 `status`；校对的改动自动保存，只写 `.gj`，并把逐处改动追加到 `edit-history/`。`verify_dataset.py` 和默认 CER 评测
   按 manifest 逐页读取 `.gj`，缺源或页号不符直接报错，不依赖快照是否齐全
 - 页标签：`draft` 草稿（爬取生成）→ `first` 初校（人工校对过）→ `final` 精校
   （复核确认）；v1 的 17 页（312–328）定为初校

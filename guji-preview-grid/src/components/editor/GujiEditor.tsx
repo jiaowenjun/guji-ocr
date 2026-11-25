@@ -2,8 +2,10 @@
 import { useImperativeHandle, useRef, type Ref } from "react";
 import CodeMirror, { type ReactCodeMirrorRef } from "@uiw/react-codemirror";
 import { EditorView, keymap } from "@codemirror/view";
+import { Transaction } from "@codemirror/state";
 import { syntaxHighlighting } from "@codemirror/language";
 import { vim } from "@replit/codemirror-vim";
+import { changesOf, type DocChange } from "./changes";
 import { gujiHighlight, gujiLanguage } from "./guji-language";
 import { gujiKeymap } from "./keymap";
 import { gujiInlineHints, inlineHintsOf, type InlineHint } from "./inline-hints";
@@ -27,6 +29,7 @@ export function GujiEditor({
   ref,
   value,
   onChange,
+  onDocChange,
   theme = "light",
   onCursor,
   onFormat,
@@ -36,7 +39,10 @@ export function GujiEditor({
 }: {
   ref?: Ref<GujiEditorHandle>;
   value: string;
+  /** 文档变了回调（最新全文） */
   onChange: (value: string) => void;
+  /** 编辑器里每一步改动的逐处细节（宿主经 value 覆写全文的不报）；onChange 之后、同一次更新里调用 */
+  onDocChange?: (changes: readonly DocChange[]) => void;
   /** 编辑器外观（语法高亮颜色经 CSS 变量自动随 .dark 切换，此处控制编辑器底色/选区） */
   theme?: "light" | "dark";
   /** 光标移动回调（源文本偏移，选区取 head）——供渲染列联动高亮 */
@@ -67,6 +73,8 @@ export function GujiEditor({
       const from = Math.max(0, Math.min(position, view.state.doc.length));
       view.dispatch({
         changes: { from, insert: text },
+        // 记下这是点提示补的字：草稿变动历史里与键入区分
+        annotations: Transaction.userEvent.of("input.hint"),
         selection: { anchor: from + text.length },
         scrollIntoView: true,
       });
@@ -104,6 +112,10 @@ export function GujiEditor({
         EditorView.lineWrapping,
       ]}
       onUpdate={(vu) => {
+        if (vu.docChanged && onDocChange) {
+          const changes = changesOf(vu.transactions);
+          if (changes.length) onDocChange(changes);
+        }
         if ((vu.selectionSet || vu.docChanged) && onCursor) {
           onCursor(vu.state.selection.main.head);
         }

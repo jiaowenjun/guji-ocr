@@ -1,7 +1,7 @@
 // 编辑器行内提示：在给定源码偏移处画一个可点击的小标记。提示内容由外部算好（如原图空格检测），
 // 这里只负责显示、随编辑移动位置，以及鼠标操作：左键插入文本（没有可补的内容时只定位光标），
 // 右键把提示交还外部删除。
-import { Facet, RangeSetBuilder, StateField, type Extension } from "@codemirror/state";
+import { Facet, RangeSetBuilder, StateField, Transaction, type Extension } from "@codemirror/state";
 import { Decoration, EditorView, WidgetType } from "@codemirror/view";
 
 export interface InlineHint {
@@ -84,6 +84,8 @@ const hintClicks = EditorView.domEventHandlers({
     const insert = hint.insert ?? "";
     view.dispatch({
       ...(insert ? { changes: { from, insert } } : {}),
+      // 记下这是点提示补的字：草稿变动历史里与键入区分
+      ...(insert ? { annotations: Transaction.userEvent.of("input.hint") } : {}),
       selection: { anchor: from + insert.length },
       scrollIntoView: true,
     });

@@ -1,10 +1,12 @@
 // 单页校对区：光标与尺寸状态留在三栏内部，数据集工具栏只响应文本和业务操作。
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Save, SquareTerminal, Wand2 } from "lucide-react";
+import { SquareTerminal, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { GujiEditor, type GujiEditorHandle } from "@/components/editor/GujiEditor";
+import type { DocChange } from "@/components/editor/changes";
+import type { SaveStatus } from "@/components/dataset/autosave";
 import { useVimMode } from "@/hooks/use-vim-mode";
 import type { InlineHint } from "@/components/editor/inline-hints";
 import { getPageFrame } from "@/ir/page-frame";
@@ -28,6 +30,9 @@ import { resolveRings, type RingHint } from "./circled-labels";
 import { fuseRingStrokes, ringStrokeHeads, withholdUncertain } from "./ring-strokes";
 
 const SAVE_SHORTCUT_HINT = /Mac|iPod|iPhone|iPad/.test(navigator.platform) ? "⌘S" : "Ctrl+S";
+/** 编辑器栏表头里「未保存」的几种情形：自动保存进行中，或没写上（带上原因） */
+const unsavedLabel = (status: SaveStatus) =>
+  status.state === "error" ? `未保存：${status.error}` : status.state === "saved" ? "未保存" : "未保存 · 自动保存中…";
 const stem = (page: number) => String(page).padStart(4, "0");
 const ringKey = ({ band, x, y }: RingHint["ring"]) => `ring:${band}:${x}:${y}`;
 /** 右键删除的提示，按原图格记；只属于记下时的那一页 */
@@ -78,21 +83,24 @@ function ColumnHeader({ children }: { children: ReactNode }) {
 }
 
 export function DatasetWorkspace({
-  entry, config, text, originalLoaded, dirty, busy, cells, scanCells, blanksOnly,
-  editorTheme, onChange, onSave, onReset, onFormat,
+  entry, config, text, originalLoaded, dirty, saveStatus, cells, scanCells, blanksOnly,
+  editorTheme, onChange, onDocChange, onReset, onFormat,
 }: {
   entry?: PageEntry;
   config: DatasetConfig | null;
   text?: string;
   originalLoaded: boolean;
+  /** 缓冲与磁盘上的文本不一致（还没写盘，或没写上） */
   dirty: boolean;
-  busy: boolean;
+  /** 自动保存的状态：写盘在途时不动缓冲 */
+  saveStatus: SaveStatus;
   cells: boolean;
   scanCells: boolean;
   blanksOnly: boolean;
   editorTheme: "light" | "dark";
   onChange: (text: string) => void;
-  onSave: () => void;
+  /** 编辑器里每步改动的逐处细节（随自动保存记入草稿变动历史） */
+  onDocChange?: (changes: readonly DocChange[]) => void;
   onReset: () => void;
   onFormat: () => void;
 }) {
@@ -117,7 +125,7 @@ export function DatasetWorkspace({
   }, [showRenderBlanks, scanGrid.grid, laidPages, page]);
   const frame = laidPages[0] ? getPageFrame(laidPages[0]) : null;
   const cols = frame?.cols ?? 0;
-  // 原图空格 → 转写缺 * 的位置（阅读序对齐，不随光标变化）；只改编辑缓冲，不自动保存
+  // 原图空格 → 转写缺 * 的位置（阅读序对齐，不随光标变化）；点提示只改编辑缓冲，保存交给自动保存
   const found = useMemo(() => {
     const current = laidPages[0];
     return scanGrid.grid && current?.no === page ? findMissingStars(irDoc, current, scanGrid.grid, text ?? "") : [];
@@ -343,30 +351,27 @@ export function DatasetWorkspace({
       <ResizablePanel defaultSize={43} minSize={20}>
         <div className="flex h-full flex-col">
           <ColumnHeader>
-            .gj 编辑器 · @{page} · {dirty ? "未保存" : originalLoaded ? "与数据集一致" : "加载中…"}
+            .gj 编辑器 · @{page} ·{" "}
+            {dirty ? (
+              <span title={`改动还在编辑器里，没写到磁盘上。停止输入片刻即自动保存；${SAVE_SHORTCUT_HINT} 立即保存`}>
+                {unsavedLabel(saveStatus)}
+              </span>
+            ) : originalLoaded ? "与数据集一致" : "加载中…"}
           </ColumnHeader>
-          {/* 编辑器工具栏：作用于 .gj 源码的快捷操作（格式化即保存；保存/重置针对未保存缓冲） */}
+          {/* 编辑器工具栏：作用于 .gj 源码的快捷操作（改动自动保存；重置丢弃没写到磁盘的改动） */}
           <div className="flex flex-wrap items-center gap-2 border-b px-2 py-1">
             <Button
               size="sm"
               variant="outline"
-              disabled={text === undefined || busy}
+              disabled={text === undefined || saveStatus.state === "saving"}
               onClick={onFormat}
               title="规范化为校对标准写法并自动保存：<U+xxxx>编号→实际字符；空格→*（行首半角空格逐个占格，行内半角连续空格合并为一个）；按语 ◎→〇；#（X）→#(X)；括号内 z→增、数字→汉字；#(X 补右括号；同行重复 # 合并、行首逗号回贴前行大字；按流式＋均式自动折行分列，保留 $ 强制换列；快捷键 Ctrl-⌥-F"
             >
               <Wand2 data-icon="inline-start" />
               格式化
             </Button>
-            <Button
-              size="sm"
-              disabled={!dirty || busy}
-              onClick={onSave}
-              title={SAVE_SHORTCUT_HINT}
-            >
-              <Save data-icon="inline-start" />
-              保存
-            </Button>
-            <Button size="sm" variant="outline" disabled={!dirty} onClick={onReset}>
+            <Button size="sm" variant="outline" disabled={!dirty || saveStatus.state === "saving"} onClick={onReset}
+              title="丢弃还没写到磁盘的改动，回到已保存的内容">
               重置
             </Button>
             {/* vim 模式开关靠右，与上面的文本操作分开 */}
@@ -384,9 +389,12 @@ export function DatasetWorkspace({
           </div>
           <div className="min-h-0 flex-1 overflow-hidden">
             {text !== undefined ? (
+              // 按页重建：撤销历史不跨页，翻页后撤销不会把上一页的全文回填进这一页
               <GujiEditor
+                key={page}
                 value={text}
                 onChange={onChange}
+                onDocChange={onDocChange}
                 theme={editorTheme}
                 onCursor={setCursor}
                 ref={editorRef}

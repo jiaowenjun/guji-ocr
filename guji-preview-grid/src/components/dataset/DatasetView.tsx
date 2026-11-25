@@ -1,7 +1,8 @@
 import { callPageTool } from "@/lib/page-tool";
 // 数据集对照视图：扫描原图 | 刻本渲染 | .gj 编辑器 三列对照
-// 清单经本地 API 读取 manifest；scripts/link-dataset.sh 只准备资源符号链接，
-// 保存经 vite.config.ts 的 datasetSave dev 中间件写回 kangxi-gold/annotations/NNNN.gj。
+// 清单经本地 API 读取 manifest；scripts/link-dataset.sh 只准备资源符号链接；
+// 改动自动保存：datasetSave dev 中间件（scripts/dataset-save-plugin.ts）写回
+// kangxi-gold/annotations/NNNN.gj，逐处改动记入 kangxi-gold/edit-history/NNNN.jsonl。
 // 渲染列宽度跟随原图列显示宽：unit = (显示宽 − 2px) / 横向字格数（pageColumns）。
 import {
   useCallback,
@@ -9,6 +10,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Database, ListFilter, Plus, ScanText } from "lucide-react";
@@ -31,6 +33,8 @@ import { DatasetWorkspace } from "./DatasetWorkspace";
 import { useToolbarSlot } from "@/hooks/use-toolbar-slot";
 import type { DatasetConfig } from "@/datasets/config";
 import { resolveDatasetIndexConfig } from "@/datasets/kangxi";
+import { Autosave, type SaveRequest } from "@/components/dataset/autosave";
+import type { DocChange } from "@/components/editor/changes";
 
 export interface PageEntry {
   page: number;
@@ -49,6 +53,22 @@ const STATUS_META: Record<PageEntry["status"] & string, { label: string; dot: st
 };
 
 const stem = (page: number) => String(page).padStart(4, "0");
+
+/** 写盘；没写上就抛错，信息给用户看。keepalive：离开页面前发出的那一次不被取消。
+ *  正文写回而草稿变动历史没记上时提个醒，不算保存失败 */
+async function postSave(request: SaveRequest): Promise<void> {
+  const res = await fetch("/dataset/save", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(request),
+    keepalive: true,
+  });
+  const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; historyError?: string };
+  if (!res.ok || !data.ok) throw new Error(data.error ?? `HTTP ${res.status}`);
+  if (data.historyError) {
+    toast.warning(`@${request.page} 已保存，但草稿变动历史没记上：${data.historyError}`, { duration: Infinity });
+  }
+}
 
 /** 当前 manifest 页清单及配置（只读 API） */
 function useDatasetIndex() {
@@ -127,10 +147,26 @@ export function DatasetView({
   );
   const [edits, setEdits] = useState<Record<number, string>>({});
   const { texts, ensure, put } = useDatasetText();
+  // 自动保存（取代「保存」按钮）：编辑缓冲一变就写盘，逐处改动随请求记入草稿变动历史
+  const [autosave] = useState(() => new Autosave({
+    send: postSave,
+    onBuffer: (at, content) => setEdits((prev) => ({ ...prev, [at]: content })),
+    onSaved: (at, content, buffer) => {
+      put(at, content); // 立即可见，避免再等 fetch
+      setEdits((prev) => {
+        if (!(at in prev)) return prev;
+        if (buffer === null) {
+          const { [at]: _drop, ...rest } = prev;
+          return rest;
+        }
+        return { ...prev, [at]: buffer };
+      });
+    },
+    onDiscard: (at) => setEdits(({ [at]: _drop, ...rest }) => rest),
+  }));
   const [cells, setCells] = useState(false); // 整页字格（默认关，让位「只显示空格」）
   const [scanCells, setScanCells] = useState(false); // 原图投影字格独立开关（默认关，同上）
   const [blanksOnly, setBlanksOnly] = useState(true); // 默认只显示空格，两栏格线隐藏
-  const [busy, setBusy] = useState(false);
   const [ocrView, setOcrView] = useState<string | null>(null); // OCR 结果弹窗内容
   const [addBusy, setAddBusy] = useState(false); // 添加新页进行中
   const [jumpTo, setJumpTo] = useState<number | null>(null); // 添加成功后跳转
@@ -192,14 +228,20 @@ export function DatasetView({
   const onChange = useCallback(
     (value: string) => {
       if (page === undefined) return;
-      setEdits((prev) => ({ ...prev, [page]: value }));
+      autosave.edit(page, value);
     },
-    [page],
+    [autosave, page],
+  );
+  const onDocChange = useCallback(
+    (changes: readonly DocChange[]) => {
+      if (page !== undefined) autosave.addChanges(page, changes);
+    },
+    [autosave, page],
   );
 
+  /** 丢弃还没写盘的改动，缓冲回到磁盘上的内容 */
   const reset = () => {
-    if (page === undefined) return;
-    setEdits(({ [page]: _drop, ...rest }) => rest);
+    if (page !== undefined) autosave.discard(page);
   };
 
   /** 添加新页：桥接 kangxi_page_tool.py（sqlite 优先，缺则增量爬取），完成后刷新清单并跳转 */
@@ -245,54 +287,90 @@ export function DatasetView({
     }
   };
 
-  // useCallback：⌘S/Ctrl+S 监听可直接依赖（identity 只随 page/text 变化）。
-  // content 覆写参数：格式化后立即保存新文本（setEdits 尚未落入闭包里的 text）
-  const save = useCallback(async (content?: string, okMsg?: string) => {
-    const body = content ?? text;
-    if (page === undefined || body === undefined) return;
-    setBusy(true);
-    try {
-      const res = await fetch("/dataset/save", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ page, content: body }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) throw new Error(data.error ?? `HTTP ${res.status}`);
-      put(page, body); // 立即可见，避免再等 fetch
-      setEdits(({ [page]: _drop, ...rest }) => rest);
-      toast.success(okMsg ?? `已保存 ${stem(page)}.gj`);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : String(e), { duration: Infinity });
-    } finally {
-      setBusy(false);
-    }
-  }, [page, text, put]);
-
-  // ⌘S/Ctrl+S 保存：编辑器聚焦时也生效（区别于 ←/→ 翻页），并拦截浏览器“存储页面”默认行为
+  // ⌘S/Ctrl+S 立即保存（平时不必按）：编辑器聚焦时也生效（区别于 ←/→ 翻页），并拦截浏览器“存储页面”默认行为
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.altKey || e.key.toLowerCase() !== "s") return;
       e.preventDefault();
-      if (dirty && !busy) save();
+      if (dirty) void autosave.flush(page);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [save, dirty, busy]);
+  }, [autosave, page, dirty]);
+
+  const saveStatus = useSyncExternalStore(autosave.subscribe, () => autosave.status(page ?? -1));
+  // 写盘失败：同一页只留一条通知，写上后收起
+  useEffect(() => {
+    if (saveStatus.state !== "error") return;
+    toast.error(`@${page} 没保存上：${saveStatus.error}`, {
+      id: `autosave:${page}`,
+      description: "改动还在编辑器里，稍后自动重试；也可按 ⌘S 立即重试，或点「重置」丢弃。",
+      duration: Infinity,
+    });
+    return () => {
+      toast.dismiss(`autosave:${page}`);
+    };
+  }, [page, saveStatus]);
+
+  // 切走标签页、离开页面前，把还没写盘的改动立即送出；卸载后不再重试
+  useEffect(() => {
+    // 严格模式下这个 effect 先清一遍再重跑：清的时候卸载过，挂回时必须恢复
+    autosave.activate();
+    const flush = () => autosave.flushAll();
+    const onHide = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onHide);
+      flush();
+      autosave.dispose();
+    };
+  }, [autosave]);
+
+  // 上次离开页面前没写盘的改动留在 localStorage：交给用户定夺，恢复即自动保存
+  const [unsaved, setUnsaved] = useState(() => autosave.unsaved());
+  useEffect(() => {
+    const pages = Object.keys(unsaved);
+    if (pages.length === 0) return;
+    toast(`有 ${pages.length} 页改动没保存上`, {
+      id: "unsaved-drafts",
+      description: `@${pages.join("、@")}（上次离开页面时没写盘）。恢复后立即自动保存，会覆盖这些页现在的文件内容。`,
+      duration: Infinity,
+      action: {
+        label: "恢复",
+        onClick: () => {
+          for (const [at, content] of Object.entries(unsaved)) autosave.edit(Number(at), content, [], "restore");
+          setUnsaved({});
+        },
+      },
+      cancel: {
+        label: "丢弃",
+        onClick: () => {
+          autosave.forget(Object.keys(unsaved).map(Number));
+          setUnsaved({});
+        },
+      },
+    });
+    return () => {
+      toast.dismiss("unsaved-drafts");
+    };
+  }, [autosave, unsaved]);
 
   /** 格式化（一键）：<U+xxxx>编号转写为实际字符、全角及行首半角空格逐个→*、行内半角空格串→*、正文后尾空白清除、
    *  ◎→〇、•・→·、〔书名〕→【书名】、全角括号/速记归一、#(X 补右括号、同行重复 # 合并、行首逗号回贴前行大字、自动流式＋均式折行，
    *  保留大小字边界与显式 $ 换列。
-   *  格式化即保存（2026-11-15）：缓冲与磁盘同形，省去手动「保存回数据集」；
-   *  保存失败时缓冲保持未保存态，可 ⌘S 重试 */
-  const formatText = () => {
+   *  格式化即保存（2026-11-15）：不等防抖立刻写盘，缓冲与磁盘同形；没写上时改动留在缓冲里等重试 */
+  const formatText = async () => {
     if (page === undefined || text === undefined) return;
     const { text: formatted, spaces, circles, dots, brackets, codepoints } = formatDocument(text, config?.layout);
     if (formatted === text) {
       toast.success(`@${page} 已是标准写法，无需格式化`);
       return;
     }
-    setEdits((prev) => ({ ...prev, [page]: formatted }));
+    autosave.edit(page, formatted, [], "format");
     const detail = [
       codepoints > 0 ? `<U+xxxx>→字符 ${codepoints} 处` : "",
       spaces > 0 ? `占位空格→* ${spaces} 处` : "",
@@ -303,7 +381,7 @@ export function DatasetView({
     ]
       .filter(Boolean)
       .join("；");
-    void save(formatted, `@${page} 已格式化（${detail}）并保存 ${stem(page)}.gj`);
+    if (await autosave.flush(page)) toast.success(`@${page} 已格式化（${detail}）并保存 ${stem(page)}.gj`);
   };
 
   /** 显示 OCR 结果：弹窗展示该页 OCR markdown */
@@ -475,13 +553,13 @@ export function DatasetView({
         text={text}
         originalLoaded={original !== undefined}
         dirty={dirty}
-        busy={busy}
         cells={cells}
         scanCells={scanCells}
         blanksOnly={blanksOnly}
         editorTheme={editorTheme}
         onChange={onChange}
-        onSave={() => void save()}
+        onDocChange={onDocChange}
+        saveStatus={saveStatus}
         onReset={reset}
         onFormat={formatText}
       />
