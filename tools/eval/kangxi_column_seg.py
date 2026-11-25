@@ -255,21 +255,24 @@ def _fit_for_block(dark, bbox, pitch_range, *, frame_bounds=False):
     if fit is None:
         return None
     # A mostly empty measured frame still contains all 16 slots (@578).
-    # Its few text columns / book rules cannot stand in for the page edges.
+    # A blank left band must also retain its slots in an otherwise dense page
+    # (@673); the first ink column cannot stand in for the measured left edge.
     # Ignore the horizontal rules when measuring sparsity, and do not apply
     # this prior to OCR boxes, clipped frames, or implausibly narrow frames.
     # Keep existing fits that already reach the measured left frame.
+    interior = blk[len(blk) // 10:len(blk) * 9 // 10]
+    ink_coverage = float(np.mean(moving_avg(interior.mean(axis=0), SMOOTH_K) > .05))
     frame_pitch = (blk.shape[1] - 1) / N_SLOTS
     if (frame_bounds and x0 > SMOOTH_K and x1 < dark.shape[1] - SMOOTH_K
             and pitch_range[0] <= frame_pitch <= pitch_range[1]
             and fit[0][-1] > frame_pitch * .5):
-        interior = blk[len(blk) // 10:len(blk) * 9 // 10]
-        if np.mean(moving_avg(interior.mean(axis=0), SMOOTH_K) > .05) < .5:
+        omitted_left = interior[:, :int(fit[0][-1])]
+        if ink_coverage < .5 or omitted_left.mean() < .005:
             fit = fit_grid(vx, 0, blk.shape[1] - 1, 0, blk.shape[1] - 1, pitch_range)
     lines, pitch, R = fit
     lines, evidence = snap_lines(lines, vx)
     return dict(bbox=bbox, blk=blk, bx0=bx0, by0=by0, lines=lines, pitch=pitch,
-                evidence=evidence, n_ev=sum(evidence))
+                evidence=evidence, n_ev=sum(evidence), ink_coverage=ink_coverage)
 
 
 def fishtail_x(dark, x_start):

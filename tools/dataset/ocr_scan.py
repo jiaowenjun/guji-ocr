@@ -49,6 +49,9 @@ def select_body_grid(fits):
     16-slot grid right and leaves body text uncovered on the left (@313/@323).
     Compare alternative frames sharing that left edge (including double rules): keep the wider choice
     only if its added width isn't largely lost again at the grid's left edge.
+    Sparse pages (@383) can instead spread the added spine width across all
+    slots. Their few valleys cannot arbitrate between frames: prefer a measured
+    inner frame within one small column when both interiors are mostly empty.
     A clipped image edge is not a measured left rule; different left edges
     remain independent (cropped scans such as @312/@330/@402).
     """
@@ -62,7 +65,10 @@ def select_body_grid(fits):
             and abs(inner[0] - box[0]) <= inner_fit['pitch'] / 3
             and box[2] - inner[2] >= inner_fit['pitch'] * .5
             and 0 <= grid_left(inner_fit) - inner_fit['bx0'] <= inner_fit['pitch'] * .5
-            and grid_left(fit) - grid_left(inner_fit) >= (box[2] - inner[2]) * .5
+            and (grid_left(fit) - grid_left(inner_fit) >= (box[2] - inner[2]) * .5
+                 or (fit.get('ink_coverage', 1.) < .5
+                     and inner_fit.get('ink_coverage', 1.) < .5
+                     and box[2] - inner[2] <= inner_fit['pitch'] * 1.5))
             for inner, inner_fit in fits
         )
         if not includes_spine:
@@ -262,7 +268,7 @@ def detect_grid(dark):
                'lines': np.linspace(right_local, left_local, segmentation.N_SLOTS + 1).tolist(),
                'evidence': [False] * (segmentation.N_SLOTS + 1), 'n_ev': 0}
         box = (box[0], box[1], round(right_body), box[3])
-    # Apply the sparse-page prior only after frame/spine selection, so blank
+    # Apply the empty-margin prior only after frame/spine selection, so blank
     # margin coverage cannot make an unmeasured or spine frame win selection.
     if fit['lines'][-1] > fit['pitch'] * .5:
         fit = segmentation._fit_for_block(dark, box, segmentation.PITCH_RANGE, frame_bounds=True)
@@ -444,6 +450,45 @@ def _scan_large_rows(gray, box):
         if candidates:
             _, start = max(candidates)
             rows.update((start, start + 1))
+    # A left-right headword often breaks at the band axis into two unconnected blocks, neither
+    # wide enough nor central (the whole 刂 section). Only blocks count: ink filling a twelfth of
+    # a cell within 1.9 rows, which is never small text, a thin rule or a fragment clipped off a
+    # neighbouring column. Two signs of one:
+    #  - two blocks on opposite sides of the axis whose extent fits one two-row cell, judged together;
+    #  - a tall narrow block (刂) clear of both strip edges: too tall for small text.
+    # Either is refused between the band edge and the page rule: that side of the rule is margin.
+    centre = (left + right) / 2
+    blocks = [(a, b, c, d) for a, b, c, d, area in components
+              if ch * .5 <= d - b <= ch * 1.9 and area / (d - b) >= cw * .08
+              and c - a > cw * .12 and area >= cw * ch * .12]
+    unions = [(a, b, c, d) for a, b, c, d in blocks
+              if c - a <= cw * .5 and d - b >= ch * 1.35 and a > 0 and c < strip.shape[1]]
+    wide = [(a, b, c, d) for a, b, c, d in blocks if c - a >= cw * .92 or d - b >= ch * 1.25]
+    for i, (a, b, c, d) in enumerate(wide):
+        for a2, b2, c2, d2 in wide[i + 1:]:
+            if (x0 + (a + c) / 2 - centre) * (x0 + (a2 + c2) / 2 - centre) < 0:
+                unions.append((min(a, a2), min(b, b2), max(c, c2), max(d, d2)))
+    for ua, ub, uc, ud in unions:
+        candidates = []
+        for start in range(23):
+            if y0 + ub < top + (start - .12) * ch or y0 + ud > top + (start + 2.12) * ch:
+                continue
+            kernel = np.maximum(0, 1 - np.abs((ys - top) / ch - start - 1))
+            candidates.append((float(strip[ub:ud, ua:uc].sum(axis=1) @ kernel[ub:ud]), start))
+        if not candidates:
+            continue
+        _, start = max(candidates)
+        if rows & {start, start + 1} not in (set(), {start, start + 1}):
+            continue  # It cuts across a cell already recognised: a headword owns whole rows.
+        if start <= 1:                       # the rows just below a window at the top
+            rule = strip[int(top + (start + 2) * ch - y0):int(np.ceil(top + (start + 2.3) * ch - y0))]
+        elif start >= 22:                    # the rows just above a window at the bottom
+            rule = strip[int(top + (start - .3) * ch - y0):int(np.ceil(top + start * ch - y0))]
+        else:
+            rule = None
+        if rule is not None and rule.size and (rule.mean(axis=1) > .85).any():
+            continue
+        rows.update((start, start + 1))
     return rows
 
 

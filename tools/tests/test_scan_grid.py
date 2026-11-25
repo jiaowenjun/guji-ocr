@@ -17,6 +17,70 @@ from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, prot
 
 
 class ScanGridTests(unittest.TestCase):
+    def test_p673_empty_left_band_does_not_compress_dense_body(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0673.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        detected = detect_grid(dark)
+        # The measured left frame is correct, but the empty first band used
+        # to be dropped (x=201) while dense text defeated the sparse-page prior.
+        self.assertAlmostEqual(detected['block'][0], 112, delta=3)
+        self.assertAlmostEqual(detected['pitch'], 59, delta=1)
+        self.assertAlmostEqual(detected['majors'][-1]['x1'], 121, delta=4)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 673, 'image': fixture.name}]}))
+            result = scan_grid({'page': 673}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][0][2], 1065, delta=4)
+        self.assertAlmostEqual(result['bands'][-1][0], 121, delta=4)
+        self.assertAlmostEqual(result['bands'][-1][2], 239, delta=4)
+        # The last band is wholly blank; 解/也 belongs to the preceding band.
+        blanks = {(c['band'], c['col'], c['row']) for c in result['blank_cells']}
+        for col in (0, 1):
+            for row in range(24):
+                self.assertIn((7, col, row), blanks)
+        self.assertNotIn((6, 1, 0), blanks)
+
+    def test_p383_sparse_page_prefers_measured_body_frame_to_spine(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0383.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        detected = detect_grid(dark)
+        # The body rule is already detected at x=1073. The outer spine at
+        # x=1125 used to win 2:0 on valleys in this almost empty page.
+        self.assertAlmostEqual(detected['block'][2], 1073, delta=3)
+        self.assertAlmostEqual(detected['pitch'], 58.8, delta=1)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 383, 'image': fixture.name}]}))
+            result = scan_grid({'page': 383}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][0][2], 1058, delta=4)
+        self.assertAlmostEqual(result['bands'][-1][0], 117, delta=4)
+        for left, _, right, _ in result['bands']:
+            self.assertAlmostEqual(right - left, 117.6, delta=1)
+
+    def test_sparse_frame_selection_requires_measured_close_body_edges(self):
+        for coverage, left, right, start, expected in (
+                (.15, 110, 1073, 117.2, 1073),
+                (.9, 110, 1073, 117.2, 1125),
+                (.15, 1, 1073, 117.2, 1125),
+                (.15, 110, 809, -229, 1125),
+                (.15, 110, 940, 117.2, 1125)):
+            with self.subTest(coverage=coverage, left=left, right=right):
+                fits = [((left, 133, right, 1552), {
+                    'bx0': left + 6, 'lines': [start - left - 6],
+                    'pitch': 58.8, 'n_ev': 0, 'ink_coverage': coverage,
+                }), ((110, 133, 1125, 1552), {
+                    'bx0': 116, 'lines': [22.8], 'pitch': 61.2,
+                    'n_ev': 2, 'ink_coverage': coverage,
+                })]
+                for ordered in (fits, list(reversed(fits))):
+                    self.assertEqual(select_body_grid(ordered)[0][2], expected)
+
     def test_p373_slanted_right_frame_does_not_pull_grid_into_spine(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0373.jpg'
         with Image.open(fixture) as image:
@@ -62,18 +126,21 @@ class ScanGridTests(unittest.TestCase):
         blanks = {(c['band'], c['col'], c['row']) for c in result['blank_cells']}
         self.assertTrue(all((1, col, row) not in blanks for col in (0, 1) for row in range(6)))
 
-    def test_sparse_frame_prior_does_not_expand_clipped_edges(self):
-        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'
-        with Image.open(fixture) as image:
-            dark = (np.asarray(image.convert('L')) < 140).astype(float)
-        for cropped, box in ((dark[:, 55:], (0, 165, 976, 1587)),
-                             (dark[:, :1035], (55, 165, 1031, 1587))):
-            with self.subTest(box=box):
-                original = segmentation._fit_for_block(cropped, box, segmentation.PITCH_RANGE)
-                bounded = segmentation._fit_for_block(cropped, box, segmentation.PITCH_RANGE, frame_bounds=True)
-                self.assertIsNotNone(original)
-                self.assertEqual(bounded['lines'], original['lines'])
-                self.assertEqual(bounded['pitch'], original['pitch'])
+    def test_frame_prior_does_not_expand_clipped_edges(self):
+        for page, bounds in ((578, (55, 165, 1031, 1587)),
+                             (673, (112, 152, 1072, 1670))):
+            fixture = Path(__file__).parent / 'fixtures' / f'kangxi-{page:04}.jpg'
+            with Image.open(fixture) as image:
+                dark = (np.asarray(image.convert('L')) < 140).astype(float)
+            left, top, right, bottom = bounds
+            for cropped, box in ((dark[:, left:], (0, top, right - left, bottom)),
+                                 (dark[:, :right + 4], bounds)):
+                with self.subTest(page=page, box=box):
+                    original = segmentation._fit_for_block(cropped, box, segmentation.PITCH_RANGE)
+                    bounded = segmentation._fit_for_block(cropped, box, segmentation.PITCH_RANGE, frame_bounds=True)
+                    self.assertIsNotNone(original)
+                    self.assertEqual(bounded['lines'], original['lines'])
+                    self.assertEqual(bounded['pitch'], original['pitch'])
 
     def test_p567_trapezoid_uses_independent_top_and_bottom_edges(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0567.jpg'
