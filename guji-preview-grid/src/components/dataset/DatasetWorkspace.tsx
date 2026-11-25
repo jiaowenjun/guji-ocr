@@ -25,7 +25,7 @@ import { useCrawlStrokes } from "./crawl-entries";
 import { activeCellRect, compareBlankCells } from "./scan-grid";
 import { cellKey, findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 import { resolveRings, type RingHint } from "./circled-labels";
-import { fuseRingStrokes } from "./ring-strokes";
+import { fuseRingStrokes, ringStrokeHeads, withholdUncertain } from "./ring-strokes";
 
 const SAVE_SHORTCUT_HINT = /Mac|iPod|iPhone|iPad/.test(navigator.platform) ? "⌘S" : "Ctrl+S";
 const stem = (page: number) => String(page).padStart(4, "0");
@@ -33,6 +33,8 @@ const ringKey = ({ band, x, y }: RingHint["ring"]) => `ring:${band}:${x}:${y}`;
 /** 右键删除的提示，按原图格记；只属于记下时的那一页 */
 interface Dismissed { page: number | undefined; cells: ReadonlySet<string> }
 const NO_CELLS: ReadonlySet<string> = new Set();
+/** 字头余画查询失败后的重试间隔（毫秒）；用完仍失败，落点拿不准的数字圈就一直不给数字 */
+const RING_RETRIES = [1000, 3000, 9000];
 
 /** 量取元素内容宽高（跟随面板拖动/窗口缩放）；回调 ref 模式：
  *  元素挂到 state 后才建立 ResizeObserver，规避挂载时序与节点重建问题 */
@@ -138,16 +140,32 @@ export function DatasetWorkspace({
     const current = laidPages[0];
     return scanGrid.grid?.rings?.length && current?.no === page ? resolveRings(irDoc, current, scanGrid.grid, text ?? "") : [];
   }, [irDoc, laidPages, page, scanGrid.grid, text]);
-  // 圈内数字 = 所标字头的余画：读不出的标签按它补，读出的与它核对。各圈所标字头的笔画一次子进程查完
-  const ringHeadsKey = useMemo(() => [...new Set(ringBase.flatMap((hint) => (hint.head ? [hint.head] : [])))].sort().join(""), [ringBase]);
+  // 圈内数字 = 所标字头的余画：读不出的标签按它补，读出的与它核对，落点拿不准的在候选字头里按它选。
+  // 每个待补的圈可能标的字头（落点拿不准时候选都算）一次子进程查完
+  const ringHeadsKey = useMemo(() => [...ringStrokeHeads(ringBase)].join(""), [ringBase]);
   const ringHeads = useMemo(() => new Set([...ringHeadsKey]), [ringHeadsKey]);
-  const { result: ringStrokes } = useCrawlStrokes(ringHeads);
+  const { result: ringStrokes, retry: retryRingStrokes } = useCrawlStrokes(ringHeads);
+  const ringFailed = ringStrokes.status === "error";
+  // 查询失败按间隔自动重试。重试的次数跟着要查的字头清单一起存：清单换了，计数自然从头来
+  const [ringRetry, setRingRetry] = useState({ key: "", count: 0 });
+  const ringRetries = ringRetry.key === ringHeadsKey ? ringRetry.count : 0;
+  useEffect(() => {
+    if (!ringFailed || ringRetries >= RING_RETRIES.length) return;
+    const timer = setTimeout(() => {
+      setRingRetry((prev) => ({ key: ringHeadsKey, count: (prev.key === ringHeadsKey ? prev.count : 0) + 1 }));
+      retryRingStrokes();
+    }, RING_RETRIES[ringRetries]);
+    return () => clearTimeout(timer);
+  }, [ringFailed, ringRetries, retryRingStrokes, ringHeadsKey]);
   const ringHints = useMemo(() => {
     const current = laidPages[0];
     if (!scanGrid.grid?.rings?.length || current?.no !== page) return [];
-    const strokes = ringStrokes.status === "ready" ? ringStrokes.data.strokes : undefined;
-    const merged = strokes ? fuseRingStrokes(irDoc, current, scanGrid.grid, text ?? "", strokes) : null;
-    return merged ? resolveRings(irDoc, current, merged, text ?? "") : ringBase;
+    // 余画还没查到（查询未返回或失败）：落点拿不准的数字圈先不给数字
+    if (ringStrokes.status !== "ready") return withholdUncertain(ringBase);
+    const strokes = ringStrokes.data?.strokes;
+    if (!strokes) return withholdUncertain(ringBase);
+    const merged = fuseRingStrokes(irDoc, current, scanGrid.grid, text ?? "", strokes, ringBase);
+    return resolveRings(irDoc, current, merged, text ?? "", strokes);
   }, [irDoc, laidPages, page, scanGrid.grid, text, ringBase, ringStrokes]);
   const visibleRings = useMemo(
     () => (dismissedCells.size ? ringHints.filter((hint) => hint.done || !dismissedCells.has(ringKey(hint.ring))) : ringHints),
@@ -204,7 +222,7 @@ export function DatasetWorkspace({
     if (hint.insertAt === null) return;
     if (hint.open) { editorRef.current?.revealPosition(hint.caret ?? hint.insertAt); return; }
     editorRef.current?.insertText(hint.insertAt, hint.insert);
-    if (hint.ring.label === null) editorRef.current?.revealPosition(hint.caret ?? hint.insertAt + hint.insert.length);
+    if (hint.ring.label === null || hint.withheld) editorRef.current?.revealPosition(hint.caret ?? hint.insertAt + hint.insert.length);
   }, []);
   // 渲染 unit 对齐版框内容宽（而非整图宽），矩阵视图下渲染页宽 = frameWidth
 

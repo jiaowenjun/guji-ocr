@@ -30,7 +30,7 @@ export function ScanRingLayer({ grid, hints, onHint, onDismiss }: {
                 width: `${2 * r / (x2 - x1) * 100}%`, height: `${2 * r / (y2 - y1) * 100}%`,
               };
               const state = hint.done ? "done" : hint.certain ? "pending" : "uncertain";
-              const label = hint.ring.label ?? "?";
+              const label = hint.withheld ? "?" : hint.ring.label ?? "?";
               if (hint.done) return (
                 <span key={`${band}:${x}:${y}`} data-scan-ring={state} className="scan-ring scan-ring-done" style={place} title={ringTitle(hint)} />
               );

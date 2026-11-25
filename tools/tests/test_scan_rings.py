@@ -145,6 +145,25 @@ class RingTests(unittest.TestCase):
         self.assertEqual(read['label'], '增')                     # the same glyph with a template of its own: read
         self.assertNotIn('scores', read)
 
+    def test_an_oval_ring_is_sought_from_the_mean_of_its_points(self):
+        # Grayscale pixels of @571: this ring is oval, and its strongest point lies a dozen pixels
+        # off its centre, too far for the refinement. The mean of the points leads to the circle.
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0571-oval-ring.png'
+        with Image.open(fixture) as image:
+            gray = np.asarray(image.convert('L'))
+        rings = detect_rings(gray, [(12.0, -574.5, 129.0, 798.8)])
+        self.assertEqual([round(ring['row'], 1) for ring in rings], [14.1])
+
+    def test_a_ring_resting_in_the_corner_of_the_page_rule_is_still_found(self):
+        # Grayscale pixels of @625: its last label sits on the frame's corner. The coarse points of
+        # the ring merge with the rules and their mean is pulled off the ring; the strongest point
+        # still leads to the circle.
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0625-corner.png'
+        with Image.open(fixture) as image:
+            gray = np.asarray(image.convert('L'))
+        rings = detect_rings(gray, [(20.0, -1170.5, 141.0, 258.9)])
+        self.assertEqual([round(ring['row'], 1) for ring in rings], [20.9, 22.9])
+
     def test_templates_round_trip_through_the_file_and_the_cli_opt_in(self):
         image, draw = page()
         label(draw, 130, 150)

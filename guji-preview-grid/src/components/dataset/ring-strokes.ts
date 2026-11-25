@@ -1,5 +1,6 @@
 // 圈内数字 = 它所标字头的余画数（部首外笔画，useCrawlStrokes 的 extra_strokes）。书在每个余画组的第一个字头上
 // 标该组余画：0 画、1 画的组不标，没有字的组跳过，「增」另成一圈。所以模板读不出的圈，可以由字头的余画补出来。
+// 余画还管两件事：圈落在哪个字头上（对齐拿不准时，在候选字头里选余画等于标签的那一个），以及读出的数字对不对。
 // 读不出的圈先要分清是「增」还是数字：
 //  - 叠圈只有「数字」「数字＋增」两种：上圈是数字，其余是增；
 //  - 页内的单圈：余画跟当前组一样是增（增补的字挂在组尾），变了才是数字；
@@ -7,68 +8,58 @@
 // 模板读出的数字与余画对不上时两者必有一错，标签留空交给读者。纯函数：给出一份改过标签的 scan。
 import type { IRDocument } from "@/ir/types";
 import type { L3Page } from "@/ir/layout3";
-import type { HeadwordStrokes } from "./crawl-entries";
-import { resolveRings, type RingHint } from "./circled-labels";
+import { isNumeral, numeral, resolveRings, strokesLabel, type HeadStrokes, type RingHint } from "./circled-labels";
 import type { ScanGrid, ScanRing } from "./scan-grid";
 
-const DIGITS = "零一二三四五六七八九";
-
-/** 圈注标签是不是数字（汉字数，一…九十九） */
-export const isNumeral = (label: unknown): label is string =>
-  typeof label === "string" && /^[一二三四五六七八九十]+$/.test(label);
-
-/** 汉字数 → 数；不是数字为 null */
-export function numeral(label: string): number | null {
-  if (!isNumeral(label)) return null;
-  if (!label.includes("十")) return label.length === 1 ? DIGITS.indexOf(label) : null;
-  const parts = label.split("十");
-  if (parts.length !== 2 || parts[0].length > 1 || parts[1].length > 1) return null;
-  return (parts[0] ? DIGITS.indexOf(parts[0]) : 1) * 10 + (parts[1] ? DIGITS.indexOf(parts[1]) : 0);
-}
-
-/** 数 → 圈注里的写法：2 二、10 十、15 十五、20 二十、24 二十四 */
-export function strokesLabel(extra: number): string {
-  const tens = Math.floor(extra / 10), ones = extra % 10;
-  return extra < 10 ? DIGITS[extra] : (tens > 1 ? DIGITS[tens] : "") + "十" + (ones ? DIGITS[ones] : "");
-}
+export { isNumeral, numeral, strokesLabel };
 
 /** 页首的圈，更像「增」还是更像那个数字：胜出一方的相似度下限，不到就留给读者 */
 const ALIKE_FLOOR = .4;
 /** 页首的圈，那个数字还没有模板可比：「增」的相似度不到这个数就不像增，归数字 */
 const ZENG_UNLIKE = .45;
 
-export function fuseRingStrokes(doc: IRDocument, page: L3Page, scan: ScanGrid, text: string,
-  strokes: Readonly<Record<string, HeadwordStrokes | null>>): ScanGrid {
+/** 落点是否已定：所有最优对齐指向同一个字头，按余画选定了，或者候选只有一个 */
+const decided = (hint: RingHint) => hint.certain || hint.candidates?.length === 1;
+
+/** ``hints`` 是同一份转写、同一份原图上已经算好的提示（不带余画），给了就不再对齐一遍。 */
+export function fuseRingStrokes(doc: IRDocument, page: L3Page, scan: ScanGrid, text: string, strokes: HeadStrokes, hints?: RingHint[]): ScanGrid {
   const rings = scan.rings ?? [];
   if (!rings.some((ring) => ring.label === null || isNumeral(ring.label))) return scan;
   const changes = new Map<ScanRing, ScanRing>();
   const infer = (hint: RingHint, label: string, by: "strokes" | "stack" = "strokes") =>
     changes.set(hint.ring, { ...hint.ring, label, by });
   let group: number | null = null;                       // 当前余画组的余画；页首第一个数字圈之前不知道
-  const hints = resolveRings(doc, page, scan, text);
-  for (let k = 0; k < hints.length;) {
+  const piles = hints ?? resolveRings(doc, page, scan, text);      // 余画只用来选落点和核对标签，留给最后一次对齐去做
+  for (let k = 0; k < piles.length;) {
+    const hints = piles;
     let end = k + 1;                                     // 一叠圈：自上而下相邻的几个
     while (end < hints.length && hints[end].stack === hints[end - 1].stack + 1) end++;
     const pile = hints.slice(k, end);
     k = end;
-    if (pile[0].head === null || pile.some((hint) => hint.open)) continue;   // 页尾圈（字头在下一页）与正在填写的圈不管
-    const extra = strokes[pile[0].head]?.extra_strokes ?? null;
+    if (pile.some((hint) => hint.open)) continue;           // 正在填写的圈不管
+    // 页尾圈（字头在下一页）不知道余画，跟站方未收的字头一样办：按位次推定的那几条不靠余画，照旧管用
+    const extra = pile[0].head === null ? null : strokes[pile[0].head]?.extra_strokes ?? null;
     const typed = pile.find((hint) => isNumeral(hint.typed));
     const read = pile.find((hint) => !hint.done && isNumeral(hint.ring.label));
     if (typed || read) {
       // 这叠圈的数字已经有了：已录的以转写为准；模板读出的与余画核对，对不上就留给读者
-      if (typed) group = extra ?? numeral(typed.typed!);
+      if (typed) group = numeral(typed.typed!);          // 转写里录的数字就是这一组的余画
       else {
-        const number = numeral(read!.ring.label as string);
-        if (extra !== null && number !== extra)
-          changes.set(read!.ring, { ...read!.ring, label: null, conflict: { label: read!.ring.label as string, extra } });
-        group = extra ?? number;
+        const ring = read!, number = numeral(ring.ring.label as string), heads = ring.candidates ?? [];
+        // 落点没定时不知道该核对哪个字头：候选的余画都查到了、却没有一个等于它，才算对不上
+        const everyKnown = heads.length > 0 && heads.every((head) => strokes[head] != null);
+        const noneFits = !heads.some((head) => strokes[head]?.extra_strokes === number);
+        const clash = extra !== null && number !== extra && (ring.certain || (everyKnown && noneFits));
+        if (clash) changes.set(ring.ring, { ...ring.ring, label: null, conflict: { label: ring.ring.label as string, extra } });
+        // 圈里的数字就是这一组的余画；它跟字头的余画对不上时，各执一词，这一组是几画就不知道了
+        group = clash ? null : number;
       }
       for (const hint of pile) if (!hint.done && hint.stack > 0 && hint.ring.label === null) infer(hint, "增", "stack");
       continue;
     }
     const unread = pile.filter((hint) => !hint.done && hint.ring.label === null);
     if (!unread.length) continue;
+    if (unread.some((hint) => !decided(hint))) continue;   // 落点没定就不知道该用哪个字头的余画，留给读者
     if (pile.length > 1) {
       // 叠圈只有「数字」「数字＋增」两种：上圈读不出就是数字（上圈若读作了增，下面那个不猜），其余是增
       if (unread[0].stack === 0 && extra !== null && extra >= 2) { infer(unread[0], strokesLabel(extra)); group = extra; }
@@ -91,4 +82,23 @@ export function fuseRingStrokes(doc: IRDocument, page: L3Page, scan: ScanGrid, t
     }
   }
   return changes.size ? { ...scan, rings: rings.map((ring) => changes.get(ring) ?? ring) } : scan;
+}
+
+/** 字头的余画还没查到（查询未返回或失败）：落点拿不准的数字圈先不给数字——这时既不能在候选里选字头，
+ *  也核对不了它标的是谁，把数字补上去多半补错。只动这样的圈，其余原样。 */
+export function withholdUncertain(hints: readonly RingHint[]): RingHint[] {
+  let changed = false;
+  const out = hints.map((hint) => {
+    if (hint.done || hint.pageEnd || hint.certain || !isNumeral(hint.ring.label)) return hint;
+    changed = true;
+    return { ...hint, withheld: true as const, insert: "#()", caret: hint.insertAt === null ? undefined : hint.insertAt + 2 };
+  });
+  return changed ? out : [...hints];
+}
+
+/** 余画要查的字头：每个待补的圈可能标的所有字头（落点确定时只有一个）。一次查询至多 64 个，多了的查不到 */
+export function ringStrokeHeads(hints: readonly RingHint[], cap = 64): Set<string> {
+  const heads = [...new Set(hints.flatMap((hint) =>
+    hint.done || hint.pageEnd ? [] : hint.candidates?.length ? hint.candidates : hint.head ? [hint.head] : []))];
+  return new Set(heads.sort().slice(0, cap));
 }

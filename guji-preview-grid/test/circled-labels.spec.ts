@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveRings, ringTitle, scanBand } from "../src/components/dataset/circled-labels";
+import { resolveRings, ringTitle, scanBand, type HeadStrokes } from "../src/components/dataset/circled-labels";
 import type { ScanGrid } from "../src/components/dataset/scan-grid";
 import { parseKangxiDocument } from "../src/datasets/kangxi";
 import { layout3 } from "../src/ir/layout3";
@@ -7,18 +7,18 @@ import { gridFor, ringsFor } from "./helpers/scan-grid-fixture";
 
 const laid = (source: string) => layout3(parseKangxiDocument(source))[0];
 /** 用 reference（完整转写）的原图去检查 current 这份转写 */
-const find = (current: string, reference = current, tweak: (grid: ScanGrid) => ScanGrid = (g) => g) => {
+const find = (current: string, reference = current, tweak: (grid: ScanGrid) => ScanGrid = (g) => g, strokes?: HeadStrokes) => {
   const doc = parseKangxiDocument(current), ref = parseKangxiDocument(reference);
   const grid = tweak({ ...gridFor(laid(reference)), rings: ringsFor(ref, laid(reference)) });
-  return resolveRings(doc, layout3(doc)[0], grid, current);
+  return resolveRings(doc, layout3(doc)[0], grid, current, strokes);
 };
 const at = (source: string, needle: string, from = 0) => source.indexOf(needle, from);
 /** 去掉圈注：字头簇留一个 #；只剩 # 的行删掉（单独的 # 是一列空大字） */
 const uncircle = (source: string) => source.split("\n")
   .map((line) => line.replace(/#\([^#()\s]{1,3}\)?/g, "#").replace(/\([^#()\s]{1,3}\)/g, ""))
   .filter((line) => line.trim() !== "#").join("\n");
-const pending = (source: string, reference = source, tweak?: (grid: ScanGrid) => ScanGrid) =>
-  find(source, reference, tweak).filter((hint) => !hint.done);
+const pending = (source: string, reference = source, tweak?: (grid: ScanGrid) => ScanGrid, strokes?: HeadStrokes) =>
+  find(source, reference, tweak, strokes).filter((hint) => !hint.done);
 /** 按提示插入之后得到的文本 */
 const applied = (source: string, hint: { insertAt: number | null; insert: string }) =>
   hint.insertAt === null ? source : source.slice(0, hint.insertAt) + hint.insert + source.slice(hint.insertAt!);
@@ -263,6 +263,39 @@ describe("原图圈注 → 转写里的圈注", () => {
     const [open, low] = find(typed, stack, unread(0, 1));
     expect(open).toMatchObject({ stack: 0, open: true, insertAt: at(typed, "#()"), caret: at(typed, "#()") + 2 });
     expect(low.insertAt).toBe(at(typed, "#甲"));
+  });
+
+  it("落点在几个字头之间拿不准：数字圈按余画在候选里选，余画等于标签的恰有一个才取它", () => {
+    // 原图一个字头槽都没认出来：两个转写字头都丢了，圈跳在哪里都一样贵
+    const reference = "@1\n\n#(二)甲\n乙乙\n#丙\n乙乙\n";
+    const draft = uncircle(reference);
+    const noSlots = (g: ScanGrid) => ({ ...g, large_rows: g.large_rows.map(() => []) });
+    const [hint] = pending(draft, reference, noSlots);
+    expect(hint).toMatchObject({ certain: false, head: "甲", candidates: ["甲", "丙"] });
+    expect(hint).not.toHaveProperty("picked");
+    const doc = parseKangxiDocument(draft), ref = parseKangxiDocument(reference);
+    const grid = { ...noSlots(gridFor(laid(reference))), rings: ringsFor(ref, layout3(ref)[0]) };
+    const at_ = (strokes: HeadStrokes) => resolveRings(doc, layout3(doc)[0], grid, draft, strokes).filter((h) => !h.done)[0];
+    const picked = at_({ 甲: { extra_strokes: 5 }, 丙: { extra_strokes: 2 } });
+    expect(picked).toMatchObject({ certain: true, picked: "strokes", head: "丙", insert: "#(二)", insertAt: at(draft, "#丙") });
+    expect(ringTitle(picked)).toContain("按字头「丙」的余画选定");
+    // 两个候选都合得上、都合不上、或者没给余画：不选，照旧补在最靠前的候选处
+    expect(at_({ 甲: { extra_strokes: 2 }, 丙: { extra_strokes: 2 } })).toMatchObject({ certain: false, head: "甲", insertAt: at(draft, "#甲") });
+    expect(at_({ 甲: { extra_strokes: 8 }, 丙: { extra_strokes: 8 } })).toMatchObject({ certain: false, head: "甲" });
+    expect(at_({})).toMatchObject({ certain: false, head: "甲" });
+    expect(resolveRings(doc, layout3(doc)[0], grid, draft)[0]).toMatchObject({ certain: false, head: "甲" });
+  });
+
+  it("落点拿得准的圈不因余画改落点，拿不准的增圈也不选", () => {
+    const edited = uncircle(stack);                           // 字头槽齐全：九 圈的落点拿得准
+    const [top] = find(edited, stack, unread(1), { 甲: { extra_strokes: 3 } });
+    expect(top).toMatchObject({ certain: true, head: "甲", insertAt: at(edited, "#甲") });
+    expect(top).not.toHaveProperty("candidates");
+    expect(top).not.toHaveProperty("picked");
+    const reference = "@1\n\n#(增)甲\n乙乙\n#丙\n乙乙\n";   // 槽都没认出来：增 圈在两个字头间拿不准
+    const [zeng] = find(uncircle(reference), reference, (g) => ({ ...g, large_rows: g.large_rows.map(() => []) }), { 甲: { extra_strokes: 2 }, 丙: { extra_strokes: 2 } });
+    expect(zeng).toMatchObject({ certain: false, head: "甲", candidates: ["甲", "丙"] });
+    expect(zeng).not.toHaveProperty("picked");
   });
 
   it("叠圈跨大列：上圈在上一大列末尾、下圈在下一大列开头（字头在那里），仍是一叠", () => {

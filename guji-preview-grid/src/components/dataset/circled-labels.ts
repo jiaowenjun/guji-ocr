@@ -28,6 +28,12 @@ export interface RingHint {
   head: string | null;
   /** 已录入的圈注标签（转写里实际填的，可与原图读出的不同）；未录为 null */
   typed: string | null;
+  /** 对齐拿不准落点时（certain 为 false），圈可能标的所有字头，按阅读序；拿得准时没有 */
+  candidates?: string[];
+  /** 落点是在候选字头里按余画选定的：数字圈，候选里余画等于标签的恰有一个 */
+  picked?: "strokes";
+  /** 字头的余画还没查到，落点又拿不准：先不给数字标签，补上去的是空的 #() */
+  withheld?: true;
 }
 
 /** 对齐代价。小字格沿用 missing-stars 的取值。大字槽、圈注槽、居中标签是两侧都有的结构：
@@ -60,6 +66,29 @@ export type TextTok =
 interface Barrier { start: number; end: number; kind: "ring" | "large" | "centered"; ring?: ScanRing; item?: L3LargeItem }
 
 const ringText = (label: string | null) => (label ? `#(${label})` : "#()");
+
+const DIGITS = "零一二三四五六七八九";
+/** 圈注标签是不是数字（汉字数，一…九十九） */
+export const isNumeral = (label: unknown): label is string =>
+  typeof label === "string" && /^[一二三四五六七八九十]+$/.test(label);
+
+/** 汉字数 → 数；不是数字为 null */
+export function numeral(label: string): number | null {
+  if (!isNumeral(label)) return null;
+  if (!label.includes("十")) return label.length === 1 ? DIGITS.indexOf(label) : null;
+  const parts = label.split("十");
+  if (parts.length !== 2 || parts[0].length > 1 || parts[1].length > 1) return null;
+  return (parts[0] ? DIGITS.indexOf(parts[0]) : 1) * 10 + (parts[1] ? DIGITS.indexOf(parts[1]) : 0);
+}
+
+/** 数 → 圈注里的写法：2 二、10 十、15 十五、20 二十、24 二十四 */
+export function strokesLabel(extra: number): string {
+  const tens = Math.floor(extra / 10), ones = extra % 10;
+  return extra < 10 ? DIGITS[extra] : (tens > 1 ? DIGITS[tens] : "") + "十" + (ones ? DIGITS[ones] : "");
+}
+
+/** 字头的余画（爬取库 crawl-strokes 的形状）；没收录的字是 null */
+export type HeadStrokes = Readonly<Record<string, { extra_strokes: number } | null>>;
 
 /** 原图某大列的单元序列：两小列的小字格按阅读序（右小列自上而下，再左小列），中间夹着占满两小列的槽 */
 export function scanBand(scan: ScanGrid, band: number, rowCap: number): ScanTok[] {
@@ -268,13 +297,18 @@ export function ringTitle(hint: RingHint): string {
   if (hint.insertAt === null) return `原图圈注「${label}」（${where}）—— 转写里找不到对应的字头，请对照原图手工补`;
   if (hint.open)
     return `原图圈注（${where}）—— 已补上空的 #()，请在括号里填入标签${why ? `（${why}）` : ring.label ? `（原图读作「${ring.label}」）` : ""}；左键把光标放回括号里，右键删除提示`;
-  if (hint.pageEnd) return `原图圈注「${label}」（${where}）—— 圈在页尾，字头在下一页，左键把 ${hint.insert.trim()} 接在页尾，右键删除提示`;
+  if (hint.pageEnd) return `原图圈注「${label}」（${where}）—— ${why ? `${why}；` : ""}圈在页尾，字头在下一页，左键把 ${hint.insert.trim()} 接在页尾，右键删除提示`;
   if (ring.conflict) return `原图圈注（${where}）—— ${why}；左键补上空的 #()，请对照原图填写，右键删除提示`;
-  return `原图圈注「${label}」（${where}）—— ${why ? `${why}；` : ""}转写未录，左键在字头前补 ${hint.insert}，右键删除提示`
-    + (hint.certain ? "" : "；对应的字头不能确定，补在候选位置里最靠前的一处，补后核对");
+  if (hint.withheld)
+    return `原图圈注「${label}」（${where}）—— 对应的字头不能确定，字头的余画还没查到，先不给数字；左键补上空的 #()，请对照原图填写，右键删除提示`;
+  const landing = hint.picked
+    ? `落点在几个字头之间不能确定，按字头「${hint.head ?? "?"}」的余画选定；`
+    : hint.certain ? "" : "；对应的字头不能确定，补在候选位置里最靠前的一处，补后核对";
+  return `原图圈注「${label}」（${where}）—— ${why ? `${why}；` : ""}${landing}转写未录，左键在字头前补 ${hint.insert}，右键删除提示${landing}`;
 }
 
-export function resolveRings(doc: IRDocument, page: L3Page, scan: ScanGrid, text: string): RingHint[] {
+/** ``strokes``（字头余画）给到时，落点拿不准的数字圈按余画在候选字头里选。 */
+export function resolveRings(doc: IRDocument, page: L3Page, scan: ScanGrid, text: string, strokes?: HeadStrokes): RingHint[] {
   const rings = scan.rings ?? [];
   if (!rings.length) return [];
   const { config } = page;
@@ -324,14 +358,36 @@ export function resolveRings(doc: IRDocument, page: L3Page, scan: ScanGrid, text
         certain: true, pageEnd: true, open: hole !== undefined, head: null, typed: null });
       continue;
     }
-    const target = firstLarge(lo);
-    const item = target >= 0 && T[target].kind === "large" ? T[target].item : null;
+    let target = firstLarge(lo);
+    // 区间两端各是不同的大字：落点拿不准，区间里的字头都是候选。数字圈按余画选——圈内数字就是所标字头的
+    // 余画数，候选里余画等于标签的恰有一个就取它（原图漏认字头槽时，圈会在相邻的几个字头之间摇摆）。
+    const candidates: string[] = [];
+    if (target >= 0 && firstLarge(hi) !== target)
+      for (let i = Math.max(lo, 0); i <= Math.min(hi, T.length - 1); i++) {
+        const t = T[i];
+        if (t.kind !== "large" || t.circled) continue;
+        const [head] = Array.from(t.item.text);
+        if (head && !candidates.includes(head)) candidates.push(head);
+      }
+    let picked: "strokes" | undefined;
+    if (candidates.length && strokes && isNumeral(s.ring.label)) {
+      const want = numeral(s.ring.label), fits = candidates.filter((head) => strokes[head]?.extra_strokes === want);
+      if (fits.length === 1)
+        for (let i = Math.max(lo, 0); i <= Math.min(hi, T.length - 1); i++) {
+          const t = T[i];
+          if (t.kind !== "large" || t.circled) continue;
+          if (Array.from(t.item.text)[0] === fits[0]) { target = i; picked = "strokes"; break; }
+        }
+    }
+    const chosen = target >= 0 ? T[target] : undefined;
+    const item = chosen?.kind === "large" ? chosen.item : null;
     const insertAt = item ? clusterAt(text, lines, item, stack) : null;
     // 这个圈空的 #() 已经补在那里：等读者填，不再补
     const open = insertAt !== null && text.startsWith("#()", insertAt);
     // 光标放进括号里：已补的空 #() 是第 2 个字符之后，否则按要插入的 #() 算
     hints.push({ ...base, done: false, insertAt, open, caret: insertAt === null ? undefined : insertAt + (open ? 2 : base.insert.indexOf(")")),
-      certain: !open && item !== null && firstLarge(hi) === target, head: item ? headAfter(lo) : null, typed: null });
+      certain: !open && item !== null && (picked !== undefined || firstLarge(hi) === target), head: item ? headAfter(target) : null, typed: null,
+      ...(candidates.length ? { candidates } : {}), ...(picked ? { picked } : {}) });
   }
   return hints;
 }

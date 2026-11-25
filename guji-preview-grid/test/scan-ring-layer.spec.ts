@@ -69,6 +69,16 @@ describe("原图侧圈注层", () => {
     expect(marks(container)[0].title).toContain("模板读作「九」，其下字头「甲」的余画是 12，两者不一致");
   });
 
+  it("字头的余画还没查到、落点又拿不准的圈显示 ?（虚框），提示里说明先不给数字", () => {
+    const withheld = hints.map((hint) => (hint === hints[1]
+      ? { ...hint, ring: { ...hint.ring, label: "九" }, withheld: true as const, insert: "#()", caret: hint.insertAt! + 2 }
+      : hint));
+    container.innerHTML = renderToStaticMarkup(createElement(ScanRingLayer, { grid, hints: withheld, onHint: () => {}, onDismiss: () => {} }));
+    const [a, b] = marks(container);
+    expect([a.textContent, b.textContent, b.dataset.scanRing, b.className]).toEqual(["增", "?", "uncertain", "scan-ring scan-ring-pending scan-ring-uncertain"]);
+    expect(b.title).toContain("字头的余画还没查到，先不给数字");
+  });
+
   it("三个字以上的标签缩小字号", () => {
     const long = hints.map((hint) => ({ ...hint, ring: { ...hint.ring, label: hint.ring.label === null ? null : "二十一" } }));
     container.innerHTML = renderToStaticMarkup(createElement(ScanRingLayer, { grid, hints: long, onHint: () => {}, onDismiss: () => {} }));

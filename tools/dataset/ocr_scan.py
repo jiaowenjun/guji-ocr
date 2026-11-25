@@ -900,8 +900,9 @@ def detect_rings(gray, band_boxes, templates=None):
             taken[window] |= candidate[window]
             strong = best[window][wy, wx] >= best[y, x] * .85
             chosen.append((int(round(wx[strong].mean())) + max(0, x - RING_CLUSTER),
-                           int(round(wy[strong].mean())) + max(0, y - RING_CLUSTER)))
-        for lx, ly in chosen:
+                           int(round(wy[strong].mean())) + max(0, y - RING_CLUSTER), x, y, best[y, x]))
+
+        def fit(lx, ly):
             # Found at half resolution, judged at full resolution. Of the circles about this point
             # the label's is the one with the least ink beside it: paper outside, a margin inside.
             centres, coverages = _fit_circles(ink, 2 * (lx + x0), 2 * (ly + y0), radii)
@@ -911,6 +912,15 @@ def detect_rings(gray, band_boxes, templates=None):
                 row = _ring_fit(dark, cx, cy, radius, coverage, outside, cell, top, row_height)
                 if row is not None:
                     circles.append((outside + inside, cx, cy, radius, row, outside, inside))
+            return circles
+
+        for lx, ly, px, py, strength in chosen:
+            circles = fit(lx, ly)
+            # A ring resting in the corner of the page rule merges with it and the mean is pulled
+            # towards the corner (@625): then the strongest point, which stays on the ring, is tried
+            # too. Only a strongly covered cluster is worth a second try; the weak ones are text.
+            if not circles and strength >= .9 and (px, py) != (lx, ly):
+                circles = fit(px, py)
             unread = 0
             for _, cx, cy, radius, row, outside, inside in sorted(circles):
                 clear = outside <= RING_OUTSIDE and inside <= RING_INSIDE

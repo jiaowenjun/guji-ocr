@@ -28,6 +28,13 @@ vi.mock("../src/components/ui/resizable", () => {
 
 interface Book { image: string; source: string; grid: ScanGrid }
 const books = new Map<number, Book>();
+/** crawl-strokes 的应答：码位 → 余画；没列出的字是 null（站方未收）。strokeOutages = 查询先失败几次 */
+let strokeTable: Record<number, number | null> = {};
+let strokeOutages = 0;
+let strokeCalls = 0;
+/** 应答里不带余画字段（接口出错时的样子） */
+let strokeMalformed = false;
+const strokesOf = (table: Record<string, number | null>) => Object.fromEntries(Object.entries(table).map(([head, extra]) => [head.codePointAt(0)!, extra]));
 let root: Root | null = null;
 let container: HTMLDivElement;
 
@@ -37,14 +44,16 @@ const pageButton = (label: string) => document.querySelector<HTMLButtonElement>(
 let opened = 0;
 /** 等原图字格识别的防抖请求（切页后同样要等） */
 const settle = () => act(async () => { await vi.advanceTimersByTimeAsync(250); });
+/** 等余画查询的应答落地 */
+const flush = () => act(async () => { await vi.advanceTimersByTimeAsync(0); });
 /** 打开若干页：source 是数据集里的 .gj；原图的圈照 reference（缺省即 source）里的圈注给出，readLabels 可改写读出的标签 */
-async function openPages(list: Array<{ source: string; reference?: string; labels?: Record<number, string | null> }>) {
+async function openPages(list: Array<{ source: string; reference?: string; labels?: Record<number, string | null>; tweak?: (grid: ScanGrid) => ScanGrid }>) {
   // 每页换一个图片名：识别结果按图片名缓存在模块里，同一页会沿用上一条用例的结果。
   books.clear();
-  for (const [k, { source, reference = source, labels = {} }] of list.entries()) {
+  for (const [k, { source, reference = source, labels = {}, tweak = (g) => g }] of list.entries()) {
     const doc = parseKangxiDocument(reference);
     books.set(k + 1, { image: `r${++opened}.jpg`, source,
-      grid: { ...gridFor(layout3(doc)[0]), rings: ringsFor(doc, layout3(doc)[0], labels) } });
+      grid: tweak({ ...gridFor(layout3(doc)[0]), rings: ringsFor(doc, layout3(doc)[0], labels) }) });
   }
   const toolbar = document.createElement("div");
   toolbar.id = "app-toolbar-slot";
@@ -54,7 +63,8 @@ async function openPages(list: Array<{ source: string; reference?: string; label
   await act(async () => root!.render(createElement(DatasetView)));
   await settle(); // 挂载时那次防抖请求
 }
-const openPage = (source: string, reference = source, labels: Record<number, string | null> = {}) => openPages([{ source, reference, labels }]);
+const openPage = (source: string, reference = source, labels: Record<number, string | null> = {}, tweak?: (grid: ScanGrid) => ScanGrid) =>
+  openPages([{ source, reference, labels, tweak }]);
 const rightClick = (el: HTMLElement) => el.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2 }));
 /** 去掉圈注，字头留一个 # */
 const uncircled = (source: string) => source.replace(/#\([^#()\s]+\)/g, "#");
@@ -64,10 +74,21 @@ const typed = (source: string, hint: { insertAt: number | null; insert: string }
 beforeEach(() => {
   revealPosition.mockReset().mockImplementation((position: number) => editor.onCursor?.(position));
   insertText.mockReset();
+  strokeTable = {}; strokeOutages = 0; strokeCalls = 0; strokeMalformed = false;
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
     if (url === "/dataset/page-tool") {
+      const body = JSON.parse(String(init?.body)) as { action?: string; codepoints?: number[] };
+      if (body.action === "crawl-strokes") {
+        strokeCalls += 1;
+        if (strokeOutages > 0) { strokeOutages -= 1; throw new Error("database is locked"); }
+        if (strokeMalformed) return { ok: true, json: async () => ({ ok: true }) };
+        return { ok: true, json: async () => ({ ok: true, strokes: Object.fromEntries((body.codepoints ?? []).map((cp) => {
+          const extra = strokeTable[cp] ?? null;
+          return [String.fromCodePoint(cp), extra === null ? null : { radical: "", radical_strokes: 0, extra_strokes: extra, total_strokes: extra }];
+        })) }) };
+      }
       return { ok: true, json: async () => ({ ok: true, config: KANGXI_DATASET, pages: [...books].map(([page, { image }]) => ({ page, image, width: 1130, height: 1679 })) }) };
     }
     if (url === "/dataset/scan-grid") {
@@ -178,6 +199,86 @@ describe("原图圈注（数据集校对区）", () => {
     expect(insertText.mock.calls).toEqual([[draft.length, "#(十九)\n"], [draft.length + "#(十九)\n".length, "#(增)\n"]]);
     await act(async () => editor.onChange(reference));
     expect(rings().map((ring) => ring.dataset.scanRing)).toEqual(["done", "done"]);
+  });
+
+  it("落点在两个字头之间拿不准：按余画选定字头，补在它前面", async () => {
+    // 原图一个字头槽都没认出来：九 圈在 甲（8 画）、丙（9 画）之间拿不准
+    const reference = "@1\n\n#(九)甲\n乙乙\n#丙\n乙乙\n";
+    const draft = uncircled(reference);
+    strokeTable = strokesOf({ 甲: 8, 丙: 9 });
+    await openPage(draft, reference, {}, (g) => ({ ...g, large_rows: g.large_rows.map(() => []) }));
+    await flush();
+    expect(rings()[0].textContent).toBe("九");
+    expect(rings()[0].dataset.scanRing).toBe("pending");
+    expect(rings()[0].title).toContain("按字头「丙」的余画选定");
+    await act(async () => (rings()[0] as HTMLButtonElement).click());
+    expect(insertText.mock.calls).toEqual([[draft.indexOf("#丙"), "#(九)"]]);
+  });
+
+  it("读出的数字与所标字头的余画对不上：圈显示 ?，点击只补空的 #()", async () => {
+    const reference = "@1\n\n#(九)甲\n乙乙乙乙\n";
+    const draft = uncircled(reference);
+    strokeTable = strokesOf({ 甲: 8 });
+    await openPage(draft, reference);
+    await flush();
+    expect(rings()[0].textContent).toBe("?");
+    expect(rings()[0].title).toContain("模板读作「九」，其下字头「甲」的余画是 8，两者不一致");
+    await act(async () => (rings()[0] as HTMLButtonElement).click());
+    expect(insertText.mock.calls).toEqual([[draft.indexOf("#甲"), "#()"]]);
+    expect(revealPosition).toHaveBeenLastCalledWith(draft.indexOf("#甲") + 2);
+  });
+
+  it("余画查询失败：落点拿不准的数字圈先显示 ?，自动重试成功后给出数字", async () => {
+    // 字头槽漏认：圈落在 甲 之后还是别处拿不准
+    const reference = "@1\n\n#(九)甲\n乙乙乙乙\n";
+    const draft = uncircled(reference);
+    strokeTable = strokesOf({ 甲: 9 });
+    strokeOutages = 1;
+    await openPage(draft, reference, {}, (g) => ({ ...g, large_rows: g.large_rows.map(() => []) }));
+    await flush();
+    expect(rings()[0].textContent).toBe("?");
+    expect(rings()[0].title).toContain("字头的余画还没查到，先不给数字");
+    await act(async () => (rings()[0] as HTMLButtonElement).click());
+    expect(insertText.mock.calls).toEqual([[draft.indexOf("#甲"), "#()"]]);
+    expect(revealPosition).toHaveBeenLastCalledWith(draft.indexOf("#甲") + 2);
+    // 一秒后重试，这次查到了：候选只有 甲，余画也合得上，落点定了
+    await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+    await flush();
+    expect(rings()[0].textContent).toBe("九");
+    expect(rings()[0].dataset.scanRing).toBe("pending");
+    expect(rings()[0].title).toContain("按字头「甲」的余画选定");
+  });
+
+  it("重试三次仍失败就不再试；要查的字头换了，重新计数", async () => {
+    const reference = "@1\n\n#(九)甲\n乙乙乙乙\n";
+    const draft = uncircled(reference);
+    strokeTable = strokesOf({ 甲: 9 });
+    strokeOutages = 99;
+    await openPage(draft, reference, {}, (g) => ({ ...g, large_rows: g.large_rows.map(() => []) }));
+    await flush();
+    let before = strokeCalls;
+    for (const wait of [1000, 3000, 9000, 60000]) await act(async () => { await vi.advanceTimersByTimeAsync(wait); });
+    await flush();
+    expect(strokeCalls - before).toBe(3);                    // 一秒、三秒、九秒各试一次，之后不再试
+    expect(rings()[0].textContent).toBe("?");
+    // 转写里多出一个字头：圈可能标的字头多了一个，要查的清单变了，重新试三次
+    await act(async () => editor.onChange(draft + "#丁\n"));
+    await flush();
+    before = strokeCalls;
+    for (const wait of [1000, 3000, 9000, 60000]) await act(async () => { await vi.advanceTimersByTimeAsync(wait); });
+    await flush();
+    expect(strokeCalls - before).toBe(3);
+    expect(rings()[0].textContent).toBe("?");
+  });
+
+  it("余画应答里没有数据：按没查到处理，落点拿不准的数字圈显示 ?", async () => {
+    const reference = "@1\n\n#(九)甲\n乙乙乙乙\n";
+    const draft = uncircled(reference);
+    strokeMalformed = true;
+    await openPage(draft, reference, {}, (g) => ({ ...g, large_rows: g.large_rows.map(() => []) }));
+    await flush();
+    expect(rings()[0].textContent).toBe("?");
+    expect(rings()[0].title).toContain("字头的余画还没查到，先不给数字");
   });
 
   it("原图空格显示全关时圈注照旧显示", async () => {
