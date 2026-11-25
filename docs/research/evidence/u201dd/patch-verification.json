@@ -403,5 +403,11 @@
       "GujiPlane0": "0 墨"
     },
     "screenshot": "figures/u201dd/browser-verify.png"
+  },
+  "git_commits": {
+    "font_change": "c07501d09652da990b90af2d54ce1a38b8a575f1",
+    "docs_followup": "回填提交自身，按惯例不自引",
+    "pre_insert_font_blob": "4fa626eb1f313fc0f0f5006b097a0f81054de1f3",
+    "commit_method": "临时索引拼出「HEAD b44e7fc＋仅本次改动」的树，在隔离工作树跑全量测试与构建后，用同一棵树 commit-tree 并以带旧值的 update-ref 落地；落地树与校验树只差两份事后更新的证据文件（本文件与详报）"
   }
 }
