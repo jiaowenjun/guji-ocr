@@ -1,6 +1,7 @@
 // 单页校对区：光标与尺寸状态留在三栏内部，数据集工具栏只响应文本和业务操作。
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { SquareTerminal, Wand2 } from "lucide-react";
+import { Heading, SquareTerminal, Wand2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -24,6 +25,7 @@ import { ScanImage } from "./ScanImage";
 import { ScanRingLayer } from "./ScanRingLayer";
 import { useScanGrid } from "./use-scan-grid";
 import { useCrawlStrokes } from "./crawl-entries";
+import { planHeadingInsertion } from "./insert-heading";
 import { activeCellRect, compareBlankCells } from "./scan-grid";
 import { cellKey, findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 import { resolveRings, type RingHint } from "./circled-labels";
@@ -225,6 +227,17 @@ export function DatasetWorkspace({
   const dismissScanHint = useCallback((hint: MissingStarHint) => dismissCell(cellKey(hint.scan)), [dismissCell]);
   const dismissInlineHint = useCallback((hint: InlineHint) => { if (hint.id !== undefined) dismissCell(hint.id); }, [dismissCell]);
   const dismissRing = useCallback((hint: RingHint) => dismissCell(ringKey(hint.ring)), [dismissCell]);
+  // 插入部题行：只看编辑缓冲判定。页首第一个字头不是部首、页首是续文、没有字头或已有标题行时不动文本，说明原因
+  const insertHeading = useCallback(() => {
+    if (text === undefined) return;
+    const plan = planHeadingInsertion(text);
+    if (plan.kind === "skip") {
+      toast.message(`@${page} 未插入标题行：${plan.reason}`);
+      return;
+    }
+    editorRef.current?.insertText(plan.from, plan.insert, "input.heading");
+    toast.success(`@${page} 已插入标题行 ${plan.line}`);
+  }, [text, page]);
   // 标签读不出时补 #( )，光标落进括号里等用户填；已经补过空的 #( ) 就只把光标放回去
   const onRingHint = useCallback((hint: RingHint) => {
     if (hint.insertAt === null) return;
@@ -369,6 +382,16 @@ export function DatasetWorkspace({
             >
               <Wand2 data-icon="inline-start" />
               格式化
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={text === undefined}
+              onClick={insertHeading}
+              title="在页首第一个字头前插入部题行 #**X部$（独占一列）。X 取该字头——部的第一个字头就是部首本身；页首字头不是部首、页首是上一页的续文、没有字头或已有标题行时不插入，只提示原因"
+            >
+              <Heading data-icon="inline-start" />
+              插入标题行
             </Button>
             <Button size="sm" variant="outline" disabled={!dirty || saveStatus.state === "saving"} onClick={onReset}
               title="丢弃还没写到磁盘的改动，回到已保存的内容">

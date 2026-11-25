@@ -21,8 +21,9 @@ const VIM = [vim({ status: true }), vimInputGuard];
 export interface GujiEditorHandle {
   /** 每次调用都定位、滚入视口并聚焦；重复位置也作为一次新命令执行。 */
   revealPosition(position: number): void;
-  /** 在指定位置插入文本，光标落在插入文本之后；位置按当前文档范围截取。 */
-  insertText(position: number, text: string): void;
+  /** 在指定位置插入文本，光标落在插入文本之后；位置按当前文档范围截取。
+   *  event 是这次改动的事件名（草稿变动历史里据此区分来源），缺省为点提示补字 */
+  insertText(position: number, text: string, event?: string): void;
 }
 
 export function GujiEditor({
@@ -67,14 +68,14 @@ export function GujiEditor({
       });
       view.focus();
     },
-    insertText(position, text) {
+    insertText(position, text, event = "input.hint") {
       const view = codeMirrorRef.current?.view;
       if (!view) return;
       const from = Math.max(0, Math.min(position, view.state.doc.length));
       view.dispatch({
         changes: { from, insert: text },
-        // 记下这是点提示补的字：草稿变动历史里与键入区分
-        annotations: Transaction.userEvent.of("input.hint"),
+        // 记下事件名（缺省是点提示补的字）：草稿变动历史里与键入区分
+        annotations: Transaction.userEvent.of(event),
         selection: { anchor: from + text.length },
         scrollIntoView: true,
       });
