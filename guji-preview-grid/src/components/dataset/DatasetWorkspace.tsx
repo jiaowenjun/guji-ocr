@@ -18,6 +18,7 @@ import type { PageEntry } from "./DatasetView";
 import { StarHintedMatrix } from "./StarHintedMatrix";
 import { ScanGridOverlay, ScanGridStatus } from "./ScanGridOverlay";
 import { ScanHintLayer } from "./ScanHintLayer";
+import { ScanImage } from "./ScanImage";
 import { ScanRingLayer } from "./ScanRingLayer";
 import { useScanGrid } from "./use-scan-grid";
 import { useCrawlStrokes } from "./crawl-entries";
@@ -250,13 +251,14 @@ export function DatasetWorkspace({
           </ColumnHeader>
           <div ref={scanRef} className="min-h-0 flex-1 overflow-auto bg-neutral-100 p-2 dark:bg-neutral-900">
             {entry ? (
-              <div className="relative mx-auto" style={{ width: displayWidth }}>
-                <img
-                  src={`/dataset/images/${entry.image}`}
-                  alt={`康熙字典 第 ${page} 页扫描图`}
-                  className="block w-full select-none"
-                  draggable={false}
-                />
+              <ScanImage
+                width={displayWidth}
+                image={entry.image}
+                alt={`康熙字典 第 ${page} 页扫描图`}
+                grid={scanGrid.grid}
+                page={laidPages[0]?.no === page ? laidPages[0] : undefined}
+                onCharDoubleClick={onCharDoubleClick}
+              >
                 <ScanGridOverlay
                   state={scanGrid}
                   cells={scanCells && !blanksOnly}
@@ -269,7 +271,7 @@ export function DatasetWorkspace({
                 {scanGrid.grid?.rings?.length ? (
                   <ScanRingLayer grid={scanGrid.grid} hints={visibleRings} onHint={onRingHint} onDismiss={dismissRing} />
                 ) : null}
-              </div>
+              </ScanImage>
             ) : null}
           </div>
         </div>

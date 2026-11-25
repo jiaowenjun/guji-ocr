@@ -4,9 +4,10 @@ import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ScanGridLines, ScanGridOverlay } from "../src/components/dataset/ScanGridOverlay";
-import { assertScanGridLayout, compareBlankCells, type ScanGrid } from "../src/components/dataset/scan-grid";
+import { assertScanGridLayout, activeCellRect, cellCharAt, compareBlankCells, scanCellAt, type ScanGrid } from "../src/components/dataset/scan-grid";
 import { useScanGrid } from "../src/components/dataset/use-scan-grid";
 import { MatrixPages } from "../src/components/matrix/MatrixPages";
+import type { CharHighlight } from "../src/ir/types";
 import { layout3, type L3Page } from "../src/ir/layout3";
 import { foldedDocument } from "./helpers/folded-document";
 import type { PageEntry } from "../src/components/dataset/DatasetView";
@@ -80,6 +81,93 @@ it("原图裁切和缺失的列不误报为红色不匹配", () => {
   expect(result.filter(c => c.col === 0)).toHaveLength(0);
   expect(result.filter(c => c.col === 1)).toHaveLength(24);
   expect(compareBlankCells(laid("@312\n"), { ...grid, bands: [] })).toEqual([]);
+});
+
+it("原图落点换算成所在小格：大列从右数，小格在列内从左上数；大列之外和图像外没有格子", () => {
+  const center = (band: number, col: number, row: number) => {
+    const [x1, y1, x2, y2] = grid.bands[band];
+    return [x1 + (col + 0.5) / 2 * (x2 - x1), y1 + (row + 0.5) / 24 * (y2 - y1)] as const;
+  };
+  expect(scanCellAt(grid, ...center(0, 0, 0))).toEqual({ band: 0, col: 0, row: 0 });
+  expect(scanCellAt(grid, ...center(0, 1, 23))).toEqual({ band: 0, col: 1, row: 23 });
+  expect(scanCellAt(grid, ...center(7, 1, 5))).toEqual({ band: 7, col: 1, row: 5 });
+  // 大列框的左上角归本列，右下角归邻格／邻列
+  expect(scanCellAt(grid, 880, 168)).toEqual({ band: 0, col: 0, row: 0 });
+  expect(scanCellAt(grid, 999.999, 1563.999)).toEqual({ band: 0, col: 1, row: 23 });
+  // 右纸边、左纸边、上纸边、下纸边（各大列下缘不同，取最短一列以下）
+  expect(scanCellAt(grid, 1000, 800)).toBeNull();
+  expect(scanCellAt(grid, 30, 800)).toBeNull();
+  expect(scanCellAt(grid, 500, 100)).toBeNull();
+  expect(scanCellAt(grid, 500, 1570)).toBeNull();
+  expect(scanCellAt(grid, -1, 800)).toBeNull();
+  expect(scanCellAt(grid, 1130, 800)).toBeNull();
+  expect(scanCellAt(grid, 500, 1679)).toBeNull();
+  // 退化的大列框（宽或高为 0）没有格子
+  expect(scanCellAt({ ...grid, bands: [[500, 168, 500, 1564], [600, 168, 700, 168]] }, 500, 500)).toBeNull();
+});
+
+it("被图像左缘裁掉一截的大列，剩下的格子仍按完整列宽换算", () => {
+  const clipped = { ...grid, bands: grid.bands.map((b, i) => i === 7 ? [-20, 168, 100, 1564] : b) };
+  // 列宽 120、图像内只剩 0–100：x=45 已过中缝（−20 起算 65/120），按可见宽度算会错归左小列
+  expect(scanCellAt(clipped, 0, 180)).toEqual({ band: 7, col: 0, row: 0 });
+  expect(scanCellAt(clipped, 45, 180)).toEqual({ band: 7, col: 1, row: 0 });
+});
+
+/** 渲染矩阵里每个字格的双击目标（同 MatrixPages 的 ItemView） */
+const cellsOf = (page: L3Page): CharHighlight[] => page.bands.flatMap((band) => band.items.flatMap((item) =>
+  item.kind === "large"
+    ? [{ kind: "large", elId: item.elId } as CharHighlight]
+    : item.cells.map((_, i): CharHighlight => ({ kind: "cell", lineId: item.lineId, cp: item.rawRanges[i][0] }))));
+
+it("小格取字与光标描边互为逆映射：字格描边覆盖的每个小格取回的都是这个字", () => {
+  for (const source of [
+    "@312\n\n#甲\n乙*丙\n丁戊*\n",
+    "@312\n\n#(十一)\n甲*乙\n丙*丁\n\n#*戊\n",
+    "@312\n\n古文\n",
+    `@312\n\n${Array(7).fill("#甲").join("\n\n")}\n\n乙*\n丁戊\n己庚\n`,
+    "@312\n\n#甲𠀤乙\n甲。乙【甲】丙",
+    `@312\n${"甲".repeat(48)}。\n【𠀀】乙丙`,
+  ]) {
+    const page = laid(source);
+    for (const char of cellsOf(page)) {
+      const rect = activeCellRect(page, char);
+      if (!rect) continue;
+      for (let col = rect.colStart; col < rect.colEnd; col++) {
+        for (let row = rect.rowStart; row < rect.rowEnd; row++) {
+          expect(cellCharAt(page, { band: 7 - Math.floor(col / 2), col: col % 2, row })).toEqual(char);
+        }
+      }
+    }
+  }
+});
+
+it("没有排到字的空格、版框外和不支持的版式不取字", () => {
+  const page = laid("@312\n\n#甲\n乙*丙\n丁戊*\n");
+  const [head, right, left] = page.bands[0].items;
+  if (head.kind !== "large" || right.kind !== "run" || left.kind !== "run") throw new Error("unexpected layout");
+  const cell = (lineId: string, cp: number) => ({ kind: "cell", lineId, cp });
+  // 大字占满 2×2 小格
+  expect(cellCharAt(page, { band: 0, col: 0, row: 1 })).toEqual({ kind: "large", elId: head.elId });
+  expect(cellCharAt(page, { band: 0, col: 1, row: 0 })).toEqual({ kind: "large", elId: head.elId });
+  // 右小列乙*丙、左小列丁戊*：空位也是一格
+  expect(cellCharAt(page, { band: 0, col: 1, row: 2 })).toEqual(cell(right.lineId, 0));
+  expect(cellCharAt(page, { band: 0, col: 1, row: 3 })).toEqual(cell(right.lineId, 1));
+  expect(cellCharAt(page, { band: 0, col: 0, row: 2 })).toEqual(cell(left.lineId, 0));
+  expect(cellCharAt(page, { band: 0, col: 0, row: 4 })).toEqual(cell(left.lineId, 2));
+  // 文字以下；缺的大列留白
+  expect(cellCharAt(page, { band: 0, col: 1, row: 5 })).toBeNull();
+  expect(cellCharAt(page, { band: 0, col: 0, row: 5 })).toBeNull();
+  expect(cellCharAt(page, { band: 7, col: 1, row: 2 })).toBeNull();
+  // 居中的单列小字横跨两个小列，两侧取到同一个字
+  const centered = laid("@312\n\n古文\n");
+  expect(cellCharAt(centered, { band: 0, col: 0, row: 0 })).toEqual(cellCharAt(centered, { band: 0, col: 1, row: 0 }));
+  // 越界的格子
+  expect(cellCharAt(page, { band: 8, col: 0, row: 2 })).toBeNull();
+  expect(cellCharAt(page, { band: -1, col: 0, row: 2 })).toBeNull();
+  expect(cellCharAt(page, { band: 0, col: 2, row: 2 })).toBeNull();
+  expect(cellCharAt(page, { band: 0, col: 0, row: 24 })).toBeNull();
+  expect(cellCharAt(page, { band: 0, col: 0, row: -1 })).toBeNull();
+  expect(cellCharAt({ ...page, config: { ...page.config, expectedBands: null } }, { band: 0, col: 1, row: 2 })).toBeNull();
 });
 
 it("只高亮图像识别出的空格，使用所属大列的小格坐标", () => {

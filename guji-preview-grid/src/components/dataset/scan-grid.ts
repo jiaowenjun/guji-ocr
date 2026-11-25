@@ -118,6 +118,55 @@ export function activeCellRect(page: L3Page, char: CharHighlight | null | undefi
   return clampCellRect(left, hit.item.r + hit.index, 1, 1, cols, rows);
 }
 
+/** 原图上的一个小格，坐标同 blank_cells：band 从右数，col／row 在本大列内从左上数。 */
+export interface ScanCell {
+  band: number;
+  col: number;
+  row: number;
+}
+
+/** 原图上的落点（原图像素）→ 所在小格。各大列之外（版心、纸边）和图像外返回 null。 */
+export function scanCellAt(scan: ScanGrid, x: number, y: number): ScanCell | null {
+  if (!(x >= 0 && x < scan.width && y >= 0 && y < scan.height)) return null;
+  for (const [band, [x1, y1, x2, y2]] of scan.bands.entries()) {
+    if (!(x1 <= x && x < x2 && y1 <= y && y < y2)) continue;
+    // 按大列的完整宽度换算：被图像边缘裁掉一截的大列，剩下的格子仍落在原位
+    return {
+      band,
+      col: Math.min(1, Math.floor((x - x1) / (x2 - x1) * 2)),
+      row: Math.min(23, Math.floor((y - y1) / (y2 - y1) * 24)),
+    };
+  }
+  return null;
+}
+
+/** 原图小格 → 该格的字（activeCellRect 的逆映射，同一占格口径）：大字格给出大字元素，
+ *  小字给出该格字符（含空位）；版框外、没有排到字的空格返回 null。 */
+export function cellCharAt(page: L3Page, cell: ScanCell): CharHighlight | null {
+  const { rows, colOffset } = getPageFrame(page);
+  const { expectedBands, smallColumnsPerBand } = page.config;
+  if (expectedBands === null || cell.band < 0 || cell.band >= expectedBands ||
+      cell.col < 0 || cell.col >= smallColumnsPerBand || cell.row < 0 || cell.row >= rows) return null;
+  const col = (expectedBands - 1 - cell.band) * smallColumnsPerBand + cell.col;
+  let hit: CharHighlight | null = null;
+  let large = false;
+  page.bands.forEach((band, bi) => {
+    for (const item of band.items) {
+      const bounds = getItemBounds(item, page.config);
+      const left = page.colStarts[bi] + colOffset + bounds.x;
+      if (!(Math.floor(left) <= col && col < Math.ceil(left + bounds.width) &&
+            bounds.y <= cell.row && cell.row < bounds.y + bounds.height)) continue;
+      if (item.kind === "large") {
+        hit = { kind: "large", elId: item.elId };
+        large = true;
+      } else if (!large) {
+        hit = { kind: "cell", lineId: item.lineId, cp: item.rawRanges[cell.row - bounds.y][0] };
+      }
+    }
+  });
+  return hit;
+}
+
 function clampCellRect(left: number, top: number, width: number, height: number, cols: number, rows: number): PageCellRect | null {
   const rect = {
     colStart: Math.max(0, Math.floor(left)),
