@@ -26,7 +26,7 @@ kangxi-gold/
   annotations/NNNN.gj      单页 .gj 原文（按 @页码 拆分，逐行原样保留）
   annotations/NNNN.json    结构化金标（IR v3 骨架 + overlays）
   annotations/NNNN.txt     阅读序纯文本（CER 参考文本）
-  edit-history/NNNN.jsonl  草稿变动历史：校对页每次保存的逐处改动，只追加（格式见该目录 README）
+  edit-history/NNNN.jsonl  草稿变动历史：校对页每次保存的逐处改动，只追加，随 git（格式见该目录 README）
   scripts/download_pages.py   下载扫描图（限速、校验、断点续传、维护 manifest）
   scripts/build_annotations.ts 从当前 .gj 显式导出 JSON/TXT（不修改源或清单）
   scripts/verify_dataset.py    数据集一致性校验

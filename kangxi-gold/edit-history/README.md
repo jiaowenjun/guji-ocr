@@ -7,6 +7,12 @@
 写入方是 `guji-preview-grid/scripts/dataset-save-plugin.ts`：编辑器里每次改动都会自动保存，
 保存时把改动逐条追加进来。读取与校验用 `kangxi-gold/scripts/edit_history.py`。
 
+## 入库
+
+历史文件随金标一起入 git，与对应页的 `.gj` 同一批提交，不留在本地。文件只在末尾追加，
+每次提交多出的只是新增的行。不要改写、截断或「清理」已有的历史：它是校对过程的留痕，
+丢了无法重建。提交前用 `edit_history.py` 过一遍（重放并核对 hash）。
+
 ## 记录
 
 | 字段 | 含义 |

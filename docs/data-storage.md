@@ -10,6 +10,7 @@
 | 类别 | 定义 | 位置 | 例外与理由 |
 | --- | --- | --- | --- |
 | **代码 / 文档 / 金标** | 人写的、需要版本管理的文本 | git 仓库（`src/`、`tools/`、`docs/`、`kangxi-gold/annotations/` 等） | — |
+| **草稿变动历史** | 校对页自动保存时追加的逐处改动 `kangxi-gold/edit-history/NNNN.jsonl` | git 仓库，与对应页的 `.gj` 同一批提交 | 只追加，丢了无法重建（2026-11-25 定）。是校对过程的留痕，日后用它训练自动校对模型；格式见 [edit-history/README.md](../kangxi-gold/edit-history/README.md) |
 | **刻本字体** | `guji-preview-grid/public/fonts/*.ttf`（128M） | git 仓库内 | Safari `local()` 伪命中须 url() 直载；克隆即用、部署自包含。是 git 内唯一的大文件例外 |
 | **自定义字形来源与补录证据** | 经采用的单字截图、二值图、SVG、冻结配方、验证 JSON 与对照图 | `tools/dataset/font-sources/`、`docs/research/evidence/`、`docs/research/figures/`，随 git | 属于重建依据，不能只留临时缓存；如 [@398 U+2E85 来源](../tools/dataset/font-sources/0398-person-radical/)。完整字体备份和机器流水留 `var/unencoded/kangxi-unencoded/`，文档及 Git 提交另存回滚依据 |
 | **可再生缓存 / 工作状态** | 丢了能重算、或随进度自会重建 | 仓库本地 `var/`（整目录 gitignore） | OCR 缓存丢了重跑 prefetch；demo 缓存/日志随建随有 |
@@ -32,7 +33,7 @@ guji-ocr/
 ├── docs/                    # 文档（本规范在此）
 ├── guji-preview-grid/       # 前端应用；public/fonts 128M 随 git
 ├── paddleocr-baseline/      # OCR 服务；data/ocr 为服务私有存储（gitignore）
-├── kangxi-gold/             # 金标数据集；annotations/ 84 文件随 git
+├── kangxi-gold/             # 金标数据集；annotations/ 与 edit-history/ 随 git
 ├── tools/                   # 脚本，按链路分域
 │   ├── paths.py             # ★ 全部路径常量的代码事实源
 │   ├── crawl/               # 爬取：fetch_*、kangxi_store、kangxi_crawl_*、svg_cache、verify
