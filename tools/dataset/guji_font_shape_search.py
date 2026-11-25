@@ -3,6 +3,9 @@
 
 This reproduces the 2026-11-18 @373 audit's 64px distance-transform search.
 It does not identify characters or prove that a form is absent from Unicode.
+The search required before a replenishment (docs/font-replenishment-spec.md §3.1)
+runs guji_font_sweep.py instead: the patcher's ruler, which does not put solid
+symbols ahead of sparse targets.
 """
 import argparse
 import json

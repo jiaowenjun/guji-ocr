@@ -2,7 +2,7 @@
 
 当前正式补录共二十一项：大字标准码位 **U+2BD6E、U+2E85、U+2023F、U+23C9D、U+201DD**，以及仅用于 `guji-plane0.ttf` 的 **PUA U+E701 v4、U+E704 v1、U+E705 v1、U+E706 v1、U+E707 v3、U+E708 v1、U+E709 v1、U+E710 v1、U+E711 v1、U+E712 v1、U+E713 v1、U+E714 v1、U+E715 v1、U+E716 v1、U+E717 v1**，和首例标准码位小字 **U+313BC（guji-plane2，Ext-G/TIP）**。各项来源、编码结论、操作时间线与详报入口见[字体补录 Changelog](font-changelog.md)；其中 U+E706、U+E707 保存已编码字符 U+343A、U+4F3A 的项目字形异体，不是新的通用字符。2026-11-18 对 U+2BD6E、U+E701 的资料汇编属于只读核验，不计新增字体操作。
 
-制度自 2026-11-14 起执行（用户要求：**凡对字体的自定义优化、更新等操作，必须留痕记录**）。本登记簿是人读的汇总台账，与脚本自动追加的机器流水 `var/unencoded/kangxi-unencoded/font-patches.jsonl`（gitignore 内）互为备份——**双轨都要有**：脚本跑完有 jsonl，人做完（或复核完）来本页登记一行。自 2026-11-19 起，补录的强制清单、四层验收与完成定义以[字体补录规范](font-replenishment-spec.md)（v1）为准。
+制度自 2026-11-14 起执行（用户要求：**凡对字体的自定义优化、更新等操作，必须留痕记录**）。本登记簿是人读的汇总台账，与脚本自动追加的机器流水 `var/unencoded/kangxi-unencoded/font-patches.jsonl`（gitignore 内）互为备份——**双轨都要有**：脚本跑完有 jsonl，人做完（或复核完）来本页登记一行。自 2026-11-19 起，补录的强制清单、四层验收与完成定义以[字体补录规范](font-replenishment-spec.md)为准；v2（2026-11-25）起写入前须先按形状搜索 plane15 等字体的同形字（规范 §3.1）。
 
 全部正式补录、修改、撤销及临时试验见[字体补录 Changelog](font-changelog.md)。本页负责操作制度与当前哈希基线，changelog 负责历史状态和详细报告入口。
 
