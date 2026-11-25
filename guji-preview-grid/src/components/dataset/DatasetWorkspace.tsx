@@ -289,8 +289,6 @@ export function DatasetWorkspace({
               {entry && showRenderBlanks && !scanGrid.grid ? <ScanGridStatus state={scanGrid} label="空格对照" /> : null}
               {laidPages.length > 0 ? (
                 <StarHintedMatrix
-                  entry={entry}
-                  doc={irDoc}
                   pages={laidPages}
                   starHints={starHints}
                   onStarHint={onScanHint}

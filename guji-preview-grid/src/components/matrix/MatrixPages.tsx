@@ -11,19 +11,9 @@ import { getPageFrame } from "@/ir/page-frame";
 import type { IRLayoutConfig } from "@/ir/layout-config";
 import { getItemBounds } from "@/ir/layout-geometry";
 import { PagePaper, type PagePaperLayout } from "./PagePaper";
-import "./cell-mark.css";
+import "./cell-hint.css";
 
-/** 版框内的小格色块（如可疑额外内容）：与 blankCells 同坐标系、左上起算。
- *  色块本身不接收鼠标；note 作为悬停说明挂到它所在的大列上。 */
-export interface CellMark {
-  colStart: number;
-  colEnd: number;
-  rowStart: number;
-  rowEnd: number;
-  note?: string;
-}
-
-/** 版框内可点击的字格提示（如缺 *）：与 CellMark 同坐标系，盖在字格之上。
+/** 版框内可点击的字格提示（如缺 *）：与 blankCells 同坐标系、左上起算，盖在字格之上。
  *  左键、右键各自回调，key 供调用方找回对应的提示。 */
 export interface CellHint {
   key: string;
@@ -43,7 +33,6 @@ export function MatrixPages({
   rules = true,
   cells = false,
   blankCells,
-  marks,
   cellHints,
   onCellHint,
   onCellHintDismiss,
@@ -59,8 +48,6 @@ export function MatrixPages({
   cells?: boolean;
   /** 双向空格对照结果（含原图空而渲染有字的格子），显隐独立于格线。 */
   blankCells?: ReadonlyMap<L3Page, readonly { col: number; row: number; match: boolean }[]>;
-  /** 版框内的小格色块及其说明；只做提示，不参与布局。 */
-  marks?: ReadonlyMap<L3Page, readonly CellMark[]>;
   /** 可点击的字格提示：左键调用 onCellHint、右键调用 onCellHintDismiss，都不冒泡到大列。 */
   cellHints?: ReadonlyMap<L3Page, readonly CellHint[]>;
   onCellHint?: (key: string) => void;
@@ -90,7 +77,6 @@ export function MatrixPages({
             rules={rules}
             cells={cells}
             blankCells={blankCells?.get(pg)}
-            marks={marks?.get(pg)}
             cellHints={cellHints?.get(pg)}
             onCellHint={onCellHint}
             onCellHintDismiss={onCellHintDismiss}
@@ -112,7 +98,6 @@ function MatrixPageView({
   rules,
   cells,
   blankCells,
-  marks,
   cellHints,
   onCellHint,
   onCellHintDismiss,
@@ -127,7 +112,6 @@ function MatrixPageView({
   rules: boolean;
   cells: boolean;
   blankCells?: readonly { col: number; row: number; match: boolean }[];
-  marks?: readonly CellMark[];
   cellHints?: readonly CellHint[];
   onCellHint?: (key: string) => void;
   onCellHintDismiss?: (key: string) => void;
@@ -148,16 +132,6 @@ function MatrixPageView({
   const leftOverflowLabel = `向左溢出：超出版框的 ${hiddenCols} 个小列已隐藏，请校对分列`;
   const ch = highlight?.char;
   const activeLargeEl = ch?.kind === "large" ? ch.elId : null;
-  // 色块落在哪个大列，它的说明就挂到那一列的悬停提示上；色块自己不接收鼠标。
-  const bandNotes = marks?.length
-    ? page.bands.map((band, bi) => {
-      const left = page.colStarts[bi] + colOffset;
-      return [...new Set(marks
-        .filter((mark) => mark.colStart >= left && mark.colStart < left + band.cols)
-        .map((mark) => mark.note)
-        .filter(Boolean))].join("；");
-    })
-    : undefined;
 
   return (
     <div
@@ -181,10 +155,6 @@ function MatrixPageView({
           data-render-blank={`${col}:${row}`} data-blank-match={match ? "yes" : "no"}
           style={{ gridColumn: `${col + 1} / ${col + 2}`, gridRow: `${row + 1} / ${row + 2}` }} />
       ))}
-      {marks?.map(({ colStart, colEnd, rowStart, rowEnd }, i) => (
-        <span key={`mark-${i}`} aria-hidden="true" className="m-cell-mark" data-cell-mark={`${colStart}:${rowStart}`}
-          style={{ gridColumn: `${colStart + 1} / ${colEnd + 1}`, gridRow: `${rowStart + 1} / ${rowEnd + 1}` }} />
-      ))}
       <CellRules cols={cols} rows={rows} largeCols={largeCols} largeRows={largeRows} />
       <div
         className="m-content"
@@ -204,7 +174,6 @@ function MatrixPageView({
               colStart={page.colStarts[bi] + contentOffset}
               atLeftEdge={page.colStarts[bi] + colOffset === 0}
               warning={page.diagnostics.filter((d) => d.bandId === band.id).map((d) => d.message).join("；")}
-              note={bandNotes?.[bi]}
               circled={circled}
               active={highlight?.band?.page === page.no && highlight.band.index === bi}
               activeItem={activeItem}
@@ -275,7 +244,7 @@ function MatrixPageView({
 
 /** 每列仅接收自己的高亮；memo 跳过 map 中高亮未变的列。 */
 const MatrixBand = memo(function MatrixBand({
-  band, config, pageNo, bandIndex, colStart, atLeftEdge, warning, note,
+  band, config, pageNo, bandIndex, colStart, atLeftEdge, warning,
   circled, active, activeItem, activeCell, onBandClick, onCharDoubleClick,
 }: {
   band: L3Band;
@@ -285,8 +254,6 @@ const MatrixBand = memo(function MatrixBand({
   colStart: number;
   atLeftEdge: boolean;
   warning: string;
-  /** 落在本列的小格色块的说明（如可疑额外内容），接在版式警示之后作为悬停提示 */
-  note?: string;
   circled: Set<string>;
   active: boolean;
   activeItem: L3Item | null;
@@ -307,7 +274,7 @@ const MatrixBand = memo(function MatrixBand({
   return (
     <div
       className={`m-band${active ? " m-band-active" : ""}${activeItem ? " m-band-cursor" : ""}${atLeftEdge ? " m-band-last" : ""}`}
-      title={[warning, note].filter(Boolean).join("；") || undefined}
+      title={warning || undefined}
       onClick={onBandClick ? () => onBandClick(pageNo, bandIndex) : undefined}
       style={{ gridColumn: `${colStart + 1} / span ${band.cols}`, gridRow: "1 / -1" }}
     >

@@ -1,11 +1,11 @@
 // 渲染图 + 缺 * 提示。坐标换算在 star-cell-hints.ts；点击沿用原图侧、编辑器侧的两个回调，三处行为一致。
 // 只改编辑缓冲，不自动保存。
 import { useCallback, useMemo, type ComponentProps } from "react";
-import { OcrHintedMatrix } from "./OcrHintedMatrix";
+import { MatrixPages } from "@/components/matrix/MatrixPages";
 import { cellKey, type MissingStarHint } from "./missing-stars";
 import { starCellHints } from "./star-cell-hints";
 
-type Props = Omit<ComponentProps<typeof OcrHintedMatrix>, "cellHints" | "onCellHint" | "onCellHintDismiss"> & {
+type Props = Omit<ComponentProps<typeof MatrixPages>, "cellHints" | "onCellHint" | "onCellHintDismiss"> & {
   /** 当前页的缺 * 提示（已滤掉右键删除的） */
   starHints: readonly MissingStarHint[];
   /** 左键：补上 */
@@ -20,7 +20,7 @@ export function StarHintedMatrix({ pages, starHints, onStarHint, onStarDismiss, 
   const byKey = useMemo(() => new Map(starHints.map((hint) => [cellKey(hint.scan), hint])), [starHints]);
   const hintAt = useCallback((key: string) => byKey.get(key), [byKey]);
   return (
-    <OcrHintedMatrix
+    <MatrixPages
       {...rest}
       pages={pages}
       cellHints={page && cellHints.length ? new Map([[page, cellHints]]) : undefined}

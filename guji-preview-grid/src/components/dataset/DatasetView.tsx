@@ -26,7 +26,6 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { formatDocument } from "@/components/dataset/format-document";
 import { HeadwordStrip } from "@/components/dataset/HeadwordStrip";
-import { OcrExtraHintToggle } from "@/components/dataset/OcrExtraHintToggle";
 import { resolvePageContinuation } from "@/components/dataset/headwords";
 import { DatasetWorkspace } from "./DatasetWorkspace";
 import { useToolbarSlot } from "@/hooks/use-toolbar-slot";
@@ -454,8 +453,6 @@ export function DatasetView({
           onClick={() => setBlanksOnly((v) => !v)} title="两栏只高亮空格，隐藏字格线；再次点击恢复字格设置">
           仅显示空格
         </Button>
-
-        <OcrExtraHintToggle />
 
         {/* 字头段并入工具栏（原为工具栏下方独立窄条）：多页字头时随 flex-wrap 换行 */}
         <Separator orientation="vertical" className="h-5" />

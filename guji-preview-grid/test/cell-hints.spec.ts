@@ -42,11 +42,11 @@ describe("渲染图的可点击字格提示（MatrixPages 的 cellHints）", () 
     expect([a.dataset.cellHintKey, b.dataset.cellHintKey]).toEqual(["0:1:5", "0:0:3"]);
     expect([a.title, b.title]).toEqual([hints[0].title, hints[1].title]);
     expect([a.getAttribute("aria-label"), b.getAttribute("aria-label")]).toEqual([hints[0].title, hints[1].title]);
-    // 压在正文之上；不碰空格对照与色块
+    // 压在正文之上；不碰空格对照
     const lines = container.querySelector(".m-lines")!;
     expect(lines.querySelector(".m-content")!.nextElementSibling).toBe(a);
     expect(lines.lastElementChild).toBe(b);
-    expect(container.querySelectorAll("[data-render-blank], .m-cell-mark")).toHaveLength(0);
+    expect(container.querySelectorAll("[data-render-blank]")).toHaveLength(0);
   });
 
   it("没有提示时没有按钮", async () => {

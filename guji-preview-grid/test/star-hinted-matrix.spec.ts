@@ -9,9 +9,6 @@ import { parseKangxiDocument } from "../src/datasets/kangxi";
 import { layout3 } from "../src/ir/layout3";
 import { gridFor } from "./helpers/scan-grid-fixture";
 
-// 多余提示的开关与 OCR 取数与这里无关
-vi.mock("../src/hooks/use-ocr-extra-hint", () => ({ useOcrExtraHint: () => false }));
-
 // 原图（reference）在右小列第 6 格有一个分隔圈；转写把它漏了
 const reference = "@1\n\n#甲\n乙乙乙*又乙乙乙\n";
 const edited = reference.replace("*", "");
