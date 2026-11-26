@@ -1,0 +1,93 @@
+{
+  "checked_at": "2026-11-26T12:18:34+08:00",
+  "app": "guji-preview-grid dev (vite, localhost:5173), page @732 (picker text: 第 421/439 页 · @732)",
+  "cache_stamp_first": "The plane0 stamp in index.css was appended with -e719-1 programmatically (the old stamp read from the stylesheet, asserted to end in -e718-1) BEFORE the formal insert; only the two plane0 lines were touched (another operation has the large-font lines in flight in the same file). The browser check ran after the insert.",
+  "tab_policy": "No controlled or user tabs existed beforehand. Verification ran read-only in a newly opened agent-controlled tab, closed afterwards; tab lists before and after were compared and both were empty. Nothing was typed into the editor (autosave is live): the edit-history file of the page kept its mtime (11:32:26, before the visit).",
+  "cell": {
+    "selector": ".m-cell containing U+E719",
+    "count": 1,
+    "font_size_px": 16.902,
+    "cell_rect": [
+      547.7,
+      582.9,
+      21.1,
+      22.1
+    ],
+    "css_font_stack_head": "GujiPlane0",
+    "total_cells_on_page": 335,
+    "context": "同 西 ␠ 亦 作 <U+E719> 唐 韻 籀 文",
+    "station_substitution_in_page": 0,
+    "editor": {
+      "line": "*亦作<U+E719>。//：<U+E719>字原从文，不从女。",
+      "occurrences": 2,
+      "first_char_rect": [
+        801.5,
+        1014.5,
+        15,
+        17.5
+      ],
+      "css_font_stack": "ui-monospace, …, GujiPlane0, GujiPlane2, GujiPlaneF, …",
+      "note": "the line sits below the viewport at the default scroll position; its rendering is covered by the canvas probe with the same family"
+    },
+    "size_note": "The page lays out its cells at about 17 px in a 1280x720 viewport. The canvas probe is the rendering check; legibility at normal sizes is covered by figures/e719/small-text-context.png (16-48 px)."
+  },
+  "canvas_probe": {
+    "method": "page canvas, 100px font, single family (no fallback); ink = alpha>40 pixels in 128x128",
+    "E719_GujiPlane0": {
+      "ink": 2012,
+      "bbox": [
+        16,
+        26,
+        103,
+        121
+      ],
+      "verdict": "real glyph via GujiPlane0"
+    },
+    "E71A_unmapped_control_GujiPlane0": {
+      "ink": 0,
+      "verdict": "blank; GujiPlane0 has no glyph there"
+    },
+    "E719_GujiPlane2_alone": {
+      "ink": 1660,
+      "bbox": [
+        19,
+        36,
+        100,
+        115
+      ],
+      "verdict": "the missing-glyph box: identical to E71A drawn with GujiPlane2 alone"
+    },
+    "E71A_unmapped_control_GujiPlane2_alone": {
+      "ink": 1660,
+      "bbox": [
+        19,
+        36,
+        100,
+        115
+      ]
+    },
+    "donor_9594_閔_GujiPlane0": {
+      "ink": 2534
+    },
+    "E718_GujiPlane0_previous_insert": {
+      "ink": 2920,
+      "verdict": "unchanged"
+    },
+    "fonts_status": [
+      "GujiLarge:loaded",
+      "GujiPlane0:loaded",
+      "GujiPlane2:loaded",
+      "GujiPlaneF:unloaded"
+    ],
+    "probe_vs_production": "the probe image against the production glyph rendered from guji-plane0.ttf with PIL at the same size and baseline origin: identical ink box (16,26)-(103,121), normalised chamfer 0.073 (ink 2012 against 1717, rasteriser difference)",
+    "conclusion": "U+E719 renders the production outline through GujiPlane0, in the matrix cell and in the editor, while the unmapped E71A draws nothing."
+  },
+  "screenshot": "evidence/e719/browser-cell.png (70x70 clip around the cell) and evidence/e719/browser-context.png (260x240 clip: the cell under 作, next to 補同西)",
+  "edit_history": {
+    "path": "kangxi-gold/edit-history/0732.jsonl",
+    "mtime": "2026-11-26T11:32:26",
+    "size": 6098,
+    "sha256_16": "0e14b28a600da4f2",
+    "changed_by_this_visit": false
+  }
+}

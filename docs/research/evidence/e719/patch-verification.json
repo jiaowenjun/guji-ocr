@@ -1,0 +1,138 @@
+{
+  "checked_at": "2026-11-26T12:14:04+08:00",
+  "operation": {
+    "version": 1,
+    "at": "2026-11-26T12:10:04+08:00",
+    "operation": "insert",
+    "results": [
+      {
+        "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+        "scheme": "compose",
+        "source": "tools/dataset/font-sources/e719-songti-v1.json",
+        "sha256_before": "c08bcbbbca42ce0c394249b58ed661e6e901107d70d3131717209e8535c3b4bd",
+        "sha256_after": "8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607",
+        "bytes_before": 17259212,
+        "bytes_after": 17259524,
+        "chamfer": 4.723,
+        "chamfer_gate": 5.5,
+        "cmap_before": 30722,
+        "cmap_after": 30723,
+        "other_glyphs_and_metrics_unchanged": true,
+        "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.c08bcbbbca42ce0c394249b58ed661e6e901107d70d3131717209e8535c3b4bd.ttf"
+      }
+    ],
+    "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-1"
+  },
+  "final_font": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607",
+    "bytes": 17259524,
+    "cmap": 30723,
+    "glyph_order": 30819,
+    "contains_E719": true,
+    "unmapped_count": 96,
+    "format14": false,
+    "gsub_features": [
+      "vert"
+    ]
+  },
+  "final_glyph": {
+    "name": "uniE719",
+    "contours": 2,
+    "points": 101,
+    "bbox": [
+      65,
+      -125,
+      961,
+      848
+    ],
+    "hmtx": [
+      1024,
+      65
+    ],
+    "vmtx": [
+      1024,
+      22
+    ],
+    "compiled_sha256": "7500a30793289c98abe0e97f3484e4725b72f6fba95c51bbe1d5e5511367aaea"
+  },
+  "preserved_glyphs": 30818,
+  "all_previous_glyphs_and_metrics_unchanged": true,
+  "other_fonts": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "contains_E719": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "contains_E719": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "0bd322b87ef22b88e41911310e30bdc1f6f0b36426a98e38decdf25694c85250",
+      "bytes": 46628220,
+      "cmap": 49413,
+      "glyph_order": 49416,
+      "contains_E719": false,
+      "unmapped_count": 3,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ],
+      "unchanged_since_baseline": true
+    }
+  ],
+  "complete_donor_contours": true,
+  "component_distance_units": 61.64,
+  "cavity_clearance_units": 52.06,
+  "component_boxes": {
+    "enclosure_⿱⺊冂": [
+      65.45,
+      -125.37,
+      958.55,
+      848.0
+    ],
+    "wen_文": [
+      188.3,
+      6.42,
+      759.01,
+      391.42
+    ]
+  },
+  "scales": {
+    "common": [
+      0.9872,
+      0.9872
+    ],
+    "wen_shift_native_units": [
+      -9.56,
+      12.5
+    ]
+  },
+  "structure": "Enclosure composition at native sizes: the ⿱⺊冂 outline of 𠧜 with the 文 of 閔 centred in its cavity, at least 16 units from the enclosure everywhere and from every cavity wall.",
+  "rebuild_matches_production": true,
+  "corruption_rejected": [
+    "donor-hash-9594",
+    "donor-hash-209DC",
+    "frozen-outline"
+  ],
+  "registry_shared_hashes_match": true,
+  "rollback": {
+    "git_head": "c6e4b9f7414806619d48ffbca0f131f305498f60",
+    "font_git_blob": "01db27065000f3df260be1a65dd9b2458884eba3"
+  }
+}

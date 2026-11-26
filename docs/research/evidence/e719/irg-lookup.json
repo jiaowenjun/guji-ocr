@@ -1,0 +1,36 @@
+{
+  "retrieved": "2026-11-26T12:00:25+08:00",
+  "database": "IRG WS2024",
+  "url_pattern": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=<URL-encoded IDS substring>",
+  "method": "IDS Substring search form of the WS2024 app (parameter ids); responses fetched with curl and stripped of markup",
+  "queries": {
+    "⿵⿱⺊冂文": {
+      "result": "Record Not Found",
+      "page_version": null,
+      "response_bytes": 3961,
+      "response_sha256": "2d01c02bec0c281aa3c561eff2bda7ce0399468a97da4dfd9cffe840075db10d"
+    },
+    "⺊冂文": {
+      "result": "Record Not Found",
+      "page_version": null,
+      "response_bytes": 3955,
+      "response_sha256": "243653b2729d8425823760cfc420630f2f2c935e6b908a9f80b53f29db9c64a3"
+    },
+    "⿵⿱⺊冂": {
+      "result": "Record Not Found",
+      "page_version": null,
+      "response_bytes": 3958,
+      "response_sha256": "e6c90820c6436fe18c9b0adb48b2620e46749862329d49ba6c1969124a307c2e"
+    }
+  },
+  "control": {
+    "query": "⿱丷丁",
+    "expected": "serial 00035, GZHSJ-0056 (E716 candidate)",
+    "result": "serial 00035",
+    "page_version": "WS2024v5.0",
+    "response_bytes": 35100,
+    "response_sha256": "47636a4bbc893d08c731089398aa2df2ddf559036a01a7686120dde3aa7c39a7"
+  },
+  "conclusion": "No WS2024 candidate carries ⿵⿱⺊冂文 or the substring ⺊冂文 in its IDS. The target has no IRG candidate on record; it stays an unconfirmed project form.",
+  "limitation": "Substring search on the current WS2024 database only; it says nothing about earlier working sets, other expert groups' internal lists, or future submissions."
+}

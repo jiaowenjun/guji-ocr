@@ -1,0 +1,1634 @@
+{
+  "captured_at": "2026-11-26T12:06:24+08:00",
+  "page": 732,
+  "headword": "𠧜",
+  "headword_codepoint": "U+209DC",
+  "context": "#𠧜\n【字彙補】同西。\n*亦作？。//：？字原从文，不从女。\n",
+  "target_ids": "⿵⿱⺊冂文",
+  "unicode_status": "independent-codepoint-not-confirmed",
+  "transcription": {
+    "station_and_ctext": "𠧜 U+209DC (⿵⿱⺊冂女) — 「【字彙補】同西。亦作𠧜。𠧜字原从文，不从女。」: the encoded neighbour stands in for the form",
+    "user_decision": "站方将？用𠧜字代替是错误做法，不采纳站方（2026-11-26）。The form is ⿵⿱⺊冂文: the enclosure of 𠧜 with 文, not 女, inside.",
+    "draft": "？ — one placeholder in the printed text after 亦作, one in the // comment that quotes the remark",
+    "woodblock": "One glyph under 亦作 at the end of the entry: rows 1313-1361, x 439-468 (30x49 px on the raw page), one small column wide and a small character tall; its frame is tall and narrow and the 文 inside it nearly square",
+    "raw_page": {
+      "path": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0732.jpg",
+      "sha256": "25de552f0d1a76ebf023d41a7f677e26d0437d1d37baffa6928b1babd6be1773",
+      "cells_xyxy": {
+        "target": [
+          439,
+          1313,
+          469,
+          1362
+        ],
+        "亦作_above": [
+          432,
+          1240,
+          474,
+          1303
+        ],
+        "同西_the_column_to_the_right": [
+          497,
+          1318,
+          521,
+          1359
+        ]
+      },
+      "template_match": {
+        "scale": 0.5,
+        "row_col": [
+          1313,
+          439
+        ],
+        "ncc": 0.946,
+        "far_second": {
+          "ncc": 0.694,
+          "row_col": [
+            849,
+            557
+          ]
+        },
+        "scale_range_tried": [
+          0.36,
+          0.66
+        ]
+      }
+    },
+    "ctext": {
+      "url": "https://ctext.org/dictionary.pl?if=gb&char=%F0%A0%A7%9C",
+      "retrieved": "2026-11-26",
+      "response_sha256": "45e136c669e87782399a63ca4c4682b18a69caf81bfd2f3805f350483ab1b6ac",
+      "text": "《康熙字典·卜部·五》𠧜：《字彙補》同西。亦作𠧜。",
+      "kaozheng_note": "none on the page (no 謹按, no 考證)"
+    }
+  },
+  "distinction": "No encoded character has IDS ⿵⿱⺊冂文 in the local CHISE snapshot (Basic + Ext-B), none has both 文 and 冂 in any arrangement, and none of the 10 encoded characters with the ⿱⺊冂 enclosure holds a 文. The only ⿵-enclosure over 文 is 閔 ⿵門文, with the 門 frame.",
+  "near_neighbours": [
+    {
+      "char": "𠧜",
+      "cp": "U+209DC",
+      "ids": "⿵⿱⺊冂女",
+      "why_not_target": "女 inside; what the station and ctext print",
+      "patcher_metric_score": 4.271
+    },
+    {
+      "char": "卣",
+      "cp": "U+5363",
+      "ids": "⿱⺊囙",
+      "why_not_target": "the font draws ⺊ over a 冂-shaped frame with 乂 inside; no 亠",
+      "patcher_metric_score": 5.228
+    },
+    {
+      "char": "閔",
+      "cp": "U+9594",
+      "ids": "⿵門文",
+      "why_not_target": "門 frame",
+      "patcher_metric_score": 6.959
+    }
+  ],
+  "site_record": [
+    {
+      "codepoint": "U+209DC",
+      "unicode": "U+209DC",
+      "sword": "𠧜",
+      "radical": "卜",
+      "total_strokes": 7,
+      "pua_other": [],
+      "tongwen_edition": {
+        "page": 158,
+        "nth_char": 9
+      },
+      "wuying_edition": {
+        "page": 732,
+        "nth_char": 5
+      },
+      "text_paragraphs": [
+        "【字彙補】同西。亦作𠧜。𠧜字原从文，不从女。"
+      ],
+      "substitution": "The paragraph prints the encoded neighbour 𠧜 U+209DC (⿵⿱⺊冂女) where the woodblock has ⿵⿱⺊冂文, then says that the character takes 文, not 女."
+    }
+  ],
+  "source": {
+    "screenshot": "tools/dataset/font-sources/e719-scan-original.png",
+    "screenshot_sha256": "c7de592ca5aeeef6bb99ca8598123ae6170346a85d86dbcc07432744555ba0c4",
+    "screenshot_note": "User-provided site-zoom crop of the woodblock, 96x124 px, ink box 60x98.",
+    "mask": "tools/dataset/font-sources/e719-scan-mask.png",
+    "mask_sha256": "6ec106cac48b10e18d02736259f58d45f22342590b9264bcbbf4b260a72b2124",
+    "mask_method": "grayscale < 128, discard connected ink components smaller than 8 pixels (one 3-pixel speck dropped)"
+  },
+  "fonts_before": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "c08bcbbbca42ce0c394249b58ed661e6e901107d70d3131717209e8535c3b4bd",
+      "bytes": 17259212,
+      "cmap": 30722,
+      "glyph_order": 30818,
+      "contains_E719": false,
+      "unmapped_count": 96,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "contains_E719": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "contains_E719": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "0bd322b87ef22b88e41911310e30bdc1f6f0b36426a98e38decdf25694c85250",
+      "bytes": 46628220,
+      "cmap": 49413,
+      "glyph_order": 49416,
+      "contains_E719": false,
+      "unmapped_count": 3,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    }
+  ],
+  "ids_search": {
+    "queries": [
+      "⿵⿱⺊冂文",
+      "⺊冂文",
+      "文 and 冂"
+    ],
+    "sources": [
+      "var/font-audit/0373/babelstone-ids.txt",
+      "var/font-audit/0367/cjkvi-ids.txt"
+    ],
+    "target_matches": [],
+    "enclosure_family": [
+      "U+209D6 ⿻⿱⺊冂人",
+      "U+209DC ⿵⿱⺊冂女",
+      "U+209F0 ⿵⿱⺊冂⿱二口",
+      "U+209FC ⿵⿱⺊冂⿱又瓜",
+      "U+20A07 ⿱⿵⿱⺊冂叒木",
+      "U+20A0C ⿱⿵⿱⺊冂条⿰票票",
+      "U+24A61 ⿰王⿵⿱⺊冂⿱一谷",
+      "U+25E5F ⿵⿱⺊冂⿱又米",
+      "U+26F23 ⿳艹⿵⿱⺊冂必大",
+      "U+2BBF1 ⿱⿵⿱⺊冂米大"
+    ],
+    "ids_with_文_and_冂": [],
+    "donors_and_near_neighbours": {
+      "U+5363": [
+        "⿱⺊囙"
+      ],
+      "U+5364": [
+        "⿱⺊龱"
+      ],
+      "U+5973": [
+        "女"
+      ],
+      "U+6587": [
+        "⿱亠乂"
+      ],
+      "U+897F": [
+        "⿱一𠁤"
+      ],
+      "U+9594": [
+        "⿵門文"
+      ],
+      "U+209D6": [
+        "⿻⿱⺊冂人"
+      ],
+      "U+209DC": [
+        "⿱⺊⿵冂女",
+        "⿵⿱⺊冂女"
+      ],
+      "U+209F0": [
+        "⿱⺊⿵冂⿱二口",
+        "⿵⿱⺊冂⿱二口"
+      ],
+      "U+20B26": [
+        "⿱㇒𠕀",
+        "⿵⿱丿冂又"
+      ]
+    }
+  },
+  "shape_search": {
+    "spec": "docs/font-replenishment-spec.md §3.1 (v2)",
+    "tool": "tools/dataset/guji_font_sweep.py",
+    "ruler": "guji_pua_patch.norm_ink + chamfer, every mapped code point from U+2E80 up",
+    "planef_reviewed": "checkpoint A: top 5 of each of three queries and the top 20 for the enclosure donor; checkpoint B: top 40 with the first rough composition",
+    "plane0_plane2_reviewed": "checkpoint B: top 20 each",
+    "limitation": "Ranking plus review of the listed candidates; not proof that no same-form glyph exists anywhere, and unmapped glyphs, GSUB and format-14 alternates are not swept.",
+    "checkpoint_A": {
+      "file": "docs/research/evidence/e719/shape-sweep-A.json",
+      "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+      "generated_at": "2026-11-26T11:38:56+08:00",
+      "queries": [
+        {
+          "name": "e719-scan-original",
+          "ink_box": [
+            60,
+            98
+          ]
+        },
+        {
+          "name": "donor-U+209DC",
+          "ink_box": [
+            194,
+            211
+          ]
+        },
+        {
+          "name": "donor-U+9594",
+          "ink_box": [
+            187,
+            205
+          ]
+        }
+      ],
+      "fonts": [
+        {
+          "font": "guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "blank": 5
+        }
+      ],
+      "review_sheets": 6,
+      "candidates": [
+        {
+          "font": "guji-planef.ttf",
+          "query": "e719-scan-original",
+          "cp": "U+F0F90",
+          "score": 1.698,
+          "ids_or_reading": "古文字形（粗线，人形上立一竖）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "e719-scan-original",
+          "cp": "U+F3D50",
+          "score": 1.8491,
+          "ids_or_reading": "篆体（冂形框内存交叉笔）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "e719-scan-original",
+          "cp": "U+F586B",
+          "score": 1.8714,
+          "ids_or_reading": "篆体",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "e719-scan-original",
+          "cp": "U+F3301",
+          "score": 1.9028,
+          "ids_or_reading": "篆体",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "e719-scan-original",
+          "cp": "U+F2FA0",
+          "score": 1.9152,
+          "ids_or_reading": "古文字形（粗线）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F15B6",
+          "score": 2.0386,
+          "ids_or_reading": "同一个框，框内是夂一类（目测；放大核对：没有文的横画）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F95B5",
+          "score": 2.2334,
+          "ids_or_reading": "同一个框，框内是壬一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F0A79",
+          "score": 2.3118,
+          "ids_or_reading": "同一个框，框内是人／力一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F925E",
+          "score": 2.3575,
+          "ids_or_reading": "同一个框，框内是兩一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F0D7E",
+          "score": 2.3761,
+          "ids_or_reading": "同一个框，框内是亶一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+9594",
+          "cp": "U+F8B59",
+          "score": 0.7995,
+          "ids_or_reading": "門字框内存攵（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+9594",
+          "cp": "U+F0313",
+          "score": 0.816,
+          "ids_or_reading": "門字框内存尤一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+9594",
+          "cp": "U+F1B12",
+          "score": 0.9523,
+          "ids_or_reading": "門字框内存夂一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+9594",
+          "cp": "U+FCE18",
+          "score": 0.9957,
+          "ids_or_reading": "門字框内存多一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+9594",
+          "cp": "U+F044B",
+          "score": 1.0056,
+          "ids_or_reading": "門字框内存圭一类（目测）",
+          "same_form": false,
+          "class": null
+        }
+      ],
+      "reviewed": "every listed candidate looked at on its review sheet (long side 380 px) and described part by part",
+      "result": "未发现同形字"
+    },
+    "checkpoint_A_enclosure_donor_deepened": {
+      "file": "docs/research/evidence/e719/shape-sweep-A-donor20.json",
+      "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+      "generated_at": "2026-11-26T11:42:11+08:00",
+      "queries": [
+        {
+          "name": "donor-U+209DC",
+          "ink_box": [
+            194,
+            211
+          ]
+        }
+      ],
+      "fonts": [
+        {
+          "font": "guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "blank": 5
+        }
+      ],
+      "review_sheets": 5,
+      "candidates": [
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F15B6",
+          "score": 2.0386,
+          "ids_or_reading": "同一个框，框内是夂一类（目测；放大核对：没有文的横画）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F95B5",
+          "score": 2.2334,
+          "ids_or_reading": "同一个框，框内是壬一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F0A79",
+          "score": 2.3118,
+          "ids_or_reading": "同一个框，框内是人／力一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F925E",
+          "score": 2.3575,
+          "ids_or_reading": "同一个框，框内是兩一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F0D7E",
+          "score": 2.3761,
+          "ids_or_reading": "同一个框，框内是亶一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F1D11",
+          "score": 2.4388,
+          "ids_or_reading": "粗线符号（㒳一类）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F9906",
+          "score": 2.4481,
+          "ids_or_reading": "同一个框，框内是庫一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F1B7F",
+          "score": 2.4806,
+          "ids_or_reading": "上横之上升出两竖，框内是攵一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F0D77",
+          "score": 2.5118,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F858E",
+          "score": 2.513,
+          "ids_or_reading": "⿰氵⋯（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+FCA5D",
+          "score": 2.5152,
+          "ids_or_reading": "囗字框内存羽一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F8A55",
+          "score": 2.5256,
+          "ids_or_reading": "同一个框（底边封口），框内是乂（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F1209",
+          "score": 2.5841,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F5ADF",
+          "score": 2.5896,
+          "ids_or_reading": "同一个框，框内是人＋口（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F59E6",
+          "score": 2.6032,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F661E",
+          "score": 2.6315,
+          "ids_or_reading": "⿰西夸一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F2075",
+          "score": 2.6395,
+          "ids_or_reading": "⿸疒⋯（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F8394",
+          "score": 2.6417,
+          "ids_or_reading": "⿸疒冒一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+F184A",
+          "score": 2.655,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+209DC",
+          "cp": "U+FC8F5",
+          "score": 2.6749,
+          "ids_or_reading": "同一个框，框内是員一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        }
+      ],
+      "reviewed": "every listed candidate looked at on its review sheet (long side 380 px) and described part by part",
+      "result": "未发现同形字"
+    },
+    "checkpoint_B": {
+      "file": "docs/research/evidence/e719/shape-sweep-B.json",
+      "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+      "generated_at": "2026-11-26T11:51:18+08:00",
+      "queries": [
+        {
+          "name": "rough-query",
+          "ink_box": [
+            192,
+            209
+          ]
+        }
+      ],
+      "fonts": [
+        {
+          "font": "guji-plane0.ttf",
+          "sha256": "c08bcbbbca42ce0c394249b58ed661e6e901107d70d3131717209e8535c3b4bd",
+          "swept": 29011,
+          "blank": 1
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+          "swept": 61120,
+          "blank": 0
+        },
+        {
+          "font": "guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "blank": 5
+        }
+      ],
+      "review_sheets": 15,
+      "candidates": [
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+2EE7",
+          "score": 1.8206,
+          "ids_or_reading": "同一个框（底边封口），框内是乂（目测；IDS 快照未收）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+5364",
+          "score": 1.8206,
+          "ids_or_reading": "⿱⺊龱",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+5363",
+          "score": 1.8499,
+          "ids_or_reading": "⿱⺊囙",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+5365",
+          "score": 2.1694,
+          "ids_or_reading": "⿱⺊{31}／⿱⺊⿴囗⿻⿱丿丿丶",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+2FC4",
+          "score": 2.3257,
+          "ids_or_reading": "同一个框（底边封口），框内是乂（目测；IDS 快照未收）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+9E75",
+          "score": 2.3257,
+          "ids_or_reading": "⿱⺊𱕻／⿱⺊⿴囗𠂭",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+353D",
+          "score": 2.3959,
+          "ids_or_reading": "⿱⺊回",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+5C1A",
+          "score": 2.6073,
+          "ids_or_reading": "⿱⺌冋",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+6F8D",
+          "score": 2.6449,
+          "ids_or_reading": "⿰氵尌",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+9176",
+          "score": 2.6824,
+          "ids_or_reading": "⿰酉每",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+8122",
+          "score": 2.6857,
+          "ids_or_reading": "⿰月每／⿰月每[GK]",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+6666",
+          "score": 2.6985,
+          "ids_or_reading": "⿰日每／⿰日每[GTKV]",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+5368",
+          "score": 2.7011,
+          "ids_or_reading": "⿱⺊咼",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+75B4",
+          "score": 2.7175,
+          "ids_or_reading": "⿸疒可",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+9594",
+          "score": 2.7714,
+          "ids_or_reading": "⿵門文",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+958E",
+          "score": 2.815,
+          "ids_or_reading": "⿵門厷",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4535",
+          "score": 2.8331,
+          "ids_or_reading": "⿱艹閑",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+9CA5",
+          "score": 2.841,
+          "ids_or_reading": "⿰鱼时",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4B66",
+          "score": 2.8436,
+          "ids_or_reading": "⿰飠薄",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4991",
+          "score": 2.8465,
+          "ids_or_reading": "⿵門夬",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+209DC",
+          "score": 0.6681,
+          "ids_or_reading": "⿱⺊⿵冂女／⿵⿱⺊冂女",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+209F0",
+          "score": 1.57,
+          "ids_or_reading": "⿱⺊⿵冂⿱二口／⿵⿱⺊冂⿱二口",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+25E5F",
+          "score": 1.8455,
+          "ids_or_reading": "⿱⺊⿵冂⿱又米／⿵⿱⺊冂⿱又米",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+209E7",
+          "score": 1.8977,
+          "ids_or_reading": "⿱⺊⿴囗夊／⿱⺊⿴囗夂",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+209FC",
+          "score": 1.9376,
+          "ids_or_reading": "⿱⺊⿵冂⿱又瓜／⿵⿱⺊冂⿱又瓜",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+209FF",
+          "score": 1.9689,
+          "ids_or_reading": "⿱⺊⿵{113}失／⿱⺊⿵𦉪失",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+209F2",
+          "score": 1.9986,
+          "ids_or_reading": "⿱⺊⿵冂𢆉",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+209EA",
+          "score": 2.0019,
+          "ids_or_reading": "⿱⺊⿴囗仌",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+209F8",
+          "score": 2.1673,
+          "ids_or_reading": "⿱⺊㘠",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+25748",
+          "score": 2.4915,
+          "ids_or_reading": "⿱⿴𦥑囟禸",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2054D",
+          "score": 2.5235,
+          "ids_or_reading": "⿱丶⿵冂⿻儿一／⿱丶⿵冂𢌬",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+209DA",
+          "score": 2.5555,
+          "ids_or_reading": "⿱⺊囚",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2BD20",
+          "score": 2.5719,
+          "ids_or_reading": "⿱宀豳",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+20B26",
+          "score": 2.6059,
+          "ids_or_reading": "⿱㇒𠕀／⿵⿱丿冂又",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+26B97",
+          "score": 2.6164,
+          "ids_or_reading": "⿱艹囡",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+209F1",
+          "score": 2.6455,
+          "ids_or_reading": "⿺𠃊卥／⿺𠃊𠧧[U]",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2056B",
+          "score": 2.6843,
+          "ids_or_reading": "⿵𰃦惢／⿵⿱丿冂惢",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+27062",
+          "score": 2.6844,
+          "ids_or_reading": "⿱艹𭧘",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+20ABB",
+          "score": 2.7163,
+          "ids_or_reading": "⿰𠂬尃",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+28197",
+          "score": 2.7379,
+          "ids_or_reading": "⿰𧾷粵",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F15B6",
+          "score": 2.0105,
+          "ids_or_reading": "同一个框，框内是夂一类（目测；放大核对：没有文的横画）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F95B5",
+          "score": 2.0411,
+          "ids_or_reading": "同一个框，框内是壬一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F8A55",
+          "score": 2.3195,
+          "ids_or_reading": "同一个框（底边封口），框内是乂（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5B51",
+          "score": 2.4384,
+          "ids_or_reading": "同一个框，框内是攵一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F0D7E",
+          "score": 2.4525,
+          "ids_or_reading": "同一个框，框内是亶一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F0A79",
+          "score": 2.4683,
+          "ids_or_reading": "同一个框，框内是人／力一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5E56",
+          "score": 2.5482,
+          "ids_or_reading": "同一个框，升出的竖落在框内，框内是乂（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F925E",
+          "score": 2.5543,
+          "ids_or_reading": "同一个框，框内是兩一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F058E",
+          "score": 2.6059,
+          "ids_or_reading": "⿸疒⋯（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1D11",
+          "score": 2.6215,
+          "ids_or_reading": "粗线符号（㒳一类）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F858E",
+          "score": 2.6468,
+          "ids_or_reading": "⿰氵⋯（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5ADF",
+          "score": 2.6988,
+          "ids_or_reading": "同一个框，框内是人＋口（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+FCA5D",
+          "score": 2.7093,
+          "ids_or_reading": "囗字框内存羽一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F15A2",
+          "score": 2.7313,
+          "ids_or_reading": "匚形框内存乂一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F9906",
+          "score": 2.7543,
+          "ids_or_reading": "同一个框，框内是庫一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F6A49",
+          "score": 2.8141,
+          "ids_or_reading": "同一个框（上横之上升出两竖），框内是口（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+FC8F5",
+          "score": 2.8152,
+          "ids_or_reading": "同一个框，框内是員一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1209",
+          "score": 2.8179,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F0D21",
+          "score": 2.8259,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F8A07",
+          "score": 2.8366,
+          "ids_or_reading": "⿸疒禾禾一类（目测）",
+          "same_form": false,
+          "class": null
+        }
+      ],
+      "reviewed": "every listed candidate looked at on its review sheet (long side 380 px) and described part by part",
+      "result": "未发现同形字"
+    },
+    "checkpoint_B_planef_deepened": {
+      "file": "docs/research/evidence/e719/shape-sweep-B-planef40.json",
+      "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+      "generated_at": "2026-11-26T11:52:49+08:00",
+      "queries": [
+        {
+          "name": "rough-query",
+          "ink_box": [
+            192,
+            209
+          ]
+        }
+      ],
+      "fonts": [
+        {
+          "font": "guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "blank": 5
+        }
+      ],
+      "review_sheets": 10,
+      "candidates": [
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F15B6",
+          "score": 2.0105,
+          "ids_or_reading": "同一个框，框内是夂一类（目测；放大核对：没有文的横画）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F95B5",
+          "score": 2.0411,
+          "ids_or_reading": "同一个框，框内是壬一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F8A55",
+          "score": 2.3195,
+          "ids_or_reading": "同一个框（底边封口），框内是乂（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5B51",
+          "score": 2.4384,
+          "ids_or_reading": "同一个框，框内是攵一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F0D7E",
+          "score": 2.4525,
+          "ids_or_reading": "同一个框，框内是亶一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F0A79",
+          "score": 2.4683,
+          "ids_or_reading": "同一个框，框内是人／力一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5E56",
+          "score": 2.5482,
+          "ids_or_reading": "同一个框，升出的竖落在框内，框内是乂（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F925E",
+          "score": 2.5543,
+          "ids_or_reading": "同一个框，框内是兩一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F058E",
+          "score": 2.6059,
+          "ids_or_reading": "⿸疒⋯（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1D11",
+          "score": 2.6215,
+          "ids_or_reading": "粗线符号（㒳一类）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F858E",
+          "score": 2.6468,
+          "ids_or_reading": "⿰氵⋯（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5ADF",
+          "score": 2.6988,
+          "ids_or_reading": "同一个框，框内是人＋口（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+FCA5D",
+          "score": 2.7093,
+          "ids_or_reading": "囗字框内存羽一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F15A2",
+          "score": 2.7313,
+          "ids_or_reading": "匚形框内存乂一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F9906",
+          "score": 2.7543,
+          "ids_or_reading": "同一个框，框内是庫一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F6A49",
+          "score": 2.8141,
+          "ids_or_reading": "同一个框（上横之上升出两竖），框内是口（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+FC8F5",
+          "score": 2.8152,
+          "ids_or_reading": "同一个框，框内是員一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1209",
+          "score": 2.8179,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F0D21",
+          "score": 2.8259,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F8A07",
+          "score": 2.8366,
+          "ids_or_reading": "⿸疒禾禾一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F08FD",
+          "score": 2.8643,
+          "ids_or_reading": "同一个框，框内是口（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1AC2",
+          "score": 2.8643,
+          "ids_or_reading": "器一类（四个口）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F0D77",
+          "score": 2.8818,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F66EA",
+          "score": 2.8834,
+          "ids_or_reading": "同一个框，框内是夭一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F663D",
+          "score": 2.8948,
+          "ids_or_reading": "⿸⋯專（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7CBA",
+          "score": 2.8963,
+          "ids_or_reading": "⿰趾專一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+FCA9D",
+          "score": 2.9058,
+          "ids_or_reading": "⿸疒誇（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7A70",
+          "score": 2.9165,
+          "ids_or_reading": "盛皿一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F8F5D",
+          "score": 2.9181,
+          "ids_or_reading": "⿰⺊冊一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F296F",
+          "score": 2.9247,
+          "ids_or_reading": "同一个框，框内是乂一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2A96",
+          "score": 2.9278,
+          "ids_or_reading": "⿰予專（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7F3B",
+          "score": 2.9281,
+          "ids_or_reading": "⿱丙禸一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F040A",
+          "score": 2.9315,
+          "ids_or_reading": "⿱⺊喜（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1890",
+          "score": 2.938,
+          "ids_or_reading": "⿱𠆢甸一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2075",
+          "score": 2.9398,
+          "ids_or_reading": "⿸疒⋯（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F8611",
+          "score": 2.9412,
+          "ids_or_reading": "同一个框（升出两竖），框内是東（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2CBA",
+          "score": 2.9417,
+          "ids_or_reading": "雨形头下加馬一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F97DB",
+          "score": 2.9423,
+          "ids_or_reading": "⿱𦥯皿（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F8E83",
+          "score": 2.9575,
+          "ids_or_reading": "同一个框（升出两竖），框内是庭一类（目测）",
+          "same_form": false,
+          "class": "same enclosure ⿱⺊冂, something else inside"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F89A3",
+          "score": 2.9585,
+          "ids_or_reading": "⿰魚⋯（目测）",
+          "same_form": false,
+          "class": null
+        }
+      ],
+      "reviewed": "every listed candidate looked at on its review sheet (long side 380 px) and described part by part",
+      "result": "未发现同形字"
+    }
+  },
+  "irg_lookup": {
+    "database": "IRG WS2024",
+    "page_version": "WS2024v5.0",
+    "queries": [
+      "⿵⿱⺊冂文",
+      "⺊冂文",
+      "⿵⿱⺊冂"
+    ],
+    "result": "Record Not Found for all three; control ⿱丷丁 returns 00035",
+    "evidence": "docs/research/evidence/e719/irg-lookup.json"
+  },
+  "calibration": {
+    "gate": 5.5,
+    "scores": {
+      "composition": 4.723,
+      "enclosure-only": 10.278,
+      "wen-only": 6.569,
+      "alternative-wen-on-the-centre-of-女": 4.826,
+      "𠧜-⿵⿱⺊冂女-enclosure-donor": 4.271,
+      "𠧰-⿵⿱⺊冂⿱二口": 5.026,
+      "𠬦-⿵⿱丿冂又": 5.591,
+      "卣-⿱⺊囙": 5.228,
+      "閔-⿵門文-wen-donor": 6.959,
+      "文-standalone": 4.989,
+      "西-U+897F-gloss": 7.177
+    },
+    "role": "regression tripwire, not a target",
+    "decision": "The scan score is a regression tripwire here, not a target: the glyph follows the small font, not the woodblock (user rule, 2026-11-26). The woodblock draws the enclosure tall and narrow (its cavity about 46 by 60 px) around a nearly square 文; the font draws the enclosure as in 𠧜 (cavity about 703 by 657 units) and keeps the 文 that 閔 holds (578 by 390). With both parts at native size the residual is expected, and 𠧜 (the same enclosure over 女) as well as the standalone 文 score closer to the scan than the composition does. The gate rejects a missing half (enclosure-only 10.278, 文-only 6.569); identity rests on the transcription the user gave (⿵⿱⺊冂文; the station's 𠧜 is rejected), the woodblock cell under 亦作 and the complete-component provenance.",
+    "evidence": "docs/research/evidence/e719/chamfer-calibration.json"
+  },
+  "user_rule": "2026-11-26：不应该追求与截图字形绝对相似，而是应该与小字字体的风格保持一致。Both parts keep their native size: the enclosure as 𠧜 draws it and the 文 as 閔 keeps it.",
+  "allocation": {
+    "cp": "E719",
+    "note": "E701, E704-E718 occupied; E702/E703 reserved historical slots; E719 absent from all four cmap tables."
+  },
+  "annotation_before": {
+    "path": "kangxi-gold/annotations/0732.gj",
+    "sha256": "8d13b9218560dbb3fa238517355a6814e5b4743f29df95b26ffd09e2e7cd1388",
+    "tracked": true,
+    "target_occurrences": 2,
+    "lines_with_the_placeholder": [
+      31
+    ]
+  },
+  "rollback": {
+    "git_head": "c6e4b9f7414806619d48ffbca0f131f305498f60",
+    "font_git_blob": "01db27065000f3df260be1a65dd9b2458884eba3"
+  }
+}

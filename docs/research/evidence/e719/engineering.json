@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-11-26T12:26:04+08:00",
+  "environment": {
+    "macOS": "27.2.1",
+    "python": "3.9.6",
+    "fontTools": "4.60.2",
+    "Pillow": "11.3.0",
+    "numpy": "1.26.2",
+    "scipy": "1.13.1",
+    "node": "v26.13.0",
+    "vitest": "5.1.0"
+  },
+  "candidate_tree": {
+    "base_commit": "9a6727e5382b6c9340071d6104a0c915299f595d",
+    "tree": "6128de27b6006a446ada8684d3d9a76b3b16fe34",
+    "method": "temporary index (read-tree HEAD; add the paths of this change; register the app README as a blob built from HEAD plus only this change's two edits, because the working-tree README carries another operation's in-flight paragraphs) → write-tree → git archive into a scratch directory → copy of node_modules; vitest with --cache=false --fsModuleCache=false. The shared working tree carries parallel in-flight app code, which is therefore not part of the tested tree."
+  },
+  "commands": [
+    "python3 tools/dataset/guji_bu_jiong_wen_components.py  (frozen recipe rebuild in the export: PASS, digest 7500a307...)",
+    "node node_modules/vitest/vitest.mjs run --cache=false --fsModuleCache=false  (42 files, 2400 tests: 2399 passed; 1 failed = test/format-document.spec.ts「样例 17 页全文」timed out in 5000ms under load average 16.7; the failure list has exactly that one entry, matching the summary)",
+    "node node_modules/vitest/vitest.mjs run test/format-document.spec.ts  (rerun alone: 461 tests passed, that test in 1833ms)",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.node.json  (clean)",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.app.json  (clean)",
+    "node_modules/.bin/oxlint  (0 errors; 3 warnings, the React Compiler notes in files this change does not touch)",
+    "npm run build  (passed; the pre-existing large-chunk warning remains)",
+    "dist/fonts against public/fonts: plane0, plane2, planef and large sha256-equal; the built stylesheet carries the stamp ending in -e719-1",
+    "git diff --check on the candidate tree: clean"
+  ],
+  "registry_json_valid": true,
+  "dist_fonts_sha256": {
+    "guji-plane0.ttf": "8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607",
+    "guji-plane2.ttf": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+    "guji-planef.ttf": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "guji-large.ttf": "0bd322b87ef22b88e41911310e30bdc1f6f0b36426a98e38decdf25694c85250"
+  },
+  "working_tree_verifier": "python3 tools/dataset/verify_e719.py ran on the working tree before this (it needs the untracked backup and draft snapshot under var/): structure, glyph, component distance, cavity clearance and annotation checks PASS; corruption rejected for donor-hash-9594, donor-hash-209DC and frozen-outline."
+}
