@@ -1,0 +1,42 @@
+{
+  "database": "IRG WS2024",
+  "retrieved": "2026-11-26",
+  "control": {
+    "query": "⿱丷丁",
+    "sequence_number": "00035",
+    "note": "the control query returns the known candidate, so Record Not Found on the others is a real answer"
+  },
+  "queries": [
+    {
+      "ids": "⿳⺊日上",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B3%E2%BA%8A%E6%97%A5%E4%B8%8A",
+      "record_not_found": true
+    },
+    {
+      "ids": "⿳⺊日𠀁",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B3%E2%BA%8A%E6%97%A5%F0%A0%80%81",
+      "record_not_found": true
+    },
+    {
+      "ids": "⺊日上",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BA%8A%E6%97%A5%E4%B8%8A",
+      "record_not_found": true
+    },
+    {
+      "ids": "⺊日𠀁",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BA%8A%E6%97%A5%F0%A0%80%81",
+      "record_not_found": true
+    },
+    {
+      "ids": "⿳⺊日",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B3%E2%BA%8A%E6%97%A5",
+      "record_not_found": true
+    },
+    {
+      "ids": "⿱丷丁",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B1%E4%B8%B7%E4%B8%81",
+      "record_not_found": false
+    }
+  ],
+  "result": "Record Not Found for ⿳⺊日上, ⿳⺊日𠀁, ⺊日上, ⺊日𠀁 and ⿳⺊日"
+}

@@ -1,0 +1,4109 @@
+{
+  "captured_at": "2026-11-26T15:45:34+08:00",
+  "page": 733,
+  "headword": "𠧢",
+  "headword_codepoint": "U+209E2",
+  "targets": {
+    "U+E71A": {
+      "ids": "⿳⺊日上",
+      "top_and_middle": "𡥣 U+21963 (⺊ and 日)",
+      "bottom": "𫵁 U+2BD41 (上)"
+    },
+    "U+E71B": {
+      "ids": "⿳⺊日𠀁",
+      "top_and_middle": "𡥣 U+21963 (⺊ and 日)",
+      "bottom": "𤓳 U+244F3 (𠀁)"
+    }
+  },
+  "unicode_status": "independent-codepoint-not-confirmed",
+  "transcription": {
+    "station": [
+      "【玉篇】古文專字。註詳寸部八畫。",
+      "【韻寶】作𠧢。",
+      "【說文長箋】作𡥣。𠧢字原刻下从上。𡥣字原刻下从𠀁。"
+    ],
+    "ctext": {
+      "url": "https://ctext.org/dictionary.pl?if=gb&char=%F0%A0%A7%A2",
+      "retrieved": "2026-11-26",
+      "response_file": "docs/research/evidence/e71a-e71b/ctext-209E2.html",
+      "response_sha256": "8d7ec4901d5e671efee77411e0455a6edac9c1e41924a409036ea051a9ffba6a",
+      "text": "《康熙字典·卜部·六》𠧢：《玉篇》古文專字。註詳寸部八畫。《韻寶》作𠧢。《說文長箋》作𡥣。𠧢字原刻下从上。𡥣字原刻下从𠀁。",
+      "kaozheng_note": "none on the page (no 謹按, no 考證)"
+    },
+    "reading": "The entry says twice what the original prints: the form after 作 in 【韻寶】 is carved with 上 below, the form after 作 in 【說文長箋】 with 𠀁 below. The station and ctext print the first as 𠧢 itself and the second as 𡥣, whose bottom is 子. The forms are ⿳⺊日上 and ⿳⺊日𠀁: the ⺊ and 日 of 𡥣 over 上 and over 𠀁.",
+    "user_decision": "站方将A用𠧢字代替、将B用𡥣代替是错误做法，不采纳站方（2026-11-26）。",
+    "draft": {
+      "working_tree_line": "畫。【韻寶】作A。【說文長箋】作B。//:A字原刻下从上。B字原刻下从𠀁。",
+      "committed_line": "畫。【韻寶】作𠧢。【說文長箋】作𡥣。//:𠧢字原刻下从上。𡥣字原刻下从𠀁。",
+      "note": "The working tree carries the letters A and B where the forms go, twice each (the text and the // comment); HEAD still has the station's 𠧢 and 𡥣. The page is being proofread by the user.",
+      "differs_from_head": true
+    },
+    "raw_page": {
+      "path": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0733.jpg",
+      "sha256": "dbd8a7b3d28b78841039f026832ee365bc01fe7b70352c121ba6078dfc4cfc69",
+      "size": [
+        1130,
+        1672
+      ],
+      "cells_xyxy": {
+        "E71A": [
+          710,
+          844,
+          752,
+          891
+        ],
+        "E71B": [
+          719,
+          1188,
+          747,
+          1243
+        ]
+      },
+      "template_match": {
+        "e71a": {
+          "ncc": 0.8625,
+          "scale": 0.5,
+          "xyxy": [
+            708,
+            842,
+            754,
+            893
+          ],
+          "far_second": {
+            "ncc": 0.538,
+            "scale": 0.58,
+            "xy": [
+              824,
+              1073
+            ]
+          },
+          "ncc_by_scale": [
+            [
+              0.3,
+              0.405
+            ],
+            [
+              0.32,
+              0.422
+            ],
+            [
+              0.34,
+              0.426
+            ],
+            [
+              0.36,
+              0.41
+            ],
+            [
+              0.38,
+              0.419
+            ],
+            [
+              0.4,
+              0.418
+            ],
+            [
+              0.42,
+              0.445
+            ],
+            [
+              0.44,
+              0.451
+            ],
+            [
+              0.46,
+              0.516
+            ],
+            [
+              0.48,
+              0.686
+            ],
+            [
+              0.5,
+              0.862
+            ],
+            [
+              0.52,
+              0.725
+            ],
+            [
+              0.54,
+              0.547
+            ],
+            [
+              0.56,
+              0.527
+            ],
+            [
+              0.58,
+              0.538
+            ],
+            [
+              0.6,
+              0.521
+            ],
+            [
+              0.62,
+              0.475
+            ],
+            [
+              0.64,
+              0.464
+            ],
+            [
+              0.66,
+              0.448
+            ],
+            [
+              0.68,
+              0.416
+            ],
+            [
+              0.7,
+              0.373
+            ],
+            [
+              0.72,
+              0.378
+            ],
+            [
+              0.74,
+              0.419
+            ],
+            [
+              0.76,
+              0.411
+            ],
+            [
+              0.78,
+              0.375
+            ],
+            [
+              0.8,
+              0.37
+            ],
+            [
+              0.82,
+              0.348
+            ],
+            [
+              0.84,
+              0.345
+            ],
+            [
+              0.86,
+              0.369
+            ],
+            [
+              0.88,
+              0.409
+            ],
+            [
+              0.9,
+              0.437
+            ],
+            [
+              0.92,
+              0.436
+            ],
+            [
+              0.94,
+              0.44
+            ],
+            [
+              0.96,
+              0.442
+            ],
+            [
+              0.98,
+              0.427
+            ],
+            [
+              1.0,
+              0.419
+            ],
+            [
+              1.02,
+              0.396
+            ],
+            [
+              1.04,
+              0.386
+            ],
+            [
+              1.06,
+              0.396
+            ],
+            [
+              1.08,
+              0.405
+            ],
+            [
+              1.1,
+              0.419
+            ],
+            [
+              1.12,
+              0.426
+            ],
+            [
+              1.14,
+              0.439
+            ],
+            [
+              1.16,
+              0.448
+            ],
+            [
+              1.18,
+              0.45
+            ],
+            [
+              1.2,
+              0.438
+            ]
+          ]
+        },
+        "e71b": {
+          "ncc": 0.8939,
+          "scale": 0.5,
+          "xyxy": [
+            717,
+            1186,
+            749,
+            1245
+          ],
+          "far_second": {
+            "ncc": 0.451,
+            "scale": 0.94,
+            "xy": [
+              264,
+              959
+            ]
+          },
+          "ncc_by_scale": [
+            [
+              0.3,
+              0.414
+            ],
+            [
+              0.32,
+              0.382
+            ],
+            [
+              0.34,
+              0.373
+            ],
+            [
+              0.36,
+              0.392
+            ],
+            [
+              0.38,
+              0.412
+            ],
+            [
+              0.4,
+              0.385
+            ],
+            [
+              0.42,
+              0.377
+            ],
+            [
+              0.44,
+              0.393
+            ],
+            [
+              0.46,
+              0.498
+            ],
+            [
+              0.48,
+              0.754
+            ],
+            [
+              0.5,
+              0.894
+            ],
+            [
+              0.52,
+              0.767
+            ],
+            [
+              0.54,
+              0.535
+            ],
+            [
+              0.56,
+              0.437
+            ],
+            [
+              0.58,
+              0.42
+            ],
+            [
+              0.6,
+              0.429
+            ],
+            [
+              0.62,
+              0.428
+            ],
+            [
+              0.64,
+              0.406
+            ],
+            [
+              0.66,
+              0.34
+            ],
+            [
+              0.68,
+              0.335
+            ],
+            [
+              0.7,
+              0.34
+            ],
+            [
+              0.72,
+              0.345
+            ],
+            [
+              0.74,
+              0.367
+            ],
+            [
+              0.76,
+              0.363
+            ],
+            [
+              0.78,
+              0.369
+            ],
+            [
+              0.8,
+              0.36
+            ],
+            [
+              0.82,
+              0.351
+            ],
+            [
+              0.84,
+              0.386
+            ],
+            [
+              0.86,
+              0.408
+            ],
+            [
+              0.88,
+              0.426
+            ],
+            [
+              0.9,
+              0.434
+            ],
+            [
+              0.92,
+              0.442
+            ],
+            [
+              0.94,
+              0.451
+            ],
+            [
+              0.96,
+              0.435
+            ],
+            [
+              0.98,
+              0.418
+            ],
+            [
+              1.0,
+              0.386
+            ],
+            [
+              1.02,
+              0.39
+            ],
+            [
+              1.04,
+              0.376
+            ],
+            [
+              1.06,
+              0.362
+            ],
+            [
+              1.08,
+              0.36
+            ],
+            [
+              1.1,
+              0.36
+            ],
+            [
+              1.12,
+              0.381
+            ],
+            [
+              1.14,
+              0.384
+            ],
+            [
+              1.16,
+              0.383
+            ],
+            [
+              1.18,
+              0.401
+            ],
+            [
+              1.2,
+              0.423
+            ]
+          ]
+        }
+      },
+      "note": "each form sits in the column of 作, directly under it: A under the 作 of 【韻寶】, B under the 作 of 【說文長箋】; one small cell each"
+    }
+  },
+  "distinction": "No IDS in the local CHISE snapshot contains ⿳⺊日上 or ⿳⺊日𠀁. Of the encoded characters with ⿳⺊日 on top none has 上 or 𠀁 below (𠧫 夊, 𠧻, 𢂦 巾, 𩐃 韭, U+315BB 𡉀, 𡥣 子 …), and of those with 𠀁 none has ⺊日 above. 𫵁 ⿱𫩠上 shares the bottom 上, but its top is 𫩠 ⿱龸口, the top of 嘗 and 堂.",
+  "near_neighbours": [
+    {
+      "char": "𡥣",
+      "cp": "U+21963",
+      "ids": [
+        "⿳⺊日子"
+      ],
+      "why_not_target": "子 below; what the station and ctext print for the second form; the top and middle donor"
+    },
+    {
+      "char": "𠧢",
+      "cp": "U+209E2",
+      "ids": [
+        "⿱⺊㫐"
+      ],
+      "why_not_target": "the headword itself; what the station and ctext print for the first form"
+    },
+    {
+      "char": "𫵁",
+      "cp": "U+2BD41",
+      "ids": [
+        "⿱𫩠上"
+      ],
+      "why_not_target": "𫩠 (龸口) on top, not ⺊日; the bottom donor for 上; planef holds its same form at U+FCA6B"
+    },
+    {
+      "char": "𤓳",
+      "cp": "U+244F3",
+      "ids": [
+        "⿱爫𠀁"
+      ],
+      "why_not_target": "爫 on top; the bottom donor for 𠀁; planef holds its same form at U+F99BE"
+    }
+  ],
+  "site_record": {
+    "codepoint": "U+209E2",
+    "unicode": "U+209E2",
+    "pua_other": [],
+    "tongwen_edition": {
+      "page": 158,
+      "nth_char": 18
+    },
+    "wuying_edition": {
+      "page": 733,
+      "nth_char": 5
+    },
+    "text_paragraphs": [
+      "【玉篇】古文專字。註詳寸部八畫。",
+      "【韻寶】作𠧢。",
+      "【說文長箋】作𡥣。𠧢字原刻下从上。𡥣字原刻下从𠀁。"
+    ]
+  },
+  "irg_lookup": {
+    "database": "IRG WS2024",
+    "retrieved": "2026-11-26",
+    "control": {
+      "query": "⿱丷丁",
+      "sequence_number": "00035",
+      "note": "the control query returns the known candidate, so Record Not Found on the others is a real answer"
+    },
+    "queries": [
+      {
+        "ids": "⿳⺊日上",
+        "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B3%E2%BA%8A%E6%97%A5%E4%B8%8A",
+        "record_not_found": true
+      },
+      {
+        "ids": "⿳⺊日𠀁",
+        "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B3%E2%BA%8A%E6%97%A5%F0%A0%80%81",
+        "record_not_found": true
+      },
+      {
+        "ids": "⺊日上",
+        "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BA%8A%E6%97%A5%E4%B8%8A",
+        "record_not_found": true
+      },
+      {
+        "ids": "⺊日𠀁",
+        "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BA%8A%E6%97%A5%F0%A0%80%81",
+        "record_not_found": true
+      },
+      {
+        "ids": "⿳⺊日",
+        "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B3%E2%BA%8A%E6%97%A5",
+        "record_not_found": true
+      },
+      {
+        "ids": "⿱丷丁",
+        "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B1%E4%B8%B7%E4%B8%81",
+        "record_not_found": false
+      }
+    ],
+    "result": "Record Not Found for ⿳⺊日上, ⿳⺊日𠀁, ⺊日上, ⺊日𠀁 and ⿳⺊日"
+  },
+  "source": {
+    "U+E71A": {
+      "screenshot": "tools/dataset/font-sources/e71a-scan-original.png",
+      "screenshot_sha256": "97871ea79861ae508092e370d16153ef835ee307f461f36a2a48edc2d09944a1",
+      "mask": "tools/dataset/font-sources/e71a-scan-mask.png",
+      "mask_sha256": "3b5825311382aff680b868f91bddd9fe819b1750133a53242c0851f1b79f9dd3",
+      "mask_method": "grayscale < 128; connected ink components smaller than 8 pixels dropped"
+    },
+    "U+E71B": {
+      "screenshot": "tools/dataset/font-sources/e71b-scan-original.png",
+      "screenshot_sha256": "98576927b50b6ac83bd2fca0032b1f479d7345fbb5a9bdd816f460215d456953",
+      "mask": "tools/dataset/font-sources/e71b-scan-mask.png",
+      "mask_sha256": "a45f906c3e048e449c7ed98bd09b72ac4ecd5b1b46405ab085a479ee7553ffa5",
+      "mask_method": "grayscale < 128; connected ink components smaller than 8 pixels dropped"
+    }
+  },
+  "fonts_before": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "0c0f70094e1fff5b087d7cf43ed3c9d1eaa3ec08d53357851ec9dbf14cdda9d5",
+      "bytes": 17259568,
+      "cmap": 30723,
+      "glyph_order": 30819,
+      "has_E71A": false,
+      "has_E71B": false,
+      "gsub_features": [
+        "vert"
+      ]
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "has_E71A": false,
+      "has_E71B": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "has_E71A": false,
+      "has_E71B": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9",
+      "bytes": 46628976,
+      "cmap": 49414,
+      "glyph_order": 49417,
+      "has_E71A": false,
+      "has_E71B": false,
+      "gsub_features": [
+        "vert"
+      ]
+    }
+  ],
+  "ids_search": {
+    "sources": [
+      "var/font-audit/0373/babelstone-ids.txt",
+      "var/font-audit/0367/cjkvi-ids.txt"
+    ],
+    "queries": {
+      "⿳⺊日上": [],
+      "⿳⺊日𠀁": [],
+      "⺊日上": [],
+      "⺊日𠀁": []
+    },
+    "with_⿳⺊日": [
+      "U+20745 𠝅 ⿰⿳⺊日𠃎刀",
+      "U+209EB 𠧫 ⿳⺊日夊",
+      "U+209EB 𠧫 ⿳⺊日夊[UT]",
+      "U+209FB 𠧻 ⿳⺊日⿲𰀪丨𰀪",
+      "U+20A05 𠨅 ⿺𠃊⿳⺊日{31}",
+      "U+21963 𡥣 ⿳⺊日子",
+      "U+220A6 𢂦 ⿳⺊日巾",
+      "U+229DB 𢧛 ⿰⿳⺊日女戈",
+      "U+230B8 𣂸 ⿰⿳⺊日止斤",
+      "U+26200 𦈀 ⿰𦃃⿳⺊日宁",
+      "U+285CB 𨗋 ⿺辶⿰⿳⺊日七殳[U]",
+      "U+285CB 𨗋 ⿺辶⿰⿳⺊日匕殳",
+      "U+29403 𩐃 ⿳⺊日韭",
+      "U+2D878 𭡸 ⿰扌⿳⺊日龰",
+      "U+2E231 𮈱 ⿰糸⿳⺊日⿱冖丁",
+      "U+30050 𰁐 ⿺𠃊⿳⺊日𱕻",
+      "U+306FF 𰛿 ⿰氵⿳⺊日又",
+      "U+315BB 𱖻 ⿳⺊日𡉀"
+    ],
+    "with_𠀁": [
+      "U+04E13 专 ⿱⿻一𠀁丶",
+      "U+04E90 亐 ⿱一𠀁",
+      "U+204A0 𠒠 ⿺克⿱口𠀁",
+      "U+244F3 𤓳 ⿱爫𠀁",
+      "U+25A6D 𥩭 ⿱立⿹𠀁口",
+      "U+26224 𦈤 ⿰缶⿱㇒𠀁",
+      "U+26224 𦈤 ⿰缶⿱丿𠀁",
+      "U+2656E 𦕮 ⿰耳⿱⿱丿口𠀁",
+      "U+2656E 𦕮 ⿰耳⿳㇒口𠀁",
+      "U+27627 𧘧 ⿰衤⿱㇒⿻一𠀁",
+      "U+27627 𧘧 ⿰衤⿱丿⿻一𠀁",
+      "U+28AF4 𨫴 ⿰金⿸虍⿱口𠀁",
+      "U+298C1 𩣁 ⿰馬⿱内𠀁",
+      "U+29FED 𩿭 ⿰⿱山𠀁鳥",
+      "U+2AADD 𪫝 ⿰忄𠀁",
+      "U+2AB00 𪬀 ⿰忄⿱甶𠀁",
+      "U+2B1EF 𫇯 ⿳艹口𠀁",
+      "U+2C026 𬀦 ⿹𠀁日",
+      "U+2CEB8 𬺸 ⿻丷𠀁",
+      "U+2CEB8 𬺸 ⿻𠀁丷",
+      "U+2CEBA 𬺺 ⿻口𠀁",
+      "U+2CFB5 𬾵 ⿻𠈌⿻一𠀁",
+      "U+2D236 𭈶 ⿰⿱口𠀁甫",
+      "U+2D73F 𭜿 ⿰忄⿱白𠀁",
+      "U+2D84C 𭡌 ⿰扌⿱𤰔𠀁",
+      "U+2DB89 𭮉 ⿰歹⿹⿻𠀁口一",
+      "U+2E535 𮔵 ⿰虫⿱品𠀁",
+      "U+2E853 𮡓 ⿰里⿱口𠀁",
+      "U+2E853 𮡓 ⿱里⿱口𠀁",
+      "U+2EB27 𮬧 ⿰⿱㇒𠀁鳥",
+      "U+2EB27 𮬧 ⿰⿱丿𠀁鳥",
+      "U+300DD 𰃝 ⿱䒑⿱𠀁丶"
+    ],
+    "named": {
+      "𡥣": [
+        "⿳⺊日子"
+      ],
+      "𫵁": [
+        "⿱𫩠上"
+      ],
+      "𤓳": [
+        "⿱爫𠀁"
+      ],
+      "𠧢": [
+        "⿱⺊㫐"
+      ],
+      "𠀁": [
+        "⿻一㇉"
+      ],
+      "𫩠": [
+        "⿱龸口"
+      ],
+      "上": [
+        "⿱⺊一"
+      ],
+      "子": [
+        "⿻了一",
+        "子"
+      ],
+      "爫": [
+        "⿱㇒𭕄",
+        "⿱丿𭕄[G]"
+      ]
+    }
+  },
+  "shape_search": {
+    "spec": "docs/font-replenishment-spec.md §3.1 (v2)",
+    "tool": "tools/dataset/guji_font_sweep.py",
+    "ruler": "guji_pua_patch.norm_ink + chamfer, every mapped code point from U+2E80 up",
+    "checkpoint_A": "planef only: the two screenshots and the three donors, the top 5 of each; then the first screenshot and the donor 𡥣 deepened to their top 20",
+    "checkpoint_B": "the two rough compositions: plane0, plane2 and planef, the top 20 of each; planef deepened to its top 40. Nothing was refined between the rough composition and this checkpoint; the rough composition is the frozen layout",
+    "reviewed": "every listed candidate looked at enlarged (the sheets of the sweep tool at 380 px for checkpoint A; grid sheets at 210 px for checkpoint B) and described part by part",
+    "limitation": "Ranking plus review of the listed candidates; not proof that no same-form glyph exists anywhere, and unmapped glyphs, GSUB and format-14 alternates are not swept.",
+    "files": [
+      {
+        "checkpoint": "A",
+        "file": "docs/research/evidence/e71a-e71b/shape-sweep-A.json",
+        "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+        "generated_at": "2026-11-26T15:15:37+08:00",
+        "queries": [
+          {
+            "name": "e71a-scan-original",
+            "ink_box": [
+              84,
+              93
+            ],
+            "path": "tools/dataset/font-sources/e71a-scan-original.png",
+            "sha256": "97871ea79861ae508092e370d16153ef835ee307f461f36a2a48edc2d09944a1"
+          },
+          {
+            "name": "e71b-scan-original",
+            "ink_box": [
+              56,
+              110
+            ],
+            "path": "tools/dataset/font-sources/e71b-scan-original.png",
+            "sha256": "98576927b50b6ac83bd2fca0032b1f479d7345fbb5a9bdd816f460215d456953"
+          },
+          {
+            "name": "donor-U+21963",
+            "ink_box": [
+              200,
+              211
+            ],
+            "path": null,
+            "sha256": null
+          },
+          {
+            "name": "donor-U+2BD41",
+            "ink_box": [
+              199,
+              205
+            ],
+            "path": null,
+            "sha256": null
+          },
+          {
+            "name": "donor-U+244F3",
+            "ink_box": [
+              194,
+              207
+            ],
+            "path": null,
+            "sha256": null
+          }
+        ],
+        "fonts": [
+          {
+            "font": "guji-planef.ttf",
+            "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+            "swept": 42520
+          }
+        ],
+        "review_sheets": 10
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "docs/research/evidence/e71a-e71b/shape-sweep-A-donor20.json",
+        "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+        "generated_at": "2026-11-26T15:20:15+08:00",
+        "queries": [
+          {
+            "name": "e71a-scan-original",
+            "ink_box": [
+              84,
+              93
+            ],
+            "path": "tools/dataset/font-sources/e71a-scan-original.png",
+            "sha256": "97871ea79861ae508092e370d16153ef835ee307f461f36a2a48edc2d09944a1"
+          },
+          {
+            "name": "donor-U+21963",
+            "ink_box": [
+              200,
+              211
+            ],
+            "path": null,
+            "sha256": null
+          }
+        ],
+        "fonts": [
+          {
+            "font": "guji-planef.ttf",
+            "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+            "swept": 42520
+          }
+        ],
+        "review_sheets": 10
+      },
+      {
+        "checkpoint": "B",
+        "file": "docs/research/evidence/e71a-e71b/shape-sweep-B.json",
+        "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+        "generated_at": "2026-11-26T15:34:53+08:00",
+        "queries": [
+          {
+            "name": "rough-e71a",
+            "ink_box": [
+              193,
+              206
+            ],
+            "path": "docs/research/evidence/e71a-e71b/rough-e71a.png",
+            "sha256": "fef292264fc2fbc95a5b840bc8ce145d0635acd5f4f73667ebeef303c83e96d1"
+          },
+          {
+            "name": "rough-e71b",
+            "ink_box": [
+              193,
+              208
+            ],
+            "path": "docs/research/evidence/e71a-e71b/rough-e71b.png",
+            "sha256": "ee414cc2a677b65a9c85e29c2b3f11a92aef723b7a299a6eed339168608c2695"
+          }
+        ],
+        "fonts": [
+          {
+            "font": "guji-plane0.ttf",
+            "sha256": "0c0f70094e1fff5b087d7cf43ed3c9d1eaa3ec08d53357851ec9dbf14cdda9d5",
+            "swept": 29012
+          },
+          {
+            "font": "guji-plane2.ttf",
+            "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+            "swept": 61120
+          },
+          {
+            "font": "guji-planef.ttf",
+            "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+            "swept": 42520
+          }
+        ],
+        "review_sheets": 30
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "docs/research/evidence/e71a-e71b/shape-sweep-B-planef40.json",
+        "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+        "generated_at": "2026-11-26T15:37:00+08:00",
+        "queries": [
+          {
+            "name": "rough-e71a",
+            "ink_box": [
+              193,
+              206
+            ],
+            "path": "docs/research/evidence/e71a-e71b/rough-e71a.png",
+            "sha256": "fef292264fc2fbc95a5b840bc8ce145d0635acd5f4f73667ebeef303c83e96d1"
+          },
+          {
+            "name": "rough-e71b",
+            "ink_box": [
+              193,
+              208
+            ],
+            "path": "docs/research/evidence/e71a-e71b/rough-e71b.png",
+            "sha256": "ee414cc2a677b65a9c85e29c2b3f11a92aef723b7a299a6eed339168608c2695"
+          }
+        ],
+        "fonts": [
+          {
+            "font": "guji-planef.ttf",
+            "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+            "swept": 42520
+          }
+        ],
+        "review_sheets": 20
+      }
+    ],
+    "candidates": [
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 1,
+        "cp": "U+F13CF",
+        "score": 2.0401,
+        "ids_or_reading": "篆书（冂形框内多道竖笔）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 2,
+        "cp": "U+F195D",
+        "score": 2.1041,
+        "ids_or_reading": "篆书（盘形，上有十字）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 3,
+        "cp": "U+F5A2C",
+        "score": 2.1974,
+        "ids_or_reading": "实心符号（山形带钩）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 4,
+        "cp": "U+F13CE",
+        "score": 2.2274,
+        "ids_or_reading": "篆书（框内两笔）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 5,
+        "cp": "U+F4FEF",
+        "score": 2.2495,
+        "ids_or_reading": "古文（枝上有环）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "e71b-scan-original",
+        "rank": 1,
+        "cp": "U+F566E",
+        "score": 1.7648,
+        "ids_or_reading": "古文（上卜、田中有叉、下为凵）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "e71b-scan-original",
+        "rank": 2,
+        "cp": "U+F5119",
+        "score": 1.8827,
+        "ids_or_reading": "古文（密笔）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "e71b-scan-original",
+        "rank": 3,
+        "cp": "U+FC6B1",
+        "score": 1.8871,
+        "ids_or_reading": "实心三角形",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "e71b-scan-original",
+        "rank": 4,
+        "cp": "U+FC606",
+        "score": 1.9229,
+        "ids_or_reading": "实心符号（钩与菱形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "e71b-scan-original",
+        "rank": 5,
+        "cp": "U+F3274",
+        "score": 1.9524,
+        "ids_or_reading": "古文符号（山形下三道弧）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 1,
+        "cp": "U+F8DE5",
+        "score": 1.591,
+        "ids_or_reading": "𡥣 的同形（⿳⺊日子，下从子）",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 2,
+        "cp": "U+F0880",
+        "score": 1.7249,
+        "ids_or_reading": "事一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 3,
+        "cp": "U+F7E3A",
+        "score": 1.7827,
+        "ids_or_reading": "⿳⺊冖子一类",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 4,
+        "cp": "U+FC9DB",
+        "score": 1.7828,
+        "ids_or_reading": "⿳⺊二子一类",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 5,
+        "cp": "U+FCA11",
+        "score": 1.957,
+        "ids_or_reading": "⿳⺊幺幺子一类",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+2BD41",
+        "rank": 1,
+        "cp": "U+FCA6B",
+        "score": 0.3657,
+        "ids_or_reading": "𫵁 的同形（⿱𫩠上，上部是龸口，不是⺊日）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+2BD41",
+        "rank": 2,
+        "cp": "U+F0274",
+        "score": 2.1026,
+        "ids_or_reading": "堂一类（人字头）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+2BD41",
+        "rank": 3,
+        "cp": "U+FCC41",
+        "score": 2.198,
+        "ids_or_reading": "拳一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+2BD41",
+        "rank": 4,
+        "cp": "U+FCF63",
+        "score": 2.2411,
+        "ids_or_reading": "⿱⺊宜一类",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+2BD41",
+        "rank": 5,
+        "cp": "U+FCCB5",
+        "score": 2.2621,
+        "ids_or_reading": "掌一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+244F3",
+        "rank": 1,
+        "cp": "U+F99BE",
+        "score": 1.6496,
+        "ids_or_reading": "𤓳 的同形（⿱爫𠀁）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+244F3",
+        "rank": 2,
+        "cp": "U+F6843",
+        "score": 1.9867,
+        "ids_or_reading": "爫下龴一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+244F3",
+        "rank": 3,
+        "cp": "U+F164A",
+        "score": 2.0449,
+        "ids_or_reading": "爰一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+244F3",
+        "rank": 4,
+        "cp": "U+F103F",
+        "score": 2.6754,
+        "ids_or_reading": "实心冠形",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A",
+        "file": "shape-sweep-A.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+244F3",
+        "rank": 5,
+        "cp": "U+F1864",
+        "score": 2.7421,
+        "ids_or_reading": "实心（目形带卷）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 1,
+        "cp": "U+F13CF",
+        "score": 2.0401,
+        "ids_or_reading": "篆书（冂形框内多道竖笔）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 2,
+        "cp": "U+F195D",
+        "score": 2.1041,
+        "ids_or_reading": "篆书（盘形，上有十字）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 3,
+        "cp": "U+F5A2C",
+        "score": 2.1974,
+        "ids_or_reading": "实心符号（山形带钩）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 4,
+        "cp": "U+F13CE",
+        "score": 2.2274,
+        "ids_or_reading": "篆书（框内两笔）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 5,
+        "cp": "U+F4FEF",
+        "score": 2.2495,
+        "ids_or_reading": "古文（枝上有环）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 6,
+        "cp": "U+F3A59",
+        "score": 2.2561,
+        "ids_or_reading": "篆书（火旁一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 7,
+        "cp": "U+F943B",
+        "score": 2.3921,
+        "ids_or_reading": "篆书（框内存曲笔）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 8,
+        "cp": "U+F3A58",
+        "score": 2.395,
+        "ids_or_reading": "篆书（火旁一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 9,
+        "cp": "U+F59D3",
+        "score": 2.3956,
+        "ids_or_reading": "实心符号（山形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 10,
+        "cp": "U+F4B70",
+        "score": 2.412,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 11,
+        "cp": "U+F1482",
+        "score": 2.4127,
+        "ids_or_reading": "篆书（草一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 12,
+        "cp": "U+FC501",
+        "score": 2.4227,
+        "ids_or_reading": "古文（枝叶形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 13,
+        "cp": "U+F180E",
+        "score": 2.4342,
+        "ids_or_reading": "篆书（至一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 14,
+        "cp": "U+F5587",
+        "score": 2.4641,
+        "ids_or_reading": "篆书（网形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 15,
+        "cp": "U+F3BFF",
+        "score": 2.469,
+        "ids_or_reading": "篆书（盡一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 16,
+        "cp": "U+F4DFC",
+        "score": 2.4757,
+        "ids_or_reading": "篆书（垦一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 17,
+        "cp": "U+F4EA1",
+        "score": 2.4758,
+        "ids_or_reading": "篆书（畫一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 18,
+        "cp": "U+F2D50",
+        "score": 2.4835,
+        "ids_or_reading": "实心符号（山形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 19,
+        "cp": "U+F5687",
+        "score": 2.4835,
+        "ids_or_reading": "实心符号（山形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "e71a-scan-original",
+        "rank": 20,
+        "cp": "U+F520F",
+        "score": 2.5222,
+        "ids_or_reading": "篆书（虜一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 1,
+        "cp": "U+F8DE5",
+        "score": 1.591,
+        "ids_or_reading": "𡥣 的同形（⿳⺊日子，下从子）",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 2,
+        "cp": "U+F0880",
+        "score": 1.7249,
+        "ids_or_reading": "事一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 3,
+        "cp": "U+F7E3A",
+        "score": 1.7827,
+        "ids_or_reading": "⿳⺊冖子一类",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 4,
+        "cp": "U+FC9DB",
+        "score": 1.7828,
+        "ids_or_reading": "⿳⺊二子一类",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 5,
+        "cp": "U+FCA11",
+        "score": 1.957,
+        "ids_or_reading": "⿳⺊幺幺子一类",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 6,
+        "cp": "U+F2689",
+        "score": 1.9978,
+        "ids_or_reading": "事一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 7,
+        "cp": "U+FC56B",
+        "score": 2.0643,
+        "ids_or_reading": "符号（叉形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 8,
+        "cp": "U+F103F",
+        "score": 2.0866,
+        "ids_or_reading": "实心冠形",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 9,
+        "cp": "U+F7134",
+        "score": 2.0984,
+        "ids_or_reading": "拿一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 10,
+        "cp": "U+F1434",
+        "score": 2.1079,
+        "ids_or_reading": "符号（山与横）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 11,
+        "cp": "U+FC6BC",
+        "score": 2.1347,
+        "ids_or_reading": "粗线（⺌下田）",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 12,
+        "cp": "U+F7321",
+        "score": 2.145,
+        "ids_or_reading": "⿱⺊韋一类",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 13,
+        "cp": "U+F76D0",
+        "score": 2.1474,
+        "ids_or_reading": "⿳⺊爫子一类",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 14,
+        "cp": "U+FC50A",
+        "score": 2.1568,
+        "ids_or_reading": "实心符号",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 15,
+        "cp": "U+F76F3",
+        "score": 2.1881,
+        "ids_or_reading": "⿱⺊革一类",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 16,
+        "cp": "U+F6DA1",
+        "score": 2.1916,
+        "ids_or_reading": "寧一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 17,
+        "cp": "U+F1ADB",
+        "score": 2.1957,
+        "ids_or_reading": "聿一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 18,
+        "cp": "U+F9541",
+        "score": 2.2014,
+        "ids_or_reading": "章一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 19,
+        "cp": "U+F4AA8",
+        "score": 2.2069,
+        "ids_or_reading": "毌一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "A donor deepened",
+        "file": "shape-sweep-A-donor20.json",
+        "font": "guji-planef.ttf",
+        "query": "donor-U+21963",
+        "rank": 20,
+        "cp": "U+F00D3",
+        "score": 2.2168,
+        "ids_or_reading": "幕一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 1,
+        "cp": "U+7687",
+        "score": 2.4251,
+        "ids_or_reading": "⿱白王",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 2,
+        "cp": "U+58C4",
+        "score": 2.7107,
+        "ids_or_reading": "⿱楙土／⿱楙土[GTK]",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 3,
+        "cp": "U+756B",
+        "score": 2.7771,
+        "ids_or_reading": "⿱𤱪一／⿳⿱𦘒一田一",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 4,
+        "cp": "U+91CD",
+        "score": 2.8993,
+        "ids_or_reading": "⿳㇒車一／重",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 5,
+        "cp": "U+3F02",
+        "score": 2.9357,
+        "ids_or_reading": "⿰⿱⿴𦥑{23}冖玉／⿰⿶⿱𦥑冖⿹②丿玉",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 6,
+        "cp": "U+4E76",
+        "score": 2.9495,
+        "ids_or_reading": "⿱甫乙",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 7,
+        "cp": "U+7590",
+        "score": 2.9677,
+        "ids_or_reading": "⿳{44}田疋／⿳⿱十冖田疋",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 8,
+        "cp": "U+3651",
+        "score": 2.9972,
+        "ids_or_reading": "⿱禹土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 9,
+        "cp": "U+5792",
+        "score": 3.0051,
+        "ids_or_reading": "⿱厽土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 10,
+        "cp": "U+5841",
+        "score": 3.0545,
+        "ids_or_reading": "⿳田{11}土／⿳田⿱丷八土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 11,
+        "cp": "U+8E97",
+        "score": 3.0681,
+        "ids_or_reading": "⿱衛足",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 12,
+        "cp": "U+5CCE",
+        "score": 3.073,
+        "ids_or_reading": "⿱山艮",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 13,
+        "cp": "U+37B7",
+        "score": 3.0868,
+        "ids_or_reading": "⿱屮王／⿱屮王[T]",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 14,
+        "cp": "U+37F5",
+        "score": 3.122,
+        "ids_or_reading": "⿱山罡",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 15,
+        "cp": "U+74BD",
+        "score": 3.1249,
+        "ids_or_reading": "⿱爾玉",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 16,
+        "cp": "U+45F8",
+        "score": 3.128,
+        "ids_or_reading": "⿱雍虫",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 17,
+        "cp": "U+3EC3",
+        "score": 3.1293,
+        "ids_or_reading": "⿱曲玉",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 18,
+        "cp": "U+61F3",
+        "score": 3.1347,
+        "ids_or_reading": "⿰忄慧",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 19,
+        "cp": "U+3684",
+        "score": 3.1389,
+        "ids_or_reading": "⿳⿱士冖田疋／⿳士冖⿱田疋",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a",
+        "rank": 20,
+        "cp": "U+86D7",
+        "score": 3.1398,
+        "ids_or_reading": "⿱𠂤虫",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 1,
+        "cp": "U+65C9",
+        "score": 1.6787,
+        "ids_or_reading": "⿱甫方",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 2,
+        "cp": "U+7CB5",
+        "score": 1.7582,
+        "ids_or_reading": "⿱⿴⿱㇒囗釆丂／⿱⿴⿱丿囗釆丂",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 3,
+        "cp": "U+37BB",
+        "score": 1.8913,
+        "ids_or_reading": "⿱山号",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 4,
+        "cp": "U+5C08",
+        "score": 1.9232,
+        "ids_or_reading": "⿱{7}寸／⿱⑧寸",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 5,
+        "cp": "U+7CA4",
+        "score": 1.9728,
+        "ids_or_reading": "⿳㇒𡇒丂／⿱⿴⿱丿囗米丂[GTJK]",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 6,
+        "cp": "U+37E7",
+        "score": 2.0227,
+        "ids_or_reading": "⿱山咢",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 7,
+        "cp": "U+FE52",
+        "score": 2.4178,
+        "ids_or_reading": "小型句点（.）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 8,
+        "cp": "U+FF0E",
+        "score": 2.4178,
+        "ids_or_reading": "全角句点（.）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 9,
+        "cp": "U+559C",
+        "score": 2.4245,
+        "ids_or_reading": "⿱壴口",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 10,
+        "cp": "U+384D",
+        "score": 2.5183,
+        "ids_or_reading": "⿱㚖巾",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 11,
+        "cp": "U+791C",
+        "score": 2.6166,
+        "ids_or_reading": "⿱與石",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 12,
+        "cp": "U+5F3F",
+        "score": 2.6184,
+        "ids_or_reading": "⿱𡨄弓",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 13,
+        "cp": "U+380B",
+        "score": 2.6503,
+        "ids_or_reading": "⿱山⿱品亏／⿳山品亏",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 14,
+        "cp": "U+3775",
+        "score": 2.6577,
+        "ids_or_reading": "⿱旦寸",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 15,
+        "cp": "U+342F",
+        "score": 2.6846,
+        "ids_or_reading": "⿳亠吕香",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 16,
+        "cp": "U+8ECE",
+        "score": 2.722,
+        "ids_or_reading": "⿱車口",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 17,
+        "cp": "U+843C",
+        "score": 2.7414,
+        "ids_or_reading": "⿱艹咢",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 18,
+        "cp": "U+37E2",
+        "score": 2.7858,
+        "ids_or_reading": "⿱山奇",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 19,
+        "cp": "U+80B2",
+        "score": 2.7867,
+        "ids_or_reading": "⿳亠厶⺝／⿱𠫓月[GJK]",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71b",
+        "rank": 20,
+        "cp": "U+60EA",
+        "score": 2.8047,
+        "ids_or_reading": "⿱直心",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 1,
+        "cp": "U+24F53",
+        "score": 2.4016,
+        "ids_or_reading": "⿷𤼿𠄠／⿱白⿷上一",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 2,
+        "cp": "U+21334",
+        "score": 2.4027,
+        "ids_or_reading": "⿱直土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 3,
+        "cp": "U+2E4DA",
+        "score": 2.4342,
+        "ids_or_reading": "⿸𭅰又",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 4,
+        "cp": "U+27320",
+        "score": 2.5106,
+        "ids_or_reading": "⿱卑虫",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 5,
+        "cp": "U+21380",
+        "score": 2.5452,
+        "ids_or_reading": "⿱𭴘土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 6,
+        "cp": "U+226C2",
+        "score": 2.5795,
+        "ids_or_reading": "⿱卓心",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 7,
+        "cp": "U+2D3DD",
+        "score": 2.6478,
+        "ids_or_reading": "⿱⿲木夕木土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 8,
+        "cp": "U+209FA",
+        "score": 2.6553,
+        "ids_or_reading": "⿰⿱⺊⿴囗𰀁夊／⿰⿱⺊⿴囗⿻二丨夊",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 9,
+        "cp": "U+2C3C1",
+        "score": 2.6631,
+        "ids_or_reading": "⿱由及",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 10,
+        "cp": "U+212EA",
+        "score": 2.6971,
+        "ids_or_reading": "⿳⺊𠕀土／⿱⿱⺊𠕀土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 11,
+        "cp": "U+2A256",
+        "score": 2.7088,
+        "ids_or_reading": "⿱鹵土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 12,
+        "cp": "U+2B831",
+        "score": 2.748,
+        "ids_or_reading": "⿱𣄼正",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 13,
+        "cp": "U+2A8FF",
+        "score": 2.7622,
+        "ids_or_reading": "⿱⿰耳升土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 14,
+        "cp": "U+24CAF",
+        "score": 2.7675,
+        "ids_or_reading": "⿳⿻肀⿰二二田一／⿳⿻𦘒⿰二二田一",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 15,
+        "cp": "U+213B1",
+        "score": 2.7773,
+        "ids_or_reading": "⿱卥𡉀",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 16,
+        "cp": "U+2D3E2",
+        "score": 2.7779,
+        "ids_or_reading": "⿱得土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 17,
+        "cp": "U+2BBAF",
+        "score": 2.7813,
+        "ids_or_reading": "⿱傳土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 18,
+        "cp": "U+2AA45",
+        "score": 2.8007,
+        "ids_or_reading": "⿱山皇",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 19,
+        "cp": "U+2269F",
+        "score": 2.8066,
+        "ids_or_reading": "⿱亨心",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a",
+        "rank": 20,
+        "cp": "U+22EDB",
+        "score": 2.8227,
+        "ids_or_reading": "⿱𠧸支",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 1,
+        "cp": "U+2B02B",
+        "score": 1.6683,
+        "ids_or_reading": "⿱⿵𰃦禾丂／⿱⿵⿱丿冂禾丂",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 2,
+        "cp": "U+25B62",
+        "score": 2.1378,
+        "ids_or_reading": "⿱𥫗甹／⿱竹甹",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 3,
+        "cp": "U+2333C",
+        "score": 2.2094,
+        "ids_or_reading": "⿳𤰔八日／⿳𤰔八曰",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 4,
+        "cp": "U+202D2",
+        "score": 2.2314,
+        "ids_or_reading": "⿱{88}㕺／⿱亼㕺",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 5,
+        "cp": "U+21F30",
+        "score": 2.2575,
+        "ids_or_reading": "⿱屾咢",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 6,
+        "cp": "U+20DAE",
+        "score": 2.3415,
+        "ids_or_reading": "⿱吉古",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 7,
+        "cp": "U+21A91",
+        "score": 2.3499,
+        "ids_or_reading": "⿱宀𠵛",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 8,
+        "cp": "U+220A6",
+        "score": 2.4078,
+        "ids_or_reading": "⿳⺊日巾",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 9,
+        "cp": "U+21B46",
+        "score": 2.4184,
+        "ids_or_reading": "⿳艹囲⿱一寸",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 10,
+        "cp": "U+22116",
+        "score": 2.4268,
+        "ids_or_reading": "⿳由⿰𠂈{102}巾／⿳由⿰𠂈③巾",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 11,
+        "cp": "U+234DA",
+        "score": 2.4319,
+        "ids_or_reading": "⿱來兮",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 12,
+        "cp": "U+20D64",
+        "score": 2.4382,
+        "ids_or_reading": "⿱叀口",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 13,
+        "cp": "U+20336",
+        "score": 2.4566,
+        "ids_or_reading": "⿱𠂹亏",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 14,
+        "cp": "U+21A71",
+        "score": 2.4663,
+        "ids_or_reading": "⿱𡨄亏",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 15,
+        "cp": "U+21D15",
+        "score": 2.4777,
+        "ids_or_reading": "⿱屮每",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 16,
+        "cp": "U+2BE1C",
+        "score": 2.4879,
+        "ids_or_reading": "⿱{7}廾／⿱叀廾",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 17,
+        "cp": "U+20AEB",
+        "score": 2.4891,
+        "ids_or_reading": "⿱厽丂",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 18,
+        "cp": "U+2B480",
+        "score": 2.5104,
+        "ids_or_reading": "⿱⿴⿱㇒囗釆㇉／⿱⿵⿱丿冂釆丂",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 19,
+        "cp": "U+254A0",
+        "score": 2.5182,
+        "ids_or_reading": "⿱{82}石／⿱⿱𦘒一石",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71b",
+        "rank": 20,
+        "cp": "U+2CFB5",
+        "score": 2.5609,
+        "ids_or_reading": "⿻𠈌⿻一𠀁",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 1,
+        "cp": "U+F80A7",
+        "score": 2.0284,
+        "ids_or_reading": "皇",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 2,
+        "cp": "U+F6D0E",
+        "score": 2.3027,
+        "ids_or_reading": "度",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 3,
+        "cp": "U+F6A65",
+        "score": 2.3976,
+        "ids_or_reading": "卑虫",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 4,
+        "cp": "U+F8C24",
+        "score": 2.407,
+        "ids_or_reading": "東",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 5,
+        "cp": "U+F6AC4",
+        "score": 2.4818,
+        "ids_or_reading": "寔",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 6,
+        "cp": "U+F2169",
+        "score": 2.5905,
+        "ids_or_reading": "亶一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 7,
+        "cp": "U+F1FD1",
+        "score": 2.6241,
+        "ids_or_reading": "亶",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 8,
+        "cp": "U+F0094",
+        "score": 2.65,
+        "ids_or_reading": "亶一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 9,
+        "cp": "U+F1169",
+        "score": 2.6675,
+        "ids_or_reading": "寔一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 10,
+        "cp": "U+F69F9",
+        "score": 2.6692,
+        "ids_or_reading": "皇",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 11,
+        "cp": "U+F6F0D",
+        "score": 2.6822,
+        "ids_or_reading": "壹",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 12,
+        "cp": "U+FC711",
+        "score": 2.7079,
+        "ids_or_reading": "实心冠形下加点",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 13,
+        "cp": "U+F3080",
+        "score": 2.7262,
+        "ids_or_reading": "古文（左⺊、右带钩的竖与上形，左右并立）",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 14,
+        "cp": "U+F0A5D",
+        "score": 2.7313,
+        "ids_or_reading": "𡹗一类（⿱罒正）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 15,
+        "cp": "U+F01C7",
+        "score": 2.7318,
+        "ids_or_reading": "𡹖一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 16,
+        "cp": "U+F5FF0",
+        "score": 2.7437,
+        "ids_or_reading": "𡾇一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 17,
+        "cp": "U+F3CA4",
+        "score": 2.7462,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 18,
+        "cp": "U+F4A8D",
+        "score": 2.7811,
+        "ids_or_reading": "古文（⿰⺊书一类，左右并立）",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 19,
+        "cp": "U+F130A",
+        "score": 2.7987,
+        "ids_or_reading": "寔一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 20,
+        "cp": "U+F2C5A",
+        "score": 2.8113,
+        "ids_or_reading": "室一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 1,
+        "cp": "U+F868B",
+        "score": 1.5147,
+        "ids_or_reading": "專",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 2,
+        "cp": "U+F9370",
+        "score": 1.8103,
+        "ids_or_reading": "旉",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 3,
+        "cp": "U+F5202",
+        "score": 2.0087,
+        "ids_or_reading": "古文（嶼一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 4,
+        "cp": "U+F103F",
+        "score": 2.0092,
+        "ids_or_reading": "实心冠形",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 5,
+        "cp": "U+F3C5E",
+        "score": 2.1237,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 6,
+        "cp": "U+F3C68",
+        "score": 2.1563,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 7,
+        "cp": "U+F6628",
+        "score": 2.2241,
+        "ids_or_reading": "旉",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 8,
+        "cp": "U+F4D32",
+        "score": 2.2325,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 9,
+        "cp": "U+F9363",
+        "score": 2.2546,
+        "ids_or_reading": "古文",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 10,
+        "cp": "U+F512B",
+        "score": 2.2686,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 11,
+        "cp": "U+F49AA",
+        "score": 2.2843,
+        "ids_or_reading": "篆书（車一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 12,
+        "cp": "U+F2FB9",
+        "score": 2.2854,
+        "ids_or_reading": "实心符号（冠形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 13,
+        "cp": "U+F1040",
+        "score": 2.2877,
+        "ids_or_reading": "实心冠形",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 14,
+        "cp": "U+F3291",
+        "score": 2.2906,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 15,
+        "cp": "U+F3C65",
+        "score": 2.3145,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 16,
+        "cp": "U+F3C4B",
+        "score": 2.339,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 17,
+        "cp": "U+F32D8",
+        "score": 2.3453,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 18,
+        "cp": "U+F3C5F",
+        "score": 2.3458,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 19,
+        "cp": "U+F4D39",
+        "score": 2.349,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B",
+        "file": "shape-sweep-B.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 20,
+        "cp": "U+F97C0",
+        "score": 2.3496,
+        "ids_or_reading": "篆书（亼一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 1,
+        "cp": "U+F80A7",
+        "score": 2.0284,
+        "ids_or_reading": "皇",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 2,
+        "cp": "U+F6D0E",
+        "score": 2.3027,
+        "ids_or_reading": "度",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 3,
+        "cp": "U+F6A65",
+        "score": 2.3976,
+        "ids_or_reading": "卑虫",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 4,
+        "cp": "U+F8C24",
+        "score": 2.407,
+        "ids_or_reading": "東",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 5,
+        "cp": "U+F6AC4",
+        "score": 2.4818,
+        "ids_or_reading": "寔",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 6,
+        "cp": "U+F2169",
+        "score": 2.5905,
+        "ids_or_reading": "亶一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 7,
+        "cp": "U+F1FD1",
+        "score": 2.6241,
+        "ids_or_reading": "亶",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 8,
+        "cp": "U+F0094",
+        "score": 2.65,
+        "ids_or_reading": "亶一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 9,
+        "cp": "U+F1169",
+        "score": 2.6675,
+        "ids_or_reading": "寔一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 10,
+        "cp": "U+F69F9",
+        "score": 2.6692,
+        "ids_or_reading": "皇",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 11,
+        "cp": "U+F6F0D",
+        "score": 2.6822,
+        "ids_or_reading": "壹",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 12,
+        "cp": "U+FC711",
+        "score": 2.7079,
+        "ids_or_reading": "实心冠形下加点",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 13,
+        "cp": "U+F3080",
+        "score": 2.7262,
+        "ids_or_reading": "古文（左⺊、右带钩的竖与上形，左右并立）",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 14,
+        "cp": "U+F0A5D",
+        "score": 2.7313,
+        "ids_or_reading": "𡹗一类（⿱罒正）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 15,
+        "cp": "U+F01C7",
+        "score": 2.7318,
+        "ids_or_reading": "𡹖一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 16,
+        "cp": "U+F5FF0",
+        "score": 2.7437,
+        "ids_or_reading": "𡾇一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 17,
+        "cp": "U+F3CA4",
+        "score": 2.7462,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 18,
+        "cp": "U+F4A8D",
+        "score": 2.7811,
+        "ids_or_reading": "古文（⿰⺊书一类，左右并立）",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 19,
+        "cp": "U+F130A",
+        "score": 2.7987,
+        "ids_or_reading": "寔一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 20,
+        "cp": "U+F2C5A",
+        "score": 2.8113,
+        "ids_or_reading": "室一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 21,
+        "cp": "U+F837F",
+        "score": 2.8124,
+        "ids_or_reading": "宀一类（宀下两点与工）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 22,
+        "cp": "U+F1236",
+        "score": 2.8203,
+        "ids_or_reading": "𡬉一类（⿱實土）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 23,
+        "cp": "U+F79F3",
+        "score": 2.8427,
+        "ids_or_reading": "塞",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 24,
+        "cp": "U+F94F9",
+        "score": 2.8498,
+        "ids_or_reading": "实心圆下王",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 25,
+        "cp": "U+F04B3",
+        "score": 2.8531,
+        "ids_or_reading": "室",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 26,
+        "cp": "U+FCA26",
+        "score": 2.8566,
+        "ids_or_reading": "宴",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 27,
+        "cp": "U+F908B",
+        "score": 2.8675,
+        "ids_or_reading": "宐一类（宀下上形）",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 28,
+        "cp": "U+F9AA6",
+        "score": 2.8708,
+        "ids_or_reading": "東",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 29,
+        "cp": "U+F3B31",
+        "score": 2.8735,
+        "ids_or_reading": "篆书（畾一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 30,
+        "cp": "U+F09E5",
+        "score": 2.8788,
+        "ids_or_reading": "寔",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 31,
+        "cp": "U+F6052",
+        "score": 2.8814,
+        "ids_or_reading": "长下一类（⿱長至）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 32,
+        "cp": "U+F3031",
+        "score": 2.8832,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 33,
+        "cp": "U+FC9D6",
+        "score": 2.8879,
+        "ids_or_reading": "傳",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 34,
+        "cp": "U+F6036",
+        "score": 2.8921,
+        "ids_or_reading": "樹",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 35,
+        "cp": "U+F300C",
+        "score": 2.895,
+        "ids_or_reading": "实心（回下而）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 36,
+        "cp": "U+F0F89",
+        "score": 2.9054,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 37,
+        "cp": "U+F3B38",
+        "score": 2.9191,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 38,
+        "cp": "U+F868D",
+        "score": 2.9278,
+        "ids_or_reading": "寔",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 39,
+        "cp": "U+F02F9",
+        "score": 2.931,
+        "ids_or_reading": "𡾑一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a",
+        "rank": 40,
+        "cp": "U+F1514",
+        "score": 2.9323,
+        "ids_or_reading": "塞",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 1,
+        "cp": "U+F868B",
+        "score": 1.5147,
+        "ids_or_reading": "專",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 2,
+        "cp": "U+F9370",
+        "score": 1.8103,
+        "ids_or_reading": "旉",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 3,
+        "cp": "U+F5202",
+        "score": 2.0087,
+        "ids_or_reading": "古文（嶼一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 4,
+        "cp": "U+F103F",
+        "score": 2.0092,
+        "ids_or_reading": "实心冠形",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 5,
+        "cp": "U+F3C5E",
+        "score": 2.1237,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 6,
+        "cp": "U+F3C68",
+        "score": 2.1563,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 7,
+        "cp": "U+F6628",
+        "score": 2.2241,
+        "ids_or_reading": "旉",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 8,
+        "cp": "U+F4D32",
+        "score": 2.2325,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 9,
+        "cp": "U+F9363",
+        "score": 2.2546,
+        "ids_or_reading": "古文",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 10,
+        "cp": "U+F512B",
+        "score": 2.2686,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 11,
+        "cp": "U+F49AA",
+        "score": 2.2843,
+        "ids_or_reading": "篆书（車一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 12,
+        "cp": "U+F2FB9",
+        "score": 2.2854,
+        "ids_or_reading": "实心符号（冠形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 13,
+        "cp": "U+F1040",
+        "score": 2.2877,
+        "ids_or_reading": "实心冠形",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 14,
+        "cp": "U+F3291",
+        "score": 2.2906,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 15,
+        "cp": "U+F3C65",
+        "score": 2.3145,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 16,
+        "cp": "U+F3C4B",
+        "score": 2.339,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 17,
+        "cp": "U+F32D8",
+        "score": 2.3453,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 18,
+        "cp": "U+F3C5F",
+        "score": 2.3458,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 19,
+        "cp": "U+F4D39",
+        "score": 2.349,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 20,
+        "cp": "U+F97C0",
+        "score": 2.3496,
+        "ids_or_reading": "篆书（亼一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 21,
+        "cp": "U+F32D1",
+        "score": 2.3552,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 22,
+        "cp": "U+F49DF",
+        "score": 2.3555,
+        "ids_or_reading": "古文（鹽一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 23,
+        "cp": "U+F4B8F",
+        "score": 2.3638,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 24,
+        "cp": "U+F457E",
+        "score": 2.3672,
+        "ids_or_reading": "篆书（讚一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 25,
+        "cp": "U+F1864",
+        "score": 2.3768,
+        "ids_or_reading": "实心（目形带卷）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 26,
+        "cp": "U+F3987",
+        "score": 2.3785,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 27,
+        "cp": "U+F2CF3",
+        "score": 2.3855,
+        "ids_or_reading": "实心圆",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 28,
+        "cp": "U+F461E",
+        "score": 2.3923,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 29,
+        "cp": "U+F5660",
+        "score": 2.394,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 30,
+        "cp": "U+F54C1",
+        "score": 2.3972,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 31,
+        "cp": "U+FC6BC",
+        "score": 2.3973,
+        "ids_or_reading": "粗线（⺌下田）",
+        "same_form": false,
+        "class": "same top ⺊ or ⺊日 (or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 32,
+        "cp": "U+F52BC",
+        "score": 2.3994,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 33,
+        "cp": "U+F3B95",
+        "score": 2.4006,
+        "ids_or_reading": "古文（⿰口癶一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 34,
+        "cp": "U+F4BBB",
+        "score": 2.4009,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 35,
+        "cp": "U+F4641",
+        "score": 2.4049,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 36,
+        "cp": "U+F42CE",
+        "score": 2.4138,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 37,
+        "cp": "U+F70C7",
+        "score": 2.4171,
+        "ids_or_reading": "専、旉一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 38,
+        "cp": "U+F551C",
+        "score": 2.4184,
+        "ids_or_reading": "篆书",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 39,
+        "cp": "U+F3613",
+        "score": 2.4197,
+        "ids_or_reading": "古文（⿰目龹一类）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "checkpoint": "B planef deepened",
+        "file": "shape-sweep-B-planef40.json",
+        "font": "guji-planef.ttf",
+        "query": "rough-e71b",
+        "rank": 40,
+        "cp": "U+F4D33",
+        "score": 2.4209,
+        "ids_or_reading": "篆书（⿰目喜一类）",
+        "same_form": false,
+        "class": null
+      }
+    ],
+    "result": "未发现同形字",
+    "note": "planef holds same-form glyphs of the three donors (𡥣 at U+F8DE5, 𫵁 at U+FCA6B, 𤓳 at U+F99BE), all of them other characters; the nearest listed forms with the same top are ⿳⺊日巾 U+220A6 and ⿳⺊日子 itself"
+  },
+  "user_rule": "2026-11-26：不应该追求与截图字形绝对相似，而是应该与小字字体的风格保持一致。Every part keeps its native size.",
+  "allocation": {
+    "slots": [
+      "E71A",
+      "E71B"
+    ],
+    "note": "E701 and E704-E719 occupied; E702 and E703 reserved for diagnostics; E71A and E71B are the first free slots."
+  },
+  "rollback": {
+    "git_head": "0bafe77545dc02f39dc02e6e182971aaa50010f3",
+    "font_git_blob": "b24b330e73b0b9eaa1c0af1a537e9daa6bee523d"
+  }
+}

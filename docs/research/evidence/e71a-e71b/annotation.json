@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-26T19:06:14+08:00",
+  "page": 733,
+  "path": "kangxi-gold/annotations/0733.gj",
+  "tracked": true,
+  "replacements": 4,
+  "before_sha256": "27be118a419cd9b5883a04b36831328d112e788ffba26367e7622c98abeb580d",
+  "after_sha256": "d4edba81d0d964678ad107aa473937843e5ad2013bbbda6088e0c7b05f22bbb9",
+  "before_line": "畫。【韻寶】作A。【說文長箋】作B。//:A字原刻下从上。B字原刻下从𠀁。",
+  "after_line": "畫。【韻寶】作。【說文長箋】作。//:字原刻下从上。字原刻下从𠀁。",
+  "committed_line_at_head": "畫。【韻寶】作𠧢。【說文長箋】作𡥣。//:𠧢字原刻下从上。𡥣字原刻下从𠀁。",
+  "where": [
+    "text: 【韻寶】作⿳⺊日上。",
+    "text: 【說文長箋】作⿳⺊日𠀁。",
+    "comment: //:⿳⺊日上字原刻下从上。⿳⺊日𠀁字原刻下从𠀁。"
+  ],
+  "other_text_unchanged": true,
+  "derived_text": {
+    "E71A": 1,
+    "E71B": 1,
+    "letters_left": 0,
+    "line": "集韻專古作𠧡註詳寸部八畫𠧢玉篇古文專字註詳寸部八畫韻寶作說文長箋作㔽字彙補同卣",
+    "small_runs": [],
+    "source_sha256": "d4edba81d0d964678ad107aa473937843e5ad2013bbbda6088e0c7b05f22bbb9"
+  },
+  "note": "The page was being proofread by the user; the letters A and B were the user's own placeholders for the two forms. The replacement was made on disk and does not pass through the editor, so the edit history of the page has no entry for it. HEAD still carries the station's 𠧢 and 𡥣; the change stays in the working tree for the user's proofreading batch and is not part of the font commit.",
+  "git_scope": "not committed with the font work; belongs to the next kangxi-gold batch"
+}

@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-26T15:40:48+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching the patcher; scratch copies in memory only",
+  "gate": 4.5,
+  "scores": {
+    "U+E71A": {
+      "composition-U+E71A": 3.348,
+      "top-and-middle-only": 8.199,
+      "bottom-only": 10.267,
+      "𡥣-top-donor": 3.677,
+      "𫵁-bottom-donor": 3.448,
+      "the-other-slot-U+E71B": 4.183
+    },
+    "U+E71B": {
+      "composition-U+E71B": 3.593,
+      "top-and-middle-only": 9.071,
+      "bottom-only": 6.737,
+      "𡥣-top-donor": 4.016,
+      "𤓳-bottom-donor": 5.026,
+      "the-other-slot-U+E71A": 5.319
+    }
+  },
+  "decision": "The scan score is a regression tripwire here, not a target: the glyph follows the small font, not the woodblock (user rule, 2026-11-26). The woodblock stacks the three parts in a tall, narrow cell; the font keeps the top and middle of 𡥣 at their own size and height and gives the bottom the space under 日. The gate rejects a missing part (top-only and bottom-only are recorded as controls)."
+}
