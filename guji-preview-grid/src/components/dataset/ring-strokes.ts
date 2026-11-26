@@ -96,6 +96,15 @@ export function withholdUncertain(hints: readonly RingHint[]): RingHint[] {
   return changed ? out : [...hints];
 }
 
+/** 一份转写上的全部圈注提示：先对齐一遍，再融合余画（读不出的按余画、叠放次序推定，读出的与余画核对），
+ *  选好落点后对齐定稿。余画没给到时，落点拿不准的数字圈先不给数字。
+ *  校对区给当前文本算提示、「格式化」逐个确认圈注时按补上之后的文本重算，用的都是它 */
+export function ringHintsFor(doc: IRDocument, page: L3Page, scan: ScanGrid, text: string, strokes: HeadStrokes | null): RingHint[] {
+  const base = resolveRings(doc, page, scan, text);
+  if (!strokes) return withholdUncertain(base);
+  return resolveRings(doc, page, fuseRingStrokes(doc, page, scan, text, strokes, base), text, strokes);
+}
+
 /** 余画要查的字头：每个待补的圈可能标的所有字头（落点确定时只有一个）。一次查询至多 64 个，多了的查不到 */
 export function ringStrokeHeads(hints: readonly RingHint[], cap = 64): Set<string> {
   const heads = [...new Set(hints.flatMap((hint) =>

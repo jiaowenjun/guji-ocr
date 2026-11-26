@@ -32,7 +32,9 @@
   每处是 `{ "from": 起始, "to": 结束, "insert": 换成的文本 }`，即把 `[from, to)` 换成 `insert`。
   `event` 常见值：`input.type` 键入与输入法（输入法的中间态 `input.type.compose` 也逐条记）、
   `delete.*` 删除、`paste` 粘贴、`undo` / `redo`、`input.hint` 点提示补 `*` 或圈注、
-  `input.heading` 点工具栏「插入标题行」（在页首第一个字头前插入 `#**X部$`）；
+  `input.heading` 点工具栏「插入标题行」（在页首第一个字头前插入 `#**X部$`）、
+  `input.ring-confirm` 点「格式化」时自动确认的圈注预览（先于格式化逐处补 `#(标签)`，每处一条；逐个左键确认的仍记
+  `input.hint`）；
   自定义键位和 vim 的一部分改动没有事件名，记 `null`。
 - **text**：没有逐处改动的整篇改写，直接给出改写后的全文。`reason` 取值：
   `format` 点了「格式化」；`restore` 恢复了上次离开页面时没写盘的改动；

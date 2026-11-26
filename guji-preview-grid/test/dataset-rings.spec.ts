@@ -1,15 +1,25 @@
 // @vitest-environment jsdom
 // 真实 DatasetView → IR → 原图圈注对齐 → 原图侧的圈与编辑器的插入命令；只替换编辑器输入和无布局能力的外壳。
+// 「格式化先确认圈注预览」那一段里 /dataset/save 模拟服务端写盘，保存请求留给服务端的历史规则核对。
 import { act, createElement, useImperativeHandle, type ComponentProps, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DatasetView } from "../src/components/dataset/DatasetView";
 import type { GujiEditor } from "../src/components/editor/GujiEditor";
 import type { ScanGrid } from "../src/components/dataset/scan-grid";
+import type { SaveRequest } from "../src/components/dataset/autosave";
+import { formatDocument } from "../src/components/dataset/format-document";
 import { KANGXI_DATASET, parseKangxiDocument } from "../src/datasets/kangxi";
 import { layout3 } from "../src/ir/layout3";
 import { bandCursorTarget } from "../src/ir/linkage";
+import { planHistory, replayHistory, textHash } from "../scripts/dataset-save-plugin";
 import { gridFor, ringsFor } from "./helpers/scan-grid-fixture";
+
+vi.mock("sonner", () => {
+  const toast = Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), warning: vi.fn(), loading: vi.fn(), dismiss: vi.fn() });
+  return { toast };
+});
 
 let editor: ComponentProps<typeof GujiEditor>;
 const revealPosition = vi.fn();
@@ -35,6 +45,9 @@ let strokeOutages = 0;
 let strokeCalls = 0;
 /** 应答里不带余画字段（接口出错时的样子） */
 let strokeMalformed = false;
+/** 发出的保存请求（按先后）；saveBehavior 是服务端对它的处置 */
+const saves: SaveRequest[] = [];
+let saveBehavior: "ok" | "fail" = "ok";
 const strokesOf = (table: Record<string, number | null>) => Object.fromEntries(Object.entries(table).map(([head, extra]) => [head.codePointAt(0)!, extra]));
 let root: Root | null = null;
 let container: HTMLDivElement;
@@ -80,6 +93,9 @@ beforeEach(() => {
   revealPosition.mockReset().mockImplementation((position: number) => editor.onCursor?.(position));
   insertText.mockReset();
   strokeTable = {}; strokeOutages = 0; strokeCalls = 0; strokeMalformed = false;
+  saves.length = 0; saveBehavior = "ok";
+  localStorage.clear();
+  vi.clearAllMocks();
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
@@ -99,6 +115,14 @@ beforeEach(() => {
     if (url === "/dataset/scan-grid") {
       const { grid } = books.get(JSON.parse(String(init?.body)).page as number)!;
       return { ok: true, json: async () => ({ ok: true, ...grid }) };
+    }
+    if (url === "/dataset/save") {
+      // 写盘是同步记下的：卸载时那次送出不能落到下一条用例的书上
+      const request = JSON.parse(String(init?.body)) as SaveRequest;
+      saves.push(request);
+      if (saveBehavior === "fail") return { ok: false, json: async () => ({ ok: false, error: "磁盘已满" }) };
+      books.get(request.page)!.source = request.content;
+      return { ok: true, json: async () => ({ ok: true, changed: true, recorded: request.changes.length }) };
     }
     const gj = /\/(\d+)\.gj$/.exec(url);
     if (gj) return { ok: true, text: async () => books.get(Number(gj[1]))!.source };
@@ -478,5 +502,265 @@ describe("原图圈注（数据集校对区）", () => {
     await settle();
     expect(container.textContent).toContain(".gj 编辑器 · @1");
     expect(rings().map((ring) => ring.textContent)).toEqual(["增"]);
+  });
+});
+
+describe("点格式化：先把未录的圈注预览都确认掉，再格式化", () => {
+  const format = (source: string) => formatDocument(source, KANGXI_DATASET.layout).text;
+  // 右起第 1 大列：九、增 叠在字头 甲 上；第 2 大列：十二 在字头 丁 上。standard 是补全了圈注的标准写法
+  const standard = format("@1\n\n#(九)(增)甲\n乙乙乙乙$\n#(十二)丁\n戊戊戊戊\n");
+  /** 草稿：标准写法去掉三个圈注 */
+  const draft = standard.replace("#(九)(增)甲", "#甲").replace("#(十二)丁", "#丁");
+  /** 逐个左键确认之后的写法：每个圈注自带 #，字头前还有一个 # */
+  const accepted = draft.replace("#甲", "#(九)#(增)#甲").replace("#丁", "#(十二)#丁");
+  /** 等保存的应答落地 */
+  const saved = () => act(async () => { await vi.advanceTimersByTimeAsync(0); });
+  /** 发出的保存请求：全文、来源、逐处改动的事件名 */
+  const sent = () => saves.map((save) => [save.content, save.reason, save.changes.map((change) => change.event)]);
+  const confirmed = ["input.ring-confirm", "input.ring-confirm", "input.ring-confirm"];
+  /** 三处的圈注预览：原图的圈、渲染图的环、编辑器的标记 */
+  const previews = () => [rings().map((ring) => ring.dataset.scanRing), matrixRings().length, editor.hints?.length ?? 0];
+  /** 发出的保存请求按服务端的规则各记下什么（首次保存还没有历史，先记基线），以及逐条重放出的全文 */
+  const history = (before: string) => {
+    const records = saves.flatMap((save, k) => planHistory({
+      disk: k === 0 ? before : saves[k - 1]!.content, content: save.content, changes: save.changes, reason: save.reason,
+      lastHash: k === 0 ? null : textHash(saves[k - 1]!.content), now: k + 1,
+    }));
+    return {
+      kinds: records.map((record) => (record.k === "edit" ? `edit ${record.event}` : record.k === "text" ? `text ${record.reason}` : record.k)),
+      texts: replayHistory(records.map((record) => JSON.stringify(record))).map((state) => state.text),
+    };
+  };
+
+  it("三个圈注先按逐个左键的写法补上，写一次盘；格式化在补上之后的文本上做，再写一次。历史里先是一条条确认，再是整篇的 format", async () => {
+    await openPage(draft, standard);
+    expect(previews()).toEqual([["pending", "pending", "pending"], 3, 3]);
+    expect(format(accepted)).toBe(standard); // 格式化把 #(九)#(增)#甲 归一成 #(九)(增)甲
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(sent()).toEqual([[accepted, undefined, confirmed], [standard, "format", []]]);
+    // 位置是前面几处补上之后的：同一处先上圈、再下圈，然后是第 2 大列的
+    const [head, ding] = [draft.indexOf("#甲"), draft.indexOf("#丁")];
+    expect(saves[0]!.changes.map((change) => change.ops)).toEqual([
+      [{ from: head, to: head, insert: "#(九)" }],
+      [{ from: head + 4, to: head + 4, insert: "#(增)" }],
+      [{ from: ding + 8, to: ding + 8, insert: "#(十二)" }],
+    ]);
+    expect(history(draft)).toEqual({
+      kinds: ["baseline", ...confirmed.map((event) => `edit ${event}`), "text format"],
+      texts: [
+        draft,
+        draft.replace("#甲", "#(九)#甲"),
+        draft.replace("#甲", "#(九)#(增)#甲"),
+        accepted,
+        standard,
+      ],
+    });
+    expect(editor.value).toBe(standard);
+    expect(previews()).toEqual([["done", "done", "done"], 0, 0]);
+    expect(container.textContent).toContain("与数据集一致");
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已格式化（先确认 3 处圈注；流式＋均式排版、括号归一、字头独占一行）并保存 0001.gj");
+    // 不是点提示：编辑器没收到插入命令，逐个左键的 input.hint 也没有混进来
+    expect(insertText).not.toHaveBeenCalled();
+    expect(JSON.stringify(saves)).not.toContain("input.hint");
+    // 再点一次：没有要补的圈注了，也已是标准写法
+    saves.length = 0;
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(saves).toEqual([]);
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已是标准写法，无需格式化");
+  });
+
+  it("标签读不出的圈：补的是空的 #()，通知里说明有两处待填；格式化后原图上两个圈都留着等填，渲染图和编辑器里没有预览了", async () => {
+    await openPage(draft, standard, { 0: null }); // 第 1 大列的两个圈都读不出：上圈留给读者，下圈按叠放次序推定为 增
+    expect(matrixRings().map((mark) => mark.textContent)).toEqual(["?", "增", "十二"]);
+    await act(async () => button("格式化").click());
+    await saved();
+    const withHoles = draft.replace("#甲", "#()#()#甲").replace("#丁", "#(十二)#丁");
+    expect(sent()).toEqual([[withHoles, undefined, confirmed], [format(withHoles), "format", []]]);
+    expect(saves[0]!.changes.map((change) => change.ops[0]!.insert)).toEqual(["#()", "#()", "#(十二)"]);
+    // 空的 #() 是两个大字 ( )，格式化不动它，只把它后面的 # 并掉
+    expect(editor.value).toContain("#()()甲");
+    expect(rings().map((ring) => [ring.dataset.scanRing, ring.title.includes("已补上空的 #()")])).toEqual([["uncertain", true], ["uncertain", true], ["done", false]]);
+    expect([matrixRings(), editor.hints]).toEqual([[], []]);
+    expect(toast.success).toHaveBeenLastCalledWith(expect.stringContaining("先确认 3 处圈注（2 处补的是空的 #()，标签待填）"));
+  });
+
+  it("与逐个左键点完相同：读得出的、读不出的叠圈、页尾叠圈、落点拿不准的，点「格式化」补出来的文本都等于一个一个点出来的", async () => {
+    /** 原图上还待补的圈：已补了空 #() 的圈也画成按钮（点了只把光标放回括号里），不算 */
+    const waiting = () => rings().filter((ring) => ring.tagName === "BUTTON" && !ring.title.includes("已补上空的 #()"));
+    /** 把原图上待补的圈从上到下逐个点完 */
+    const clickAll = async (source: string) => {
+      let current = source;
+      for (let guard = 0; guard < 20; guard++) {
+        const next = waiting()[0];
+        if (!next) return current;
+        insertText.mockClear();
+        await act(async () => (next as HTMLButtonElement).click());
+        const [at, insert] = insertText.mock.calls[0];
+        current = current.slice(0, at) + insert + current.slice(at);
+        await act(async () => editor.onChange(current));
+      }
+      throw new Error("点不完");
+    };
+    const tail = format(`@1\n\n#甲\n${"乙".repeat(18)}\n${"乙".repeat(18)}\n#(十九)\n#(增)\n`);
+    const fuzzy = "@1\n\n#(九)甲\n乙乙\n#丙\n乙乙\n";
+    const split = "@1\n\n#(增)甲\n乙乙乙乙$\n#(九)丁\n乙乙\n#丙\n乙乙\n";
+    const cases: Array<{ source: string; reference: string; rings: number; labels?: Record<number, string | null>; tweak?: (grid: ScanGrid) => ScanGrid }> = [
+      { source: draft, reference: standard, rings: 3 },
+      { source: draft, reference: standard, rings: 3, labels: { 0: null } },
+      { source: tail.replace("#(十九)\n", "").replace("#(增)\n", ""), reference: tail, rings: 2 },
+      { source: uncircled(fuzzy), reference: fuzzy, rings: 1, tweak: (g) => ({ ...g, large_rows: g.large_rows.map(() => []) }) },
+      // 第 2 大列的九 落点拿不准、字头余画又没查到：照旧给数字（余画查过了，只是站方没收录），重算时也得带着这份余画
+      { source: uncircled(split), reference: split, rings: 2, tweak: (g) => ({ ...g, large_rows: g.large_rows.map((rows, band) => band === 1 ? [] : rows) }) },
+    ];
+    // 第 2 个用例是「上圈读不出、下圈按位次推定为增」：上圈补了空的 #() 之后，下圈补的也是空的 #()，不是 #(增)
+    for (const [k, page] of cases.entries()) {
+      // 每一轮都卸掉上一轮的页面：按钮是按文字在全文档里找的，留着旧页面会点到它的
+      const fresh = async () => {
+        if (root) await act(async () => root!.unmount()); // 卸载时的送出不落到下一轮
+        await openPage(page.source, page.reference, page.labels, page.tweak);
+        await flush();
+      };
+      await fresh();
+      expect(waiting(), `用例 ${k}`).toHaveLength(page.rings);
+      const clicked = await clickAll(page.source);
+      expect(waiting(), `用例 ${k}`).toHaveLength(0);
+      await fresh();
+      await flush();
+      saves.length = 0;
+      await act(async () => button("格式化").click());
+      await saved();
+      expect(saves[0]!.reason, `用例 ${k}`).toBeUndefined();
+      expect(saves[0]!.content, `用例 ${k}`).toBe(clicked);
+      if (k === 1) expect([saves[0]!.content.includes("#()#()#甲"), saves[0]!.content.includes("#(增)")]).toEqual([true, false]);
+      expect(waiting(), `用例 ${k}`).toHaveLength(0);
+    }
+  });
+
+  it("右键删除的是排在最前面的那个预览：格式化从后面的补起，它不补", async () => {
+    await openPage(draft, standard);
+    await act(async () => rightClick(rings()[0])); // 九：不要这个提示
+    await act(async () => button("格式化").click());
+    await saved();
+    const two = draft.replace("#甲", "#(增)#甲").replace("#丁", "#(十二)#丁");
+    expect(sent()).toEqual([[two, undefined, confirmed.slice(0, 2)], [format(two), "format", []]]);
+    expect(saves[0]!.changes.map((change) => change.ops[0]!.insert)).toEqual(["#(增)", "#(十二)"]);
+    expect(editor.value).not.toContain("#(九)");
+    expect(previews()).toEqual([["done", "done"], 0, 0]);
+    expect(toast.success).toHaveBeenLastCalledWith(expect.stringContaining("先确认 2 处圈注；"));
+  });
+
+  it("之前点过、已经补了空 #() 的圈不再补：格式化只确认其余的预览", async () => {
+    await openPage(draft, standard, { 0: null });
+    // 先点最上面的圈：补了空的 #()，等填。同一叠的下面那个圈这时也只剩空的 #() 可补
+    await act(async () => (rings()[0] as HTMLButtonElement).click());
+    const [hole] = insertText.mock.calls[0];
+    await act(async () => editor.onChange(draft.slice(0, hole) + "#()" + draft.slice(hole)));
+    expect(rings()[0].title).toContain("已补上空的 #()");
+    expect(previews()).toEqual([["uncertain", "pending", "pending"], 2, 2]);
+    await act(async () => button("格式化").click());
+    await saved();
+    const [head, ding] = [draft.indexOf("#甲"), draft.indexOf("#丁")];
+    expect(saves[0]!.changes.map((change) => change.ops)).toEqual([
+      [{ from: head + "#()".length, to: head + "#()".length, insert: "#()" }],
+      [{ from: ding + "#()#()".length, to: ding + "#()#()".length, insert: "#(十二)" }],
+    ]);
+    expect(saves[0]!.content).toBe(draft.replace("#甲", "#()#()#甲").replace("#丁", "#(十二)#丁"));
+    expect(rings().filter((ring) => ring.title.includes("已补上空的 #()"))).toHaveLength(2);
+    expect(editor.value).toContain("#()()甲");
+    expect(toast.success).toHaveBeenLastCalledWith(expect.stringContaining("先确认 2 处圈注（1 处补的是空的 #()，标签待填）"));
+  });
+
+  it("落点拿不准的圈照补（与左键同样补在候选里最靠前的一处），通知里提醒核对", async () => {
+    // 原图一个字头槽都没认出来、字头余画也查不到：九 圈在 甲、丙 之间拿不准
+    const ref = "@1\n\n#(九)甲\n乙乙\n#丙\n乙乙\n";
+    const source = uncircled(ref);
+    await openPage(source, ref, {}, (g) => ({ ...g, large_rows: g.large_rows.map(() => []) }));
+    await flush();
+    expect(rings()[0].title).toContain("对应的字头不能确定");
+    await act(async () => button("格式化").click());
+    await saved();
+    const at = source.indexOf("#甲");
+    expect(saves[0]!.changes.map((change) => change.ops)).toEqual([[{ from: at, to: at, insert: "#(九)" }]]);
+    expect(saves[0]!.changes[0]).toMatchObject({ event: "input.ring-confirm" });
+    expect(editor.value).toBe(format(source.slice(0, at) + "#(九)" + source.slice(at)));
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已格式化（先确认 1 处圈注（1 处落点拿不准，请核对位置）；流式＋均式排版、括号归一、字头独占一行）并保存 0001.gj");
+  });
+
+  it("右键删除过的预览不算数：格式化不补它", async () => {
+    await openPage(draft, standard);
+    await act(async () => rightClick(rings()[1])); // 增：不要这个提示
+    expect(previews()).toEqual([["pending", "pending"], 2, 2]);
+    await act(async () => button("格式化").click());
+    await saved();
+    const two = draft.replace("#甲", "#(九)#甲").replace("#丁", "#(十二)#丁");
+    expect(sent()).toEqual([[two, undefined, confirmed.slice(0, 2)], [format(two), "format", []]]);
+    expect(saves[0]!.changes.map((change) => change.ops[0]!.insert)).toEqual(["#(九)", "#(十二)"]);
+    expect(editor.value).not.toContain("#(增)");
+    // 九、十二 已录；增 仍然没录，只是它的预览被删掉了
+    expect(previews()).toEqual([["done", "done"], 0, 0]);
+    expect(toast.success).toHaveBeenLastCalledWith(expect.stringContaining("先确认 2 处圈注；"));
+  });
+
+  it("页尾的圈（字头在下一页）：两处接在页尾，上下各一行；别的本来就是标准写法，所以只写一次盘", async () => {
+    const tail = format(`@1\n\n#甲\n${"乙".repeat(18)}\n${"乙".repeat(18)}\n#(十九)\n#(增)\n`);
+    const source = tail.replace("#(十九)\n", "").replace("#(增)\n", "");
+    expect(format(source)).toBe(source);
+    await openPage(source, tail);
+    expect(previews()).toEqual([["pending", "pending"], 2, 2]);
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(saves).toHaveLength(1);
+    expect(saves[0]!.changes.map((change) => change.ops)).toEqual([
+      [{ from: source.length, to: source.length, insert: "#(十九)\n" }],
+      [{ from: source.length + "#(十九)\n".length, to: source.length + "#(十九)\n".length, insert: "#(增)\n" }],
+    ]);
+    expect(saves[0]!.reason).toBeUndefined();
+    expect(history(source).kinds).toEqual(["baseline", "edit input.ring-confirm", "edit input.ring-confirm"]);
+    expect(editor.value).toBe(tail);
+    expect(previews()).toEqual([["done", "done"], 0, 0]);
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已格式化（先确认 2 处圈注）并保存 0001.gj");
+  });
+
+  it("快捷键 Ctrl-⌥-F 与按钮是同一个入口：同样先确认圈注预览", async () => {
+    await openPage(draft, standard);
+    await act(async () => editor.onFormat!());
+    await saved();
+    expect(sent()).toEqual([[accepted, undefined, confirmed], [standard, "format", []]]);
+    expect(previews()).toEqual([["done", "done", "done"], 0, 0]);
+  });
+
+  it("没有未录的圈注、已是标准写法：照旧只提示，不写盘", async () => {
+    await openPage(standard, standard);
+    expect(previews()).toEqual([["done", "done", "done"], 0, 0]);
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(saves).toEqual([]);
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已是标准写法，无需格式化");
+  });
+
+  it("没写上：不报成功，确认与格式化的结果都留在编辑器里等重试；重试成功后历史里是一次整篇改写", async () => {
+    saveBehavior = "fail";
+    await openPage(draft, standard);
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(sent()).toEqual([[accepted, undefined, confirmed]]);
+    expect(editor.value).toBe(standard);
+    expect(toast.success).not.toHaveBeenCalled();
+    expect(container.textContent).toContain("未保存：磁盘已满");
+    // 一秒后重试：两步并成一次送出。改动施行出来的是补了圈注、还没格式化的文本，与全文对不上，
+    // 服务端记一份全文、标明来自格式化
+    saveBehavior = "ok";
+    await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+    await saved();
+    expect(saves).toHaveLength(2);
+    expect(sent().at(-1)).toEqual([standard, "format", confirmed]);
+    const last = saves[1]!;
+    const records = planHistory({ disk: draft, content: last.content, changes: last.changes, reason: last.reason, lastHash: null, now: 2 });
+    expect(records.map((record) => (record.k === "text" ? `text ${record.reason}` : record.k))).toEqual(["baseline", "text format"]);
+    expect(replayHistory(records.map((record) => JSON.stringify(record))).at(-1)!.text).toBe(standard);
+    expect(container.textContent).toContain("与数据集一致");
+    expect(previews()).toEqual([["done", "done", "done"], 0, 0]);
   });
 });

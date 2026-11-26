@@ -249,6 +249,24 @@ describe("原图圈注 → 转写里的圈注", () => {
     expect(applied(lower, upper)).toBe("@1\n\n#()#(增)#甲\n乙乙乙乙\n");
   });
 
+  it("格式化把同行重复的 # 并掉之后（#()#()#甲 写作 #()()甲）：两个空的 #() 仍各对着一个圈，不再补", () => {
+    const merged = "@1\n\n#()()甲\n乙乙乙乙\n";
+    const holes = find(merged, stack, unread(0, 1));
+    expect(holes.map((hint) => [hint.stack, hint.done, hint.open, hint.insertAt, hint.caret])).toEqual([
+      [0, false, true, at(merged, "#()"), at(merged, "#()") + 2],
+      [1, false, true, at(merged, "()甲"), at(merged, "()甲") + 2],
+    ]);
+    expect(ringTitle(holes[1]!)).toContain("已补上空的 #()");
+    // 上圈填上标签：它已录，下圈还是空的 #()
+    const filled = merged.replace("#()", "#(十二)");
+    expect(find(filled, stack, unread(0, 1)).map((hint) => [hint.done, hint.open === true])).toEqual([[true, false], [false, true]]);
+    // 圈注之后、字头之前的空 #() 同理（#(九)#()#甲 → #(九)()甲）
+    const after = "@1\n\n#(九)()甲\n乙乙乙乙\n";
+    expect(find(after, stack, unread(1)).map((hint) => [hint.done, hint.open === true, hint.insert])).toEqual([[true, false, "#(九)"], [false, true, "#()"]]);
+    // 带标签的圈注不会被当成空圈
+    expect(find("@1\n\n#()(增)甲\n乙乙乙乙\n", stack, unread(0)).map((hint) => [hint.done, hint.open === true])).toEqual([[false, true], [true, false]]);
+  });
+
   it("空的 #() 补在那里之后标签才读出来（余画查到了）：仍然只把光标放回括号里，不再补一遍", () => {
     const typed = "@1\n\n#()#甲\n乙乙乙乙\n";
     const [open, low] = find(typed, stack);

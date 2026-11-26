@@ -102,7 +102,8 @@ interface PageSave {
   buffer: string | null;
   /** 还没写盘的改动，按发生顺序 */
   changes: DocChange[];
-  reason: SaveReason | undefined;
+  /** 还没写盘的改动里整篇改写的来源。写盘成功才随它一起清掉：送出期间又来的一次带着自己的来源，留给下一次送出 */
+  reason: { value: SaveReason } | undefined;
   status: SaveStatus;
   timer: ReturnType<typeof setTimeout> | undefined;
   /** 已重试的次数 */
@@ -165,7 +166,7 @@ export class Autosave {
     if (p.buffer === content) return;
     p.buffer = content;
     if (changes.length) p.changes.push(...changes);
-    if (reason) p.reason = reason;
+    if (reason) p.reason = { value: reason };
     p.retries = 0;
     this.drafts?.save(page, content);
     this.onBuffer(page, content);
@@ -254,9 +255,10 @@ export class Autosave {
       // 送出的改动抄一份：在途期间新来的会追加到 p.changes 上
       const count = p.changes.length;
       const changes = [...p.changes];
+      const reason = p.reason;
       this.setStatus(p, "saving");
       try {
-        await this.send({ page, content, changes, reason: p.reason });
+        await this.send({ page, content, changes, reason: reason?.value });
       } catch (e) {
         if (p.buffer !== null && !this.disposed) {
           this.setStatus(p, "error", e instanceof Error ? e.message : String(e));
@@ -273,7 +275,8 @@ export class Autosave {
         return false;
       }
       p.retries = 0;
-      p.reason = undefined;
+      // 来源随这次送出用掉了（送出期间没换过新的）
+      if (p.reason === reason) p.reason = undefined;
       // 送出的改动已经记入历史；期间新来的还留在 changes 里
       p.changes = p.changes.slice(count);
       if (p.buffer === content) {

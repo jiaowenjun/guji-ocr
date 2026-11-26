@@ -382,8 +382,9 @@ export function resolveRings(doc: IRDocument, page: L3Page, scan: ScanGrid, text
     const chosen = target >= 0 ? T[target] : undefined;
     const item = chosen?.kind === "large" ? chosen.item : null;
     const insertAt = item ? clusterAt(text, lines, item, stack) : null;
-    // 这个圈空的 #() 已经补在那里：等读者填，不再补
-    const open = insertAt !== null && text.startsWith("#()", insertAt);
+    // 这个圈空的 #() 已经补在那里：等读者填，不再补。格式化会把同行重复的 # 并掉（#()#()#甲 → #()()甲），
+    // 第二个起的空圈前面没有 #，也认
+    const open = insertAt !== null && (text.startsWith("#()", insertAt) || text.startsWith("()", insertAt));
     // 光标放进括号里：已补的空 #() 是第 2 个字符之后，否则按要插入的 #() 算
     hints.push({ ...base, done: false, insertAt, open, caret: insertAt === null ? undefined : insertAt + (open ? 2 : base.insert.indexOf(")")),
       certain: !open && item !== null && (picked !== undefined || firstLarge(hi) === target), head: item ? headAfter(target) : null, typed: null,

@@ -35,6 +35,7 @@ import type { DatasetConfig } from "@/datasets/config";
 import { resolveDatasetIndexConfig } from "@/datasets/kangxi";
 import { Autosave, type SaveRequest } from "@/components/dataset/autosave";
 import type { DocChange } from "@/components/editor/changes";
+import { ringAcceptNote, ringConfirmChanges, type RingAccept } from "./ring-confirm";
 
 export interface PageEntry {
   page: number;
@@ -360,26 +361,37 @@ export function DatasetView({
   /** 格式化（一键）：<U+xxxx>编号转写为实际字符、全角及行首半角空格逐个→*、行内半角空格串→*、正文后尾空白清除、
    *  ◎→〇、•・→·、〔书名〕→【书名】、全角括号/速记归一、#(X 补右括号、同行重复 # 合并、行首逗号回贴前行大字、自动流式＋均式折行，
    *  保留大小字边界与显式 $ 换列。
-   *  格式化即保存（2026-11-15）：不等防抖立刻写盘，缓冲与磁盘同形；没写上时改动留在缓冲里等重试 */
-  const formatText = async () => {
+   *  格式化即保存（2026-11-15）：不等防抖立刻写盘，缓冲与磁盘同形；没写上时改动留在缓冲里等重试。
+   *  页上还有未录的圈注预览时先把它确认掉（confirmed 由校对区算好：补上之后的文本与逐处改动）：这是单独的一次
+   *  写盘，逐处记入草稿变动历史；格式化在补上之后的文本上做，另一次写盘 */
+  const formatText = (confirmed?: RingAccept) => {
     if (page === undefined || text === undefined) return;
-    const { text: formatted, spaces, circles, dots, brackets, codepoints } = formatDocument(text, config?.layout);
+    // 立刻送出，在途的写盘由它接着送；随后格式化的那次排在它后面（autosave 同一页不并发写）
+    if (confirmed) {
+      autosave.edit(page, confirmed.text, ringConfirmChanges(confirmed));
+      void autosave.flush(page);
+    }
+    const { text: formatted, spaces, circles, dots, brackets, codepoints } = formatDocument(confirmed?.text ?? text, config?.layout);
     if (formatted === text) {
       toast.success(`@${page} 已是标准写法，无需格式化`);
       return;
     }
     autosave.edit(page, formatted, [], "format");
     const detail = [
+      confirmed ? ringAcceptNote(confirmed) : "",
       codepoints > 0 ? `<U+xxxx>→字符 ${codepoints} 处` : "",
       spaces > 0 ? `占位空格→* ${spaces} 处` : "",
       circles > 0 ? `◎→〇 ${circles} 处` : "",
       dots > 0 ? `•・→· ${dots} 处` : "",
       brackets > 0 ? `〔〕→【】 ${brackets} 处` : "",
-      "流式＋均式排版、括号归一、字头独占一行",
+      // 只补了圈注、别的本来就是标准写法
+      confirmed?.text === formatted ? "" : "流式＋均式排版、括号归一、字头独占一行",
     ]
       .filter(Boolean)
       .join("；");
-    if (await autosave.flush(page)) toast.success(`@${page} 已格式化（${detail}）并保存 ${stem(page)}.gj`);
+    void autosave.flush(page).then((saved) => {
+      if (saved) toast.success(`@${page} 已格式化（${detail}）并保存 ${stem(page)}.gj`);
+    });
   };
 
   /** 显示 OCR 结果：弹窗展示该页 OCR markdown */

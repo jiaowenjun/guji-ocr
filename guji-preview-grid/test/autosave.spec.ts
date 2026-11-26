@@ -163,6 +163,35 @@ describe("Autosave：在途写盘与新改动", () => {
     expect(await done).toBe(true);
     expect(h.autosave.status(655)).toEqual({ state: "saved" });
   });
+
+  it("写盘在途时来的整篇改写（先确认圈注、紧接着格式化）：轮到它送出时仍带自己的来源，不被上一笔写盘清掉", async () => {
+    const h = harness();
+    h.autosave.edit(655, "ab", [type(0, 0, "ab")]);
+    const done = h.autosave.flush(655);
+    h.autosave.edit(655, "AB", [], "format");
+    expect(h.sent.map((request) => [request.content, request.reason])).toEqual([["ab", undefined]]);
+    h.gates[0].resolve();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(h.sent[1]).toEqual({ page: 655, content: "AB", changes: [], reason: "format" });
+    h.gates[1].resolve();
+    expect(await done).toBe(true);
+    // 来源随写盘成功清掉：之后的普通改动不带它
+    h.autosave.edit(655, "ABC", [type(2, 2, "C")]);
+    void h.autosave.flush(655);
+    expect(h.sent[2]).toEqual({ page: 655, content: "ABC", changes: [type(2, 2, "C")], reason: undefined });
+  });
+
+  it("整篇改写没写上：来源留着，重试时仍带着", async () => {
+    const h = harness({ retryDelaysMs: [1000] });
+    h.autosave.edit(655, "AB", [], "format");
+    void h.autosave.flush(655);
+    h.gates[0].reject(new Error("disk full"));
+    await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(h.sent.map((request) => request.reason)).toEqual(["format", "format"]);
+    h.gates[1].resolve();
+    await vi.advanceTimersByTimeAsync(0);
+  });
 });
 
 describe("Autosave：丢弃", () => {
