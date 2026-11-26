@@ -43,6 +43,9 @@ interface Dismissed { page: number | undefined; cells: ReadonlySet<string> }
 const NO_CELLS: ReadonlySet<string> = new Set();
 /** 字头余画查询失败后的重试间隔（毫秒）；用完仍失败，落点拿不准的数字圈就一直不给数字 */
 const RING_RETRIES = [1000, 3000, 9000];
+/** 「插入标题行」只在真能插时出现：页首第一个字头是部首、前面还没有标题行。
+ *  每次渲染现算（一页几十行，开销可忽略），不另设 hook——hook 一变，热更新会重挂校对区 */
+const headingInsertable = (text: string | undefined) => text !== undefined && planHeadingInsertion(text).kind === "insert";
 
 /** 量取元素内容宽高（跟随面板拖动/窗口缩放）；回调 ref 模式：
  *  元素挂到 state 后才建立 ResizeObserver，规避挂载时序与节点重建问题 */
@@ -228,14 +231,11 @@ export function DatasetWorkspace({
   const dismissScanHint = useCallback((hint: MissingStarHint) => dismissCell(cellKey(hint.scan)), [dismissCell]);
   const dismissInlineHint = useCallback((hint: InlineHint) => { if (hint.id !== undefined) dismissCell(hint.id); }, [dismissCell]);
   const dismissRing = useCallback((hint: RingHint) => dismissCell(ringKey(hint.ring)), [dismissCell]);
-  // 插入部题行：只看编辑缓冲判定。页首第一个字头不是部首、页首是续文、没有字头或已有标题行时不动文本，说明原因
+  // 插入部题行：按钮只在真能插时出现（见 headingInsertable），点击即插入
   const insertHeading = useCallback(() => {
     if (text === undefined) return;
     const plan = planHeadingInsertion(text);
-    if (plan.kind === "skip") {
-      toast.message(`@${page} 未插入标题行：${plan.reason}`);
-      return;
-    }
+    if (plan.kind !== "insert") return;
     editorRef.current?.insertText(plan.from, plan.insert, "input.heading");
     toast.success(`@${page} 已插入标题行 ${plan.line}`);
   }, [text, page]);
@@ -384,16 +384,17 @@ export function DatasetWorkspace({
               <Wand2 data-icon="inline-start" />
               格式化
             </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={text === undefined}
-              onClick={insertHeading}
-              title="在页首第一个字头前插入部题行 #**X部$（独占一列）。X 取该字头——部的第一个字头就是部首本身；页首字头不是部首、页首是上一页的续文、没有字头或已有标题行时不插入，只提示原因"
-            >
-              <Heading data-icon="inline-start" />
-              插入标题行
-            </Button>
+            {headingInsertable(text) ? (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={insertHeading}
+                title="在页首第一个字头前插入部题行 #**X部$（独占一列）。X 取该字头——部的第一个字头就是部首本身"
+              >
+                <Heading data-icon="inline-start" />
+                插入标题行
+              </Button>
+            ) : null}
             <Button size="sm" variant="outline" disabled={!dirty || saveStatus.state === "saving"} onClick={onReset}
               title="丢弃还没写到磁盘的改动，回到已保存的内容">
               重置

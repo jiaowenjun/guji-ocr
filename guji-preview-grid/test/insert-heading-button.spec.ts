@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // 工具栏「插入标题行」：真实 DatasetWorkspace 与编辑器（只替换无布局能力的外壳）。
-// 点击经编辑器事务改缓冲——撤销是一步；改动带自己的事件名上报，随自动保存记入草稿变动历史。
-// 判定本身与语料回放在 insert-heading.spec.ts。
+// 按钮只在真能插时出现；点击经编辑器事务改缓冲——撤销是一步，改动带自己的事件名上报，
+// 随自动保存记入草稿变动历史。判定本身与语料回放在 insert-heading.spec.ts。
 import { act, createElement, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { EditorView } from "@codemirror/view";
@@ -75,7 +75,7 @@ describe("工具栏「插入标题行」", () => {
     vi.unstubAllGlobals();
   });
 
-  it("页首第一个字头是部首：编辑器里插入标题行，改动记 input.heading；撤销是一步；再点不重复插", async () => {
+  it("页首第一个字头是部首：点按钮插入标题行，改动记 input.heading；插完按钮消失，撤销后回来", async () => {
     const draft = "@694\n\n#勹\n裹也。\n";
     const done = "@694\n\n#**勹部$\n\n#勹\n裹也。\n";
     const view = (await open(694, draft))!;
@@ -88,7 +88,9 @@ describe("工具栏「插入标题行」", () => {
       event: "input.heading", ops: [{ from: draft.indexOf("#勹"), to: draft.indexOf("#勹"), insert: "#**勹部$\n\n" }],
     });
     expect(toast.success).toHaveBeenLastCalledWith("@694 已插入标题行 #**勹部$");
+    // 宿主送回新缓冲后已有标题行：按钮不再出现，也就不会再插一次
     await show(done);
+    expect(button("插入标题行")).toBeUndefined();
 
     await act(async () => view.contentDOM.dispatchEvent(
       new KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true, cancelable: true }),
@@ -96,28 +98,32 @@ describe("工具栏「插入标题行」", () => {
     expect(view.state.doc.toString()).toBe(draft);
     expect(reported().at(-1)?.[0].event).toBe("undo");
     await show(draft);
-
+    expect(button("插入标题行")).toBeDefined();
     await act(async () => button("插入标题行").click());
     expect(view.state.doc.toString()).toBe(done);
-    await show(done);
-    onDocChange.mockClear();
-    await act(async () => button("插入标题行").click());
-    expect(view.state.doc.toString()).toBe(done);
-    expect(onDocChange).not.toHaveBeenCalled();
-    expect(toast.message).toHaveBeenLastCalledWith("@694 未插入标题行：已有标题行 #**勹部$");
   });
 
-  it("页首第一个字头不是部首：不动文本，说明原因", async () => {
-    const text = "@695\n\n#勽\n【集韻】力救切\n";
-    const view = (await open(695, text))!;
-    await act(async () => button("插入标题行").click());
-    expect(view.state.doc.toString()).toBe(text);
-    expect(onChange).not.toHaveBeenCalled();
-    expect(toast.message).toHaveBeenLastCalledWith("@695 未插入标题行：页首第一个字头「勽」不是部首，本页不是部的起始页");
+  it.each([
+    ["页首第一个字头不是部首", "@695\n\n#勽\n【集韻】力救切\n"],
+    ["页首是上一页词条的续文", "@695\n\n雜天下之川。*【玉篇】今作\n鳩。\n\n#勽\n"],
+    ["没有字头", "@397\n"],
+    ["已有标题行", "@330\n\n#**丨部$\n\n#丨\n"],
+    ["标题行后面带着注", "@398\n\n#康熙字典$\n\n#*子集中*二画$\n\n#**人部*⺅同$\n"],
+  ])("%s时不显示按钮，工具栏其余按钮照旧", async (_name, text) => {
+    await open(694, text);
+    expect(button("插入标题行")).toBeUndefined();
+    for (const label of ["格式化", "重置", "Vim 模式"]) expect(button(label), label).toBeDefined();
   });
 
-  it("页面还没加载时按钮不可点", async () => {
+  it("页面还没加载时不显示按钮", async () => {
     await open(694, undefined);
-    expect(button("插入标题行").disabled).toBe(true);
+    expect(button("插入标题行")).toBeUndefined();
+  });
+
+  it("按钮跟着文本走：页首字头改成部首才出现", async () => {
+    await open(694, "@694\n\n#勽\n【集韻】力救切\n");
+    expect(button("插入标题行")).toBeUndefined();
+    await show("@694\n\n#勹\n裹也。\n");
+    expect(button("插入标题行")).toBeDefined();
   });
 });

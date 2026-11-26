@@ -1,6 +1,6 @@
 // 工具栏「插入标题行」的判定：部题行 #**X部$ 排在页首第一个字头前面，独占一列。
 // 草稿由库内字头与释义生成，不带部题行；部的第一个字头就是部首本身，所以 X 取
-// 页首第一个字头，并以 214 部首表校验。其余情形不插入，只给出原因。
+// 页首第一个字头，并以 214 部首表校验。其余情形不插入（工具栏按钮也不出现），只给出原因。
 import rules from "../../semantics/kangxi-rules.json" with { type: "json" };
 import { scanInline } from "../../parser/inline-tokens";
 import { kangxiEntries, kangxiHeading } from "../../semantics/kangxi";
