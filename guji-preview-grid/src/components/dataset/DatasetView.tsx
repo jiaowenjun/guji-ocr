@@ -35,7 +35,7 @@ import type { DatasetConfig } from "@/datasets/config";
 import { resolveDatasetIndexConfig } from "@/datasets/kangxi";
 import { Autosave, type SaveRequest } from "@/components/dataset/autosave";
 import type { DocChange } from "@/components/editor/changes";
-import { ringAcceptNote, ringConfirmChanges, type RingAccept } from "./ring-confirm";
+import { previewConfirmChanges, previewConfirmNotes, type ConfirmedPreviews } from "./preview-confirm";
 
 export interface PageEntry {
   page: number;
@@ -362,30 +362,33 @@ export function DatasetView({
    *  ◎→〇、•・→·、〔书名〕→【书名】、全角括号/速记归一、#(X 补右括号、同行重复 # 合并、行首逗号回贴前行大字、自动流式＋均式折行，
    *  保留大小字边界与显式 $ 换列。
    *  格式化即保存（2026-11-15）：不等防抖立刻写盘，缓冲与磁盘同形；没写上时改动留在缓冲里等重试。
-   *  页上还有未录的圈注预览时先把它确认掉（confirmed 由校对区算好：补上之后的文本与逐处改动）：这是单独的一次
-   *  写盘，逐处记入草稿变动历史；格式化在补上之后的文本上做，另一次写盘 */
-  const formatText = (confirmed?: RingAccept) => {
+   *  页上还有预览（未录的圈注、缺的 *）时先把它们都补上（confirmed 由校对区算好：补上之后的文本与逐处改动）：这是
+   *  单独的一次写盘，逐处记入草稿变动历史；格式化在补上之后的文本上做，另一次写盘 */
+  const formatText = (confirmed?: ConfirmedPreviews) => {
     if (page === undefined || text === undefined) return;
     // 立刻送出，在途的写盘由它接着送；随后格式化的那次排在它后面（autosave 同一页不并发写）
     if (confirmed) {
-      autosave.edit(page, confirmed.text, ringConfirmChanges(confirmed));
-      void autosave.flush(page);
+      const changes = previewConfirmChanges(confirmed);
+      if (changes.length) {
+        autosave.edit(page, confirmed.stars.text, changes);
+        void autosave.flush(page);
+      }
     }
-    const { text: formatted, spaces, circles, dots, brackets, codepoints } = formatDocument(confirmed?.text ?? text, config?.layout);
+    const { text: formatted, spaces, circles, dots, brackets, codepoints } = formatDocument(confirmed?.stars.text ?? text, config?.layout);
     if (formatted === text) {
       toast.success(`@${page} 已是标准写法，无需格式化`);
       return;
     }
     autosave.edit(page, formatted, [], "format");
     const detail = [
-      confirmed ? ringAcceptNote(confirmed) : "",
+      ...(confirmed ? previewConfirmNotes(confirmed) : []),
       codepoints > 0 ? `<U+xxxx>→字符 ${codepoints} 处` : "",
       spaces > 0 ? `占位空格→* ${spaces} 处` : "",
       circles > 0 ? `◎→〇 ${circles} 处` : "",
       dots > 0 ? `•・→· ${dots} 处` : "",
       brackets > 0 ? `〔〕→【】 ${brackets} 处` : "",
       // 只补了圈注、别的本来就是标准写法
-      confirmed?.text === formatted ? "" : "流式＋均式排版、括号归一、字头独占一行",
+      confirmed?.stars.text === formatted ? "" : "流式＋均式排版、括号归一、字头独占一行",
     ]
       .filter(Boolean)
       .join("；");

@@ -1,10 +1,12 @@
-// 「格式化」先确认所有未录的圈注预览：与逐个左键的结果相同、报给自动保存的改动能逐条核对、通知说得清。纯函数。
+// 「格式化」先确认页上的预览（未录的圈注、缺的 *）：与逐个左键的结果相同、报给自动保存的改动能逐条核对、通知说得清。纯函数。
 import { describe, expect, it, vi } from "vitest";
 import { resolveRings, type RingHint } from "../src/components/dataset/circled-labels";
 import { ringPreview } from "../src/components/dataset/ring-previews";
 import {
-  acceptRingPreviews, RING_CONFIRM_EVENT, ringAcceptNote, ringConfirmChanges,
-} from "../src/components/dataset/ring-confirm";
+  acceptPreviews, acceptRingPreviews, acceptStarPreviews, RING_CONFIRM_EVENT, ringAcceptNote, ringConfirmChanges,
+  STAR_CONFIRM_EVENT, starAcceptNote, starConfirmChanges, previewConfirmChanges, previewConfirmNotes,
+} from "../src/components/dataset/preview-confirm";
+import { findMissingStars, type MissingStarHint } from "../src/components/dataset/missing-stars";
 import { ringHintsFor } from "../src/components/dataset/ring-strokes";
 import type { ScanGrid } from "../src/components/dataset/scan-grid";
 import { parseKangxiDocument } from "../src/datasets/kangxi";
@@ -134,5 +136,110 @@ describe("确认所有圈注预览（点格式化时先做的一步）", () => {
     expect(ringAcceptNote(fuzzy)).toBe("先确认 1 处圈注（1 处落点拿不准，请核对位置）");
     expect(ringAcceptNote(acceptRingPreviews(draft, [{ ...nine, certain: false, insert: "#()" }], () => [])))
       .toBe("先确认 1 处圈注（1 处补的是空的 #()，标签待填；1 处落点拿不准，请核对位置）");
+  });
+});
+
+describe("确认缺 * 的预览", () => {
+  // 右起第 1 大列：字头 甲，注文「又」前缺一个 *；第 2 大列：字头 乙，注文「又」前也缺一个
+  const full = "@1\n\n#甲\n乙乙乙*又乙乙乙$\n#乙\n丙丙丙*又丙丙丙\n";
+  const starless = full.replaceAll("*", "");
+  const fuzzy = "@1\n\n#甲\n乙乙*乙乙\n#乙\n丙\n";
+  /** 用 full 的原图去检查 source 上的缺 * 提示 */
+  const starsOf = (source: string, reference = full): MissingStarHint[] =>
+    findMissingStars(parseKangxiDocument(source), laid(source), gridFor(laid(reference)), source);
+  const acceptStars = (source: string, reference = full) =>
+    acceptStarPreviews(source, starsOf(source, reference), (next) => starsOf(next, reference));
+  /** 从上到下逐个左键：每点一个，按补上之后的文本重算提示，再点下一个 */
+  const clickStars = (source: string, reference = full) => {
+    let current = source;
+    for (let guard = 0; guard < 20; guard++) {
+      const next = starsOf(current, reference)[0];
+      if (!next) return current;
+      current = current.slice(0, next.insertAt) + "*".repeat(next.count) + current.slice(next.insertAt);
+    }
+    throw new Error("点不完");
+  };
+
+  it("逐处补上，与逐个左键点完相同；补上后不再有提示", () => {
+    expect(starsOf(starless).map((hint) => [hint.certain, hint.count])).toEqual([[true, 1], [true, 1]]);
+    const done = acceptStars(starless);
+    expect(done).toMatchObject({ count: 2, uncertain: 0 });
+    expect(done.text).toBe(full);
+    expect(done.inserts).toEqual([{ at: starless.indexOf("又"), text: "*" }, { at: full.lastIndexOf("*"), text: "*" }]);
+    expect(applied(starless, done.inserts)).toBe(full);
+    expect(starsOf(done.text)).toEqual([]);
+    expect(clickStars(starless)).toBe(full);
+  });
+
+  it("一处缺两个 *：提示合成一处，点一下补两个，这里也一次补两个", () => {
+    const twin = "@1\n\n#甲\n乙乙**乙乙\n";
+    const source = twin.replaceAll("*", "");
+    expect(starsOf(source, twin).map((hint) => [hint.certain, hint.count])).toEqual([[true, 2]]);
+    const done = acceptStarPreviews(source, starsOf(source, twin), () => []);
+    expect(done).toMatchObject({ count: 1, uncertain: 0 });
+    expect(done.inserts).toEqual([{ at: source.indexOf("乙") + 2, text: "**" }]); // 两个乙之后
+    expect(done.text).toBe(twin);
+    expect(clickStars(source, twin)).toBe(twin);
+  });
+
+  it("落点拿不准的照左键补在候选区间的开头，另行计数", () => {
+    const source = fuzzy.replace("*", "乙乙");
+    const [hint] = starsOf(source, fuzzy);
+    expect(hint!.certain).toBe(false);
+    const done = acceptStarPreviews(source, [hint], () => []);
+    expect(done).toMatchObject({ count: 1, uncertain: 1 });
+    expect(done.inserts).toEqual([{ at: hint!.insertAt, text: "*" }]);
+    expect(done.text).toBe(clickStars(source, fuzzy));
+  });
+
+  it("先圈注、后缺 *：缺 * 的提示从补了圈注的文本上现算（渲染图那一层就是在这份文本上对的）", () => {
+    const full = "@1\n\n#(增)甲\n乙乙乙*又乙乙乙\n";
+    // 圈注按逐个左键的写法补（自带 #），* 补在补了圈注的文本里
+    const both = full.replace("#(增)", "#(增)#");
+    const none = full.replace("#(增)", "#").replace("*", "");
+    const ringHints = (source: string): RingHint[] => {
+      const ref = parseKangxiDocument(both);
+      const scan: ScanGrid = { ...gridFor(laid(both)), rings: ringsFor(ref, laid(both)) };
+      return ringHintsFor(parseKangxiDocument(source), laid(source), scan, source, {});
+    };
+    const done = acceptPreviews(none, ringHints(none), ringHints, (source) => starsOf(source, both));
+    expect(done.rings.count).toBe(1);
+    expect(done.stars).toMatchObject({ count: 1, uncertain: 0 });
+    expect(done.stars.text).toBe(both);
+    // * 的位置在补了圈注之后的文本里
+    expect(done.stars.inserts).toEqual([{ at: none.indexOf("又") + "#(增)".length, text: "*" }]);
+    // 先按真实文本算的 * 再挪位置是另一回事：这里从头就是在补了圈注的文本上对的
+    expect(applied(done.rings.text, done.stars.inserts)).toBe(both);
+  });
+
+  it("报给自动保存的改动：先圈注、后缺 *，事件名各自不同；服务端逐条施行能核对上", () => {
+    const done = acceptStars(starless);
+    const changes = starConfirmChanges(done, 7);
+    expect(changes).toEqual(done.inserts.map(({ at, text }) => ({ ops: [{ from: at, to: at, insert: text }], event: STAR_CONFIRM_EVENT, t: 7 })));
+    expect(STAR_CONFIRM_EVENT).toBe("input.star-confirm"); // 与逐个左键的 input.hint 不是同一个事件名
+    const records = planHistory({ disk: starless, content: done.text, changes, lastHash: null, now: 8 });
+    expect(records.map((record) => record.k)).toEqual(["baseline", "edit", "edit"]);
+    expect(replayHistory(records.map((record) => JSON.stringify(record))).map((state) => state.text))
+      .toEqual([starless, starless.slice(0, done.inserts[0]!.at) + "*" + starless.slice(done.inserts[0]!.at), full]);
+    const [ring] = find(draft, reference).filter((hint) => !hint.done) as [RingHint];
+    const both = previewConfirmChanges({
+      rings: acceptRingPreviews(draft, [ring], () => [{ ...ring, done: true }]),
+      stars: done,
+    }, 7);
+    expect(both.map((change) => [change.event, change.ops[0]!.insert])).toEqual([["input.ring-confirm", "#(九)"], ["input.star-confirm", "*"], ["input.star-confirm", "*"]]);
+  });
+
+  it("操作通知里说明这一步", () => {
+    expect(starAcceptNote(acceptStars(starless))).toBe("补上 2 处缺的 *");
+    const [hint] = starsOf(fuzzy.replace("*", "乙乙"), fuzzy);
+    expect(starAcceptNote(acceptStarPreviews(fuzzy.replace("*", "乙乙"), [hint!], () => []))).toBe("补上 1 处缺的 *（1 处落点拿不准，请核对位置）");
+    const none = { text: "", inserts: [], count: 0, uncertain: 0 };
+    expect(previewConfirmNotes({ rings: none, stars: acceptStars(starless) })).toEqual(["先补上 2 处缺的 *"]); // 只有缺 * 时带「先」
+    // 两类都有：「先」只在圈注那一条的前面，缺 * 的接在后面
+    const [ring] = find(draft, reference).filter((hint) => !hint.done) as [RingHint];
+    expect(previewConfirmNotes({ rings: acceptRingPreviews(draft, [ring], () => [{ ...ring, done: true }]), stars: acceptStars(starless) }))
+      .toEqual(["先确认 1 处圈注", "补上 2 处缺的 *"]);
+    const all = acceptRingPreviews(draft, find(draft, reference), (next) => find(next, reference));
+    expect(previewConfirmNotes({ rings: all, stars: { text: "", inserts: [], count: 0, uncertain: 0 } })).toEqual(["先确认 3 处圈注"]);
   });
 });

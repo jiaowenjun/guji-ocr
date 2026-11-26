@@ -720,6 +720,72 @@ describe("点格式化：先把未录的圈注预览都确认掉，再格式化"
     expect(toast.success).toHaveBeenLastCalledWith(expect.stringContaining("先确认 2 处圈注；"));
   });
 
+  it("圈注和缺 * 的预览都有：先补圈注、再在补了圈注的文本上补缺的 *，最后格式化；历史里两类各记各的", async () => {
+    const both = format("@1\n\n#(增)甲\n乙乙乙*又乙乙乙\n");
+    const source = both.replace("#(增)甲", "#甲").replace("*", "");
+    expect([both.includes("#(增)甲"), both.includes("*")]).toEqual([true, true]);
+    await openPage(source, both);
+    // 原图侧：一个待补的圈（圈注）、一个缺 * 的标记；渲染图与编辑器各两处
+    expect([rings().filter((ring) => ring.tagName === "BUTTON").length, container.querySelectorAll("[data-scan-hint]").length, matrixRings().length,
+      container.querySelectorAll("[data-cell-hint-star]").length]).toEqual([1, 1, 1, 1]);
+    await act(async () => button("格式化").click());
+    await saved();
+    // 缺的 * 补在「又」前；圈注先补，所以 * 的位置往后挪了一个圈注的长度
+    const after = source.replace("#甲", "#(增)#甲");
+    const starred = after.slice(0, after.indexOf("又")) + "*" + after.slice(after.indexOf("又"));
+    expect(saves.map((save) => [save.content, save.reason, save.changes.map((change) => change.event)])).toEqual([
+      [starred, undefined, ["input.ring-confirm", "input.star-confirm"]],
+      [both, "format", []],
+    ]);
+    expect(saves[0]!.changes.map((change) => change.ops)).toEqual([
+      [{ from: source.indexOf("#甲"), to: source.indexOf("#甲"), insert: "#(增)" }],
+      [{ from: after.indexOf("又"), to: after.indexOf("又"), insert: "*" }],
+    ]);
+    expect(editor.value).toBe(both);
+    expect([rings().filter((ring) => ring.tagName === "BUTTON").length, container.querySelectorAll("[data-scan-hint]").length, matrixRings().length,
+      container.querySelectorAll("[data-cell-hint-star]").length]).toEqual([0, 0, 0, 0]);
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已格式化（先确认 1 处圈注；补上 1 处缺的 *；流式＋均式排版、括号归一、字头独占一行）并保存 0001.gj");
+  });
+
+  it("圈注和缺 * 的预览都有时，也与逐个左键点完相同：先点完圈注、再从上到下点完缺 * 的标记", async () => {
+    // 第 1 大列：增、二 叠在字头 甲 上，注文里缺一个 *；第 2 大列：三 在字头 丁 上，注文里也缺一个 *
+    const both = format("@1\n\n#(增)(二)甲\n乙乙乙*又乙乙乙$\n#(三)丁\n戊戊戊*又戊戊戊\n");
+    const source = uncircled(both).replace("(二)", "").replaceAll("*", ""); // 叠放的下圈不带 #，要另外去掉
+    expect(source.includes("#(")).toBe(false);
+    await openPage(source, both);
+    /** 原图上还待补的圈 */
+    const waiting = () => rings().filter((ring) => ring.tagName === "BUTTON" && !ring.title.includes("已补上空的 #()"));
+    const stars = () => [...container.querySelectorAll<HTMLButtonElement>("[data-scan-hint]")];
+    expect([waiting().length, stars().length]).toEqual([3, 2]);
+    /** 逐个点：先圈注、后缺 * 的标记 */
+    const clickAll = async (text: string) => {
+      let current = text;
+      for (let guard = 0; guard < 30; guard++) {
+        const next = waiting()[0] ?? stars()[0];
+        if (!next) return current;
+        insertText.mockClear();
+        await act(async () => next.click());
+        const [at, insert] = insertText.mock.calls[0];
+        current = current.slice(0, at) + insert + current.slice(at);
+        await act(async () => editor.onChange(current));
+      }
+      throw new Error("点不完");
+    };
+    const clicked = await clickAll(source);
+    expect([waiting().length, stars().length]).toEqual([0, 0]);
+    await act(async () => root!.unmount()); // 卸载时的送出不落到下一轮
+    await openPage(source, both);
+    await flush();
+    saves.length = 0;
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(saves[0]!.reason).toBeUndefined();
+    expect(saves[0]!.content).toBe(clicked);
+    expect(saves[0]!.changes.map((change) => change.event)).toEqual(["input.ring-confirm", "input.ring-confirm", "input.ring-confirm", "input.star-confirm", "input.star-confirm"]);
+    expect(editor.value).toBe(both);
+    expect([waiting().length, stars().length]).toEqual([0, 0]);
+  });
+
   it("页尾的圈（字头在下一页）：两处接在页尾，上下各一行；别的本来就是标准写法，所以只写一次盘", async () => {
     const tail = format(`@1\n\n#甲\n${"乙".repeat(18)}\n${"乙".repeat(18)}\n#(十九)\n#(增)\n`);
     const source = tail.replace("#(十九)\n", "").replace("#(增)\n", "");

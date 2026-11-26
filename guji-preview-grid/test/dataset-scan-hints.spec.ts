@@ -2,15 +2,25 @@
 // 真实 DatasetView → IR → 原图空格对齐 → 编辑器与原图两侧的提示；只替换编辑器输入和无布局能力的外壳。
 // 独立于 dataset-preview.spec.ts：原图字格的识别结果按图片名缓存在模块里，那边先前用例存下的旧格式结果
 // 没有锚点行字段，会让这里拿不到提示。
+// 「格式化先补上缺 * 的预览」那一组里 /dataset/save 模拟服务端写盘，保存请求留给服务端的历史规则核对。
 import { act, createElement, useImperativeHandle, type ComponentProps, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DatasetView } from "../src/components/dataset/DatasetView";
 import type { GujiEditor } from "../src/components/editor/GujiEditor";
 import type { ScanGrid } from "../src/components/dataset/scan-grid";
+import type { SaveRequest } from "../src/components/dataset/autosave";
+import { formatDocument } from "../src/components/dataset/format-document";
 import { KANGXI_DATASET, parseKangxiDocument } from "../src/datasets/kangxi";
 import { layout3 } from "../src/ir/layout3";
+import { planHistory, replayHistory, textHash } from "../scripts/dataset-save-plugin";
 import { gridFor } from "./helpers/scan-grid-fixture";
+
+vi.mock("sonner", () => {
+  const toast = Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), warning: vi.fn(), loading: vi.fn(), dismiss: vi.fn() });
+  return { toast };
+});
 
 let editor: ComponentProps<typeof GujiEditor>;
 const revealPosition = vi.fn();
@@ -30,6 +40,9 @@ vi.mock("../src/components/ui/resizable", () => {
 
 interface Book { image: string; source: string; grid: ScanGrid }
 const books = new Map<number, Book>();
+/** 发出的保存请求（按先后）；saveBehavior 是服务端对它的处置 */
+const saves: SaveRequest[] = [];
+let saveBehavior: "ok" | "fail" = "ok";
 let root: Root | null = null;
 let container: HTMLDivElement;
 
@@ -63,6 +76,9 @@ const rightClick = (el: HTMLElement) => el.dispatchEvent(new MouseEvent("context
 beforeEach(() => {
   revealPosition.mockReset().mockImplementation((position: number) => editor.onCursor?.(position));
   insertText.mockReset();
+  saves.length = 0; saveBehavior = "ok";
+  localStorage.clear();
+  vi.clearAllMocks();
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
@@ -72,6 +88,14 @@ beforeEach(() => {
     if (url === "/dataset/scan-grid") {
       const { grid } = books.get(JSON.parse(String(init?.body)).page as number)!;
       return { ok: true, json: async () => ({ ok: true, ...grid }) };
+    }
+    if (url === "/dataset/save") {
+      // 写盘是同步记下的：卸载时那次送出不能落到下一条用例的书上
+      const request = JSON.parse(String(init?.body)) as SaveRequest;
+      saves.push(request);
+      if (saveBehavior === "fail") return { ok: false, json: async () => ({ ok: false, error: "磁盘已满" }) };
+      books.get(request.page)!.source = request.content;
+      return { ok: true, json: async () => ({ ok: true, changed: true, recorded: request.changes.length }) };
     }
     const gj = /\/(\d+)\.gj$/.exec(url);
     if (gj) return { ok: true, text: async () => books.get(Number(gj[1]))!.source };
@@ -213,5 +237,180 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     expect(scanHints()).toHaveLength(1);
     expect(editor.hints).toHaveLength(1);
     expect(matrixHints()).toHaveLength(1);
+  });
+});
+
+describe("点格式化：先把缺 * 的预览补上，再格式化", () => {
+  const format = (source: string) => formatDocument(source, KANGXI_DATASET.layout).text;
+  /** 两条大列各缺一个 *：右起第 1 大列字头 甲、第 2 大列字头 乙，「又」前各空一格 */
+  const standard = format("@1\n\n#甲\n乙乙乙*又乙乙乙$\n#乙\n丙丙丙*又丙丙丙\n");
+  const starless = standard.replaceAll("*", "");
+  /** 在草稿的两个「又」前各补一个 *（点标记补的位置，也就是确认之后、格式化之前的文本）：* 落在后一列的列首。
+   *  格式化把它归到前一列的列尾，版面不变——结果就是 standard */
+  const starred = starless.replace("又", "*又").replace("又丙", "*又丙");
+  const confirmed = ["input.star-confirm", "input.star-confirm"];
+  /** 等保存的应答落地 */
+  const saved = () => act(async () => { await vi.advanceTimersByTimeAsync(0); });
+  /** 发出的保存请求：全文、来源、逐处改动的事件名 */
+  const sent = () => saves.map((save) => [save.content, save.reason, save.changes.map((change) => change.event)]);
+  /** 三处的缺 * 标记：原图、渲染图、编辑器 */
+  const marks = () => [scanHints().length, matrixHints().length, editor.hints?.length ?? 0];
+  /** 发出的保存请求按服务端的规则各记下什么，以及逐条重放出的全文 */
+  const history = (before: string) => {
+    const records = saves.flatMap((save, k) => planHistory({
+      disk: k === 0 ? before : saves[k - 1]!.content, content: save.content, changes: save.changes, reason: save.reason,
+      lastHash: k === 0 ? null : textHash(saves[k - 1]!.content), now: k + 1,
+    }));
+    return {
+      kinds: records.map((record) => (record.k === "edit" ? `edit ${record.event}` : record.k === "text" ? `text ${record.reason}` : record.k)),
+      texts: replayHistory(records.map((record) => JSON.stringify(record))).map((state) => state.text),
+    };
+  };
+  const open = async (source: string, reference = standard) => {
+    if (root) await act(async () => root!.unmount());
+    await openPages([{ source, reference }]);
+  };
+
+  it("两处都补上，写一次盘；格式化在补上之后的文本上做（* 归到前一列的列尾），再写一次。历史里是两条 input.star-confirm", async () => {
+    expect(format(standard)).toBe(standard);
+    expect(format(starred)).toBe(standard);
+    await open(starless);
+    expect(marks()).toEqual([2, 2, 2]);
+    await act(async () => button("格式化").click());
+    await saved();
+    const first = starless.indexOf("又"), second = starless.indexOf("又", first + 1);
+    expect(sent()).toEqual([[starred, undefined, confirmed], [standard, "format", []]]);
+    expect(saves[0]!.changes.map((change) => change.ops)).toEqual([
+      [{ from: first, to: first, insert: "*" }],
+      [{ from: second + 1, to: second + 1, insert: "*" }], // 前面已经补了一个
+    ]);
+    expect(history(starless)).toEqual({
+      kinds: ["baseline", "edit input.star-confirm", "edit input.star-confirm", "text format"],
+      texts: [starless, starless.slice(0, first) + "*" + starless.slice(first), starred, standard],
+    });
+    expect(editor.value).toBe(standard);
+    expect(marks()).toEqual([0, 0, 0]);
+    expect(container.textContent).toContain("与数据集一致");
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已格式化（先补上 2 处缺的 *；流式＋均式排版、括号归一、字头独占一行）并保存 0001.gj");
+    // 不是点提示：编辑器没收到插入命令，逐个左键的 input.hint 也没有混进来
+    expect(insertText).not.toHaveBeenCalled();
+    expect(JSON.stringify(saves)).not.toContain("input.hint");
+  });
+
+  it("草稿页首页尾多着空行：先补 * 写一次盘，再格式化、又写一次；两次各记各的", async () => {
+    const messy = `\n${starless}\n\n`; // 页首多一个空行、页尾多两个空行
+    expect(format(messy)).not.toBe(messy);
+    expect(format(`\n${starred}\n\n`)).toBe(standard); // 补上之后格式化：去掉首尾空行，* 归到前一列的列尾
+    await open(messy);
+    expect(marks()).toEqual([2, 2, 2]);
+    await act(async () => button("格式化").click());
+    await saved();
+    const first = messy.indexOf("又"), second = messy.indexOf("又", first + 1);
+    expect(saves[0]!.changes.map((change) => change.ops)).toEqual([
+      [{ from: first, to: first, insert: "*" }],
+      [{ from: second + 1, to: second + 1, insert: "*" }],
+    ]);
+    expect(sent()).toEqual([[`\n${starred}\n\n`, undefined, confirmed], [standard, "format", []]]);
+    expect(history(messy).kinds).toEqual(["baseline", "edit input.star-confirm", "edit input.star-confirm", "text format"]);
+    expect(history(messy).texts.at(-1)).toBe(standard);
+    expect(editor.value).toBe(standard);
+    expect(marks()).toEqual([0, 0, 0]);
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已格式化（先补上 2 处缺的 *；流式＋均式排版、括号归一、字头独占一行）并保存 0001.gj");
+    // 再点一次：没有要补的了，也已是标准写法
+    saves.length = 0;
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(saves).toEqual([]);
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已是标准写法，无需格式化");
+  });
+
+  it("落点拿不准的照左键补在候选区间的开头，通知里提醒核对", async () => {
+    const reference = "@1\n\n#甲\n乙乙*乙乙\n#乙\n丙\n";
+    const source = reference.replace("*", "乙乙");
+    await open(source, reference);
+    const [hint] = editor.hints!;
+    expect(hint).toMatchObject({ insert: "*", uncertain: true });
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(saves[0]!.changes.map((change) => change.ops)).toEqual([[{ from: hint!.pos, to: hint!.pos, insert: "*" }]]);
+    expect(saves[0]!.content).toBe(source.slice(0, hint!.pos) + "*" + source.slice(hint!.pos));
+    expect(toast.success).toHaveBeenLastCalledWith(expect.stringContaining("先补上 1 处缺的 *（1 处落点拿不准，请核对位置）"));
+  });
+
+  it("一处缺两个 *：三处只画一个标记，格式化一次补两个，通知里算一处", async () => {
+    const twin = "@1\n\n#甲\n乙乙**乙乙\n";
+    const source = twin.replaceAll("*", "");
+    await open(source, twin);
+    expect(marks()).toEqual([1, 1, 1]);
+    expect(editor.hints![0]).toMatchObject({ insert: "**", uncertain: false });
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(saves[0]!.changes.map((change) => change.ops)).toEqual([[{ from: source.indexOf("乙") + 2, to: source.indexOf("乙") + 2, insert: "**" }]]);
+    expect(saves[0]!.content).toBe(twin);
+    expect(marks()).toEqual([0, 0, 0]);
+    expect(toast.success).toHaveBeenLastCalledWith(expect.stringContaining("先补上 1 处缺的 *"));
+  });
+
+  it("右键删除过的预览不算数：格式化不补它", async () => {
+    await open(starless);
+    await act(async () => rightClick(scanHints()[1])); // 第 2 大列的那一处：不要这个提示
+    expect(marks()).toEqual([1, 1, 1]);
+    await act(async () => button("格式化").click());
+    await saved();
+    const one = starless.slice(0, starless.indexOf("又")) + "*" + starless.slice(starless.indexOf("又"));
+    expect(sent()[0]).toEqual([one, undefined, confirmed.slice(0, 1)]);
+    expect(editor.value.includes("*又丙")).toBe(false);
+    expect(marks()).toEqual([0, 0, 0]);
+    expect(toast.success).toHaveBeenLastCalledWith(expect.stringContaining("先补上 1 处缺的 *"));
+  });
+
+  it("快捷键 Ctrl-⌥-F 与按钮是同一个入口：同样先补上", async () => {
+    await open(starless);
+    await act(async () => editor.onFormat!());
+    await saved();
+    expect(sent()).toEqual([[starred, undefined, confirmed], [standard, "format", []]]);
+    expect(editor.value).toBe(standard);
+    expect(marks()).toEqual([0, 0, 0]);
+  });
+
+  it("没有缺 * 的预览、已是标准写法：照旧只提示，不写盘", async () => {
+    await open(standard);
+    expect(marks()).toEqual([0, 0, 0]);
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(saves).toEqual([]);
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已是标准写法，无需格式化");
+  });
+
+  it("与逐个左键点完相同：点「格式化」补出来的文本等于在原图上从上到下一个一个点出来的", async () => {
+    const fuzzy = "@1\n\n#甲\n乙乙*乙乙\n#乙\n丙\n";
+    const cases: Array<{ source: string; reference: string; marks: number }> = [
+      { source: starless, reference: standard, marks: 2 },
+      { source: `\n${starless}\n`, reference: standard, marks: 2 },
+      { source: fuzzy.replace("*", "乙乙"), reference: fuzzy, marks: 1 },
+    ];
+    for (const [k, page] of cases.entries()) {
+      await open(page.source, page.reference);
+      expect(marks(), `用例 ${k}`).toEqual([page.marks, page.marks, page.marks]);
+      // 逐个点：点原图上最上面的标记，把命令落进缓冲
+      let clicked = page.source;
+      for (let guard = 0; guard < 20; guard++) {
+        const next = scanHints()[0];
+        if (!next) break;
+        insertText.mockClear();
+        await act(async () => next.click());
+        const [at, insert] = insertText.mock.calls[0];
+        clicked = clicked.slice(0, at) + insert + clicked.slice(at);
+        await act(async () => editor.onChange(clicked));
+      }
+      expect(marks(), `用例 ${k}`).toEqual([0, 0, 0]);
+      await open(page.source, page.reference);
+      saves.length = 0;
+      await act(async () => button("格式化").click());
+      await saved();
+      expect(saves[0]!.reason, `用例 ${k}`).toBeUndefined();
+      expect(saves[0]!.content, `用例 ${k}`).toBe(clicked);
+      expect(marks(), `用例 ${k}`).toEqual([0, 0, 0]);
+    }
   });
 });

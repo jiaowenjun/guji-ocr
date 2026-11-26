@@ -32,7 +32,7 @@ import { cellKey, findMissingStars, hintTitle, type MissingStarHint } from "./mi
 import { resolveRings, type RingHint } from "./circled-labels";
 import { ringHintsFor, ringStrokeHeads } from "./ring-strokes";
 import { liftRings, ringInlineHint, ringKey, ringPreview, ringShown, starCells, starPreview, through } from "./ring-previews";
-import { acceptRingPreviews, type RingAccept } from "./ring-confirm";
+import { acceptPreviews, type ConfirmedPreviews } from "./preview-confirm";
 import { findTailHint, tailKey } from "./tail-hint";
 
 const SAVE_SHORTCUT_HINT = /Mac|iPod|iPhone|iPad/.test(navigator.platform) ? "⌘S" : "Ctrl+S";
@@ -109,8 +109,8 @@ export function DatasetWorkspace({
   /** 编辑器里每步改动的逐处细节（随自动保存记入草稿变动历史） */
   onDocChange?: (changes: readonly DocChange[]) => void;
   onReset: () => void;
-  /** 格式化。给了 confirmed 是这一页还有未录的圈注预览：先把它们都确认掉（见 format） */
-  onFormat: (confirmed?: RingAccept) => void;
+  /** 格式化。给了 confirmed 是这一页还有预览（未录的圈注、缺的 *）：先把它们都补上（见 format） */
+  onFormat: (confirmed?: ConfirmedPreviews) => void;
 }) {
   const page = entry?.page;
   // vim 模式开关只属于编辑器：状态留在三栏内部，不经 DatasetView 透传
@@ -221,8 +221,8 @@ export function DatasetWorkspace({
     ...visibleRings.flatMap((hint) => { const inline = ringInlineHint(hint); return inline ? [inline] : []; }),
   ], [stars.hints, visibleRings]);
 
-  // 格式化之前先把未录的圈注预览逐个确认掉，格式化在补上之后的文本上做：圈注各占一格，折行分列要算上它们。
-  // 与逐个左键的结果相同（每补一个按新文本重算，见 acceptRingPreviews）；右键删除过的预览不补。
+  // 格式化之前先把页上的预览逐个确认掉——先圈注、后缺的 *——格式化在都补上之后的文本上做：圈注各占一个大字格、* 各占
+  // 一个小字格，折行分列要算上它们。与逐个左键的结果相同（每补一个按新文本重算，见 acceptPreviews）；右键删除过的预览不补。
   // 工具栏按钮与 Ctrl-⌥-F 走这一个入口。每次点击现算，不另设 hook——加了热更新会重挂校对区
   /** 一份文本上的圈注提示，与上面当前文本的 ringHints 同一套计算，去掉右键删除过的 */
   const ringHintsOf = (source: string): RingHint[] => {
@@ -234,9 +234,19 @@ export function DatasetWorkspace({
     const hints = ringHintsFor(doc, current, grid, source, ringStrokes.status === "ready" ? ringStrokes.data?.strokes ?? null : null);
     return dismissedCells.size ? hints.filter((hint) => hint.done || !dismissedCells.has(ringKey(hint.ring))) : hints;
   };
+  /** 一份文本上的缺 * 提示，与上面渲染图那一层同一套计算（偏移就是这份文本的），去掉右键删除过的 */
+  const starHintsOf = (source: string): MissingStarHint[] => {
+    const grid = scanGrid.grid;
+    if (!grid) return [];
+    const doc = config ? applyBookLayout(gj2ir(source), config.layout) : gj2ir(source);
+    const current = layout3(doc)[0];
+    if (current?.no !== page) return [];
+    const hints = findMissingStars(doc, current, grid, source);
+    return dismissedCells.size ? hints.filter((hint) => !dismissedCells.has(cellKey(hint.scan))) : hints;
+  };
   const format = () => {
-    const confirmed = text === undefined ? undefined : acceptRingPreviews(text, visibleRings, ringHintsOf);
-    onFormat(confirmed?.count ? confirmed : undefined);
+    const confirmed = text === undefined ? undefined : acceptPreviews(text, visibleRings, ringHintsOf, starHintsOf);
+    onFormat(confirmed && (confirmed.rings.count || confirmed.stars.count) ? confirmed : undefined);
   };
 
   // ---- 编辑器 ↔ 渲染列联动（渲染图排的那份文本的 src 偏移；定位回编辑器时换算成真实偏移） ----
@@ -437,7 +447,7 @@ export function DatasetWorkspace({
               variant="outline"
               disabled={text === undefined || saveStatus.state === "saving"}
               onClick={format}
-              title="先自动确认未录圈注的圈注预览，再规范化为校对标准写法并自动保存：<U+xxxx>编号→实际字符；空格→*（行首半角空格逐个占格，行内半角连续空格合并为一个）；按语 ◎→〇；#（X）→#(X)；括号内 z→增、数字→汉字；#(X 补右括号；同行重复 # 合并、行首逗号回贴前行大字；按流式＋均式自动折行分列，保留 $ 强制换列；快捷键 Ctrl-⌥-F"
+              title="先自动补上未录圈注的预览和缺的 *，再规范化为校对标准写法并自动保存：<U+xxxx>编号→实际字符；空格→*（行首半角空格逐个占格，行内半角连续空格合并为一个）；按语 ◎→〇；#（X）→#(X)；括号内 z→增、数字→汉字；#(X 补右括号；同行重复 # 合并、行首逗号回贴前行大字；按流式＋均式自动折行分列，保留 $ 强制换列；快捷键 Ctrl-⌥-F"
             >
               <Wand2 data-icon="inline-start" />
               格式化
