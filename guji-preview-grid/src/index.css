@@ -13,8 +13,8 @@
    Chrome 兜底。小字三个平面保持独立别名，保留逐字回退。 */
 @font-face {
     font-family: "GujiLarge";
-    /* U+2BD6E、U+2E85（@398 人部偏旁刻形）、U+2023F 𠈿（@467，康熙傳承版 v14 自身缺收）、U+23C9D 𣲝（@604 冰字头古文，站方索引 K0000 而其字体缺收）、U+201DD 𠇝（@652 剛字头古文，同上）；U+E701 仅在小字字体收录。 */
-    src: url("/fonts/guji-large.ttf?v=001019-2bd6e-2e85-2023f-23c9d-201dd") format("truetype"),
+    /* U+2BD6E、U+2E85（@398 人部偏旁刻形）、U+2023F 𠈿（@467，康熙傳承版 v14 自身缺收）、U+23C9D 𣲝（@604 冰字头古文，站方索引 K0000 而其字体缺收）、U+201DD 𠇝（@652 剛字头古文，同上）、U+20AA5 𠪥（@750 原字头古文，同上）；U+E701 仅在小字字体收录。 */
+    src: url("/fonts/guji-large.ttf?v=001020-2bd6e-2e85-2023f-23c9d-201dd-20aa5") format("truetype"),
         local("KangXiFontFullVersion"),
         local("康熙字典體傳承版 KangXiZiDian.com"),
         local("康熙傳承版 KangXiZiDian.com");

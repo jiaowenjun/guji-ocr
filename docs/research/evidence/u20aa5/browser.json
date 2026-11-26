@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-26T11:55:00+08:00（验收时段约 11:53–11:56）",
+  "method": "ZCode 内置浏览器（IAB／WebKit）新开验收标签页打开 dev server 应用页，经页码下拉跳到 @750；读取 document.fonts 与计算样式，做页面内 canvas 单字体族墨迹探针，把探针像素与字体字形的参考渲染比对以识别实际字体，并截取应用内真实字格与同栈 96px 注入元素；全程只读（不触碰编辑器缓冲，「重置」按钮始终禁用），验收后关闭该标签页（前后各列一次标签页，未触及用户页面）",
+  "page": "http://localhost:5173/（用户 dev server，vite）；页面为 @750 第 439/439 页（草稿状态）",
+  "font_url_check": {
+    "url": "http://localhost:5173/fonts/guji-large.ttf?v=001020-2bd6e-2e85-2023f-23c9d-201dd-20aa5",
+    "http_status": 200,
+    "bytes": 46628220,
+    "note": "dev server 直接供应补录后的字体文件，字节数与生产文件一致"
+  },
+  "css_stamp_check": "dev server 提供的 /src/index.css 中 GujiLarge 的 url 已为 ?v=001020-2bd6e-2e85-2023f-23c9d-201dd-20aa5（缓存戳先于浏览器验收更新，由脚本在旧戳上递增序号并追加码位）",
+  "fonts_api": {
+    "faces": {"GujiLarge": "loaded", "GujiPlane0": "loaded", "GujiPlane2": "loaded", "GujiPlaneF": "unloaded"},
+    "check_20px_GujiLarge_U+20AA5": true,
+    "check_20px_GujiLarge_U+E7FF_control": true,
+    "note": "fonts.check 对回退族宽松：未映射的对照码位 U+E7FF 也返回 true，不能作为证据；判定依据是下方的 canvas 探针与像素比对"
+  },
+  "canvas_probe": {
+    "method": "页面内 canvas 以 textBaseline=middle 居中绘制 96px 单字体族字符，统计 alpha>96 的像素数与外框",
+    "GujiLarge_U+20AA5": {"ink_px": 2873, "bbox_wh": [90, 89]},
+    "GujiPlane2_U+20AA5": {"ink_px": 2391, "bbox_wh": [92, 91]},
+    "GujiLarge_U+E7FF_control": {"ink_px": 671, "bbox_wh": [27, 65], "note": "大字族下的未映射码位由系统回退画出空心豆腐框，即缺字时的样子"},
+    "GujiPlane0_U+E7FF_control": {"ink_px": 0, "bbox_wh": null, "note": "小字族下的未映射码位为空"}
+  },
+  "font_identity_match": {
+    "method": "探针像素（64×64 块掩码，裁到墨迹外框）与 PIL 按同一字号渲染的字体字形做对称 chamfer（±3 块内取最小）",
+    "browser_GujiLarge_vs_guji-large_patched": 0.026,
+    "browser_GujiLarge_vs_guji-plane2": 0.431,
+    "browser_GujiPlane2_vs_guji-plane2": 0.09,
+    "browser_GujiPlane2_vs_guji-large": 0.413,
+    "mask_shape_blocks_wh": {"browser_GujiLarge": [23, 23], "pil_guji-large": [23, 23], "browser_GujiPlane2": [24, 23], "pil_guji-plane2": [24, 23]},
+    "conclusion": "应用内 GujiLarge 栈渲染出的 𠪥 与补录后 guji-large 的字形逐块一致（0.026，外形尺寸相同），与 plane2 的宋体形相去甚远（0.431）——实际使用的就是补入的康熙刻形，未落系统回退"
+  },
+  "in_app_elements": {
+    "matrix_large_cells": {
+      "selector": ".m-large",
+      "line_dom_order": ["𠪥", "𨘡", "𠪰"],
+      "target_cell_rect_px": [463, 443, 42, 44],
+      "computed_font_family": "GujiLarge, \"康熙傳承版 KangXiZiDian.com\", HanaMinA, serif",
+      "observed_font_size_px": 37.9,
+      "result": "动线的三个大字格同为康熙刻形，大小一致（截图 C）；补前 𠪥 一格只能落系统回退的豆腐框"
+    },
+    "editor_large_char": {
+      "selector": ".cm-line 内文本恰为目标字的叶节点 span（样式类为构建生成，如 ͼx ͼ1c）",
+      "line": "#𠪥𨘡𠪰",
+      "computed_font_family": "GujiLarge, GujiPlane2, GujiPlaneF, GujiPlane0, serif",
+      "font_size_px": 15,
+      "result": "渲染为康熙刻形（截图 B）；补前由栈内的 GujiPlane2 顶替，显示宋体形。编辑器只渲染视口附近的行，需先滚动才找得到该 span"
+    },
+    "headword_strip": {
+      "result": "字头条按爬取库该页索引列出字头：原 以文本显示，三个 K0000（0750-12／13／14）在索引里没有字符，按设计直接显示站点 SVG 图片，不随字体变化"
+    },
+    "injected_probe": {
+      "method": "在验收标签页内注入与 .m-large 计算字体栈相同的 96px 元素（𠪥、𨘡、𠪰、原 同一行），截图后移除",
+      "rect_px": [16, 70, 470, 130],
+      "result": "四字同为康熙刻形，大小一致（截图 A）"
+    },
+    "read_only_evidence": "验收前后「重置」按钮均为禁用，编辑器缓冲未被改动"
+  },
+  "screenshot": "figures/u20aa5/browser-verify.png（A 注入 96px 元素；B 编辑器真实一行 ×3；C 矩阵真实大字格 ×3）",
+  "environment": {"browser": "ZCode In-app Browser（WebKit）", "viewport": [1280, 720], "device_pixel_ratio": 1, "os": "macOS"},
+  "limitations": [
+    "设备像素比为 1：矩阵大字格实际 42×44 px、编辑器字格 15×16 px，截图 B、C 为最近邻放大 3 倍，细节以 96px 的截图 A 与像素比对为准",
+    "仅在 IAB／WebKit 验收，未单独验证 Chrome 与 Safari；三处使用同一字体文件与同一 CSS",
+    "字体识别用的是字形轮廓的相似度（回归分），不是字符身份证明；身份见 audit.json"
+  ]
+}

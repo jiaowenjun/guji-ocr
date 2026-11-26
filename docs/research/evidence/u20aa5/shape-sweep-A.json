@@ -1,0 +1,76 @@
+{
+  "tool": "tools/dataset/guji_font_sweep.py",
+  "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+  "generated_at": "2026-11-26T11:31:34+08:00",
+  "ruler": {
+    "ink": "guji_pua_patch.norm_ink (128 grid, long side 120, centred)",
+    "distance": "guji_pua_patch.chamfer",
+    "render": {
+      "font_px": 220,
+      "canvas_px": 440,
+      "ink_below": 128
+    },
+    "from_codepoint": "U+2E80"
+  },
+  "queries": [
+    {
+      "name": "site-svg-0750-12",
+      "ink_box": [
+        353,
+        347
+      ],
+      "path": "/private/tmp/u20aa5/site-svg-0750-12.png",
+      "sha256": "c19f4664f44c381d593e52a90517f7f106f772da06973ae38210c3c345a61cec"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "guji-planef.ttf",
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "swept": 42520,
+      "blank": 5,
+      "seconds": 94.0,
+      "top": {
+        "site-svg-0750-12": [
+          {
+            "cp": "U+F43ED",
+            "char": "󴏭",
+            "glyph": "uF43ED",
+            "score": 1.4725
+          },
+          {
+            "cp": "U+F5092",
+            "char": "󵂒",
+            "glyph": "uF5092",
+            "score": 1.5117
+          },
+          {
+            "cp": "U+F103F",
+            "char": "󱀿",
+            "glyph": "uF103F",
+            "score": 1.5185
+          },
+          {
+            "cp": "U+F5042",
+            "char": "󵁂",
+            "glyph": "uF5042",
+            "score": 1.5199
+          },
+          {
+            "cp": "U+F0D89",
+            "char": "󰶉",
+            "glyph": "uF0D89",
+            "score": 1.5477
+          }
+        ]
+      }
+    }
+  ],
+  "review_sheets": [
+    "docs/research/figures/u20aa5/sweep-A-guji-planef-site-svg-0750-12-1.png",
+    "docs/research/figures/u20aa5/sweep-A-guji-planef-site-svg-0750-12-2.png"
+  ],
+  "seconds": 94.1,
+  "note": "A ranking only. Each listed candidate needs review at large size, part by part, against the target; an empty result is \"not found in this sweep\", never proof of absence."
+}
