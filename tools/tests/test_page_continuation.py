@@ -109,3 +109,32 @@ class ShortPageContinuationTest(unittest.TestCase):
         self.assertEqual(cont, ["𠀤竹律切，音㤕。短貌。"])
         self.assertIsNone(info["skipped"])
         self.assertEqual(info["head"], "㑁")
+
+    def test_trusted_short_tail_does_not_need_ocr(self):
+        """前页已校对、尾部可信（校对页的页首检查）：不要求本页 OCR 确认。"""
+        cont, info = kpt.continuation_from_prev(371, self.store, trust=True)
+        self.assertEqual(cont, [self.paragraphs[0].removeprefix("【廣韻】"), *self.paragraphs[1:]])
+        self.assertIsNone(info["skipped"])
+
+    def test_bare_headword_puts_guwen_lines_first(self):
+        """前页只剩字头、字头有古文变体：古文行同释义一起排到本页页首（@698「匊」）。"""
+        detail = {"guwen": "𡭟、尖", "text_paragraphs": self.paragraphs}
+        self.prev.write_text("@370\n\n#些\n")
+        self.write_ocr("古文尖尖" + "".join(self.paragraphs).replace("𠀤", "𡋣").replace("𡭟", "尖"))
+        with (patch.object(kpt, "entry_detail", return_value=detail),
+              patch.object(kpt, "page_heads", return_value=[])):
+            cont, info = kpt.continuation_from_prev(371, self.store)
+        self.assertEqual(cont[0], "古文：\n#𡭟尖")
+        self.assertEqual(info["paragraphs"], 5)
+        bands, _ = kpt._draft_bands([{"char": "𠄨", "codepoint": ord("𠄨"), "ord": 0}], {}, cont, info["head"])
+        self.assertEqual(bands[0], ["古文：", "#𡭟尖"])   # 古文行与变体同属一带
+        self.assertEqual(bands[1], [cont[1]])
+        self.assertIsNone(info["skipped"])
+
+    def test_guwen_on_previous_page_is_not_repeated(self):
+        self.prev.write_text("@370\n\n#些\n古文：\n#𡭟\n")
+        self.write_ocr("\n\n".join(self.paragraphs))
+        detail = {"guwen": "𡭟", "text_paragraphs": self.paragraphs}
+        with patch.object(kpt, "entry_detail", return_value=detail):
+            cont, info = kpt.continuation_from_prev(371, self.store)
+        self.assertEqual(cont, self.paragraphs)

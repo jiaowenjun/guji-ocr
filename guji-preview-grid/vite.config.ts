@@ -16,10 +16,12 @@ const PAGE_TOOL = path.join(REPO, 'tools', 'dataset', 'kangxi_page_tool.py')
 
 // 数据集动作桥接 kangxi_page_tool.py；crawl-heads/crawl-entry 只读本地库。
 // add 缺数据时增量补抓，子进程最长 10 分钟，stdout 末行是 JSON。
+// head-continuation 带上本页编辑缓冲（stdin），不写盘。
+const PAGE_TEXT_LIMIT = 200_000
 function datasetPageTool(): Plugin {
   // 此处 connect 类型的 res 即 NextHandleFunction 的第二参（有 statusCode/setHeader/end）
-  const run = (args: string[], res: { statusCode: number; setHeader(k: string, v: string): void; end(body: string): void }) => {
-    execFile(
+  const run = (args: string[], res: { statusCode: number; setHeader(k: string, v: string): void; end(body: string): void }, input?: string) => {
+    const child = execFile(
       'python3',
       [PAGE_TOOL, ...args],
       { cwd: REPO, timeout: 600_000, maxBuffer: 16 * 1024 * 1024 },
@@ -38,6 +40,8 @@ function datasetPageTool(): Plugin {
         res.end(JSON.stringify(payload))
       },
     )
+    // 本页文本经 stdin 交给子进程；没给也要关上 stdin，否则读 stdin 的子命令会一直等
+    child.stdin?.end(input ?? '')
   }
   const handle: Connect.NextHandleFunction = (req, res, next) => {
     if (req.method !== 'POST') {
@@ -51,13 +55,15 @@ function datasetPageTool(): Plugin {
     })
     req.on('end', () => {
       let args: string[] | null = null
+      let input: string | undefined
       try {
-        const { action, page, status, codepoint, codepoints } = JSON.parse(body) as {
+        const { action, page, status, codepoint, codepoints, text } = JSON.parse(body) as {
           action?: unknown
           page?: unknown
           status?: unknown
           codepoint?: unknown
           codepoints?: unknown
+          text?: unknown
         }
         const pageOk = /^\d{1,4}$/.test(String(page))
         if (action === 'dataset-index') {
@@ -81,6 +87,10 @@ function datasetPageTool(): Plugin {
           args = ['ocr-fold', '--page', String(page)]
         } else if (action === 'ocr-view' && pageOk) {
           args = ['ocr-view', '--page', String(page)]
+        } else if (action === 'head-continuation' && pageOk) {
+          args = ['head-continuation', '--page', String(page)]
+          // 给了本页文本就用它（编辑缓冲）；缺省或超长时子进程读盘上的 .gj
+          if (typeof text === 'string' && text.length <= PAGE_TEXT_LIMIT) input = text
         }
       } catch {
         args = null
@@ -91,7 +101,7 @@ function datasetPageTool(): Plugin {
         res.end(JSON.stringify({ ok: false, error: '请求动作或参数无效（crawl-heads 需 page: 1–7738；crawl-entry 需有效整数 codepoint）' }))
         return
       }
-      run(args, res)
+      run(args, res, input)
     })
   }
   return {

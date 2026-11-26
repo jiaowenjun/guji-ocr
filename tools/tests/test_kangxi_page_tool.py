@@ -118,14 +118,66 @@ class TestLocateTail(unittest.TestCase):
             kpt.locate_tail(entry, "廣韻集韻", opening_n=observed, next_head_n="伯"),
             (4, ""),
         )
-        for opening, head in ((observed, None), (observed, "估"),
-                              ("甲" + observed, "伯"), (observed[:-1], "伯")):
+        # 开头几字的位置匹配不依赖下一字头：本页 OCR 开头就是余文（𠀤 被读成 𡖖、
+        # 㤕 被读成 怞）即续入，不管后面有没有读出下一字头
+        for opening, head in ((observed, None), (observed, "估"), (observed[:-1], "伯")):
             with self.subTest(opening=opening, head=head):
                 self.assertEqual(
                     kpt.locate_tail(entry, "廣韻集韻", opening_n=opening,
                                     next_head_n=head),
-                    (None, "short_ocr_mismatch"),
+                    (4, ""),
                 )
+        # 开头另有多出的字仍不接受
+        self.assertEqual(
+            kpt.locate_tail(entry, "廣韻集韻", opening_n="甲" + observed, next_head_n="伯"),
+            (None, "short_ocr_mismatch"),
+        )
+
+    def test_short_remainder_is_confirmed_by_its_first_characters(self):
+        """余文不足 8 字时「连续 8 字」永远凑不齐：改为开头几字的位置匹配
+        （@527 㒕：余文 8 字、OCR 错 2 字；@466 俞：余文 1 字）。"""
+        entry = "玉篇烏江切音央㒕佭不伏也"
+        self.assertEqual(kpt.locate_tail(entry, "玉篇烏江", opening_n="切音央傕侔不伏也解集韻舉蟹切"),
+                         (4, ""))
+        self.assertEqual(kpt.locate_tail("俗兪字", "俗兪", opening_n="字俟廣韻布梗切集韻百猛切"),
+                         (2, ""))
+
+    def test_fanqie_mark_is_wildcard_for_ocr(self):
+        """𠀤 OCR 从不读对（读成 夶 等形近字或漏掉）：比较时按通配（@529 㒚）。"""
+        entry = "廣韻集韻韻會𠀤於靳切音懚依人也"
+        for opening in ("韻會夶於靳切音憶依人也又廣韻集", "韻會於靳切音憶依人也又廣韻集"):
+            with self.subTest(opening=opening):
+                self.assertEqual(kpt.locate_tail(entry, "廣韻集韻", opening_n=opening), (4, ""))
+
+    def test_page_starting_with_its_own_headword_has_no_continuation(self):
+        """本页 OCR 开头就是本页首字头的大字：页首没有续文，不因余文很短而放宽。"""
+        entry = "廣韻集韻渠尤切音求" + distinct_chars(10, 0x8000)
+        self.assertEqual(
+            kpt.locate_tail(entry, "廣韻集韻", opening_n="伯唐韻集韻正韻博陌切音百", next_head_n="伯"),
+            (None, "short_ocr_mismatch"),
+        )
+
+    def test_trusted_tail_skips_ocr_confirmation(self):
+        """前页已校对、尾部可信（校对页的页首检查）时不要求 OCR。"""
+        entry = "廣韻" + distinct_chars(32)
+        self.assertEqual(kpt.locate_tail(entry, "廣韻", confirm=False), (2, ""))
+        self.assertEqual(kpt.locate_tail(entry, "廣韻", opening_n=entry[36:], confirm=False), (2, ""))
+
+    def test_unique_tail_suffix_pins_the_end_despite_edition_difference(self):
+        """尾部中段与库文版本异文、覆盖率不到 0.9（@479 倡：史記樂書／春秋元命包）：
+        末 6 字在词条内只出现一次即钉住末界。"""
+        head, mid, end6, after = distinct_chars(20), "翼星爲樂庫爲天倡主", distinct_chars(6, 0x9000), distinct_chars(12, 0xA000)
+        entry = head + "春秋元命包" + mid + end6 + after
+        located, why = kpt.locate_tail(entry, head + "史記樂書卷五" + mid + end6)
+        self.assertEqual((located, why), (len(head) + 5 + len(mid) + len(end6), ""))
+
+    def test_tail_end_ignores_far_single_character_match(self):
+        """前页尾部末字与库文不同时，那个字会被匹配到后文同字：末界不能取
+        「最远的块尾」（@505「註」跳 32 字），只接两侧贴近的后续块。"""
+        body = distinct_chars(41)
+        entry = body + "車釋文" + distinct_chars(30, 0x8000) + "註" + distinct_chars(9, 0x9000)
+        located, _ = kpt.locate_tail(entry, body + "小車註")
+        self.assertEqual(located, len(body) + 1)
 
     def test_short_text_must_be_an_exact_entry_prefix(self):
         entry = distinct_chars(32) + "廣韻" + distinct_chars(32, 0x8000)

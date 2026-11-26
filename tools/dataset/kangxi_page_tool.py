@@ -22,6 +22,11 @@
   crawl-heads --page N   只读查询本页爬取字头；heads=null 表示阅读页尚未采集
   crawl-entry --codepoint N
                         只读查询单个码位的词条详情；entry=null 表示未收录
+  head-continuation --page N
+                        本页页首续文检查（只读）：以前页 .gj 现状算出上一页末字头
+                        的站点全文余段，对照本页开头——none／ok／partial／missing／
+                        unknown，缺的给出补入原文和原图证据；stdin 有内容时作为
+                        本页文本（编辑缓冲），否则读盘
   ocr-pages             各页 OCR/预取浅状态清单（预取调试视图数据源）：
                         数据集页 ∪ 已爬页 ∪ OCR 缓存页，每页含采集完整度、
                         OCR 缓存状态（valid/stale/invalid/none）与元数据
@@ -77,7 +82,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import kangxi_store  # noqa: E402
 import paths  # noqa: E402
 from kangxi_entry_parser import resolve_entry  # noqa: E402
-from kangxi_semantics import find_host_marks, strip_guwen_prefix, section_heading  # noqa: E402
+from kangxi_semantics import (  # noqa: E402
+    IGNORED, _line_tokens, find_host_marks, strip_guwen_prefix, section_heading,
+)
 
 HERE = Path(__file__).resolve().parent          # tools/dataset
 CRAWL = HERE.parent / "crawl"
@@ -142,29 +149,117 @@ def _norm(text: str) -> str:
     return "".join(ch for ch in text if ch not in PUNCT_STRIP)
 
 
+_FANQIE_MARK = "\U00020024"  # 𠀤：反切上字（双行小字）。OCR 从不读对——已缓存各页 1129 处
+# 全被读成 30 余种形近字（𡖉／林／夶／叢……）或漏掉，比较本页开头时按通配处理
+_TAIL_PIN_MIN = 6   # 尾部末 6–16 字在词条内只出现一次，末界即由它钉住
+_CHAIN_GAP = 6      # 否则末界从最长匹配块向右只接两侧都不超过 6 字的后续匹配块
+
+
+def _consume_costs(want: str, opening_n: str) -> list[int]:
+    """从 opening_n 开头依次消费 want 各前缀的最小代价（下标 j = 消费 want[:j]）：
+    匹配 0、错字 1、OCR 多出的字 1。多出的字只在已消费至少一字后才容许——开头
+    另有一串字的不是余文的开头（调用方保证首字对上）。消费完 want[:j] 之后的字
+    不计：余文可能只排了 j 字，后面已是本页首字头的文字。"""
+    big = 1 << 30
+    live = [0] + [big] * len(want)   # 读到当前位置、已消费 want[:j] 的代价
+    done = list(live)                # 消费完 want[:j] 即停的最小代价
+    for ch in opening_n[: len(want) + 4]:
+        nxt = [big] * (len(want) + 1)
+        for j, cost in enumerate(live):
+            if cost >= big:
+                continue
+            done[j] = min(done[j], cost)
+            if j > 0:
+                nxt[j] = min(nxt[j], cost + 1)                  # ch 是 OCR 多出的字
+            if j < len(want):
+                nxt[j + 1] = min(nxt[j + 1], cost + (want[j] != ch))
+        live = nxt
+    return [min(d, l) for d, l in zip(done, live)]
+
+
+def _opening_starts_with(rest: str, opening_n: str, unreadable_first: bool = False) -> bool:
+    """本页 OCR 开头是否就是余文的开头，供余文很短、或 OCR 一开头就误识
+    生僻字时判定（那时「连续 8 字」永远凑不齐）。余文首字须正好在 OCR 开头；
+    首字是 𠀤 或 unreadable_first（古文变体字形）时 OCR 读不出它：这个字被读成
+    的那一个字不算、漏掉也行。取余文前 8 个可读字：至少消费 4 字，代价随长度
+    放宽（≤3 字全对、≤6 字错 1 字、更长错 2 字）；OCR 开头自身不足 8 字不算证据。"""
+    if unreadable_first and not rest.startswith(_FANQIE_MARK):
+        rest = rest[1:]
+    unreadable = unreadable_first or rest.startswith(_FANQIE_MARK)
+    want = rest.replace(_FANQIE_MARK, "")[:8]
+    need = min(4, len(want))
+    if not want or len(opening_n) < 8:
+        return False
+    for offset in ((0, 1) if unreadable else (0,)):
+        if opening_n[offset] == want[0]:
+            break
+    else:
+        return False
+    costs = _consume_costs(want, opening_n[offset:])
+    return any(costs[n] <= (0 if n <= 3 else 1 if n <= 6 else 2) for n in range(len(want), need - 1, -1))
+
+
+def _pinned_tail_end(entry_n: str, tail_n: str, anchor: int) -> int | None:
+    """尾部末 6–16 字在词条内只出现一次（且在首锚之后）时，返回它之后的库文位置。"""
+    for k in range(min(len(tail_n), 16), _TAIL_PIN_MIN - 1, -1):
+        suffix = tail_n[-k:]
+        pos = entry_n.find(suffix)
+        if pos >= anchor and entry_n.find(suffix, pos + 1) < 0:
+            return pos + k
+    return None
+
+
+def _chained_tail_end(blocks: list) -> int:
+    """尾部在库文中的末界：最长匹配块的终点，向右只接两侧都贴近的后续块。
+
+    不能取「最远的块尾」：前页尾部与库文在末尾差一两个字时，没对上的那个
+    字会被匹配到后文同字，末界随之跳后几十字（@505「註」跳 32 字），下页
+    草稿页首就缺掉这一段。"""
+    main = max(blocks, key=lambda b: b.size)
+    end, tail_end = main.a + main.size, main.b + main.size
+    for b in blocks:
+        if b.a + b.size <= end or b.b + b.size <= tail_end:
+            continue
+        if b.a - end <= _CHAIN_GAP and b.b - tail_end <= _CHAIN_GAP:
+            end, tail_end = b.a + b.size, b.b + b.size
+    return end
+
+
 def locate_tail(entry_n: str, tail_n: str, *, opening_n: str | None = None,
-                next_head_n: str | None = None) -> tuple[int | None, str]:
+                next_head_n: str | None = None, confirm: bool = True,
+                lead_n: str = "", variant_lead: bool = False) -> tuple[int | None, str]:
     """续入锚定：尾部前缀锚定 + 容差对齐。返回 (库文坐标末界, "") 或
     (None, 原因)，原因为 anchor / coverage 覆盖/总长 / fully / short_*。
     前页可能有个别校订增删（如站点文本少一字），整串子串匹配会整体失败，
-    故先按 24→8 字递减锚定再 SequenceMatcher 容差（覆盖率 ≥0.9）。
+    故先按 24→8 字递减锚定再 SequenceMatcher 容差（覆盖率 ≥0.9）。尾部末
+    6–16 字在词条内唯一出现时末界由它钉住（@479 版本异文 30/34 仍可续入，
+    覆盖率门槛降到 0.8）；否则取最长匹配块向右的贴近链（见 _chained_tail_end）。
     不足 8 字（含仅排下字头）只接受词条的精确前缀，并要求本页 OCR 开头
     证实余文；不能在全文中搜索短串（@370「廣韻」在些条出现两次）。若余文
     已到词条末尾且仅 8–24 字，可在同位置至多 2 字误识时用紧接的本页首字头
-    锚定终点（@425「㑁」）；不接受插删或缺少下一字头证据。
-    短前缀拒绝原因以 short_ 开头，供调用方提示待核而非误报校订不匹配。"""
+    锚定终点（@425「㑁」）；不接受插删或缺少下一字头证据。余文本身不足
+    8 字、或 OCR 一开头就误识生僻字时，改为「开头几字的位置匹配」；本页
+    OCR 开头就是本页首字头的大字时，页首没有续文。
+    短前缀拒绝原因以 short_ 开头，供调用方提示待核而非误报校订不匹配。
+    confirm=False 跳过 OCR 确认（前页已校对、尾部可信时用）。lead_n 是余文
+    之前还应排在本页页首的文字（前页只剩光杆字头时，字头的古文行也排到了
+    下页页首），OCR 确认时一并比较；variant_lead＝lead_n 以古文变体字形起头
+    （变体表跨页分开排，下一个变体排在下页页首，@651「剔」古文 𠜓、𠠡）。"""
     if len(tail_n) < 8:
         if not entry_n.startswith(tail_n):
             return None, "short_prefix"
         end = len(tail_n)
         if end >= len(entry_n):
             return None, "fully"
+        if not confirm:
+            return end, ""
         if not opening_n:
             return None, "short_ocr_missing"
         # 只比较紧接页界的前 24 字；页中命中不能证明页首存在续文。
         # 至少 8 字连续匹配、总覆盖率 90%，且匹配须从两串开头开始。
         prefix = entry_n[end:end + 24]
-        observed = opening_n[:len(prefix)]
+        expected = (lead_n + entry_n[end:])[:24]
+        observed = opening_n[:len(expected)]
         blocks = [b for b in difflib.SequenceMatcher(None, prefix, observed, autojunk=False)
                   .get_matching_blocks() if b.size]
         ordinary = (blocks and blocks[0].a == 0 and blocks[0].b == 0
@@ -178,6 +273,10 @@ def locate_tail(entry_n: str, tail_n: str, *, opening_n: str | None = None,
         if (terminal and len(observed) == len(prefix) and positional_errors <= 2
                 and next_head_n and next_at.startswith(next_head_n)):
             return end, ""
+        if next_head_n and opening_n.startswith(next_head_n) and not expected.startswith(next_head_n):
+            return None, "short_ocr_mismatch"
+        if _opening_starts_with(lead_n + entry_n[end:], opening_n, variant_lead):
+            return end, ""
         return None, "short_ocr_mismatch"
 
     anchor = -1
@@ -190,16 +289,43 @@ def locate_tail(entry_n: str, tail_n: str, *, opening_n: str | None = None,
     sm = difflib.SequenceMatcher(None, entry_n, tail_n, autojunk=False)
     blocks = [b for b in sm.get_matching_blocks() if b.size > 0]
     covered = sum(b.size for b in blocks)
-    if covered / len(tail_n) < 0.9:
+    pinned = _pinned_tail_end(entry_n, tail_n, anchor)
+    if covered / len(tail_n) < (0.8 if pinned is not None else 0.9):
         return None, f"coverage {covered}/{len(tail_n)}"
-    end = max(b.a + b.size for b in blocks)
+    end = pinned if pinned is not None else _chained_tail_end(blocks)
     if end >= len(entry_n):
         return None, "fully"
     return end, ""
 
 
+def _bare_headword(tail_before: str) -> bool:
+    """宿主字头之后前页再无内容（只剩注释／页码行），也没有古文标签：
+    字头的古文行和释义都排到了下一页页首。"""
+    if re.match(r"^\s*古\s*文", tail_before):
+        return False
+    return not any(
+        l.strip() and not l.strip().startswith("//") and not re.fullmatch(r"@\d+|=+", l.strip())
+        for l in tail_before.splitlines()
+    )
+
+
+def _variants_after_label(tail_before: str) -> set[str]:
+    """前页古文标签之后已排入的变体字形（只认独占的 # 行；标签与变体同行的
+    「#X古文：#Y」认不出，返回空集，调用方据此不再补变体行）。"""
+    if not re.match(r"^\s*古\s*文", tail_before):
+        return set()
+    found: set[str] = set()
+    for line in tail_before.splitlines():
+        if line.lstrip().startswith("#"):
+            found.update(ch for ch, large, _end, circle, book in _line_tokens(line)
+                         if large and not circle and not book and ch.strip())
+        elif not re.fullmatch(r"\s*古?\s*文?[\s：:，,、]*", line):
+            break
+    return found
+
+
 def continuation_from_prev(
-    page: int, store: kangxi_store.KangxiStore
+    page: int, store: kangxi_store.KangxiStore, *, trust: bool = False
 ) -> tuple[list[str], dict]:
     """前页（page-1）未完字头续入：取「宿主字头之后已放置的全部文本」在库内
     该字头的全量释义（段落拼接）中定位，返回余下的段落列表（首段可为半段，
@@ -212,6 +338,10 @@ def continuation_from_prev(
 
     跨页书名靠 per-page 语义边界自然衔接：前页未闭合书名渲染为下开口，
     本页行首的孤儿】延续渲染为上开口（无需跨文件机制）。
+    前页末尾只有字头、且该字头有古文变体时，古文行（古文：／#变体）同释义
+    一样排在本页页首，放在余段最前（@698「匊」）；古文标签和前几个变体已在
+    前页、后面的变体排到本页页首时同样带上（@651「剔」）。
+    trust=True：前页已校对、尾部可信，不足 8 字的尾部不再要求本页 OCR 确认。
     """
     info = {"prev_page": page - 1, "head": None, "paragraphs": 0, "skipped": None}
     raw_prev = page_gj(page - 1)
@@ -256,8 +386,12 @@ def continuation_from_prev(
         info["skipped"] = "前页字头在库中均无详情"
         return [], info
     info["head"] = head
+    if _guwen_list(detail):
+        info["guwen"] = _guwen_list(detail)
     if detail.get("selection_note"):
         info["source_note"] = detail["selection_note"]
+    tail_before = tail_raw  # 宿主字头之后、前页上的原文（未剥古文行与注释）
+    bare_head = _bare_headword(tail_before)
     tail_raw = strip_guwen_prefix(tail_raw)
     # 剥离注释行与页码/分隔行（伴随字形/归并来源等工具注释、回溯拼接各页
     # 带来的 @页码 行不是页面文本，混进尾部会让锚点在库内段落中找不到起点
@@ -287,7 +421,16 @@ def continuation_from_prev(
     # 定位：先锚定（尾部前缀在库文中找起点），再容差对齐到尾串末尾（locate_tail）
     opening_n = None
     next_head_n = None
-    if len(tail_n) < 8:
+    guwen: list[str] = []
+    variants = _guwen_list(detail)
+    if variants and bare_head:
+        guwen = ["古文：\n#" + "".join(variants)]      # 一项＝一带：古文行与变体同列
+    elif variants:
+        placed = _variants_after_label(tail_before)
+        left = [g for g in variants if g not in placed]
+        if placed and left:
+            guwen = ["#" + "".join(left)]
+    if len(tail_n) < 8 and not trust:
         md = _ocr_cache_read(page, store)  # 只读有效缓存；查询/重放不提交识别任务
         if md:
             opening_n = _norm("".join(_ocr_groups(md)))
@@ -296,7 +439,9 @@ def continuation_from_prev(
                 None,
             )
     end, why = locate_tail(
-        entry_n, tail_n, opening_n=opening_n, next_head_n=next_head_n
+        entry_n, tail_n, opening_n=opening_n, next_head_n=next_head_n,
+        confirm=not trust, lead_n="".join(ch for ch in _norm("".join(guwen)) if ch != "#"),
+        variant_lead=bool(guwen) and not guwen[0].startswith("古文"),
     )
     if end is None:
         if why.startswith("short_"):
@@ -329,7 +474,172 @@ def continuation_from_prev(
         out.append(rest)
     out.extend(paragraphs[pi0 + 1:])
     info["paragraphs"] = len(out)
-    return out, info
+    return guwen + out, info
+
+
+_PAGE_STRUCT = re.compile(r"@\d+|=+")
+_HEAD_MIN = 4           # 余文不足 4 字时对齐找不到可靠的块，只做前缀判定
+_HEAD_GAP = 6           # 余文开头缺 ≤6 字、本页开头另有 ≤6 字对不上：版本异文，不算缺
+_HEAD_FOLLOW = 30       # 余文从本页第几字起存在时，其后这许多字须真的接着余文
+
+
+def _page_stream(raw: str) -> str:
+    """本页正文流：去 @页码／注释／标题行与 # $ ¥ 标记，标点空白同 _norm 剔除。"""
+    drop = PUNCT_STRIP + "#$¥"
+    out: list[str] = []
+    for line in raw.splitlines():
+        s = line.strip()
+        if not s or s.startswith("//") or _PAGE_STRUCT.fullmatch(s) or section_heading(line):
+            continue
+        out.extend(ch for ch in line if ch not in drop)
+    return "".join(out)
+
+
+def _own_head_first(raw: str, guwen: set[str]) -> bool:
+    """本页第一行内容是不是本页自己的字头行（而非上一页字头的正文、古文行）。
+    字头行里只有宿主的古文变体时不算：变体表跨页分开排，下一个变体排在下页页首
+    （@651「剔」古文 𠜓、𠠡）。"""
+    for line in raw.splitlines():
+        s = line.strip()
+        if not s or s.startswith("//") or _PAGE_STRUCT.fullmatch(s) or section_heading(line):
+            continue
+        if not s.startswith("#"):
+            return False
+        glyphs = {ch for ch, large, _end, circle, book in _line_tokens(line)
+                  if large and not circle and not book and ch.strip() and ch not in IGNORED}
+        return not glyphs <= guwen
+    return False
+
+
+def _head_state(rem_n: str, page_n: str, own_head: bool = False) -> tuple[str, int, bool]:
+    """本页开头与余文的关系：(none／ok／partial／missing, 余文缺了几字, 是否只缺开头)。
+    own_head＝本页第一行是本页自己的字头，页首不可能有续文。partial＝本页开头
+    接在余文中间，缺前面 offset 字；missing＝整段没排入，或本页开头另有 ≥7 字
+    对不上（那时只缺开头的 offset 字，见第三个返回值）。"""
+    if not rem_n:
+        return "none", 0, False
+    if not page_n or own_head:
+        return "missing", len(rem_n), False
+    if len(rem_n) < _HEAD_MIN:
+        return ("ok", 0, False) if page_n.startswith(rem_n) else ("missing", len(rem_n), False)
+    blocks = [b for b in difflib.SequenceMatcher(None, rem_n[:400], page_n[:400], autojunk=False)
+              .get_matching_blocks() if b.size >= _HEAD_MIN]
+    if not blocks:
+        return "missing", len(rem_n), False
+    a, b = blocks[0].a, blocks[0].b
+    # 余文开头缺 ≤6 字、本页开头另有 ≤6 字对不上：多为站点文本与原书的版本异文
+    # （@464 首字不同、@505 站点多「釋文」），不算缺
+    if a <= _HEAD_GAP and b <= _HEAD_GAP:
+        return "ok", 0, False
+    if b == 0:
+        return "partial", a, True
+    # 本页开头另有 ≥7 字对不上：其后确实接着余文时只缺开头 a 字，否则整段都不是
+    return "missing", a, _follows(rem_n, page_n, a, b)
+
+
+def _follows(rem_n: str, page_n: str, a: int, b: int) -> bool:
+    """本页第 b 字起是否确实接着余文第 a 字（比较其后至多 _HEAD_FOLLOW 字，
+    余文剩余不足时只比余文剩余的——其后已是本页首字头的文字）。"""
+    n = min(_HEAD_FOLLOW, len(rem_n) - a)
+    return difflib.SequenceMatcher(
+        None, rem_n[a:a + n], page_n[b:b + n], autojunk=False).ratio() >= 0.8
+
+
+def _head_evidence(head_n: str, page_n: str, opening_n: str | None) -> str:
+    """缺的这段字在原图上的证据：ocr＝本页 OCR 开头读到了它；against＝本页
+    OCR 开头是本页现有的文字（它不在本页页首：站点多出的校记、或前页尾部
+    还没录完）；none＝无 OCR 或读不出。"""
+    if not opening_n:
+        return "none"
+    # 页框外的手写批注会排在 OCR 最前（@468），容许它占去开头几字
+    for offset in range(0, 11):
+        if _opening_starts_with(head_n, opening_n[offset:]):
+            return "ocr"
+    if len(head_n) >= 5 and page_n:
+        ratio = difflib.SequenceMatcher(None, page_n[:24], opening_n[:24], autojunk=False).ratio()
+        if ratio >= 0.8:
+            return "against"
+    return "none"
+
+
+def _raw_head(lines: list[str], offset: int) -> tuple[list[str], str]:
+    """余文前 offset 个正文字对应的原文：(排在本页首行之前的整行, 接在本页
+    首行行首的半行)。半行带上紧跟的句读；开书名号属下一段，不带。"""
+    whole: list[str] = []
+    used = 0
+    for line in lines:
+        for ci, ch in enumerate(line):
+            if ch in PUNCT_STRIP:
+                continue
+            used += 1
+            if used == offset:
+                j = ci + 1
+                while j < len(line) and line[j] in PUNCT_STRIP and line[j] not in _OPEN_BRACKETS:
+                    j += 1
+                return whole, line[:j].strip()
+        whole.append(line)
+    return whole, ""
+
+
+def page_head_continuation(
+    page: int, text: str | None = None, store: kangxi_store.KangxiStore | None = None
+) -> dict:
+    """本页页首是否缺上一页末字头的续文（只读；校对页「页首续文」提示的数据源）。
+
+    余段 = 以前页 .gj 现状为准的站点全文余段：前页已校对、尾部可信，不要求
+    本页 OCR 确认（continuation_from_prev(trust=True)）。再对照本页文本开头
+    （text 给编辑缓冲，缺省读盘上的 .gj）：
+      none     前页末字头已收全，本页不该有续文
+      ok       本页开头就是余文的开头
+      partial  本页开头接在余文中间，缺前面 offset 字
+      missing  本页开头不是余文，整段没排入
+      unknown  前页不在数据集、还没有内容，或前页尾部与库文对不上，算不出余段
+    partial/missing 给出补入用的原文：insert_before＝排在本页首行之前的整行
+    （一段一行，同 add 草稿），prepend＝接在本页首行行首的半行；以及原图
+    证据 evidence（见 _head_evidence）。against 的不提示：这段字不在本页页首。
+    """
+    store = store or kangxi_store.KangxiStore(readonly=True)
+    out: dict = {"ok": True, "page": page, "state": "unknown", "reason": None}
+    raw_prev = page_gj(page - 1)
+    if raw_prev is None:
+        out["reason"] = f"前页 {page - 1} 不在数据集"
+        return out
+    if not _page_stream(raw_prev):
+        out["reason"] = f"前页 {page - 1} 还没有内容"
+        return out
+    cont, info = continuation_from_prev(page, store, trust=True)
+    out.update(prev_page=page - 1, host=info.get("head"), host_page=info.get("host_page"))
+    if not cont:
+        if info.get("fully_included"):
+            out["state"] = "none"
+        else:
+            out["reason"] = info.get("skipped")
+        return out
+    rem_n = _page_stream("\n".join(cont))
+    raw = (text if text is not None else page_gj(page)) or ""
+    page_n = _page_stream(raw)
+    state, offset, head_only = _head_state(rem_n, page_n, _own_head_first(raw, set(info.get("guwen") or [])))
+    out.update(state=state, rest_chars=len(rem_n))
+    if state in ("ok", "none"):
+        return out
+    head_n = rem_n[:offset] if head_only else rem_n
+    md = _ocr_cache_read(page, store)  # 只读有效缓存；不提交识别任务
+    opening_n = _norm("".join(_ocr_groups(md))) if md else None
+    whole, half = _raw_head(cont, offset) if head_only else (cont, "")
+    out.update(
+        evidence=_head_evidence(head_n, page_n, opening_n),
+        offset=offset,
+        missing=head_n[:40],
+        insert_before=whole,
+        prepend=half,
+    )
+    return out
+
+
+def cmd_head_continuation(page: int) -> dict:
+    """stdin 有内容时用它作本页文本（编辑缓冲），否则读盘上的 .gj。"""
+    text = None if sys.stdin.isatty() else (sys.stdin.read() or None)
+    return page_head_continuation(page, text)
 
 
 def page_gj(page: int) -> str | None:
@@ -1464,7 +1774,8 @@ def _draft_bands(
     counts = {"chars": 0, "unencoded": 0, "with_text": 0}
     if continuation:
         for para in continuation:
-            bands.append([para])
+            # 余段最前的古文行（前页光杆字头的「古文：／#变体」）带内换行，同属一带
+            bands.append(para.split("\n"))
         counts["with_text"] += 1  # 续文计入有释文字头
     extra, orphans = _classify_unencoded(chars)
     for item in chars:
@@ -2277,6 +2588,8 @@ def main() -> int:
     f.add_argument("--page", type=int, required=True)
     v = sub.add_parser("ocr-view")
     v.add_argument("--page", type=int, required=True)
+    hc = sub.add_parser("head-continuation")
+    hc.add_argument("--page", type=int, required=True)
     sub.add_parser("ocr-pages")
     ps = sub.add_parser("prefetch-status")
     ps.add_argument("--page", type=int, required=True)
@@ -2308,6 +2621,8 @@ def main() -> int:
             result = cmd_ocr_fold(args.page)
         elif args.cmd == "ocr-view":
             result = cmd_ocr_view(args.page)
+        elif args.cmd == "head-continuation":
+            result = cmd_head_continuation(args.page)
         elif args.cmd == "ocr-pages":
             result = cmd_ocr_pages()
         elif args.cmd == "prefetch-status":

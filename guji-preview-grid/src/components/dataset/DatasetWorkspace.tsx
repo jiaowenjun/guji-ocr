@@ -18,6 +18,7 @@ import { bandCursorTarget, buildCharIndex, charCursorTarget, charHighlightAt, hi
 import type { CharHighlight } from "@/ir/types";
 import { resolvePageScan, type DatasetConfig } from "@/datasets/config";
 import type { PageEntry } from "./DatasetView";
+import { HeadContinuationBar } from "./HeadContinuationBar";
 import { StarHintedMatrix } from "./StarHintedMatrix";
 import { ScanGridOverlay, ScanGridStatus } from "./ScanGridOverlay";
 import { ScanHintLayer } from "./ScanHintLayer";
@@ -410,6 +411,18 @@ export function DatasetWorkspace({
               Vim 模式
             </Button>
           </div>
+          {/* 页首续文：本页开头缺上一页末字头的续文时提示；补入走编辑器事务（自动保存、记入历史） */}
+          <HeadContinuationBar
+            page={page}
+            text={text}
+            loaded={originalLoaded}
+            onInsert={(from, insert) => {
+              const editor = editorRef.current;
+              if (!editor) return false;
+              editor.insertText(from, insert, "input.head-continuation");
+              return true;
+            }}
+          />
           <div className="min-h-0 flex-1 overflow-hidden">
             {text !== undefined ? (
               // 按页重建：撤销历史不跨页，翻页后撤销不会把上一页的全文回填进这一页
