@@ -52,7 +52,7 @@
 - v2 把上在原尺寸下竖直上移 105 个原生单位（成图里 104.38），顶端落在 𡥣 里子的顶端所在高度，即日的下沿之下 1 个单位；上中部不动，整字底边随之从 -113 抬到 -9。生成器改为按字位记修订版本，v1 的配方、校准、图与证据原样保留，E71B 的 v1 配方仍逐字重建。
 - 规范 v2 检查点 B 以上抬高后的粗组合重搜：三份小字字体各前 20 名、planef 前 40 名，共 80 个码位，v1 清单之外的新面孔 70 个逐个放大（含 plane0 里的 E71A v1 自身；最近的都是皇一类），未发现同形字；检查点 A 的查询未变，沿用 v1。
 - 仅 guji-plane0：同码位 `--replace`，cmap 30,725／glyphOrder 30,821 不变，除 E71A 外 30,820 个字形与度量保留；17,260,196 B 不变，SHA `e2f74907…`→`42b3af01…`；字形 4 轮廓 87 点，bbox `[60, -9, 966, 848]`，摘要 `57d44663…`。对截图 3.574（v1 3.348），闸 4.5 只作绊线。**上在哪里由结构检查与两道墨迹带探针判定：日下那一带 v1 0 px²、v2 233 px²；v1 底座那一带 v1 1017 px²、v2 0 px²。**缓存戳 `…e719-2-e71a-2-e71b-1`。应用内只读复验：画布探针 E71A 3,273 px²，对字体文件里的 v2 0.113、对 v1 备份 2.368。候选树隔离回归：vitest 44 文件 2,803 项中 2,802 项通过（1 项负载超时，单独重跑 1899 ms 通过）；tsc／oxlint／构建通过，dist 字体与源一致；tools/tests 2 条既有失败与基点相同；`git diff --check` 干净 草稿不需要改（字位不变）。
-- 字体提交：`df1c762f36c0f69ac58745ae03cea93da42da256`；文档回填提交：`__DOCS_COMMIT_V2__`。回滚到 v1：按哈希备份 `e2f74907…`，见 #35。
+- 字体提交：`df1c762f36c0f69ac58745ae03cea93da42da256`；文档回填提交：`cb70ec667bd1b6fb67e9796d297d7c962bbeb2c8`。回滚到 v1：按哈希备份 `e2f74907…`，见 #35。
 - **[完整报告](research/2026-11-26-U+E71A·U+E71B⿳⺊日上·⿳⺊日𠀁补录报告.md)（开头「修订 v2」一节）** · [补前审计](research/evidence/e71a-e71b/audit-v2.json) · [同形字搜索 B（v2）](research/evidence/e71a-e71b/shape-sweep-B-e71a-v2.json)／[planef 前 40](research/evidence/e71a-e71b/shape-sweep-B-e71a-v2-planef40.json) · [干跑](research/evidence/e71a-e71b/dry-run-v2.json) · [机器验证](research/evidence/e71a-e71b/patch-verification-v2.json) · [浏览器渲染](research/evidence/e71a-e71b/browser-v2.json)
 
 ### 2026-11-26 15:51:17 — 新增 U+E71B〈⿳⺊日𠀁〉小字（三叠结构之二）
