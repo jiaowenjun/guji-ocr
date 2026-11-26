@@ -37,6 +37,7 @@ CRAWL_EVENTS = VAR_DIR / "crawl" / "kangxi-crawl-events.jsonl"
 SVG_BACKFILL_EVENTS = VAR_DIR / "crawl" / "kangxi-svg-backfill-events.jsonl"
 DEMO_CACHE_DIR = VAR_DIR / "crawl" / "kangxi-demo-cache"
 OCR_CACHE_DIR = VAR_DIR / "ocr-cache"          # 共享 OCR markdown 缓存（NNNN.json）
+SCAN_GRID_CACHE_DIR = VAR_DIR / "ocr-cache" / "scan-grid"  # 原图字格／空格／圈注识别结果（NNNN.json）
 UNENCODED_DIR = VAR_DIR / "unencoded"          # 未编码字头分析产物（svg/png/报告/补丁日志）
 LOGS_DIR = VAR_DIR / "logs"
 
