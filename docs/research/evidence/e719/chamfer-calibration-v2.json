@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-26T13:58:18+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching patcher; temporary diagnostic slots in memory only",
+  "input": "tools/dataset/font-sources/e719-scan-mask.png",
+  "input_sha256": "6ec106cac48b10e18d02736259f58d45f22342590b9264bcbbf4b260a72b2124",
+  "gate": 5.5,
+  "scores": {
+    "composition-v2": 4.646,
+    "enclosure-only": 10.278,
+    "wen-only": 4.013,
+    "alternative-wen-30-units-higher": 4.533,
+    "v1-文-without-its-dot": 4.723,
+    "𠧜-⿵⿱⺊冂女-enclosure-donor": 4.271,
+    "𠧰-⿵⿱⺊冂⿱二口": 5.026,
+    "𠬦-⿵⿱丿冂又": 5.591,
+    "卣-⿱⺊囙": 5.228,
+    "閔-⿵門文-wen-donor": 6.959,
+    "文-standalone": 4.989,
+    "西-U+897F-gloss": 7.177
+  },
+  "glyph_sha256": "5440ccbbcbaa3bf7f35f9140c23c9b48da9f2bbf5fae0e3eb66571543b095e15",
+  "v1_glyph_sha256": "7500a30793289c98abe0e97f3484e4725b72f6fba95c51bbe1d5e5511367aaea",
+  "decision": "The scan score is a regression tripwire here, not a target: the glyph follows the small font, not the woodblock (user rule, 2026-11-26). The woodblock draws the enclosure tall and narrow (its cavity about 46 by 60 px) around a nearly square 文; the font draws the enclosure as in 𠧜 (cavity about 703 by 657 units) and keeps the 文 that 閔 holds (578 by 499 with its dot), standing where its dot is as far below the top bar as its right leg is above the foot of the right wall. With both parts at native size the residual is expected, and 𠧜 (the same enclosure over 女) as well as the standalone 文 score closer to the scan than the composition does. The gate rejects a missing half (enclosure-only 10.278, 文-only 6.569 in v1); identity rests on the transcription the user gave (⿵⿱⺊冂文; the station's 𠧜 is rejected), the woodblock cell under 亦作 and the complete-component provenance. v1, the same glyph without the dot, is kept as a control: the dot is a small part of the ink, so the scan score barely tells the two apart; it is checked structurally instead (inner_contours() and the contour count), not by this score."
+}

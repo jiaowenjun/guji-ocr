@@ -1,0 +1,94 @@
+{
+  "measured_at": "2026-11-26T14:19:19+08:00",
+  "method": "guji_bu_jiong_wen_components: pieces(), cavity(), placement(); gaps are exact outline distances (_distance) in native units between the moved part and the enclosure of 𠧜; the horizontal shift is the centring one in all three rows",
+  "common_affine": [
+    0.9872,
+    0,
+    0,
+    0.9872,
+    -9.5804,
+    0.0
+  ],
+  "wen_native_bounds": [
+    210,
+    -6,
+    788.11,
+    493
+  ],
+  "wen_height_native": 499,
+  "placements": {
+    "box-centred (v1 rule on the taller 文)": {
+      "shift_native": [
+        -9.56,
+        -42.0
+      ],
+      "dot_to_top_bar_native": 79.0,
+      "body_to_wall_foot_native": 10.57,
+      "min_distance_glyph_units": 10.44
+    },
+    "v1 position, the dot above the body": {
+      "shift_native": [
+        -9.56,
+        12.34
+      ],
+      "dot_to_top_bar_native": 24.66,
+      "body_to_wall_foot_native": 62.44,
+      "min_distance_glyph_units": 24.34
+    },
+    "balanced (v2)": {
+      "shift_native": [
+        -9.56,
+        -7.44
+      ],
+      "dot_to_top_bar_native": 44.44,
+      "body_to_wall_foot_native": 44.44,
+      "min_distance_glyph_units": 43.87
+    }
+  },
+  "gate_units": 16.0,
+  "v1_for_reference": {
+    "min_component_distance_glyph_units": 61.64,
+    "contours": 2,
+    "points": 101,
+    "wen_contours_taken": [
+      2
+    ],
+    "nearest_pair": "the right leg's foot against the foot of the enclosure's right wall (not the ends of the bar against the side walls as the v1 report assumed)"
+  },
+  "v2": {
+    "wen_contours_taken": [
+      2,
+      7
+    ],
+    "contours": 3,
+    "points": 114
+  },
+  "small_size_arithmetic": {
+    "units_per_px_at_17px": 60.24,
+    "v1_position_dot_gap_px_at_17px": 0.41,
+    "v2_dot_gap_px_at_17px": 0.74
+  },
+  "shape_search_v2": {
+    "candidates_listed": 100,
+    "new_since_v1_review": 17,
+    "new_code_points": [
+      "U+20D72",
+      "U+28CD0",
+      "U+2B959",
+      "U+2F71",
+      "U+6E57",
+      "U+E719",
+      "U+F0424",
+      "U+F1C92",
+      "U+F1CCB",
+      "U+F2663",
+      "U+F2C1C",
+      "U+F6F3D",
+      "U+F6F3E",
+      "U+F7113",
+      "U+F77EF",
+      "U+F995A",
+      "U+FC674"
+    ]
+  }
+}

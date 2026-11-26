@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-11-26T14:34:01+08:00",
+  "environment": {
+    "macOS": "27.2.1",
+    "python": "3.9.6",
+    "fontTools": "4.60.2",
+    "Pillow": "11.3.0",
+    "numpy": "1.26.2",
+    "scipy": "1.13.1",
+    "node": "v26.13.0",
+    "vitest": "5.1.0"
+  },
+  "candidate_tree": {
+    "base_commit": "8c3abb91e0027bb6e0ebe5172774cbc726805529",
+    "tree": "13ba205a440de7fc2cb4d796b27dc39ca3981085",
+    "method": "temporary index (read-tree HEAD; add the paths of this change; register the app README as a blob built from HEAD plus only this change's two edits, because the working-tree README carries another session's in-flight line) → write-tree → git archive into a scratch directory → clone of node_modules; vitest with --cache=false --fsModuleCache=false. The shared working tree carries parallel in-flight app code and the user's proofreading pages, which are therefore not part of the tested tree.",
+    "readme_blob": "0245ea86b6f6e39758eee3d9bd75fa58407423d6",
+    "files_differing_from_base": 55
+  },
+  "commands": [
+    "python3 tools/dataset/guji_bu_jiong_wen_components.py  (frozen recipe rebuild in the export: PASS, digest 5440ccbbcbaa...)",
+    "node node_modules/vitest/vitest.mjs run --cache=false --fsModuleCache=false  (43 files, 2448 tests: 2,447 passed; 1 failed = formatDocument 全语料不变量：字符流/大字/overlay/带数不变（◎→〇、<U+xxxx>→字符 调整） > 样例 17 页全文 timed out in 5000ms with the load average near 12)",
+    "  the same file rerun alone with the default limit, first attempt: that test 7360ms, timed out again (load near 12)",
+    "  control: the plain base exported the same way, the same file alone under the same load: 461 passed, that test 4082ms",
+    "  the candidate with the limit lifted (--testTimeout=60000), a functional check only: 461 passed, that test 2815ms",
+    "  the candidate alone with the default limit again: 461 passed, that test 2153ms (load near 9)",
+    "  reading: the test formats the seventeen sample pages and reads no font bytes; its duration swings between about 2 and 7 seconds on base and candidate alike while other sessions keep the machine busy, so the timeout is load noise and not a failure of this change",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.node.json  (clean)",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.app.json  (clean)",
+    "node_modules/.bin/oxlint  (exit 0; Found 3 warnings and 0 errors.)",
+    "npm run build  (passed; the pre-existing large-chunk warning remains)",
+    "dist/fonts against public/fonts: plane0, plane2, planef and large sha256-equal; the built stylesheet carries the stamp ending in -e719-2 and no longer the old one",
+    "python3 -m unittest discover -s tools/tests  (241 tests; 2 not passing: test_review_merge_and_stale_import_are_safe (test_ocr_dataset.IncrementalContracts); test_short_page_aligns_text_and_book_frames_to_the_right (test_ocr_dataset.LayoutContracts); the same set fails on the plain base exported the same way)",
+    "git diff --check on the candidate tree: clean",
+    "JSON: registry, both frozen recipes and the v2 evidence files parse"
+  ],
+  "registry_json_valid": true,
+  "dist_fonts_sha256": {
+    "guji-plane0.ttf": "0c0f70094e1fff5b087d7cf43ed3c9d1eaa3ec08d53357851ec9dbf14cdda9d5",
+    "guji-plane2.ttf": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+    "guji-planef.ttf": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "guji-large.ttf": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9"
+  },
+  "tool_tests": {
+    "ran": 241,
+    "not_passing": [
+      "test_review_merge_and_stale_import_are_safe (test_ocr_dataset.IncrementalContracts)",
+      "test_short_page_aligns_text_and_book_frames_to_the_right (test_ocr_dataset.LayoutContracts)"
+    ],
+    "same_on_base": true
+  },
+  "working_tree_verifier": "python3 tools/dataset/verify_e719.py ran on the working tree before this (it needs the untracked backup under var/): replacement protection, frozen recipe rebuild, equal clearances, the dot probe (v1 backup 0 px2, production 121 px2) and registry checks PASS; corruption rejected for donor-hash-9594, donor-hash-209DC and frozen-outline.",
+  "note": "The documents in the tested tree still carried the placeholders for the commit hashes and for this paragraph; they were filled afterwards (text only) together with this file, so the landed tree differs from the tested tree in those documents alone."
+}

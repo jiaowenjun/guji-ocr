@@ -1,0 +1,181 @@
+{
+  "checked_at": "2026-11-26T14:06:01+08:00",
+  "revision": 2,
+  "operation": {
+    "version": 2,
+    "at": "2026-11-26T14:03:00+08:00",
+    "operation": "replace",
+    "results": [
+      {
+        "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+        "scheme": "compose",
+        "source": "tools/dataset/font-sources/e719-songti-v2.json",
+        "sha256_before": "8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607",
+        "sha256_after": "0c0f70094e1fff5b087d7cf43ed3c9d1eaa3ec08d53357851ec9dbf14cdda9d5",
+        "bytes_before": 17259524,
+        "bytes_after": 17259568,
+        "chamfer": 4.646,
+        "chamfer_gate": 5.5,
+        "cmap_before": 30723,
+        "cmap_after": 30723,
+        "other_glyphs_and_metrics_unchanged": true,
+        "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607.ttf"
+      }
+    ],
+    "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2"
+  },
+  "final_font": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "0c0f70094e1fff5b087d7cf43ed3c9d1eaa3ec08d53357851ec9dbf14cdda9d5",
+    "bytes": 17259568,
+    "cmap": 30723,
+    "glyph_order": 30819,
+    "contains_E719": true,
+    "unmapped_count": 96,
+    "format14": false,
+    "gsub_features": [
+      "vert"
+    ]
+  },
+  "final_glyph": {
+    "name": "uniE719",
+    "contours": 3,
+    "points": 114,
+    "bbox": [
+      65,
+      -125,
+      961,
+      848
+    ],
+    "hmtx": [
+      1024,
+      65
+    ],
+    "vmtx": [
+      1024,
+      22
+    ],
+    "compiled_sha256": "5440ccbbcbaa3bf7f35f9140c23c9b48da9f2bbf5fae0e3eb66571543b095e15"
+  },
+  "replaced_glyph_sha256": "7500a30793289c98abe0e97f3484e4725b72f6fba95c51bbe1d5e5511367aaea",
+  "preserved_glyphs": 30819,
+  "all_other_glyphs_and_metrics_unchanged": true,
+  "cmap_and_glyph_order_unchanged": true,
+  "advance_unchanged": true,
+  "other_fonts": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "contains_E719": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "contains_E719": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9",
+      "bytes": 46628976,
+      "cmap": 49414,
+      "glyph_order": 49417,
+      "contains_E719": false,
+      "unmapped_count": 3,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ],
+      "unchanged_since_baseline": true
+    }
+  ],
+  "wen_is_every_contour_inside_the_門": {
+    "inside": [
+      2,
+      7
+    ],
+    "taken": [
+      2,
+      7
+    ],
+    "glyph_contours": 3
+  },
+  "dot_probe": {
+    "window_glyph_units": [
+      408.49,
+      409.35,
+      513.4,
+      475.35
+    ],
+    "v1_backup_px2": 0,
+    "production_px2": 121,
+    "present_from_px2": 40,
+    "absent_up_to_px2": 5
+  },
+  "component_distance_units": 43.87,
+  "cavity_clearance_units": 43.87,
+  "clearances_units": {
+    "dot_to_top_bar": 43.87,
+    "body_to_wall_foot": 43.87
+  },
+  "component_boxes": {
+    "enclosure_⿱⺊冂": [
+      65.45,
+      -125.37,
+      958.55,
+      848.0
+    ],
+    "wen_文": [
+      188.3,
+      -13.26,
+      759.01,
+      479.35
+    ]
+  },
+  "scales": {
+    "common": [
+      0.9872,
+      0.9872
+    ],
+    "wen_shift_native_units": [
+      -9.56,
+      -7.44
+    ]
+  },
+  "structure": "Enclosure composition at native sizes: the ⿱⺊冂 outline of 𠧜 with the 文 of 閔 (bar with crossing strokes, and its dot) centred across its cavity and at equal clearance vertically: the dot below the top bar, the right leg above the foot of the right wall.",
+  "rebuild_matches_production": true,
+  "corruption_rejected": [
+    "donor-hash-9594",
+    "donor-hash-209DC",
+    "frozen-outline"
+  ],
+  "registry_shared_hashes_match": true,
+  "registry_history_intact": true,
+  "annotation": {
+    "path": "kangxi-gold/annotations/0732.gj",
+    "committed_sha256": "c358e21ba2530f5c4157a73db70bd86c64addf4803bf9474aae321a326152675",
+    "committed_E719_count": 2,
+    "committed_placeholder_count": 0,
+    "needed_change": "none: the code point stays E719, only its glyph changes",
+    "changed_by_this_revision": false
+  },
+  "rollback": {
+    "to_v1": {
+      "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607.ttf",
+      "sha256": "8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607"
+    },
+    "git_head_before": "ed19192243d144ede7c797f4cff37284c2d2cb89",
+    "font_git_blob_before": "5c7a0ffa571c74e8e861e4219c339905a193ee64"
+  }
+}

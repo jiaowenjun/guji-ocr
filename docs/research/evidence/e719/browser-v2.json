@@ -1,0 +1,131 @@
+{
+  "checked_at": "2026-11-26T14:13:43+08:00",
+  "app": "guji-preview-grid dev (vite, localhost:5173), page @732 (picker text: 第 421/497 页 · @732)",
+  "revision": 2,
+  "cache_stamp_first": "The plane0 stamp in index.css was changed from …-e719-1 to …-e719-2 and the comment to U+E719 v2 programmatically BEFORE the formal replacement (old stamp read from the stylesheet, asserted to end in -e719-1); only the two plane0 lines were touched (another operation has the large-font lines in flight in the same file). The dev server served the new stamp and the new font bytes (17,259,568) before this check.",
+  "tab_policy": "No controlled or user tabs existed before or after. The check ran read-only in a newly opened agent-controlled tab, closed afterwards; nothing was typed into the editor (autosave is live). The draft and its edit history kept their mtime and hash across the visit.",
+  "cell": {
+    "selector": ".m-cell containing U+E719",
+    "count": 1,
+    "font_size_px": 7.882,
+    "cell_rect": [
+      529.4,
+      316.6,
+      9.9,
+      10.4
+    ],
+    "css_font_stack_head": "GujiPlane0",
+    "total_cells_on_page": 335,
+    "context": "同 西 ␠ 亦 作 <U+E719> 唐 韻 籀 文 西",
+    "station_substitution_in_page": 0,
+    "editor": {
+      "line": "*亦作<U+E719>。",
+      "occurrences": 1,
+      "css_font_stack": "ui-monospace, …, GujiPlane0, GujiPlane2, GujiPlaneF, …",
+      "note": "the working-tree draft (the user is proofreading this page) now carries one occurrence: the // comment of the committed draft was removed by the user after ed19192. Not part of this revision."
+    },
+    "size_note": "At this viewport the page lays its small cells out at about 8 px (the cell 9.9 by 10.4 px); the canvas probe is the rendering check, and legibility at normal sizes is covered by figures/e719/small-text-context-v2.png and revision-v1-v2.png (16-48 px)."
+  },
+  "canvas_probe": {
+    "method": "page canvas, 100px font, single family (no fallback), alphabetic baseline at (10,110); ink = alpha>40 pixels in 128x128; the dot window is the one fixed in audit-v2.json, mapped with 100/1024",
+    "window_px": [
+      49.89,
+      63.58,
+      60.14,
+      70.02
+    ],
+    "E719_GujiPlane0": {
+      "ink": 2080,
+      "bbox": [
+        16,
+        26,
+        103,
+        121
+      ],
+      "window_ink": 35,
+      "verdict": "the production v2 outline via GujiPlane0; ink in the dot window"
+    },
+    "E71A_unmapped_control_GujiPlane0": {
+      "ink": 0,
+      "verdict": "blank; GujiPlane0 has no glyph there"
+    },
+    "E719_GujiPlane2_alone": {
+      "ink": 1660,
+      "bbox": [
+        19,
+        36,
+        100,
+        115
+      ],
+      "window_ink": 0,
+      "verdict": "the missing-glyph box, identical to E71A drawn with GujiPlane2 alone"
+    },
+    "E71A_unmapped_control_GujiPlane2_alone": {
+      "ink": 1660,
+      "bbox": [
+        19,
+        36,
+        100,
+        115
+      ]
+    },
+    "donor_9594_閔_GujiPlane0": {
+      "ink": 2534
+    },
+    "E718_GujiPlane0_previous_insert": {
+      "ink": 2920,
+      "verdict": "unchanged since the v1 check"
+    },
+    "fonts_status": [
+      "GujiLarge:loaded",
+      "GujiPlane0:loaded",
+      "GujiPlane2:loaded",
+      "GujiPlaneF:unloaded"
+    ],
+    "v1_reference": "the same probe at the v1 check drew E719 with ink 2012 in the same box (16,26)-(103,121); v2 adds 68 px2, of which 35 fall in the dot window",
+    "window_counting_note": "Two counts of the same window: the page counted pixel centres inside it (35); the Python recount, used for the comparison with the font file, takes whole rows and columns from the rounded-up window bounds (41, against 29 for the font file rendered with PIL and 0 for the v1 backup). Both separate v2 from v1."
+  },
+  "probe_vs_production": {
+    "page_probe_ink": 2080,
+    "page_probe_bbox": [
+      16,
+      26,
+      103,
+      121
+    ],
+    "pil_from_font_file_ink": 1434,
+    "pil_from_font_file_bbox": [
+      17,
+      27,
+      102,
+      121
+    ],
+    "normalised_chamfer": 0.173,
+    "window_ink_page_probe": 41,
+    "window_ink_pil_from_font_file": 29
+  },
+  "screenshot": "evidence/e719/browser-cell-v2.png (70x70 clip around the cell) and evidence/e719/browser-context-v2.png (260x240 clip); evidence/e719/browser-probe-v2.png is the canvas probe image",
+  "edit_history_and_draft": {
+    "before": {
+      "kangxi-gold/annotations/0732.gj": [
+        "2026-11-26T13:13:54",
+        "58537c6967ba41a6"
+      ],
+      "kangxi-gold/edit-history/0732.jsonl": [
+        "2026-11-26T13:13:54",
+        "87edb3ec863f3445"
+      ]
+    },
+    "after": {
+      "kangxi-gold/annotations/0732.gj": [
+        "2026-11-26T13:13:54",
+        "58537c6967ba41a6"
+      ],
+      "kangxi-gold/edit-history/0732.jsonl": [
+        "2026-11-26T13:13:54",
+        "87edb3ec863f3445"
+      ]
+    },
+    "changed_by_this_visit": false
+  }
+}
