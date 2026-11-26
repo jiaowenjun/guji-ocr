@@ -95,6 +95,10 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     expect(scanHints()).toEqual([]);
     expect(matrixHints()).toEqual([]);
     expect(editor.hints).toEqual([]);
+    /** 渲染图上各字格的字（阅读序）：版面的样子 */
+    const cells = () => [...container.querySelectorAll(".m-cell")].map((cell) => cell.textContent);
+    const original = cells();
+    expect(original).toEqual(["乙", "乙", "乙", " ", "又", "乙", "乙", "乙"]);
 
     const edited = reference.replace("*", "");
     await act(async () => editor.onChange(edited));
@@ -102,16 +106,23 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     expect(scanHints().map((mark) => mark.dataset.scanHint)).toEqual(["certain"]);
     expect(editor.hints).toEqual([{ id: "0:1:5", pos: at, insert: "*", title: scanHints()[0].title, uncertain: false }]);
     expect(scanHints()[0].title).toContain("右起第1大列 · 右小列 · 第6行");
-    // 渲染图：同一个提示盖在「又」的字格上（最右大列的右小列第 6 行 = 版框第 16 列），说明相同
+    // 渲染图按补上 * 之后排：标记盖在 * 自己的格上（最右大列的右小列第 6 行 = 版框第 16 列），格里的 * 就是补上之后
+    // 这里的样子；「又」被挤到左小列顶上——版面与原图那份转写一模一样，说明相同
     expect(matrixHints().map((mark) => [mark.dataset.cellHint, mark.dataset.cellHintKey])).toEqual([["certain", "0:1:5"]]);
-    expect([matrixHints()[0].style.gridColumn, matrixHints()[0].style.gridRow]).toEqual(["16 / 17", "6 / 7"]);
+    expect([matrixHints()[0].textContent, matrixHints()[0].className, matrixHints()[0].style.gridColumn, matrixHints()[0].style.gridRow])
+      .toEqual(["*", "m-cell-hint m-cell-hint-star", "16 / 17", "6 / 7"]);
     expect(matrixHints()[0].title).toBe(scanHints()[0].title);
+    expect(cells()).toEqual(original);
 
     await act(async () => scanHints()[0].click());
     expect(insertText.mock.calls).toEqual([[at, "*"]]);
     await act(async () => matrixHints()[0].click());
     expect(insertText.mock.calls).toEqual([[at, "*"], [at, "*"]]);
     expect(editor.value).toBe(edited); // 组件不替用户改文本，只把命令交给编辑器
+    // 真补上之后：提示消失，版面一格不动（预览时就已经是补上之后的样子）
+    await act(async () => editor.onChange(reference));
+    expect([scanHints(), matrixHints(), editor.hints]).toEqual([[], [], []]);
+    expect(cells()).toEqual(original);
   });
 
   it("字格开关不影响三处提示：格线开或关，原图侧、渲染图侧与编辑器侧的标记照旧", async () => {
@@ -143,6 +154,8 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     expect(edited.slice(hint!.pos, hint!.pos + 1)).toBe("乙");
     expect(matrixHints().map((cell) => cell.dataset.cellHint)).toEqual(["uncertain"]);
     expect(matrixHints()[0].title).toBe(mark!.title);
+    // 照样是 * 自己的一格，格里的 * 颜色浅
+    expect([matrixHints()[0].textContent, matrixHints()[0].className]).toEqual(["*", "m-cell-hint m-cell-hint-star m-cell-hint-uncertain"]);
 
     await act(async () => mark!.click());
     expect(insertText.mock.calls).toEqual([[hint!.pos, "*"]]);

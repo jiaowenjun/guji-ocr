@@ -3,8 +3,8 @@ import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveRings, ringTitle, type RingHint } from "../src/components/dataset/circled-labels";
-import type { MissingStarHint } from "../src/components/dataset/missing-stars";
-import { ringInlineHint, ringKey, ringPreview, ringShown } from "../src/components/dataset/ring-previews";
+import { findMissingStars, hintTitle, type MissingStarHint } from "../src/components/dataset/missing-stars";
+import { liftRings, ringInlineHint, ringKey, ringPreview, ringShown, starCells, starPreview, through } from "../src/components/dataset/ring-previews";
 import { StarHintedMatrix } from "../src/components/dataset/StarHintedMatrix";
 import type { ScanGrid } from "../src/components/dataset/scan-grid";
 import { parseKangxiDocument } from "../src/datasets/kangxi";
@@ -31,6 +31,18 @@ const shownOf = (current: string, pending: readonly RingHint[]) => {
 };
 const larges = (page: ReturnType<typeof laid>, band: number) =>
   page.bands[band].items.filter((item) => item.kind === "large").map((item) => [item.text, item.r]);
+/** 用 reference（完整转写）的原图去检查 text 这份转写里缺的 * */
+const starsFor = (text: string, reference: string) => {
+  const doc = parseKangxiDocument(text);
+  return findMissingStars(doc, layout3(doc)[0], gridFor(laid(reference)), text);
+};
+/** 把缺的 * 补上之后渲染图排出来的页面，连同 * 自己的格 */
+const withStars = (text: string, hints: readonly MissingStarHint[]) => {
+  const preview = starPreview(text, hints)!;
+  const doc = parseKangxiDocument(preview.text);
+  const page = layout3(doc)[0];
+  return { preview, doc, page, cells: starCells(preview, page, doc) };
+};
 
 // 右起第 1 大列：圈注 九、增 叠在字头 甲 上；第 2 大列：圈注 十二 在字头 丁 上
 const reference = "@1\n\n#(九)(增)甲\n乙乙乙乙乙乙$\n#(十二)丁\n戊戊戊戊戊戊\n";
@@ -163,7 +175,7 @@ describe("渲染图的圈注预览（StarHintedMatrix）", () => {
   const shown = shownOf(draft, [nine, zeng, twelve]);
   const render = (props: Partial<Parameters<typeof StarHintedMatrix>[0]>) => act(async () => root.render(createElement(StarHintedMatrix, {
     pages: [shown.page], overlays: shown.doc.overlays, ghosts: shown.circles, rules: false, starHints: [], onStarHint() {}, onStarDismiss() {},
-    ringHints: [nine, zeng, twelve], ringCells: shown.cells, ...props,
+    starCells: [], ringHints: [nine, zeng, twelve], ringCells: shown.cells, ...props,
   })));
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>("[data-cell-hint]")];
   const rings = () => [...container.querySelectorAll<HTMLButtonElement>("[data-cell-hint-ring]")];
@@ -234,7 +246,8 @@ describe("渲染图的圈注预览（StarHintedMatrix）", () => {
     // 第 1 大列右小列第 8 行（「乙」）前缺一个 *
     const star = { insertAt: draft.indexOf("乙"), certain: true, rangeEnd: draft.indexOf("乙"), count: 1,
       scan: { band: 0, col: 1, row: 8 }, cell: { band: 0, col: 1, row: 8 } } as MissingStarHint;
-    await render({ starHints: [star], onStarHint, onStarDismiss, ringCells: shown.cells.slice(0, 1), onRingHint, onRingDismiss });
+    const starCell = { key: "0:1:8", title: hintTitle(star), star: 1, colStart: 15, colEnd: 16, rowStart: 8, rowEnd: 9 };
+    await render({ starHints: [star], starCells: [starCell], onStarHint, onStarDismiss, ringCells: shown.cells.slice(0, 1), onRingHint, onRingDismiss });
     expect(buttons().map((button) => button.dataset.cellHintKey)).toEqual(["0:1:8", ringKey(nine.ring)]);
     await act(async () => buttons()[0].click());
     await act(async () => buttons()[1].click());
@@ -247,6 +260,138 @@ describe("渲染图的圈注预览（StarHintedMatrix）", () => {
     await render({ ringCells: [], ringHints: [], ghosts: undefined });
     expect(rings()).toEqual([]);
     expect(container.querySelectorAll(".m-circle-ghost")).toHaveLength(0);
+  });
+});
+
+describe("缺 * 的预览：补上 * 的假文本", () => {
+  // 原图在右小列「又」前有一个分隔圈（空格），转写把它漏了
+  const reference = "@1\n\n#甲\n乙乙乙*又乙乙乙\n";
+  const edited = reference.replace("*", "");
+  const missing = (text = edited) => starsFor(text, reference);
+
+  it("每个提示在它的落点上补上缺的 *：补完就是原图那份转写；落点不确定的补在候选区间开头（与点击一样）", () => {
+    const [hint] = missing();
+    expect([hint.insertAt, edited.slice(hint.insertAt, hint.insertAt + 1), hint.certain]).toEqual([edited.indexOf("又"), "又", true]);
+    expect(starPreview(edited, [])).toBeNull();
+    const preview = starPreview(edited, [hint])!;
+    expect(preview.text).toBe(reference);
+    expect(preview.spots).toEqual([{ from: hint.insertAt, at: hint.insertAt, length: 1 }]);
+    expect(preview.hints).toEqual([hint]);
+    expect(starPreview(edited, [{ ...hint, certain: false }])!.text).toBe(reference);
+    // 缺两个的补两个
+    expect(starPreview(edited, [{ ...hint, count: 2 }])!.text).toBe(edited.replace("又", "**又"));
+  });
+
+  it("两套偏移的换算：停在 * 之前的原样、正好停在插入点的算在 * 之前、之后的差一个；落在 * 里的回到插入位置", () => {
+    const [hint] = missing();
+    const preview = starPreview(edited, [hint])!;
+    const at = hint.insertAt;
+    expect([preview.at(at - 1), preview.at(at), preview.at(at + 1)]).toEqual([at - 1, at, at + 2]);
+    expect([preview.back(at), preview.back(at + 1), preview.back(at + 2)]).toEqual([at, at, at + 1]);
+    for (let pos = 0; pos <= edited.length; pos++) expect(preview.back(preview.at(pos))).toBe(pos);
+  });
+
+  it("格：* 自己的那一小格（版框第 16 列第 6 行）；连排的几个一并盖住、每格一个 *，分开排的只盖第一个", () => {
+    const [hint] = missing();
+    expect(hint.cell).toEqual({ band: 0, col: 1, row: 5 });
+    const one = withStars(edited, [hint]);
+    expect([one.page.colStarts, one.page.totalCols]).toEqual([[0], 2]);   // 短页只有右边一条大列，靠右
+    expect(one.cells).toEqual([{ key: "0:1:5", title: hintTitle(hint), uncertain: false, star: 1, colStart: 15, colEnd: 16, rowStart: 5, rowEnd: 6 }]);
+    const pair = { ...hint, count: 2 };
+    expect(withStars(edited, [pair]).cells).toEqual([{ key: "0:1:5", title: hintTitle(pair), uncertain: false, star: 2, colStart: 15, colEnd: 16, rowStart: 5, rowEnd: 7 }]);
+    // 落点拿不准的标出
+    expect(withStars(edited, [{ ...hint, certain: false }]).cells[0]).toMatchObject({ uncertain: true, star: 1 });
+    // 两个 * 分排在小列的交界上（第一个在右小列末格、第二个在左小列顶格）：不挨着，只盖第一个。
+    // 提示怎么对齐出来的不在这里管，只看补上之后排在哪
+    const split = "@1\n\n#甲\n" + "乙".repeat(5) + "又" + "乙".repeat(4) + "\n";
+    const at = split.indexOf("又");
+    const edge: MissingStarHint = { insertAt: at, certain: true, rangeEnd: at, count: 1, scan: { band: 0, col: 1, row: 7 }, cell: { band: 0, col: 1, row: 7 } };
+    const edgePair = { ...edge, count: 2 };
+    expect(withStars(split, [edgePair]).cells).toEqual([{ key: "0:1:7", title: hintTitle(edgePair), uncertain: false, star: 1, colStart: 15, colEnd: 16, rowStart: 7, rowEnd: 8 }]);
+  });
+
+  it("半格居中的一组字横跨两小列各半：* 的格也盖两列各半（居中的标签里不会缺 *，这只是格的换算法）", () => {
+    // 10 个格：右小列 乙×5，左小列 * 又 乙 乙 乙——* 排在左小列顶上
+    const text = "@1\n\n#甲\n" + "乙".repeat(5) + "又" + "乙".repeat(3) + "\n";
+    const at = text.indexOf("又");
+    const hint: MissingStarHint = { insertAt: at, certain: true, rangeEnd: at, count: 1, scan: { band: 0, col: 0, row: 2 }, cell: { band: 0, col: 0, row: 2 } };
+    const preview = starPreview(text, [hint])!;
+    const doc = parseKangxiDocument(preview.text);
+    const page = layout3(doc)[0];
+    const sourceOf = (item: { lineId: string }, cp: number) => doc.pages[0].bands[0].lines.find((line) => line.id === item.lineId)?.cpSrcs?.[cp];
+    const run = page.bands[0].items.find((item) => item.kind === "run" && item.rawRanges.some(([cp]) => sourceOf(item, cp) === preview.spots[0].at));
+    if (run?.kind !== "run") throw new Error("* 不在小字条目里");
+    expect([run.c, starCells(preview, page, doc).map((cell) => [cell.colStart, cell.colEnd, cell.rowStart, cell.rowEnd])]).toEqual([0, [[14, 15, 2, 3]]]);
+    run.halfShift = 0.5;
+    expect(starCells(preview, page, doc).map((cell) => [cell.colStart, cell.colEnd, cell.rowStart, cell.rowEnd])).toEqual([[14, 16, 2, 3]]);
+  });
+
+  it("几个 * 各补各的：提示给的次序是乱的也按落点排，每个 * 记下自己补到了哪一格", () => {
+    // 右小列 5 格：乙 * 乙 乙 *；左小列：又 乙 乙 乙
+    const late = { insertAt: edited.indexOf("又"), certain: true, rangeEnd: edited.indexOf("又"), count: 1, scan: { band: 0, col: 1, row: 9 }, cell: { band: 0, col: 1, row: 6 } };
+    const early = { ...late, insertAt: edited.indexOf("乙", edited.indexOf("乙") + 1), rangeEnd: edited.indexOf("乙", edited.indexOf("乙") + 1), scan: { band: 0, col: 1, row: 6 } };
+    const preview = starPreview(edited, [late, early])!;
+    expect(preview.text).toBe("@1\n\n#甲\n乙*乙乙*又乙乙乙\n");
+    expect(preview.spots.map((spot) => [spot.from, spot.at])).toEqual([[edited.indexOf("又"), edited.indexOf("又") + 1], [edited.indexOf("乙", 8), edited.indexOf("乙", 8)]]);
+    const doc = parseKangxiDocument(preview.text), page = layout3(doc)[0];
+    expect(starCells(preview, page, doc).map((cell) => [cell.key, cell.star, cell.colStart, cell.rowStart, cell.rowEnd]))
+      .toEqual([["0:1:9", 1, 15, 6, 7], ["0:1:6", 1, 15, 3, 4]]);
+  });
+
+  it("两条大列：格跟着大列走（正文靠右，第 2 大列的右小列是版框第 14 列）", () => {
+    const text = "@1\n\n#甲\n乙乙$\n#丁\n丙丙又丙丙\n";
+    const [hint] = starsFor(text, text.replace("又", "*又"));
+    expect(hint.cell).toEqual({ band: 1, col: 1, row: 4 });
+    expect(withStars(text, [hint]).cells).toEqual([{ key: "1:1:4", title: hintTitle(hint), uncertain: false, star: 1, colStart: 13, colEnd: 14, rowStart: 4, rowEnd: 5 }]);
+  });
+});
+
+describe("两层预览套起来：先补圈注、再补 *", () => {
+  // 第 1 大列的正文缺一个 *；第 2 大列顶上的字头 丁 缺圈注 二
+  const reference = "@1\n\n#甲\n乙乙*又乙乙$\n#(二)#丁\n戊戊\n";
+  const draft = "@1\n\n#甲\n乙乙又乙乙$\n#丁\n戊戊\n";
+  const you = draft.indexOf("又"), ding = draft.indexOf("丁");
+  const laidTwo = () => {
+    const ref = parseKangxiDocument(reference);
+    const scan: ScanGrid = { ...gridFor(laid(reference)), rings: ringsFor(ref, laid(reference)) };
+    const doc = parseKangxiDocument(draft);
+    const rings = ringPreview(draft, resolveRings(doc, laid(draft), scan, draft))!;
+    // 缺 * 的对齐在补了圈注的那层文本上做
+    const stars = starPreview(rings.text, starsFor(rings.text, reference))!;
+    const shown = parseKangxiDocument(stars.text);
+    const page = layout3(shown)[0];
+    const lifted = liftRings(rings, stars);
+    return { rings, stars, shown, page, lifted, map: through(rings, stars), ringsShown: ringShown(lifted, page, shown) };
+  };
+
+  it("最外层的文本就是两样都补上之后；换算以它为准", () => {
+    const { stars, map } = laidTwo();
+    expect(stars.text).toBe(reference);
+    // * 插在「又」之前：停在「又」上的光标算在 * 之前；丁 前面多了一个圈注和一个 *
+    expect([map.at(you), map.at(ding), stars.text.indexOf("又"), stars.text.indexOf("丁")]).toEqual([you, ding + 5, you + 1, ding + 5]);
+    expect([map.back(stars.text.indexOf("丁")), map.back(stars.text.indexOf("又") + 1), map.back(stars.text.indexOf("#丁"))]).toEqual([ding, you + 1, ding - 1]);
+    // 对齐在补了圈注的那层上做：圈注排在 * 后面，落点与真实文本里的一样
+    expect(stars.hints[0].insertAt).toBe(you);
+  });
+
+  it("环与 * 的格都在最外层的版式上：环在第 2 大列顶上（版框第 13、14 列），* 在第 1 大列右小列第 5 行（第 16 列）", () => {
+    const { stars, shown, page, lifted, ringsShown, rings } = laidTwo();
+    expect(ringsShown.cells.map((cell) => [cell.label, cell.colStart, cell.colEnd, cell.rowStart, cell.rowEnd])).toEqual([["二", 12, 14, 0, 2]]);
+    expect(ringsShown.circles.size).toBe(1);
+    expect(starCells(stars, page, shown).map((cell) => [cell.star, cell.colStart, cell.colEnd, cell.rowStart, cell.rowEnd])).toEqual([[1, 15, 16, 4, 5]]);
+    // * 排在圈注前面：环在假文本里的位置往后挪了一个 *
+    expect([rings.ghosts[0].at, lifted.ghosts[0].at, lifted.text.indexOf("二")]).toEqual([ding - 1, ding, ding + 2]);
+    expect([rings.text.indexOf("二"), lifted.text.indexOf("二")]).toEqual([ding + 1, ding + 2]);
+    expect([lifted.at(ding), lifted.back(lifted.at(ding))]).toEqual([ding + 5, ding]);
+  });
+
+  it("只有一层时 through 原样返回它，两层都没有时换算是恒等的", () => {
+    const { rings, stars } = laidTwo();
+    expect(through(rings, null)).toBe(rings);
+    expect(through(null, stars)).toBe(stars);
+    const none = through(null, null);
+    expect([none.at(7), none.back(7)]).toEqual([7, 7]);
+    expect(liftRings(rings, null)).toBe(rings);
   });
 });
 

@@ -49,6 +49,21 @@ describe("渲染图的可点击字格提示（MatrixPages 的 cellHints）", () 
     expect(container.querySelectorAll("[data-render-blank]")).toHaveLength(0);
   });
 
+  it("缺 * 的预览（star）：标记里有 *，每格一个；多出一圈 m-cell-hint-star，不确定的再叠浅色虚框", () => {
+    const one: CellHint = { key: "0:1:5", title: "原图此格为空，转写缺 一个 *—— 左键补上，右键删除提示", star: 1, colStart: 15, colEnd: 16, rowStart: 5, rowEnd: 6 };
+    const two: CellHint = { ...one, key: "0:1:6", title: "转写缺 2 个 *", star: 2, uncertain: true, rowStart: 6, rowEnd: 8 };
+    container.innerHTML = renderToStaticMarkup(createElement(MatrixPages, { ...props, cellHints: new Map([[page, [one, two]]]) }));
+    const [a, b] = buttons(container);
+    expect([a, b].map((button) => [button.dataset.cellHintStar, button.className, button.style.gridColumn, button.style.gridRow])).toEqual([
+      ["", "m-cell-hint m-cell-hint-star", "16 / 17", "6 / 7"],
+      ["", "m-cell-hint m-cell-hint-star m-cell-hint-uncertain", "16 / 17", "7 / 9"],
+    ]);
+    // * 是装饰，读屏只读按钮的说明
+    expect([...a.children].map((child) => [child.textContent, child.getAttribute("aria-hidden")])).toEqual([["*", "true"]]);
+    expect([...b.children].map((child) => child.textContent)).toEqual(["*", "*"]);
+    expect([a.title, a.getAttribute("aria-label")]).toEqual([one.title, one.title]);
+  });
+
   it("没有提示时没有按钮", async () => {
     await act(async () => root.render(createElement(MatrixPages, props)));
     expect(buttons(container)).toEqual([]);

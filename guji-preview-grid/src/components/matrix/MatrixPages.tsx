@@ -29,6 +29,8 @@ export interface CellHint {
   label?: string;
   /** 预先画在格子里的字（页尾待核的候选字）：按正文小字的字体字号画出来；缺省没有字面 */
   char?: string;
+  /** 缺 * 的预览：标记盖在 * 自己的小字格上，格里有几个 * 就画几个（连排的每个一格）；缺省没有 */
+  star?: number;
 }
 
 const NO_GHOSTS: ReadonlySet<string> = new Set();
@@ -240,7 +242,8 @@ function MatrixPageView({
           data-cell-hint-key={hint.key}
           data-cell-hint-ring={hint.label !== undefined ? "" : undefined}
           data-cell-hint-char={hint.char !== undefined ? "" : undefined}
-          className={`m-cell-hint${hint.label !== undefined ? " m-cell-hint-ring" : ""}${hint.char !== undefined ? " m-cell-hint-char" : ""}${hint.uncertain ? " m-cell-hint-uncertain" : ""}`}
+          data-cell-hint-star={hint.star !== undefined ? "" : undefined}
+          className={`m-cell-hint${hint.label !== undefined ? " m-cell-hint-ring" : ""}${hint.char !== undefined ? " m-cell-hint-char" : ""}${hint.star !== undefined ? " m-cell-hint-star" : ""}${hint.uncertain ? " m-cell-hint-uncertain" : ""}`}
           title={hint.title}
           aria-label={hint.title}
           style={{ gridColumn: `${hint.colStart + 1} / ${hint.colEnd + 1}`, gridRow: `${hint.rowStart + 1} / ${hint.rowEnd + 1}` }}
@@ -256,6 +259,8 @@ function MatrixPageView({
           ) : null}
           {/* 页尾待核的候选字：就是补上之后这一格里的样子 */}
           {hint.char}
+          {/* 缺 * 的预览：* 自己的一格（连排的每格一个），就是补上之后这一格里的样子 */}
+          {hint.star !== undefined ? Array.from({ length: hint.star }, (_, k) => <span key={k} aria-hidden="true">*</span>) : null}
         </button>
       ))}
       {hiddenCols > 0 && (

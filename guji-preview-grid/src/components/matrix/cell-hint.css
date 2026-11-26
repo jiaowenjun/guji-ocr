@@ -23,9 +23,9 @@
   outline-offset: 1px;
 }
 
-/* 圈注预览：盖在圈注补上后会占的大字格上（现在是它后面的字头、或已录圈注的格）。环照真实圈注的尺寸画
-   （.m-ring-hint），琥珀色半透明，底下的字仍可读；浅色虚框 = 落点不确定。它与原图侧的圈、编辑器里的
-   #(标签) 预览是同一个提示：左键补上，右键三处一起消失。颜色叠在纸色上，不随明暗主题变。 */
+/* 圈注预览：盖在圈注自己的大字格上（渲染图按补上圈注之后的版面排，字头顺次下移）。环照真实圈注的尺寸画
+   （.m-ring-hint），琥珀色半透明；浅色虚框 = 落点不确定。它与原图侧的圈、编辑器里的 #(标签) 预览是同一个
+   提示：左键补上，右键三处一起消失。颜色叠在纸色上，不随明暗主题变。 */
 .m-cell-hint-ring {
   display: flex;
   align-items: center;
@@ -66,4 +66,24 @@
   outline: 1px dashed rgb(146 64 14 / 70%);
   outline-offset: -5px;
   color: #7c2d12;
+}
+
+/* 缺 * 的预览：盖在 * 自己的那一小格上（渲染图按补上 * 之后的版面排，后面的字顺次下移）。琥珀色半透明，
+   格里的 * 就是补上之后这一格的样子——连排的几个每格一个；浅色虚框 = 落点不确定。 */
+.m-cell-hint-star {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #92400e;
+  font-size: calc(var(--guji-unit) * 0.8);
+  font-weight: 700;
+}
+.m-cell-hint-star > span {
+  flex: 0 0 var(--guji-unit-v, var(--guji-default-unit-v));
+  line-height: var(--guji-unit-v, var(--guji-default-unit-v));
+}
+.m-cell-hint-star.m-cell-hint-uncertain > span {
+  color: rgb(146 64 14 / 70%);
+  font-weight: 600;
 }

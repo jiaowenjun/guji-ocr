@@ -1,17 +1,18 @@
-// 渲染图 + 缺 * 提示、圈注预览、页尾候选字。坐标换算在 star-cell-hints.ts、ring-previews.ts、tail-hint.ts；
-// 点击沿用原图侧、编辑器侧的回调，三处行为一致。只改编辑缓冲，写盘交给自动保存。
-// pages 是「未录的圈注都补上之后」排出来的页面（见 DatasetWorkspace），圈注预览因此各占一格。
+// 渲染图 + 缺 * 提示、圈注预览、页尾候选字。格的坐标换算在 ring-previews.ts（缺 * 的 starCells、圈注的 ringShown）
+// 和 tail-hint.ts；点击沿用原图侧、编辑器侧的回调，三处行为一致。只改编辑缓冲，写盘交给自动保存。
+// pages 是「未录的圈注、缺的 * 都补上之后」排出来的页面（见 DatasetWorkspace），圈注和 * 的预览因此各占一格。
 import { useMemo, type ComponentProps } from "react";
 import { MatrixPages, type CellHint } from "@/components/matrix/MatrixPages";
 import type { RingHint } from "./circled-labels";
 import { cellKey, type MissingStarHint } from "./missing-stars";
 import { ringKey } from "./ring-previews";
-import { starCellHints } from "./star-cell-hints";
 import { tailCellHint, tailKey, type TailHint } from "./tail-hint";
 
 type Props = Omit<ComponentProps<typeof MatrixPages>, "cellHints" | "onCellHint" | "onCellHintDismiss"> & {
   /** 当前页的缺 * 提示（已滤掉右键删除的） */
   starHints: readonly MissingStarHint[];
+  /** 缺 * 的预览在渲染图上的格：按 pages 的版式算出（ring-previews.ts 的 starCells），每个 * 自己的一格 */
+  starCells: readonly CellHint[];
   /** 左键：补上 */
   onStarHint: (hint: MissingStarHint) => void;
   /** 右键：删除这个提示 */
@@ -32,12 +33,12 @@ type Props = Omit<ComponentProps<typeof MatrixPages>, "cellHints" | "onCellHint"
   onTailDismiss?: (hint: TailHint) => void;
 };
 
-export function StarHintedMatrix({ pages, starHints, onStarHint, onStarDismiss, ringHints = [], ringCells = [], onRingHint, onRingDismiss, tailHint, onTailHint, onTailDismiss, ...rest }: Props) {
+export function StarHintedMatrix({ pages, starHints, starCells, onStarHint, onStarDismiss, ringHints = [], ringCells = [], onRingHint, onRingDismiss, tailHint, onTailHint, onTailDismiss, ...rest }: Props) {
   const page = pages[0];
   const tailCell = page && tailHint ? tailCellHint(page, tailHint) : null;
   const cellHints = useMemo(
-    () => (page ? [...starCellHints(page, starHints), ...ringCells, ...(tailCell ? [tailCell] : [])] : []),
-    [page, starHints, ringCells, tailCell],
+    () => (page ? [...starCells, ...ringCells, ...(tailCell ? [tailCell] : [])] : []),
+    [page, starCells, ringCells, tailCell],
   );
   // 三种提示的 key 不会撞：缺 * 的是「大列:列:行」，圈注带 ring: 前缀，页尾候选字带 tail: 前缀
   const byKey = useMemo(() => new Map<string, MissingStarHint | RingHint | TailHint>([

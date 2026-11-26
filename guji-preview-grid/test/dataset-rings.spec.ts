@@ -460,20 +460,37 @@ describe("原图圈注（数据集校对区）", () => {
     expect(revealPosition.mock.calls).toEqual([[edited.indexOf("丁") + 1]]);
   });
 
-  it("缺 * 的提示排在圈注之后：格落在假文本的版式上（整体下移一格），补的位置换算回真实文本", async () => {
+  it("缺 * 的提示排在圈注之后：渲染图先补圈注、再补 *，* 自己占一格、盖着自己的标记，补的位置换算回真实文本；补上后版面不跳", async () => {
     const reference = "@1\n\n#(增)甲\n乙乙乙*又乙乙乙\n";
     const edited = uncircled(reference).replace("*", "");
     await openPage(edited, reference);
-    const star = container.querySelector<HTMLElement>("[data-cell-hint]:not([data-cell-hint-ring])")!;
-    // 圈注占第 1、2 行，字头第 3、4 行，「又」在第 7 行（真实文本的版式里是第 5 行）
-    expect([star.style.gridColumn, star.style.gridRow]).toEqual(["16 / 17", "8 / 9"]);
+    const star = container.querySelector<HTMLElement>("[data-cell-hint-star]")!;
+    // 右小列 乙乙乙 之后是 * 自己的格（版框第 16 列第 8 行），「又」在左小列顶上——就是原图那份的版式
+    expect([star.textContent, star.className, star.style.gridColumn, star.style.gridRow]).toEqual(["*", "m-cell-hint m-cell-hint-star", "16 / 17", "8 / 9"]);
     expect(container.querySelector<HTMLElement>(".m-circle-ghost")!.style.gridRow).toBe("1 / span 2");
+    expect(container.querySelectorAll("[data-cell-hint]")).toHaveLength(2);   // 环和 *，各占自己的格
     const hints = editor.hints!;
     expect(hints).toHaveLength(2);
     const missing = hints.find((hint) => !hint.ring)!;
     expect([edited.slice(missing.pos, missing.pos + 1), missing.insert]).toEqual(["又", "*"]);
     await act(async () => star.click());
     expect(insertText.mock.calls).toEqual([[edited.indexOf("又"), "*"]]);
+    // 只补上 *（圈注还留着预览）：版面一格不动，* 的标记换成真的空位
+    const cells = () => [...container.querySelectorAll<HTMLElement>(".m-cell")].map((cell) => [cell.textContent, cell.closest(".m-run")!.style.gridRow]);
+    const before = cells();
+    // 光标停在真实文本最后一个「乙」之后（左小列末尾那格，排在预览的圈注和 * 后面）：点亮的正是那一格
+    const shown = [...container.querySelectorAll<HTMLElement>(".m-cell")];
+    expect(shown.map((cell) => cell.textContent)).toEqual(["乙", "乙", "乙", " ", "又", "乙", "乙", "乙"]);
+    await act(async () => editor.onCursor?.(edited.length - 1));
+    expect(shown.filter((cell) => cell.classList.contains("m-char-active"))).toEqual([shown.at(-1)]);
+    // 双击那一格：定位回真实文本里这个字之后
+    revealPosition.mockClear();
+    await act(async () => shown.at(-1)!.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true, detail: 2 })));
+    expect(revealPosition.mock.calls).toEqual([[edited.length - 1]]);
+    await act(async () => editor.onChange(edited.replace("又", "*又")));
+    expect(cells()).toEqual(before);
+    expect(container.querySelector("[data-cell-hint-star]")).toBeNull();
+    expect(container.querySelector("[data-cell-hint-ring]")).not.toBeNull();
   });
 
   it("右键删除提示：圈消失、不动文本，继续编辑不再出现；换页不影响别的页，回来后恢复显示", async () => {

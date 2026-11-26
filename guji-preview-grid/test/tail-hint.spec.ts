@@ -296,9 +296,11 @@ describe("渲染图的页尾候选字", () => {
     await act(async () => root.render(createElement(StarHintedMatrix, {
       pages: [laid(once)], overlays: [], rules: false, tailHint: next, onTailHint, onTailDismiss,
       starHints: [star], onStarHint, onStarDismiss,
+      // 缺 * 的格由调用方按它排的版式给（这页没把 * 补进去排，格就按落点字格写死）
+      starCells: [{ key: "0:1:2", title: hintTitle(star), star: 1, colStart: 15, colEnd: 16, rowStart: 2, rowEnd: 3 }],
     })));
     const [a, b] = buttons(container);
-    expect([a.dataset.cellHintKey, a.textContent, b.dataset.cellHintKey, b.textContent]).toEqual(["0:1:2", "", "tail:1:0:23", "則"]);
+    expect([a.dataset.cellHintKey, a.textContent, b.dataset.cellHintKey, b.textContent]).toEqual(["0:1:2", "*", "tail:1:0:23", "則"]);
     await act(async () => b.click());
     expect(onTailHint.mock.calls).toEqual([[next]]);
     expect(onStarHint).not.toHaveBeenCalled();
@@ -311,7 +313,7 @@ describe("渲染图的页尾候选字", () => {
     expect(a.title).toBe(hintTitle(star));
     // 没有候选字时渲染图上没有它的标记
     await act(async () => root.render(createElement(StarHintedMatrix, {
-      pages: [page], overlays: [], rules: false, starHints: [], onStarHint, onStarDismiss, tailHint: null,
+      pages: [page], overlays: [], rules: false, starHints: [], starCells: [], onStarHint, onStarDismiss, tailHint: null,
     })));
     expect(buttons(container)).toEqual([]);
   });

@@ -31,7 +31,7 @@ import { activeCellRect, compareBlankCells } from "./scan-grid";
 import { cellKey, findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 import { resolveRings, type RingHint } from "./circled-labels";
 import { ringHintsFor, ringStrokeHeads } from "./ring-strokes";
-import { ringInlineHint, ringKey, ringPreview, ringShown } from "./ring-previews";
+import { liftRings, ringInlineHint, ringKey, ringPreview, ringShown, starCells, starPreview, through } from "./ring-previews";
 import { acceptRingPreviews, type RingAccept } from "./ring-confirm";
 import { findTailHint, tailKey } from "./tail-hint";
 
@@ -160,17 +160,39 @@ export function DatasetWorkspace({
     () => (dismissedCells.size ? ringHints.filter((hint) => hint.done || !dismissedCells.has(ringKey(hint.ring))) : ringHints),
     [ringHints, dismissedCells],
   );
-  // 渲染图排的不是当前文本，而是「把未录的圈注都补上之后」的页面：圈注各占一个大字格、字头顺次下移，与补上之后的
-  // 版面一致，确认时版面不再跳动（ring-previews.ts）。这份假文本只给渲染图用：光标定位、缺 * 的落点在两套偏移之间
-  // 换算，编辑器与原图侧的提示用的仍是真实偏移。没有要补的圈注时就是当前文本本身。
-  const preview = useMemo(() => ringPreview(text ?? "", visibleRings), [text, visibleRings]);
+  // 渲染图排的不是当前文本，而是「把未录的圈注、缺的 * 都补上之后」的页面：圈注各占一个大字格、* 各占一个小字格，
+  // 后面的字顺次下移，与补上之后的版面一致，确认时版面不再跳动（ring-previews.ts）。假文本只给渲染图用：
+  // 光标定位、页尾候选字、空格对照都在它上面算，再换算回真实偏移；编辑器与原图侧的提示用的仍是真实偏移。
+  // 没有要补的就排当前文本本身。分两层：先补圈注，缺 * 的对齐在它上面做，再补 *。
+  const first = useMemo(() => {
+    const rings = ringPreview(text ?? "", visibleRings);
+    if (!rings || !config) return { rings, doc: irDoc, pages: laidPages, text: text ?? "" };
+    const doc = applyBookLayout(gj2ir(rings.text), config.layout);
+    return { rings, doc, pages: layout3(doc), text: rings.text };
+  }, [text, visibleRings, config, irDoc, laidPages]);
+  // 原图空格 → 转写缺 * 的位置（阅读序对齐，不随光标变化）；点提示只改编辑缓冲，保存交给自动保存。
+  // 对齐在补了圈注的那层文本上做，落点记两套：真实文本的（编辑器、原图侧、点击都用它）和那层文本的（补进渲染图用）
+  const found = useMemo(() => {
+    const current = first.pages[0];
+    if (!(scanGrid.grid && current?.no === page)) return [];
+    return findMissingStars(first.doc, current, scanGrid.grid, first.text);
+  }, [first, page, scanGrid.grid]);
+  const stars = useMemo(() => {
+    const kept = dismissedCells.size ? found.filter((hint) => !dismissedCells.has(cellKey(hint.scan))) : found;
+    const real = first.rings ? (pos: number) => first.rings!.back(pos) : (pos: number) => pos;
+    return {
+      hints: kept.map((hint) => ({ ...hint, insertAt: real(hint.insertAt), rangeEnd: real(hint.rangeEnd) })),
+      preview: starPreview(first.text, kept),
+    };
+  }, [found, dismissedCells, first]);
+  // 渲染图排的页面：再补上 *。rings 是圈注预览在最外层文本里的位置；map 是最外层文本与真实文本的换算
   const shown = useMemo(() => {
-    if (!preview || !config) return null;
-    const doc = applyBookLayout(gj2ir(preview.text), config.layout);
-    return { doc, pages: layout3(doc), text: preview.text };
-  }, [preview, config]);
-  const shownDoc = shown?.doc ?? irDoc, shownPages = shown?.pages ?? laidPages, shownText = shown?.text ?? text ?? "";
-  const shownPage = shownPages[0];
+    const second = stars.preview;
+    if (!second || !config) return { doc: first.doc, pages: first.pages, text: first.text, rings: first.rings, stars: null, map: through(first.rings, null) };
+    const doc = applyBookLayout(gj2ir(second.text), config.layout);
+    return { doc, pages: layout3(doc), text: second.text, rings: first.rings ? liftRings(first.rings, second) : null, stars: second, map: through(first.rings, second) };
+  }, [first, stars.preview, config]);
+  const shownDoc = shown.doc, shownPages = shown.pages, shownText = shown.text, shownPage = shownPages[0];
   const blankCells = useMemo(() => {
     const current = shownPage;
     return scanGrid.grid && current?.no === page
@@ -178,38 +200,26 @@ export function DatasetWorkspace({
   }, [scanGrid.grid, shownPage, page]);
   const frame = shownPage ? getPageFrame(shownPage) : null;
   const cols = frame?.cols ?? 0;
-  // 原图空格 → 转写缺 * 的位置（阅读序对齐，不随光标变化）；点提示只改编辑缓冲，保存交给自动保存。
-  // 对齐在渲染图排的那份文本上做，落点换算回真实偏移
-  const found = useMemo(() => {
-    const current = shownPage;
-    if (!(scanGrid.grid && current?.no === page)) return [];
-    const hints = findMissingStars(shownDoc, current, scanGrid.grid, shownText);
-    return preview ? hints.map((hint) => ({ ...hint, insertAt: preview.back(hint.insertAt), rangeEnd: preview.back(hint.rangeEnd) })) : hints;
-  }, [shownDoc, shownPage, shownText, preview, page, scanGrid.grid]);
-  const starHints = useMemo(
-    () => (dismissedCells.size ? found.filter((hint) => !dismissedCells.has(cellKey(hint.scan))) : found),
-    [found, dismissedCells],
-  );
   // 页尾待核：页尾（最左大列的底部）留着原图有墨、渲染为空的红格时，把库文邻文的第一字预先画在第一格上；
   // 左键补到页尾（注释行保持在最后），右键删除提示。每次渲染现算（一行注释、一列红格），不另设 hook——
   // 加了热更新会重挂校对区
-  // 红格取自渲染图排的那一页，替换范围换算回真实文本的偏移
+  // 红格取自渲染图排的那一页；「注释行之后已补几字」只认真补进去的，所以文本用没补 * 的那一层，替换范围再换算回真实文本
   const tailPage = shownPage;
-  const tailFound = tailPage && tailPage.no === page ? findTailHint(tailPage, blankCells?.get(tailPage), shownText) : null;
-  const tailReal = tailFound && preview ? { ...tailFound, replaceFrom: preview.back(tailFound.replaceFrom), replaceTo: preview.back(tailFound.replaceTo) } : tailFound;
+  const tailFound = tailPage && tailPage.no === page ? findTailHint(tailPage, blankCells?.get(tailPage), first.text) : null;
+  const tailReal = tailFound && first.rings ? { ...tailFound, replaceFrom: first.rings.back(tailFound.replaceFrom), replaceTo: first.rings.back(tailFound.replaceTo) } : tailFound;
   const tailHint = tailReal && !dismissedCells.has(tailKey(tailReal.cell)) ? tailReal : null;
-  // 圈注预览在渲染图上的格，以及只为排版补进去、不画环的那些带圈大字
-  const ringMarks = useMemo(
-    () => (preview && shownPage ? ringShown(preview, shownPage, shownDoc) : null),
-    [preview, shownPage, shownDoc],
-  );
+  // 预览的圈注与 * 在渲染图上的格，以及只为排版补进去、不画环的那些带圈大字
+  const marks = useMemo(() => ({
+    rings: shown.rings && shownPage ? ringShown(shown.rings, shownPage, shownDoc) : null,
+    stars: shown.stars && shownPage ? starCells(shown.stars, shownPage, shownDoc) : [],
+  }), [shown, shownPage, shownDoc]);
   // 编辑器里的预览：缺 * 的位置画 *，未录的圈注在插入位置画 #(标签)。缺 * 在前：同一位置只能画一个标记时它优先
   const inlineHints = useMemo(() => [
-    ...starHints.map((hint) => ({
+    ...stars.hints.map((hint) => ({
       id: cellKey(hint.scan), pos: hint.insertAt, title: hintTitle(hint), insert: "*".repeat(hint.count), uncertain: !hint.certain,
     })),
     ...visibleRings.flatMap((hint) => { const inline = ringInlineHint(hint); return inline ? [inline] : []; }),
-  ], [starHints, visibleRings]);
+  ], [stars.hints, visibleRings]);
 
   // 格式化之前先把未录的圈注预览逐个确认掉，格式化在补上之后的文本上做：圈注各占一格，折行分列要算上它们。
   // 与逐个左键的结果相同（每补一个按新文本重算，见 acceptRingPreviews）；右键删除过的预览不补。
@@ -232,7 +242,7 @@ export function DatasetWorkspace({
   // ---- 编辑器 ↔ 渲染列联动（渲染图排的那份文本的 src 偏移；定位回编辑器时换算成真实偏移） ----
   const [cursor, setCursor] = useState<number | null>(null);
   const editorRef = useRef<GujiEditorHandle>(null);
-  const cursorAt = cursor === null || !preview ? cursor : preview.at(cursor);
+  const cursorAt = cursor === null ? cursor : shown.map.at(cursor);
   // 单字联动：charIndex 随文本重建（词法产物），光标移动只做二分定位
   const charIndex = useMemo(() => buildCharIndex(shownDoc), [shownDoc]);
   const highlight = useMemo(
@@ -250,16 +260,16 @@ export function DatasetWorkspace({
   const onBandClick = useCallback(
     (p: number, i: number) => {
       const target = bandCursorTarget(shownDoc, shownText, p, i);
-      if (target !== null) editorRef.current?.revealPosition(preview ? preview.back(target) : target);
+      if (target !== null) editorRef.current?.revealPosition(shown.map.back(target));
     },
-    [shownDoc, shownText, preview],
+    [shownDoc, shownText, shown.map],
   );
   const onCharDoubleClick = useCallback(
     (char: CharHighlight) => {
       const target = charCursorTarget(charIndex, shownText, char);
-      if (target !== null) editorRef.current?.revealPosition(preview ? preview.back(target) : target);
+      if (target !== null) editorRef.current?.revealPosition(shown.map.back(target));
     },
-    [charIndex, shownText, preview],
+    [charIndex, shownText, shown.map],
   );
   // 标记：左键补上（不确定的补在区间开头）；右键删除提示——只是不再显示，不动文本
   const onScanHint = useCallback((hint: MissingStarHint) => {
@@ -345,7 +355,7 @@ export function DatasetWorkspace({
               >
                 <ScanGridOverlay state={scanGrid} cells={cells} active={scanActive} />
                 {scanGrid.grid ? (
-                  <ScanHintLayer grid={scanGrid.grid} hints={starHints} onHint={onScanHint} onDismiss={dismissScanHint} />
+                  <ScanHintLayer grid={scanGrid.grid} hints={stars.hints} onHint={onScanHint} onDismiss={dismissScanHint} />
                 ) : null}
                 {scanGrid.grid?.rings?.length ? (
                   <ScanRingLayer grid={scanGrid.grid} hints={visibleRings} onHint={onRingHint} onDismiss={dismissRing} />
@@ -369,18 +379,19 @@ export function DatasetWorkspace({
               {shownPages.length > 0 ? (
                 <StarHintedMatrix
                   pages={shownPages}
-                  starHints={starHints}
+                  starHints={stars.hints}
+                  starCells={marks.stars}
                   onStarHint={onScanHint}
                   onStarDismiss={dismissScanHint}
                   ringHints={visibleRings}
-                  ringCells={ringMarks?.cells ?? []}
+                  ringCells={marks.rings?.cells ?? []}
                   onRingHint={onRingHint}
                   onRingDismiss={dismissRing}
                   tailHint={tailHint}
                   onTailHint={(hint) => editorRef.current?.insertText(hint.replaceFrom, hint.insert, undefined, { to: hint.replaceTo, caret: hint.caret })}
                   onTailDismiss={(hint) => dismissCell(tailKey(hint.cell))}
                   overlays={shownDoc.overlays}
-                  ghosts={ringMarks?.circles}
+                  ghosts={marks.rings?.circles}
                   rules={false}
                   cells={cells}
                   blankCells={blankCells}
