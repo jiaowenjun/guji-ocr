@@ -13,6 +13,13 @@ spec v2 (docs/font-replenishment-spec.md §3.1) ran at both checkpoints and foun
 Besides the usual checks verify() compares the ink of each glyph with the ink of its parts
 rendered alone: every pixel of every part has to be in the glyph. That is the check v1 of
 E719 lacked, when a contour of the 文 was dropped and nothing counted it.
+
+--revision 1 is the history of the two insertions. --revision 2 (the default) covers the
+replacement of the first form by its second revision: the user asked for the 上 under 日 to
+be raised towards it (2026-11-26). The 上 keeps its size and moves up until its top edge is
+where the top of 子 is in 𡥣; the top and middle do not move, and the base of the whole rises
+with the 上. --capture writes audit-v2.json while v1 is still in production; verify_v2()
+checks the replacement, and with two band probes that the ink moved as described.
 """
 import argparse
 import copy
@@ -34,7 +41,7 @@ from fontTools.ttLib import TTFont
 
 from guji_bu_ri_stack_components import (ROOT, FONT0, FONT2, SLOTS, TOP_CHAR, TOP_CP, TOP, MIN_PART_GAP, VERSION,
                                          asset, build, make_recipe, pieces, recipe_path, scratch_with, take, verify_donors)
-from guji_pua_patch import build_compose, verify_addition
+from guji_pua_patch import build_compose, verify_addition, verify_replacement
 from guji_songti_components import contours, moved
 
 OUT = ROOT / 'docs/research/evidence/e71a-e71b'
@@ -292,9 +299,9 @@ def verify():
             TTFont(FONT0, recalcTimestamp=False) as after, TTFont(FONT2, recalcTimestamp=False) as font2:
         verify_addition(first, middle, 0xE71A)
         verify_addition(middle, after, 0xE71B)
-        hashes = verify_donors(font2, json.loads(recipe_path(0xE71A).read_text())['external_donors'][0]['glyph_sha256'])
+        hashes = verify_donors(font2, json.loads(recipe_path(0xE71A, VERSION).read_text())['external_donors'][0]['glyph_sha256'])
         for cp in SLOTS:
-            recipe = json.loads(recipe_path(cp).read_text(encoding='utf-8'))
+            recipe = json.loads(recipe_path(cp, VERSION).read_text(encoding='utf-8'))
             if make_recipe(after, font2, cp, hashes) != recipe:
                 raise ValueError(f'U+{cp:04X}: the frozen recipe does not reproduce from the native donors')
             built = build_compose(after, recipe)
@@ -391,8 +398,348 @@ def verify():
     print('final font', final['sha256'][:12], final['bytes'], 'cmap', final['cmap'], 'glyphOrder', final['glyph_order'])
 
 
+# --- revision 2 of E71A: the bottom raised towards 日 ------------------------------------------------------------
+
+REVISION = 2
+SUFFIX = '-v2'
+RECIPES = {v: ROOT / f'tools/dataset/font-sources/e71a-songti-v{v}.json' for v in (1, REVISION)}
+SWEEPS_V2 = [('B v2', 'shape-sweep-B-e71a-v2.json'), ('B v2 planef deepened', 'shape-sweep-B-e71a-v2-planef40.json')]
+# What the review made of the planef candidates that the v1 lists did not hold (eye readings on
+# the review sheets); the other listed code points carry their v1 readings, in the same fonts.
+NOTES_V2 = {
+    # plane0, no IDS in the local snapshot
+    'U+2FA5': '里（康熙部首形的字形：田下土，竖贯通）', 'U+2F8D': '虫（康熙部首形的字形）',
+    # planef, the top 20
+    'U+F04C0': '⺊带左点、下两道横与王（没有方框）', 'U+F8CFA': '堂一类（尚字头、冖、下王）',
+    'U+F8FF9': '望一类（左臣形竖框、右竖钩、下王）', 'U+F9106': '寠一类（宀、下两个带钩的部件与王）',
+    'U+F907D': '⿳⺊日王一类：上是⺊与日，下是两道通长的横加竖，不是上',
+    'U+F2B4D': '堂一类（尚字头、内存两竖的方框、下王）', 'U+FCBCD': '⿱朿王一类（朿下王）', 'U+F5A18': '虞',
+    'U+F71E1': '皇一类（撇、方框、下四横一竖）', 'U+F16DB': '𠦝一类（⺊带左短竖、内两横的方框、底横右端带钩）',
+    'U+F0B32': '𠦝一类（上下各十、中日）', 'U+F0542': '左右结构（左长撇与方框、右方框内人形）', 'U+F180D': '实心符号（钩与叉，下有横）',
+    # planef, ranks 21 to 40
+    'U+F1599': '突一类（穴下八字）', 'U+F2135': '戈一类（上下两个口形，斜钩与撇）', 'U+F0E5C': '止一类（左带钩的竖、右两竖、底横）',
+    'U+F2877': '齒一类（上框内人形，下凵内存止）', 'U+F830E': '密笔（左竖、右两口下一虫）', 'U+F049D': '龕一类（人字头下一横与龍的左半）',
+    'U+F1B1A': '寠一类（宀下带钩的两笔与王）', 'U+FC86E': '塞', 'U+FCBCC': '埶一类（⺊带左点、八、下土）', 'U+F051C': '室',
+    'U+F6EEC': '窐一类（穴下密笔与王）', 'U+F109E': '实心符号（三竖一横，带钩）', 'U+FC9D4': '望一类（左竖框、右竖钩、下王）',
+    'U+F0BA9': '尚字头下两道横与王', 'U+F1693': '亀一类（框内存曲笔）', 'U+F1658': '龕一类', 'U+F5C59': '臣一类（竖框内存短横）',
+    'U+F66A0': '⺊带左点、下两道横与王（没有方框）', 'U+F20FB': '壺一类（士、两个小口、亚）', 'U+F1C05': '齧一类（上㓞下齒）',
+    'U+FC84E': '⺊带左点、下两道横与王（没有方框）', 'U+F025F': '竄一类（宀下密笔与木）',
+}
+# Band probes, on the same 220 px rendering as the part probe: ink inside windows given in glyph
+# units, derived from the frozen bounds of the bottom part in v1 and in v2.
+BAND = {'inset_units': 5.0, 'absent_up_to_px2': 2, 'present_from_px2': 20, 'whole_ink_ratio': [0.97, 1.03]}
+
+
+def ink_probe(font_bytes, cp, window):
+    """Ink inside a window given in glyph units, and in the whole glyph, on a rendering
+    anchored on a known baseline."""
+    size, (ox, oy) = PROBE['size_px'], PROBE['origin_xy']
+    s = size / 1024
+    image = Image.new('L', (size * 2, size * 2), 255)
+    ImageDraw.Draw(image).text((ox, oy), chr(cp), font=ImageFont.truetype(BytesIO(font_bytes), size), fill=0, anchor='ls')
+    px = (round(ox + window[0] * s), round(oy - window[3] * s), round(ox + window[2] * s), round(oy - window[1] * s))
+    ink = np.asarray(image) < 128
+    return {'window_glyph_units': [round(v, 2) for v in window], 'window_px': list(px),
+            'ink_px2': int(ink[px[1]:px[3], px[0]:px[2]].sum()), 'whole_ink_px': int(ink.sum())}
+
+
+def part_boxes(version):
+    return [c['bounds'] for c in json.loads(RECIPES[version].read_text(encoding='utf-8'))['components']]
+
+
+def band_windows():
+    """Two windows in glyph units, from the frozen bounds of the two parts. The first lies
+    under 日 where v1 was empty and v2 has the top of 上; the second lies between the base 上
+    has in v1 and the one it has in v2, where v1 had the base of 上 and v2 has nothing."""
+    top, bottom = part_boxes(REVISION)
+    _old_top, old_bottom = part_boxes(1)
+    i = BAND['inset_units']
+    x0, x1 = min(top[0], bottom[0]) + i, max(top[2], bottom[2]) - i
+    return {'under_日': [x0, old_bottom[3] + i, x1, top[1] - i], 'above_the_base_上_has_in_v2': [x0, old_bottom[1] + i, x1, bottom[1] - i]}
+
+
+def bands_separate(before, after):
+    """v1 empty and v2 inked under 日; v1 inked and v2 empty above the base of v2."""
+    (k1, k2), w1, w2 = before.keys(), BAND['absent_up_to_px2'], BAND['present_from_px2']
+    return (before[k1]['ink_px2'] <= w1 and after[k1]['ink_px2'] >= w2
+            and after[k2]['ink_px2'] <= w1 and before[k2]['ink_px2'] >= w2
+            and BAND['whole_ink_ratio'][0] <= after[k1]['whole_ink_px'] / before[k1]['whole_ink_px'] <= BAND['whole_ink_ratio'][1])
+
+
+def reviewed_v2(fname, ids):
+    """The candidates of one v2 sweep file with what the review made of each. E71A itself sits
+    in plane0 as v1: the same two parts, the 上 where the donor keeps it."""
+    data = json.loads((OUT / fname).read_text(encoding='utf-8'))
+    out = []
+    for font in data['fonts']:
+        for query, rows in font['top'].items():
+            for rank, row in enumerate(rows, 1):
+                cp = row['cp']
+                if cp == 'U+E71A':
+                    note, kind = 'E71A 本字位的旧版（v1）：同样的两个部件，上在供体自己的位置上（被替换的对象）', 'the slot itself, previous revision'
+                elif cp == 'U+E71B':
+                    note, kind = 'E71B：同批的另一字位，下部是 𠀁', 'the other slot of the same batch'
+                else:
+                    note = NOTES_V2.get(cp) or PLANEF_NOTES.get(cp)
+                    if note is None:
+                        note = '／'.join(dict.fromkeys(ids.get(int(cp[2:], 16), [])))
+                    if not note:
+                        raise ValueError(f'No IDS and no reading for {cp} ({fname})')
+                    kind = 'same top ⺊日 (or ⺊, or 宀), something else below; or ⺊ beside something else' if cp in SAME_TOP else None
+                out.append({'font': font['font'], 'query': query, 'rank': rank, 'cp': cp, 'score': row['score'],
+                            'ids_or_reading': note, 'same_form': False, 'class': kind})
+    return {'file': f'docs/research/evidence/e71a-e71b/{fname}', 'tool_sha256': data['tool_sha256'],
+            'generated_at': data['generated_at'],
+            'queries': [{'name': q['name'], 'ink_box': q['ink_box'], 'path': q.get('path'), 'sha256': q.get('sha256')} for q in data['queries']],
+            'fonts': [{'font': f['font'], 'sha256': f['sha256'], 'swept': f['swept']} for f in data['fonts']],
+            'review_sheets': len(data['review_sheets']) if isinstance(data['review_sheets'], list) else data['review_sheets'],
+            'candidates': out}
+
+
+def capture_v2():
+    if (OUT / f'audit{SUFFIX}.json').exists():
+        raise SystemExit(f'Baseline for v{REVISION} already captured; refusing to overwrite historical evidence')
+    registry = json.loads((ROOT / 'guji-preview-grid/src/pua-registry.json').read_text(encoding='utf-8'))
+    entry = next(g for g in registry['glyphs'] if g['cp'] == 'E71A')
+    if entry['version'] != 1 or entry['history'][-1]['operation'] != 'insert':
+        raise SystemExit(f'Expected E71A at registry version 1 (inserted once); found version {entry["version"]}')
+    v1_recipe = json.loads(RECIPES[1].read_text(encoding='utf-8'))
+    recipe = json.loads(RECIPES[REVISION].read_text(encoding='utf-8'))
+    if recipe['revision'] != REVISION:
+        raise ValueError('The frozen recipe is not a second revision')
+    font_facts = [facts(ROOT / 'guji-preview-grid/public/fonts' / n) for n in ('guji-plane0.ttf', 'guji-plane2.ttf', 'guji-planef.ttf', 'guji-large.ttf')]
+    if font_facts[0]['sha256'] != entry['sha256_after']['guji-plane0.ttf']:
+        raise ValueError('plane0 in the tree is not the version the registry records for E71A')
+    with TTFont(FONT0, recalcTimestamp=False) as font0, TTFont(FONT2, recalcTimestamp=False) as font2:
+        name = font0.getBestCmap()[0xE71A]
+        v1_glyph_sha = hashlib.sha256(font0['glyf'][name].compile(font0['glyf'])).hexdigest()
+        if v1_glyph_sha != v1_recipe['approved_glyph']['compiled_sha256']:
+            raise ValueError('Production E71A is not the frozen v1 glyph')
+        hashes = verify_donors(font2, recipe['external_donors'][0]['glyph_sha256'])
+        if make_recipe(font0, font2, 0xE71A, hashes) != recipe:
+            raise ValueError('The frozen v2 recipe does not reproduce from the native donors')
+        glyph, parts, _inventory, layout, gap = build(font0, font2, 0xE71A)
+        v2_sha = hashlib.sha256(glyph.compile(font0['glyf'])).hexdigest()
+        if v2_sha != recipe['approved_glyph']['compiled_sha256']:
+            raise ValueError('The built glyph is not the frozen v2 glyph')
+        if gap < MIN_PART_GAP:
+            raise ValueError(f'The parts overlap ({gap:.2f})')
+    windows = band_windows()
+    v1_bytes, v2_bytes = FONT0.read_bytes(), scratch_with([(0xE71A, glyph)])
+    before = {k: ink_probe(v1_bytes, 0xE71A, w) for k, w in windows.items()}
+    after = {k: ink_probe(v2_bytes, 0xE71A, w) for k, w in windows.items()}
+    if not bands_separate(before, after):
+        raise ValueError(f'The band probes do not separate v1 from v2: v1 {before}, v2 {after}')
+    ids = ids_index()
+    sweeps = {'checkpoint_B_v2': reviewed_v2(SWEEPS_V2[0][1], ids), 'checkpoint_B_v2_planef_deepened': reviewed_v2(SWEEPS_V2[1][1], ids)}
+    n_new = len({c['cp'] for s in sweeps.values() for c in s['candidates']})
+    summaries = [{k: v for k, v in s.items() if k != 'candidates'} for s in sweeps.values()]
+    draft = ANNOTATION.read_text(encoding='utf-8')
+    committed = subprocess.check_output(['git', 'show', 'HEAD:kangxi-gold/annotations/0733.gj'], cwd=ROOT).decode('utf-8')
+    top_v1, bottom_v1 = part_boxes(1)
+    top_v2, bottom_v2 = part_boxes(REVISION)
+    if top_v1 != top_v2 or abs((bottom_v2[3] - bottom_v2[1]) - (bottom_v1[3] - bottom_v1[1])) > 0.01 \
+            or abs(bottom_v2[0] - bottom_v1[0]) > 0.01 or abs(bottom_v2[2] - bottom_v1[2]) > 0.01:
+        raise ValueError('v2 does not keep the top and middle, or moves anything but the place of the bottom')
+    write(OUT / f'audit{SUFFIX}.json', {
+        'captured_at': datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(timespec='seconds'),
+        'revision': {'from': 1, 'to': REVISION, 'operation': 'replace', 'codepoint_unchanged': 'E71A'},
+        'page': 733, 'headword': '𠧢', 'headword_codepoint': 'U+209E2', 'target_ids': '⿳⺊日上',
+        'why': {
+            'reported_by_user': '2026-11-26：「A 把 上 抬高贴近日」',
+            'v1': (f'v1 kept the 上 where its donor 𫵁 keeps it: {top_v1[1] - bottom_v1[3]:.2f} units between the bottom of 日 and the top of the 上 '
+                   f'(the precise distance between the outlines {v1_recipe["verification"]["measured_min_component_distance_units"]:.0f}), the base of the whole on the line.'),
+            'fix': (f'v{REVISION} moves the 上 up at its own size until its top edge is where the top of 子 is in 𡥣: '
+                    f'{layout["bottom_raised_by"]} native units, {layout["bottom_raised_by"] * recipe["verification"]["layout"]["common"][0]:.2f} in the glyph. '
+                    'The top and middle do not move. The base of the whole rises with the 上.'),
+            'consequence': (f'The glyph is {top_v2[3] - bottom_v2[1]:.0f} units tall instead of {top_v1[3] - bottom_v1[1]:.0f}: its top stays at {top_v2[3]:.0f} like its neighbours\', '
+                            f'its bottom is now at {bottom_v2[1]:.0f} where comparable stacked glyphs go down to about -120. Stated in the report of this revision and shown in revision-v1-v2-e71a.png.'),
+        },
+        'v1_in_production': {'glyph_sha256': v1_glyph_sha, 'recipe': str(RECIPES[1].relative_to(ROOT)), 'contours': v1_recipe['approved_glyph']['number_of_contours']},
+        'v2_planned': {'glyph_sha256': v2_sha, 'recipe': str(RECIPES[REVISION].relative_to(ROOT)),
+                       'top_and_middle_box': [round(v, 2) for v in top_v2], 'bottom_box_v1': [round(v, 2) for v in bottom_v1],
+                       'bottom_box_v2': [round(v, 2) for v in bottom_v2],
+                       'under_日_v1_units': round(top_v1[1] - bottom_v1[3], 2), 'under_日_v2_units': round(top_v2[1] - bottom_v2[3], 2),
+                       'raised_native_units': layout['bottom_raised_by'], 'raised_glyph_units': round(layout['bottom_raised_by'] * recipe['verification']['layout']['common'][0], 2),
+                       'min_component_distance_units': round(gap, 2), 'layout': layout},
+        'band_probes': {'rule': 'ink inside two windows in glyph units on a 220 px rendering anchored on a known baseline: under 日 (empty in v1, the top of the 上 in v2) '
+                                'and above the base the 上 has in v2 (the base of the 上 in v1, empty in v2); the whole ink stays the same within 3 %',
+                        **BAND, 'windows': windows, 'v1': before, 'v2_scratch': after},
+        'fonts_before': font_facts,
+        'shape_search': {'spec': 'docs/font-replenishment-spec.md §3.1 (v2)', 'tool': 'tools/dataset/guji_font_sweep.py',
+                         'checkpoint_A': 'not repeated: its queries (the two screenshots and the three donors) did not change since v1; see audit.json',
+                         'checkpoint_B': f'repeated with the v{REVISION} composition as the query: docs/research/evidence/e71a-e71b/rough-e71a{SUFFIX}.png; '
+                                         'plane0, plane2 and planef, the top 20 of each; planef deepened to its top 40',
+                         'reviewed': 'every candidate new to the v2 lists rendered next to the query and described part by part; the other listed code points are the ones read on the v1 sheets, '
+                                     'in the same fonts (plane0 differs from the v1 sweep only by the E71B insertion, which the patcher checked glyph for glyph), so those readings carry over',
+                         'limitation': 'Ranking plus review of the listed candidates; not proof that no same-form glyph exists anywhere, and unmapped glyphs, GSUB and format-14 alternates are not swept.',
+                         'files': summaries, 'candidates': sweeps['checkpoint_B_v2']['candidates'] + sweeps['checkpoint_B_v2_planef_deepened']['candidates'],
+                         'unique_code_points': n_new, 'result': '未发现同形字',
+                         'note': 'E71A itself is listed from plane0: its v1, the same two parts with the 上 where the donor keeps it'},
+        'identity_and_transcription': 'unchanged since audit.json (target IDS, station substitution rejected by the user, IDS search, IRG lookup)',
+        'annotation': {'path': str(ANNOTATION.relative_to(ROOT)), 'working_tree_sha256': sha(ANNOTATION),
+                       'working_tree_E71A_count': draft.count(chr(0xE71A)), 'working_tree_E71B_count': draft.count(chr(0xE71B)),
+                       'committed_E71A_count': committed.count(chr(0xE71A)), 'committed_has_station_forms': '𠧢字原刻' in committed,
+                       'note': 'The working tree carries the user\'s proofreading of the page, with E71A and E71B in place of the placeholders; it is not committed yet. '
+                               'Nothing in the page changes with this revision: the code point stays E71A, only its glyph changes.'},
+        'user_rule': '2026-11-26：不应该追求与截图字形绝对相似，而是应该与小字字体的风格保持一致。Every part keeps its native size; the 上 is moved, not stretched.',
+        'rollback': {'git_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+                     'font_git_blob': subprocess.check_output(['git', 'rev-parse', 'HEAD:guji-preview-grid/public/fonts/guji-plane0.ttf'], cwd=ROOT, text=True).strip()},
+    })
+    print(f'Captured the v1 baseline for the replacement: {n_new} listed code points; bands v1 '
+          f'{ {k: v["ink_px2"] for k, v in before.items()} } px2, v2 { {k: v["ink_px2"] for k, v in after.items()} } px2')
+
+
+def verify_v2():
+    audit = json.loads((OUT / f'audit{SUFFIX}.json').read_text(encoding='utf-8'))
+    recipe = json.loads(RECIPES[REVISION].read_text(encoding='utf-8'))
+    baseline = audit['fonts_before'][0]
+    backup = ROOT / f"var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.{baseline['sha256']}.ttf"
+    if sha(backup) != baseline['sha256']:
+        raise ValueError('Backup hash differs from the captured v1 baseline')
+    windows = {k: tuple(w) for k, w in audit['band_probes']['windows'].items()}
+    results = {}
+    with TTFont(backup, recalcTimestamp=False) as before, TTFont(FONT0, recalcTimestamp=False) as after, \
+            TTFont(FONT2, recalcTimestamp=False) as font2:
+        verify_replacement(before, after, 0xE71A)
+        hashes = verify_donors(font2, recipe['external_donors'][0]['glyph_sha256'])
+        for cp, version in ((0xE71A, REVISION), (0xE71B, 1)):
+            frozen = json.loads(recipe_path(cp, version).read_text(encoding='utf-8'))
+            if frozen['revision'] != version or make_recipe(after, font2, cp, hashes) != frozen:
+                raise ValueError(f'U+{cp:04X}: the frozen recipe does not reproduce from the native donors')
+            built = build_compose(after, frozen)
+            name = after.getBestCmap()[cp]
+            glyph = after['glyf'][name]
+            if built.compile(after['glyf']) != glyph.compile(after['glyf']):
+                raise ValueError(f'U+{cp:04X}: the production outline differs from the frozen recipe')
+            for tag, expected in frozen['metrics'].items():
+                if list(after[tag][name]) != expected:
+                    raise ValueError(f'U+{cp:04X}: {tag} differs from the recipe')
+            rejected = []
+            for label in ('donor-hash', 'frozen-outline'):
+                bad = copy.deepcopy(frozen)
+                if label == 'donor-hash':
+                    bad['external_donors'][0]['glyph_sha256'][TOP_CP] = '0' * 64
+                else:
+                    bad['approved_glyph']['coordinates'][0][0] += 7
+                try:
+                    build_compose(after, bad)
+                except ValueError:
+                    rejected.append(label)
+                else:
+                    raise ValueError(f'U+{cp:04X}: corrupt {label} was accepted')
+            glyph, parts, _inventory, layout, gap = build(after, font2, cp)
+            if gap < MIN_PART_GAP:
+                raise ValueError(f'U+{cp:04X}: the parts overlap ({gap:.2f})')
+            probe = part_probe(cp, FONT0.read_bytes(), after, frozen)
+            if probe['iou_whole_vs_union'] < PROBE['union_iou_from'] or max(probe['part_pixels_not_in_whole_ratio']) > PROBE['part_pixels_missing_up_to'] \
+                    or probe['whole_pixels_outside_parts'] > 0.01 * probe['whole_px']:
+                raise ValueError(f'U+{cp:04X}: the glyph is not the union of its parts: {probe}')
+            controls = {}
+            for role in ('上部与中部', '下部'):
+                alone = part_probe(cp, FONT0.read_bytes(), after, frozen, drop=role)
+                controls[role] = {'whole_pixels_outside_this_part': alone['whole_pixels_outside_parts'],
+                                  'share_of_the_glyph': round(alone['part_px'][0] / probe['whole_px'], 4)}
+                if alone['whole_pixels_outside_parts'] < 0.15 * probe['whole_px']:
+                    raise ValueError(f'U+{cp:04X}: the probe would not notice the loss of {role}')
+            results[f'U+{cp:04X}'] = {
+                'glyph': {'name': name, 'contours': glyph.numberOfContours, 'points': len(glyph.coordinates),
+                          'bbox': [glyph.xMin, glyph.yMin, glyph.xMax, glyph.yMax], 'hmtx': list(after['hmtx'][name]),
+                          'vmtx': list(after['vmtx'][name]), 'compiled_sha256': hashlib.sha256(glyph.compile(after['glyf'])).hexdigest()},
+                'revision': version, 'recipe': str(recipe_path(cp, version).relative_to(ROOT)),
+                'taken': frozen['verification']['taken'], 'layout': frozen['verification']['layout'],
+                'part_boxes': {p['role']: [round(v, 2) for v in p['bounds']] for p in parts},
+                'part_distance_units': gap, 'part_probe': probe, 'probe_controls': controls,
+                'rebuild_matches_production': True, 'corruption_rejected': rejected,
+            }
+        # Where the 上 stands: its top edge as far under 日 as the top of 子 is in 𡥣, and it rose
+        # by that much and no more (same height, same width, top and middle where they were).
+        layout = recipe['verification']['layout']
+        top, bottom = part_boxes(REVISION)
+        old_top, old_bottom = part_boxes(1)
+        scale = layout['common'][0]
+        under = top[1] - bottom[3]
+        raised = bottom[3] - old_bottom[3]
+        expected = layout['clearance_the_top_donor_keeps'] * scale
+        if not layout.get('raised') or abs(under - expected) > 0.5 or abs(raised - layout['bottom_raised_by'] * scale) > 0.5:
+            raise ValueError(f'The 上 is not where revision 2 puts it: under 日 {under:.2f} (expected {expected:.2f}), raised {raised:.2f}')
+        if old_top != top or abs((bottom[3] - bottom[1]) - (old_bottom[3] - old_bottom[1])) > 0.01 or abs(bottom[0] - old_bottom[0]) > 0.01 or abs(bottom[2] - old_bottom[2]) > 0.01:
+            raise ValueError('The top and middle moved, or the 上 changed height or width')
+    # The bands, in the windows fixed before the replacement: v1 empty and v2 inked under 日,
+    # the other way round above the base of v2.
+    was = {k: ink_probe(backup.read_bytes(), 0xE71A, w) for k, w in windows.items()}
+    now = {k: ink_probe(FONT0.read_bytes(), 0xE71A, w) for k, w in windows.items()}
+    if not bands_separate(was, now):
+        raise ValueError(f'Band probes: v1 {was}, production {now}')
+    others = []
+    for old in audit['fonts_before'][1:]:
+        current = facts(ROOT / old['path'])
+        assert not current['has_E71A'] and not current['has_E71B']
+        current['unchanged_since_baseline'] = current['sha256'] == old['sha256']
+        if not old['path'].endswith('guji-large.ttf'):
+            assert current['unchanged_since_baseline'], f"{old['path']} changed during the replacement"
+        others.append(current)
+    registry = json.loads((ROOT / 'guji-preview-grid/src/pua-registry.json').read_text(encoding='utf-8'))
+    entries = {cp: next(g for g in registry['glyphs'] if g['cp'] == f'{cp:04X}') for cp in SLOTS}
+    first, last = entries[0xE71A]['history']
+    if (entries[0xE71A]['version'] != REVISION or len(entries[0xE71A]['history']) != 2 or first['operation'] != 'insert' or first['version'] != 1
+            or last['operation'] != 'replace' or last['version'] != REVISION
+            or last['results'][0]['sha256_before'] != baseline['sha256'] or last['results'][0]['sha256_after'] != sha(FONT0)
+            or last['results'][0]['source'] != entries[0xE71A]['source'] or str(RECIPES[REVISION].relative_to(ROOT)) != entries[0xE71A]['source']
+            or entries[0xE71A]['font_versions']['guji-plane0.ttf'] != REVISION
+            or not last['cache_version'].endswith('-e719-2-e71a-2-e71b-1')):
+        raise ValueError('The registry does not record this replacement as it happened')
+    other = entries[0xE71B]
+    if (other['version'] != 1 or len(other['history']) != 1 or other['history'][0]['operation'] != 'insert'
+            or other['history'][0]['results'][0]['sha256_before'] != first['results'][0]['sha256_after']
+            or other['history'][0]['results'][0]['sha256_after'] != baseline['sha256'] or other['font_versions']['guji-plane0.ttf'] != 1
+            or str(recipe_path(0xE71B, 1).relative_to(ROOT)) != other['source']):
+        raise ValueError('The record of E71B, or the chain of the two insertions, is not intact')
+    for g in registry['glyphs']:
+        if str(FONT0.relative_to(ROOT)) in g['fonts'] and g['sha256_after'][FONT0.name] != sha(FONT0):
+            raise ValueError(f'stale plane0 hash on {g["cp"]}')
+    final = facts(FONT0)
+    was_final = audit['fonts_before'][0]
+    if (final['cmap'], final['glyph_order']) != (was_final['cmap'], was_final['glyph_order']):
+        raise ValueError('cmap or glyphOrder changed')
+    draft = ANNOTATION.read_text(encoding='utf-8')
+    record_path = OUT / f'patch-verification{SUFFIX}.json'
+    record = {'checked_at': datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(timespec='seconds'),
+              'revision': REVISION, 'operation': last, 'final_font': final, 'final_glyphs': results,
+              'replaced_glyph_sha256': audit['v1_in_production']['glyph_sha256'],
+              'preserved_glyphs': baseline['glyph_order'], 'all_other_glyphs_and_metrics_unchanged': True,
+              'cmap_and_glyph_order_unchanged': True, 'advance_unchanged': True,
+              'the_上_where_revision_2_puts_it': {'under_日_units': round(under, 2), 'expected_units': round(expected, 2),
+                                                  'raised_glyph_units': round(raised, 2), 'raised_native_units': layout['bottom_raised_by'],
+                                                  'height_and_width_of_上_kept': True, 'top_and_middle_unchanged': True},
+              'band_probes': {'windows': {k: list(w) for k, w in windows.items()},
+                              'v1_backup_px2': {k: v['ink_px2'] for k, v in was.items()}, 'production_px2': {k: v['ink_px2'] for k, v in now.items()},
+                              'whole_ink_px': {'v1': was['under_日']['whole_ink_px'], 'production': now['under_日']['whole_ink_px']}},
+              'other_fonts': others, 'rebuild_matches_production': True, 'corruption_rejected': results[f'U+{0xE71A:04X}']['corruption_rejected'],
+              'registry_shared_hashes_match': True, 'registry_history_intact': True,
+              'annotation': {**audit['annotation'], 'working_tree_sha256': sha(ANNOTATION), 'changed_by_this_revision': False},
+              'rollback': {'to_v1': {'backup': str(backup.relative_to(ROOT)), 'sha256': baseline['sha256']},
+                           'git_head_before': audit['rollback']['git_head'], 'font_git_blob_before': audit['rollback']['font_git_blob']}}
+    if record_path.exists():
+        commits = json.loads(record_path.read_text(encoding='utf-8')).get('git_commits')
+        if commits:
+            record['git_commits'] = commits
+    write(record_path, record)
+    print(json.dumps({k: {'revision': v['revision'], 'contours': v['glyph']['contours'], 'points': v['glyph']['points'], 'bbox': v['glyph']['bbox'],
+                          'distance': v['part_distance_units'], 'probe_iou': v['part_probe']['iou_whole_vs_union'],
+                          'missing': v['part_probe']['part_pixels_not_in_whole'],
+                          'controls': {c: s['share_of_the_glyph'] for c, s in v['probe_controls'].items()}} for k, v in results.items()},
+                     ensure_ascii=False, indent=1))
+    print(json.dumps({'under_日': record['the_上_where_revision_2_puts_it'], 'bands': record['band_probes']}, ensure_ascii=False))
+    print('final font', final['sha256'][:12], final['bytes'], 'cmap', final['cmap'], 'glyphOrder', final['glyph_order'])
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--capture', action='store_true')
+    parser.add_argument('--revision', type=int, default=REVISION, choices=(1, REVISION))
     args = parser.parse_args()
-    capture() if args.capture else verify()
+    if args.revision == 1:
+        capture() if args.capture else verify()
+    else:
+        capture_v2() if args.capture else verify_v2()

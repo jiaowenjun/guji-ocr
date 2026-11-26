@@ -1,0 +1,141 @@
+{
+  "checked_at": "2026-11-26T20:12:43+08:00",
+  "app": "guji-preview-grid dev (vite, localhost:5173) as the user runs it; read-only: system Chrome headless over CDP with its own profile, window 3000x1500; nothing typed, format and reset not touched",
+  "page": {
+    "picker": "第 422/664 页 · @733",
+    "header": ".gj 编辑器 · @733 · 与数据集一致"
+  },
+  "cache_stamp": {
+    "stamp": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1",
+    "served": "The stylesheet and the font as served carried this stamp and the production bytes (42b3af01bd0f…) before this check."
+  },
+  "canvas_probe": {
+    "method": "page canvas, 150px, single family, alphabetic baseline at (30,170) in a 220x220 canvas; ink = alpha>96; compared with PIL renderings at the same size and origin of the glyph in guji-plane0.ttf as it is now and, for E71A, of the v1 glyph in the backup taken before the replacement (norm_ink128 + symmetric chamfer)",
+    "U+E71A": {
+      "page_probe_ink": 3273,
+      "page_probe_bbox": [
+        39,
+        45,
+        171,
+        170
+      ],
+      "font_file_ink": 2550,
+      "font_file_bbox": [
+        40,
+        46,
+        170,
+        170
+      ],
+      "normalised_chamfer_probe_vs_font_file": 0.113,
+      "plane2_alone_ink": 3164,
+      "plane2_alone_bbox": [
+        45,
+        59,
+        164,
+        178
+      ],
+      "v1_backup_ink": 2568,
+      "v1_backup_bbox": [
+        40,
+        46,
+        170,
+        185
+      ],
+      "normalised_chamfer_probe_vs_v1_backup": 2.368,
+      "normalised_chamfer_v2_vs_v1": 2.399
+    },
+    "U+E71B": {
+      "page_probe_ink": 3396,
+      "page_probe_bbox": [
+        39,
+        45,
+        170,
+        187
+      ],
+      "font_file_ink": 2660,
+      "font_file_bbox": [
+        40,
+        46,
+        170,
+        187
+      ],
+      "normalised_chamfer_probe_vs_font_file": 0.135,
+      "plane2_alone_ink": 3164,
+      "plane2_alone_bbox": [
+        45,
+        59,
+        164,
+        178
+      ]
+    },
+    "reading": "The E71A the page draws is the second revision: close to the v2 glyph in the font file, far from v1. Its top is where it was (y 45) and its base is 15 px higher at 150 px, the 上 raised. E71B is as before.",
+    "controls": {
+      "unmapped_E71C_GujiPlane0_ink": 0,
+      "donor_21963_GujiPlane2_ink": 3772
+    },
+    "fonts_status": [
+      "GujiLarge:loaded",
+      "GujiPlane0:loaded",
+      "GujiPlane2:loaded",
+      "GujiPlaneF:unloaded"
+    ]
+  },
+  "dom": {
+    "total_cells_on_page": 289,
+    "target_cells": [
+      {
+        "letter": "",
+        "index": 99,
+        "context": "畫 韻 寶 作  說 文 長",
+        "rect": [
+          1408,
+          764,
+          45,
+          46
+        ],
+        "fontFamily": "GujiPlane0, GujiPlane2, GujiPlaneF, 中华书局宋体00平面, 中华书局宋体02平面, ",
+        "fontSize": "35.6208px"
+      },
+      {
+        "letter": "",
+        "index": 105,
+        "context": "文 長 箋 作  字 彙 補",
+        "rect": [
+          1408,
+          1042,
+          45,
+          46
+        ],
+        "fontFamily": "GujiPlane0, GujiPlane2, GujiPlaneF, 中华书局宋体00平面, 中华书局宋体02平面, ",
+        "fontSize": "35.6208px"
+      }
+    ],
+    "note": "the same two cells as in browser.json (under the 作 of 【韻寶】 and under the 作 of 【說文長箋】), the font stack starting with GujiPlane0; the page needs no change with this revision"
+  },
+  "screenshots": [
+    "evidence/e71a-e71b/browser-cell-e71a-v2.png (the matrix around the cell 作 U+E71A, scale 3)",
+    "evidence/e71a-e71b/browser-cell-e71b-v2.png (the matrix around the cell 作 U+E71B, scale 3)",
+    "evidence/e71a-e71b/browser-sample-96px-v2.png (an injected strip in the small-cell font stack: 作 E71A 。作 E71B 。)",
+    "evidence/e71a-e71b/browser-probe-e71a-v2.png (the canvas probe)"
+  ],
+  "read_only_proof": {
+    "guard_before": {
+      "resetDisabled": true,
+      "dirty": false
+    },
+    "guard_after": {
+      "resetDisabled": true,
+      "dirty": false
+    },
+    "files_before": {
+      "annotations/0733.gj": "d4edba81d0d964678ad107aa473937843e5ad2013bbbda6088e0c7b05f22bbb9",
+      "edit-history/0733.jsonl": "2202ab948bd241fec46965b232bfaf200e202c8b50f4f7776e9cb4f08c2aec77"
+    },
+    "files_after": {
+      "annotations/0733.gj": "d4edba81d0d964678ad107aa473937843e5ad2013bbbda6088e0c7b05f22bbb9",
+      "edit-history/0733.jsonl": "2202ab948bd241fec46965b232bfaf200e202c8b50f4f7776e9cb4f08c2aec77"
+    },
+    "unchanged": true
+  },
+  "runtime_errors": []
+}

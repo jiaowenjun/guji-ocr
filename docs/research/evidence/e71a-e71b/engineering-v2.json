@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-11-26T20:21:00+08:00",
+  "environment": {
+    "macOS": "27.2.1",
+    "python": "3.9.6",
+    "fontTools": "4.60.2",
+    "Pillow": "11.3.0",
+    "numpy": "1.26.2",
+    "scipy": "1.13.1",
+    "node": "v26.13.0",
+    "vitest": "5.1.0"
+  },
+  "candidate_tree": {
+    "base_commit": "d91015013c517c25a00b336a9eec56467f9a5e0d",
+    "tree": "bd796243c2cb59063c8d88944ad7404ff5939592",
+    "paths_differing_from_base": 54,
+    "evidence_files": 34,
+    "figure_files": 110,
+    "method": "temporary index (read-tree HEAD; add the paths of this change: the two evidence and figure directories and the listed files) → write-tree → git archive into a scratch directory → clone of node_modules; vitest with --cache=false --fsModuleCache=false. The shared working tree carries other sessions' in-flight code and the user's proofreading pages (the updated 0733.gj among them), which are therefore not part of the tested tree; the draft is not part of the font commit."
+  },
+  "commands": [
+    "python3 tools/dataset/guji_bu_ri_stack_components.py  (both frozen recipes rebuild in the export: the second revision of E71A and the first of E71B, digests 57d446635132... and 7eb38dc5245f...)",
+    "node node_modules/vitest/vitest.mjs run --cache=false --fsModuleCache=false  (44 files, 2,803 tests: 2,802 passed; 1 failed = test/format-document.spec.ts > formatDocument 全语料不变量：字符流/大字/overlay/带数不变（◎→〇、<U+xxxx>→字符 调整） > 样例 17 页全文: timed out in 5000ms with the machine busy (5759 ms); rerun alone 546 passed, that test 1899 ms (attempts [1899]))",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.node.json  (clean)",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.app.json  (clean)",
+    "node_modules/.bin/oxlint  (exit 0; Found 3 warnings and 0 errors.)",
+    "npm run build  (passed; the pre-existing large-chunk warning remains)",
+    "dist/fonts against public/fonts: plane0, plane2, planef and large sha256-equal; the built stylesheet carries the stamp ending in -e71a-2-e71b-1 and no longer the one ending in -e71a-1",
+    "python3 -m unittest discover -s tools/tests  (254 tests; 2 not passing: test_ocr_dataset.IncrementalContracts.test_review_merge_and_stale_import_are_safe; test_ocr_dataset.LayoutContracts.test_short_page_aligns_text_and_book_frames_to_the_right; the same set fails on the plain base exported the same way)",
+    "git diff --check on the candidate tree: clean",
+    "JSON: the registry (19 glyphs, E71A at version 2 and E71B at version 1, every entry on plane0 at the current hash), the three frozen recipes (E71A v1 and v2, E71B v1) and the evidence files parse; no file of the first revision differs from the base"
+  ],
+  "registry_json_valid": true,
+  "dist_fonts_sha256": {
+    "guji-plane0.ttf": "42b3af01bd0f523dd5d643adef296b1e2c7671aecd1865e191a1662ee210730f",
+    "guji-plane2.ttf": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+    "guji-planef.ttf": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "guji-large.ttf": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9"
+  },
+  "tool_tests": {
+    "ran": 254,
+    "not_passing": [
+      "test_ocr_dataset.IncrementalContracts.test_review_merge_and_stale_import_are_safe",
+      "test_ocr_dataset.LayoutContracts.test_short_page_aligns_text_and_book_frames_to_the_right"
+    ],
+    "same_on_base": true
+  },
+  "working_tree_verifier": "python3 tools/dataset/verify_e71a_e71b.py ran on the working tree before this (it needs the untracked backups under var/): the replacement of E71A (every other glyph and metric preserved, advance unchanged), the second-revision recipe rebuilt from the native donors, the first-revision recipe of E71B still rebuilt, contour counts, the part-union probe (IoU 1.0 for both), the position of the 上 and the two band probes PASS; corruption rejected for donor-hash and frozen-outline.",
+  "note": "The documents in the tested tree still carried the placeholders for the commit hashes and for this paragraph; they were filled afterwards (text only) together with this file, so the landed tree differs from the tested tree in those documents alone."
+}

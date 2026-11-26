@@ -1,0 +1,1298 @@
+{
+  "captured_at": "2026-11-26T20:07:21+08:00",
+  "revision": {
+    "from": 1,
+    "to": 2,
+    "operation": "replace",
+    "codepoint_unchanged": "E71A"
+  },
+  "page": 733,
+  "headword": "𠧢",
+  "headword_codepoint": "U+209E2",
+  "target_ids": "⿳⺊日上",
+  "why": {
+    "reported_by_user": "2026-11-26：「A 把 上 抬高贴近日」",
+    "v1": "v1 kept the 上 where its donor 𫵁 keeps it: 105.38 units between the bottom of 日 and the top of the 上 (the precise distance between the outlines 160), the base of the whole on the line.",
+    "fix": "v2 moves the 上 up at its own size until its top edge is where the top of 子 is in 𡥣: 105 native units, 104.38 in the glyph. The top and middle do not move. The base of the whole rises with the 上.",
+    "consequence": "The glyph is 857 units tall instead of 961: its top stays at 848 like its neighbours', its bottom is now at -9 where comparable stacked glyphs go down to about -120. Stated in the report of this revision and shown in revision-v1-v2-e71a.png."
+  },
+  "v1_in_production": {
+    "glyph_sha256": "e7dd2fa7674edf68b64fb2b28e29e340a2ae9005c04e81118e232af2ca1c335a",
+    "recipe": "tools/dataset/font-sources/e71a-songti-v1.json",
+    "contours": 4
+  },
+  "v2_planned": {
+    "glyph_sha256": "57d4466351321b13840d36d02c3b0c133f02decbfe0206a4ff480d50f57dc493",
+    "recipe": "tools/dataset/font-sources/e71a-songti-v2.json",
+    "top_and_middle_box": [
+      168.21,
+      323.09,
+      855.79,
+      848.0
+    ],
+    "bottom_box_v1": [
+      60.32,
+      -113.33,
+      963.68,
+      217.72
+    ],
+    "bottom_box_v2": [
+      60.32,
+      -8.95,
+      963.68,
+      322.1
+    ],
+    "under_日_v1_units": 105.38,
+    "under_日_v2_units": 0.99,
+    "raised_native_units": 105,
+    "raised_glyph_units": 104.38,
+    "min_component_distance_units": 55.67,
+    "layout": {
+      "clearance_the_top_donor_keeps": 1,
+      "bottom_height_kept": true,
+      "bottom_height_scale": null,
+      "gap_between_parts_before_scaling": 56.0,
+      "bottom_shift_native_units": [
+        -4.35,
+        105
+      ],
+      "common": [
+        0.9941
+      ],
+      "box_before_scaling": [
+        57.65,
+        -9,
+        966.35,
+        853
+      ],
+      "bottom_raised_by": 105,
+      "raised": true
+    }
+  },
+  "band_probes": {
+    "rule": "ink inside two windows in glyph units on a 220 px rendering anchored on a known baseline: under 日 (empty in v1, the top of the 上 in v2) and above the base the 上 has in v2 (the base of the 上 in v1, empty in v2); the whole ink stays the same within 3 %",
+    "inset_units": 5.0,
+    "absent_up_to_px2": 2,
+    "present_from_px2": 20,
+    "whole_ink_ratio": [
+      0.97,
+      1.03
+    ],
+    "windows": {
+      "under_日": [
+        65.31707097123277,
+        222.71629542790154,
+        958.6829290287673,
+        318.09495896834704
+      ],
+      "above_the_base_上_has_in_v2": [
+        65.31707097123277,
+        -108.33177022274326,
+        958.6829290287673,
+        -13.94724501758499
+      ]
+    },
+    "v1": {
+      "under_日": {
+        "window_glyph_units": [
+          65.32,
+          222.72,
+          958.68,
+          318.09
+        ],
+        "window_px": [
+          58,
+          332,
+          250,
+          352
+        ],
+        "ink_px2": 0,
+        "whole_ink_px": 5766
+      },
+      "above_the_base_上_has_in_v2": {
+        "window_glyph_units": [
+          65.32,
+          -108.33,
+          958.68,
+          -13.95
+        ],
+        "window_px": [
+          58,
+          403,
+          250,
+          423
+        ],
+        "ink_px2": 1017,
+        "whole_ink_px": 5766
+      }
+    },
+    "v2_scratch": {
+      "under_日": {
+        "window_glyph_units": [
+          65.32,
+          222.72,
+          958.68,
+          318.09
+        ],
+        "window_px": [
+          58,
+          332,
+          250,
+          352
+        ],
+        "ink_px2": 233,
+        "whole_ink_px": 5718
+      },
+      "above_the_base_上_has_in_v2": {
+        "window_glyph_units": [
+          65.32,
+          -108.33,
+          958.68,
+          -13.95
+        ],
+        "window_px": [
+          58,
+          403,
+          250,
+          423
+        ],
+        "ink_px2": 0,
+        "whole_ink_px": 5718
+      }
+    }
+  },
+  "fonts_before": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "e2f749074f79e7ce507a7a35da8e9fa6be9c83c8b47af28b377eae3a638ca274",
+      "bytes": 17260196,
+      "cmap": 30725,
+      "glyph_order": 30821,
+      "has_E71A": true,
+      "has_E71B": true,
+      "gsub_features": [
+        "vert"
+      ]
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "has_E71A": false,
+      "has_E71B": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "has_E71A": false,
+      "has_E71B": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9",
+      "bytes": 46628976,
+      "cmap": 49414,
+      "glyph_order": 49417,
+      "has_E71A": false,
+      "has_E71B": false,
+      "gsub_features": [
+        "vert"
+      ]
+    }
+  ],
+  "shape_search": {
+    "spec": "docs/font-replenishment-spec.md §3.1 (v2)",
+    "tool": "tools/dataset/guji_font_sweep.py",
+    "checkpoint_A": "not repeated: its queries (the two screenshots and the three donors) did not change since v1; see audit.json",
+    "checkpoint_B": "repeated with the v2 composition as the query: docs/research/evidence/e71a-e71b/rough-e71a-v2.png; plane0, plane2 and planef, the top 20 of each; planef deepened to its top 40",
+    "reviewed": "every candidate new to the v2 lists rendered next to the query and described part by part; the other listed code points are the ones read on the v1 sheets, in the same fonts (plane0 differs from the v1 sweep only by the E71B insertion, which the patcher checked glyph for glyph), so those readings carry over",
+    "limitation": "Ranking plus review of the listed candidates; not proof that no same-form glyph exists anywhere, and unmapped glyphs, GSUB and format-14 alternates are not swept.",
+    "files": [
+      {
+        "file": "docs/research/evidence/e71a-e71b/shape-sweep-B-e71a-v2.json",
+        "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+        "generated_at": "2026-11-26T19:51:32+08:00",
+        "queries": [
+          {
+            "name": "rough-e71a-v2",
+            "ink_box": [
+              193,
+              184
+            ],
+            "path": "docs/research/evidence/e71a-e71b/rough-e71a-v2.png",
+            "sha256": "cd83b026d63e08ed338b6348c51e93f8581083733ff24207d36c0828bf68f18c"
+          }
+        ],
+        "fonts": [
+          {
+            "font": "guji-plane0.ttf",
+            "sha256": "e2f749074f79e7ce507a7a35da8e9fa6be9c83c8b47af28b377eae3a638ca274",
+            "swept": 29014
+          },
+          {
+            "font": "guji-plane2.ttf",
+            "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+            "swept": 61120
+          },
+          {
+            "font": "guji-planef.ttf",
+            "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+            "swept": 42520
+          }
+        ],
+        "review_sheets": 15
+      },
+      {
+        "file": "docs/research/evidence/e71a-e71b/shape-sweep-B-e71a-v2-planef40.json",
+        "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+        "generated_at": "2026-11-26T19:53:44+08:00",
+        "queries": [
+          {
+            "name": "rough-e71a-v2",
+            "ink_box": [
+              193,
+              184
+            ],
+            "path": "docs/research/evidence/e71a-e71b/rough-e71a-v2.png",
+            "sha256": "cd83b026d63e08ed338b6348c51e93f8581083733ff24207d36c0828bf68f18c"
+          }
+        ],
+        "fonts": [
+          {
+            "font": "guji-planef.ttf",
+            "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+            "swept": 42520
+          }
+        ],
+        "review_sheets": 10
+      }
+    ],
+    "candidates": [
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 1,
+        "cp": "U+66F5",
+        "score": 2.276,
+        "ids_or_reading": "⿺曳丶",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 2,
+        "cp": "U+E71A",
+        "score": 2.2798,
+        "ids_or_reading": "E71A 本字位的旧版（v1）：同样的两个部件，上在供体自己的位置上（被替换的对象）",
+        "same_form": false,
+        "class": "the slot itself, previous revision"
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 3,
+        "cp": "U+2FA5",
+        "score": 2.2924,
+        "ids_or_reading": "里（康熙部首形的字形：田下土，竖贯通）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 4,
+        "cp": "U+91CC",
+        "score": 2.2924,
+        "ids_or_reading": "⿻日土／⿱⿻甲一一",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 5,
+        "cp": "U+37AC",
+        "score": 2.3065,
+        "ids_or_reading": "⿱山工",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 6,
+        "cp": "U+5792",
+        "score": 2.3562,
+        "ids_or_reading": "⿱厽土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 7,
+        "cp": "U+5BC1",
+        "score": 2.4373,
+        "ids_or_reading": "⿱宀疌",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 8,
+        "cp": "U+58C6",
+        "score": 2.4572,
+        "ids_or_reading": "⿱𦥯土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 9,
+        "cp": "U+5794",
+        "score": 2.474,
+        "ids_or_reading": "⿱覀土／⿱覀土[G]",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 10,
+        "cp": "U+2F8D",
+        "score": 2.4743,
+        "ids_or_reading": "虫（康熙部首形的字形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 11,
+        "cp": "U+866B",
+        "score": 2.4743,
+        "ids_or_reading": "⿱中⿰㇀丶／虫",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 12,
+        "cp": "U+3DD1",
+        "score": 2.5048,
+        "ids_or_reading": "⿱火垔",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 13,
+        "cp": "U+5870",
+        "score": 2.5256,
+        "ids_or_reading": "⿱海土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 14,
+        "cp": "U+58C4",
+        "score": 2.5707,
+        "ids_or_reading": "⿱楙土／⿱楙土[GTK]",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 15,
+        "cp": "U+66F3",
+        "score": 2.5785,
+        "ids_or_reading": "⿻日⿻㇂㇒／曳",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 16,
+        "cp": "U+594A",
+        "score": 2.5817,
+        "ids_or_reading": "⿺夨圭",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 17,
+        "cp": "U+70F9",
+        "score": 2.6141,
+        "ids_or_reading": "⿱亨灬",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 18,
+        "cp": "U+3AD4",
+        "score": 2.62,
+        "ids_or_reading": "⿱日上",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 19,
+        "cp": "U+37B7",
+        "score": 2.6265,
+        "ids_or_reading": "⿱屮王／⿱屮王[T]",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane0.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 20,
+        "cp": "U+5795",
+        "score": 2.6702,
+        "ids_or_reading": "⿱后土／⿱后土[GJ]",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 1,
+        "cp": "U+26903",
+        "score": 1.5232,
+        "ids_or_reading": "⿱自王",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 2,
+        "cp": "U+212EA",
+        "score": 1.782,
+        "ids_or_reading": "⿳⺊𠕀土／⿱⿱⺊𠕀土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 3,
+        "cp": "U+26910",
+        "score": 1.9788,
+        "ids_or_reading": "⿱自⿻王丷",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 4,
+        "cp": "U+2C406",
+        "score": 1.9954,
+        "ids_or_reading": "⿱白乏",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 5,
+        "cp": "U+2128F",
+        "score": 2.008,
+        "ids_or_reading": "⿳厶山土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 6,
+        "cp": "U+2B759",
+        "score": 2.1196,
+        "ids_or_reading": "⿱向上",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 7,
+        "cp": "U+21313",
+        "score": 2.1822,
+        "ids_or_reading": "⿱𠧚土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 8,
+        "cp": "U+23973",
+        "score": 2.1841,
+        "ids_or_reading": "⿱余止",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 9,
+        "cp": "U+21D0D",
+        "score": 2.2623,
+        "ids_or_reading": "⿱㞢𡈼／⿱㞢壬",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 10,
+        "cp": "U+21278",
+        "score": 2.2847,
+        "ids_or_reading": "⿱𠙸土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 11,
+        "cp": "U+2C17C",
+        "score": 2.3179,
+        "ids_or_reading": "⿱朿止",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 12,
+        "cp": "U+22A58",
+        "score": 2.3321,
+        "ids_or_reading": "⿸户盍／⿸戶盍",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 13,
+        "cp": "U+21306",
+        "score": 2.3362,
+        "ids_or_reading": "⿱余土",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 14,
+        "cp": "U+2A703",
+        "score": 2.3364,
+        "ids_or_reading": "⿻⿱𠮛{43}乚／⿻乚⿳一口⿻コ一",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 15,
+        "cp": "U+22EDB",
+        "score": 2.3463,
+        "ids_or_reading": "⿱𠧸支",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 16,
+        "cp": "U+268DF",
+        "score": 2.3591,
+        "ids_or_reading": "⿱山臣",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 17,
+        "cp": "U+2DEFF",
+        "score": 2.3655,
+        "ids_or_reading": "⿻𣄼龰",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 18,
+        "cp": "U+229A3",
+        "score": 2.3668,
+        "ids_or_reading": "⿻戈日",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 19,
+        "cp": "U+24F3F",
+        "score": 2.3964,
+        "ids_or_reading": "⿱白丄",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-plane2.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 20,
+        "cp": "U+24F62",
+        "score": 2.4059,
+        "ids_or_reading": "⿱白正",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 1,
+        "cp": "U+F04C0",
+        "score": 1.8924,
+        "ids_or_reading": "⺊带左点、下两道横与王（没有方框）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 2,
+        "cp": "U+F8CFA",
+        "score": 2.1147,
+        "ids_or_reading": "堂一类（尚字头、冖、下王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 3,
+        "cp": "U+F8FF9",
+        "score": 2.19,
+        "ids_or_reading": "望一类（左臣形竖框、右竖钩、下王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 4,
+        "cp": "U+F9106",
+        "score": 2.2144,
+        "ids_or_reading": "寠一类（宀、下两个带钩的部件与王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 5,
+        "cp": "U+F907D",
+        "score": 2.2186,
+        "ids_or_reading": "⿳⺊日王一类：上是⺊与日，下是两道通长的横加竖，不是上",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 6,
+        "cp": "U+F2B4D",
+        "score": 2.2254,
+        "ids_or_reading": "堂一类（尚字头、内存两竖的方框、下王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 7,
+        "cp": "U+FCBCD",
+        "score": 2.3089,
+        "ids_or_reading": "⿱朿王一类（朿下王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 8,
+        "cp": "U+F5A18",
+        "score": 2.3162,
+        "ids_or_reading": "虞",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 9,
+        "cp": "U+F71E1",
+        "score": 2.3312,
+        "ids_or_reading": "皇一类（撇、方框、下四横一竖）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 10,
+        "cp": "U+F16DB",
+        "score": 2.338,
+        "ids_or_reading": "𠦝一类（⺊带左短竖、内两横的方框、底横右端带钩）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 11,
+        "cp": "U+F0B32",
+        "score": 2.3674,
+        "ids_or_reading": "𠦝一类（上下各十、中日）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 12,
+        "cp": "U+F0542",
+        "score": 2.3931,
+        "ids_or_reading": "左右结构（左长撇与方框、右方框内人形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 13,
+        "cp": "U+F180D",
+        "score": 2.4003,
+        "ids_or_reading": "实心符号（钩与叉，下有横）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 14,
+        "cp": "U+F1599",
+        "score": 2.4355,
+        "ids_or_reading": "突一类（穴下八字）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 15,
+        "cp": "U+F2135",
+        "score": 2.4456,
+        "ids_or_reading": "戈一类（上下两个口形，斜钩与撇）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 16,
+        "cp": "U+F0E5C",
+        "score": 2.4497,
+        "ids_or_reading": "止一类（左带钩的竖、右两竖、底横）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 17,
+        "cp": "U+F2877",
+        "score": 2.4596,
+        "ids_or_reading": "齒一类（上框内人形，下凵内存止）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 18,
+        "cp": "U+F830E",
+        "score": 2.4786,
+        "ids_or_reading": "密笔（左竖、右两口下一虫）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 19,
+        "cp": "U+F049D",
+        "score": 2.4876,
+        "ids_or_reading": "龕一类（人字头下一横与龍的左半）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 20,
+        "cp": "U+F1B1A",
+        "score": 2.4888,
+        "ids_or_reading": "寠一类（宀下带钩的两笔与王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 1,
+        "cp": "U+F04C0",
+        "score": 1.8924,
+        "ids_or_reading": "⺊带左点、下两道横与王（没有方框）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 2,
+        "cp": "U+F8CFA",
+        "score": 2.1147,
+        "ids_or_reading": "堂一类（尚字头、冖、下王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 3,
+        "cp": "U+F8FF9",
+        "score": 2.19,
+        "ids_or_reading": "望一类（左臣形竖框、右竖钩、下王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 4,
+        "cp": "U+F9106",
+        "score": 2.2144,
+        "ids_or_reading": "寠一类（宀、下两个带钩的部件与王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 5,
+        "cp": "U+F907D",
+        "score": 2.2186,
+        "ids_or_reading": "⿳⺊日王一类：上是⺊与日，下是两道通长的横加竖，不是上",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 6,
+        "cp": "U+F2B4D",
+        "score": 2.2254,
+        "ids_or_reading": "堂一类（尚字头、内存两竖的方框、下王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 7,
+        "cp": "U+FCBCD",
+        "score": 2.3089,
+        "ids_or_reading": "⿱朿王一类（朿下王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 8,
+        "cp": "U+F5A18",
+        "score": 2.3162,
+        "ids_or_reading": "虞",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 9,
+        "cp": "U+F71E1",
+        "score": 2.3312,
+        "ids_or_reading": "皇一类（撇、方框、下四横一竖）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 10,
+        "cp": "U+F16DB",
+        "score": 2.338,
+        "ids_or_reading": "𠦝一类（⺊带左短竖、内两横的方框、底横右端带钩）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 11,
+        "cp": "U+F0B32",
+        "score": 2.3674,
+        "ids_or_reading": "𠦝一类（上下各十、中日）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 12,
+        "cp": "U+F0542",
+        "score": 2.3931,
+        "ids_or_reading": "左右结构（左长撇与方框、右方框内人形）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 13,
+        "cp": "U+F180D",
+        "score": 2.4003,
+        "ids_or_reading": "实心符号（钩与叉，下有横）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 14,
+        "cp": "U+F1599",
+        "score": 2.4355,
+        "ids_or_reading": "突一类（穴下八字）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 15,
+        "cp": "U+F2135",
+        "score": 2.4456,
+        "ids_or_reading": "戈一类（上下两个口形，斜钩与撇）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 16,
+        "cp": "U+F0E5C",
+        "score": 2.4497,
+        "ids_or_reading": "止一类（左带钩的竖、右两竖、底横）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 17,
+        "cp": "U+F2877",
+        "score": 2.4596,
+        "ids_or_reading": "齒一类（上框内人形，下凵内存止）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 18,
+        "cp": "U+F830E",
+        "score": 2.4786,
+        "ids_or_reading": "密笔（左竖、右两口下一虫）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 19,
+        "cp": "U+F049D",
+        "score": 2.4876,
+        "ids_or_reading": "龕一类（人字头下一横与龍的左半）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 20,
+        "cp": "U+F1B1A",
+        "score": 2.4888,
+        "ids_or_reading": "寠一类（宀下带钩的两笔与王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 21,
+        "cp": "U+FC86E",
+        "score": 2.4952,
+        "ids_or_reading": "塞",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 22,
+        "cp": "U+FCBCC",
+        "score": 2.4964,
+        "ids_or_reading": "埶一类（⺊带左点、八、下土）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 23,
+        "cp": "U+F5FF0",
+        "score": 2.4999,
+        "ids_or_reading": "𡾇一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 24,
+        "cp": "U+F051C",
+        "score": 2.5059,
+        "ids_or_reading": "室",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 25,
+        "cp": "U+F130A",
+        "score": 2.5086,
+        "ids_or_reading": "寔一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 26,
+        "cp": "U+F908B",
+        "score": 2.5157,
+        "ids_or_reading": "宐一类（宀下上形）",
+        "same_form": false,
+        "class": "same top ⺊日 (or ⺊, or 宀), something else below; or ⺊ beside something else"
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 27,
+        "cp": "U+F6EEC",
+        "score": 2.5199,
+        "ids_or_reading": "窐一类（穴下密笔与王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 28,
+        "cp": "U+F109E",
+        "score": 2.5203,
+        "ids_or_reading": "实心符号（三竖一横，带钩）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 29,
+        "cp": "U+FC9D4",
+        "score": 2.5298,
+        "ids_or_reading": "望一类（左竖框、右竖钩、下王）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 30,
+        "cp": "U+F0BA9",
+        "score": 2.5305,
+        "ids_or_reading": "尚字头下两道横与王",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 31,
+        "cp": "U+F1693",
+        "score": 2.5383,
+        "ids_or_reading": "亀一类（框内存曲笔）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 32,
+        "cp": "U+F1658",
+        "score": 2.5541,
+        "ids_or_reading": "龕一类",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 33,
+        "cp": "U+F5C59",
+        "score": 2.5583,
+        "ids_or_reading": "臣一类（竖框内存短横）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 34,
+        "cp": "U+F8C24",
+        "score": 2.5601,
+        "ids_or_reading": "東",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 35,
+        "cp": "U+FC84E",
+        "score": 2.5617,
+        "ids_or_reading": "⺊带左点、下两道横与王（没有方框）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 36,
+        "cp": "U+F1C05",
+        "score": 2.5667,
+        "ids_or_reading": "齧一类（上㓞下齒）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 37,
+        "cp": "U+F66A0",
+        "score": 2.568,
+        "ids_or_reading": "⺊带左点、下两道横与王（没有方框）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 38,
+        "cp": "U+F20FB",
+        "score": 2.5719,
+        "ids_or_reading": "壺一类（士、两个小口、亚）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 39,
+        "cp": "U+F1236",
+        "score": 2.5771,
+        "ids_or_reading": "𡬉一类（⿱實土）",
+        "same_form": false,
+        "class": null
+      },
+      {
+        "font": "guji-planef.ttf",
+        "query": "rough-e71a-v2",
+        "rank": 40,
+        "cp": "U+F025F",
+        "score": 2.5826,
+        "ids_or_reading": "竄一类（宀下密笔与木）",
+        "same_form": false,
+        "class": null
+      }
+    ],
+    "unique_code_points": 80,
+    "result": "未发现同形字",
+    "note": "E71A itself is listed from plane0: its v1, the same two parts with the 上 where the donor keeps it"
+  },
+  "identity_and_transcription": "unchanged since audit.json (target IDS, station substitution rejected by the user, IDS search, IRG lookup)",
+  "annotation": {
+    "path": "kangxi-gold/annotations/0733.gj",
+    "working_tree_sha256": "d4edba81d0d964678ad107aa473937843e5ad2013bbbda6088e0c7b05f22bbb9",
+    "working_tree_E71A_count": 2,
+    "working_tree_E71B_count": 2,
+    "committed_E71A_count": 0,
+    "committed_has_station_forms": true,
+    "note": "The working tree carries the user's proofreading of the page, with E71A and E71B in place of the placeholders; it is not committed yet. Nothing in the page changes with this revision: the code point stays E71A, only its glyph changes."
+  },
+  "user_rule": "2026-11-26：不应该追求与截图字形绝对相似，而是应该与小字字体的风格保持一致。Every part keeps its native size; the 上 is moved, not stretched.",
+  "rollback": {
+    "git_head": "d91015013c517c25a00b336a9eec56467f9a5e0d",
+    "font_git_blob": "c151640630e6cab7fb4325b326556eecb086902f"
+  }
+}

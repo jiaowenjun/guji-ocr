@@ -1,0 +1,23 @@
+{
+  "runs": {
+    "e71a-songti-v2.json": {
+      "ran_at": "2026-11-26T20:09:40+08:00",
+      "command": "python3 tools/dataset/guji_pua_patch.py --cp E71A --font guji-plane0.ttf --replace --expected-version 1 --scheme compose --source tools/dataset/font-sources/e71a-songti-v2.json --dry-run --cache-version e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1",
+      "result": {
+        "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+        "scheme": "compose",
+        "source": "tools/dataset/font-sources/e71a-songti-v2.json",
+        "sha256_before": "e2f749074f79e7ce507a7a35da8e9fa6be9c83c8b47af28b377eae3a638ca274",
+        "sha256_after": "42b3af01bd0f523dd5d643adef296b1e2c7671aecd1865e191a1662ee210730f",
+        "bytes_before": 17260196,
+        "bytes_after": 17260196,
+        "chamfer": 3.574,
+        "chamfer_gate": 4.5,
+        "cmap_before": 30725,
+        "cmap_after": 30725,
+        "other_glyphs_and_metrics_unchanged": true
+      },
+      "note": "Dry run of the replacement against the font as it is (v1 in production); the font, the registry version and the jsonl are left untouched."
+    }
+  }
+}

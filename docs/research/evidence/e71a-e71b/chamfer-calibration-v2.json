@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-11-26T20:03:53+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching the patcher; scratch copies in memory only",
+  "gate": {
+    "U+E71A": 4.5
+  },
+  "scores": {
+    "U+E71A": {
+      "composition-U+E71A": 3.574,
+      "top-and-middle-only": 8.199,
+      "bottom-only": 10.354,
+      "𡥣-top-donor": 3.677,
+      "𫵁-bottom-donor": 3.448,
+      "the-other-slot-U+E71B": 4.183
+    }
+  },
+  "decision": "The scan score is a regression tripwire here, not a target: the glyph follows the small font, not the woodblock (user rule, 2026-11-26). The woodblock stacks the three parts in a tall, narrow cell; the font keeps the top and middle of 𡥣 at their own size and height and gives the bottom the space under 日. The gate rejects a missing part (top-only and bottom-only are recorded as controls). Revision 2 of E71A (the user's choice, 2026-11-26) raises the 上 at its own size until its top edge is where the top of 子 is in 𡥣; the bottom-only control is the raised 上 alone. The gate is not relaxed for it."
+}

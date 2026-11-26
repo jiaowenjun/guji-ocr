@@ -51,13 +51,14 @@ from guji_songti_components import bbox, contours, moved
 ROOT = Path(__file__).resolve().parents[2]
 FONT0 = ROOT / 'guji-preview-grid/public/fonts/guji-plane0.ttf'
 FONT2 = ROOT / 'guji-preview-grid/public/fonts/guji-plane2.ttf'
-VERSION = 1
+VERSION = 1          # the revision both slots were inserted with; SLOTS[cp]['version'] is the current one
 EVIDENCE = ROOT / 'docs/research/evidence/e71a-e71b'
 FIGURES = ROOT / 'docs/research/figures/e71a-e71b'
 TOP_CHAR, TOP_CP, TOP_IDS = '𡥣', '21963', '⿳⺊日子'
 SLOTS = {
-    0xE71A: {'ids': '⿳⺊日上', 'bottom_char': '𫵁', 'bottom_cp': '2BD41', 'part': '上', 'pressed': False},
-    0xE71B: {'ids': '⿳⺊日𠀁', 'bottom_char': '𤓳', 'bottom_cp': '244F3', 'part': '𠀁', 'pressed': True},
+    # Revision 2 of E71A (the user's choice, 2026-11-26): 上 is raised to sit against 日.
+    0xE71A: {'ids': '⿳⺊日上', 'bottom_char': '𫵁', 'bottom_cp': '2BD41', 'part': '上', 'pressed': False, 'raised': True, 'version': 2},
+    0xE71B: {'ids': '⿳⺊日𠀁', 'bottom_char': '𤓳', 'bottom_cp': '244F3', 'part': '𠀁', 'pressed': True, 'raised': False, 'version': 1},
 }
 AXIS = 512.0          # the middle's axis, and the whole glyph's, in the em
 TOP = 848.0           # the anchor's top: an inserted glyph inherits the anchor's vmtx [1024, 22]
@@ -74,8 +75,16 @@ IDS_NOTE = (
 )
 
 
-def recipe_path(cp):
-    return ROOT / f'tools/dataset/font-sources/{cp:04x}-songti-v{VERSION}.json'
+def suffix(cp):
+    """'' for the first revision (its files are committed without one), '-v2' from the second on."""
+    v = SLOTS[cp]['version']
+    return '' if v == 1 else f'-v{v}'
+
+
+def recipe_path(cp, version=None):
+    """The frozen recipe of a slot at a revision: its current one unless one is given."""
+    v = SLOTS[cp]['version'] if version is None else version
+    return ROOT / f'tools/dataset/font-sources/{cp:04x}-songti-v{v}.json'
 
 
 def asset(cp, kind):
@@ -157,15 +166,19 @@ def pieces(font2, cp):
     return take(recs, top), take(brecs, [bottom]), take(recs, [sub]), facts
 
 
-def placement(top, bottom, own_bottom, pressed):
+def placement(top, bottom, own_bottom, pressed, raised=False):
     """(affine of the top and middle, affine of the bottom, facts): native donor coordinates
     into the glyph's coordinates.
 
     Across: both parts centred on the middle's axis. Down the em: the top and middle keep
     their height. The bottom keeps its height when it fits under the middle with the
     clearance 𡥣 keeps between 日 and 子; otherwise (pressed) its height is reduced to fit
-    that space, its base staying where it is and its width kept. The whole is then scaled
-    to put the top on 848 and centred in the em."""
+    that space, its base staying where it is and its width kept. When raised, the bottom is
+    moved up instead, at its own size, until its top edge is where the top of 子 is in 𡥣:
+    as close to 日 as the donor keeps its own bottom, its base rising with it. The whole is
+    then scaled to put the top on 848 and centred in the em."""
+    if pressed and raised:
+        raise ValueError('A bottom cannot be pressed and raised at once')
     tb, bb, db = bbox(top), bbox(bottom), bbox(own_bottom)
     own_gap = tb[1] - db[3]                    # between 日 and 子 in 𡥣
     top_part = Transform(1, 0, 0, 1, AXIS - (tb[0] + tb[2]) / 2, 0)
@@ -174,7 +187,12 @@ def placement(top, bottom, own_bottom, pressed):
         sy = (tb[1] - own_gap - bb[1]) / (bb[3] - bb[1])
         press = Transform(1, 0, 0, sy, 0, bb[1] * (1 - sy))
     pressed_box = bbox(moved(bottom, press))
-    bottom_part = Transform(1, 0, 0, 1, AXIS - (pressed_box[0] + pressed_box[2]) / 2, 0).transform(press)
+    lift = 0.0
+    if raised:
+        lift = (tb[1] - own_gap) - pressed_box[3]      # up to where the top of 子 is in 𡥣
+        if lift <= 0:
+            raise ValueError(f'Nothing to raise: the bottom already reaches {pressed_box[3]}')
+    bottom_part = Transform(1, 0, 0, 1, AXIS - (pressed_box[0] + pressed_box[2]) / 2, lift).transform(press)
     t, b = moved(top, top_part), moved(bottom, bottom_part)
     gap = _distance(t, b)
     tb, bb = bbox(t), bbox(b)
@@ -188,6 +206,9 @@ def placement(top, bottom, own_bottom, pressed):
              'gap_between_parts_before_scaling': round(gap, 2),
              'bottom_shift_native_units': [round(bottom_part.dx, 2), round(bottom_part.dy, 2)],
              'common': [round(scale, 4)], 'box_before_scaling': [round(v, 2) for v in box]}
+    if raised:                      # only from the second revision on, so that a first-revision recipe still reproduces
+        facts['bottom_raised_by'] = round(lift, 2)
+        facts['raised'] = True
     return whole.transform(top_part), whole.transform(bottom_part), facts
 
 
@@ -205,7 +226,7 @@ def build(font0, font2, cp):
     """The glyph, its parts as recipe components, the inventory facts and the layout facts."""
     slot = SLOTS[cp]
     top, bottom, own_bottom, facts = pieces(font2, cp)
-    top_tf, bottom_tf, layout = placement(top, bottom, own_bottom, slot['pressed'])
+    top_tf, bottom_tf, layout = placement(top, bottom, own_bottom, slot['pressed'], slot.get('raised', False))
     plan = [
         (TOP_CHAR, facts['top_donor']['taken_top_and_middle'], top, top_tf,
          '上部与中部（𡥣的⺊与日：⺊连着日的框是一条轮廓，日内另有两条）', COLORS[0]),
@@ -250,7 +271,7 @@ def make_recipe(font0, font2, cp, donor_hashes):
     return {
         'schema': 2, 'scheme': 'compose',
         'construction': f"top-and-middle-of-u{TOP_CP.lower()}-over-{slot['part']}-of-u{slot['bottom_cp'].lower()}",
-        'revision': VERSION,
+        'revision': slot['version'],
         'description': (f"U+{cp:04X}：康熙 @733 𠧢条「【韻寶】作X。【說文長箋】作Y。X字原刻下从上。Y字原刻下从𠀁。」里的{slot['ids']}，"
                         f"𡥣的⺊与日之下是{slot['bottom_char']}的{slot['part']}；仅小字，完整构形不得用 𠧢 或 𡥣 代替。"),
         'units_per_em': 1024, 'font': 'guji-plane0.ttf',
@@ -275,7 +296,7 @@ def make_recipe(font0, font2, cp, donor_hashes):
         },
         'metrics': {'hmtx': [1024, glyph.xMin], 'vmtx': [1024, 22]},
         'verification': {
-            'max_chamfer': GATE, 'min_component_gap_units': MIN_PART_GAP,
+            'max_chamfer': slot.get('gate', GATE), 'min_component_gap_units': MIN_PART_GAP,
             'measured_min_component_distance_units': gap,
             'taken': {'top_and_middle_of_𡥣': facts['top_donor']['taken_top_and_middle'],
                       f"bottom_of_{slot['bottom_char']}": facts['bottom_donor']['taken_bottom']},
@@ -283,7 +304,8 @@ def make_recipe(font0, font2, cp, donor_hashes):
             'note': ('One contour in the glyph for every contour taken, with as many points as the donor has. '
                      'Both parts at native size. The top and middle at their own height; the bottom centred on the axis of the middle, '
                      + ('at its own height.' if layout['bottom_height_kept'] else f"its height scaled to {layout['bottom_height_scale']} to fit the space under the middle, base and width kept.")
-                     + ' The scan score is a regression tripwire, not a target (see chamfer-calibration.json).'),
+                     + (f" Raised by {layout['bottom_raised_by']} native units so that its top edge sits where the top of 子 is in 𡥣 (revision 2)." if layout.get('raised') else '')
+                     + f" The scan score is a regression tripwire, not a target (see chamfer-calibration{suffix(cp)}.json)."),
         },
         'note': (f"Two complete native components: the top and middle are every contour of 𡥣 but 子, the bottom is the one contour of {slot['bottom_char']} "
                  f"that holds its lowest point ({slot['part']}). The whole is scaled to put the top on 848."),
@@ -338,7 +360,7 @@ def contour_figure(font0, font2, cp, glyph, parts):
     taken_top, taken_bottom = facts['top_donor']['taken_top_and_middle'], facts['bottom_donor']['taken_bottom']
     d.text((20, 458), f"𡥣 取 {taken_top}（⺊日），子（第 {facts['top_donor']['its_own_bottom']['contour']} 条）不取；{SLOTS[cp]['bottom_char']} 取第 {taken_bottom[0]} 条（{SLOTS[cp]['part']}）。",
            font=label_font(17), fill='#444')
-    image.save(FIGURES / f'contours-{cp:04x}.png')
+    image.save(FIGURES / f'contours-{cp:04x}{suffix(cp)}.png')
 
 
 def preview(font0, font2, cp, glyph, parts):
@@ -357,10 +379,10 @@ def preview(font0, font2, cp, glyph, parts):
     draw.text((405, 185), TOP_CHAR, font=donor_face, fill='#222', anchor='mm')
     draw.text((675, 185), slot['bottom_char'], font=donor_face, fill='#222', anchor='mm')
     draw.text((945, 185), chr(cp), font=face, fill='#222', anchor='mm')
-    image.save(FIGURES / f'result-comparison-{cp:04x}.png')
+    image.save(FIGURES / f'result-comparison-{cp:04x}{suffix(cp)}.png')
     small = Image.new('RGB', (1070, 330), '#f8f6f1')
     d = ImageDraw.Draw(small)
-    d.text((25, 18), f'U+{cp:04X}：16 / 24 / 32 / 48 px，横排与竖排', font=label_font(22), fill='#222')
+    d.text((25, 18), f'U+{cp:04X}{"（v" + str(slot["version"]) + "）" if slot["version"] > 1 else ""}：16 / 24 / 32 / 48 px，横排与竖排', font=label_font(22), fill='#222')
     text = '作' + chr(cp) + '。'
     for i, size in enumerate([16, 24, 32, 48]):
         f = ImageFont.truetype(BytesIO(font_bytes), size)
@@ -369,11 +391,45 @@ def preview(font0, font2, cp, glyph, parts):
         d.text((x, 108), text, font=f, fill='#222')
         for j, c in enumerate(text):                      # the vertical column sits clear of the horizontal sample
             d.text((x + 190, 110 + j * size), c, font=f, fill='#222')
-    small.save(FIGURES / f'small-text-context-{cp:04x}.png')
+    small.save(FIGURES / f'small-text-context-{cp:04x}{suffix(cp)}.png')
     svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="matrix(1 0 0 -1 0 870)">'
     svg += ''.join(f'<path d="{p["path"]}" fill="{p["color"]}"/>' for p in parts)
-    (FIGURES / f'components-{cp:04x}.svg').write_text(svg + '</g></svg>\n')
+    (FIGURES / f'components-{cp:04x}{suffix(cp)}.svg').write_text(svg + '</g></svg>\n')
     contour_figure(font0, font2, cp, glyph, parts)
+    if slot['version'] > 1:
+        revision_figure(font0, font2, cp, font_bytes, slot)
+
+
+def revision_figure(font0, font2, cp, font_bytes, slot):
+    """For a slot past its first revision: the previous revision beside the current one, at a
+    size where every stroke can be seen, and at app sizes. The previous one is rebuilt with
+    the first revision's rule (not raised, not pressed), nothing is read from the font."""
+    top, bottom, own_bottom, _ = pieces(font2, cp)
+    top_tf, bottom_tf, _ = placement(top, bottom, own_bottom, False, False)
+    v1 = scratch_bytes(cp, _glyph_of([(top, top_tf), (bottom, bottom_tf)], font0))
+    big, old = ImageFont.truetype(BytesIO(font_bytes), 212), ImageFont.truetype(BytesIO(v1), 212)
+    image = Image.new('RGB', (760, 620), '#f8f6f1')
+    d = ImageDraw.Draw(image)
+    for i, label in enumerate(['v1（原高度）', f'v{slot["version"]}（下部抬高贴近中部）']):
+        d.text((190 + i * 380, 28), label, font=label_font(19), fill='#222', anchor='mm')
+    d.text((190, 210), chr(cp), font=old, fill='#222', anchor='mm')
+    d.text((570, 210), chr(cp), font=big, fill='#222', anchor='mm')
+    d.text((25, 388), '同一串字，v1 与 v2：16 / 24 / 32 / 48 px（上行 v1，下行 v2）', font=label_font(19), fill='#222')
+    for col, size in enumerate([16, 24, 32, 48]):
+        x = 40 + col * 180
+        d.text((x, 420), f'{size}px', font=label_font(16), fill='#555')
+        d.text((x, 445), '作' + chr(cp) + '。', font=ImageFont.truetype(BytesIO(v1), size), fill='#222')
+        d.text((x, 460 + size + 22), '作' + chr(cp) + '。', font=ImageFont.truetype(BytesIO(font_bytes), size), fill='#222')
+    image.save(FIGURES / f'revision-v1-v{slot["version"]}-{cp:04x}.png')
+
+
+def _glyph_of(pairs, font0):
+    pen = TTGlyphPen(None)
+    for rec, transform in pairs:
+        moved(rec, transform).replay(pen)
+    glyph = pen.glyph()
+    glyph.recalcBounds(font0['glyf'])
+    return glyph
 
 
 def scratch_with(items):
@@ -394,7 +450,7 @@ def _alone(rec, transform, font0):
     return glyph
 
 
-def calibrate(font0, font2, glyphs):
+def calibrate_slots(font0, font2, glyphs):
     """Record the scan metric's limits without changing production fonts: each composition
     against the woodblock, next to its own halves alone (the reserved slots E702 and E703
     hold them in a scratch copy), the donors and the other slot."""
@@ -402,13 +458,16 @@ def calibrate(font0, font2, glyphs):
     from guji_pua_patch import chamfer, norm_ink
     donor_face = ImageFont.truetype(str(FONT2), 220)
     faces = {}
+    if len(glyphs) < len(SLOTS):               # --only: the other slot is still needed as a control
+        glyphs = {c: build(font0, font2, c)[0] for c in SLOTS}
     for cp, glyph in glyphs.items():
         top, bottom, own_bottom, _ = pieces(font2, cp)
-        top_tf, bottom_tf, _ = placement(top, bottom, own_bottom, SLOTS[cp]['pressed'])
+        top_tf, bottom_tf, _ = placement(top, bottom, own_bottom, SLOTS[cp]['pressed'], SLOTS[cp].get('raised', False))
         faces[cp] = ImageFont.truetype(BytesIO(scratch_with([
             (cp, glyph), (0xE702, _alone(top, top_tf, font0)), (0xE703, _alone(bottom, bottom_tf, font0))])), 220)
     scores = {}
-    for cp in glyphs:
+    calibrated = [cp for cp in glyphs if SLOTS[cp]['version'] > 1] or list(SLOTS)
+    for cp in calibrated:
         other = [c for c in SLOTS if c != cp][0]
         mask = norm_ink(np.asarray(Image.open(asset(cp, 'mask')).convert('L')) < 128)
         rows = [(f'composition-U+{cp:04X}', chr(cp), faces[cp]), ('top-and-middle-only', chr(0xE702), faces[cp]),
@@ -419,13 +478,14 @@ def calibrate(font0, font2, glyphs):
             image = Image.new('L', (440, 440), 255)
             ImageDraw.Draw(image).text((44, 44), ch, font=f, fill=0)
             scores.setdefault(f'U+{cp:04X}', {})[label] = float(chamfer(norm_ink(np.asarray(image) < 128), mask))
-    output = EVIDENCE / 'chamfer-calibration.json'
+    later = any(SLOTS[cp]['version'] > 1 for cp in calibrated)      # a later revision gets its own file
+    output = EVIDENCE / ('chamfer-calibration' + ('-v2' if later else '') + '.json')
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps({
         'checked_at': datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(timespec='seconds'),
         'method': 'norm_ink128 and PIL220 at (44,44), matching the patcher; scratch copies in memory only',
-        'gate': GATE, 'scores': {k: {a: round(b, 3) for a, b in v.items()} for k, v in scores.items()},
-        'decision': DECISION,
+        'gate': {f'U+{cp:04X}': SLOTS[cp].get('gate', GATE) for cp in calibrated}, 'scores': {k: {a: round(b, 3) for a, b in v.items()} for k, v in scores.items()},
+        'decision': DECISION + (DECISION_LATER if later else ''),
     }, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({k: {a: round(b, 3) for a, b in v.items()} for k, v in scores.items()}, ensure_ascii=False))
 
@@ -436,6 +496,10 @@ DECISION = (
     'cell; the font keeps the top and middle of 𡥣 at their own size and height and gives the bottom '
     'the space under 日. The gate rejects a missing part (top-only and bottom-only are recorded as controls).'
 )
+DECISION_LATER = (
+    ' Revision 2 of E71A (the user\'s choice, 2026-11-26) raises the 上 at its own size until its top edge is where '
+    'the top of 子 is in 𡥣; the bottom-only control is the raised 上 alone. The gate is not relaxed for it.'
+)
 
 
 def main():
@@ -444,11 +508,16 @@ def main():
     parser.add_argument('--query', help='write the rough compositions to this directory as sweep queries')
     parser.add_argument('--preview', action='store_true')
     parser.add_argument('--calibrate', action='store_true')
+    parser.add_argument('--only', help='restrict --query / --preview / --calibrate to this slot, as E71A')
     args = parser.parse_args()
+    if args.only:
+        args.only = int(args.only, 16)
+        if args.only not in SLOTS:
+            raise SystemExit('--only takes E71A or E71B')
     with TTFont(FONT0, recalcTimestamp=False) as font0, TTFont(FONT2, recalcTimestamp=False) as font2:
         hashes = verify_donors(font2)
         glyphs = {}
-        for cp in SLOTS:
+        for cp in [c for c in SLOTS if not args.only or c == args.only]:
             glyphs[cp] = build(font0, font2, cp)[0]
             path = recipe_path(cp)
             if args.write_recipe:
@@ -467,13 +536,13 @@ def main():
             if args.query:
                 out = Path(args.query)
                 out.mkdir(parents=True, exist_ok=True)
-                path = out / f'rough-{cp:04x}.png'
+                path = out / f'rough-{cp:04x}{suffix(cp)}.png'
                 render_query(scratch_bytes(cp, glyphs[cp]), cp).save(path)
                 print('wrote', path)
             if args.preview:
                 preview(font0, font2, cp, glyph, parts)
         if args.calibrate:
-            calibrate(font0, font2, glyphs)
+            calibrate_slots(font0, font2, glyphs)
 
 
 if __name__ == '__main__':
