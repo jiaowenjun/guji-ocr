@@ -53,7 +53,7 @@
 - 上中部取 plane2 𡥣 除子以外的三条轮廓，下部取 plane2 𤓳 含最低点的一条轮廓（𠀁），皆供体原尺寸；𠀁 高度压到 0.6925 以放进日下面的空档，底边与宽度不变，两部件最小距离 56；整字按 848/853 缩放。4 轮廓 111 点，bbox `[61, -121, 966, 848]`，hmtx `[1024, 61]`、vmtx `[1024, 22]`。取件由规则推导并断言，成图轮廓数与各轮廓点数同供体逐一核对。
 - 仅 guji-plane0：3dcd649d…→e2f74907…，17,259,848→17,260,196 B，cmap 30,724→30,725、glyphOrder 30,820→30,821；原有字形／度量保留。
 - 干跑与正式哈希一致；对截图 3.593（闸 4.5，只作回归绊线：上中部单画 9.071、下部单画 6.737 被闸拦下）。验证器：部件并集探针 IoU 1.0（成图墨迹＝两部件并集，无缺失像素）。应用内只读复核：@733「作」正下方字格一处命中，画布探针 3,396 px²（对字体文件 0.135）。候选树隔离回归：vitest 43 文件 2,791 项中 2,790 项通过（1 项负载超时，单独重跑 2327 ms 通过）；tsc／oxlint／构建通过，dist 字体与源一致；tools/tests 2 条既有失败与基点相同；`git diff --check` 干净。0733.gj 两处占位换成 U+E71B（留在校对批次）。
-- 缓存戳 `…e719-2-e71a-1-e71b-1`（与 U+E71A 共用，先于两次写入）。字体提交：`0eff15258dc25ff33b8ede3f7876362363b1ab6e`；文档回填提交：__DOCS_COMMIT__。回滚点为按 `3dcd649d…` 命名的备份。
+- 缓存戳 `…e719-2-e71a-1-e71b-1`（与 U+E71A 共用，先于两次写入）。字体提交：`0eff15258dc25ff33b8ede3f7876362363b1ab6e`；文档回填提交：`11f4d51331be7fe718d2913e544d71d8eec637cf`。回滚点为按 `3dcd649d…` 命名的备份。
 - **[完整报告](research/2026-11-26-U+E71A·U+E71B⿳⺊日上·⿳⺊日𠀁补录报告.md)** · [补前审计](research/evidence/e71a-e71b/audit.json) · [同形字搜索 A](research/evidence/e71a-e71b/shape-sweep-A.json)／[B](research/evidence/e71a-e71b/shape-sweep-B.json) · [机器验证](research/evidence/e71a-e71b/patch-verification.json) · [浏览器渲染](research/evidence/e71a-e71b/browser.json)
 
 ### 2026-11-26 15:49:08 — 新增 U+E71A〈⿳⺊日上〉小字（三叠结构之一）
@@ -63,7 +63,7 @@
 - 按规范 v2 做了两个检查点的同形字搜索：A（planef，两张截图＋三个供体，各前 5，截图 A 与供体 𡥣 加深到前 20）、B（两个粗组合为查询，三字体各前 20、planef 前 40），265 行候选、211 个码位逐个放大复核，未发现同形字；planef 里有三个供体的同形字（U+F8DE5、U+FCA6B、U+F99BE），都是别的字。IRG WS2024 五个 IDS 查询均 Record Not Found。
 - 仅 guji-plane0：0c0f7009…→3dcd649d…，17,259,568→17,259,848 B，cmap 30,723→30,724、glyphOrder 30,819→30,820；原有字形／度量保留。目标字形 `uniE71A`，4 轮廓 87 点，bbox `[60, -113, 966, 848]`，hmtx `[1024, 60]`、vmtx `[1024, 22]`。
 - 干跑与正式哈希一致；对截图 3.348（闸 4.5，只作回归绊线：上中部单画 8.199、下部单画 10.267 被闸拦下）。验证器：部件并集探针 IoU 1.0（成图墨迹 5,766 px＝3,808＋1,958，无缺失像素）。应用内只读复核：@733「作」正下方字格一处命中，画布探针 3,314 px²（对字体文件 0.162）。0733.gj 两处占位换成 U+E71A（留在校对批次）。
-- 缓存戳 `…e719-2-e71a-1-e71b-1`。字体提交：`0eff15258dc25ff33b8ede3f7876362363b1ab6e`；文档回填提交：__DOCS_COMMIT__。回滚点为按 `0c0f7009…` 命名的备份。
+- 缓存戳 `…e719-2-e71a-1-e71b-1`。字体提交：`0eff15258dc25ff33b8ede3f7876362363b1ab6e`；文档回填提交：`11f4d51331be7fe718d2913e544d71d8eec637cf`。回滚点为按 `0c0f7009…` 命名的备份。
 - **[完整报告](research/2026-11-26-U+E71A·U+E71B⿳⺊日上·⿳⺊日𠀁补录报告.md)** · [补前审计](research/evidence/e71a-e71b/audit.json) · [同形字搜索 A](research/evidence/e71a-e71b/shape-sweep-A.json)／[B](research/evidence/e71a-e71b/shape-sweep-B.json) · [机器验证](research/evidence/e71a-e71b/patch-verification.json) · [浏览器渲染](research/evidence/e71a-e71b/browser.json)
 
 
