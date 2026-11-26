@@ -50,7 +50,7 @@
 - 仅 guji-large：46,627,156→46,628,220 B，cmap 49,412→49,413、glyphOrder 49,415→49,416；SHA `11e88527…`→`0bd322b8…`；既有 49,415 个字形／度量保留，U+2BD6E、U+2E85、U+2023F、U+23C9D、U+201DD 保留，其他字体与系统字体哈希不变。
 - chamfer 0.019（闸 0.15；同法参照 锚字 𠩭 0.034）。对补前备份重放后除 `head` 的保存时间戳与校验和外各表逐字节一致。
 - 缓存戳先行更新；@750 矩阵里 𠪥、𨘡、𠪰 一列的大字格与编辑器一行渲染为康熙刻形（页面内 canvas 探针与字体字形参考渲染 chamfer 0.026，对 plane2 字形 0.431；全程只读）。工程回归在 APFS 克隆沙箱里直跑：vitest 2412 项中 2411 项通过，唯一失败是「样例 17 页全文」的负载超时（单独重跑三次全过），`tsc -b` 与构建通过、dist 哈希一致。0750.gj 不改（已随用户页面批次入库，正文已是 #𠪥𨘡𠪰）。
-- 缓存戳 `001020-2bd6e-2e85-2023f-23c9d-201dd-20aa5`。字体提交：**待提交**；文档回填提交：**待提交**。回滚点为补前 blob `e2fd03a6bb12983b2b1712c86efdf213e704f3ad` 及按 `11e88527…` 命名的备份。
+- 缓存戳 `001020-2bd6e-2e85-2023f-23c9d-201dd-20aa5`。字体提交：`be2e7c933de330ae45deebdd2de77a5e7a596724`；文档回填提交为回填提交自身（不自引）。回滚点为补前 blob `e2fd03a6bb12983b2b1712c86efdf213e704f3ad` 及按 `11e88527…` 命名的备份。
 - **[完整报告](research/2026-11-26-U+20AA5𠪥补录报告.md)** · [补前审计](research/evidence/u20aa5/audit.json) · [同形字搜索 A](research/evidence/u20aa5/shape-sweep-A.json)／[B](research/evidence/u20aa5/shape-sweep-B.json) · [机器验证](research/evidence/u20aa5/patch-verification.json) · [浏览器渲染](research/evidence/u20aa5/browser.json)
 
 ### 2026-11-26 11:03:27 — 新增 U+E718〈革鼻〉小字

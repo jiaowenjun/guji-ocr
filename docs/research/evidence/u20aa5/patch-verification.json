@@ -380,5 +380,12 @@
     },
     "read_only": "验收前后「重置」按钮均禁用，编辑器缓冲未改动",
     "screenshot": "figures/u20aa5/browser-verify.png"
+  },
+  "git_commits": {
+    "font_change": "be2e7c933de330ae45deebdd2de77a5e7a596724",
+    "docs_followup": "回填提交自身，按惯例不自引",
+    "pre_insert_font_blob": "e2fd03a6bb12983b2b1712c86efdf213e704f3ad",
+    "commit_method": "临时索引拼出「HEAD c6e4b9f＋仅本次改动」的树（59 个文件）；index.css 与应用 README 混有并行会话的在途块，按「HEAD＋仅本次改动」的专用 blob 入库，对方的块留在工作区；五份共享文档在提交当时逐块核对只有本次的改动；commit-tree 后以带旧值的 update-ref 落地，父提交与树哈希均经断言",
+    "tested_tree_note": "vitest／tsc／构建跑在工作区快照的 APFS 克隆里（含并行会话的在途改动），不是这棵候选树的精确副本；候选树相对 HEAD 的差别只有字体二进制、index.css 的两行、一份独立的 Python 脚本与文档证据"
   }
 }
