@@ -128,19 +128,24 @@ describe("数据集预览使用当前文档快照", () => {
     expect(revealPosition).not.toHaveBeenCalled();
   });
 
-  it("原图字格紧邻字格开关，两个开关独立控制", async () => {
-    // 新默认「只显示空格」压住两开关；先退出该模式到两开关全关基线。
-    await act(async () => [...document.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent === "仅显示空格")!.click());
-    const button = [...document.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent === "原图字格关")!;
-    const matrixButton = button.previousElementSibling as HTMLButtonElement;
-    expect(matrixButton.textContent).toBe("字格关");
-    expect(button.getAttribute("aria-pressed")).toBe("false");
-    await act(async () => button.click());
-    expect(button.textContent).toBe("原图字格开");
-    expect(container.textContent).toContain("正在定位原图字格");
+  it("字格只有一个开关：渲染图与原图的格线同开同关", async () => {
+    const button = () => [...document.querySelectorAll<HTMLButtonElement>("button")].find(b => /^字格[开关]$/.test(b.textContent ?? ""))!;
+    // 「原图字格」「仅显示空格」已并入：工具栏里与字格、空格有关的只剩这一个按钮
+    expect([...document.querySelectorAll("button")].filter(b => /字格|空格/.test(b.textContent ?? ""))).toHaveLength(1);
+    expect(button().getAttribute("aria-pressed")).toBe("false");
+    expect(button().disabled).toBe(false);
     expect(container.querySelector(".m-lines")?.getAttribute("data-cells")).toBe("off");
-    await act(async () => matrixButton.click());
+    // 字格关时原图侧照常识别空格
+    expect(container.textContent).toContain("正在识别原图空格");
+    await act(async () => button().click());
+    expect(button().textContent).toBe("字格开");
+    expect(button().getAttribute("aria-pressed")).toBe("true");
     expect(container.querySelector(".m-lines")?.getAttribute("data-cells")).toBe("on");
+    expect(container.textContent).toContain("正在定位原图字格");
+    await act(async () => button().click());
+    expect(button().textContent).toBe("字格关");
+    expect(button().getAttribute("aria-pressed")).toBe("false");
+    expect(container.querySelector(".m-lines")?.getAttribute("data-cells")).toBe("off");
   });
 
   it("vim 模式开关在编辑器工具栏：切换即作用于编辑器，三栏重新挂载后保持", async () => {
@@ -172,7 +177,7 @@ describe("数据集预览使用当前文档快照", () => {
     localStorage.setItem("guji-vim", "off");
   });
 
-  it("渲染空格对照独立显示、与原图共用请求，同占格编辑即时更新且切页清除旧结果", async () => {
+  it("空格高亮常开、不随字格开关起落，与原图共用请求；同占格编辑即时更新且切页清除旧结果", async () => {
     const originalFetch = fetch;
     const pending: { signal: AbortSignal; resolve: (response: unknown) => void }[] = [];
     vi.stubGlobal("fetch", vi.fn((url: string, init?: RequestInit) => url === "/dataset/scan-grid"
@@ -182,10 +187,8 @@ describe("数据集预览使用当前文档快照", () => {
     await act(async () => editor.onChange(source));
     const button = (label: string) => [...document.querySelectorAll<HTMLButtonElement>("button")].find(b => b.textContent === label)!;
     expect([...document.querySelectorAll("button")].some(b => b.textContent?.startsWith("界栏"))).toBe(false);
-    // 新默认即「只显示空格」：两格线开关被压住，直接在该模式下验证空格对照。
-    expect(button("仅显示空格").getAttribute("aria-pressed")).toBe("true");
-    expect(button("字格关").disabled).toBe(true);
-    expect(button("原图字格关").disabled).toBe(true);
+    // 默认字格关：空格对照照常进行，没有开关
+    expect(button("字格关").disabled).toBe(false);
     expect(container.textContent).toContain("正在识别原图空格");
     expect(container.querySelector("[data-render-blank]")).toBeNull();
     await act(async () => { await vi.advanceTimersByTimeAsync(250); });
@@ -205,31 +208,22 @@ describe("数据集预览使用当前文档快照", () => {
     expect(container.querySelector(".m-lines")?.getAttribute("data-cells")).toBe("off");
     expect(container.querySelector(".m-lines")?.getAttribute("data-rules")).toBe("off");
     expect(editor.value).toBe(source);
-    await act(async () => button("仅显示空格").click());
-    expect(button("字格关").disabled).toBe(false);
-    expect(button("原图字格关").disabled).toBe(false);
-    expect(container.querySelector("[data-render-blank], [data-scan-blank]")).toBeNull();
+    // 一个开关同时打开两栏格线；空格高亮与对照不变
     await act(async () => button("字格关").click());
-    expect(match("15:22")).toBe("yes");
-    // 原图两档全关时网格仍常驻（光标字格描边的锚点），只剩空 band，无格线与空格
-    expect(container.querySelectorAll("[data-scan-band]")).toHaveLength(8);
-    expect(container.querySelector(".scan-cell-rule, [data-scan-blank]")).toBeNull();
-    await act(async () => button("原图字格关").click());
-    await act(async () => { await vi.advanceTimersByTimeAsync(250); });
-    expect(pending).toHaveLength(1);
+    expect(button("字格开").getAttribute("aria-pressed")).toBe("true");
+    expect(container.querySelectorAll(".scan-cell-rule")).toHaveLength(8 * 28);
+    expect(container.querySelector(".m-lines")?.getAttribute("data-cells")).toBe("on");
     expect(container.querySelectorAll("[data-scan-blank]")).toHaveLength(1);
-    // 已打开的格线临时隐藏，退出后恢复；高亮和识别请求不中断。
-    await act(async () => button("仅显示空格").click());
+    expect(match("15:22")).toBe("yes");
+    expect(match("14:23")).toBe("no");
+    // 再点同时收起；高亮和识别请求不中断
+    await act(async () => button("字格开").click());
     expect(container.querySelector(".scan-cell-rule")).toBeNull();
     expect(container.querySelector(".m-lines")?.getAttribute("data-cells")).toBe("off");
     expect(match("15:22")).toBe("yes");
     expect(container.querySelectorAll("[data-scan-blank]")).toHaveLength(1);
-    await act(async () => button("仅显示空格").click());
-    expect(button("字格开").getAttribute("aria-pressed")).toBe("true");
-    expect(button("原图字格开").getAttribute("aria-pressed")).toBe("true");
-    expect(container.querySelectorAll(".scan-cell-rule")).toHaveLength(8 * 28);
-    expect(container.querySelector(".m-lines")?.getAttribute("data-cells")).toBe("on");
-    await act(async () => button("原图字格开").click());
+    await act(async () => { await vi.advanceTimersByTimeAsync(250); });
+    expect(pending).toHaveLength(1);
     await act(async () => editor.onChange(`@1\n${"甲".repeat(23)}*\n${"乙".repeat(22)}*乙`));
     expect(match("15:22")).toBe("no"); // 原图为空，但此处已改为文字。
     expect(match("14:23")).toBeUndefined();
@@ -247,14 +241,15 @@ describe("数据集预览使用当前文档快照", () => {
     await act(async () => button("重试").click());
     await act(async () => { await vi.advanceTimersByTimeAsync(250); });
     expect(pending).toHaveLength(3);
-    await act(async () => button("字格开").click());
-    // 识别与显示开关解耦：显示全关也不中止在途识别（光标描边锚点需要网格常驻）
+    // 识别与字格开关解耦：开关格线不中止在途识别（光标描边锚点需要网格常驻）
+    await act(async () => button("字格关").click());
     expect(pending[2].signal.aborted).toBe(false);
     await respond(2);
-    expect(container.querySelector("[data-render-blank]")).toBeNull();
-    // 识别成功后原图侧常驻空 band 锚点（供光标描边定位），格线/空格/状态条仍全无
+    // 识别成功后：原图侧常驻 8 个 band 锚点、格线照开关画出、空格照常标出，状态条收起
     expect(container.querySelectorAll("[data-scan-band]")).toHaveLength(8);
-    expect(container.querySelector(".scan-cell-rule, [data-scan-blank], [role='status']")).toBeNull();
+    expect(container.querySelectorAll(".scan-cell-rule")).toHaveLength(8 * 28);
+    expect(container.querySelectorAll("[data-scan-blank]")).toHaveLength(1);
+    expect(container.querySelector("[role='status']")).toBeNull();
   });
 
   it("插字和插入大列后，布局、高亮与点击定位同时更新", async () => {

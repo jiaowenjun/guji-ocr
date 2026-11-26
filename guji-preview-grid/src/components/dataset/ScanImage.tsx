@@ -1,6 +1,6 @@
 // 原图台：扫描图及其上的识别叠加层。双击原图字格与双击渲染图字格同一落点——
 // 落点换算成页面小格，取该格的字交给编辑器定位（链路与渲染侧共用，见 DatasetWorkspace）。
-// 不随「字格／原图字格／仅显示空格」开关变化：定位靠的是识别结果，不是画出来的格线。
+// 不随「字格」开关变化：定位靠的是识别结果，不是画出来的格线。
 import { useRef, type ReactNode } from "react";
 import type { L3Page } from "@/ir/layout3";
 import type { CharHighlight } from "@/ir/types";

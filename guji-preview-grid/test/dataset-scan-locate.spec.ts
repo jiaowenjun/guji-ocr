@@ -120,7 +120,7 @@ describe("双击原图字格定位（数据集校对区）", () => {
   it("定位到该格的字符之后，与双击渲染图同一落点并点亮两侧字格；原图格线没画出来时照常", async () => {
     await openPage(reference);
     expect(scanHints()).toEqual([]);
-    // 默认「仅显示空格」：原图侧没有格线
+    // 默认字格关：原图侧没有格线
     expect(container.querySelector(".scan-cell-rule")).toBeNull();
     const { image, point, cell } = showStage();
 
@@ -155,14 +155,20 @@ describe("双击原图字格定位（数据集校对区）", () => {
     expect(editor.value).toBe(reference); // 只定位，不改文本
   });
 
-  it("原图两档显示全关时仍可定位：靠的是识别结果，不是画出来的格线", async () => {
+  it("字格开关不改变落点：定位靠的是识别结果，不是画出来的格线", async () => {
     await openPage(reference);
-    await act(async () => button("仅显示空格").click());
-    expect(container.querySelector(".scan-cell-rule, [data-scan-blank], [data-render-blank]")).toBeNull();
-    expect(container.querySelectorAll("[data-scan-band]")).toHaveLength(8);
+    await act(async () => button("字格关").click());
+    // 一个开关：两栏格线同时画出
+    expect(container.querySelectorAll(".scan-cell-rule")).toHaveLength(8 * 28);
+    expect(container.querySelector(".m-lines")?.getAttribute("data-cells")).toBe("on");
     const { image, cell } = showStage();
     await doubleClick(image, cell(0, 1, 3));
     expect(revealPosition.mock.calls).toEqual([[reference.indexOf("乙") + 2]]);
+    await act(async () => button("字格开").click());
+    expect(container.querySelector(".scan-cell-rule")).toBeNull();
+    expect(container.querySelector(".m-lines")?.getAttribute("data-cells")).toBe("off");
+    await doubleClick(image, cell(0, 1, 3));
+    expect(revealPosition.mock.calls).toEqual([[reference.indexOf("乙") + 2], [reference.indexOf("乙") + 2]]);
   });
 
   it("双击落在缺 * 提示上只是补上，不定位", async () => {

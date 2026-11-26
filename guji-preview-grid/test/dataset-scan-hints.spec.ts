@@ -114,17 +114,20 @@ describe("原图空格 → 缺 * 提示（数据集校对区）", () => {
     expect(editor.value).toBe(edited); // 组件不替用户改文本，只把命令交给编辑器
   });
 
-  it("原图空格显示全关时原图侧不标，渲染图侧与编辑器侧的标记照旧", async () => {
+  it("字格开关不影响三处提示：格线开或关，原图侧、渲染图侧与编辑器侧的标记照旧", async () => {
     const reference = "@1\n\n#甲\n乙乙乙*又乙乙乙\n";
     await openPage(reference);
     await act(async () => editor.onChange(reference.replace("*", "")));
     expect(scanHints()).toHaveLength(1);
-    await act(async () => button("仅显示空格").click());
-    expect(scanHints()).toEqual([]);
+    await act(async () => button("字格关").click());
+    expect(container.querySelector(".scan-cell-rule")).not.toBeNull();
+    expect(scanHints()).toHaveLength(1);
     expect(editor.hints).toHaveLength(1);
     expect(matrixHints()).toHaveLength(1);
-    await act(async () => button("仅显示空格").click());
+    await act(async () => button("字格开").click());
+    expect(container.querySelector(".scan-cell-rule")).toBeNull();
     expect(scanHints()).toHaveLength(1);
+    expect(matrixHints()).toHaveLength(1);
   });
 
   it("落点不确定的提示：三处都是浅色并写明不能确定，左键在区间开头补上", async () => {

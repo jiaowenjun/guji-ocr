@@ -89,7 +89,7 @@ function ColumnHeader({ children }: { children: ReactNode }) {
 }
 
 export function DatasetWorkspace({
-  entry, config, text, originalLoaded, dirty, saveStatus, cells, scanCells, blanksOnly,
+  entry, config, text, originalLoaded, dirty, saveStatus, cells,
   editorTheme, onChange, onDocChange, onReset, onFormat,
 }: {
   entry?: PageEntry;
@@ -100,9 +100,8 @@ export function DatasetWorkspace({
   dirty: boolean;
   /** 自动保存的状态：写盘在途时不动缓冲 */
   saveStatus: SaveStatus;
+  /** 字格开关：渲染图与原图的格线同开同关。空格高亮常开，不设开关 */
   cells: boolean;
-  scanCells: boolean;
-  blanksOnly: boolean;
   editorTheme: "light" | "dark";
   onChange: (text: string) => void;
   /** 编辑器里每步改动的逐处细节（随自动保存记入草稿变动历史） */
@@ -120,15 +119,14 @@ export function DatasetWorkspace({
     return config ? applyBookLayout(parsed, config.layout) : parsed;
   }, [text, config]);
   const laidPages = useMemo(() => config ? layout3(irDoc) : [], [irDoc, config]);
-  // 空格高亮与格线独立；网格识别常开——光标字格描边需要大列锚点，
-  // 与格线/空格显示开关解耦，识别结果按页缓存。
-  const showRenderBlanks = cells || blanksOnly;
+  // 空格高亮常开、与格线无关；网格识别常开——光标字格描边需要大列锚点，
+  // 与字格开关解耦，识别结果按页缓存。
   const scanGrid = useScanGrid(entry, laidPages[0], true);
   const blankCells = useMemo(() => {
     const current = laidPages[0];
-    return showRenderBlanks && scanGrid.grid && current?.no === page
+    return scanGrid.grid && current?.no === page
       ? new Map([[current, compareBlankCells(current, scanGrid.grid)]]) : undefined;
-  }, [showRenderBlanks, scanGrid.grid, laidPages, page]);
+  }, [scanGrid.grid, laidPages, page]);
   const frame = laidPages[0] ? getPageFrame(laidPages[0]) : null;
   const cols = frame?.cols ?? 0;
   // 原图空格 → 转写缺 * 的位置（阅读序对齐，不随光标变化）；点提示只改编辑缓冲，保存交给自动保存
@@ -299,13 +297,8 @@ export function DatasetWorkspace({
                 page={laidPages[0]?.no === page ? laidPages[0] : undefined}
                 onCharDoubleClick={onCharDoubleClick}
               >
-                <ScanGridOverlay
-                  state={scanGrid}
-                  cells={scanCells && !blanksOnly}
-                  blanks={scanCells || blanksOnly}
-                  active={scanActive}
-                />
-                {scanGrid.grid && (scanCells || blanksOnly) ? (
+                <ScanGridOverlay state={scanGrid} cells={cells} active={scanActive} />
+                {scanGrid.grid ? (
                   <ScanHintLayer grid={scanGrid.grid} hints={starHints} onHint={onScanHint} onDismiss={dismissScanHint} />
                 ) : null}
                 {scanGrid.grid?.rings?.length ? (
@@ -326,7 +319,7 @@ export function DatasetWorkspace({
           </ColumnHeader>
           <ScrollArea className="min-h-0 flex-1" ref={scrollVPRef}>
             <div className="relative flex justify-center p-2">
-              {entry && showRenderBlanks && !scanGrid.grid ? <ScanGridStatus state={scanGrid} label="空格对照" /> : null}
+              {entry && !scanGrid.grid ? <ScanGridStatus state={scanGrid} label="空格对照" /> : null}
               {laidPages.length > 0 ? (
                 <StarHintedMatrix
                   pages={laidPages}
@@ -335,7 +328,7 @@ export function DatasetWorkspace({
                   onStarDismiss={dismissScanHint}
                   overlays={irDoc.overlays}
                   rules={false}
-                  cells={cells && !blanksOnly}
+                  cells={cells}
                   blankCells={blankCells}
                   highlight={highlight}
                   onBandClick={onBandClick}

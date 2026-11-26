@@ -51,7 +51,7 @@ describe("页首续文提示条", () => {
   let container: HTMLDivElement;
   const props = (text: string | undefined) => ({
     entry: entryOf(468), config: KANGXI_DATASET, text, originalLoaded: true, dirty: false, saveStatus: { state: "saved" },
-    cells: false, scanCells: false, blanksOnly: true, editorTheme: "light",
+    cells: false, editorTheme: "light",
     onChange, onDocChange, onReset: vi.fn(), onFormat: vi.fn(),
   });
   /** 宿主把缓冲送回编辑器（应用里是自动保存记下改动后回灌） */

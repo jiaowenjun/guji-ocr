@@ -281,13 +281,15 @@ describe("原图圈注（数据集校对区）", () => {
     expect(rings()[0].title).toContain("字头的余画还没查到，先不给数字");
   });
 
-  it("原图空格显示全关时圈注照旧显示", async () => {
+  it("字格开关不影响圈注提示：格线开或关，圈照旧显示", async () => {
     const reference = "@1\n\n#(增)甲\n乙乙乙乙\n";
     await openPage(uncircled(reference), reference);
     expect(rings()).toHaveLength(1);
-    await act(async () => button("仅显示空格").click());
+    await act(async () => button("字格关").click());
+    expect(container.querySelector(".scan-cell-rule")).not.toBeNull();
     expect(rings()).toHaveLength(1);
-    await act(async () => button("仅显示空格").click());
+    await act(async () => button("字格开").click());
+    expect(rings()).toHaveLength(1);
   });
 
   it("右键删除提示：圈消失、不动文本，继续编辑不再出现；换页不影响别的页，回来后恢复显示", async () => {

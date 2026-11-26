@@ -164,9 +164,7 @@ export function DatasetView({
     },
     onDiscard: (at) => setEdits(({ [at]: _drop, ...rest }) => rest),
   }));
-  const [cells, setCells] = useState(false); // 整页字格（默认关，让位「只显示空格」）
-  const [scanCells, setScanCells] = useState(false); // 原图投影字格独立开关（默认关，同上）
-  const [blanksOnly, setBlanksOnly] = useState(true); // 默认只显示空格，两栏格线隐藏
+  const [cells, setCells] = useState(false); // 字格开关：渲染图与原图的格线同开同关（默认关）；空格高亮常开
   const [ocrView, setOcrView] = useState<string | null>(null); // OCR 结果弹窗内容
   const [addBusy, setAddBusy] = useState(false); // 添加新页进行中
   const [jumpTo, setJumpTo] = useState<number | null>(null); // 添加成功后跳转
@@ -518,18 +516,9 @@ export function DatasetView({
 
         <Separator orientation="vertical" className="h-5" />
 
-        <Button size="sm" variant="outline" aria-pressed={cells && !blanksOnly} disabled={blanksOnly} onClick={() => setCells((v) => !v)}
-          title="显示字格并对照空格：两侧都为空时淡蓝，只有一侧为空时淡红">
-          字格{cells && !blanksOnly ? "开" : "关"}
-        </Button>
-
-        <Button size="sm" variant="outline" aria-pressed={scanCells && !blanksOnly} disabled={blanksOnly} onClick={() => setScanCells((v) => !v)}>
-          原图字格{scanCells && !blanksOnly ? "开" : "关"}
-        </Button>
-
-        <Button size="sm" variant={blanksOnly ? "secondary" : "outline"} aria-pressed={blanksOnly}
-          onClick={() => setBlanksOnly((v) => !v)} title="两栏只高亮空格，隐藏字格线；再次点击恢复字格设置">
-          仅显示空格
+        <Button size="sm" variant="outline" aria-pressed={cells} onClick={() => setCells((v) => !v)}
+          title="显示整页字格：渲染图与原图同开同关。空格高亮始终显示，不受此开关影响">
+          字格{cells ? "开" : "关"}
         </Button>
 
         {/* 字头段并入工具栏（原为工具栏下方独立窄条）：多页字头时随 flex-wrap 换行 */}
@@ -554,8 +543,6 @@ export function DatasetView({
         originalLoaded={original !== undefined}
         dirty={dirty}
         cells={cells}
-        scanCells={scanCells}
-        blanksOnly={blanksOnly}
         editorTheme={editorTheme}
         onChange={onChange}
         onDocChange={onDocChange}

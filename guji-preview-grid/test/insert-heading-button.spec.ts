@@ -38,7 +38,7 @@ describe("工具栏「插入标题行」", () => {
   let opened: number;
   const props = (text: string | undefined) => ({
     entry: entryOf(opened), config: KANGXI_DATASET, text, originalLoaded: true, dirty: false, saveStatus: { state: "saved" },
-    cells: false, scanCells: false, blanksOnly: true, editorTheme: "light",
+    cells: false, editorTheme: "light",
     onChange, onDocChange, onReset: vi.fn(), onFormat: vi.fn(),
   });
   /** 宿主把缓冲送回编辑器（应用里是自动保存记下改动后回灌）：下一次点击按新文本判定 */

@@ -1,4 +1,5 @@
-// 原图侧缺 * 提示：盖在对应空格上的可点击小格。只在原图空格显示时渲染，且不改动 ScanGridLines 的空格元素。
+// 原图侧缺 * 提示：盖在对应空格上的可点击小格。空格高亮常开：识别出网格即渲染，不随字格开关变化，
+// 也不改动 ScanGridLines 的空格元素。
 import { hintTitle, type MissingStarHint } from "./missing-stars";
 import type { ScanGrid } from "./scan-grid";
 
