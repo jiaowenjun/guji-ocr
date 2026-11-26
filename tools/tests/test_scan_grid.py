@@ -17,6 +17,78 @@ from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, prot
 
 
 class ScanGridTests(unittest.TestCase):
+    def test_p725_text_column_cannot_rescue_the_fishtail_frame(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0725.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        detected = detect_grid(dark)
+        # The body frame at 91..1059 was detected, but pairing the spine's
+        # x=1122 with a dense text column at x=165 bypassed spine exclusion.
+        self.assertAlmostEqual(detected['block'][0], 91, delta=3)
+        self.assertAlmostEqual(detected['block'][2], 1059, delta=3)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 725, 'image': fixture.name}]}))
+            result = scan_grid({'page': 725}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][0][0], 934, delta=4)
+        self.assertAlmostEqual(result['bands'][0][2], 1052, delta=4)
+        self.assertAlmostEqual(result['bands'][-1][0], 111, delta=4)
+        for left, _, right, _ in result['bands']:
+            self.assertTrue(110 < right - left < 130)
+
+    def test_p715_valley_free_body_keeps_the_measured_left_frame(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0715.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        detected = detect_grid(dark)
+        # No column valleys survive in the sparse body. Dropping that frame
+        # let the spine win and compressed the grid to x=310..1110, pitch=50.
+        self.assertAlmostEqual(detected['block'][0], 98, delta=3)
+        self.assertAlmostEqual(detected['block'][2], 1066, delta=3)
+        self.assertAlmostEqual(detected['pitch'], 59.7, delta=1)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 715, 'image': fixture.name}]}))
+            result = scan_grid({'page': 715}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][-1][0], 104, delta=4)
+        self.assertAlmostEqual(result['bands'][0][2], 1059, delta=4)
+        # Both printed text columns belong to the first band (roughly 940..1060).
+        self.assertAlmostEqual(result['bands'][0][0], 940, delta=4)
+        for left, _, right, _ in result['bands']:
+            self.assertAlmostEqual(right - left, 119.4, delta=1)
+
+    def test_valley_free_fallback_requires_sparse_measured_unclipped_frame(self):
+        box = (80, 120, 1040, 1560)
+        dark = np.zeros((1680, 1130))
+        dark[120:1561, 80] = dark[120:1561, 1040] = 1
+        fitted = segmentation._fit_for_block(dark, box, segmentation.PITCH_RANGE, frame_bounds=True)
+        self.assertIsNotNone(fitted)
+        self.assertEqual(fitted['n_ev'], 0)
+        self.assertEqual(len(fitted['lines']), 17)
+        self.assertIsNone(segmentation._fit_for_block(dark, box, segmentation.PITCH_RANGE))
+        for variant in ('missing-left', 'missing-right', 'clipped-left', 'clipped-right', 'narrow', 'dense'):
+            with self.subTest(variant=variant):
+                sample, bounds = dark.copy(), box
+                if variant == 'missing-left':
+                    sample[:, 80] = 0
+                elif variant == 'missing-right':
+                    sample[:, 1040] = 0
+                elif variant == 'clipped-left':
+                    sample, bounds = sample[:, 80:], (0, 120, 960, 1560)
+                elif variant == 'clipped-right':
+                    sample = sample[:, :1044]
+                elif variant == 'narrow':
+                    sample[:, 740] = 1
+                    bounds = (80, 120, 740, 1560)
+                else:
+                    sample[:] = 1
+                self.assertIsNone(segmentation._fit_for_block(
+                    sample, bounds, segmentation.PITCH_RANGE, frame_bounds=True))
+
     def test_p673_empty_left_band_does_not_compress_dense_body(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0673.jpg'
         with Image.open(fixture) as image:
@@ -468,6 +540,22 @@ class ScanGridTests(unittest.TestCase):
                     for left, right, start, pitch, support in candidates]
             box, _ = select_body_grid(fits)
             self.assertEqual((box[0], box[2]), expected)
+
+    def test_rejected_spine_cannot_be_paired_with_an_inward_left_edge(self):
+        # The paired text column has more valley evidence than the full body.
+        # Outward left-edge alternatives still need independent consideration.
+        for alternate_left, expected in ((165, (91, 1059)), (4, (4, 1122))):
+            candidates = [(91, 1059, 111, 58.8, 11),
+                          (91, 1122, 171, 59, 14),
+                          (alternate_left, 1122, 173.2, 58.8, 13)]
+            fits = [((left, 137, right, 1650), {
+                'bx0': left + 6, 'lines': [start - left - 6],
+                'pitch': pitch, 'n_ev': support,
+            }) for left, right, start, pitch, support in candidates]
+            for ordered in (fits, list(reversed(fits))):
+                with self.subTest(alternate_left=alternate_left):
+                    box, _ = select_body_grid(ordered)
+                    self.assertEqual((box[0], box[2]), expected)
 
     def test_empty_bands_keep_detected_frame_and_full_height(self):
         with tempfile.TemporaryDirectory() as temp:

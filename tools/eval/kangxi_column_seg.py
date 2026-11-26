@@ -251,21 +251,32 @@ def _fit_for_block(dark, bbox, pitch_range, *, frame_bounds=False):
     vx = [refine_valley(blk.mean(axis=0), i) for i in find_valleys(prof, med)]
     on = np.where(prof > max(0.05, med * 0.35))[0]
     ink_lo, ink_hi = (int(on[0]), int(on[-1])) if len(on) > 10 else (0, blk.shape[1] - 1)
+    interior = blk[len(blk) // 10:len(blk) * 9 // 10]
+    ink_coverage = float(np.mean(moving_avg(interior.mean(axis=0), SMOOTH_K) > .05))
+    frame_pitch = (blk.shape[1] - 1) / N_SLOTS
+    bounded_frame = (frame_bounds and x0 > SMOOTH_K and x1 < dark.shape[1] - SMOOTH_K
+                     and pitch_range[0] <= frame_pitch <= pitch_range[1])
     fit = fit_grid(vx, ink_lo, ink_hi, 0, blk.shape[1] - 1, pitch_range)
     if fit is None:
-        return None
+        # An almost empty page can have no valleys at all (@715). Its measured
+        # frame still defines all slots; do not discard it in favour of a spine
+        # frame with incidental valleys. OCR/clipped/dense boxes cannot use this.
+        if not bounded_frame or ink_coverage >= .5:
+            return None
+        # frame_candidates can also infer a missing left edge from the expected
+        # width. With no valleys, both vertical rules must be present in pixels.
+        band = dark[int(dark.shape[0] * .2):int(dark.shape[0] * .8)]
+        if any((band[:, x - 3:x + 4] > 0).any(axis=1).mean() <= .5 for x in (x0, x1)):
+            return None
+        lines = np.linspace(blk.shape[1] - 1, 0, N_SLOTS + 1)
+        fit = (lines, frame_pitch, float(blk.shape[1] - 1))
     # A mostly empty measured frame still contains all 16 slots (@578).
     # A blank left band must also retain its slots in an otherwise dense page
     # (@673); the first ink column cannot stand in for the measured left edge.
     # Ignore the horizontal rules when measuring sparsity, and do not apply
     # this prior to OCR boxes, clipped frames, or implausibly narrow frames.
     # Keep existing fits that already reach the measured left frame.
-    interior = blk[len(blk) // 10:len(blk) * 9 // 10]
-    ink_coverage = float(np.mean(moving_avg(interior.mean(axis=0), SMOOTH_K) > .05))
-    frame_pitch = (blk.shape[1] - 1) / N_SLOTS
-    if (frame_bounds and x0 > SMOOTH_K and x1 < dark.shape[1] - SMOOTH_K
-            and pitch_range[0] <= frame_pitch <= pitch_range[1]
-            and fit[0][-1] > frame_pitch * .5):
+    if bounded_frame and fit[0][-1] > frame_pitch * .5:
         omitted_left = interior[:, :int(fit[0][-1])]
         if ink_coverage < .5 or omitted_left.mean() < .005:
             fit = fit_grid(vx, 0, blk.shape[1] - 1, 0, blk.shape[1] - 1, pitch_range)

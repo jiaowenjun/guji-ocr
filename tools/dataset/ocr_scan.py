@@ -52,13 +52,14 @@ def select_body_grid(fits):
     Sparse pages (@383) can instead spread the added spine width across all
     slots. Their few valleys cannot arbitrate between frames: prefer a measured
     inner frame within one small column when both interiors are mostly empty.
-    A clipped image edge is not a measured left rule; different left edges
-    remain independent (cropped scans such as @312/@330/@402).
+    Once a right edge is identified as spine, moving its left edge inward to a
+    dense text column cannot rescue it (@725). Outward/cropped left edges remain
+    independent (cropped scans such as @312/@330/@402).
     """
     def grid_left(fit):
         return fit['bx0'] + fit['lines'][-1]
 
-    body_fits = []
+    body_fits, spine_boxes = [], []
     for box, fit in fits:
         includes_spine = any(
             inner[0] > segmentation.SMOOTH_K
@@ -71,8 +72,17 @@ def select_body_grid(fits):
                      and box[2] - inner[2] <= inner_fit['pitch'] * 1.5))
             for inner, inner_fit in fits
         )
-        if not includes_spine:
+        if includes_spine:
+            spine_boxes.append(box)
+        else:
             body_fits.append((box, fit))
+    # frame_candidates pairs each right rule with the left rule nearest the
+    # expected width. A text column can win that pairing while the real left
+    # frame exposes the same right rule as spine. Keep that exclusion even if
+    # the shifted pair has more valley evidence; it omits still more body text.
+    body_fits = [(box, fit) for box, fit in body_fits
+                 if not any(box[2] == spine[2] and box[0] >= spine[0]
+                            for spine in spine_boxes)]
     return max(body_fits, key=lambda pair: pair[1]['n_ev'])
 
 
@@ -240,6 +250,10 @@ def detect_grid(dark):
     tail = segmentation.fishtail_x(dark, width*.55)
     candidates = [b for b in raw_candidates if tail is None or b[2] < tail-12]
     fits = [(b, segmentation._fit_for_block(dark, b, segmentation.PITCH_RANGE)) for b in candidates]
+    # Keep sparse measured frames without valleys (@715) in the selection.
+    # Existing fits retain their ink-based bounds until spine exclusion below.
+    fits = [(b, f if f is not None else segmentation._fit_for_block(
+        dark, b, segmentation.PITCH_RANGE, frame_bounds=True)) for b, f in fits]
     fits = [(b, f) for b, f in fits if f]
     if fits:
         recovery_seeds = [select_body_grid(fits)]
