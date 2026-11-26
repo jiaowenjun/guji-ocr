@@ -731,6 +731,29 @@
       "result": "5 项通过"
     },
     "json": "audit.json、patch-verification.json、browser.json、dry-run.json、shape-sweep-A.json、shape-sweep-B.json、shape-sweep-B-planef40.json 经 python3 -m json.tool 通过",
-    "not_run": "tools/tests 全量未跑（本次不改任何既有 Python 工具，只新增 verify_u2c1cc.py）；并行会话的在途改动不在本次验证范围内"
+    "not_run": "tools/tests 全量未跑（本次不改任何既有 Python 工具，只新增 verify_u2c1cc.py）；并行会话的在途改动不在本次验证范围内",
+    "candidate_tree": {
+      "tree": "f408cb087ceb7fdfab1fc897d0e311f8cffcce2c",
+      "parent": "3c5016eea76f4190c49223d327ed45e7aa100811",
+      "how": "git archive 导出候选树（HEAD＋本次改动）的 guji-preview-grid 与 kangxi-gold，整份克隆 node_modules，直接用 node 跑；语料为 HEAD 的 439 页，不含并行会话的在途代码与草稿",
+      "tsc": "通过",
+      "oxlint": "0 错误（3 条既有提示）",
+      "vitest": {
+        "test_files": "42 passed | 1 failed (43)",
+        "tests": "2447 passed | 1 failed (2448)",
+        "duration": "32.52 s",
+        "failed": [
+          "format-document「样例 17 页全文」超时 5299 ms"
+        ],
+        "rerun_alone": "该文件单独重跑 461 项全过（8.20 s）"
+      },
+      "build": "通过；dist 字体哈希与生产一致（04a1e86e…），dist 缓存戳为新戳"
+    }
+  },
+  "git_commits": {
+    "font_change": "89f3a707375c4b8e8bbf8c613094eb9c64976d03",
+    "docs_followup": "本回填提交自身（按惯例不自引）",
+    "landed_tree": "f408cb087ceb7fdfab1fc897d0e311f8cffcce2c",
+    "method": "临时索引拼树→导出隔离验证→commit-tree＋带旧值 update-ref→对本批路径 reset；index.css 以「HEAD＋仅本次两行」的专用版本入库"
   }
 }
