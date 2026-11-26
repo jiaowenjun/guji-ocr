@@ -52,7 +52,7 @@ describe("页首续文提示条", () => {
   const props = (text: string | undefined) => ({
     entry: entryOf(468), config: KANGXI_DATASET, text, originalLoaded: true, dirty: false, saveStatus: { state: "saved" },
     cells: false, editorTheme: "light",
-    onChange, onDocChange, onReset: vi.fn(), onFormat: vi.fn(),
+    onChange, onDocChange, onReset: vi.fn(), onFormat: vi.fn(), onAdvance: vi.fn(), busy: false,
   });
   /** 宿主把缓冲送回编辑器（应用里是自动保存记下改动后回灌） */
   const show = (text: string) => act(async () => root!.render(createElement(DatasetWorkspace, props(text))));

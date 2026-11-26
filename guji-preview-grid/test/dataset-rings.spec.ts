@@ -588,6 +588,25 @@ describe("点格式化：先把未录的圈注预览都确认掉，再格式化"
     expect(toast.success).toHaveBeenLastCalledWith("@1 已是标准写法，无需格式化");
   });
 
+  it("点「格式化并初校」：同样先确认预览，确认、格式化两次写盘之后才改标签、加页", async () => {
+    await openPage(draft, standard);
+    vi.mocked(fetch).mockClear(); // 挂载、识别字格、查余画的请求不算
+    await act(async () => button("格式化并初校").click());
+    await saved();
+    expect(sent()).toEqual([[accepted, undefined, confirmed], [standard, "format", []]]);
+    /** 这之后发出的请求按先后（重读清单的不算） */
+    const order = vi.mocked(fetch).mock.calls
+      .map(([url, init]) => url === "/dataset/save" ? "save" : (JSON.parse(String(init?.body)) as { action?: string }).action)
+      .filter((what) => what === "save" || what === "status" || what === "add");
+    expect(order).toEqual(["save", "save", "status", "add"]);
+    expect(vi.mocked(toast.success).mock.calls.map(([message]) => message).slice(-3)).toEqual([
+      "@1 已格式化（先确认 3 处圈注；流式＋均式排版、括号归一、字头独占一行）并保存 0001.gj",
+      "@1 标签已改为「初校」",
+      "已添加 @2",
+    ]);
+    expect(insertText).not.toHaveBeenCalled();
+  });
+
   it("标签读不出的圈：补的是空的 #()，通知里说明有两处待填；格式化后原图上两个圈都留着等填，渲染图和编辑器里没有预览了", async () => {
     await openPage(draft, standard, { 0: null }); // 第 1 大列的两个圈都读不出：上圈留给读者，下圈按叠放次序推定为 增
     expect(matrixRings().map((mark) => mark.textContent)).toEqual(["?", "增", "十二"]);

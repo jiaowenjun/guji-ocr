@@ -167,7 +167,8 @@ export function DatasetView({
   }));
   const [cells, setCells] = useState(false); // 字格开关：渲染图与原图的格线同开同关（默认关）；空格高亮常开
   const [ocrView, setOcrView] = useState<string | null>(null); // OCR 结果弹窗内容
-  const [addBusy, setAddBusy] = useState(false); // 添加新页进行中
+  // 添加新页进行中；「格式化并初校」从格式化那一步起就置上（见 formatAndAdvance）：这期间加页、改标签、格式化的入口都停用
+  const [addBusy, setAddBusy] = useState(false);
   const [jumpTo, setJumpTo] = useState<number | null>(null); // 添加成功后跳转
   const toolbarSlot = useToolbarSlot(); // 工具栏注入壳层插槽（见 JSX 内 portal）
 
@@ -243,7 +244,11 @@ export function DatasetView({
     if (page !== undefined) autosave.discard(page);
   };
 
-  /** 添加新页：桥接 kangxi_page_tool.py（sqlite 优先，缺则增量爬取），完成后刷新清单并跳转 */
+  // 直接添加的下一页：清单最大页 +1，封顶 7738，无需二次确认（「添加新页」与「格式化并初校」共用）
+  const nextPage = Math.min(7738, (index?.[index.length - 1]?.page ?? 312) + 1);
+
+  /** 添加新页：桥接 kangxi_page_tool.py（sqlite 优先，缺则增量爬取），完成后刷新清单并跳转。
+   *  新页页首接着上一页末字头的余文，取的是盘上的上一页 .gj：上一页有没写盘的改动，先写盘再添加 */
   const addPage = async (n: number) => {
     if (!Number.isInteger(n) || n < 1 || n > 7738) {
       toast.error(`页码应为 1-7738 的整数（当前：${n}）`, { duration: Infinity });
@@ -274,15 +279,17 @@ export function DatasetView({
     }
   };
 
-  /** 改页标签（只写 manifest），成功后重新查询清单 */
-  const setStatusOf = async (to: NonNullable<PageEntry["status"]>) => {
-    if (page === undefined) return;
+  /** 改页标签（只写 manifest），成功后重新查询清单。成了才返回 true */
+  const setStatusOf = async (to: NonNullable<PageEntry["status"]>): Promise<boolean> => {
+    if (page === undefined) return false;
     try {
       await callPageTool({ action: "status", page, status: to });
       reload();
       toast.success(`@${page} 标签已改为「${STATUS_META[to].label}」`);
+      return true;
     } catch (e) {
       toast.error(e instanceof Error ? e.message : String(e), { duration: Infinity });
+      return false;
     }
   };
 
@@ -363,9 +370,10 @@ export function DatasetView({
    *  保留大小字边界与显式 $ 换列。
    *  格式化即保存（2026-11-15）：不等防抖立刻写盘，缓冲与磁盘同形；没写上时改动留在缓冲里等重试。
    *  页上还有预览（未录的圈注、缺的 *）时先把它们都补上（confirmed 由校对区算好：补上之后的文本与逐处改动）：这是
-   *  单独的一次写盘，逐处记入草稿变动历史；格式化在补上之后的文本上做，另一次写盘 */
-  const formatText = (confirmed?: ConfirmedPreviews) => {
-    if (page === undefined || text === undefined) return;
+   *  单独的一次写盘，逐处记入草稿变动历史；格式化在补上之后的文本上做，另一次写盘。
+   *  返回写盘是否成功（缓冲已全部写盘）：没写上时改动留在缓冲里等重试，通知见上 */
+  const formatText = (confirmed?: ConfirmedPreviews): Promise<boolean> => {
+    if (page === undefined || text === undefined) return Promise.resolve(false);
     // 立刻送出，在途的写盘由它接着送；随后格式化的那次排在它后面（autosave 同一页不并发写）
     if (confirmed) {
       const changes = previewConfirmChanges(confirmed);
@@ -377,7 +385,8 @@ export function DatasetView({
     const { text: formatted, spaces, circles, dots, brackets, codepoints } = formatDocument(confirmed?.stars.text ?? text, config?.layout);
     if (formatted === text) {
       toast.success(`@${page} 已是标准写法，无需格式化`);
-      return;
+      // 已是标准写法：缓冲里可能还留着没写盘的改动，照样送出
+      return autosave.flush(page);
     }
     autosave.edit(page, formatted, [], "format");
     const detail = [
@@ -392,9 +401,26 @@ export function DatasetView({
     ]
       .filter(Boolean)
       .join("；");
-    void autosave.flush(page).then((saved) => {
+    return autosave.flush(page).then((saved) => {
       if (saved) toast.success(`@${page} 已格式化（${detail}）并保存 ${stem(page)}.gj`);
+      return saved;
     });
+  };
+
+  /** 「格式化并初校」：收尾的三件事一步做完，前一件成了才做下一件——格式化并写盘 → 标签改为「初校」→ 添加新页。
+   *  新页页首接着本页末字头的余文，加页时读的是盘上的本页：写盘没成功就停下，不改标签、不加页。改标签没成功也不加页——
+   *  加完就翻到新页去了，这一步没做成没人看见。
+   *  从格式化起就置 addBusy：三步里加页、改标签、格式化的入口都不再响应，连点两下不会加出两页 */
+  const formatAndAdvance = async (confirmed?: ConfirmedPreviews) => {
+    if (addBusy) return;
+    setAddBusy(true);
+    try {
+      if (!(await formatText(confirmed))) return;
+      if (!(await setStatusOf("first"))) return;
+      await addPage(nextPage);
+    } finally {
+      setAddBusy(false);
+    }
   };
 
   /** 显示 OCR 结果：弹窗展示该页 OCR markdown */
@@ -492,8 +518,9 @@ export function DatasetView({
               </DropdownMenu>
 
               <DropdownMenu>
+                {/* 加页进行中不改标签：两者都是整份重写 manifest.json，同时改会丢掉一方 */}
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm" disabled={!entry}>
+                  <Button variant="outline" size="sm" disabled={!entry || addBusy}>
                     <span
                       className={`inline-block size-2 rounded-full ${STATUS_META[entry?.status ?? "first"].dot}`}
                     />
@@ -517,12 +544,8 @@ export function DatasetView({
                 size="sm"
                 variant="outline"
                 disabled={addBusy}
-                title={`直接添加下一页 @${index.length ? index[index.length - 1].page + 1 : 313}（封顶 7738）`}
-                onClick={() => {
-                  // 直接添加下一页（清单最大页 +1，封顶 7738），无需二次确认
-                  const maxPage = index.length ? index[index.length - 1].page : 312;
-                  void addPage(Math.min(7738, maxPage + 1));
-                }}
+                title={`直接添加下一页 @${nextPage}（封顶 7738）`}
+                onClick={() => { void addPage(nextPage); }}
               >
                 <Plus data-icon="inline-start" />
                 {addBusy ? "添加中…" : "添加新页"}
@@ -564,6 +587,8 @@ export function DatasetView({
         saveStatus={saveStatus}
         onReset={reset}
         onFormat={formatText}
+        onAdvance={formatAndAdvance}
+        busy={addBusy}
       />
           {ocrView !== null ? (
         <div

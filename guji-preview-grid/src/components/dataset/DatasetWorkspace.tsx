@@ -1,6 +1,6 @@
 // 单页校对区：光标与尺寸状态留在三栏内部，数据集工具栏只响应文本和业务操作。
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Heading, SquareTerminal, Wand2 } from "lucide-react";
+import { CheckCheck, Heading, SquareTerminal, Wand2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
@@ -92,7 +92,7 @@ function ColumnHeader({ children }: { children: ReactNode }) {
 
 export function DatasetWorkspace({
   entry, config, text, originalLoaded, dirty, saveStatus, cells,
-  editorTheme, onChange, onDocChange, onReset, onFormat,
+  editorTheme, onChange, onDocChange, onReset, onFormat, onAdvance, busy,
 }: {
   entry?: PageEntry;
   config: DatasetConfig | null;
@@ -111,6 +111,11 @@ export function DatasetWorkspace({
   onReset: () => void;
   /** 格式化。给了 confirmed 是这一页还有预览（未录的圈注、缺的 *）：先把它们都补上（见 format） */
   onFormat: (confirmed?: ConfirmedPreviews) => void;
+  /** 「格式化并初校」：与「格式化」同样先补预览，再由宿主依次写盘、改标签、加页，前一步成了才做下一步 */
+  onAdvance: (confirmed?: ConfirmedPreviews) => void;
+  /** 宿主里加页相关的一串步骤在跑（「格式化并初校」的三步，或单独的「添加新页」）。期间格式化的两个入口（按钮、
+   *  Ctrl-⌥-F）都停用：加页读的是盘上的本页，格式化会重写它 */
+  busy: boolean;
 }) {
   const page = entry?.page;
   // vim 模式开关只属于编辑器：状态留在三栏内部，不经 DatasetView 透传
@@ -244,9 +249,19 @@ export function DatasetWorkspace({
     const hints = findMissingStars(doc, current, grid, source);
     return dismissedCells.size ? hints.filter((hint) => !dismissedCells.has(cellKey(hint.scan))) : hints;
   };
-  const format = () => {
+  /** 页上的预览都补上（见上）；没有要补的返回 undefined */
+  const confirmPreviews = (): ConfirmedPreviews | undefined => {
     const confirmed = text === undefined ? undefined : acceptPreviews(text, visibleRings, ringHintsOf, starHintsOf);
-    onFormat(confirmed && (confirmed.rings.count || confirmed.stars.count) ? confirmed : undefined);
+    return confirmed && (confirmed.rings.count || confirmed.stars.count) ? confirmed : undefined;
+  };
+  const format = () => {
+    if (busy) return;
+    onFormat(confirmPreviews());
+  };
+  /** 「格式化并初校」：预览与「格式化」同样先补上，写盘、改标签、加页由宿主依次做 */
+  const advance = () => {
+    if (busy) return;
+    onAdvance(confirmPreviews());
   };
 
   // ---- 编辑器 ↔ 渲染列联动（渲染图排的那份文本的 src 偏移；定位回编辑器时换算成真实偏移） ----
@@ -445,12 +460,22 @@ export function DatasetWorkspace({
             <Button
               size="sm"
               variant="outline"
-              disabled={text === undefined || saveStatus.state === "saving"}
+              disabled={text === undefined || saveStatus.state === "saving" || busy}
               onClick={format}
               title="先自动补上未录圈注的预览和缺的 *，再规范化为校对标准写法并自动保存：<U+xxxx>编号→实际字符；空格→*（行首半角空格逐个占格，行内半角连续空格合并为一个）；按语 ◎→〇；#（X）→#(X)；括号内 z→增、数字→汉字；#(X 补右括号；同行重复 # 合并、行首逗号回贴前行大字；按流式＋均式自动折行分列，保留 $ 强制换列；快捷键 Ctrl-⌥-F"
             >
               <Wand2 data-icon="inline-start" />
               格式化
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={text === undefined || saveStatus.state === "saving" || busy}
+              onClick={advance}
+              title="收尾一步做完，前一步成了才做下一步：格式化并写盘 → 页标签改为「初校」→ 添加新页（清单最大页 +1）。新页页首要接着本页末字头的余文，加页时读的是盘上的本页，所以没写上就停下：不改标签、不加页"
+            >
+              <CheckCheck data-icon="inline-start" />
+              格式化并初校
             </Button>
             {headingInsertable(text) ? (
               <Button
