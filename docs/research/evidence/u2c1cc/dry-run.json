@@ -1,0 +1,27 @@
+{
+  "purpose": "checkpoint B query: first rough glyph, provisional anchor 厥 U+53A5 (shape only)",
+  "source_svg_sha256": "96a9351f3fabd0236b2bff79514a9a9d2f51c8a378d8f5188929a5cf74cc0d35",
+  "provisional_anchor": {
+    "cp": "U+53A5",
+    "svg": "anchor-0752-12-02375-53A5.svg",
+    "sha256": "ea2a82d4ed545bf1dd02238935f32a4689f64e0a10412b3738477d7a80d62db5"
+  },
+  "tool_result": {
+    "font": "/tmp/u2c1cc/dry/large-rough.ttf",
+    "cp": "U+2C1CC",
+    "glyph": "u2C1CC",
+    "scale": 0.9305,
+    "bbox": [
+      65,
+      -130,
+      958,
+      889
+    ],
+    "advance": 1024,
+    "chamfer": 0.053,
+    "bytes_before": 46628220,
+    "bytes_after": 46628976
+  },
+  "method": "kangxi_font_patch.patch_font on a /tmp copy of the production font (same function path incl. the chamfer gate); the machine log is not appended for scratch runs",
+  "scratch_copy_sha256": "db663f433cdf3df1ed0b97cbbb59e3e789e7413e79b9a260cc8faeaf78ecc927"
+}

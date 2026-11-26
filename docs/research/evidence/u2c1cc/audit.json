@@ -1,0 +1,2889 @@
+{
+  "captured_at": "2026-11-26T13:43:23+08:00",
+  "purpose": "U+2C1CC 𬇌 补录前的身份、同形字搜索复核、字体覆盖与校准快照（查询动因：用户问大字字体是否含该字；@752 厥字头古文五形的第二形）",
+  "identity": {
+    "char": "𬇌",
+    "codepoint": "U+2C1CC",
+    "unicode_status": "standard-codepoint-confirmed",
+    "structure": "⿱氏可",
+    "block": "CJK Ext E（U+2B820–U+2CEA1）",
+    "page": 752,
+    "site_headword": "0000s/0752-14-K0000.svg",
+    "station_index": "K0000（无 entry_no，站方自家字体无此字形）；@752 厥 之后五个 K0000 自上而下为 厥 的五个古文，本字形居第二",
+    "station_detail_guwen": "站方 厥 词条 record_json 的 guwen 字段写作「氒、𬇌、𨈑、𨈐、𣅞」，第二个即 U+2C1CC（见 site_records.headword_jue）",
+    "ctext_kangxi": {
+      "url": "https://ctext.org/dictionary.pl?if=gb&char=厥",
+      "text": "厥：〔古文〕氒〈氏下可〉𨈑𨈐𣅞《唐韻》《集韻》《韻會》𠀤居月切，音蕨。……因爲國號。",
+      "note": "ctext 把第二个古文写成描述式〈氏下可〉；条末无考證按语（2026-11-26 抓原始页面逐字核对）"
+    },
+    "unihan": {
+      "U+53A5": {
+        "kIRG_GSource": "G0-584A",
+        "kRSUnicode": "27.10",
+        "kTotalStrokes": "12",
+        "kHanYu": "10076.130",
+        "kKangXi": "0162.220",
+        "kMorohashi": "02992 02992:E0101",
+        "kDefinition": "personal pronoun he, she, it",
+        "kJapanese": "クツ ケツ カチ クチ その それ",
+        "kMandarin": "jué"
+      },
+      "U+6C12": {
+        "kIRG_GSource": "G5-4F7C",
+        "kRSUnicode": "83.2",
+        "kTotalStrokes": "6",
+        "kHanYu": "32131.020",
+        "kKangXi": "0598.030",
+        "kMorohashi": "17029",
+        "kJapanese": "ケツ カチ",
+        "kMandarin": "jué"
+      },
+      "U+2315E": {
+        "kIRG_GSource": "GKX-0491.09",
+        "kRSUnicode": "72.4",
+        "kTotalStrokes": "8",
+        "kHanYu": "21495.040",
+        "kKangXi": "0491.090",
+        "kMorohashi": "13801",
+        "kJapanese": "ケツ"
+      },
+      "U+28210": {
+        "kIRG_GSource": "GKX-1237.02",
+        "kRSUnicode": "158.-2",
+        "kTotalStrokes": "5",
+        "kHanYu": "63807.020",
+        "kKangXi": "1237.020",
+        "kMorohashi": "38035",
+        "kJapanese": "ケツ"
+      },
+      "U+28211": {
+        "kIRG_GSource": "GKX-1237.03",
+        "kRSUnicode": "158.-1",
+        "kTotalStrokes": "6",
+        "kHanYu": "63808.020",
+        "kKangXi": "1237.030",
+        "kMorohashi": "38036",
+        "kJapanese": "ケツ"
+      },
+      "U+2855F": {
+        "kIRG_GSource": "GKX-1263.04",
+        "kRSUnicode": "162.10",
+        "kTotalStrokes": "13",
+        "kHanYu": "63871.060",
+        "kKangXi": "1263.040",
+        "kMorohashi": "39039",
+        "kJapanese": "シ"
+      },
+      "U+2C1CC": {
+        "kIRG_GSource": "GKX-0162.24",
+        "kRSUnicode": "83.5",
+        "kTotalStrokes": "9",
+        "kKangXi": "0162.240"
+      },
+      "IDS": {
+        "U+53A5": {
+          "char": "厥",
+          "IDS": "⿸厂欮"
+        },
+        "U+6C12": {
+          "char": "氒",
+          "IDS": "⿱氏十"
+        },
+        "U+2315E": {
+          "char": "𣅞",
+          "IDS": "⿹𨈐日"
+        }
+      },
+      "IDS_files": [
+        {
+          "file": "IDS-UCS-Basic.txt",
+          "rows": 20992
+        },
+        {
+          "file": "IDS-UCS-Ext-B-1.txt",
+          "rows": 8192
+        },
+        {
+          "file": "IDS-UCS-Ext-B-2.txt",
+          "rows": 8192
+        },
+        {
+          "file": "IDS-UCS-Ext-B.txt",
+          "rows": 0
+        },
+        {
+          "file": "IDS-UCS-Ext-Bcd.txt",
+          "rows": 0
+        }
+      ],
+      "IDS_boundary": "本地 CHISE IDS 快照只有 Basic 与 Ext-B 的 U+20000–U+23FFF 两段；U+2C1CC 属 Ext E，不在快照里。它的结构取自 ctext 的描述式〈氏下可〉、Unihan kRSUnicode 83.5（氏部五画，与 kTotalStrokes 9 相合）和原页刻形。"
+    },
+    "guwen_siblings_in_guji_large": {
+      "U+6C12": true,
+      "U+28211": true,
+      "U+28210": true,
+      "U+2315E": true
+    },
+    "ext_e_coverage_before": {
+      "guji-large": {
+        "ext_e_codepoints": 3,
+        "above_ext_b_count": 96,
+        "above_ext_b": {
+          "Ext-C": [],
+          "Ext-D": [],
+          "Ext-E": [
+            "U+2BD6E",
+            "U+2C195",
+            "U+2C712"
+          ],
+          "Ext-F": [
+            "U+2DA71"
+          ],
+          "CompatSup": [
+            "U+2F80D",
+            "U+2F813",
+            "U+2F81B",
+            "U+2F83C",
+            "U+2F83E",
+            "U+2F865",
+            "U+2F868",
+            "U+2F878",
+            "U+2F87A",
+            "U+2F87E",
+            "U+2F882",
+            "U+2F890",
+            "U+2F8A0",
+            "U+2F8A1",
+            "U+2F8A5",
+            "U+2F8A9",
+            "U+2F8AD",
+            "U+2F8AE",
+            "U+2F8B1",
+            "U+2F8B7",
+            "U+2F8BA",
+            "U+2F8C0",
+            "U+2F8C1",
+            "U+2F8C6",
+            "U+2F8D0",
+            "U+2F8D6",
+            "U+2F8D7",
+            "U+2F8DA",
+            "U+2F8E0",
+            "U+2F8E5",
+            "U+2F8E6",
+            "U+2F8F2",
+            "U+2F8FE",
+            "U+2F907",
+            "U+2F918",
+            "U+2F91D",
+            "U+2F922",
+            "U+2F924",
+            "U+2F926",
+            "U+2F927",
+            "U+2F930",
+            "U+2F931",
+            "U+2F933",
+            "U+2F936",
+            "U+2F93E",
+            "U+2F948",
+            "U+2F950",
+            "U+2F95F",
+            "U+2F961",
+            "U+2F964",
+            "U+2F965",
+            "U+2F96B",
+            "U+2F96C",
+            "U+2F970",
+            "U+2F972",
+            "U+2F976",
+            "U+2F97D",
+            "U+2F980",
+            "U+2F982",
+            "U+2F984",
+            "U+2F989",
+            "U+2F98A",
+            "U+2F99C",
+            "U+2F9A0",
+            "U+2F9B0",
+            "U+2F9B7",
+            "U+2F9B8",
+            "U+2F9BA",
+            "U+2F9BB",
+            "U+2F9BF",
+            "U+2F9C5",
+            "U+2F9C6",
+            "U+2F9CA",
+            "U+2F9CC",
+            "U+2F9D3",
+            "U+2F9DB",
+            "U+2F9DC",
+            "U+2F9E8",
+            "U+2F9EA",
+            "U+2F9EC",
+            "U+2F9EE",
+            "U+2F9F3",
+            "U+2F9FB",
+            "U+2F9FF",
+            "U+2FA00",
+            "U+2FA02",
+            "U+2FA0A",
+            "U+2FA0C",
+            "U+2FA14",
+            "U+2FA19",
+            "U+2FA1B"
+          ],
+          "Ext-G": [],
+          "Ext-H": [
+            "U+317AB"
+          ]
+        },
+        "unlisted_above_ext_b": []
+      },
+      "guji-plane0": {
+        "ext_e_codepoints": 0
+      },
+      "guji-plane2": {
+        "ext_e_codepoints": 5762
+      },
+      "guji-planef": {
+        "ext_e_codepoints": 0
+      }
+    },
+    "hidden_glyph_check": {
+      "cmap_subtables": [
+        {
+          "subtable": [
+            0,
+            3,
+            4
+          ],
+          "entries": 24859,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            0,
+            4,
+            12
+          ],
+          "entries": 49413,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            1,
+            0,
+            6
+          ],
+          "entries": 11,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            3,
+            1,
+            4
+          ],
+          "entries": 24859,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            3,
+            10,
+            12
+          ],
+          "entries": 49413,
+          "has_target": false
+        }
+      ],
+      "unmapped_glyphs": [
+        ".notdef",
+        ".null",
+        "nonmarkingreturn"
+      ],
+      "has_format_14": false,
+      "has_GSUB": true
+    },
+    "conclusion": "Unihan kKangXi 0162.240、kIRG_GSource GKX-0162.24，紧随 厥 的 0162.220；kRSUnicode 83.5、kTotalStrokes 9；Unihan 没有给这个字 kSemanticVariant。站方详情元数据、ctext 的描述式〈氏下可〉（条末无考證按语）、Unihan 的部首笔画与原页刻形四者一致：上 氏 下 可。guji-large 的码位以 BMP、Ext-A、Ext-B 为主，Ext-B 以上只有 96 个零星码位，其中 Ext E 有 3 个（U+2BD6E、U+2C195、U+2C712；U+2BD6E 是此前补入的）；U+2C1CC 不在其中，属整段基本未收而非 v14 个案缺口。同行另三形 𨈑 U+28211、𨈐 U+28210、𣅞 U+2315E 与 氒 U+6C12 均已在库，唯缺此字。"
+  },
+  "shape_sweep": {
+    "spec": "docs/font-replenishment-spec.md v2 §3.1",
+    "checkpoint_A": {
+      "when": "动手分析之前",
+      "query": "站方 SVG 栅格（440 px，白底）",
+      "evidence": "shape-sweep-A.json",
+      "sheets": [
+        "docs/research/figures/u2c1cc/sweep-A-guji-planef-site-svg-0752-14-1.png",
+        "docs/research/figures/u2c1cc/sweep-A-guji-planef-site-svg-0752-14-2.png"
+      ],
+      "generated_at": "2026-11-26T13:18:11+08:00",
+      "seconds": 89.8,
+      "fonts": [
+        {
+          "font": "guji-planef.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "query": "site-svg-0752-14",
+          "reviewed": 5,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+F4805",
+              "distance": 1.5386,
+              "parts": "篆体：左竖两横，右边草头形与两层圆框，无 氏／可 结构"
+            },
+            {
+              "rank": 2,
+              "cp": "U+FC71C",
+              "distance": 1.6275,
+              "parts": "篆体：弧顶下交叉笔画，下接流线"
+            },
+            {
+              "rank": 3,
+              "cp": "U+F3D33",
+              "distance": 1.6456,
+              "parts": "篆体：左长竖带钩，右网格与卷曲"
+            },
+            {
+              "rank": 4,
+              "cp": "U+F3E05",
+              "distance": 1.6495,
+              "parts": "篆体：多道横画夹网格，底部两腿"
+            },
+            {
+              "rank": 5,
+              "cp": "U+F4521",
+              "distance": 1.6517,
+              "parts": "篆体：左「車」形方框，右交叉笔画"
+            }
+          ]
+        }
+      ]
+    },
+    "checkpoint_B": {
+      "when": "第一版粗字形之后、任何校准之前",
+      "query": "rough-query.png（/tmp 字体副本上以字头 厥 为临时锚字转出的字形，220 px／440 画布；比例与最终校准无关）",
+      "dry_run": "dry-run.json",
+      "evidence": "shape-sweep-B.json",
+      "sheets": [
+        "docs/research/figures/u2c1cc/sweep-B-guji-plane0-rough-query-1.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-plane0-rough-query-2.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-plane0-rough-query-3.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-plane0-rough-query-4.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-plane0-rough-query-5.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-plane2-rough-query-1.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-plane2-rough-query-2.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-plane2-rough-query-3.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-plane2-rough-query-4.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-plane2-rough-query-5.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-planef-rough-query-1.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-planef-rough-query-2.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-planef-rough-query-3.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-planef-rough-query-4.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-planef-rough-query-5.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-large-rough-query-1.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-large-rough-query-2.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-large-rough-query-3.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-large-rough-query-4.png",
+        "docs/research/figures/u2c1cc/sweep-B-guji-large-rough-query-5.png"
+      ],
+      "generated_at": "2026-11-26T13:25:32+08:00",
+      "seconds": 193.7,
+      "fonts": [
+        {
+          "font": "guji-plane0.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "sha256": "8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607",
+          "swept": 29012,
+          "query": "rough-query",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+671E",
+              "distance": 2.1457,
+              "parts": "⿱其月（朞）"
+            },
+            {
+              "rank": 2,
+              "cp": "U+FE52",
+              "distance": 2.18,
+              "parts": "实心圆点（小句号）"
+            },
+            {
+              "rank": 3,
+              "cp": "U+FF0E",
+              "distance": 2.18,
+              "parts": "实心圆点（全角句号）"
+            },
+            {
+              "rank": 4,
+              "cp": "U+311E",
+              "distance": 2.2632,
+              "parts": "注音符号 ㄗ"
+            },
+            {
+              "rank": 5,
+              "cp": "U+BE14",
+              "distance": 2.2786,
+              "parts": "谚文音节：ㅡㅂ 下 ㄷ"
+            },
+            {
+              "rank": 6,
+              "cp": "U+BE21",
+              "distance": 2.3192,
+              "parts": "谚文音节，与 U+BE14 近形"
+            },
+            {
+              "rank": 7,
+              "cp": "U+5BFD",
+              "distance": 2.3514,
+              "parts": "⿱爫寸（寽）"
+            },
+            {
+              "rank": 8,
+              "cp": "U+7737",
+              "distance": 2.3567,
+              "parts": "⿱龹目（眷）"
+            },
+            {
+              "rank": 9,
+              "cp": "U+B958",
+              "distance": 2.3634,
+              "parts": "谚文音节"
+            },
+            {
+              "rank": 10,
+              "cp": "U+8AC5",
+              "distance": 2.3805,
+              "parts": "⿱其言（諅）"
+            },
+            {
+              "rank": 11,
+              "cp": "U+4275",
+              "distance": 2.4786,
+              "parts": "竹头下横画、目形与月形密笔（目测）"
+            },
+            {
+              "rank": 12,
+              "cp": "U+98EC",
+              "distance": 2.4923,
+              "parts": "⿱龹良（飬）"
+            },
+            {
+              "rank": 13,
+              "cp": "U+440C",
+              "distance": 2.4947,
+              "parts": "卝头下月形（目测）"
+            },
+            {
+              "rank": 14,
+              "cp": "U+BD88",
+              "distance": 2.5074,
+              "parts": "谚文音节"
+            },
+            {
+              "rank": 15,
+              "cp": "U+310C",
+              "distance": 2.5176,
+              "parts": "注音符号 ㄌ"
+            },
+            {
+              "rank": 16,
+              "cp": "U+43B9",
+              "distance": 2.5207,
+              "parts": "爫米头下 𠂤 形密笔（目测）"
+            },
+            {
+              "rank": 17,
+              "cp": "U+2FB9",
+              "distance": 2.5223,
+              "parts": "康熙部首 139（香）"
+            },
+            {
+              "rank": 18,
+              "cp": "U+9999",
+              "distance": 2.5223,
+              "parts": "⿱禾日（香）"
+            },
+            {
+              "rank": 19,
+              "cp": "U+84C7",
+              "distance": 2.5257,
+              "parts": "⿱艹骨（蓇）"
+            },
+            {
+              "rank": 20,
+              "cp": "U+8B7D",
+              "distance": 2.5281,
+              "parts": "⿱與言（譽）"
+            }
+          ]
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+          "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+          "swept": 61120,
+          "query": "rough-query",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+2C1CC",
+              "distance": 2.3135,
+              "parts": "同一字符的宋体形——plane2 自带的标准码位字形，不是别的码位下的刻形"
+            },
+            {
+              "rank": 2,
+              "cp": "U+22352",
+              "distance": 2.3539,
+              "parts": "⿱&CDP-8759;廾（𢍒）"
+            },
+            {
+              "rank": 3,
+              "cp": "U+26D7E",
+              "distance": 2.3748,
+              "parts": "草头下 老 形"
+            },
+            {
+              "rank": 4,
+              "cp": "U+2B260",
+              "distance": 2.3958,
+              "parts": "草头下撇捺与 曾 形"
+            },
+            {
+              "rank": 5,
+              "cp": "U+2C776",
+              "distance": 2.3979,
+              "parts": "草头下 昔"
+            },
+            {
+              "rank": 6,
+              "cp": "U+20336",
+              "distance": 2.4163,
+              "parts": "⿱𠂹亏（𠌶）"
+            },
+            {
+              "rank": 7,
+              "cp": "U+2684C",
+              "distance": 2.4164,
+              "parts": "齿形一对下 月"
+            },
+            {
+              "rank": 8,
+              "cp": "U+269A5",
+              "distance": 2.4194,
+              "parts": "齿形一对（内有 ㄈ）下 月"
+            },
+            {
+              "rank": 9,
+              "cp": "U+2578C",
+              "distance": 2.4201,
+              "parts": "禾旁下 百"
+            },
+            {
+              "rank": 10,
+              "cp": "U+2576F",
+              "distance": 2.4242,
+              "parts": "禾旁下 丌 形"
+            },
+            {
+              "rank": 11,
+              "cp": "U+26304",
+              "distance": 2.4711,
+              "parts": "⿱罒𦥑 下 曶 形"
+            },
+            {
+              "rank": 12,
+              "cp": "U+2B26B",
+              "distance": 2.4712,
+              "parts": "草头龵下 甘"
+            },
+            {
+              "rank": 13,
+              "cp": "U+2C729",
+              "distance": 2.4956,
+              "parts": "草头下 香"
+            },
+            {
+              "rank": 14,
+              "cp": "U+2E624",
+              "distance": 2.5031,
+              "parts": "廿形头下 言 形"
+            },
+            {
+              "rank": 15,
+              "cp": "U+26E5B",
+              "distance": 2.5049,
+              "parts": "草头𦥑下 弓"
+            },
+            {
+              "rank": 16,
+              "cp": "U+29A58",
+              "distance": 2.5081,
+              "parts": "撇捺一对下 骨 形"
+            },
+            {
+              "rank": 17,
+              "cp": "U+115C4",
+              "distance": 2.5082,
+              "parts": "实心菱形（悉昙文字）"
+            },
+            {
+              "rank": 18,
+              "cp": "U+115D6",
+              "distance": 2.5236,
+              "parts": "圆圈组合符号（悉昙文字）"
+            },
+            {
+              "rank": 19,
+              "cp": "U+2C464",
+              "distance": 2.5399,
+              "parts": "草头下 眷"
+            },
+            {
+              "rank": 20,
+              "cp": "U+2E9FC",
+              "distance": 2.5411,
+              "parts": "其形头下 丌 形"
+            }
+          ]
+        },
+        {
+          "font": "guji-planef.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "query": "rough-query",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+F4805",
+              "distance": 1.5735,
+              "parts": "篆体：左竖两横，右边草头形与两层圆框"
+            },
+            {
+              "rank": 2,
+              "cp": "U+FC71C",
+              "distance": 1.6539,
+              "parts": "篆体：弧顶下交叉笔画，下接流线"
+            },
+            {
+              "rank": 3,
+              "cp": "U+F3D33",
+              "distance": 1.6671,
+              "parts": "篆体：左长竖带钩，右网格与卷曲"
+            },
+            {
+              "rank": 4,
+              "cp": "U+F4521",
+              "distance": 1.6734,
+              "parts": "篆体：左「車」形方框，右交叉笔画"
+            },
+            {
+              "rank": 5,
+              "cp": "U+F3E05",
+              "distance": 1.6884,
+              "parts": "篆体：多道横画夹网格，底部两腿"
+            },
+            {
+              "rank": 6,
+              "cp": "U+F4E80",
+              "distance": 1.7012,
+              "parts": "篆体：左 方 形加方框，右两个叠环与交叉线"
+            },
+            {
+              "rank": 7,
+              "cp": "U+F3ACE",
+              "distance": 1.7042,
+              "parts": "篆体：木形与椭圆眼状、弯曲身尾"
+            },
+            {
+              "rank": 8,
+              "cp": "U+F39C6",
+              "distance": 1.7232,
+              "parts": "篆体：数条竖笔带 卅 形尖叉"
+            },
+            {
+              "rank": 9,
+              "cp": "U+F4D95",
+              "distance": 1.738,
+              "parts": "篆体：左 韭 形叠横，右流线"
+            },
+            {
+              "rank": 10,
+              "cp": "U+F5745",
+              "distance": 1.738,
+              "parts": "篆体：与 U+F4D95 近形"
+            },
+            {
+              "rank": 11,
+              "cp": "U+F4A5C",
+              "distance": 1.746,
+              "parts": "篆体：横画下螺旋与两足"
+            },
+            {
+              "rank": 12,
+              "cp": "U+F92CC",
+              "distance": 1.7528,
+              "parts": "篆体：丅形双茎下两个圆圈"
+            },
+            {
+              "rank": 13,
+              "cp": "U+F526A",
+              "distance": 1.7571,
+              "parts": "篆体：左 馬 形网格，右三角顶"
+            },
+            {
+              "rank": 14,
+              "cp": "U+F48DA",
+              "distance": 1.7618,
+              "parts": "篆体：左 馬 形网格，右两个圆环"
+            },
+            {
+              "rank": 15,
+              "cp": "U+F537F",
+              "distance": 1.7622,
+              "parts": "篆体：竖笔、网格与弯钩"
+            },
+            {
+              "rank": 16,
+              "cp": "U+F5380",
+              "distance": 1.7622,
+              "parts": "篆体：与 U+F537F 近形"
+            },
+            {
+              "rank": 17,
+              "cp": "U+F395A",
+              "distance": 1.7702,
+              "parts": "篆体：竖笔下一个环"
+            },
+            {
+              "rank": 18,
+              "cp": "U+F552E",
+              "distance": 1.771,
+              "parts": "篆体：两个田形网格下两条弯腿"
+            },
+            {
+              "rank": 19,
+              "cp": "U+F57B0",
+              "distance": 1.7727,
+              "parts": "篆体：大网格下交叉与两腿"
+            },
+            {
+              "rank": 20,
+              "cp": "U+F39E9",
+              "distance": 1.7752,
+              "parts": "篆体：竖笔、小环与交叉"
+            }
+          ]
+        },
+        {
+          "font": "guji-large.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+          "sha256": "0bd322b87ef22b88e41911310e30bdc1f6f0b36426a98e38decdf25694c85250",
+          "swept": 49406,
+          "query": "rough-query",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+660F",
+              "distance": 1.3149,
+              "parts": "⿱氏日（昏）——上部同 氏，下部是 日 不是 可：近亲，不是同形"
+            },
+            {
+              "rank": 2,
+              "cp": "U+8073",
+              "distance": 1.3328,
+              "parts": "⿱從耳（聳）"
+            },
+            {
+              "rank": 3,
+              "cp": "U+24BC1",
+              "distance": 1.3523,
+              "parts": "上 氏、下三横两竖（目测）——近亲，不是同形"
+            },
+            {
+              "rank": 4,
+              "cp": "U+3C52",
+              "distance": 1.3878,
+              "parts": "上 出 下 可（目测）——下部同 可，上部不是 氏：近亲，不是同形"
+            },
+            {
+              "rank": 5,
+              "cp": "U+26817",
+              "distance": 1.4014,
+              "parts": "忄旁下目形（目测）"
+            },
+            {
+              "rank": 6,
+              "cp": "U+7540",
+              "distance": 1.4238,
+              "parts": "IDS 原文 ⿱田丌"
+            },
+            {
+              "rank": 7,
+              "cp": "U+662C",
+              "distance": 1.4344,
+              "parts": "⿱民日（昬）——上部近 氏，下部是 日：近亲，不是同形"
+            },
+            {
+              "rank": 8,
+              "cp": "U+8072",
+              "distance": 1.4543,
+              "parts": "⿱殸耳（聲）"
+            },
+            {
+              "rank": 9,
+              "cp": "U+4441",
+              "distance": 1.4554,
+              "parts": "一对 又 形头下 育 形（目测）"
+            },
+            {
+              "rank": 10,
+              "cp": "U+440C",
+              "distance": 1.4556,
+              "parts": "卝头下月形（目测）"
+            },
+            {
+              "rank": 11,
+              "cp": "U+24C33",
+              "distance": 1.4602,
+              "parts": "横下 不 形与 田（目测）"
+            },
+            {
+              "rank": 12,
+              "cp": "U+265A8",
+              "distance": 1.4723,
+              "parts": "制 形加刂（目测）"
+            },
+            {
+              "rank": 13,
+              "cp": "U+84C7",
+              "distance": 1.4741,
+              "parts": "⿱艹骨（蓇）"
+            },
+            {
+              "rank": 14,
+              "cp": "U+43FF",
+              "distance": 1.4972,
+              "parts": "草头下 宀 形密笔（目测）"
+            },
+            {
+              "rank": 15,
+              "cp": "U+8071",
+              "distance": 1.4996,
+              "parts": "⿱敖耳（聱）"
+            },
+            {
+              "rank": 16,
+              "cp": "U+2888B",
+              "distance": 1.5102,
+              "parts": "一对 埶 头下 曶 形（目测）"
+            },
+            {
+              "rank": 17,
+              "cp": "U+25BFD",
+              "distance": 1.52,
+              "parts": "埶 形头下 可（目测）——下部同 可，上部不是 氏：近亲，不是同形"
+            },
+            {
+              "rank": 18,
+              "cp": "U+22419",
+              "distance": 1.5343,
+              "parts": "⿱殸弓（𢐙）"
+            },
+            {
+              "rank": 19,
+              "cp": "U+267DD",
+              "distance": 1.5357,
+              "parts": "癸 形头下 骨 形（目测）"
+            },
+            {
+              "rank": 20,
+              "cp": "U+2671A",
+              "distance": 1.5374,
+              "parts": "埶 形头下 骨 形（目测）"
+            }
+          ]
+        }
+      ]
+    },
+    "checkpoint_B_planef_deep": {
+      "evidence": "shape-sweep-B-planef40.json",
+      "why": "planef 的头名不领先（B 的第 1 名与第 2 名相距不到 0.1），按 E718 一轮的做法加深到前 40 名",
+      "sheets": [
+        "docs/research/figures/u2c1cc/sweep-B-planef40-guji-planef-rough-query-1.png",
+        "docs/research/figures/u2c1cc/sweep-B-planef40-guji-planef-rough-query-2.png",
+        "docs/research/figures/u2c1cc/sweep-B-planef40-guji-planef-rough-query-3.png",
+        "docs/research/figures/u2c1cc/sweep-B-planef40-guji-planef-rough-query-4.png",
+        "docs/research/figures/u2c1cc/sweep-B-planef40-guji-planef-rough-query-5.png",
+        "docs/research/figures/u2c1cc/sweep-B-planef40-guji-planef-rough-query-6.png",
+        "docs/research/figures/u2c1cc/sweep-B-planef40-guji-planef-rough-query-7.png",
+        "docs/research/figures/u2c1cc/sweep-B-planef40-guji-planef-rough-query-8.png",
+        "docs/research/figures/u2c1cc/sweep-B-planef40-guji-planef-rough-query-9.png",
+        "docs/research/figures/u2c1cc/sweep-B-planef40-guji-planef-rough-query-10.png"
+      ],
+      "generated_at": "2026-11-26T13:28:12+08:00",
+      "seconds": 91.3,
+      "fonts": [
+        {
+          "font": "guji-planef.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "query": "rough-query",
+          "reviewed": 40,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+F4805",
+              "distance": 1.5735,
+              "parts": "篆体：左竖两横，右边草头形与两层圆框"
+            },
+            {
+              "rank": 2,
+              "cp": "U+FC71C",
+              "distance": 1.6539,
+              "parts": "篆体：弧顶下交叉笔画，下接流线"
+            },
+            {
+              "rank": 3,
+              "cp": "U+F3D33",
+              "distance": 1.6671,
+              "parts": "篆体：左长竖带钩，右网格与卷曲"
+            },
+            {
+              "rank": 4,
+              "cp": "U+F4521",
+              "distance": 1.6734,
+              "parts": "篆体：左「車」形方框，右交叉笔画"
+            },
+            {
+              "rank": 5,
+              "cp": "U+F3E05",
+              "distance": 1.6884,
+              "parts": "篆体：多道横画夹网格，底部两腿"
+            },
+            {
+              "rank": 6,
+              "cp": "U+F4E80",
+              "distance": 1.7012,
+              "parts": "篆体：左 方 形加方框，右两个叠环与交叉线"
+            },
+            {
+              "rank": 7,
+              "cp": "U+F3ACE",
+              "distance": 1.7042,
+              "parts": "篆体：木形与椭圆眼状、弯曲身尾"
+            },
+            {
+              "rank": 8,
+              "cp": "U+F39C6",
+              "distance": 1.7232,
+              "parts": "篆体：数条竖笔带 卅 形尖叉"
+            },
+            {
+              "rank": 9,
+              "cp": "U+F4D95",
+              "distance": 1.738,
+              "parts": "篆体：左 韭 形叠横，右流线"
+            },
+            {
+              "rank": 10,
+              "cp": "U+F5745",
+              "distance": 1.738,
+              "parts": "篆体：与 U+F4D95 近形"
+            },
+            {
+              "rank": 11,
+              "cp": "U+F4A5C",
+              "distance": 1.746,
+              "parts": "篆体：横画下螺旋与两足"
+            },
+            {
+              "rank": 12,
+              "cp": "U+F92CC",
+              "distance": 1.7528,
+              "parts": "篆体：丅形双茎下两个圆圈"
+            },
+            {
+              "rank": 13,
+              "cp": "U+F526A",
+              "distance": 1.7571,
+              "parts": "篆体：左 馬 形网格，右三角顶"
+            },
+            {
+              "rank": 14,
+              "cp": "U+F48DA",
+              "distance": 1.7618,
+              "parts": "篆体：左 馬 形网格，右两个圆环"
+            },
+            {
+              "rank": 15,
+              "cp": "U+F537F",
+              "distance": 1.7622,
+              "parts": "篆体：竖笔、网格与弯钩"
+            },
+            {
+              "rank": 16,
+              "cp": "U+F5380",
+              "distance": 1.7622,
+              "parts": "篆体：与 U+F537F 近形"
+            },
+            {
+              "rank": 17,
+              "cp": "U+F395A",
+              "distance": 1.7702,
+              "parts": "篆体：竖笔下一个环"
+            },
+            {
+              "rank": 18,
+              "cp": "U+F552E",
+              "distance": 1.771,
+              "parts": "篆体：两个田形网格下两条弯腿"
+            },
+            {
+              "rank": 19,
+              "cp": "U+F57B0",
+              "distance": 1.7727,
+              "parts": "篆体：大网格下交叉与两腿"
+            },
+            {
+              "rank": 20,
+              "cp": "U+F39E9",
+              "distance": 1.7752,
+              "parts": "篆体：竖笔、小环与交叉"
+            },
+            {
+              "rank": 21,
+              "cp": "U+F4B95",
+              "distance": 1.7765,
+              "parts": "篆体：上部两个网格，下部大弧"
+            },
+            {
+              "rank": 22,
+              "cp": "U+F4F17",
+              "distance": 1.7777,
+              "parts": "篆体：带叉的竖茎、椭圆网格与两足"
+            },
+            {
+              "rank": 23,
+              "cp": "U+F48F0",
+              "distance": 1.7808,
+              "parts": "篆体：馬形网格、田字框与皿形底"
+            },
+            {
+              "rank": 24,
+              "cp": "U+F3460",
+              "distance": 1.781,
+              "parts": "篆体：三个出字形尖顶下交叉"
+            },
+            {
+              "rank": 25,
+              "cp": "U+F49B7",
+              "distance": 1.7871,
+              "parts": "篆体：网格与长弧"
+            },
+            {
+              "rank": 26,
+              "cp": "U+F9428",
+              "distance": 1.7902,
+              "parts": "篆体：双茎、方框与带足椭圆"
+            },
+            {
+              "rank": 27,
+              "cp": "U+F527E",
+              "distance": 1.7919,
+              "parts": "篆体：三个 埶 头形尖叉"
+            },
+            {
+              "rank": 28,
+              "cp": "U+F4806",
+              "distance": 1.794,
+              "parts": "篆体：茎、网格与钩"
+            },
+            {
+              "rank": 29,
+              "cp": "U+F4C68",
+              "distance": 1.7964,
+              "parts": "篆体：叠环与横条（壽 形）"
+            },
+            {
+              "rank": 30,
+              "cp": "U+F47F9",
+              "distance": 1.7968,
+              "parts": "篆体：韋形网格与弯曲的 申 形"
+            },
+            {
+              "rank": 31,
+              "cp": "U+F5288",
+              "distance": 1.7988,
+              "parts": "篆体：带叉网格与弯线"
+            },
+            {
+              "rank": 32,
+              "cp": "U+F93A5",
+              "distance": 1.8001,
+              "parts": "篆体：叉尖、椭圆与梳齿"
+            },
+            {
+              "rank": 33,
+              "cp": "U+F4F16",
+              "distance": 1.8006,
+              "parts": "篆体：带叉竖茎与梯格"
+            },
+            {
+              "rank": 34,
+              "cp": "U+F43E4",
+              "distance": 1.8026,
+              "parts": "篆体：椭圆与叠横"
+            },
+            {
+              "rank": 35,
+              "cp": "U+F451F",
+              "distance": 1.8027,
+              "parts": "篆体：車形网格与环"
+            },
+            {
+              "rank": 36,
+              "cp": "U+F43E0",
+              "distance": 1.804,
+              "parts": "篆体：横条、环与椭圆"
+            },
+            {
+              "rank": 37,
+              "cp": "U+F48BF",
+              "distance": 1.8051,
+              "parts": "篆体：馬形网格、椭圆与竖茎"
+            },
+            {
+              "rank": 38,
+              "cp": "U+F4C01",
+              "distance": 1.81,
+              "parts": "篆体：网格与折线"
+            },
+            {
+              "rank": 39,
+              "cp": "U+F5247",
+              "distance": 1.8104,
+              "parts": "篆体：叠横与弯线"
+            },
+            {
+              "rank": 40,
+              "cp": "U+F4703",
+              "distance": 1.8117,
+              "parts": "篆体：叉尖与网格"
+            }
+          ]
+        }
+      ]
+    },
+    "conclusion": "未发现同形字。A 扫了 planef 42,520 个码位、复核前 5 名，全是篆体字形。B 扫了 plane0 29,012、plane2 61,120、planef 42,520、guji-large 49,406 个码位，各复核前 20 名；planef 的头名不领先（第 1 名与第 2 名相差 0.08），加深到前 40 名。逐个放大对照部件，无一是 ⿱氏可。plane2 的第 1 名是同一字符的宋体形 U+2C1CC——小字栈原有的标准码位字形，不是别的码位下的刻形。大字字体里的近亲（不是同形）：⿱氏日（昏） U+660F（1.31）、上 氏、下三横两竖（目测） U+24BC1（1.35）、上 出 下 可（目测） U+3C52（1.39）、⿱民日（昬） U+662C（1.43）、埶 形头下 可（目测） U+25BFD（1.52）。木刻查询与宋体设计距离远，排名不是穷尽证明。本次写入的是大字字体的康熙刻形，属标准码位，不涉及另开字位。"
+  },
+  "site_records": {
+    "page_chars": [
+      {
+        "page": 752,
+        "ord": 0,
+        "page_seq": 1,
+        "entry_no": "02365",
+        "k_code": null,
+        "codepoint": 133752,
+        "char": "𠩸",
+        "svg": "0000s/0752-01-02365-20A78.svg"
+      },
+      {
+        "page": 752,
+        "ord": 1,
+        "page_seq": 2,
+        "entry_no": "02366",
+        "k_code": null,
+        "codepoint": 133753,
+        "char": "𠩹",
+        "svg": "0000s/0752-02-02366-20A79.svg"
+      },
+      {
+        "page": 752,
+        "ord": 2,
+        "page_seq": 3,
+        "entry_no": "02367",
+        "k_code": null,
+        "codepoint": 21408,
+        "char": "厠",
+        "svg": "0000s/0752-03-02367-53A0.svg"
+      },
+      {
+        "page": 752,
+        "ord": 3,
+        "page_seq": 4,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0752-04-K0000.svg"
+      },
+      {
+        "page": 752,
+        "ord": 4,
+        "page_seq": 5,
+        "entry_no": "02368",
+        "k_code": null,
+        "codepoint": 21409,
+        "char": "厡",
+        "svg": "0000s/0752-05-02368-53A1.svg"
+      },
+      {
+        "page": 752,
+        "ord": 5,
+        "page_seq": 6,
+        "entry_no": "02369",
+        "k_code": null,
+        "codepoint": 133754,
+        "char": "𠩺",
+        "svg": "0000s/0752-06-02369-20A7A.svg"
+      },
+      {
+        "page": 752,
+        "ord": 6,
+        "page_seq": 7,
+        "entry_no": "02370",
+        "k_code": null,
+        "codepoint": 133755,
+        "char": "𠩻",
+        "svg": "0000s/0752-07-02370-20A7B.svg"
+      },
+      {
+        "page": 752,
+        "ord": 7,
+        "page_seq": 8,
+        "entry_no": "02371",
+        "k_code": null,
+        "codepoint": 133756,
+        "char": "𠩼",
+        "svg": "0000s/0752-08-02371-20A7C.svg"
+      },
+      {
+        "page": 752,
+        "ord": 8,
+        "page_seq": 9,
+        "entry_no": "02372",
+        "k_code": null,
+        "codepoint": 133757,
+        "char": "𠩽",
+        "svg": "0000s/0752-09-02372-20A7D.svg"
+      },
+      {
+        "page": 752,
+        "ord": 9,
+        "page_seq": 10,
+        "entry_no": "02373",
+        "k_code": null,
+        "codepoint": 21412,
+        "char": "厤",
+        "svg": "0000s/0752-10-02373-53A4.svg"
+      },
+      {
+        "page": 752,
+        "ord": 10,
+        "page_seq": 11,
+        "entry_no": "02374",
+        "k_code": null,
+        "codepoint": 21404,
+        "char": "厜",
+        "svg": "0000s/0752-11-02374-539C.svg"
+      },
+      {
+        "page": 752,
+        "ord": 11,
+        "page_seq": 12,
+        "entry_no": "02375",
+        "k_code": null,
+        "codepoint": 21413,
+        "char": "厥",
+        "svg": "0000s/0752-12-02375-53A5.svg"
+      },
+      {
+        "page": 752,
+        "ord": 12,
+        "page_seq": 13,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0752-13-K0000.svg"
+      },
+      {
+        "page": 752,
+        "ord": 13,
+        "page_seq": 14,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0752-14-K0000.svg"
+      },
+      {
+        "page": 752,
+        "ord": 14,
+        "page_seq": 15,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0752-15-K0000.svg"
+      },
+      {
+        "page": 752,
+        "ord": 15,
+        "page_seq": 16,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0752-16-K0000.svg"
+      },
+      {
+        "page": 752,
+        "ord": 16,
+        "page_seq": 17,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "0000s/0752-17-K0000.svg"
+      }
+    ],
+    "entry_rows": {
+      "headword_jue": 1,
+      "si_53A0_guwen_is_2855F": 1,
+      "guwen_2855F": 1,
+      "guwen_6C12": 1,
+      "guwen_28211": 1,
+      "guwen_28210": 1,
+      "guwen_2315E": 1
+    },
+    "headword_jue": {
+      "sword": "厥",
+      "unicode": "U+53A5",
+      "guwen": "氒、𬇌、𨈑、𨈐、𣅞",
+      "radical": "厂",
+      "total_strokes": 12,
+      "pinyin": [
+        "jué"
+      ],
+      "tongwen_edition": {
+        "page": 162,
+        "nth_char": 22
+      },
+      "wuying_edition": {
+        "page": 752,
+        "nth_char": 12
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%E5%8E%A5&detail=y",
+      "text_paragraphs": [
+        "【唐韻】【集韻】【韻會】𠀤居月切，音蕨。",
+        "【說文】發石也。从厂，欮聲。",
+        "【玉篇】短也。",
+        "【爾雅·釋言】其也。",
+        "【周禮·地官·鄕大夫之職】厥明。",
+        "【註】其也。又【前漢·諸侯王表】漢諸侯王厥角稽首。",
+        "【註】應劭曰：厥者，頓也。角者，頟角也。又姓。",
+        "【韻會】京兆人，漢賜衡山王妾厥氏。又【韻會】九勿切，音𠜾。突厥世居金山，工於鐵作，金山狀如兜鍪。俗呼兜鍪爲突厥，因爲國號。"
+      ],
+      "fetched_at": "2026-11-16T10:31:15"
+    },
+    "si_53A0_guwen_is_2855F": {
+      "sword": "厠",
+      "unicode": "U+53A0",
+      "guwen": "𨕟",
+      "radical": "厂",
+      "total_strokes": 11,
+      "pinyin": [
+        "cè"
+      ],
+      "tongwen_edition": {
+        "page": 162,
+        "nth_char": 13
+      },
+      "wuying_edition": {
+        "page": 752,
+        "nth_char": 3
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%E5%8E%A0&detail=y",
+      "text_paragraphs": [
+        "【正韻】初寺切。同廁。",
+        "【說文】淸也。又閒也，雜也，次也。"
+      ],
+      "fetched_at": "2026-11-16T10:30:59"
+    },
+    "guwen_2855F": {
+      "sword": "𨕟",
+      "unicode": "U+2855F",
+      "guwen": null,
+      "radical": "辵",
+      "total_strokes": 17,
+      "pinyin": [],
+      "tongwen_edition": {
+        "page": 1263,
+        "nth_char": 4
+      },
+      "wuying_edition": {
+        "page": 6048,
+        "nth_char": 3
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%F0%A8%95%9F&detail=y",
+      "text_paragraphs": [
+        "【玉篇】古文厠字。註詳厂部九畫。"
+      ],
+      "fetched_at": "2026-11-14T17:12:02"
+    },
+    "guwen_6C12": {
+      "sword": "氒",
+      "unicode": "U+6C12",
+      "guwen": null,
+      "radical": "氏",
+      "total_strokes": 6,
+      "pinyin": [
+        "jué"
+      ],
+      "tongwen_edition": {
+        "page": 598,
+        "nth_char": 3
+      },
+      "wuying_edition": {
+        "page": 2859,
+        "nth_char": 1
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%E6%B0%92&detail=y",
+      "text_paragraphs": [
+        "【唐韻】居月切，音厥。",
+        "【說文】木本，从氏，大於末。　又【廣韻】古文厥字。註詳厂部十畫。"
+      ],
+      "fetched_at": "2026-11-19T16:52:06"
+    },
+    "guwen_28211": {
+      "sword": "𨈑",
+      "unicode": "U+28211",
+      "guwen": null,
+      "radical": "身",
+      "total_strokes": 7,
+      "pinyin": [],
+      "tongwen_edition": {
+        "page": 1237,
+        "nth_char": 3
+      },
+      "wuying_edition": {
+        "page": 5914,
+        "nth_char": 3
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%F0%A8%88%91&detail=y",
+      "text_paragraphs": [
+        "【字彙補】古文厥字。註詳厂部十畫。"
+      ],
+      "fetched_at": "2026-11-24T08:33:14"
+    },
+    "guwen_28210": {
+      "sword": "𨈐",
+      "unicode": "U+28210",
+      "guwen": null,
+      "radical": "身",
+      "total_strokes": 7,
+      "pinyin": [],
+      "tongwen_edition": {
+        "page": 1237,
+        "nth_char": 2
+      },
+      "wuying_edition": {
+        "page": 5914,
+        "nth_char": 2
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%F0%A8%88%90&detail=y",
+      "text_paragraphs": [
+        "【篇韻】古文厥字。註詳厂部十畫。"
+      ],
+      "fetched_at": "2026-11-24T08:33:11"
+    },
+    "guwen_2315E": {
+      "sword": "𣅞",
+      "unicode": "U+2315E",
+      "guwen": null,
+      "radical": "日",
+      "total_strokes": 8,
+      "pinyin": [],
+      "tongwen_edition": {
+        "page": 491,
+        "nth_char": 9
+      },
+      "wuying_edition": {
+        "page": 2343,
+        "nth_char": 6
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%F0%A3%85%9E&detail=y",
+      "text_paragraphs": [
+        "【集韻】厥古作𣅞。註詳厂部十畫。",
+        "【篇海】其也，短也。　又姓。京兆人也。",
+        "【篇海】漢賜衡山王妾𣅞氏。○按《前漢·衡山王傳》作美人厥姬。《古文尚書》厥皆作𨈐。或作𣅲，非。"
+      ],
+      "fetched_at": "2026-11-13T03:29:13"
+    },
+    "entry_for_target": 0
+  },
+  "source": {
+    "target_svg": "tools/dataset/font-sources/u2c1cc-0752/target-0752-14-K0000.svg",
+    "target_sha256": "96a9351f3fabd0236b2bff79514a9a9d2f51c8a378d8f5188929a5cf74cc0d35",
+    "served_copy": "guji-preview-grid/public/dataset/head-svg/0000s/0752-14-K0000.svg",
+    "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0752.jpg",
+    "page_sha256": "ec195b5d55d179d0bbc89e2e403cc51a368e5ec977b91b2b5e2b02c2549674f7",
+    "anchor_sources": "K0000 五件取自 WD-2T 本地缓存（与 dev server 提供的副本同哈希）；十一个编码字头的两段名 SVG 取自站方图床 https://p.kangxizidian.com/kxzt/0000s/<名>.svg（文件头 <?xml，已逐一核对）"
+  },
+  "fonts_before": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "0bd322b87ef22b88e41911310e30bdc1f6f0b36426a98e38decdf25694c85250",
+      "bytes": 46628220,
+      "cmap": 49413,
+      "glyph_order": 49416,
+      "num_glyphs": 49416,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 3
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607",
+      "bytes": 17259524,
+      "cmap": 30723,
+      "glyph_order": 30819,
+      "num_glyphs": 30819,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 96
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "num_glyphs": 61230,
+      "covers_target": true,
+      "target_glyph": "u2C1CC",
+      "unmapped_count": 1
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "num_glyphs": 42621,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 1
+    },
+    {
+      "path": "~/Library/Fonts/KX_47043_14.ttf",
+      "sha256": "7d916ab6e4bcc935894cd372997ebc7536e315a1e8ae7270d39e53e2dbb9c4fa",
+      "bytes": 46623752,
+      "cmap": 49408,
+      "glyph_order": 49411,
+      "num_glyphs": 49411,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 3
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinA.ttf",
+      "sha256": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7",
+      "bytes": 22761228,
+      "cmap": 41494,
+      "glyph_order": 52008,
+      "num_glyphs": 52008,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 10514
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinB.ttf",
+      "sha256": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+      "bytes": 30739236,
+      "cmap": 60418,
+      "glyph_order": 60421,
+      "num_glyphs": 60421,
+      "covers_target": true,
+      "target_glyph": "u2C1CC",
+      "unmapped_count": 3
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Songti.ttc",
+      "sha256": "dd2f0628d302f322a2e9c3cf3253d5e73f418275e1f1421c84a7c65ce5a87777",
+      "bytes": 66902744,
+      "covers_target": false,
+      "faces": [
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "STSong",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Fonts/STHeiti Light.ttc",
+      "sha256": "c2ce69631a8100d77e8174da0f719ceff8c6196b9b2abba35e8feb4114138cc5",
+      "bytes": 55775164,
+      "covers_target": false,
+      "faces": [
+        {
+          "name": "Heiti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Heiti SC",
+          "covers_target": false
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+      "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec",
+      "bytes": 23278008,
+      "cmap": 38917,
+      "glyph_order": 50377,
+      "num_glyphs": 50377,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 11460
+    }
+  ],
+  "rendering_before": {
+    "matrix_large_cells": ".m-large / .m-ring：GujiLarge → 康熙傳承版 → HanaMinA → serif，上列字体全缺，补前落系统回退（豆腐框）",
+    "headword_strip": "GujiLarge 判缺后改显站点 SVG 图片；本页五个 K0000 在爬取库里无字符，按设计直接以图片呈现",
+    "editor_large_char": ".cm-guji-large-char 栈含 GujiPlane2，补前显示 plane2 的宋体形"
+  },
+  "calibration": {
+    "method": "kangxi_font_patch.calibrate：锚字字形 bbox × 锚字 SVG 路径 bbox 对齐求统一 scale（scale_raw_tool）；另按去噪点后的墨迹框重算（scale_ink 等），以归一化 chamfer 核对每个锚字的 SVG 与其字体字形是否同一写法（shape_chamfer）；print_measure 把各 SVG 以 0.1 px/单位渲染后与原页扫描做归一化互相关定位，再量墨迹框",
+    "class_rule": "同档＝原刻宽高都与目标相差不超过 5%，且 shape_chamfer ≤ 0.1、横纵 scale 相对差 ≤ 3%；主锚＝同档里 scale 居中的那个",
+    "anchors": {
+      "20A78": {
+        "char": "𠩸",
+        "svg": "anchor-0752-01-02365-20A78.svg",
+        "svg_sha256": "6ac4f96e0d4f1edbe94b4182518d4d5bd1515ec3f24ed5efaec4af2e7dcc731b",
+        "contours": 7,
+        "specks": [
+          [
+            90.0,
+            122.06028691002794,
+            109.61704479703633,
+            146.74433316206373
+          ]
+        ],
+        "svg_wh_raw": [
+          1070,
+          989
+        ],
+        "svg_wh_ink": [
+          1033,
+          989
+        ],
+        "print_wh": [
+          99,
+          99
+        ],
+        "font_bbox": [
+          34,
+          -139,
+          990,
+          749
+        ],
+        "font_wh": [
+          956,
+          888
+        ],
+        "font_center": [
+          512.0,
+          305.0
+        ],
+        "scale_raw_tool": 0.8957,
+        "scale_x": 0.9257,
+        "scale_y": 0.8979,
+        "anisotropy": 0.0306,
+        "scale_ink": 0.9118,
+        "translate_ink": [
+          -82.09,
+          -248.42
+        ],
+        "target_bbox_if_used": [
+          73,
+          -137,
+          948,
+          855
+        ],
+        "shape_chamfer": 0.068,
+        "reliable": false
+      },
+      "20A79": {
+        "char": "𠩹",
+        "svg": "anchor-0752-02-02366-20A79.svg",
+        "svg_sha256": "a9b0a7a1f8911ec4152a0056d2d8a095e6f2b577d507859a76724050168ce6db",
+        "contours": 4,
+        "specks": [],
+        "svg_wh_raw": [
+          1021,
+          974
+        ],
+        "svg_wh_ink": [
+          1021,
+          974
+        ],
+        "print_wh": [
+          97,
+          95
+        ],
+        "font_bbox": [
+          63,
+          -122,
+          982,
+          757
+        ],
+        "font_wh": [
+          919,
+          879
+        ],
+        "font_center": [
+          522.5,
+          317.5
+        ],
+        "scale_raw_tool": 0.9011,
+        "scale_x": 0.8999,
+        "scale_y": 0.9024,
+        "anisotropy": 0.0029,
+        "scale_ink": 0.9011,
+        "translate_ink": [
+          -38.47,
+          -225.61
+        ],
+        "target_bbox_if_used": [
+          115,
+          -116,
+          980,
+          865
+        ],
+        "shape_chamfer": 0.079,
+        "reliable": true
+      },
+      "53A0": {
+        "char": "厠",
+        "svg": "anchor-0752-03-02367-53A0.svg",
+        "svg_sha256": "3826e45f553d6ff6f316d92ac329c6a359ce7565d086c4d84e2117d6a5745a4f",
+        "contours": 7,
+        "specks": [],
+        "svg_wh_raw": [
+          944,
+          942
+        ],
+        "svg_wh_ink": [
+          944,
+          942
+        ],
+        "print_wh": [
+          93,
+          94
+        ],
+        "font_bbox": [
+          30,
+          -167,
+          990,
+          781
+        ],
+        "font_wh": [
+          960,
+          948
+        ],
+        "font_center": [
+          510.0,
+          307.0
+        ],
+        "scale_raw_tool": 1.0117,
+        "scale_x": 1.017,
+        "scale_y": 1.0064,
+        "anisotropy": 0.0106,
+        "scale_ink": 1.0117,
+        "translate_ink": [
+          -148.15,
+          -278.29
+        ],
+        "target_bbox_if_used": [
+          24,
+          -155,
+          995,
+          946
+        ],
+        "shape_chamfer": 0.024,
+        "reliable": true
+      },
+      "2855F": {
+        "char": "𨕟",
+        "svg": "anchor-0752-04-K0000.svg",
+        "svg_sha256": "b03a9352986501616e85f5d2f6b89d60f83e02a95cd7a0283c9aafc43e6e0c49",
+        "contours": 9,
+        "specks": [],
+        "svg_wh_raw": [
+          902,
+          986
+        ],
+        "svg_wh_ink": [
+          902,
+          986
+        ],
+        "print_wh": [
+          88,
+          99
+        ],
+        "font_bbox": [
+          61,
+          -172,
+          958,
+          780
+        ],
+        "font_wh": [
+          897,
+          952
+        ],
+        "font_center": [
+          509.5,
+          304.0
+        ],
+        "scale_raw_tool": 0.98,
+        "scale_x": 0.9943,
+        "scale_y": 0.9657,
+        "anisotropy": 0.0293,
+        "scale_ink": 0.98,
+        "translate_ink": [
+          -144.8,
+          -285.93
+        ],
+        "target_bbox_if_used": [
+          22,
+          -166,
+          963,
+          900
+        ],
+        "shape_chamfer": 1.022,
+        "reliable": false
+      },
+      "53A1": {
+        "char": "厡",
+        "svg": "anchor-0752-05-02368-53A1.svg",
+        "svg_sha256": "b1da8af2825aee3bb28281dced22da26cccd11bdf97e9103d06e54f2c05f9593",
+        "contours": 7,
+        "specks": [
+          [
+            230.0,
+            130.25,
+            267.9512012745504,
+            150.0
+          ]
+        ],
+        "svg_wh_raw": [
+          1048,
+          975
+        ],
+        "svg_wh_ink": [
+          1048,
+          975
+        ],
+        "print_wh": [
+          101,
+          98
+        ],
+        "font_bbox": [
+          48,
+          -126,
+          990,
+          754
+        ],
+        "font_wh": [
+          942,
+          880
+        ],
+        "font_center": [
+          519.0,
+          314.0
+        ],
+        "scale_raw_tool": 0.9004,
+        "scale_x": 0.8986,
+        "scale_y": 0.9023,
+        "anisotropy": 0.004,
+        "scale_ink": 0.9004,
+        "translate_ink": [
+          -52.6,
+          -229.25
+        ],
+        "target_bbox_if_used": [
+          100,
+          -120,
+          965,
+          860
+        ],
+        "shape_chamfer": 0.04,
+        "reliable": true
+      },
+      "20A7A": {
+        "char": "𠩺",
+        "svg": "anchor-0752-06-02369-20A7A.svg",
+        "svg_sha256": "fd7ffc66b0a78e0deab4b89bae47315a78b21f0acb340402a96777073d2fa08d",
+        "contours": 3,
+        "specks": [],
+        "svg_wh_raw": [
+          983,
+          1108
+        ],
+        "svg_wh_ink": [
+          983,
+          1108
+        ],
+        "print_wh": [
+          95,
+          113
+        ],
+        "font_bbox": [
+          96,
+          -167,
+          938,
+          785
+        ],
+        "font_wh": [
+          842,
+          952
+        ],
+        "font_center": [
+          517.0,
+          309.0
+        ],
+        "scale_raw_tool": 0.858,
+        "scale_x": 0.857,
+        "scale_y": 0.859,
+        "anisotropy": 0.0024,
+        "scale_ink": 0.858,
+        "translate_ink": [
+          -28.26,
+          -262.88
+        ],
+        "target_bbox_if_used": [
+          118,
+          -158,
+          941,
+          775
+        ],
+        "shape_chamfer": 0.032,
+        "reliable": true
+      },
+      "20A7B": {
+        "char": "𠩻",
+        "svg": "anchor-0752-07-02370-20A7B.svg",
+        "svg_sha256": "5e86c234e90d9ccb53b3441653fb6cb9f17da93ce412577794d7530e188561df",
+        "contours": 5,
+        "specks": [],
+        "svg_wh_raw": [
+          1037,
+          951
+        ],
+        "svg_wh_ink": [
+          1037,
+          951
+        ],
+        "print_wh": [
+          101,
+          95
+        ],
+        "font_bbox": [
+          32,
+          -130,
+          990,
+          750
+        ],
+        "font_wh": [
+          958,
+          880
+        ],
+        "font_center": [
+          511.0,
+          310.0
+        ],
+        "scale_raw_tool": 0.9246,
+        "scale_x": 0.9237,
+        "scale_y": 0.9254,
+        "anisotropy": 0.0019,
+        "scale_ink": 0.9246,
+        "translate_ink": [
+          -81.58,
+          -232.71
+        ],
+        "target_bbox_if_used": [
+          76,
+          -120,
+          963,
+          886
+        ],
+        "shape_chamfer": 0.039,
+        "reliable": true
+      },
+      "20A7C": {
+        "char": "𠩼",
+        "svg": "anchor-0752-08-02371-20A7C.svg",
+        "svg_sha256": "6aeeb61658be8a535ac78bbdd8b540cb3341cc6f743cff58f7cdd864f603601a",
+        "contours": 3,
+        "specks": [],
+        "svg_wh_raw": [
+          964,
+          949
+        ],
+        "svg_wh_ink": [
+          964,
+          949
+        ],
+        "print_wh": [
+          95,
+          99
+        ],
+        "font_bbox": [
+          56,
+          -152,
+          990,
+          774
+        ],
+        "font_wh": [
+          934,
+          926
+        ],
+        "font_center": [
+          523.0,
+          311.0
+        ],
+        "scale_raw_tool": 0.9721,
+        "scale_x": 0.9684,
+        "scale_y": 0.9758,
+        "anisotropy": 0.0076,
+        "scale_ink": 0.9721,
+        "translate_ink": [
+          -109.76,
+          -258.93
+        ],
+        "target_bbox_if_used": [
+          55,
+          -140,
+          989,
+          917
+        ],
+        "shape_chamfer": 0.036,
+        "reliable": true
+      },
+      "20A7D": {
+        "char": "𠩽",
+        "svg": "anchor-0752-09-02372-20A7D.svg",
+        "svg_sha256": "3901a6b99148a1aac159b9d586e4e6b2217ab440ed682940c2963d8e43175439",
+        "contours": 2,
+        "specks": [],
+        "svg_wh_raw": [
+          946,
+          930
+        ],
+        "svg_wh_ink": [
+          946,
+          930
+        ],
+        "print_wh": [
+          92,
+          93
+        ],
+        "font_bbox": [
+          29,
+          -153,
+          976,
+          767
+        ],
+        "font_wh": [
+          947,
+          920
+        ],
+        "font_center": [
+          502.5,
+          307.0
+        ],
+        "scale_raw_tool": 0.9953,
+        "scale_x": 1.0014,
+        "scale_y": 0.9892,
+        "anisotropy": 0.0122,
+        "scale_ink": 0.9953,
+        "translate_ink": [
+          -170.69,
+          -262.48
+        ],
+        "target_bbox_if_used": [
+          -1,
+          -141,
+          954,
+          942
+        ],
+        "shape_chamfer": 0.059,
+        "reliable": true
+      },
+      "53A4": {
+        "char": "厤",
+        "svg": "anchor-0752-10-02373-53A4.svg",
+        "svg_sha256": "75facaadfc17e8f437ab52fcec980c8f9c2b655b7c595309274359b06f535d9c",
+        "contours": 6,
+        "specks": [],
+        "svg_wh_raw": [
+          982,
+          978
+        ],
+        "svg_wh_ink": [
+          982,
+          978
+        ],
+        "print_wh": [
+          94,
+          98
+        ],
+        "font_bbox": [
+          45,
+          -163,
+          990,
+          778
+        ],
+        "font_wh": [
+          945,
+          941
+        ],
+        "font_center": [
+          517.5,
+          307.5
+        ],
+        "scale_raw_tool": 0.9623,
+        "scale_x": 0.9622,
+        "scale_y": 0.9624,
+        "anisotropy": 0.0002,
+        "scale_ink": 0.9623,
+        "translate_ink": [
+          -106.9,
+          -279.62
+        ],
+        "target_bbox_if_used": [
+          57,
+          -162,
+          980,
+          885
+        ],
+        "shape_chamfer": 0.04,
+        "reliable": true
+      },
+      "539C": {
+        "char": "厜",
+        "svg": "anchor-0752-11-02374-539C.svg",
+        "svg_sha256": "14a7c19221606901bb89e888ec887659800719a53dab36472fd50cb99a2fbc5e",
+        "contours": 3,
+        "specks": [],
+        "svg_wh_raw": [
+          936,
+          890
+        ],
+        "svg_wh_ink": [
+          936,
+          890
+        ],
+        "print_wh": [
+          93,
+          88
+        ],
+        "font_bbox": [
+          41,
+          -133,
+          974,
+          754
+        ],
+        "font_wh": [
+          933,
+          887
+        ],
+        "font_center": [
+          507.5,
+          310.5
+        ],
+        "scale_raw_tool": 0.9967,
+        "scale_x": 0.9963,
+        "scale_y": 0.9971,
+        "anisotropy": 0.0008,
+        "scale_ink": 0.9967,
+        "translate_ink": [
+          -151.89,
+          -245.02
+        ],
+        "target_bbox_if_used": [
+          18,
+          -124,
+          974,
+          961
+        ],
+        "shape_chamfer": 0.028,
+        "reliable": true
+      },
+      "53A5": {
+        "char": "厥",
+        "svg": "anchor-0752-12-02375-53A5.svg",
+        "svg_sha256": "ea2a82d4ed545bf1dd02238935f32a4689f64e0a10412b3738477d7a80d62db5",
+        "contours": 5,
+        "specks": [],
+        "svg_wh_raw": [
+          1000,
+          952
+        ],
+        "svg_wh_ink": [
+          1000,
+          952
+        ],
+        "print_wh": [
+          97,
+          97
+        ],
+        "font_bbox": [
+          55,
+          -135,
+          980,
+          756
+        ],
+        "font_wh": [
+          925,
+          891
+        ],
+        "font_center": [
+          517.5,
+          310.5
+        ],
+        "scale_raw_tool": 0.9305,
+        "scale_x": 0.9254,
+        "scale_y": 0.9356,
+        "anisotropy": 0.0109,
+        "scale_ink": 0.9305,
+        "translate_ink": [
+          -93.15,
+          -237.35
+        ],
+        "target_bbox_if_used": [
+          65,
+          -124,
+          958,
+          889
+        ],
+        "shape_chamfer": 0.044,
+        "reliable": true
+      },
+      "6C12": {
+        "char": "氒",
+        "svg": "anchor-0752-13-K0000.svg",
+        "svg_sha256": "de1f938091eb01617766a3c5498c0eb0fc8ebdd4b09cd24461a70ba826a36160",
+        "contours": 3,
+        "specks": [],
+        "svg_wh_raw": [
+          938,
+          950
+        ],
+        "svg_wh_ink": [
+          938,
+          950
+        ],
+        "print_wh": [
+          93,
+          98
+        ],
+        "font_bbox": [
+          80,
+          -169,
+          940,
+          785
+        ],
+        "font_wh": [
+          860,
+          954
+        ],
+        "font_center": [
+          510.0,
+          308.0
+        ],
+        "scale_raw_tool": 0.9603,
+        "scale_x": 0.9164,
+        "scale_y": 1.0042,
+        "anisotropy": 0.0914,
+        "scale_ink": 0.9603,
+        "translate_ink": [
+          -65.01,
+          -274.63
+        ],
+        "target_bbox_if_used": [
+          98,
+          -158,
+          1020,
+          887
+        ],
+        "shape_chamfer": 0.776,
+        "reliable": false
+      },
+      "28211": {
+        "char": "𨈑",
+        "svg": "anchor-0752-15-K0000.svg",
+        "svg_sha256": "e8530a9fc8c77ac3626b38b2cba50e0bc62c59d664299cae4740f993480176d9",
+        "contours": 2,
+        "specks": [],
+        "svg_wh_raw": [
+          900,
+          1039
+        ],
+        "svg_wh_ink": [
+          900,
+          1039
+        ],
+        "print_wh": [
+          89,
+          104
+        ],
+        "font_bbox": [
+          160,
+          -160,
+          869,
+          773
+        ],
+        "font_wh": [
+          709,
+          933
+        ],
+        "font_center": [
+          514.5,
+          306.5
+        ],
+        "scale_raw_tool": 0.8427,
+        "scale_x": 0.7875,
+        "scale_y": 0.8979,
+        "anisotropy": 0.131,
+        "scale_ink": 0.8427,
+        "translate_ink": [
+          -9.38,
+          -254.2
+        ],
+        "target_bbox_if_used": [
+          134,
+          -152,
+          943,
+          765
+        ],
+        "shape_chamfer": 2.886,
+        "reliable": false
+      },
+      "28210": {
+        "char": "𨈐",
+        "svg": "anchor-0752-16-K0000.svg",
+        "svg_sha256": "2d50c44f8900dbfa2884ec6f5ead5c364f50bd2da9309b1d4ba7eda373093d0b",
+        "contours": 1,
+        "specks": [],
+        "svg_wh_raw": [
+          930,
+          1029
+        ],
+        "svg_wh_ink": [
+          930,
+          1029
+        ],
+        "print_wh": [
+          83,
+          103
+        ],
+        "font_bbox": [
+          84,
+          -158,
+          956,
+          785
+        ],
+        "font_wh": [
+          872,
+          943
+        ],
+        "font_center": [
+          520.0,
+          313.5
+        ],
+        "scale_raw_tool": 0.927,
+        "scale_x": 0.9376,
+        "scale_y": 0.9164,
+        "anisotropy": 0.0229,
+        "scale_ink": 0.927,
+        "translate_ink": [
+          -73.59,
+          -259.97
+        ],
+        "target_bbox_if_used": [
+          84,
+          -147,
+          974,
+          862
+        ],
+        "shape_chamfer": 1.361,
+        "reliable": false
+      },
+      "2315E": {
+        "char": "𣅞",
+        "svg": "anchor-0752-17-K0000.svg",
+        "svg_sha256": "ff8cb121fbff6d1269b2cc87254543d03f21ee82ec6a51aa5f7a69c6a6dda6be",
+        "contours": 2,
+        "specks": [],
+        "svg_wh_raw": [
+          873,
+          1015
+        ],
+        "svg_wh_ink": [
+          873,
+          1015
+        ],
+        "print_wh": [
+          77,
+          102
+        ],
+        "font_bbox": [
+          74,
+          -163,
+          950,
+          781
+        ],
+        "font_wh": [
+          876,
+          944
+        ],
+        "font_center": [
+          512.0,
+          309.0
+        ],
+        "scale_raw_tool": 0.9664,
+        "scale_x": 1.0029,
+        "scale_y": 0.9299,
+        "anisotropy": 0.0756,
+        "scale_ink": 0.9664,
+        "translate_ink": [
+          -126.07,
+          -281.3
+        ],
+        "target_bbox_if_used": [
+          38,
+          -164,
+          966,
+          888
+        ],
+        "shape_chamfer": 1.034,
+        "reliable": false
+      }
+    },
+    "target": {
+      "raw": [
+        170.0,
+        121.9,
+        1130.0,
+        1210.0
+      ],
+      "ink": [
+        170.0,
+        121.9,
+        1130.0,
+        1210.0
+      ],
+      "specks": [],
+      "contours": 5,
+      "print_wh": [
+        97,
+        109
+      ]
+    },
+    "print_measure": [
+      {
+        "codepoint": "U+20A78",
+        "svg": "anchor-0752-01-02365-20A78.svg",
+        "ncc_peak": 0.945,
+        "svg_ink_wh": [
+          107,
+          99
+        ],
+        "print_ink_wh": [
+          99,
+          99
+        ],
+        "print_ink_bbox": [
+          885,
+          305,
+          984,
+          404
+        ]
+      },
+      {
+        "codepoint": "U+20A79",
+        "svg": "anchor-0752-02-02366-20A79.svg",
+        "ncc_peak": 0.9007,
+        "svg_ink_wh": [
+          101,
+          97
+        ],
+        "print_ink_wh": [
+          97,
+          95
+        ],
+        "print_ink_bbox": [
+          884,
+          1048,
+          981,
+          1143
+        ]
+      },
+      {
+        "codepoint": "U+53A0",
+        "svg": "anchor-0752-03-02367-53A0.svg",
+        "ncc_peak": 0.9321,
+        "svg_ink_wh": [
+          94,
+          94
+        ],
+        "print_ink_wh": [
+          93,
+          94
+        ],
+        "print_ink_bbox": [
+          771,
+          364,
+          864,
+          458
+        ]
+      },
+      {
+        "codepoint": "U+2855F",
+        "svg": "anchor-0752-04-K0000.svg",
+        "ncc_peak": 0.9332,
+        "svg_ink_wh": [
+          90,
+          98
+        ],
+        "print_ink_wh": [
+          88,
+          99
+        ],
+        "print_ink_bbox": [
+          776,
+          585,
+          864,
+          684
+        ]
+      },
+      {
+        "codepoint": "U+53A1",
+        "svg": "anchor-0752-05-02368-53A1.svg",
+        "ncc_peak": 0.9127,
+        "svg_ink_wh": [
+          105,
+          98
+        ],
+        "print_ink_wh": [
+          101,
+          98
+        ],
+        "print_ink_bbox": [
+          763,
+          1278,
+          864,
+          1376
+        ]
+      },
+      {
+        "codepoint": "U+20A7A",
+        "svg": "anchor-0752-06-02369-20A7A.svg",
+        "ncc_peak": 0.9238,
+        "svg_ink_wh": [
+          98,
+          111
+        ],
+        "print_ink_wh": [
+          95,
+          113
+        ],
+        "print_ink_bbox": [
+          653,
+          357,
+          748,
+          470
+        ]
+      },
+      {
+        "codepoint": "U+20A7B",
+        "svg": "anchor-0752-07-02370-20A7B.svg",
+        "ncc_peak": 0.8808,
+        "svg_ink_wh": [
+          104,
+          95
+        ],
+        "print_ink_wh": [
+          101,
+          95
+        ],
+        "print_ink_bbox": [
+          527,
+          1100,
+          628,
+          1195
+        ]
+      },
+      {
+        "codepoint": "U+20A7C",
+        "svg": "anchor-0752-08-02371-20A7C.svg",
+        "ncc_peak": 0.929,
+        "svg_ink_wh": [
+          96,
+          95
+        ],
+        "print_ink_wh": [
+          95,
+          99
+        ],
+        "print_ink_bbox": [
+          415,
+          416,
+          510,
+          515
+        ]
+      },
+      {
+        "codepoint": "U+20A7D",
+        "svg": "anchor-0752-09-02372-20A7D.svg",
+        "ncc_peak": 0.9045,
+        "svg_ink_wh": [
+          95,
+          93
+        ],
+        "print_ink_wh": [
+          92,
+          93
+        ],
+        "print_ink_bbox": [
+          414,
+          876,
+          506,
+          969
+        ]
+      },
+      {
+        "codepoint": "U+53A4",
+        "svg": "anchor-0752-10-02373-53A4.svg",
+        "ncc_peak": 0.9116,
+        "svg_ink_wh": [
+          98,
+          98
+        ],
+        "print_ink_wh": [
+          94,
+          98
+        ],
+        "print_ink_bbox": [
+          419,
+          1443,
+          513,
+          1541
+        ]
+      },
+      {
+        "codepoint": "U+539C",
+        "svg": "anchor-0752-11-02374-539C.svg",
+        "ncc_peak": 0.8964,
+        "svg_ink_wh": [
+          94,
+          89
+        ],
+        "print_ink_wh": [
+          93,
+          88
+        ],
+        "print_ink_bbox": [
+          297,
+          931,
+          390,
+          1019
+        ]
+      },
+      {
+        "codepoint": "U+53A5",
+        "svg": "anchor-0752-12-02375-53A5.svg",
+        "ncc_peak": 0.9165,
+        "svg_ink_wh": [
+          100,
+          95
+        ],
+        "print_ink_wh": [
+          97,
+          97
+        ],
+        "print_ink_bbox": [
+          179,
+          302,
+          276,
+          399
+        ]
+      },
+      {
+        "codepoint": "U+6C12",
+        "svg": "anchor-0752-13-K0000.svg",
+        "ncc_peak": 0.9134,
+        "svg_ink_wh": [
+          94,
+          95
+        ],
+        "print_ink_wh": [
+          93,
+          98
+        ],
+        "print_ink_bbox": [
+          180,
+          536,
+          273,
+          634
+        ]
+      },
+      {
+        "codepoint": "U+28211",
+        "svg": "anchor-0752-15-K0000.svg",
+        "ncc_peak": 0.9003,
+        "svg_ink_wh": [
+          90,
+          104
+        ],
+        "print_ink_wh": [
+          89,
+          104
+        ],
+        "print_ink_bbox": [
+          188,
+          757,
+          277,
+          861
+        ]
+      },
+      {
+        "codepoint": "U+28210",
+        "svg": "anchor-0752-16-K0000.svg",
+        "ncc_peak": 0.922,
+        "svg_ink_wh": [
+          93,
+          103
+        ],
+        "print_ink_wh": [
+          83,
+          103
+        ],
+        "print_ink_bbox": [
+          192,
+          870,
+          275,
+          973
+        ]
+      },
+      {
+        "codepoint": "U+2315E",
+        "svg": "anchor-0752-17-K0000.svg",
+        "ncc_peak": 0.9078,
+        "svg_ink_wh": [
+          87,
+          102
+        ],
+        "print_ink_wh": [
+          77,
+          102
+        ],
+        "print_ink_bbox": [
+          195,
+          983,
+          272,
+          1085
+        ]
+      },
+      {
+        "codepoint": "U+2C1CC",
+        "svg": "target-0752-14-K0000.svg",
+        "ncc_peak": 0.9191,
+        "svg_ink_wh": [
+          96,
+          109
+        ],
+        "print_ink_wh": [
+          97,
+          109
+        ],
+        "print_ink_bbox": [
+          181,
+          642,
+          278,
+          751
+        ]
+      }
+    ],
+    "same_print_class": [
+      "20A7A"
+    ],
+    "primary": "U+20A7A",
+    "conclusion": "SVG 坐标系与原刻一致：17 个字形在原页扫描上各命中一处（相关峰 0.88–0.94），SVG 尺寸与原刻墨迹吻合（相差不超过 5 px），例外是 𠩹（U+20A79；SVG 102×97 px，原刻量得 97×95 px，相关峰 0.90）、𨈐（U+28210；SVG 93×103 px，原刻量得 83×103 px，相关峰 0.92）、𣅞（U+2315E；SVG 87×102 px，原刻量得 77×102 px，相关峰 0.91）。可靠的 10 个锚字 scale 从 0.8580（𠩺）到 1.0117（厠）——字体把每个字重新装进高度约 920 的框（纵心约 310），原刻刻得小的字比例大。字头 厥 本身在原刻 97×97 px（scale 0.9305），宽高至少一项与目标相差超过 5%，不在同档。目标在原刻 97×109 px。同档＝原刻宽高都与目标相差不超过 5% 且写法可靠的锚字，共 1 个；取其中 scale 居中的 𠩺 U+20A7A 为主锚（原刻 95×113 px，scale 0.8580）。旁证：10 个可靠锚字 scale 的均值 0.9453，按原刻面积线性拟合在目标处的预测 0.8666。不可靠的锚字：𠩸 U+20A78（字形一致性 chamfer 0.068，横纵 scale 相对差 3.1%）；𨕟 U+2855F（字形一致性 chamfer 1.022）；氒 U+6C12（字形一致性 chamfer 0.776，横纵 scale 相对差 9.1%）；𨈑 U+28211（字形一致性 chamfer 2.886，横纵 scale 相对差 13.1%）；𨈐 U+28210（字形一致性 chamfer 1.361）；𣅞 U+2315E（字形一致性 chamfer 1.034，横纵 scale 相对差 7.6%），只作旁证。"
+  },
+  "annotation": {
+    "path": "kangxi-gold/annotations/0752.gj",
+    "exists": true,
+    "sha256": "43db798e664fe0e37c84551019cc1b024c732f5c09a7d3460f98f8c67ced4de2",
+    "tracked": false,
+    "head_blob": null,
+    "target_occurrences": 1,
+    "edit_history_exists": true,
+    "edit_history_records": 9,
+    "note": "正文已写作 #氒𬇌𨈑𨈐𣅞（U+2C1CC 出现于该行）；本次不改 .gj"
+  },
+  "rollback": {
+    "git_head": "ed19192243d144ede7c797f4cff37284c2d2cb89",
+    "font_git_blob": "9070432c53c5f50d1c4d1df3b87dba4655e52b79",
+    "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-large.ttf.0bd322b87ef22b88e41911310e30bdc1f6f0b36426a98e38decdf25694c85250.ttf（按补前哈希命名，gitignore 内）"
+  }
+}
