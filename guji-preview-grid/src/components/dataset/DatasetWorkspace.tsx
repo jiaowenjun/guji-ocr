@@ -31,13 +31,14 @@ import { activeCellRect, compareBlankCells } from "./scan-grid";
 import { cellKey, findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 import { resolveRings, type RingHint } from "./circled-labels";
 import { fuseRingStrokes, ringStrokeHeads, withholdUncertain } from "./ring-strokes";
+import { ringInlineHint, ringKey, ringPreview, ringShown } from "./ring-previews";
+import { findTailHint, tailKey } from "./tail-hint";
 
 const SAVE_SHORTCUT_HINT = /Mac|iPod|iPhone|iPad/.test(navigator.platform) ? "⌘S" : "Ctrl+S";
 /** 编辑器栏表头里「未保存」的几种情形：自动保存进行中，或没写上（带上原因） */
 const unsavedLabel = (status: SaveStatus) =>
   status.state === "error" ? `未保存：${status.error}` : status.state === "saved" ? "未保存" : "未保存 · 自动保存中…";
 const stem = (page: number) => String(page).padStart(4, "0");
-const ringKey = ({ band, x, y }: RingHint["ring"]) => `ring:${band}:${x}:${y}`;
 /** 右键删除的提示，按原图格记；只属于记下时的那一页 */
 interface Dismissed { page: number | undefined; cells: ReadonlySet<string> }
 const NO_CELLS: ReadonlySet<string> = new Set();
@@ -122,31 +123,9 @@ export function DatasetWorkspace({
   // 空格高亮常开、与格线无关；网格识别常开——光标字格描边需要大列锚点，
   // 与字格开关解耦，识别结果按页缓存。
   const scanGrid = useScanGrid(entry, laidPages[0], true);
-  const blankCells = useMemo(() => {
-    const current = laidPages[0];
-    return scanGrid.grid && current?.no === page
-      ? new Map([[current, compareBlankCells(current, scanGrid.grid)]]) : undefined;
-  }, [scanGrid.grid, laidPages, page]);
-  const frame = laidPages[0] ? getPageFrame(laidPages[0]) : null;
-  const cols = frame?.cols ?? 0;
-  // 原图空格 → 转写缺 * 的位置（阅读序对齐，不随光标变化）；点提示只改编辑缓冲，保存交给自动保存
-  const found = useMemo(() => {
-    const current = laidPages[0];
-    return scanGrid.grid && current?.no === page ? findMissingStars(irDoc, current, scanGrid.grid, text ?? "") : [];
-  }, [irDoc, laidPages, page, scanGrid.grid, text]);
   // 右键删除的提示：同一原图格在继续编辑后不再出现，换页即清
   const [dismissed, setDismissed] = useState<Dismissed>({ page: undefined, cells: NO_CELLS });
   const dismissedCells = dismissed.page === page ? dismissed.cells : NO_CELLS;
-  const starHints = useMemo(
-    () => (dismissedCells.size ? found.filter((hint) => !dismissedCells.has(cellKey(hint.scan))) : found),
-    [found, dismissedCells],
-  );
-  const inlineHints = useMemo(
-    () => starHints.map((hint) => ({
-      id: cellKey(hint.scan), pos: hint.insertAt, title: hintTitle(hint), insert: "*".repeat(hint.count), uncertain: !hint.certain,
-    })),
-    [starHints],
-  );
   // 原图圈注 → 转写里对应的圈注（整页阅读序对齐，不随光标变化）；未录的左键补 #(标签)，只改编辑缓冲
   const ringBase = useMemo(() => {
     const current = laidPages[0];
@@ -183,37 +162,88 @@ export function DatasetWorkspace({
     () => (dismissedCells.size ? ringHints.filter((hint) => hint.done || !dismissedCells.has(ringKey(hint.ring))) : ringHints),
     [ringHints, dismissedCells],
   );
+  // 渲染图排的不是当前文本，而是「把未录的圈注都补上之后」的页面：圈注各占一个大字格、字头顺次下移，与补上之后的
+  // 版面一致，确认时版面不再跳动（ring-previews.ts）。这份假文本只给渲染图用：光标定位、缺 * 的落点在两套偏移之间
+  // 换算，编辑器与原图侧的提示用的仍是真实偏移。没有要补的圈注时就是当前文本本身。
+  const preview = useMemo(() => ringPreview(text ?? "", visibleRings), [text, visibleRings]);
+  const shown = useMemo(() => {
+    if (!preview || !config) return null;
+    const doc = applyBookLayout(gj2ir(preview.text), config.layout);
+    return { doc, pages: layout3(doc), text: preview.text };
+  }, [preview, config]);
+  const shownDoc = shown?.doc ?? irDoc, shownPages = shown?.pages ?? laidPages, shownText = shown?.text ?? text ?? "";
+  const shownPage = shownPages[0];
+  const blankCells = useMemo(() => {
+    const current = shownPage;
+    return scanGrid.grid && current?.no === page
+      ? new Map([[current, compareBlankCells(current, scanGrid.grid)]]) : undefined;
+  }, [scanGrid.grid, shownPage, page]);
+  const frame = shownPage ? getPageFrame(shownPage) : null;
+  const cols = frame?.cols ?? 0;
+  // 原图空格 → 转写缺 * 的位置（阅读序对齐，不随光标变化）；点提示只改编辑缓冲，保存交给自动保存。
+  // 对齐在渲染图排的那份文本上做，落点换算回真实偏移
+  const found = useMemo(() => {
+    const current = shownPage;
+    if (!(scanGrid.grid && current?.no === page)) return [];
+    const hints = findMissingStars(shownDoc, current, scanGrid.grid, shownText);
+    return preview ? hints.map((hint) => ({ ...hint, insertAt: preview.back(hint.insertAt), rangeEnd: preview.back(hint.rangeEnd) })) : hints;
+  }, [shownDoc, shownPage, shownText, preview, page, scanGrid.grid]);
+  const starHints = useMemo(
+    () => (dismissedCells.size ? found.filter((hint) => !dismissedCells.has(cellKey(hint.scan))) : found),
+    [found, dismissedCells],
+  );
+  // 页尾待核：页尾（最左大列的底部）留着原图有墨、渲染为空的红格时，把库文邻文的第一字预先画在第一格上；
+  // 左键补到页尾（注释行保持在最后），右键删除提示。每次渲染现算（一行注释、一列红格），不另设 hook——
+  // 加了热更新会重挂校对区
+  // 红格取自渲染图排的那一页，替换范围换算回真实文本的偏移
+  const tailPage = shownPage;
+  const tailFound = tailPage && tailPage.no === page ? findTailHint(tailPage, blankCells?.get(tailPage), shownText) : null;
+  const tailReal = tailFound && preview ? { ...tailFound, replaceFrom: preview.back(tailFound.replaceFrom), replaceTo: preview.back(tailFound.replaceTo) } : tailFound;
+  const tailHint = tailReal && !dismissedCells.has(tailKey(tailReal.cell)) ? tailReal : null;
+  // 圈注预览在渲染图上的格，以及只为排版补进去、不画环的那些带圈大字
+  const ringMarks = useMemo(
+    () => (preview && shownPage ? ringShown(preview, shownPage, shownDoc) : null),
+    [preview, shownPage, shownDoc],
+  );
+  // 编辑器里的预览：缺 * 的位置画 *，未录的圈注在插入位置画 #(标签)。缺 * 在前：同一位置只能画一个标记时它优先
+  const inlineHints = useMemo(() => [
+    ...starHints.map((hint) => ({
+      id: cellKey(hint.scan), pos: hint.insertAt, title: hintTitle(hint), insert: "*".repeat(hint.count), uncertain: !hint.certain,
+    })),
+    ...visibleRings.flatMap((hint) => { const inline = ringInlineHint(hint); return inline ? [inline] : []; }),
+  ], [starHints, visibleRings]);
 
-  // ---- 编辑器 ↔ 渲染列联动（当前 IR 的 src 偏移） ----
+  // ---- 编辑器 ↔ 渲染列联动（渲染图排的那份文本的 src 偏移；定位回编辑器时换算成真实偏移） ----
   const [cursor, setCursor] = useState<number | null>(null);
   const editorRef = useRef<GujiEditorHandle>(null);
+  const cursorAt = cursor === null || !preview ? cursor : preview.at(cursor);
   // 单字联动：charIndex 随文本重建（词法产物），光标移动只做二分定位
-  const charIndex = useMemo(() => buildCharIndex(irDoc), [irDoc]);
+  const charIndex = useMemo(() => buildCharIndex(shownDoc), [shownDoc]);
   const highlight = useMemo(
     () => ({
-      ...highlightAt(irDoc, cursor),
-      char: charHighlightAt(charIndex, text ?? "", cursor),
+      ...highlightAt(shownDoc, cursorAt),
+      char: charHighlightAt(charIndex, shownText, cursorAt),
     }),
-    [irDoc, charIndex, text, cursor],
+    [shownDoc, charIndex, shownText, cursorAt],
   );
   // 原图侧光标字格描边：网格定位成功且当前渲染页即本页时才有坐标可映射
   const scanActive = useMemo(
-    () => scanGrid.grid && laidPages[0]?.no === page ? activeCellRect(laidPages[0], highlight.char) : null,
-    [scanGrid.grid, laidPages, page, highlight.char],
+    () => scanGrid.grid && shownPage?.no === page ? activeCellRect(shownPage, highlight.char) : null,
+    [scanGrid.grid, shownPage, page, highlight.char],
   );
   const onBandClick = useCallback(
     (p: number, i: number) => {
-      const target = bandCursorTarget(irDoc, text ?? "", p, i);
-      if (target !== null) editorRef.current?.revealPosition(target);
+      const target = bandCursorTarget(shownDoc, shownText, p, i);
+      if (target !== null) editorRef.current?.revealPosition(preview ? preview.back(target) : target);
     },
-    [irDoc, text],
+    [shownDoc, shownText, preview],
   );
   const onCharDoubleClick = useCallback(
     (char: CharHighlight) => {
-      const target = charCursorTarget(charIndex, text ?? "", char);
-      if (target !== null) editorRef.current?.revealPosition(target);
+      const target = charCursorTarget(charIndex, shownText, char);
+      if (target !== null) editorRef.current?.revealPosition(preview ? preview.back(target) : target);
     },
-    [charIndex, text],
+    [charIndex, shownText, preview],
   );
   // 标记：左键补上（不确定的补在区间开头）；右键删除提示——只是不再显示，不动文本
   const onScanHint = useCallback((hint: MissingStarHint) => {
@@ -294,7 +324,7 @@ export function DatasetWorkspace({
                 image={entry.image}
                 alt={`康熙字典 第 ${page} 页扫描图`}
                 grid={scanGrid.grid}
-                page={laidPages[0]?.no === page ? laidPages[0] : undefined}
+                page={shownPage?.no === page ? shownPage : undefined}
                 onCharDoubleClick={onCharDoubleClick}
               >
                 <ScanGridOverlay state={scanGrid} cells={cells} active={scanActive} />
@@ -315,18 +345,26 @@ export function DatasetWorkspace({
       <ResizablePanel defaultSize={28.5} minSize={20}>
         <div className="flex h-full flex-col">
           <ColumnHeader>
-            矩阵 · {cols / (laidPages[0]?.config.smallColumnsPerBand ?? 1)} 大列 × {(frame?.rows ?? 0) / (laidPages[0]?.config.largeRows ?? 1)} 大字格 · 字格 {unit.toFixed(1)}px · 与原图版框对齐
+            矩阵 · {cols / (shownPage?.config.smallColumnsPerBand ?? 1)} 大列 × {(frame?.rows ?? 0) / (shownPage?.config.largeRows ?? 1)} 大字格 · 字格 {unit.toFixed(1)}px · 与原图版框对齐
           </ColumnHeader>
           <ScrollArea className="min-h-0 flex-1" ref={scrollVPRef}>
             <div className="relative flex justify-center p-2">
               {entry && !scanGrid.grid ? <ScanGridStatus state={scanGrid} label="空格对照" /> : null}
-              {laidPages.length > 0 ? (
+              {shownPages.length > 0 ? (
                 <StarHintedMatrix
-                  pages={laidPages}
+                  pages={shownPages}
                   starHints={starHints}
                   onStarHint={onScanHint}
                   onStarDismiss={dismissScanHint}
-                  overlays={irDoc.overlays}
+                  ringHints={visibleRings}
+                  ringCells={ringMarks?.cells ?? []}
+                  onRingHint={onRingHint}
+                  onRingDismiss={dismissRing}
+                  tailHint={tailHint}
+                  onTailHint={(hint) => editorRef.current?.insertText(hint.replaceFrom, hint.insert, undefined, { to: hint.replaceTo, caret: hint.caret })}
+                  onTailDismiss={(hint) => dismissCell(tailKey(hint.cell))}
+                  overlays={shownDoc.overlays}
+                  ghosts={ringMarks?.circles}
                   rules={false}
                   cells={cells}
                   blankCells={blankCells}

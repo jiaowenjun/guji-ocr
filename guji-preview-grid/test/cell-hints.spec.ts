@@ -54,6 +54,29 @@ describe("渲染图的可点击字格提示（MatrixPages 的 cellHints）", () 
     expect(buttons(container)).toEqual([]);
   });
 
+  it("带标签的提示（圈注预览）：环画在标记里、多一圈 m-cell-hint-ring；多字的标签与合字一样纵向叠放", () => {
+    const ring: CellHint = {
+      key: "ring:0:940:226", title: "原图圈注「九」（右起第1大列 · 第1行上方）—— 转写未录，左键在字头前补 #(九)，右键删除提示",
+      label: "九", colStart: 14, colEnd: 16, rowStart: 0, rowEnd: 2,
+    };
+    const twelve: CellHint = { ...ring, key: "ring:1:820:227", title: "落点在此不能确定", label: "十二", uncertain: true, colStart: 12, colEnd: 14 };
+    container.innerHTML = renderToStaticMarkup(createElement(MatrixPages, { ...props, cellHints: new Map([[page, [...hints, ring, twelve]]]) }));
+    const [a, b, c, d] = buttons(container);
+    // 缺 * 的标记没有字面，也没有环
+    expect([a.textContent, b.textContent, a.hasAttribute("data-cell-hint-ring")]).toEqual(["", "", false]);
+    expect([c, d].map((button) => [button.dataset.cellHint, button.dataset.cellHintRing, button.className, button.style.gridColumn, button.style.gridRow, button.title])).toEqual([
+      ["certain", "", "m-cell-hint m-cell-hint-ring", "15 / 17", "1 / 3", ring.title],
+      ["uncertain", "", "m-cell-hint m-cell-hint-ring m-cell-hint-uncertain", "13 / 15", "1 / 3", twelve.title],
+    ]);
+    expect(c.querySelector(".m-ring-hint")?.textContent).toBe("九");
+    expect(c.querySelector(".stack")).toBeNull();
+    const stack = d.querySelector<HTMLElement>(".m-ring-hint .stack")!;
+    expect(stack.textContent).toBe("十二");
+    expect(stack.style.getPropertyValue("--guji-stack")).toBe("0.5");
+    // 环只是标记里的装饰：读屏只读按钮的说明
+    expect(c.querySelector(".m-ring-hint")?.getAttribute("aria-hidden")).toBe("true");
+  });
+
   it("左键：把提示交给 onCellHint，不触发大列的单击定位", async () => {
     const onCellHint = vi.fn(), onBandClick = vi.fn();
     await act(async () => root.render(createElement(MatrixPages, { ...props, cellHints: new Map([[page, hints]]), onCellHint, onBandClick })));

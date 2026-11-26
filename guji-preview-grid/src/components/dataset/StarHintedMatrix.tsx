@@ -1,9 +1,13 @@
-// 渲染图 + 缺 * 提示。坐标换算在 star-cell-hints.ts；点击沿用原图侧、编辑器侧的两个回调，三处行为一致。
-// 只改编辑缓冲，写盘交给自动保存。
-import { useCallback, useMemo, type ComponentProps } from "react";
-import { MatrixPages } from "@/components/matrix/MatrixPages";
+// 渲染图 + 缺 * 提示、圈注预览、页尾候选字。坐标换算在 star-cell-hints.ts、ring-previews.ts、tail-hint.ts；
+// 点击沿用原图侧、编辑器侧的回调，三处行为一致。只改编辑缓冲，写盘交给自动保存。
+// pages 是「未录的圈注都补上之后」排出来的页面（见 DatasetWorkspace），圈注预览因此各占一格。
+import { useMemo, type ComponentProps } from "react";
+import { MatrixPages, type CellHint } from "@/components/matrix/MatrixPages";
+import type { RingHint } from "./circled-labels";
 import { cellKey, type MissingStarHint } from "./missing-stars";
+import { ringKey } from "./ring-previews";
 import { starCellHints } from "./star-cell-hints";
+import { tailCellHint, tailKey, type TailHint } from "./tail-hint";
 
 type Props = Omit<ComponentProps<typeof MatrixPages>, "cellHints" | "onCellHint" | "onCellHintDismiss"> & {
   /** 当前页的缺 * 提示（已滤掉右键删除的） */
@@ -12,20 +16,50 @@ type Props = Omit<ComponentProps<typeof MatrixPages>, "cellHints" | "onCellHint"
   onStarHint: (hint: MissingStarHint) => void;
   /** 右键：删除这个提示 */
   onStarDismiss: (hint: MissingStarHint) => void;
+  /** 当前页的圈注（已滤掉右键删除的）：转写里还没有的画成预览，已录的不画 */
+  ringHints?: readonly RingHint[];
+  /** 圈注预览在渲染图上的格：按 pages 的版式算出（ring-previews.ts 的 ringShown） */
+  ringCells?: readonly CellHint[];
+  /** 左键：补上圈注 */
+  onRingHint?: (hint: RingHint) => void;
+  /** 右键：删除这个提示 */
+  onRingDismiss?: (hint: RingHint) => void;
+  /** 页尾待核的候选字（已滤掉右键删除的）：预先画在页尾第一处红格上 */
+  tailHint?: TailHint | null;
+  /** 左键：补到页尾 */
+  onTailHint?: (hint: TailHint) => void;
+  /** 右键：删除这个提示 */
+  onTailDismiss?: (hint: TailHint) => void;
 };
 
-export function StarHintedMatrix({ pages, starHints, onStarHint, onStarDismiss, ...rest }: Props) {
+export function StarHintedMatrix({ pages, starHints, onStarHint, onStarDismiss, ringHints = [], ringCells = [], onRingHint, onRingDismiss, tailHint, onTailHint, onTailDismiss, ...rest }: Props) {
   const page = pages[0];
-  const cellHints = useMemo(() => (page ? starCellHints(page, starHints) : []), [page, starHints]);
-  const byKey = useMemo(() => new Map(starHints.map((hint) => [cellKey(hint.scan), hint])), [starHints]);
-  const hintAt = useCallback((key: string) => byKey.get(key), [byKey]);
+  const tailCell = page && tailHint ? tailCellHint(page, tailHint) : null;
+  const cellHints = useMemo(
+    () => (page ? [...starCellHints(page, starHints), ...ringCells, ...(tailCell ? [tailCell] : [])] : []),
+    [page, starHints, ringCells, tailCell],
+  );
+  // 三种提示的 key 不会撞：缺 * 的是「大列:列:行」，圈注带 ring: 前缀，页尾候选字带 tail: 前缀
+  const byKey = useMemo(() => new Map<string, MissingStarHint | RingHint | TailHint>([
+    ...starHints.map((hint) => [cellKey(hint.scan), hint] as const),
+    ...ringHints.map((hint) => [ringKey(hint.ring), hint] as const),
+    ...(tailHint ? [[tailKey(tailHint.cell), tailHint] as const] : []),
+  ]), [starHints, ringHints, tailHint]);
+  // 左键补上、右键删除：按 key 找回提示，交给各自的回调
+  const act = (key: string, onStar: (hint: MissingStarHint) => void, onRing?: (hint: RingHint) => void, onTail?: (hint: TailHint) => void) => {
+    const hint = byKey.get(key);
+    if (!hint) return;
+    if ("scan" in hint) onStar(hint);
+    else if ("ring" in hint) onRing?.(hint);
+    else onTail?.(hint);
+  };
   return (
     <MatrixPages
       {...rest}
       pages={pages}
       cellHints={page && cellHints.length ? new Map([[page, cellHints]]) : undefined}
-      onCellHint={(key) => { const hint = hintAt(key); if (hint) onStarHint(hint); }}
-      onCellHintDismiss={(key) => { const hint = hintAt(key); if (hint) onStarDismiss(hint); }}
+      onCellHint={(key) => act(key, onStarHint, onRingHint, onTailHint)}
+      onCellHintDismiss={(key) => act(key, onStarDismiss, onRingDismiss, onTailDismiss)}
     />
   );
 }

@@ -25,7 +25,13 @@ export interface CellHint {
   colEnd: number;
   rowStart: number;
   rowEnd: number;
+  /** 环里的标签（圈注预览）：给了就在标记里照真实圈注的环画出来；缺省是没有字面的标记（如缺 *） */
+  label?: string;
+  /** 预先画在格子里的字（页尾待核的候选字）：按正文小字的字体字号画出来；缺省没有字面 */
+  char?: string;
 }
+
+const NO_GHOSTS: ReadonlySet<string> = new Set();
 
 export function MatrixPages({
   pages,
@@ -36,6 +42,7 @@ export function MatrixPages({
   cellHints,
   onCellHint,
   onCellHintDismiss,
+  ghosts,
   highlight,
   onBandClick,
   onCharDoubleClick,
@@ -52,6 +59,8 @@ export function MatrixPages({
   cellHints?: ReadonlyMap<L3Page, readonly CellHint[]>;
   onCellHint?: (key: string) => void;
   onCellHintDismiss?: (key: string) => void;
+  /** 预览的圈注（转写里还没有、只为排版补进来的）：这些带圈大字只占位，不画环——环由盖在上面的提示画 */
+  ghosts?: ReadonlySet<string>;
   highlight?: RenderHighlight;
   onBandClick?: (page: number, index: number) => void;
   onCharDoubleClick?: (char: CharHighlight) => void;
@@ -62,6 +71,7 @@ export function MatrixPages({
       .filter((o): o is Extract<IROverlay, { kind: "circle" }> => o.kind === "circle")
       .map((o) => o.target),
   );
+  const hidden = ghosts ?? NO_GHOSTS;
   const index = useMemo(() => indexLayout(pages), [pages]);
   const boxes = useMemo(() => projectBooks(pages, overlays, index), [pages, overlays, index]);
   const ch = highlight?.char;
@@ -80,6 +90,7 @@ export function MatrixPages({
             cellHints={cellHints?.get(pg)}
             onCellHint={onCellHint}
             onCellHintDismiss={onCellHintDismiss}
+            ghosts={hidden}
             circled={circled}
             boxes={boxes.get(pg) ?? []}
             activeCell={activeCell}
@@ -101,6 +112,7 @@ function MatrixPageView({
   cellHints,
   onCellHint,
   onCellHintDismiss,
+  ghosts,
   circled,
   boxes,
   activeCell,
@@ -115,6 +127,7 @@ function MatrixPageView({
   cellHints?: readonly CellHint[];
   onCellHint?: (key: string) => void;
   onCellHintDismiss?: (key: string) => void;
+  ghosts: ReadonlySet<string>;
   circled: Set<string>;
   boxes: BookBox[];
   activeCell: ReturnType<typeof locateCell>;
@@ -175,6 +188,7 @@ function MatrixPageView({
               atLeftEdge={page.colStarts[bi] + colOffset === 0}
               warning={page.diagnostics.filter((d) => d.bandId === band.id).map((d) => d.message).join("；")}
               circled={circled}
+              ghosts={ghosts}
               active={highlight?.band?.page === page.no && highlight.band.index === bi}
               activeItem={activeItem}
               activeCell={activeItem?.kind === "run" ? activeCell?.index : undefined}
@@ -224,14 +238,25 @@ function MatrixPageView({
           type="button"
           data-cell-hint={hint.uncertain ? "uncertain" : "certain"}
           data-cell-hint-key={hint.key}
-          className={`m-cell-hint${hint.uncertain ? " m-cell-hint-uncertain" : ""}`}
+          data-cell-hint-ring={hint.label !== undefined ? "" : undefined}
+          data-cell-hint-char={hint.char !== undefined ? "" : undefined}
+          className={`m-cell-hint${hint.label !== undefined ? " m-cell-hint-ring" : ""}${hint.char !== undefined ? " m-cell-hint-char" : ""}${hint.uncertain ? " m-cell-hint-uncertain" : ""}`}
           title={hint.title}
           aria-label={hint.title}
           style={{ gridColumn: `${hint.colStart + 1} / ${hint.colEnd + 1}`, gridRow: `${hint.rowStart + 1} / ${hint.rowEnd + 1}` }}
           onClick={(event) => { event.stopPropagation(); onCellHint?.(hint.key); }}
           // 右键（mac 上还有 Ctrl-点按）：删除提示，不弹系统菜单
           onContextMenu={(event) => { event.preventDefault(); event.stopPropagation(); onCellHintDismiss?.(hint.key); }}
-        />
+        >
+          {/* 圈注预览：环与真实圈注同一副尺寸；多字标签与合字一样在环内纵向叠放 */}
+          {hint.label !== undefined ? (
+            <span className="m-ring-hint" aria-hidden="true">
+              {[...hint.label].length > 1 ? <span className="stack" style={{ "--guji-stack": 1 / [...hint.label].length } as CSSProperties}>{hint.label}</span> : hint.label}
+            </span>
+          ) : null}
+          {/* 页尾待核的候选字：就是补上之后这一格里的样子 */}
+          {hint.char}
+        </button>
       ))}
       {hiddenCols > 0 && (
         <div className="m-over-left" role="img" aria-label={leftOverflowLabel} title={leftOverflowLabel}>
@@ -245,7 +270,7 @@ function MatrixPageView({
 /** 每列仅接收自己的高亮；memo 跳过 map 中高亮未变的列。 */
 const MatrixBand = memo(function MatrixBand({
   band, config, pageNo, bandIndex, colStart, atLeftEdge, warning,
-  circled, active, activeItem, activeCell, onBandClick, onCharDoubleClick,
+  circled, ghosts, active, activeItem, activeCell, onBandClick, onCharDoubleClick,
 }: {
   band: L3Band;
   config: IRLayoutConfig;
@@ -255,6 +280,8 @@ const MatrixBand = memo(function MatrixBand({
   atLeftEdge: boolean;
   warning: string;
   circled: Set<string>;
+  /** 预览的圈注：只占位，不画环 */
+  ghosts: ReadonlySet<string>;
   active: boolean;
   activeItem: L3Item | null;
   activeCell?: number;
@@ -283,6 +310,7 @@ const MatrixBand = memo(function MatrixBand({
           key={i}
           item={item}
           circled={circled}
+          ghosts={ghosts}
           activeLarge={item.kind === "large" && item === activeItem}
           activeCell={item === activeItem ? activeCell : undefined}
           rowCap={config.rowCap}
@@ -343,6 +371,7 @@ function CellRules({ cols, rows, largeCols, largeRows }: {
 function ItemView({
   item,
   circled,
+  ghosts,
   activeLarge,
   activeCell,
   rowCap,
@@ -352,6 +381,8 @@ function ItemView({
 }: {
   item: L3Item;
   circled: Set<string>;
+  /** 预览的圈注：只占位，不画环 */
+  ghosts: ReadonlySet<string>;
   /** 单字联动：光标前一字符为该大字/合字格 */
   activeLarge?: boolean;
   /** 单字联动：光标前一字符为该 run 的第 activeCell 字 */
@@ -393,6 +424,8 @@ function ItemView({
     const active = activeLarge ? " m-char-active" : "";
     const cut = clipped ? " m-clipped" : "";
     if (circled.has(item.elId)) {
+      // 预览的圈注（转写里还没有）：这一格只留空位，环由盖在上面的提示画（cellHints）
+      if (ghosts.has(item.elId)) return <div className={`m-circle m-circle-ghost${cut}`} style={gridPos} />;
       return (
         <div className={`m-circle${active}${cut}`} style={gridPos} {...charEvents({ kind: "large", elId: item.elId })}>
           <div className="m-ring">{stacked ? <span className="stack" style={stackStyle}>{text}</span> : text}</div>

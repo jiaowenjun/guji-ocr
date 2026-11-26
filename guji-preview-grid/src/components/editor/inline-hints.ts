@@ -1,4 +1,4 @@
-// 编辑器行内提示：在给定源码偏移处画一个可点击的小标记。提示内容由外部算好（如原图空格检测），
+// 编辑器行内提示：在给定源码偏移处画一个可点击的小标记。提示内容由外部算好（如原图空格检测、原图圈注），
 // 这里只负责显示、随编辑移动位置，以及鼠标操作：左键插入文本（没有可补的内容时只定位光标），
 // 右键把提示交还外部删除。
 import { Facet, RangeSetBuilder, StateField, Transaction, type Extension } from "@codemirror/state";
@@ -15,6 +15,10 @@ export interface InlineHint {
   insert?: string;
   /** 落点不确定（这里只是候选区间的开头）：画成浅色的 *?，补上后要核对位置 */
   uncertain?: boolean;
+  /** 圈注预览：标记显示补上去的源码 #(标签)（缺省画 *）；要另起一行的，前面带一个 ↵ */
+  ring?: true;
+  /** 插入后光标落在插入文本的第几个字符之后；缺省是末尾（补空的 #() 时放进括号里） */
+  caret?: number;
 }
 
 type Dismiss = (hint: InlineHint) => void;
@@ -38,11 +42,12 @@ class HintWidget extends WidgetType {
   toDOM() {
     const el = document.createElement("span") as HintMark;
     const uncertain = looksUncertain(this.hint);
-    el.className = "cm-guji-hint" + (uncertain ? " cm-guji-hint-uncertain" : "");
+    el.className = "cm-guji-hint" + (this.hint.ring ? " cm-guji-hint-ring" : "") + (uncertain ? " cm-guji-hint-uncertain" : "");
     el.title = this.hint.title;
     el.dataset.pos = String(this.hint.pos);
     el.hint = this.hint;
-    el.textContent = uncertain ? "*?" : "*";
+    const insert = this.hint.insert ?? "";
+    el.textContent = this.hint.ring ? (insert.startsWith("\n") ? "↵" : "") + insert.trim() : uncertain ? "*?" : "*";
     return el;
   }
   // 小组件内的事件默认被编辑器忽略；标记要可点，须声明事件归编辑器处理
@@ -86,7 +91,8 @@ const hintClicks = EditorView.domEventHandlers({
       ...(insert ? { changes: { from, insert } } : {}),
       // 记下这是点提示补的字：草稿变动历史里与键入区分
       ...(insert ? { annotations: Transaction.userEvent.of("input.hint") } : {}),
-      selection: { anchor: from + insert.length },
+      // 光标落在插入文本之后；补的是空的 #() 时放进括号里
+      selection: { anchor: from + (insert ? hint.caret ?? insert.length : 0) },
       scrollIntoView: true,
     });
     view.focus();

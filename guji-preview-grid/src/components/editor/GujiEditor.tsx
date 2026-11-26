@@ -22,8 +22,9 @@ export interface GujiEditorHandle {
   /** 每次调用都定位、滚入视口并聚焦；重复位置也作为一次新命令执行。 */
   revealPosition(position: number): void;
   /** 在指定位置插入文本，光标落在插入文本之后；位置按当前文档范围截取。
-   *  event 是这次改动的事件名（草稿变动历史里据此区分来源），缺省为点提示补字 */
-  insertText(position: number, text: string, event?: string): void;
+   *  event 是这次改动的事件名（草稿变动历史里据此区分来源），缺省为点提示补字。
+   *  replace 给了 to 就把 [position, to) 换成这段文本（一次改动，撤销一步还原）；caret 是光标落在插入文本的第几个字符之后（缺省末尾） */
+  insertText(position: number, text: string, event?: string, replace?: { to?: number; caret?: number }): void;
 }
 
 export function GujiEditor({
@@ -68,15 +69,17 @@ export function GujiEditor({
       });
       view.focus();
     },
-    insertText(position, text, event = "input.hint") {
+    insertText(position, text, event = "input.hint", replace) {
       const view = codeMirrorRef.current?.view;
       if (!view) return;
-      const from = Math.max(0, Math.min(position, view.state.doc.length));
+      const limit = view.state.doc.length;
+      const from = Math.max(0, Math.min(position, limit));
+      const to = Math.max(from, Math.min(replace?.to ?? from, limit));
       view.dispatch({
-        changes: { from, insert: text },
+        changes: { from, to, insert: text },
         // 记下事件名（缺省是点提示补的字）：草稿变动历史里与键入区分
         annotations: Transaction.userEvent.of(event),
-        selection: { anchor: from + text.length },
+        selection: { anchor: from + Math.max(0, Math.min(replace?.caret ?? text.length, text.length)) },
         scrollIntoView: true,
       });
       view.focus();

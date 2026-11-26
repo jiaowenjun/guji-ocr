@@ -22,3 +22,48 @@
   outline: 2px solid rgb(29 78 216);
   outline-offset: 1px;
 }
+
+/* 圈注预览：盖在圈注补上后会占的大字格上（现在是它后面的字头、或已录圈注的格）。环照真实圈注的尺寸画
+   （.m-ring-hint），琥珀色半透明，底下的字仍可读；浅色虚框 = 落点不确定。它与原图侧的圈、编辑器里的
+   #(标签) 预览是同一个提示：左键补上，右键三处一起消失。颜色叠在纸色上，不随明暗主题变。 */
+.m-cell-hint-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(217 119 6 / 20%);
+  box-shadow: inset 0 0 0 1px rgb(217 119 6 / 70%);
+}
+.m-cell-hint-ring .m-ring-hint {
+  color: #92400e;
+  border: 2px solid rgb(217 119 6 / 95%);
+  background: rgb(255 247 237 / 72%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 60%);
+  font-weight: 700;
+}
+.m-cell-hint-ring.m-cell-hint-uncertain {
+  background: rgb(245 158 11 / 12%);
+  box-shadow: none;
+  outline: 2px dashed rgb(180 83 9 / 85%);
+  outline-offset: -2px;
+}
+.m-cell-hint-ring.m-cell-hint-uncertain .m-ring-hint {
+  color: rgb(146 64 14 / 75%);
+  border: 2px dashed rgb(180 83 9 / 90%);
+  background: rgb(255 247 237 / 40%);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+/* 页尾待核的候选字：盖在页尾第一处红格上，字照正文小字画（字体字号见 matrix.css 的 .m-run）。
+   纸色底盖住底下的红格，琥珀色内描边、内圈虚线表示这个字还没写进转写——左键补到页尾，右键删除提示。
+   颜色叠在纸色上，不随明暗主题变。 */
+.m-cell-hint-char {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255 247 237 / 96%);
+  box-shadow: inset 0 0 0 2px rgb(217 119 6 / 90%);
+  outline: 1px dashed rgb(146 64 14 / 70%);
+  outline-offset: -5px;
+  color: #7c2d12;
+}

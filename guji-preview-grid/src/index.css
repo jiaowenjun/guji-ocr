@@ -263,6 +263,13 @@
 .dark .cm-editor .cm-guji-hint-uncertain {
   color: rgb(251 191 36 / 60%);
 }
+/* 圈注预览（ring）：标记是补上去的源码 #(标签) 本身，虚线下划线和淡底色把它与已录的文字分开；
+   颜色、粗细随上面的亮/暗与确定与否两套 */
+.cm-editor .cm-guji-hint-ring {
+  padding: 0 2px;
+  border-bottom: 1px dashed currentColor;
+  background: rgb(217 119 6 / 10%);
+}
 .cm-editor.cm-focused {
   outline: none;
 }

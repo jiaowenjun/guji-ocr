@@ -8,6 +8,7 @@ import type { GujiEditor } from "../src/components/editor/GujiEditor";
 import type { ScanGrid } from "../src/components/dataset/scan-grid";
 import { KANGXI_DATASET, parseKangxiDocument } from "../src/datasets/kangxi";
 import { layout3 } from "../src/ir/layout3";
+import { bandCursorTarget } from "../src/ir/linkage";
 import { gridFor, ringsFor } from "./helpers/scan-grid-fixture";
 
 let editor: ComponentProps<typeof GujiEditor>;
@@ -39,6 +40,8 @@ let root: Root | null = null;
 let container: HTMLDivElement;
 
 const rings = () => [...container.querySelectorAll<HTMLElement>("[data-scan-ring]")];
+/** 渲染图上的圈注预览（盖在圈注将占的大字格上的环） */
+const matrixRings = () => [...container.querySelectorAll<HTMLButtonElement>("[data-cell-hint-ring]")];
 const button = (label: string) => [...document.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent === label)!;
 const pageButton = (label: string) => document.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
 let opened = 0;
@@ -68,6 +71,8 @@ const openPage = (source: string, reference = source, labels: Record<number, str
 const rightClick = (el: HTMLElement) => el.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2 }));
 /** 去掉圈注，字头留一个 # */
 const uncircled = (source: string) => source.replace(/#\([^#()\s]+\)/g, "#");
+/** 当前文本自己排出来的页面（没有补圈注） */
+const laidOf = (source: string) => layout3(parseKangxiDocument(source))[0];
 const typed = (source: string, hint: { insertAt: number | null; insert: string }) =>
   hint.insertAt === null ? source : source.slice(0, hint.insertAt) + hint.insert + source.slice(hint.insertAt!);
 
@@ -290,6 +295,161 @@ describe("原图圈注（数据集校对区）", () => {
     expect(rings()).toHaveLength(1);
     await act(async () => button("字格开").click());
     expect(rings()).toHaveLength(1);
+  });
+
+  it("转写里没有的圈在三处都有：原图的圈、渲染图上它将占的大字格（字头现在所在的格）、编辑器插入位置的 #(标签)", async () => {
+    const reference = "@1\n\n#(增)甲\n乙乙乙乙\n";
+    const edited = uncircled(reference);
+    await openPage(edited, reference);
+    const at = edited.indexOf("#甲");
+    // 渲染图：最右大列的两小列是版框第 15、16 列，字头占第 1、2 行——圈补上后就在这一格，字头下移一格
+    expect(matrixRings().map((mark) => [mark.textContent, mark.dataset.cellHint, mark.style.gridColumn, mark.style.gridRow])).toEqual([["增", "certain", "15 / 17", "1 / 3"]]);
+    expect(matrixRings()[0].title).toBe(rings()[0].title);
+    expect(container.querySelectorAll("[data-cell-hint]")).toHaveLength(1);
+    // 编辑器：插入位置在字头的 # 之前，标记就是补上去的源码
+    expect(editor.hints).toHaveLength(1);
+    expect(editor.hints![0]).toMatchObject({ pos: at, insert: "#(增)", title: rings()[0].title, uncertain: false, ring: true });
+    expect(editor.hints![0]!.id).toMatch(/^ring:/);
+    expect(edited.slice(editor.hints![0]!.pos, editor.hints![0]!.pos + 2)).toBe("#甲");
+
+    // 点渲染图上的环：与点原图的圈是同一条命令
+    await act(async () => matrixRings()[0].click());
+    expect(insertText.mock.calls).toEqual([[at, "#(增)"]]);
+    expect(editor.value).toBe(edited);
+
+    // 补上之后三处都没有了，原图上只剩已录的描边
+    await act(async () => editor.onChange(typed(edited, { insertAt: at, insert: "#(增)" })));
+    expect([rings().map((ring) => ring.dataset.scanRing), matrixRings(), editor.hints]).toEqual([["done"], [], []]);
+  });
+
+  it("三处同进同退：任一处右键删除，三处一起消失；已补了空 #() 的只剩原图的圈", async () => {
+    const reference = "@1\n\n#(增)甲\n乙乙乙乙\n";
+    const three = () => [rings(), matrixRings(), editor.hints].map((marks) => marks.length);
+    await openPage(uncircled(reference), reference);
+    expect(three()).toEqual([1, 1, 1]);
+    await act(async () => rightClick(matrixRings()[0]));
+    expect(three()).toEqual([0, 0, 0]);
+    expect(insertText).not.toHaveBeenCalled();
+    expect(editor.value).toBe(uncircled(reference));
+
+    // 编辑器侧右键
+    await openPage(uncircled(reference), reference);
+    await act(async () => editor.onDismissHint!(editor.hints![0]!));
+    expect(three()).toEqual([0, 0, 0]);
+
+    // 标签读不出：环里是 ?，编辑器预览是 #()、补上后光标进括号；空 #() 已经补在那里时，文字里已经有了，
+    // 渲染图和编辑器不再预览，原图的圈留着等填
+    await openPage(uncircled(reference), reference, { 0: null });
+    expect(three()).toEqual([1, 1, 1]);
+    expect([matrixRings()[0].textContent, editor.hints![0]!.insert, editor.hints![0]!.caret]).toEqual(["?", "#()", 2]);
+    await act(async () => editor.onChange(uncircled(reference).replace("#甲", "#()#甲")));
+    expect(three()).toEqual([1, 0, 0]);
+  });
+
+  it("叠放的圈都没录：渲染图上两格上下相连（上面的先补，字头往下移一格）；编辑器同一位置只画一个标记，补了上面的才出现下面的", async () => {
+    const reference = "@1\n\n#(九)(增)甲\n乙乙乙乙\n";
+    const draft = uncircled(reference).replace("(增)", ""); // 两个圈都去掉
+    await openPage(draft, reference);
+    expect(matrixRings().map((mark) => [mark.textContent, mark.style.gridRow])).toEqual([["九", "1 / 3"], ["增", "3 / 5"]]);
+    // 两个圈的插入位置相同：编辑器里只画得出一个标记，是排在前面的 九
+    expect(editor.hints!.map((hint) => [hint.insert, hint.pos])).toEqual([["#(九)", draft.indexOf("#甲")], ["#(增)", draft.indexOf("#甲")]]);
+    await act(async () => editor.onChange(draft.replace("#甲", "#(九)#甲")));
+    expect(matrixRings().map((mark) => [mark.textContent, mark.style.gridRow])).toEqual([["增", "3 / 5"]]);
+    expect(editor.hints!.map((hint) => [hint.insert, hint.pos])).toEqual([["#(增)", draft.indexOf("#甲") + "#(九)".length]]);
+    // 下圈已录：九 的格是已录圈注现在的格（字头在它下面一格）
+    const lower = uncircled(reference);
+    await openPage(lower, reference);
+    expect(rings().map((ring) => [ring.textContent, ring.dataset.scanRing])).toEqual([["九", "pending"], ["", "done"]]);
+    expect(matrixRings().map((mark) => [mark.textContent, mark.style.gridRow])).toEqual([["九", "1 / 3"]]);
+    expect(editor.hints!.map((hint) => [hint.insert, hint.pos])).toEqual([["#(九)", lower.indexOf("#(增)")]]);
+  });
+
+  it("页尾的圈：渲染图上画在末列正文之后，编辑器在文末；点了接在页尾", async () => {
+    const reference = `@1\n\n#甲\n${"乙".repeat(18)}\n${"乙".repeat(18)}\n#(十九)\n`;
+    const draft = reference.replace("#(十九)\n", "");
+    await openPage(draft, reference);
+    // 字头 2 行、36 个字两小列各 18 行：正文到第 20 行
+    expect(matrixRings().map((mark) => [mark.textContent, mark.style.gridColumn, mark.style.gridRow])).toEqual([["十九", "15 / 17", "21 / 23"]]);
+    expect(editor.hints![0]).toMatchObject({ pos: draft.length, insert: "#(十九)\n" });
+    await act(async () => matrixRings()[0].click());
+    expect(insertText.mock.calls).toEqual([[draft.length, "#(十九)\n"]]);
+  });
+
+  it("渲染图按「圈注补上之后」排版：环独占一格，字头排在它下面，那一格里的带圈大字只占位；光标联动照常指向同一个字头", async () => {
+    const reference = "@1\n\n#(增)甲\n乙乙乙乙\n";
+    const edited = uncircled(reference);
+    await openPage(edited, reference);
+    const slot = container.querySelector<HTMLElement>(".m-circle-ghost")!;
+    expect([slot.style.gridColumn, slot.style.gridRow, slot.children.length]).toEqual(["1 / span 2", "1 / span 2", 0]);
+    expect(container.querySelectorAll(".m-ring")).toHaveLength(0);
+    const head = [...container.querySelectorAll<HTMLElement>(".m-large")].find((el) => el.textContent === "甲")!;
+    expect(head.style.gridRow).toBe("3 / span 2");
+    // 真实文本里字头还在第 1、2 行：编辑器的光标偏移是真实文本的，渲染图照样点亮它
+    expect(laidOf(edited).bands[0].items.find((item) => item.kind === "large")!.r).toBe(0);
+    await act(async () => editor.onCursor?.(edited.indexOf("甲") + 1));
+    expect(container.querySelector(".m-large.m-char-active")?.textContent).toBe("甲");
+    expect(container.querySelector(".m-band-active .m-large")?.textContent).toBe("甲");
+  });
+
+  it("圈注把末尾的字挤到下一条大列时：那一格排在下一条大列，光标停在它后面时点亮的也是那一格", async () => {
+    const reference = `@1\n\n#(增)甲\n${"乙".repeat(44)}\n`;
+    const edited = uncircled(reference);
+    await openPage(edited, reference);
+    // 当前文本：字头 2 行 + 44 个字两小列各 22 行，正好排满一条大列；补上圈注后最后两个字被挤到第 2 大列
+    expect(laidOf(edited).bands).toHaveLength(1);
+    const bands = container.querySelectorAll<HTMLElement>(".m-band");
+    expect(bands).toHaveLength(2);
+    const last = [...container.querySelectorAll<HTMLElement>(".m-cell")].at(-1)!;
+    expect(last.closest(".m-band")).toBe(bands[1]);
+    expect(matrixRings()[0].style.gridRow).toBe("1 / 3");
+    // 光标在最后一个「乙」之后（真实文本的偏移）：亮的是第 2 大列和那一格
+    await act(async () => editor.onCursor?.(edited.length - 1));
+    expect([...bands].map((band) => band.classList.contains("m-band-active"))).toEqual([false, true]);
+    expect(last.classList.contains("m-char-active")).toBe(true);
+    // 落在圈注插入点上（字头的 # 之前）：算在圈注之前，字头不亮
+    await act(async () => editor.onCursor?.(edited.indexOf("#甲")));
+    expect(container.querySelector(".m-char-active")).toBeNull();
+  });
+
+  it("从渲染图定位回编辑器：双击字格、点大列空白处，落点都换算回真实文本的偏移", async () => {
+    const reference = "@1\n\n#(增)甲\n乙乙乙乙$\n#丁\n戊戊戊戊\n";
+    const edited = uncircled(reference);
+    await openPage(edited, reference);
+    // 第 1 大列的圈注占了 4 个字符：假文本里第 2 大列开头的偏移比真实文本多 4
+    const real = parseKangxiDocument(edited);
+    // 双击第 1 大列圈注后面的「乙」（真实文本第 3 行，渲染图第 5 行）
+    const cells = [...container.querySelectorAll<HTMLElement>(".m-cell")];
+    const first = cells[0]!;
+    expect([first.textContent, first.closest(".m-run")!.style.gridRow]).toEqual(["乙", "5 / span 2"]);
+    await act(async () => first.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true, detail: 2 })));
+    expect(revealPosition.mock.calls).toEqual([[edited.indexOf("乙") + 1]]);
+    // 第 2 大列的「丁」
+    revealPosition.mockClear();
+    const ding = [...container.querySelectorAll<HTMLElement>(".m-large")].find((el) => el.textContent === "丁")!;
+    await act(async () => ding.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true, detail: 2 })));
+    expect(revealPosition.mock.calls).toEqual([[edited.indexOf("丁") + 1]]);
+    // 点第 2 大列的空白处：定位到那一大列的开头，与按真实文本算出来的一样
+    revealPosition.mockClear();
+    await act(async () => container.querySelectorAll<HTMLElement>(".m-band")[1]!.click());
+    // （按假文本算会多出 4）
+    expect(bandCursorTarget(real, edited, 1, 1)).toBe(edited.indexOf("丁") + 1);
+    expect(revealPosition.mock.calls).toEqual([[edited.indexOf("丁") + 1]]);
+  });
+
+  it("缺 * 的提示排在圈注之后：格落在假文本的版式上（整体下移一格），补的位置换算回真实文本", async () => {
+    const reference = "@1\n\n#(增)甲\n乙乙乙*又乙乙乙\n";
+    const edited = uncircled(reference).replace("*", "");
+    await openPage(edited, reference);
+    const star = container.querySelector<HTMLElement>("[data-cell-hint]:not([data-cell-hint-ring])")!;
+    // 圈注占第 1、2 行，字头第 3、4 行，「又」在第 7 行（真实文本的版式里是第 5 行）
+    expect([star.style.gridColumn, star.style.gridRow]).toEqual(["16 / 17", "8 / 9"]);
+    expect(container.querySelector<HTMLElement>(".m-circle-ghost")!.style.gridRow).toBe("1 / span 2");
+    const hints = editor.hints!;
+    expect(hints).toHaveLength(2);
+    const missing = hints.find((hint) => !hint.ring)!;
+    expect([edited.slice(missing.pos, missing.pos + 1), missing.insert]).toEqual(["又", "*"]);
+    await act(async () => star.click());
+    expect(insertText.mock.calls).toEqual([[edited.indexOf("又"), "*"]]);
   });
 
   it("右键删除提示：圈消失、不动文本，继续编辑不再出现；换页不影响别的页，回来后恢复显示", async () => {

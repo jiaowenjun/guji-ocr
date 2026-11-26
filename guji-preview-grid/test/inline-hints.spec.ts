@@ -88,6 +88,42 @@ describe("编辑器行内提示", () => {
     expect(view().state.selection.main.head).toBe(locate.pos);
   });
 
+  it("圈注预览：标记是补上去的源码 #(标签)，多一圈 cm-guji-hint-ring；左键补上，光标落在末尾；右键同样交还删除", async () => {
+    const ring: InlineHint = { id: "ring:0:1:1", pos: source.indexOf("#甲"), title: "原图圈注「九」—— 转写未录，左键在字头前补 #(九)，右键删除提示", insert: "#(九)", ring: true };
+    const unsure: InlineHint = { ...ring, id: "ring:0:2:2", pos: source.lastIndexOf("乙"), insert: "#()", ring: true, uncertain: true };
+    const onDismissHint = vi.fn();
+    await mount([ring, unsure], onDismissHint);
+    const [a, b] = marks();
+    expect([a.className, b.className]).toEqual(["cm-guji-hint cm-guji-hint-ring", "cm-guji-hint cm-guji-hint-ring cm-guji-hint-uncertain"]);
+    expect([a.textContent, b.textContent]).toEqual(["#(九)", "#()"]);
+    expect(a.title).toBe(ring.title);
+    expect(doc()).toBe(source);
+    await act(async () => a.dispatchEvent(mouse("mousedown", { button: 0 })));
+    expect(doc()).toBe(`${source.slice(0, ring.pos)}#(九)${source.slice(ring.pos)}`);
+    expect(onChange.mock.lastCall?.[0]).toBe(doc());
+    expect(view().state.selection.main.head).toBe(ring.pos + "#(九)".length);
+    // 右键：与 * 的标记一样交还外部删除（文档改动后它的位置跟着往后挪了）
+    await act(async () => marks()[1].dispatchEvent(mouse("contextmenu", { button: 2 })));
+    expect(onDismissHint.mock.calls).toEqual([[{ ...unsure, pos: unsure.pos + "#(九)".length }]]);
+  });
+
+  it("补的是空的 #()：左键补上后光标放进括号里", async () => {
+    const hole: InlineHint = { id: "ring:0:3:3", pos: source.indexOf("#甲"), title: "标签读不出—— 左键补上空的 #()", insert: "#()", ring: true, caret: 2 };
+    await mount([hole]);
+    await act(async () => marks()[0].dispatchEvent(mouse("mousedown", { button: 0 })));
+    expect(doc()).toBe(`${source.slice(0, hole.pos)}#()${source.slice(hole.pos)}`);
+    expect(view().state.selection.main.head).toBe(hole.pos + 2);
+  });
+
+  it("接在页尾另起一行的：标记前面带 ↵，补上的文本带换行", async () => {
+    const tail: InlineHint = { id: "ring:0:9:9", pos: source.length, title: "圈在页尾，字头在下一页", insert: "\n#(十二)\n", ring: true };
+    await mount([tail]);
+    expect(marks()[0].textContent).toBe("↵#(十二)");
+    await act(async () => marks()[0].dispatchEvent(mouse("mousedown", { button: 0 })));
+    expect(doc()).toBe(`${source}\n#(十二)\n`);
+    expect(view().state.selection.main.head).toBe(source.length + "\n#(十二)\n".length);
+  });
+
   it("文档改动后，旧标记先跟着位置走，直到新的一批到达", async () => {
     await mount([certain]);
     await act(async () => view().dispatch({ changes: { from: 0, insert: "x" } }));
