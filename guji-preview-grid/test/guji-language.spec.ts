@@ -61,6 +61,9 @@ describe("line-scoped large highlighting", () => {
     for (const dot of ["·", "•", "・"])
       expect(segments(`甲${dot}乙`)).toEqual([["甲", "plain"], [dot, "comment"], ["乙", "plain"]]);
   });
+  it("colors the site's ── dash as punctuation like ，", () => {
+    expect(segments("音臺──台背")).toEqual([["音", "plain"], ["臺", "plain"], ["──", "comment"], ["台", "plain"], ["背", "plain"]]);
+  });
   it("colors the site's ； semicolon as punctuation like ，", () => {
     expect(segments("甲；乙")).toEqual([["甲", "plain"], ["；", "comment"], ["乙", "plain"]]);
   });

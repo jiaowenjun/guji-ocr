@@ -12,6 +12,9 @@ import { KANGXI_LAYOUT } from "../src/datasets/kangxi";
 import { diagnoseLayout } from "../src/ir/layout-diagnostics";
 import { indexLayout, projectBooks, locateCell } from "../src/ir/projection";
 import { compileProfile } from "../src/ir/profile";
+import { GUJI_PROFILE } from "../src/ir/types";
+import { split } from "../src/parser/split-line";
+import rules from "../src/semantics/kangxi-rules.json";
 import { visibleLayout } from "./helpers/visible-layout";
 import { getPageFrame } from "../src/ir/page-frame";
 import { nextGujiToken } from "../src/components/editor/guji-language";
@@ -83,6 +86,34 @@ describe("document profile and provenance", () => {
     // 评测口径同源：eval_cer.py 读 IR 内嵌的 profile，也不把 ； 计入正文
     const py = `import sys,runpy,tempfile\nfrom pathlib import Path\nfn=runpy.run_path(sys.argv[1])['ir_reference']\nwith tempfile.TemporaryDirectory() as d:\n p=Path(d)/'doc.json'\n p.write_text(sys.stdin.read())\n sys.stdout.write(fn(p))`;
     expect(execFileSync("python3", ["-I", "-c", py, fileURLToPath(new URL("kangxi-gold/scripts/eval_cer.py", root))], { input: JSON.stringify(semicolon), encoding: "utf8" })).toBe(irToText(semicolon));
+  });
+  it("ignores the site's ── dash exactly like ， (page 803 音臺──台背；原刻该处无字)", () => {
+    const source = "@803\n\n來切，音臺──台背，大老也，通作鮐。《詩·大雅》黃耇台背。【箋】台之\n言鮐也。\n";
+    const dash = parseKangxiDocument(source);
+    // 逐字符换成句读后，版面、字格 DOM 与阅读序文本都逐字相同
+    const comma = parseKangxiDocument(source.replace(/─/g, "，"));
+    expect(visibleLayout(dash)).toEqual(visibleLayout(comma));
+    expect(visibleLayout(dash).pages[0].bands.flatMap((b) => b.cells.map((c) => c.text))).not.toContain("─");
+    expect(irToText(dash)).toBe(irToText(comma));
+    const markup = (doc: IRDocument) => renderToStaticMarkup(createElement(MatrixPages, { pages: layout3(doc), overlays: doc.overlays }));
+    expect(markup(dash)).toBe(markup(comma));
+    // 破折号不占格：「音臺」之后紧接「台背」；它不进任何字格的源码区间
+    const run = layout3(dash)[0].bands[0].items.find((i) => i.kind === "run")!;
+    expect(run.cells.slice(0, 5)).toEqual(["來", "切", "音", "臺", "台"]);
+    expect(run.rawRanges.slice(0, 5)).toEqual([[0, 1], [1, 2], [3, 4], [4, 5], [7, 8]]);
+  });
+  it("渲染剔除的每个标点，手抄的口径都认得：语义忽略集、split() 兼容视图、编辑器标点着色、Python 匹配口径", () => {
+    const marks = GUJI_PROFILE.stripPunct;
+    expect(marks.length).toBeGreaterThan(5);
+    for (const ch of marks) {
+      expect(rules.ignored, JSON.stringify(ch)).toContain(ch);
+      expect(split(`甲${ch}乙`), JSON.stringify(ch)).toEqual(["甲乙"]);
+      expect(nextGujiToken(`甲${ch}乙`, 1), JSON.stringify(ch)).toMatchObject({ next: 2, tok: "comment" });
+    }
+    // tools/dataset/kangxi_page_tool.py 的 _norm 自述「与 .gj 词法的剔除集一致」
+    const py = `import sys,json\nfor p in sys.argv[1:]: sys.path.insert(0,p)\nimport kangxi_page_tool as k\nbad=[ch for ch in json.load(sys.stdin) if k._norm("甲"+ch+"乙")!="甲乙"]\nprint("ok" if not bad else "not stripped: %r" % bad)`;
+    const pyArgs = ["-B", "-c", py, fileURLToPath(new URL("tools/dataset", root)), fileURLToPath(new URL("tools/crawl", root))];
+    expect(execFileSync("python3", pyArgs, { input: JSON.stringify(marks), encoding: "utf8" }).trim()).toBe("ok");
   });
 });
 

@@ -164,7 +164,7 @@ describe("formatDocument 全语料不变量：字符流/大字/overlay/带数不
       .replace(/\s/g, "")
       .split("")
       .map((ch) => (ch === "◎" || ch === "〇" ? "○" : ch))
-      .filter((ch) => !"。，；·•・\":：、《》".includes(ch))
+      .filter((ch) => !"。，；·•・\":：、《》─".includes(ch))
       .join("");
   const largeSeq = (doc: IRDocument) =>
     JSON.stringify(

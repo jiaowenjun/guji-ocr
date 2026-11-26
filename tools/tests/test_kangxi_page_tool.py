@@ -364,6 +364,19 @@ class TestTortoiseShellBrackets(unittest.TestCase):
                 self.assertEqual(kpt._strip_dangling_open("共三乏。" + opening), "共三乏。")
 
 
+class TestSiteDash(unittest.TestCase):
+    """站点的破折号「──」（两个 U+2500）：原刻该处无字，匹配口径与折点贴字都按标点处理
+    （@803 音臺──台背）。"""
+
+    def test_norm_drops_the_dash(self):
+        self.assertEqual(kpt._norm("音臺──台背，大老也"), "音臺台背大老也")
+
+    def test_dash_stays_with_the_preceding_text_at_a_fold(self):
+        # 归一化序：音0 臺1 台2 背3 …；折点 2 落在「臺」之后，破折号随上文留在列尾
+        pieces = kpt._apply_folds("音臺──台背大老也", [2], [])
+        self.assertEqual(pieces, ["音臺──", "台背大老也"])
+
+
 class TestRebuildBands(unittest.TestCase):
     def test_empty_band_dropped_and_newlines_stripped(self):
         """切点贴带界时空带/前导换行被清理（@339 双空行实测）。

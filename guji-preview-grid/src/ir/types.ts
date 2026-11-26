@@ -26,7 +26,8 @@ export interface IRProfile {
 }
 
 export const GUJI_PROFILE: IRProfile = {
-  stripPunct: [..."。，；·\":：、《》"],
+  // ─（U+2500）：站点把破折号写作「──」，原刻该处无字（@803 音臺──台背）
+  stripPunct: [..."。，；·\":：、《》", "─"],
   normalize: [
     ["◎", "○"],
     ["〇", "○"],

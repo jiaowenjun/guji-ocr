@@ -141,7 +141,8 @@ def run_fetch(script: str, page: int, label: str) -> str:
     return _fetch_summary(last, label)
 
 
-PUNCT_STRIP = "。，·\"：:、；《》【】〔〕*　 \t\n\r"
+# ─（U+2500）：站点把破折号写作「──」，不计入匹配口径（@803 音臺──台背）
+PUNCT_STRIP = "。，·\"：:、；《》【】〔〕*　 \t\n\r─"
 
 
 def _norm(text: str) -> str:
