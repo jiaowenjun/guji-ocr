@@ -24,7 +24,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 from fontTools.ttLib import TTFont
 from scipy import ndimage
 
@@ -56,6 +56,14 @@ def codepoint(cp):
     return f'U+{cp:04X}' if cp <= 0xFFFF else f'U+{cp:X}'
 
 
+def flatten(image):
+    """Gray on white paper: a transparent background is paper, not ink."""
+    if image.mode in ('RGBA', 'LA') or (image.mode == 'P' and 'transparency' in image.info):
+        paper = Image.new('RGBA', image.size, (255, 255, 255, 255))
+        return Image.alpha_composite(paper, image.convert('RGBA')).convert('L')
+    return image.convert('L')
+
+
 def ink_mask(image):
     """Ink is gray below 128, the threshold the generators use for their scan masks."""
     mask = np.asarray(image.convert('L')) < 128
@@ -73,7 +81,7 @@ def render(cp, face):
 
 def image_query(name, path):
     """([name, mask, ink box, provenance], image) for a query image."""
-    image = Image.open(path).convert('L')
+    image = flatten(Image.open(path))
     mask, box = ink_mask(image)
     return [name, norm_ink(mask), box, {'path': relative(path), 'sha256': sha256(path)}], image
 
@@ -126,8 +134,9 @@ def sweep_font(path, queries, top):
 
 
 def fit(image, side=TILE):
-    """Crop to the ink and scale so the long side is `side` pixels."""
-    ys, xs = np.nonzero(np.asarray(image.convert('L')) < 128)
+    """Crop to the ink, keep a white margin and scale so the long side is `side` pixels."""
+    image = ImageOps.expand(image.convert('L'), border=20, fill=255)
+    ys, xs = np.nonzero(np.asarray(image) < 128)
     crop = image.crop((xs.min() - 20, ys.min() - 20, xs.max() + 21, ys.max() + 21))
     scale = side / max(crop.size)
     return crop.resize((round(crop.width * scale), round(crop.height * scale)), Image.LANCZOS)

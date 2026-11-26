@@ -1,0 +1,93 @@
+{
+  "checked_at": "2026-11-26T11:09:41+08:00",
+  "app": "guji-preview-grid dev (vite, localhost:5173), page @713 (picker text: 第 402/431 页 · @713)",
+  "cache_stamp_first": "index.css stamp was appended with -e718-1 programmatically (the old stamp read from the stylesheet, asserted to end in -e717-1) BEFORE the formal insert. The dev server on 5173 served 17,259,212 bytes under the new URL before the probe.",
+  "tab_policy": "No controlled or user tabs existed beforehand. Verification ran read-only in a newly opened agent-controlled tab, closed afterwards; tab lists before and after were compared and both were empty. Nothing was typed into the editor (autosave is live).",
+  "cell": {
+    "selector": ".m-cell containing U+E718",
+    "count": 1,
+    "font_size_px": 16.663,
+    "cell_rect": [
+      711.9,
+      561.2,
+      20.8,
+      22.1
+    ],
+    "css_font_stack_head": "GujiPlane0",
+    "total_cells_on_page": 325,
+    "context": "鞞 篇 海 刀 欛 <U+E718> 刀 唐 韻",
+    "descriptive_form_in_page": 0,
+    "editor": {
+      "line": "【篇海】刀欛<U+E718>刀。",
+      "char_rect": [
+        852.5,
+        296.5,
+        30,
+        17.5
+      ],
+      "css_font_stack": "ui-monospace, …, GujiPlane0, GujiPlane2, GujiPlaneF, …"
+    },
+    "size_note": "The page lays out its cells at about 17 px in a 1280x720 viewport. The canvas probe is the rendering check; legibility at normal sizes is covered by figures/e718/small-text-context.png (16-48 px)."
+  },
+  "canvas_probe": {
+    "method": "page canvas, 100px font, single family (no fallback); ink = alpha>40 pixels in 128x128",
+    "E718_GujiPlane0": {
+      "ink": 2920,
+      "bbox": [
+        11,
+        26,
+        108,
+        122
+      ],
+      "verdict": "real glyph via GujiPlane0"
+    },
+    "E719_unmapped_control_GujiPlane0": {
+      "ink": 0,
+      "verdict": "blank; GujiPlane0 has no glyph there"
+    },
+    "E718_GujiPlane2_alone": {
+      "ink": 1660,
+      "bbox": [
+        19,
+        36,
+        100,
+        115
+      ],
+      "verdict": "the missing-glyph box: identical to E719 drawn with GujiPlane2 alone (1660, same box)"
+    },
+    "E719_unmapped_control_GujiPlane2_alone": {
+      "ink": 1660,
+      "bbox": [
+        19,
+        36,
+        100,
+        115
+      ]
+    },
+    "E718_GujiPlaneF_alone": {
+      "ink": 0,
+      "verdict": "nothing; GujiPlaneF was not loaded on this page and maps no E718"
+    },
+    "donor_4A7F_䩿_GujiPlane0": {
+      "ink": 3017
+    },
+    "donor_29AEC_𩫬_GujiPlane2": {
+      "ink": 3173
+    },
+    "fonts_status": [
+      "GujiLarge:loaded",
+      "GujiPlane0:loaded",
+      "GujiPlane2:loaded",
+      "GujiPlaneF:unloaded"
+    ],
+    "probe_vs_production": "the probe image against the production glyph rendered from guji-plane0.ttf with PIL at the same size and origin: normalised chamfer 0.070 (ink 2920 against 2510, rasteriser difference)",
+    "conclusion": "U+E718 renders the production outline through GujiPlane0, in the matrix cell and in the editor, while the unmapped E719 draws nothing."
+  },
+  "screenshot": "evidence/e718/browser-cell.png (70x70 clip around the cell) and evidence/e718/browser-context.png (260x240 clip: the cell between 欛 and 刀, the headword 匰 and the editor)",
+  "edit_history": {
+    "path": "kangxi-gold/edit-history/0713.jsonl",
+    "exists": true,
+    "sha256_before_visit": "d7aaca11ce49cfef",
+    "sha256_after_visit": "d7aaca11ce49cfef"
+  }
+}

@@ -96,6 +96,19 @@ class FontSweepTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             sweep.image_query('blank', blank)
 
+    def test_a_transparent_background_is_paper_and_a_small_query_keeps_a_white_margin(self):
+        small = Image.new('RGBA', (40, 40), (0, 0, 0, 0))
+        for x in range(15, 25):
+            for y in range(16, 24):
+                small.putpixel((x, y), (0, 0, 0, 255))
+        path = self.root / 'small.png'
+        small.save(path)
+        record, image = sweep.image_query('small', path)
+        self.assertEqual(record[2], [10, 8])        # only the opaque square counts as ink
+        page = sweep.write_sheets(self.root / 'sheet', image, self.font, 'small', [{'cp': 0x2E80, 'score': 1.0}])
+        with Image.open(page[0]) as sheet:
+            self.assertEqual(sheet.getpixel((30, 50)), (255, 255, 255))   # the tile's corner is margin, not padding
+
     def test_review_pages_lead_with_the_query_and_are_recorded_with_the_ranking(self):
         query = self.query('box')
         record, image = sweep.image_query('box', query)

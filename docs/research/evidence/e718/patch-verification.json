@@ -1,0 +1,133 @@
+{
+  "checked_at": "2026-11-26T11:06:00+08:00",
+  "operation": {
+    "version": 1,
+    "at": "2026-11-26T11:03:27+08:00",
+    "operation": "insert",
+    "results": [
+      {
+        "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+        "scheme": "compose",
+        "source": "tools/dataset/font-sources/e718-songti-v1.json",
+        "sha256_before": "4c039d9d795bc6b97f04c220d19d1143d5921fc89dd401fbe68025ae80149a94",
+        "sha256_after": "c08bcbbbca42ce0c394249b58ed661e6e901107d70d3131717209e8535c3b4bd",
+        "bytes_before": 17258536,
+        "bytes_after": 17259212,
+        "chamfer": 2.775,
+        "chamfer_gate": 3.0,
+        "cmap_before": 30721,
+        "cmap_after": 30722,
+        "other_glyphs_and_metrics_unchanged": true,
+        "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.4c039d9d795bc6b97f04c220d19d1143d5921fc89dd401fbe68025ae80149a94.ttf"
+      }
+    ],
+    "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1"
+  },
+  "final_font": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "c08bcbbbca42ce0c394249b58ed661e6e901107d70d3131717209e8535c3b4bd",
+    "bytes": 17259212,
+    "cmap": 30722,
+    "glyph_order": 30818,
+    "contains_E718": true,
+    "unmapped_count": 96,
+    "format14": false,
+    "gsub_features": [
+      "vert"
+    ]
+  },
+  "final_glyph": {
+    "name": "uniE718",
+    "contours": 14,
+    "points": 233,
+    "bbox": [
+      12,
+      -130,
+      1013,
+      848
+    ],
+    "hmtx": [
+      1024,
+      12
+    ],
+    "vmtx": [
+      1024,
+      22
+    ],
+    "compiled_sha256": "b87b00f0f1aa8b773eb78dda5dbe269d334e779dff6c5e1946af7a7f8fee2c4b"
+  },
+  "preserved_glyphs": 30817,
+  "all_previous_glyphs_and_metrics_unchanged": true,
+  "other_fonts": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "contains_E718": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "contains_E718": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "11e885271099b2c806c9397d7c6e8250e6e5714cd91c2ac30b4219dce968c1ea",
+      "bytes": 46627156,
+      "cmap": 49412,
+      "glyph_order": 49415,
+      "contains_E718": false,
+      "unmapped_count": 3,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    }
+  ],
+  "complete_donor_contours": true,
+  "component_distance_units": 40.03,
+  "component_boxes": {
+    "left_革": [
+      12.0,
+      -130.01,
+      448.65,
+      822.39
+    ],
+    "right_鼻": [
+      452.24,
+      -129.02,
+      1012.0,
+      848.0
+    ]
+  },
+  "scales": {
+    "common": [
+      0.9469,
+      0.9849
+    ],
+    "bi_shift_native_units": 53.9
+  },
+  "structure": "Left-right composition at native sizes. The 革 horizontal and the 丌 bar are collinear (the donors put them in the same rows) and one stroke height apart; everywhere else the halves are farther apart than that. The boxes overlap in x because the 丌 bar is wide, which is ink-free.",
+  "rebuild_matches_production": true,
+  "corruption_rejected": [
+    "donor-hash-4A7F",
+    "donor-hash-29AEC",
+    "frozen-outline"
+  ],
+  "registry_shared_hashes_match": true,
+  "rollback": {
+    "git_head": "dc43eb4209d26b6f8f59bc41d4dd9fe98a58cc22",
+    "font_git_blob": "9add674a09806e7e14d00815e677823e1264d525"
+  }
+}

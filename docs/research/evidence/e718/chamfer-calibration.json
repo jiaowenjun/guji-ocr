@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-26T11:01:15+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching patcher; temporary diagnostic slots in memory only",
+  "input": "tools/dataset/font-sources/e718-scan-mask.png",
+  "input_sha256": "9e1a496cad828ad8b75708d4b056963171725e9118e676003aaa36d1c98976cb",
+  "gate": 3.0,
+  "scores": {
+    "composition": 2.775,
+    "left-only": 4.113,
+    "right-only": 3.94,
+    "alternative-bi-at-the-separation-floor": 2.563,
+    "alternative-ge-at-woodblock-margins": 2.503,
+    "䩿-⿰革賁-donor": 2.791,
+    "䶏-⿰弟鼻": 2.475,
+    "嬶-⿰女鼻": 2.353,
+    "革-standalone": 2.765,
+    "鼻-standalone": 2.614,
+    "𩫬-⿰高鼻-donor": 2.651,
+    "𪖤-⿰危鼻": 2.854,
+    "headword-𠥖": 3.168
+  },
+  "glyph_sha256": "b87b00f0f1aa8b773eb78dda5dbe269d334e779dff6c5e1946af7a7f8fee2c4b",
+  "decision": "The scan score is a regression tripwire here, not a target: the glyph follows the small font, not the woodblock (user rule, 2026-11-26). Both halves keep their native size, the size the family gives 革 in 䩿 and 鼻 in ⿰X鼻. The woodblock is bolder than the Song face and its 革 is smaller than its 鼻 (89 against 101 px), so 嬶 and 䶏 score closer to the scan than the composition does, and so does the alternative with the 革 squeezed to the woodblock margins. That alternative is recorded, not adopted: it would make this the one ⿰革X in the font with a smaller 革. The gate rejects a missing half (left-only and right-only) and lets the composition through; identity rests on the station paragraph 〈革鼻〉, the donors the user named, the woodblock cell under 欛 and the complete-component provenance. The score also moves with the sampling phase of thin horizontals (the same outline can differ by a fifth in normalised ink), so differences under about 0.3 are not evidence."
+}

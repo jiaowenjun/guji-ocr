@@ -1,0 +1,19 @@
+{
+  "ran_at": "2026-11-26T11:02:51+08:00 (terminal capture; formal insert logged in patch-verification.json)",
+  "command": "python3 tools/dataset/guji_pua_patch.py --cp E718 --dry-run --cache-version e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1",
+  "result": {
+    "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "scheme": "compose",
+    "source": "tools/dataset/font-sources/e718-songti-v1.json",
+    "sha256_before": "4c039d9d795bc6b97f04c220d19d1143d5921fc89dd401fbe68025ae80149a94",
+    "sha256_after": "c08bcbbbca42ce0c394249b58ed661e6e901107d70d3131717209e8535c3b4bd",
+    "bytes_before": 17258536,
+    "bytes_after": 17259212,
+    "chamfer": 2.775,
+    "chamfer_gate": 3.0,
+    "cmap_before": 30721,
+    "cmap_after": 30722,
+    "other_glyphs_and_metrics_unchanged": true
+  },
+  "note": "Dry run only: the font file, the registry entry (still version 0, no history) and the jsonl were left untouched."
+}

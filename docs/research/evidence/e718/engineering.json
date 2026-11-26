@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-11-26T11:20:31+08:00",
+  "environment": {
+    "macOS": "27.2.1",
+    "python": "3.9.6",
+    "fontTools": "4.60.2",
+    "Pillow": "11.3.0",
+    "numpy": "1.26.2",
+    "scipy": "1.13.1",
+    "node": "v26.13.0",
+    "vitest": "5.1.0"
+  },
+  "candidate_tree": {
+    "base_commit": "1b58c483955ce07b1adb1736d656cf8f902acee3",
+    "tree": "c8de53003ad888b2bd8310067f389657c41e7d17",
+    "method": "temporary index (read-tree HEAD, add the paths of this change) → write-tree → git archive into a scratch directory → copy of node_modules; vitest with --cache=false --fsModuleCache=false. The shared working tree carries parallel in-flight work, which is therefore not part of the tested tree."
+  },
+  "commands": [
+    "python3 tools/dataset/guji_ge_bi_components.py  (frozen recipe rebuild in the export: PASS, digest b87b00f0...)",
+    "python3 tools/tests/test_font_sweep.py  (5 tests passed)",
+    "node node_modules/vitest/vitest.mjs run --cache=false --fsModuleCache=false  (42 files, 2056 tests passed)",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.node.json  (clean)",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.app.json  (clean)",
+    "node_modules/.bin/oxlint  (0 errors; 3 warnings, all React Compiler notes in DatasetView.tsx, button.tsx and use-toolbar-slot.ts, no TypeScript file of the app is part of this change)",
+    "npm run build  (passed; the pre-existing large-chunk warning remains)",
+    "dist/fonts against public/fonts: plane0, plane2, planef and large sha256-equal; the built stylesheet carries the stamp ending in -e718-1",
+    "git diff --check on the candidate tree: clean"
+  ],
+  "registry_json_valid": true,
+  "dist_fonts_sha256": {
+    "guji-plane0.ttf": "c08bcbbbca42ce0c394249b58ed661e6e901107d70d3131717209e8535c3b4bd",
+    "guji-plane2.ttf": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+    "guji-planef.ttf": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "guji-large.ttf": "11e885271099b2c806c9397d7c6e8250e6e5714cd91c2ac30b4219dce968c1ea"
+  },
+  "working_tree_verifier": "python3 tools/dataset/verify_e718.py ran on the working tree before this (it needs the untracked backup and draft snapshot under var/): structure, glyph, component distance and annotation checks PASS; corruption rejected for donor-hash-4A7F, donor-hash-29AEC and frozen-outline."
+}

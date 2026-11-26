@@ -1,0 +1,1446 @@
+{
+  "captured_at": "2026-11-26T10:59:48+08:00",
+  "page": 713,
+  "headword": "𠥖",
+  "headword_codepoint": "U+20956",
+  "context": "#𠥖\n【集韻】大計切，音弟。刀\n鞞。\n【篇海】刀欛〈革鼻〉刀。",
+  "target_ids": "⿰革鼻",
+  "unicode_status": "independent-codepoint-not-confirmed",
+  "transcription": {
+    "station_and_draft": "〈革鼻〉 — two real characters 革 U+9769 鼻 U+9F3B inside angle brackets U+3008 U+3009",
+    "woodblock": "One glyph under 欛 in the left half of the entry: rows 1273-1324, x 955-998 (44x52 px on the raw page), its 革 in x 955-976 and its 鼻 in x 977-998, one small column each; a small character beside it (欛) is 23x48",
+    "raw_page": {
+      "path": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0713.jpg",
+      "sha256": "6de059cd49e9bd90da80c757904eb527f6555f31d58c3373e9d042fdd091c001",
+      "cells_xyxy": {
+        "target_whole": [
+          955,
+          1273,
+          999,
+          1325
+        ],
+        "target_bi_half": [
+          977,
+          1273,
+          999,
+          1324
+        ],
+        "target_ge_half": [
+          955,
+          1276,
+          977,
+          1321
+        ],
+        "欛_the_cell_above": [
+          977,
+          1216,
+          1000,
+          1264
+        ]
+      },
+      "template_match": {
+        "scale": 0.49,
+        "row_col": [
+          1274,
+          956
+        ],
+        "ncc": 0.919,
+        "scale_range_tried": [
+          0.4,
+          0.6
+        ]
+      },
+      "note": "a first search over scales 0.26-0.40 had picked the cell of 欛, which is one small column wide; the target is two"
+    },
+    "ctext": {
+      "url": "https://ctext.org/dictionary.pl?if=gb&char=%F0%A0%A5%96",
+      "retrieved": "2026-11-26",
+      "response_sha256": "8649289c977c21eeeebf4ae25bd0ff6439b0f7f46ab26ae80bbf0ea5b8a42c9c",
+      "text": "《康熙字典·匚部·十一》𠥖：《集韻》大計切，音弟。刀鞞。《篇海》刀欛〈革鼻〉刀。",
+      "kaozheng_note": "none on the page (no 謹按, no 考證)"
+    }
+  },
+  "distinction": "No encoded character has IDS ⿰革鼻 in the local CHISE snapshot (Basic + Ext-B), and none has both 革 and 鼻 in any arrangement. ⿰X鼻 has 25 encoded members (䶏 ⿰弟鼻, 嬶 ⿰女鼻, 𪖤 ⿰危鼻, 𩫬 ⿰高鼻, ...) and none of their left sides is 革; the ⿰革X members pair 革 with another right side (䩿 ⿰革賁, 䪇 ⿰革蒪, ...).",
+  "near_neighbours": [
+    {
+      "char": "䶏",
+      "cp": "U+4D8F",
+      "ids": "⿰弟鼻",
+      "why_not_target": "弟 on the left",
+      "patcher_metric_score": 2.475
+    },
+    {
+      "char": "𪖤",
+      "cp": "U+2A5A4",
+      "ids": "⿰危鼻",
+      "why_not_target": "危 on the left",
+      "patcher_metric_score": 2.854
+    },
+    {
+      "char": "䪇",
+      "cp": "U+4A87",
+      "ids": "⿰革蒪",
+      "why_not_target": "蒪 on the right",
+      "composition_query_rank": 1
+    }
+  ],
+  "site_record": [
+    {
+      "codepoint": "U+20956",
+      "unicode": "U+20956",
+      "sword": "𠥖",
+      "radical": "匚",
+      "total_strokes": 13,
+      "pua_other": [],
+      "tongwen_edition": {
+        "page": 154,
+        "nth_char": 16
+      },
+      "wuying_edition": {
+        "page": 713,
+        "nth_char": 1
+      },
+      "text_paragraphs": [
+        "【集韻】大計切，音弟。刀鞞。",
+        "【篇海】刀欛〈革鼻〉刀。"
+      ],
+      "descriptive_form": [
+        {
+          "paragraph": 1,
+          "context": "【篇海】刀欛〈革鼻〉刀。",
+          "context_codepoints": [
+            "U+3010",
+            "U+7BC7",
+            "U+6D77",
+            "U+3011",
+            "U+5200",
+            "U+6B1B",
+            "U+3008",
+            "U+9769",
+            "U+9F3B",
+            "U+3009",
+            "U+5200",
+            "U+3002"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "screenshot": "tools/dataset/font-sources/e718-scan-original.png",
+    "screenshot_sha256": "f5fc2c2a38c524bb12c7033b1cfad9aa4cc1a84380761cc7d116783d7947e3a6",
+    "screenshot_note": "User-provided site-zoom crop of the woodblock (paper and ink visible), 120x128 px, ink box 87x102.",
+    "mask": "tools/dataset/font-sources/e718-scan-mask.png",
+    "mask_sha256": "9e1a496cad828ad8b75708d4b056963171725e9118e676003aaa36d1c98976cb",
+    "mask_method": "grayscale < 128, discard connected ink components smaller than 8 pixels (none dropped)"
+  },
+  "fonts_before": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "4c039d9d795bc6b97f04c220d19d1143d5921fc89dd401fbe68025ae80149a94",
+      "bytes": 17258536,
+      "cmap": 30721,
+      "glyph_order": 30817,
+      "contains_E718": false,
+      "unmapped_count": 96,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "contains_E718": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "contains_E718": false,
+      "unmapped_count": 1,
+      "format14": false,
+      "gsub_features": []
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "11e885271099b2c806c9397d7c6e8250e6e5714cd91c2ac30b4219dce968c1ea",
+      "bytes": 46627156,
+      "cmap": 49412,
+      "glyph_order": 49415,
+      "contains_E718": false,
+      "unmapped_count": 3,
+      "format14": false,
+      "gsub_features": [
+        "vert"
+      ]
+    }
+  ],
+  "ids_search": {
+    "queries": [
+      "⿰革鼻",
+      "革 and 鼻"
+    ],
+    "sources": [
+      "var/font-audit/0373/babelstone-ids.txt",
+      "var/font-audit/0367/cjkvi-ids.txt"
+    ],
+    "target_matches": [],
+    "ids_with_革_and_鼻": [],
+    "right_side_鼻": [
+      "U+203FF ⿰亻鼻",
+      "U+21F76 ⿰山鼻",
+      "U+228E6 ⿰忄鼻",
+      "U+248B3 ⿰犭鼻",
+      "U+2692B ⿰自鼻",
+      "U+274E7 ⿰虫鼻",
+      "U+275D7 ⿰血鼻",
+      "U+29AEC ⿰高鼻",
+      "U+2A595 ⿰牙鼻",
+      "U+2A5A4 ⿰危鼻",
+      "U+2A5AA ⿰希鼻",
+      "U+2A5AC ⿰每鼻",
+      "U+2A5B5 ⿰邕鼻",
+      "U+2A5B8 ⿰虘鼻",
+      "U+2A928 ⿰土鼻",
+      "U+2D8B7 ⿰手鼻",
+      "U+2E96D ⿰阝鼻",
+      "U+4444 ⿰月鼻",
+      "U+4D8D ⿰至鼻",
+      "U+4D8F ⿰弟鼻",
+      "U+568A ⿰口鼻",
+      "U+5B36 ⿰女鼻",
+      "U+64E4 ⿰扌鼻",
+      "U+6FDE ⿰氵鼻",
+      "U+8963 ⿰衤鼻"
+    ],
+    "donors_and_near_neighbours": {
+      "U+5B36": [
+        "⿰女鼻"
+      ],
+      "U+4A7F": [
+        "⿰革賁"
+      ],
+      "U+4A87": [
+        "⿰革蒪"
+      ],
+      "U+4D8F": [
+        "⿰弟鼻"
+      ],
+      "U+20956": [
+        "⿷匚帶"
+      ],
+      "U+29AEC": [
+        "⿰高鼻"
+      ],
+      "U+2A5A4": [
+        "⿰危鼻"
+      ]
+    }
+  },
+  "shape_search": {
+    "spec": "docs/font-replenishment-spec.md §3.1 (v2)",
+    "tool": "tools/dataset/guji_font_sweep.py",
+    "ruler": "guji_pua_patch.norm_ink + chamfer, every mapped code point from U+2E80 up",
+    "planef_reviewed": "checkpoint A: top 5 of each of three queries; checkpoint B: top 40 with the first rough composition",
+    "plane0_plane2_reviewed": "checkpoint B: top 20 each",
+    "limitation": "Ranking plus review of the listed candidates; not proof that no same-form glyph exists anywhere, and unmapped glyphs, GSUB and format-14 alternates are not swept.",
+    "checkpoint_A": {
+      "file": "docs/research/evidence/e718/shape-sweep-A.json",
+      "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+      "generated_at": "2026-11-26T10:02:59+08:00",
+      "queries": [
+        {
+          "name": "e718-scan-original",
+          "ink_box": [
+            87,
+            102
+          ]
+        },
+        {
+          "name": "donor-U+4A7F",
+          "ink_box": [
+            208,
+            211
+          ]
+        },
+        {
+          "name": "donor-U+29AEC",
+          "ink_box": [
+            209,
+            213
+          ]
+        }
+      ],
+      "fonts": [
+        {
+          "font": "guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "blank": 5
+        }
+      ],
+      "review_sheets": 6,
+      "candidates": [
+        {
+          "font": "guji-planef.ttf",
+          "query": "e718-scan-original",
+          "cp": "U+F103F",
+          "score": 1.1668,
+          "ids_or_reading": "实心符号（冠形）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "e718-scan-original",
+          "cp": "U+F4CB5",
+          "score": 1.1877,
+          "ids_or_reading": "篆体，左似革、右为曲笔（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "e718-scan-original",
+          "cp": "U+F503B",
+          "score": 1.2225,
+          "ids_or_reading": "篆体（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "e718-scan-original",
+          "cp": "U+F451E",
+          "score": 1.2718,
+          "ids_or_reading": "篆体（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "e718-scan-original",
+          "cp": "U+F55FA",
+          "score": 1.2761,
+          "ids_or_reading": "篆体（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+4A7F",
+          "cp": "U+F7D07",
+          "score": 1.0664,
+          "ids_or_reading": "⿰車責（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+4A7F",
+          "cp": "U+F1B98",
+          "score": 1.1643,
+          "ids_or_reading": "⿰革員（目测；放大核对：右旁是口、目、八）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+4A7F",
+          "cp": "U+F0754",
+          "score": 1.2335,
+          "ids_or_reading": "⿰多賓一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+4A7F",
+          "cp": "U+F5F14",
+          "score": 1.2519,
+          "ids_or_reading": "⿰革亠口冖目乚一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+4A7F",
+          "cp": "U+F85D7",
+          "score": 1.3441,
+          "ids_or_reading": "⿰革音一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+29AEC",
+          "cp": "U+F5D21",
+          "score": 1.0884,
+          "ids_or_reading": "⿰夲鼻一类（目测：右旁是鼻，左旁不是革）",
+          "same_form": false,
+          "class": "right side is 鼻, left side is not 革"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+29AEC",
+          "cp": "U+F800A",
+          "score": 1.2286,
+          "ids_or_reading": "⿰昜鼻（目测：右旁是鼻，左旁不是革）",
+          "same_form": false,
+          "class": "right side is 鼻, left side is not 革"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+29AEC",
+          "cp": "U+F6743",
+          "score": 1.5288,
+          "ids_or_reading": "⿰石鼻（目测：右旁是鼻，左旁不是革）",
+          "same_form": false,
+          "class": "right side is 鼻, left side is not 革"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+29AEC",
+          "cp": "U+F2CF3",
+          "score": 1.5604,
+          "ids_or_reading": "实心符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "donor-U+29AEC",
+          "cp": "U+F5966",
+          "score": 1.6736,
+          "ids_or_reading": "实心圆内问号（符号）",
+          "same_form": false,
+          "class": null
+        }
+      ],
+      "reviewed": "every listed candidate looked at on its review sheet (long side 380 px) and described part by part",
+      "result": "未发现同形字"
+    },
+    "checkpoint_B": {
+      "file": "docs/research/evidence/e718/shape-sweep-B.json",
+      "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+      "generated_at": "2026-11-26T10:07:40+08:00",
+      "queries": [
+        {
+          "name": "rough-query",
+          "ink_box": [
+            209,
+            195
+          ]
+        }
+      ],
+      "fonts": [
+        {
+          "font": "guji-plane0.ttf",
+          "sha256": "4c039d9d795bc6b97f04c220d19d1143d5921fc89dd401fbe68025ae80149a94",
+          "swept": 29010,
+          "blank": 1
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+          "swept": 61120,
+          "blank": 0
+        },
+        {
+          "font": "guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "blank": 5
+        }
+      ],
+      "review_sheets": 15,
+      "candidates": [
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4A87",
+          "score": 1.4258,
+          "ids_or_reading": "⿰革蒪",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4D8F",
+          "score": 1.5131,
+          "ids_or_reading": "⿰弟鼻",
+          "same_form": false,
+          "class": "right side is 鼻, left side is not 革"
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+97BB",
+          "score": 1.5574,
+          "ids_or_reading": "⿰革婁",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+97B5",
+          "score": 1.5842,
+          "ids_or_reading": "⿰革奚",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4A81",
+          "score": 1.5898,
+          "ids_or_reading": "⿰革菐",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+97A5",
+          "score": 1.5906,
+          "ids_or_reading": "⿰革弇",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+97B2",
+          "score": 1.591,
+          "ids_or_reading": "⿰革冓",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4A7F",
+          "score": 1.5918,
+          "ids_or_reading": "⿰革賁",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4A84",
+          "score": 1.62,
+          "ids_or_reading": "⿰革黄／⿰革黃",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4A8E",
+          "score": 1.6516,
+          "ids_or_reading": "⿰革巂",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+487B",
+          "score": 1.6558,
+          "ids_or_reading": "⿰車臱",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4A86",
+          "score": 1.6634,
+          "ids_or_reading": "⿰革豊",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+97BC",
+          "score": 1.6789,
+          "ids_or_reading": "⿰革貴",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4A5F",
+          "score": 1.7079,
+          "ids_or_reading": "⿰革夷",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4A8B",
+          "score": 1.7264,
+          "ids_or_reading": "⿰革遺",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+97AF",
+          "score": 1.7472,
+          "ids_or_reading": "⿰革荐",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+4A82",
+          "score": 1.7606,
+          "ids_or_reading": "⿰革棘",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+97A8",
+          "score": 1.7723,
+          "ids_or_reading": "⿰革曷",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+979F",
+          "score": 1.7742,
+          "ids_or_reading": "⿰革享",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane0.ttf",
+          "query": "rough-query",
+          "cp": "U+97C7",
+          "score": 1.7752,
+          "ids_or_reading": "⿰革賣／⿰革賣[GTK]",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+29359",
+          "score": 1.4562,
+          "ids_or_reading": "⿰革嗇",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+292EC",
+          "score": 1.494,
+          "ids_or_reading": "⿰革昜",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2A5A4",
+          "score": 1.5444,
+          "ids_or_reading": "⿰危鼻",
+          "same_form": false,
+          "class": "right side is 鼻, left side is not 革"
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2934C",
+          "score": 1.5926,
+          "ids_or_reading": "⿰革⿱胄寸",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+29327",
+          "score": 1.609,
+          "ids_or_reading": "⿰革莫",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+29358",
+          "score": 1.6319,
+          "ids_or_reading": "⿰革葡",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2933F",
+          "score": 1.6448,
+          "ids_or_reading": "⿰革⿱皮兆",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+29329",
+          "score": 1.6563,
+          "ids_or_reading": "⿰革崔",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2936E",
+          "score": 1.6629,
+          "ids_or_reading": "⿰革箕",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2933D",
+          "score": 1.6682,
+          "ids_or_reading": "⿰革⿱匊夊／⿰革⿱匊夂",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+29321",
+          "score": 1.6692,
+          "ids_or_reading": "⿰革高",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+29381",
+          "score": 1.6743,
+          "ids_or_reading": "⿰革𦾓",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+29372",
+          "score": 1.6797,
+          "ids_or_reading": "⿰革𤕨",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2A5AA",
+          "score": 1.6824,
+          "ids_or_reading": "⿰希鼻",
+          "same_form": false,
+          "class": "right side is 鼻, left side is not 革"
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2931A",
+          "score": 1.6834,
+          "ids_or_reading": "⿰革𠳮",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2E9DC",
+          "score": 1.6855,
+          "ids_or_reading": "⿰革弃",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2935B",
+          "score": 1.6935,
+          "ids_or_reading": "⿰革葛",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+29319",
+          "score": 1.6941,
+          "ids_or_reading": "⿰革真",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2930B",
+          "score": 1.6959,
+          "ids_or_reading": "⿰革邕",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "query": "rough-query",
+          "cp": "U+2E9E9",
+          "score": 1.6994,
+          "ids_or_reading": "⿰革离",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5FF1",
+          "score": 1.4972,
+          "ids_or_reading": "⿰革乞一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F8656",
+          "score": 1.55,
+          "ids_or_reading": "⿰革夐一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F61CD",
+          "score": 1.5639,
+          "ids_or_reading": "⿰革責一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F78D1",
+          "score": 1.6085,
+          "ids_or_reading": "⿰革世一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7AB2",
+          "score": 1.6249,
+          "ids_or_reading": "⿰革專（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2CF3",
+          "score": 1.7043,
+          "ids_or_reading": "实心符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7DC8",
+          "score": 1.7271,
+          "ids_or_reading": "⿰革酋一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2694",
+          "score": 1.7288,
+          "ids_or_reading": "⿰革翁（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1B98",
+          "score": 1.7462,
+          "ids_or_reading": "⿰革員（目测；放大核对：右旁是口、目、八）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5E94",
+          "score": 1.7711,
+          "ids_or_reading": "⿰革鳥（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F28FF",
+          "score": 1.7824,
+          "ids_or_reading": "⿰革莱一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2B05",
+          "score": 1.7892,
+          "ids_or_reading": "⿰革容（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7E8C",
+          "score": 1.7938,
+          "ids_or_reading": "⿰革番（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7B49",
+          "score": 1.8015,
+          "ids_or_reading": "⿰革守一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2A01",
+          "score": 1.8069,
+          "ids_or_reading": "⿰革舟（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F12EA",
+          "score": 1.812,
+          "ids_or_reading": "⿰革害一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F776F",
+          "score": 1.8318,
+          "ids_or_reading": "⿰革索（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F6115",
+          "score": 1.8362,
+          "ids_or_reading": "⿰革豈一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F800A",
+          "score": 1.8364,
+          "ids_or_reading": "⿰昜鼻（目测：右旁是鼻，左旁不是革）",
+          "same_form": false,
+          "class": "right side is 鼻, left side is not 革"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1F23",
+          "score": 1.8588,
+          "ids_or_reading": "⿰革肱一类（目测）",
+          "same_form": false,
+          "class": null
+        }
+      ],
+      "reviewed": "every listed candidate looked at on its review sheet (long side 380 px) and described part by part",
+      "result": "未发现同形字"
+    },
+    "checkpoint_B_planef_deepened": {
+      "file": "docs/research/evidence/e718/shape-sweep-B-planef40.json",
+      "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+      "generated_at": "2026-11-26T10:11:16+08:00",
+      "queries": [
+        {
+          "name": "rough-query",
+          "ink_box": [
+            209,
+            195
+          ]
+        }
+      ],
+      "fonts": [
+        {
+          "font": "guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "blank": 5
+        }
+      ],
+      "review_sheets": 10,
+      "candidates": [
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5FF1",
+          "score": 1.4972,
+          "ids_or_reading": "⿰革乞一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F8656",
+          "score": 1.55,
+          "ids_or_reading": "⿰革夐一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F61CD",
+          "score": 1.5639,
+          "ids_or_reading": "⿰革責一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F78D1",
+          "score": 1.6085,
+          "ids_or_reading": "⿰革世一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7AB2",
+          "score": 1.6249,
+          "ids_or_reading": "⿰革專（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2CF3",
+          "score": 1.7043,
+          "ids_or_reading": "实心符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7DC8",
+          "score": 1.7271,
+          "ids_or_reading": "⿰革酋一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2694",
+          "score": 1.7288,
+          "ids_or_reading": "⿰革翁（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1B98",
+          "score": 1.7462,
+          "ids_or_reading": "⿰革員（目测；放大核对：右旁是口、目、八）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5E94",
+          "score": 1.7711,
+          "ids_or_reading": "⿰革鳥（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F28FF",
+          "score": 1.7824,
+          "ids_or_reading": "⿰革莱一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2B05",
+          "score": 1.7892,
+          "ids_or_reading": "⿰革容（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7E8C",
+          "score": 1.7938,
+          "ids_or_reading": "⿰革番（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7B49",
+          "score": 1.8015,
+          "ids_or_reading": "⿰革守一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2A01",
+          "score": 1.8069,
+          "ids_or_reading": "⿰革舟（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F12EA",
+          "score": 1.812,
+          "ids_or_reading": "⿰革害一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F776F",
+          "score": 1.8318,
+          "ids_or_reading": "⿰革索（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F6115",
+          "score": 1.8362,
+          "ids_or_reading": "⿰革豈一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F800A",
+          "score": 1.8364,
+          "ids_or_reading": "⿰昜鼻（目测：右旁是鼻，左旁不是革）",
+          "same_form": false,
+          "class": "right side is 鼻, left side is not 革"
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1F23",
+          "score": 1.8588,
+          "ids_or_reading": "⿰革肱一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5966",
+          "score": 1.8624,
+          "ids_or_reading": "实心圆内问号（符号）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7D07",
+          "score": 1.8711,
+          "ids_or_reading": "⿰車責（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7B55",
+          "score": 1.896,
+          "ids_or_reading": "⿰車書一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1446",
+          "score": 1.9053,
+          "ids_or_reading": "⿰車癡一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F6FAD",
+          "score": 1.9186,
+          "ids_or_reading": "⿰革韙一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F81CF",
+          "score": 1.9189,
+          "ids_or_reading": "⿰革英（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1417",
+          "score": 1.9372,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7AE4",
+          "score": 1.9437,
+          "ids_or_reading": "⿰車䜣一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2041",
+          "score": 1.9444,
+          "ids_or_reading": "⿰車遽一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7030",
+          "score": 1.9456,
+          "ids_or_reading": "⿰車春（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F23C6",
+          "score": 1.9647,
+          "ids_or_reading": "⿰革車（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F7DBC",
+          "score": 1.968,
+          "ids_or_reading": "⿰革葺一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F0E4A",
+          "score": 1.9689,
+          "ids_or_reading": "粗线符号",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F65C2",
+          "score": 1.9699,
+          "ids_or_reading": "⿰車專（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F0D31",
+          "score": 1.9735,
+          "ids_or_reading": "⿰革苟一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1B6B",
+          "score": 1.9913,
+          "ids_or_reading": "⿰車葛（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F2B0B",
+          "score": 1.9934,
+          "ids_or_reading": "⿰革篤（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F5F65",
+          "score": 1.9988,
+          "ids_or_reading": "⿰革忽一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F85D7",
+          "score": 2.0017,
+          "ids_or_reading": "⿰革音一类（目测）",
+          "same_form": false,
+          "class": null
+        },
+        {
+          "font": "guji-planef.ttf",
+          "query": "rough-query",
+          "cp": "U+F1F7E",
+          "score": 2.0043,
+          "ids_or_reading": "⿰車星（目测）",
+          "same_form": false,
+          "class": null
+        }
+      ],
+      "reviewed": "every listed candidate looked at on its review sheet (long side 380 px) and described part by part",
+      "result": "未发现同形字"
+    }
+  },
+  "irg_lookup": {
+    "database": "IRG WS2024",
+    "page_version": "WS2024v5.0",
+    "queries": [
+      "⿰革鼻",
+      "革鼻",
+      "⿰鼻革"
+    ],
+    "result": "Record Not Found for all three; control ⿱丷丁 returns 00035",
+    "evidence": "docs/research/evidence/e718/irg-lookup.json"
+  },
+  "calibration": {
+    "gate": 3.0,
+    "scores": {
+      "composition": 2.775,
+      "left-only": 4.113,
+      "right-only": 3.94,
+      "alternative-bi-at-the-separation-floor": 2.563,
+      "alternative-ge-at-woodblock-margins": 2.503,
+      "䩿-⿰革賁-donor": 2.791,
+      "䶏-⿰弟鼻": 2.475,
+      "嬶-⿰女鼻": 2.353,
+      "革-standalone": 2.765,
+      "鼻-standalone": 2.614,
+      "𩫬-⿰高鼻-donor": 2.651,
+      "𪖤-⿰危鼻": 2.854,
+      "headword-𠥖": 3.168
+    },
+    "role": "regression tripwire, not a target",
+    "decision": "The scan score is a regression tripwire here, not a target: the glyph follows the small font, not the woodblock (user rule, 2026-11-26). Both halves keep their native size, the size the family gives 革 in 䩿 and 鼻 in ⿰X鼻. The woodblock is bolder than the Song face and its 革 is smaller than its 鼻 (89 against 101 px), so 嬶 and 䶏 score closer to the scan than the composition does, and so does the alternative with the 革 squeezed to the woodblock margins. That alternative is recorded, not adopted: it would make this the one ⿰革X in the font with a smaller 革. The gate rejects a missing half (left-only and right-only) and lets the composition through; identity rests on the station paragraph 〈革鼻〉, the donors the user named, the woodblock cell under 欛 and the complete-component provenance. The score also moves with the sampling phase of thin horizontals (the same outline can differ by a fifth in normalised ink), so differences under about 0.3 are not evidence.",
+    "evidence": "docs/research/evidence/e718/chamfer-calibration.json"
+  },
+  "user_rule": "2026-11-26：不应该追求与截图字形绝对相似，而是应该与小字字体的风格保持一致。So both halves keep their native size; the variant with the 革 squeezed to the woodblock margins scores closer to the scan and is recorded, not adopted.",
+  "allocation": {
+    "cp": "E718",
+    "note": "E701, E704-E717 occupied; E702/E703 reserved historical slots; E718 absent from all four cmap tables."
+  },
+  "annotation_before": {
+    "path": "kangxi-gold/annotations/0713.gj",
+    "sha256": "2b04c3d19729dc3bcb52fc98a428e98aa7a44b9666a91cc768f3bac2372aa07a",
+    "tracked": false,
+    "target_occurrences": 1
+  },
+  "rollback": {
+    "git_head": "dc43eb4209d26b6f8f59bc41d4dd9fe98a58cc22",
+    "font_git_blob": "9add674a09806e7e14d00815e677823e1264d525"
+  }
+}
