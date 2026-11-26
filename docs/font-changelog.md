@@ -50,7 +50,7 @@
 - v2 取 閔 门内的全部轮廓（由供体推导并断言：横向中心落在門两半相向边之间的轮廓），皆供体原尺寸；横向仍居中，纵向改为「点离上横、右腿离墙脚等距」（原生单位各 44.44，精确轮廓距离解出）——按加高后的外框居中时右腿离外围右墙墙脚只有 10.57，不过 16 的闸。
 - 规范 v2 检查点 B 以带点的粗组合重搜：三份小字字体各前 20 名、planef 前 40 名，v1 清单之外的新面孔 17 个逐个放大（含 plane0 里的 E719 v1 自身），未发现同形字；检查点 A 的查询未变，沿用 v1。
 - 仅 guji-plane0：同码位 `--replace`，cmap 30,723／glyphOrder 30,819 不变，除 E719 外 30,818 个字形与度量保留；17,259,524→17,259,568 B，SHA `8bbc734f…`→`0c0f7009…`；字形 3 轮廓 114 点，摘要 `5440ccbb…`。对截图 4.646（v1 4.723），闸 5.5 只作绊线。**点在不在由结构检查与墨迹探针判定：固定窗口内 v1 的字体 0 px²、v2 121 px²。**缓存戳 `…e718-1-e719-2`。应用内只读复验：画布探针 E719 墨迹 2,080 px²（v1 验收时 2,012），窗口内有墨。候选树隔离回归：vitest 43 文件 2,448 项中 1 项（format-document「样例 17 页全文」）在负载约 12 时超时，单独重跑 2153 ms 通过（基点同负载亦 4082 ms 逼近上限）；tsc／oxlint／构建通过，dist 字体与源一致；tools/tests 2 条既有失败与基点相同；`git diff --check` 干净。草稿不需要改（字位不变）。
-- 字体提交：`49270c2a7b24925aa2437923ff28d4847a381377`；文档回填提交：__DOCS_COMMIT__。回滚到 v1：按哈希备份 `8bbc734f…`，见 #32。
+- 字体提交：`49270c2a7b24925aa2437923ff28d4847a381377`；文档回填提交：`0fd4818b53c0eae09175d8ff884229b7b96053c9`。回滚到 v1：按哈希备份 `8bbc734f…`，见 #32。
 - **[完整报告](research/2026-11-26-U+E719⿵⿱⺊冂文补录报告.md)（开头「修订 v2」一节）** · [补前审计](research/evidence/e719/audit-v2.json) · [同形字搜索 B（v2）](research/evidence/e719/shape-sweep-B-v2.json)／[planef 前 40](research/evidence/e719/shape-sweep-B-v2-planef40.json) · [干跑](research/evidence/e719/dry-run-v2.json) · [机器验证](research/evidence/e719/patch-verification-v2.json) · [浏览器渲染](research/evidence/e719/browser-v2.json)
 
 
