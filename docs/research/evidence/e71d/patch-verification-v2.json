@@ -1,0 +1,341 @@
+{
+  "checked_at": "2026-11-27T13:28:27+08:00",
+  "revision": 2,
+  "operation": {
+    "version": 2,
+    "at": "2026-11-27T13:25:36+08:00",
+    "operation": "replace",
+    "results": [
+      {
+        "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+        "scheme": "compose",
+        "source": "tools/dataset/font-sources/e71d-songti-v2.json",
+        "sha256_before": "6e57b2eeca1dbee8e3f4bc4c7b2b5b999606a3d658c3262d2189db8c2f66cb19",
+        "sha256_after": "b99a754ff485b22866fe1c03a568ae2c904a319ed2287641027be75b1a0bda24",
+        "bytes_before": 17261340,
+        "bytes_after": 17261336,
+        "chamfer": 2.865,
+        "chamfer_gate": 4.5,
+        "cmap_before": 30727,
+        "cmap_after": 30727,
+        "other_glyphs_and_metrics_unchanged": true,
+        "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.6e57b2eeca1dbee8e3f4bc4c7b2b5b999606a3d658c3262d2189db8c2f66cb19.ttf"
+      }
+    ],
+    "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2"
+  },
+  "font_before": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "6e57b2eeca1dbee8e3f4bc4c7b2b5b999606a3d658c3262d2189db8c2f66cb19",
+    "bytes": 17261340,
+    "cmap": 30727,
+    "glyph_order": 30823,
+    "has_E71D": true
+  },
+  "final_font": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "b99a754ff485b22866fe1c03a568ae2c904a319ed2287641027be75b1a0bda24",
+    "bytes": 17261336,
+    "cmap": 30727,
+    "glyph_order": 30823,
+    "has_E71D": true
+  },
+  "insertion": {
+    "glyph": {
+      "name": "uniE71D",
+      "contours": 4,
+      "points": 208,
+      "bbox": [
+        127,
+        -130,
+        899,
+        848
+      ],
+      "hmtx": [
+        1024,
+        127
+      ],
+      "vmtx": [
+        1024,
+        22
+      ],
+      "compiled_sha256": "ee44e19c2a7c4c589bd780a9ccdb740833b1b075f41d3ec2b7d84cc5e02fbb85"
+    },
+    "revision": 2,
+    "recipe": "tools/dataset/font-sources/e71d-songti-v2.json",
+    "taken": {
+      "frame_with_⺊_of_𥜽_twice": [
+        1,
+        1
+      ],
+      "si_whole_twice": [
+        0,
+        0
+      ]
+    },
+    "layout": {
+      "unit": "the ⺊ with the frame under it, as one contour of 𥜽, and a 厶 inside",
+      "lower_scale": [
+        1.12,
+        0.9499
+      ],
+      "upper_scale": [
+        0.896,
+        0.76
+      ],
+      "upper_over_lower": 0.8,
+      "pressed_down_to": 0.8482,
+      "gap_native_units": 30.0,
+      "reference_top_and_base": [
+        850,
+        -129
+      ],
+      "si_scale_in_the_unit": [
+        0.459,
+        0.2687
+      ],
+      "si_fill_across": 0.784,
+      "part_boxes": [
+        [
+          126.84,
+          -128.7,
+          897.16,
+          397.29
+        ],
+        [
+          255.04,
+          -128.7,
+          707.06,
+          88.9
+        ],
+        [
+          194.78,
+          427.21,
+          811.03,
+          848.0
+        ],
+        [
+          297.33,
+          427.21,
+          658.95,
+          601.29
+        ]
+      ],
+      "glyph_width": 770.31,
+      "common": [
+        0.9976
+      ],
+      "si_shrink": 0.8,
+      "si_base": "level with the feet of the walls (at revision 1 the top was in the top line)",
+      "si_clearance_units": [
+        46.82,
+        37.45
+      ]
+    },
+    "part_boxes": {
+      "下部（⺊连着框：𥜽的上半那条轮廓，略放大）": [
+        126.84,
+        -128.7,
+        897.16,
+        397.29
+      ],
+      "下部的厶（独体厶，按𥜽禸里厶的填法放进框里）": [
+        255.04,
+        -128.7,
+        707.06,
+        88.9
+      ],
+      "上部（同一条轮廓，缩小）": [
+        194.78,
+        427.21,
+        811.03,
+        848.0
+      ],
+      "上部的厶（同上，缩小）": [
+        297.33,
+        427.21,
+        658.95,
+        601.29
+      ]
+    },
+    "unit_distance_units": 43.01,
+    "part_probe": {
+      "parts_in_the_union": [
+        "下部（⺊连着框：𥜽的上半那条轮廓，略放大）",
+        "下部的厶（独体厶，按𥜽禸里厶的填法放进框里）",
+        "上部（同一条轮廓，缩小）",
+        "上部的厶（同上，缩小）"
+      ],
+      "whole_px": 5466,
+      "part_px": [
+        2760,
+        546,
+        1807,
+        353
+      ],
+      "iou_whole_vs_union": 1.0,
+      "part_pixels_not_in_whole": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "part_pixels_not_in_whole_ratio": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "whole_pixels_outside_parts": 0
+    },
+    "probe_controls": {
+      "下部框": {
+        "whole_pixels_uncovered": 2760,
+        "share_of_the_glyph": 0.5049
+      },
+      "下部厶": {
+        "whole_pixels_uncovered": 546,
+        "share_of_the_glyph": 0.0999
+      },
+      "上部框": {
+        "whole_pixels_uncovered": 1807,
+        "share_of_the_glyph": 0.3306
+      },
+      "上部厶": {
+        "whole_pixels_uncovered": 353,
+        "share_of_the_glyph": 0.0646
+      }
+    },
+    "revision_against_v1": {
+      "si_scales_over_v1": [
+        [
+          0.8,
+          0.8
+        ],
+        [
+          0.8,
+          0.8
+        ]
+      ],
+      "frames_unchanged": true,
+      "si_base_and_axis_kept": true,
+      "both_units_one_shape": true
+    },
+    "rebuild_matches_production": true,
+    "corruption_rejected": [
+      "internal-donor-hash",
+      "external-donor-hash",
+      "frozen-outline"
+    ]
+  },
+  "replaced_glyph_sha256": "51a1fa1b01f9ba8cd5d4640af606d499491b9c1e625d4bccbf5723cb52c5a2e4",
+  "all_other_glyphs_and_metrics_unchanged": true,
+  "cmap_and_glyph_order_unchanged": true,
+  "advance_unchanged": true,
+  "band_probes": {
+    "windows": {
+      "lower-left": [
+        197.76890352941172,
+        -128.69647058823531,
+        250.0374038588235,
+        88.898841429665
+      ],
+      "lower-right": [
+        712.0605914352942,
+        -128.69647058823531,
+        764.3290917647059,
+        88.898841429665
+      ],
+      "lower-top": [
+        255.0374038588235,
+        93.898841429665,
+        707.0605914352942,
+        130.71595124536304
+      ],
+      "upper-left": [
+        252.51977411764705,
+        427.2146405228759,
+        292.3345743811764,
+        601.2908901371961
+      ],
+      "upper-right": [
+        663.953124442353,
+        427.2146405228759,
+        703.7679247058824,
+        601.2908901371961
+      ],
+      "upper-top": [
+        297.3345743811764,
+        606.2908901371961,
+        658.953124442353,
+        633.7445779897546
+      ]
+    },
+    "v1_backup_px2": {
+      "lower-left": 50,
+      "lower-right": 88,
+      "lower-top": 74,
+      "upper-left": 32,
+      "upper-right": 51,
+      "upper-top": 44
+    },
+    "production_px2": {
+      "lower-left": 0,
+      "lower-right": 0,
+      "lower-top": 0,
+      "upper-left": 0,
+      "upper-right": 0,
+      "upper-top": 0
+    },
+    "whole_ink_px": {
+      "v1": 5959,
+      "production": 5466
+    }
+  },
+  "other_fonts": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "has_E71D": false,
+      "unchanged_since_baseline": true
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "has_E71D": false,
+      "unchanged_since_baseline": true
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9",
+      "bytes": 46628976,
+      "cmap": 49414,
+      "glyph_order": 49417,
+      "has_E71D": false,
+      "unchanged_since_baseline": true
+    }
+  ],
+  "registry_shared_hashes_match": true,
+  "registry_history_intact": true,
+  "annotation": {
+    "path": "kangxi-gold/annotations/0734.gj",
+    "working_tree_sha256": "7417aca2d23a62c2e2b0381799ef7ed5e71f341efe873b264f75a0522bbfc540",
+    "working_tree_has_E71D": 1,
+    "working_tree_descriptive_left": 0,
+    "changed_by_this_revision": false
+  },
+  "rollback": {
+    "to_v1": {
+      "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.6e57b2eeca1dbee8e3f4bc4c7b2b5b999606a3d658c3262d2189db8c2f66cb19.ttf",
+      "sha256": "6e57b2eeca1dbee8e3f4bc4c7b2b5b999606a3d658c3262d2189db8c2f66cb19"
+    },
+    "git_head_before": "b01a3b374de9d4714ab74c3222fe8718892494f3",
+    "font_git_blob_before": "feae798d425f15ee9322b41fab681949d6aaad6c"
+  }
+}

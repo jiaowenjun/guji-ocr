@@ -24,10 +24,17 @@ one shape: pressed down a little so that both fit where 𥜽 stands, the lower o
 wider than in 𥜽 so that the glyph is about as wide as its neighbours, the upper one
 UPPER_OVER_LOWER of it. They share the axis of their ⺊. The whole is scaled to put the top on 848.
 
-Default checks the frozen recipe without writing a font. --write-recipe writes the authoring
-JSON; production insertion uses guji_pua_patch.py. --query DIR renders the rough composition
-for the same-form search. --preview draws the figures. --calibrate records scan-distance
-controls. None of these writes a font.
+Revision 2 (the user's choice, 2026-11-27: 「将厶缩小」) changes the 厶 only: SI_SHRINK of the width
+and the height it has at revision 1, in both units, its base level with the feet of the walls as
+before, so that it keeps clear of the walls and of the top line. The frames, the ⺊ and the
+outline of the whole glyph are where revision 1 put them. Revision 1 is still built by
+--revision 1 and its frozen recipe still reproduces (the facts of a later revision are not
+written into it).
+
+Default checks the frozen recipe of the current revision without writing a font. --write-recipe
+writes the authoring JSON; production insertion uses guji_pua_patch.py. --query DIR renders the
+rough composition for the same-form search. --preview draws the figures. --calibrate records
+scan-distance controls. None of these writes a font.
 """
 import argparse
 import copy
@@ -55,12 +62,12 @@ FONT0 = ROOT / 'guji-preview-grid/public/fonts/guji-plane0.ttf'
 FONT2 = ROOT / 'guji-preview-grid/public/fonts/guji-plane2.ttf'
 EVIDENCE = ROOT / 'docs/research/evidence/e71d'
 FIGURES = ROOT / 'docs/research/figures/e71d'
-RECIPE = ROOT / 'tools/dataset/font-sources/e71d-songti-v1.json'
 SCAN = ROOT / 'tools/dataset/font-sources/e71d-scan-original.png'
 MASK = ROOT / 'tools/dataset/font-sources/e71d-scan-mask.png'
 CP = 0xE71D
 IDS = '⿱⿱⺊禸⿱⺊禸'
-VERSION = 1
+VERSION = 1           # the revision the slot was inserted with
+REVISION = 2          # the current revision: the 厶 smaller (the user's choice, 2026-11-27)
 REF_CHAR, REF_CP, REF_IDS, REF_FONT = '𥜽', '2573D', '⿳⺊冈禸', 'guji-plane2.ttf'
 SI_CHAR, SI_CP, SI_FONT = '厶', '53B6', 'guji-plane0.ttf'
 HEADWORD, HEADWORD_CP = '𠨁', '20A01'
@@ -70,7 +77,9 @@ LOWER_ACROSS = 1.12   # the lower unit across: a little wider than in 𥜽, so t
 UPPER_OVER_LOWER = 0.80   # the upper unit is the lower one at this share (the woodblock keeps them nearly alike; the user: 上小下大)
 GAP = 30.0            # between the feet of the upper unit's frame and the top of the lower ⺊
 MIN_UNIT_GAP = 20.0
-SI_FILL = 0.98        # the 厶 spans this share of the frame's width (𥜽's own: 0.997; a little is kept clear of the walls)
+SI_FILL = 0.98        # at revision 1 the 厶 spans this share of the frame's width (𥜽's own: 0.997; a little is kept clear of the walls)
+SI_SHRINK = 0.80      # from revision 2 on: the 厶 at this share of the width and the height it has at revision 1, in both units
+MIN_SI_CLEAR = 24.0   # from revision 2 on: the 厶 keeps at least this distance from its frame, across and under the top line
 GATE = 4.5
 COLORS = ['#2563a6', '#d43a2f', '#258054', '#e08a00', '#7a3fb5', '#0f9c9c']
 IDS_NOTE = (
@@ -116,6 +125,11 @@ def verify_donors(font0, font2, frozen=None):
 
 def frozen_hashes(recipe):
     return {'internal': recipe['donor_glyph_sha256'], 'external': recipe['external_donors'][0]['glyph_sha256']}
+
+
+def recipe_path(revision):
+    """The frozen recipe of a revision (the first one was committed as e71d-songti-v1.json)."""
+    return ROOT / f'tools/dataset/font-sources/e71d-songti-v{revision}.json'
 
 
 # --- measuring on the reference ------------------------------------------------------------------------------
@@ -194,12 +208,14 @@ def pieces(font0, font2):
 
 # --- layout ---------------------------------------------------------------------------------------------------
 
-def placement(unit, si, facts):
+def placement(unit, si, facts, revision=REVISION):
     """([(contour, affine)] × 4, facts): native donor coordinates into the glyph's. The unit
     frame of 𥜽 and a 厶 inside it form one ⿱⺊禸. Both units have one shape: the lower one
     LOWER_ACROSS as wide as in 𥜽, both pressed down as far as it takes for the lower unit, the
-    upper one (UPPER_OVER_LOWER of it) and GAP to fit between the top and the base of 𥜽. They
-    share the axis of their ⺊. The 厶 fills its frame the way the 厶 of 𥜽 fills the frame of its 禸."""
+    upper one (UPPER_OVER_LOWER of it) and GAP to fit between the top and the base of 𥜽.
+    They share the axis of their ⺊. At revision 1 the 厶 fills its frame the way the 厶 of 𥜽
+    fills the frame of its 禸; from revision 2 on it is SI_SHRINK of that, its base kept level
+    with the feet of the walls."""
     ref = facts['reference']
     f = ref['unit_frame']
     ub, sb = bbox(unit), bbox(si)
@@ -214,17 +230,21 @@ def placement(unit, si, facts):
     if not 0.6 < down <= 1.0:
         raise ValueError(f'The units would have to be pressed down to {down:.3f} of their height')
     lower, upper = (across, across * down), (across * UPPER_OVER_LOWER, across * down * UPPER_OVER_LOWER)
-    si_w = SI_FILL * (f['right_inner'] - f['left_inner'])
+    shrink = SI_SHRINK if revision >= 2 else 1.0      # only from the second revision on, so that the first revision's recipe still reproduces
+    si_w = SI_FILL * (f['right_inner'] - f['left_inner']) * shrink
     si_top = (f['line_top'] + f['line_bottom']) / 2
-    si_h = si_top - f['feet']
+    si_h = (si_top - f['feet']) * shrink
     kx, ky = si_w / (sb[2] - sb[0]), si_h / (sb[3] - sb[1])
     si_axis = (f['left_inner'] + f['right_inner']) / 2
 
     def one(scale, bottom):                 # scale = (across, down): one shape for both units
         sx, sy = scale
         t_unit = Transform(sx, 0, 0, sy, -sx * bu_axis, bottom - sy * ub[1])
-        t_si = Transform(kx * sx, 0, 0, ky * sy, sx * (si_axis - bu_axis) - kx * sx * (sb[0] + sb[2]) / 2,
-                         bottom + sy * (si_top - ub[1]) - ky * sy * sb[3])
+        if revision >= 2:                   # the smaller 厶 stands on the feet of the walls
+            y = bottom + sy * (f['feet'] - ub[1]) - ky * sy * sb[1]
+        else:                               # revision 1: its top in the top line
+            y = bottom + sy * (si_top - ub[1]) - ky * sy * sb[3]
+        t_si = Transform(kx * sx, 0, 0, ky * sy, sx * (si_axis - bu_axis) - kx * sx * (sb[0] + sb[2]) / 2, y)
         return [(unit, t_unit), (si, t_si)]
 
     placed = one(lower, base) + one(upper, base + lower[1] * height + GAP)
@@ -241,15 +261,18 @@ def placement(unit, si, facts):
               'si_scale_in_the_unit': [round(kx, 4), round(ky, 4)], 'si_fill_across': SI_FILL,
               'part_boxes': [[round(v, 2) for v in b] for b in boxes],
               'glyph_width': round(max(b[2] for b in boxes) - min(b[0] for b in boxes), 2), 'common': [round(scale, 4)]}
+    if revision >= 2:                       # only from the second revision on, so that the first revision's recipe still reproduces
+        layout['si_fill_across'] = round(SI_FILL * shrink, 4)
+        layout.update({'si_shrink': shrink, 'si_base': 'level with the feet of the walls (at revision 1 the top was in the top line)'})
     return placed, layout
 
 
-def build(font0, font2):
+def build(font0, font2, revision=REVISION):
     """The glyph, its parts as recipe components, the inventory facts, the layout facts, and
     the smallest distance between the two units."""
     verify_donors(font0, font2)
     unit, si, facts = pieces(font0, font2)
-    placed, layout = placement(unit, si, facts)
+    placed, layout = placement(unit, si, facts, revision)
     uc = facts['reference']['unit_frame_contour']
     plan = [
         (REF_CHAR, REF_FONT, [uc], placed[0], '下部（⺊连着框：𥜽的上半那条轮廓，略放大）', COLORS[0]),
@@ -291,15 +314,20 @@ def build(font0, font2):
     gap = min(_distance(a, b) for a in low_ink for b in up_ink)
     if gap < MIN_UNIT_GAP:
         raise ValueError(f'The two units touch or overlap: {gap:.2f}')
+    if revision >= 2:       # the smaller 厶 keeps clear of its frame: the point of the revision
+        clear = [_distance(frame_, si_) for frame_, si_ in ((low_ink[0], low_ink[1]), (up_ink[0], up_ink[1]))]
+        if min(clear) < MIN_SI_CLEAR:
+            raise ValueError(f'The 厶 is too close to its frame: {[round(c, 2) for c in clear]}')
+        layout['si_clearance_units'] = [round(c, 2) for c in clear]
     return glyph, parts, facts, layout, round(gap, 2)
 
 
-def make_recipe(font0, font2, hashes):
-    glyph, parts, facts, layout, gap = build(font0, font2)
-    return {
+def make_recipe(font0, font2, hashes, revision=REVISION):
+    glyph, parts, facts, layout, gap = build(font0, font2, revision)
+    recipe = {
         'schema': 2, 'scheme': 'compose',
         'construction': 'two-bu-rou-units-from-the-frame-of-u2573d-and-the-si-of-u53b6',
-        'revision': VERSION,
+        'revision': revision,
         'description': (f'U+{CP:04X}：康熙 @734 𠨁条「【字林】與禼同。蟲名。又人名。又作X〈㔽下木〉。」里的{IDS}，'
                         '两个⿱⺊禸上下相叠、上小下大；仅小字，完整构形不得用描述式〈𠧚下禸〉或 𠨁、𥜽 代替。'),
         'units_per_em': 1024, 'font': 'guji-plane0.ttf',
@@ -336,6 +364,17 @@ def make_recipe(font0, font2, hashes):
         'note': ('Two complete components twice over: the contour of 𥜽 that holds the ⺊ joined to the frame under it, and the whole '
                  f'厶 {SI_CHAR} U+{SI_CP}. Which contours those are is derived from the donors and asserted.'),
     }
+    if revision >= 2:   # only from the second revision on, so that the first revision's recipe still reproduces
+        recipe['revises'] = {
+            'revision': 1, 'recipe': str(recipe_path(1).relative_to(ROOT)),
+            'compiled_sha256': hashlib.sha256(build(font0, font2, 1)[0].compile(font0['glyf'])).hexdigest(),
+            'what_changed': (f'the 厶 only: {SI_SHRINK} of the width and the height it has at revision 1, its base kept level with the '
+                             'feet of the walls; the frames, the ⺊ and the outline of the whole glyph are unchanged'),
+        }
+        recipe['verification']['note'] += (f" Revision {revision}: the 厶 at {SI_SHRINK} of its revision 1 size in both units, its base level "
+                                           f"with the feet of the walls; it keeps {layout['si_clearance_units']} units from its frame "
+                                           f"(at least {MIN_SI_CLEAR}).")
+    return recipe
 
 
 # --- views -------------------------------------------------------------------------------------------------
@@ -355,7 +394,12 @@ def render_query(font_bytes):
     return image
 
 
-def contour_figure(font0, font2, glyph, parts, facts, layout):
+def suffix(revision):
+    """'' for the first revision (its files are committed without one), '-v2' from the second on."""
+    return '' if revision == 1 else f'-v{revision}'
+
+
+def contour_figure(font0, font2, glyph, parts, facts, layout, revision=REVISION):
     """The reference with every contour numbered, 厶, and the glyph with its contours in the colours of its parts."""
     image = Image.new('RGB', (1710, 500), 'white')
     d = ImageDraw.Draw(image)
@@ -378,18 +422,21 @@ def contour_figure(font0, font2, glyph, parts, facts, layout):
                 cx, cy = x0 + (bx[0] + bx[2]) / 2 * S, base - (bx[1] + bx[3]) / 2 * S
                 d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill='white', outline='black')
                 d.text((cx, cy), str(k), font=label_font(15), fill='black', anchor='mm')
+    si_note = (f"厶整字取两次，按𥜽禸里厶的填法放进框里。" if revision == 1 else
+               f"厶整字取两次，缩到第 1 版的 {layout['si_shrink']}（横向占框内宽 {layout['si_fill_across']}），底边仍与墙脚齐平，离框 {layout['si_clearance_units']}。")
     d.text((20, 462), f"𥜽 取第 {ref['unit_frame_contour']} 条（⺊连着框）两次：下部 宽×{layout['lower_scale'][0]:.2f} 高×{layout['lower_scale'][1]:.2f}，上部是下部的 {layout['upper_over_lower']:.2f}；"
-                      f"禸（第 {ref['rou_contour']} 条）与㐅（第 {ref['wu_contour']} 条）不取。厶整字取两次，按𥜽禸里厶的填法放进框里。",
+                      f"禸（第 {ref['rou_contour']} 条）与㐅（第 {ref['wu_contour']} 条）不取。{si_note}",
            font=label_font(16), fill='#444')
-    image.save(FIGURES / 'contours-e71d.png')
+    image.save(FIGURES / f'contours-e71d{suffix(revision)}.png')
 
 
-def preview(font0, font2, glyph, parts, facts, layout):
+def preview(font0, font2, glyph, parts, facts, layout, revision=REVISION):
     FIGURES.mkdir(parents=True, exist_ok=True)
+    end = suffix(revision)
     font_bytes = production_bytes(glyph)
     image = Image.new('RGB', (1360, 340), '#f8f6f1')
     draw = ImageDraw.Draw(image)
-    labels = ['734 页原刻', '𥜽（取⺊连着框的那条轮廓）', '厶（独体，放进框里）', '参考字形 𥜽', f'组合 U+{CP:04X}']
+    labels = ['734 页原刻', '𥜽（取⺊连着框的那条轮廓）', '厶（独体，放进框里）', '参考字形 𥜽', f'组合 U+{CP:04X}' + (f' v{revision}' if revision > 1 else '')]
     faces = [None, ImageFont.truetype(str(FONT2), 212), ImageFont.truetype(str(FONT0), 212), ImageFont.truetype(str(FONT2), 212),
              ImageFont.truetype(BytesIO(font_bytes), 212)]
     chars = [None, REF_CHAR, SI_CHAR, REF_CHAR, chr(CP)]
@@ -402,7 +449,7 @@ def preview(font0, font2, glyph, parts, facts, layout):
             image.paste(scan, (x - scan.width // 2, 70))
         else:
             draw.text((x, 185), chars[i], font=faces[i], fill='#222', anchor='mm')
-    image.save(FIGURES / 'result-comparison-e71d.png')
+    image.save(FIGURES / f'result-comparison-e71d{end}.png')
     small = Image.new('RGB', (1070, 330), '#f8f6f1')
     d = ImageDraw.Draw(small)
     d.text((25, 18), f'U+{CP:04X}：16 / 24 / 32 / 48 px，横排与竖排', font=label_font(22), fill='#222')
@@ -414,17 +461,45 @@ def preview(font0, font2, glyph, parts, facts, layout):
         d.text((x, 108), text, font=f, fill='#222')
         for j, c in enumerate(text):                      # the vertical column sits clear of the horizontal sample
             d.text((x + 190, 110 + j * size), c, font=f, fill='#222')
-    small.save(FIGURES / 'small-text-context-e71d.png')
+    small.save(FIGURES / f'small-text-context-e71d{end}.png')
     svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="matrix(1 0 0 -1 0 870)">'
     svg += ''.join(f'<path d="{p["path"]}" fill="{p["color"]}"/>' for p in parts)
-    (FIGURES / 'components-e71d.svg').write_text(svg + '</g></svg>\n')
-    contour_figure(font0, font2, glyph, parts, facts, layout)
+    (FIGURES / f'components-e71d{end}.svg').write_text(svg + '</g></svg>\n')
+    contour_figure(font0, font2, glyph, parts, facts, layout, revision)
+    if revision > 1:
+        revision_figure(font0, font2, glyph, revision)
 
 
-def calibrate(font0, font2, glyph, parts):
+def revision_figure(font0, font2, glyph, revision):
+    """From the second revision on: the first revision above the current one, the same line of
+    text at four sizes. The first revision is built by its own rule and holds a free slot of a
+    scratch copy (0xE720); nothing is read from a font file."""
+    first = build(font0, font2, 1)[0]
+    first.recalcBounds(font0['glyf'])
+    old = 0xE720
+    blob = scratch_with([(CP, glyph), (old, first)])
+    image = Image.new('RGB', (1120, 700), '#f8f6f1')
+    d = ImageDraw.Draw(image)
+    d.text((25, 18), f'U+{CP:04X}：v1 与 v{revision}，16 / 24 / 32 / 48 px（每档上行 v1、下行 v{revision}）；大字并排', font=label_font(22), fill='#222')
+    for i, size in enumerate([16, 24, 32, 48]):
+        f = ImageFont.truetype(BytesIO(blob), size)
+        x = 70 + i * 262
+        d.text((x, 60), f'{size}px', font=label_font(18), fill='#555')
+        for row, code in ((0, old), (1, CP)):
+            y = 92 + row * (size + 10)
+            d.text((x, y), '作' + chr(code) + '。', font=f, fill='#222')
+    big = ImageFont.truetype(BytesIO(blob), 310)
+    for x, code, label in ((370, old, 'v1'), (780, CP, f'v{revision}')):
+        d.text((x, 275), label, font=label_font(21), fill='#222', anchor='mm')
+        d.text((x, 290), chr(code), font=big, fill='#222')
+    image.save(FIGURES / f'revision-v1-v{revision}-e71d.png')
+
+
+def calibrate(font0, font2, glyph, parts, revision=REVISION):
     """Record the scan metric's limits without changing production fonts: the composition
     against the woodblock, next to each unit alone (the reserved slots E702 and E703 hold
-    them in a scratch copy), the reference and the encoded headword."""
+    them in a scratch copy), the reference and the encoded headword; from the second revision
+    on also the first revision (a free slot of the scratch copy, 0xE720)."""
     from guji_pua_patch import chamfer, norm_ink
     donor_font = {REF_FONT: font2, SI_FONT: font0}
     units = {}
@@ -434,22 +509,27 @@ def calibrate(font0, font2, glyph, parts):
             moved(take(contours(donor_font[p['source_font']], p['source_char']), p['contours']), Transform(*p['transform'])).replay(pen)
         units[slot] = pen.glyph()
         units[slot].recalcBounds(font0['glyf'])
-    face = ImageFont.truetype(BytesIO(scratch_with([(CP, glyph), (0xE702, units[0xE702]), (0xE703, units[0xE703])])), 220)
+    extra, rows_extra = [], []
+    if revision > 1:
+        extra.append((0xE720, build(font0, font2, 1)[0]))
+        rows_extra.append(('revision-1-composition', chr(0xE720), 'the glyph as revision 1 has it, against the same scan'))
+    face = ImageFont.truetype(BytesIO(scratch_with([(CP, glyph), (0xE702, units[0xE702]), (0xE703, units[0xE703])] + extra)), 220)
     mask = norm_ink(np.asarray(Image.open(MASK).convert('L')) < 128)
     rows = [('composition', chr(CP), face), ('lower-unit-only', chr(0xE702), face), ('upper-unit-only', chr(0xE703), face),
             (f'{REF_CHAR}-the-reference', REF_CHAR, ImageFont.truetype(str(FONT2), 220)),
             (f'{HEADWORD}-the-encoded-headword', HEADWORD, ImageFont.truetype(str(FONT2), 220))]
+    rows += [(label, ch, face) for label, ch, _ in rows_extra]
     scores = {}
     for label, ch, f in rows:
         image = Image.new('L', (440, 440), 255)
         ImageDraw.Draw(image).text((44, 44), ch, font=f, fill=0)
         scores[label] = round(float(chamfer(norm_ink(np.asarray(image) < 128), mask)), 3)
-    output = EVIDENCE / 'chamfer-calibration.json'
+    output = EVIDENCE / f'chamfer-calibration{suffix(revision)}.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps({
         'checked_at': datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(timespec='seconds'),
         'method': 'norm_ink128 and PIL220 at (44,44), matching the patcher; scratch copies in memory only',
-        'gate': GATE, 'scores': scores, 'decision': DECISION,
+        'gate': GATE, 'scores': scores, 'decision': DECISION if revision == 1 else DECISION_V2,
     }, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({'scores': scores}, ensure_ascii=False))
 
@@ -461,40 +541,50 @@ DECISION = (
     'the upper one smaller than the lower. The gate rejects a missing unit (lower-only and upper-only are recorded as controls).'
 )
 
+DECISION_V2 = (
+    'The scan score stays a regression tripwire: the glyph follows the small font, not the woodblock (user rule, 2026-11-26), '
+    'and revision 2 is the user\'s own choice, 「将厶缩小」, not a move towards the scan. The 厶 of both units is smaller than at '
+    'revision 1 and keeps clear of its frame; the frames, the ⺊ and the outline of the whole glyph are unchanged. The gate '
+    'still rejects a missing unit (lower-only and upper-only), and the first revision is recorded beside as a control.'
+)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write-recipe', action='store_true')
+    parser.add_argument('--revision', type=int, choices=(1, REVISION), default=REVISION, help='the revision to build and check (default: the current one)')
     parser.add_argument('--query', help='write the rough composition to this directory as the sweep query')
     parser.add_argument('--preview', action='store_true')
     parser.add_argument('--calibrate', action='store_true')
     args = parser.parse_args()
+    revision = args.revision
+    recipe = recipe_path(revision)
     with TTFont(FONT0, recalcTimestamp=False) as font0, TTFont(FONT2, recalcTimestamp=False) as font2:
         hashes = verify_donors(font0, font2)
-        if not args.write_recipe and RECIPE.exists():
-            verify_donors(font0, font2, frozen_hashes(json.loads(RECIPE.read_text(encoding='utf-8'))))
-        glyph, parts, facts, layout, gap = build(font0, font2)
+        if not args.write_recipe and recipe.exists():
+            verify_donors(font0, font2, frozen_hashes(json.loads(recipe.read_text(encoding='utf-8'))))
+        glyph, parts, facts, layout, gap = build(font0, font2, revision)
         if args.write_recipe:
-            RECIPE.write_text(json.dumps(make_recipe(font0, font2, hashes), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        elif RECIPE.exists():
-            if json.loads(RECIPE.read_text(encoding='utf-8')) != make_recipe(font0, font2, hashes):
-                raise SystemExit(f'Rebuilt recipe differs from frozen data: {RECIPE.name}')
+            recipe.write_text(json.dumps(make_recipe(font0, font2, hashes, revision), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        elif recipe.exists():
+            if json.loads(recipe.read_text(encoding='utf-8')) != make_recipe(font0, font2, hashes, revision):
+                raise SystemExit(f'Rebuilt recipe differs from frozen data: {recipe.name}')
         else:
-            print(f'No frozen recipe at {RECIPE.name} yet; this is the rough composition')
-        print(json.dumps({'cp': f'U+{CP:04X}', 'digest': hashlib.sha256(glyph.compile(font0['glyf'])).hexdigest(),
+            print(f'No frozen recipe at {recipe.name} yet; this is the rough composition')
+        print(json.dumps({'cp': f'U+{CP:04X}', 'revision': revision, 'digest': hashlib.sha256(glyph.compile(font0['glyf'])).hexdigest(),
                           'contours': glyph.numberOfContours, 'points': len(glyph.coordinates),
                           'bbox': [glyph.xMin, glyph.yMin, glyph.xMax, glyph.yMax], 'gap': gap,
                           'layout': layout, 'reference': facts['reference']}, ensure_ascii=False))
         if args.query:
             out = Path(args.query)
             out.mkdir(parents=True, exist_ok=True)
-            path = out / 'rough-e71d.png'
+            path = out / f'rough-e71d{suffix(revision)}.png'
             render_query(scratch_with([(CP, glyph)])).save(path)
             print('wrote', path)
         if args.preview:
-            preview(font0, font2, glyph, parts, facts, layout)
+            preview(font0, font2, glyph, parts, facts, layout, revision)
         if args.calibrate:
-            calibrate(font0, font2, glyph, parts)
+            calibrate(font0, font2, glyph, parts, revision)
 
 
 if __name__ == '__main__':

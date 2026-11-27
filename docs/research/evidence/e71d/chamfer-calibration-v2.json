@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-27T13:20:12+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching the patcher; scratch copies in memory only",
+  "gate": 4.5,
+  "scores": {
+    "composition": 2.865,
+    "lower-unit-only": 7.314,
+    "upper-unit-only": 7.151,
+    "𥜽-the-reference": 3.257,
+    "𠨁-the-encoded-headword": 3.028,
+    "revision-1-composition": 2.609
+  },
+  "decision": "The scan score stays a regression tripwire: the glyph follows the small font, not the woodblock (user rule, 2026-11-26), and revision 2 is the user's own choice, 「将厶缩小」, not a move towards the scan. The 厶 of both units is smaller than at revision 1 and keeps clear of its frame; the frames, the ⺊ and the outline of the whole glyph are unchanged. The gate still rejects a missing unit (lower-only and upper-only), and the first revision is recorded beside as a control."
+}

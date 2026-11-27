@@ -1,0 +1,92 @@
+{
+  "checked_at": "2026-11-27T13:28:51+08:00",
+  "revision": 2,
+  "app": "http://localhost:5173/",
+  "cache_stamp": {
+    "stamp": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2",
+    "served": "the stylesheet and the font as served carried this stamp and the production bytes (b99a754ff485…) of the second revision"
+  },
+  "canvas_probe": {
+    "method": "page canvas, 150px, single family, alphabetic baseline at (30,170) in a 220x220 canvas; ink = alpha>96; compared with PIL renderings at the same size and origin (norm_ink128 + symmetric chamfer)",
+    "U+E71D": {
+      "page_probe_ink": 3140,
+      "page_probe_bbox": [
+        48,
+        45,
+        161,
+        188
+      ],
+      "font_file_ink": 2394,
+      "font_file_bbox": [
+        49,
+        46,
+        160,
+        188
+      ],
+      "normalised_chamfer_probe_vs_font_file": 0.119,
+      "chamfer_vs_the_first_revision": 0.49,
+      "first_revision_ink_from_the_backup": 2625,
+      "chamfer_vs_the_reference_in_plane2": 3.414,
+      "chamfer_vs_the_encoded_headword_in_plane2": 2.747,
+      "plane2_alone_ink": 3164
+    },
+    "controls": {
+      "unmapped_E71E_GujiPlane0_ink": 0,
+      "donor_2573D_GujiPlane2_ink": 4303,
+      "donor_53B6_GujiPlane0_ink": 2233,
+      "headword_20A01_GujiPlane2_ink": 4659
+    },
+    "fonts_status": [
+      "GujiLarge:loaded",
+      "GujiPlane0:loaded",
+      "GujiPlane2:loaded",
+      "GujiPlaneF:unloaded"
+    ]
+  },
+  "dom": {
+    "checked_at": "2026-11-27T13:28:51+08:00",
+    "picker": "第 423/758 页 · @734",
+    "header": ".gj 编辑器 · @734 · 与数据集一致",
+    "total_cells_on_page": 162,
+    "editor_line": null,
+    "target_cell": {
+      "letter": "\\ue71d",
+      "index": 107,
+      "context": "\\u540d   \\u53c8 \\u4f5c \\ue71d \\u3008 \\u353d \\u4e0b",
+      "rect": [
+        1319,
+        486,
+        45,
+        46
+      ],
+      "fontFamily": "GujiPlane0, GujiPlane2, GujiPlaneF, \\u4e2d\\u534e\\u4e66\\u5c40\\u5b8b\\u4f5300\\u5e73\\u9762, \\u4e2d\\u534e\\u4e66\\u5c40\\u5b8b\\u4f5302\\u5e73\\u9762, ",
+      "fontSize": "35.6208px"
+    },
+    "note": "after the replacement: still one cell under 作, the font stack starting with GujiPlane0; the draft was not touched by the revision"
+  },
+  "screenshots": [
+    "evidence/e71d/browser-v2-cell-e71d.png (the matrix around the cell 作 U+E71D, scale 3)",
+    "evidence/e71d/browser-v2-sample-96px.png (an injected strip in the small-cell font stack)",
+    "evidence/e71d/browser-v2-probe-e71d.png (the canvas probe)"
+  ],
+  "read_only_proof": {
+    "guard_before": {
+      "resetDisabled": true,
+      "dirty": false
+    },
+    "guard_after": {
+      "resetDisabled": true,
+      "dirty": false
+    },
+    "files_before": {
+      "annotations/0734.gj": "7417aca2d23a62c2e2b0381799ef7ed5e71f341efe873b264f75a0522bbfc540",
+      "edit-history/0734.jsonl": "f7e03ca7c910dd8881e7456c4a31a5282c288f6676fc61a948203f3d1b63f6b4"
+    },
+    "files_after": {
+      "annotations/0734.gj": "7417aca2d23a62c2e2b0381799ef7ed5e71f341efe873b264f75a0522bbfc540",
+      "edit-history/0734.jsonl": "f7e03ca7c910dd8881e7456c4a31a5282c288f6676fc61a948203f3d1b63f6b4"
+    },
+    "unchanged": true
+  },
+  "runtime_errors": []
+}

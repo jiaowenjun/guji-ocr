@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-11-27T13:38:32+08:00",
+  "environment": {
+    "macOS": "27.2.1",
+    "python": "3.9.6",
+    "fontTools": "4.60.2",
+    "Pillow": "11.3.0",
+    "numpy": "1.26.2",
+    "scipy": "1.13.1",
+    "node": "v26.13.0",
+    "vitest": "5.1.0"
+  },
+  "candidate_tree": {
+    "base_commit": "b01a3b374de9d4714ab74c3222fe8718892494f3",
+    "tree": "8a03a68dbde217f5793e4c47c1c93bb87d7241b2",
+    "paths_differing_from_base": 53,
+    "evidence_files": 30,
+    "figure_files": 74,
+    "method": "temporary index (read-tree HEAD; add the paths of this change: the evidence and figure directories of E71D (the files of the second revision) and the listed files) → write-tree → git archive into a scratch directory → clone of node_modules; vitest with --cache=false --fsModuleCache=false. The shared working tree carries other sessions' in-flight code and the user's proofreading pages (the updated 0734.gj among them), which are therefore not part of the tested tree; the draft is not part of the font commit."
+  },
+  "commands": [
+    "python3 tools/dataset/guji_double_bu_rou_components.py  (the frozen recipe of the second revision rebuilds in the export, digest ee44e19c2a7c...; --revision 1 rebuilds the first, 51a1fa1b01f9...)",
+    "node node_modules/vitest/vitest.mjs run --cache=false --fsModuleCache=false  (46 files, 3,890 tests: 3,889 passed; 1 failed = test/format-document.spec.ts > formatDocument 全语料不变量：字符流/大字/overlay/带数不变（◎→〇、<U+xxxx>→字符 调整） > 样例 17 页全文: timed out in 5000ms with the machine busy (8648 ms); rerun alone 779 passed, that test 2427 ms (attempts [2427]))",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.node.json  (clean)",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.app.json  (clean)",
+    "node_modules/.bin/oxlint  (exit 0; Found 3 warnings and 0 errors.)",
+    "npm run build  (passed; the pre-existing large-chunk warning remains)",
+    "dist/fonts against public/fonts: plane0, plane2, planef and large sha256-equal; the built stylesheet carries the stamp ending in -e71c-1-e71d-2 and no longer the one ending in -e71c-1-e71d-1",
+    "python3 -m unittest discover -s tools/tests  (265 tests; 2 not passing: test_ocr_dataset.IncrementalContracts.test_review_merge_and_stale_import_are_safe; test_ocr_dataset.LayoutContracts.test_short_page_aligns_text_and_book_frames_to_the_right; the same set fails on the plain base exported the same way)",
+    "git diff --check on the candidate tree: clean",
+    "JSON: the registry (21 glyphs, E71D at version 2, inserted once and replaced once, every entry on plane0 at the current hash), both frozen recipes and the evidence files parse; the stylesheet carries the stamp ending in -e71c-1-e71d-2"
+  ],
+  "registry_json_valid": true,
+  "dist_fonts_sha256": {
+    "guji-plane0.ttf": "b99a754ff485b22866fe1c03a568ae2c904a319ed2287641027be75b1a0bda24",
+    "guji-plane2.ttf": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+    "guji-planef.ttf": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "guji-large.ttf": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9"
+  },
+  "tool_tests": {
+    "ran": 265,
+    "not_passing": [
+      "test_ocr_dataset.IncrementalContracts.test_review_merge_and_stale_import_are_safe",
+      "test_ocr_dataset.LayoutContracts.test_short_page_aligns_text_and_book_frames_to_the_right"
+    ],
+    "same_on_base": true
+  },
+  "working_tree_verifier": "python3 tools/dataset/verify_e71c.py ran on the working tree before this (it needs the untracked backups under var/): the insertion (every other glyph and metric preserved), both recipes rebuilt from the native donors, the frames identical to the first revision, each 厶 its first-revision outline scaled by one factor with base and axis kept, six band probes (the first revision inked in every strip, production none), the part-union probe (IoU 1.0; each of the four parts is missed when left out) PASS; corruption rejected for the internal donor hash, the external donor hash and the frozen outline.",
+  "note": "The documents in the tested tree still carried the placeholders for the commit hashes and for this paragraph; they were filled afterwards (text only) together with this file, so the landed tree differs from the tested tree in those documents alone."
+}
