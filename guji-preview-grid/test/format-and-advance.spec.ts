@@ -13,6 +13,7 @@ import type { GujiEditor } from "../src/components/editor/GujiEditor";
 import type { DocChange } from "../src/components/editor/changes";
 import type { SaveRequest } from "../src/components/dataset/autosave";
 import { formatDocument } from "../src/components/dataset/format-document";
+import { truncateOverflow } from "../src/components/dataset/format-overflow";
 import { KANGXI_DATASET } from "../src/datasets/kangxi";
 
 vi.mock("sonner", () => {
@@ -377,5 +378,88 @@ describe("编辑器工具栏「格式化并初校」", () => {
     expect(labels[1]).toBe("draft");
     expect(added).toBe(false);
     expect(header()).toContain(".gj 编辑器 · @1");
+  });
+});
+
+describe("点格式化：排不进版面的页尾截去", () => {
+  /** 一条排满的大列：字头 2 行 + 44 个小字两小列各 22 行；8 条正好排满，第 9 条是「丁」 */
+  const column = "#甲\n" + "乙".repeat(44) + "\n";
+  const full = "@1\n\n" + column.repeat(8);
+  const spill = full + "#丁\n戊戊\n";
+  const standard = formatDocument(full, KANGXI_DATASET.layout).text;
+  const formatted = formatDocument(spill, KANGXI_DATASET.layout).text;
+  const sent = () => saves.map((save) => [save.content, save.reason, save.changes.map((change) => change.event)]);
+  const note = "正文排了 9 大列、版面只有 8 大列，第 9 大列起的 3 字已截去（自「丁戊戊」起）";
+
+  it("格式化的全文先写盘，溢出的第 9 大列作为单独一步截去、再写盘；渲染图只剩 8 大列，通知里写明截了什么", async () => {
+    await type(spill);
+    expect(container.querySelectorAll(".m-band")).toHaveLength(9);
+    await act(async () => button("格式化").click());
+    await settle();
+    expect(sent()).toEqual([[formatted, "format", []], [standard, undefined, ["input.format-truncate"]]]);
+    // 历史里那一步改动：把第 9 大列（连同前面的空行和字头的 #）换成一个换行
+    const [op] = saves[1]!.changes[0]!.ops;
+    expect(formatted.slice(op!.from, op!.to).replace(/[\s#]/g, "")).toBe("丁戊戊");
+    expect(formatted.slice(0, op!.from) + op!.insert).toBe(standard);
+    expect(disk[1]).toBe(standard);
+    expect(editor.value).toBe(standard);
+    expect(container.querySelectorAll(".m-band")).toHaveLength(8);
+    expect(header()).toContain("与数据集一致");
+    expect(toast.success).toHaveBeenLastCalledWith(`@1 已格式化（流式＋均式排版、括号归一、字头独占一行；${note}）并保存 0001.gj`);
+    // 再点一次：没有要截的了，也已是标准写法
+    saves.length = 0;
+    await act(async () => button("格式化").click());
+    await settle();
+    expect(saves).toEqual([]);
+    expect(toast.success).toHaveBeenLastCalledWith("@1 已是标准写法，无需格式化");
+  });
+
+  it("已是标准写法、只是页尾溢出（从前格式化留下的）：照样截，不说「无需格式化」", async () => {
+    await type(formatted);
+    expect(formatDocument(formatted, KANGXI_DATASET.layout).text).toBe(formatted);
+    await act(async () => button("格式化").click());
+    await settle();
+    expect(sent()).toEqual([[standard, undefined, ["input.format-truncate"]]]);
+    expect(disk[1]).toBe(standard);
+    expect(toast.success).toHaveBeenLastCalledWith(`@1 已格式化（${note}）并保存 0001.gj`);
+  });
+
+  it("页尾的注释行（页尾待核）不是正文：留在最后", async () => {
+    const comment = "// 页尾待核：OCR 余文「丁戊」2 字，库文邻文「丁戊」，请核对末列原图";
+    await type(spill + comment + "\n");
+    await act(async () => button("格式化").click());
+    await settle();
+    expect(editor.value).toBe(`${standard}${comment}\n`);
+    expect(disk[1]).toBe(`${standard}${comment}\n`);
+  });
+
+  it("「格式化并初校」也先截断再加页：盘上的本页是截断之后的，新页的页首从它续", async () => {
+    await type(spill);
+    await advance();
+    expect(steps()).toEqual(["save", "save", "add"]);
+    expect(disk[1]).toBe(standard);
+    expect(labels[1]).toBe("first");
+    expect(header()).toContain(".gj 编辑器 · @3");
+  });
+  it("格式化的写盘还没回来时用户又改了缓冲：截断不做，新改的文本留着；再点一次只把页尾截掉", async () => {
+    await type(spill);
+    saveBehavior = "hang";
+    await act(async () => button("格式化").click());
+    await settle();
+    expect(saves.map((save) => [save.content, save.reason])).toEqual([[formatted, "format"]]); // 格式化全文的写盘悬着
+    const typed = formatted.replace("乙", "丙");
+    saveBehavior = "ok";
+    await type(typed);
+    await release();
+    expect(saves.map((save) => save.content)).toEqual([formatted, typed]);
+    expect(editor.value).toBe(typed); // 手里的截断结果没有盖上去
+    expect(toast.success).not.toHaveBeenCalled();
+    // 再点一次：格式化之后的文本没再变，只截页尾
+    await act(async () => button("格式化").click());
+    await settle();
+    expect(saves.slice(2).map((save) => [save.content, save.reason, save.changes.map((change) => change.event)])).toEqual([
+      [truncateOverflow(typed, KANGXI_DATASET.layout)!.text, undefined, ["input.format-truncate"]],
+    ]);
+    expect(disk[1]).toBe(truncateOverflow(typed, KANGXI_DATASET.layout)!.text);
   });
 });

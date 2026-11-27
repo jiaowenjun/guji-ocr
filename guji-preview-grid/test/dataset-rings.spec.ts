@@ -10,6 +10,7 @@ import type { GujiEditor } from "../src/components/editor/GujiEditor";
 import type { ScanGrid } from "../src/components/dataset/scan-grid";
 import type { SaveRequest } from "../src/components/dataset/autosave";
 import { formatDocument } from "../src/components/dataset/format-document";
+import { overflowNote, truncateOverflow } from "../src/components/dataset/format-overflow";
 import { KANGXI_DATASET, parseKangxiDocument } from "../src/datasets/kangxi";
 import { layout3 } from "../src/ir/layout3";
 import { bandCursorTarget } from "../src/ir/linkage";
@@ -47,7 +48,9 @@ let strokeCalls = 0;
 let strokeMalformed = false;
 /** 发出的保存请求（按先后）；saveBehavior 是服务端对它的处置 */
 const saves: SaveRequest[] = [];
-let saveBehavior: "ok" | "fail" = "ok";
+let saveBehavior: "ok" | "fail" | "hang" = "ok";
+/** 悬着不回的保存请求的放行函数 */
+const held: Array<() => void> = [];
 const strokesOf = (table: Record<string, number | null>) => Object.fromEntries(Object.entries(table).map(([head, extra]) => [head.codePointAt(0)!, extra]));
 let root: Root | null = null;
 let container: HTMLDivElement;
@@ -93,7 +96,7 @@ beforeEach(() => {
   revealPosition.mockReset().mockImplementation((position: number) => editor.onCursor?.(position));
   insertText.mockReset();
   strokeTable = {}; strokeOutages = 0; strokeCalls = 0; strokeMalformed = false;
-  saves.length = 0; saveBehavior = "ok";
+  saves.length = 0; saveBehavior = "ok"; held.length = 0;
   localStorage.clear();
   vi.clearAllMocks();
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
@@ -120,6 +123,7 @@ beforeEach(() => {
       // 写盘是同步记下的：卸载时那次送出不能落到下一条用例的书上
       const request = JSON.parse(String(init?.body)) as SaveRequest;
       saves.push(request);
+      if (saveBehavior === "hang") await new Promise<void>((resolve) => held.push(resolve));
       if (saveBehavior === "fail") return { ok: false, json: async () => ({ ok: false, error: "磁盘已满" }) };
       books.get(request.page)!.source = request.content;
       return { ok: true, json: async () => ({ ok: true, changed: true, recorded: request.changes.length }) };
@@ -850,22 +854,68 @@ describe("点格式化：先把未录的圈注预览都确认掉，再格式化"
     await openPage(draft, standard);
     await act(async () => button("格式化").click());
     await saved();
-    expect(sent()).toEqual([[accepted, undefined, confirmed]]);
+    // 补圈注那一步没写上，格式化的全文接着排进去，也各试了一次；改动都还挂在缓冲里
+    expect(sent()).toEqual([[accepted, undefined, confirmed], [standard, "format", confirmed]]);
     expect(editor.value).toBe(standard);
     expect(toast.success).not.toHaveBeenCalled();
     expect(container.textContent).toContain("未保存：磁盘已满");
-    // 一秒后重试：两步并成一次送出。改动施行出来的是补了圈注、还没格式化的文本，与全文对不上，
+    // 一秒后重试。改动施行出来的是补了圈注、还没格式化的文本，与全文对不上，
     // 服务端记一份全文、标明来自格式化
     saveBehavior = "ok";
     await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
     await saved();
-    expect(saves).toHaveLength(2);
+    expect(saves).toHaveLength(3);
     expect(sent().at(-1)).toEqual([standard, "format", confirmed]);
-    const last = saves[1]!;
+    const last = saves[2]!;
     const records = planHistory({ disk: draft, content: last.content, changes: last.changes, reason: last.reason, lastHash: null, now: 2 });
     expect(records.map((record) => (record.k === "text" ? `text ${record.reason}` : record.k))).toEqual(["baseline", "text format"]);
     expect(replayHistory(records.map((record) => JSON.stringify(record))).at(-1)!.text).toBe(standard);
     expect(container.textContent).toContain("与数据集一致");
     expect(previews()).toEqual([["done", "done", "done"], 0, 0]);
+  });
+  it("页尾排不进版面：补圈注、格式化、截断三步各写各的盘；历史里依次是逐处的圈注、整篇 format、input.format-truncate", async () => {
+    // 标准写法之后还有九条大列的正文
+    const long = standard + "#庚\n" + "辛".repeat(414) + "\n";
+    const source = uncircled(long).replace("(增)", "");
+    await openPage(source, long);
+    expect(container.querySelectorAll(".m-band").length).toBeGreaterThan(8);
+    await act(async () => button("格式化").click());
+    await saved();
+    const acceptedLong = source.replace("#甲", "#(九)#(增)#甲").replace("#丁", "#(十二)#丁");
+    const formattedLong = format(acceptedLong);
+    const cut = truncateOverflow(formattedLong, KANGXI_DATASET.layout)!;
+    expect(cut.bands).toBeGreaterThan(9);
+    expect(sent()).toEqual([
+      [acceptedLong, undefined, confirmed],
+      [formattedLong, "format", []],
+      [cut.text, undefined, ["input.format-truncate"]],
+    ]);
+    expect(history(source).kinds).toEqual(["baseline", ...confirmed.map((event) => `edit ${event}`), "text format", "edit input.format-truncate"]);
+    expect(editor.value).toBe(cut.text);
+    expect(container.querySelectorAll(".m-band")).toHaveLength(8);
+    expect(toast.success).toHaveBeenLastCalledWith(
+      `@1 已格式化（先确认 3 处圈注；流式＋均式排版、括号归一、字头独占一行；${overflowNote(cut)}）并保存 0001.gj`);
+  });
+
+  it("补圈注的写盘还没回来时用户又改了缓冲：格式化不往下做，新改的文本留着；再点一次接着做完", async () => {
+    saveBehavior = "hang";
+    await openPage(draft, standard);
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(sent()).toEqual([[accepted, undefined, confirmed]]); // 补圈注的那次写盘悬着
+    const typed = accepted.replace("乙乙\n乙乙", "乙乙\n丙乙");
+    saveBehavior = "ok";
+    await act(async () => editor.onChange(typed));
+    for (const go of held.splice(0)) await act(async () => go());
+    await saved();
+    expect(sent().at(-1)).toEqual([typed, undefined, []]);
+    expect(editor.value).toBe(typed); // 既没被格式化，也没被手里的旧全文盖掉
+    expect(toast.success).not.toHaveBeenCalled();
+    // 再点一次：圈注都已录上，只剩格式化
+    saves.length = 0;
+    await act(async () => button("格式化").click());
+    await saved();
+    expect(sent()).toEqual([[format(typed), "format", []]]);
+    expect(editor.value).toBe(format(typed));
   });
 });

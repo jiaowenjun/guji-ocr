@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import { formatDocument } from "@/components/dataset/format-document";
+import { overflowNote, truncateOverflow } from "@/components/dataset/format-overflow";
 import { HeadwordStrip } from "@/components/dataset/HeadwordStrip";
 import { resolvePageContinuation } from "@/components/dataset/headwords";
 import { FlowTiming } from "@/lib/flow-timing";
@@ -55,6 +56,12 @@ const STATUS_META: Record<PageEntry["status"] & string, { label: string; dot: st
 };
 
 const stem = (page: number) => String(page).padStart(4, "0");
+
+/** 编辑器里改缓冲的次数，按自动保存的实例记。格式化的几步各写各的盘，一步写盘期间用户又打了字的话，手里的全文
+ *  已经过时：前后各读一次这个，不一样就停。flush 要等缓冲全部写完才返回，查自动保存的缓冲查不出来 */
+const bufferEdits = new WeakMap<Autosave, number>();
+const noteEdit = (autosave: Autosave) => bufferEdits.set(autosave, (bufferEdits.get(autosave) ?? 0) + 1);
+const editsSince = (autosave: Autosave) => bufferEdits.get(autosave) ?? 0;
 
 /** 写盘；没写上就抛错，信息给用户看。keepalive：离开页面前发出的那一次不被取消。
  *  正文写回而草稿变动历史没记上时提个醒，不算保存失败 */
@@ -250,6 +257,7 @@ export function DatasetView({
     (value: string) => {
       if (page === undefined) return;
       autosave.edit(page, value);
+      noteEdit(autosave);
     },
     [autosave, page],
   );
@@ -262,7 +270,10 @@ export function DatasetView({
 
   /** 丢弃还没写盘的改动，缓冲回到磁盘上的内容 */
   const reset = () => {
-    if (page !== undefined) autosave.discard(page);
+    if (page !== undefined) {
+      autosave.discard(page);
+      noteEdit(autosave);
+    }
   };
 
   // 直接添加的下一页：清单最大页 +1，封顶 7738，无需二次确认（「添加新页」与「格式化并初校」共用）
@@ -407,24 +418,45 @@ export function DatasetView({
    *  格式化即保存（2026-11-15）：不等防抖立刻写盘，缓冲与磁盘同形；没写上时改动留在缓冲里等重试。
    *  页上还有预览（未录的圈注、缺的 *）时先把它们都补上（confirmed 由校对区算好：补上之后的文本与逐处改动）：这是
    *  单独的一次写盘，逐处记入草稿变动历史；格式化在补上之后的文本上做，另一次写盘。
-   *  返回写盘是否成功（缓冲已全部写盘）：没写上时改动留在缓冲里等重试，通知见上 */
-  const formatText = (confirmed?: ConfirmedPreviews): Promise<boolean> => {
-    if (page === undefined || text === undefined) return Promise.resolve(false);
-    // 立刻送出，在途的写盘由它接着送；随后格式化的那次排在它后面（autosave 同一页不并发写）
+   *  格式化之后正文排到第 9 大列及以后的部分不在这一页上，截去（format-overflow.ts）：又是单独的一步，历史里记
+   *  input.format-truncate。已是标准写法、只是页尾溢出的，截断照做。
+   *  几步各写各的盘，后一步等前一步写完再排。返回写盘是否成功（缓冲已全部写盘）：没写上时改动留在缓冲里等重试，通知见上；
+   *  写盘期间用户又打了字，没做完的步骤留给下一次点击，返回 false */
+  const formatText = async (confirmed?: ConfirmedPreviews): Promise<boolean> => {
+    if (page === undefined || text === undefined) return false;
+    /** 几步各写各的盘，后一步等前一步写完再排：后面的改动位置以前一步写盘的文本为准，并作同一次保存的话服务端核对
+     *  不上，历史里就只剩整篇改写。写盘失败不拦后面的步骤（都留在缓冲里等自动重试）；写盘期间用户又打了字才停
+     *  （bufferEdits 前后不一样）：手里的全文已经过时，不能盖掉新打的字，剩下的留给下一次点击 */
     if (confirmed) {
-      const changes = previewConfirmChanges(confirmed);
-      if (changes.length) {
-        autosave.edit(page, confirmed.stars.text, changes);
-        void autosave.flush(page);
-      }
+      autosave.edit(page, confirmed.stars.text, previewConfirmChanges(confirmed));
+      const typed = editsSince(autosave);
+      const ok = await autosave.flush(page);
+      if (ok && editsSince(autosave) !== typed) return false;
     }
-    const { text: formatted, spaces, circles, dots, brackets, codepoints } = formatDocument(confirmed?.stars.text ?? text, config?.layout);
-    if (formatted === text) {
+    const source = confirmed?.stars.text ?? text;
+    const { text: formatted, spaces, circles, dots, brackets, codepoints } = formatDocument(source, config?.layout);
+    const cut = truncateOverflow(formatted, config?.layout);
+    const reformatted = formatted !== source;
+    if (!reformatted && !cut && !confirmed) {
       toast.success(`@${page} 已是标准写法，无需格式化`);
       // 已是标准写法：缓冲里可能还留着没写盘的改动，照样送出
       return autosave.flush(page);
     }
-    autosave.edit(page, formatted, [], "format");
+    let saved: Promise<boolean> = Promise.resolve(true);
+    if (reformatted) {
+      autosave.edit(page, formatted, [], "format");
+      const typed = editsSince(autosave);
+      saved = autosave.flush(page);
+      if (cut) {
+        // 截断的改动位置以格式化之后写盘的文本为准：先等全文写完
+        const ok = await saved;
+        if (ok && editsSince(autosave) !== typed) return false; // 写盘期间用户又打了字：截断留给下一次点击
+      }
+    }
+    if (cut) {
+      autosave.edit(page, cut.text, [cut.change]);
+      saved = autosave.flush(page);
+    }
     const detail = [
       ...(confirmed ? previewConfirmNotes(confirmed) : []),
       codepoints > 0 ? `<U+xxxx>→字符 ${codepoints} 处` : "",
@@ -432,15 +464,14 @@ export function DatasetView({
       circles > 0 ? `◎→〇 ${circles} 处` : "",
       dots > 0 ? `•・→· ${dots} 处` : "",
       brackets > 0 ? `〔〕→【】 ${brackets} 处` : "",
-      // 只补了圈注、别的本来就是标准写法
-      confirmed?.stars.text === formatted ? "" : "流式＋均式排版、括号归一、字头独占一行",
+      // 只补了预览或只截了页尾、别的本来就是标准写法
+      reformatted ? "流式＋均式排版、括号归一、字头独占一行" : "",
+      cut ? overflowNote(cut) : "",
     ]
       .filter(Boolean)
       .join("；");
-    return autosave.flush(page).then((saved) => {
-      if (saved) toast.success(`@${page} 已格式化（${detail}）并保存 ${stem(page)}.gj`);
-      return saved;
-    });
+    if (await saved) toast.success(`@${page} 已格式化（${detail}）并保存 ${stem(page)}.gj`);
+    return saved;
   };
 
   /** 「格式化并初校」：收尾的三件事一步做完，前一件成了才做下一件——格式化并写盘 → 标签改为「初校」→ 添加新页。
