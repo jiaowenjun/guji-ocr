@@ -86,6 +86,35 @@ def select_body_grid(fits):
     return max(body_fits, key=lambda pair: pair[1]['n_ev'])
 
 
+def exclude_sparse_spine_crops(dark, fits):
+    """Prefer a complete sparse frame to a nearby scan-edge/spine pairing.
+
+    With a left-hand spine (@1170), a cropped pair can win on incidental
+    valleys in the blank area while losing the rightmost text column. Only
+    let a sparse, full-width frame with two sustained rules veto those pairs.
+    Dense pages and frames without both measured edges retain crop recovery.
+    """
+    height, width = dark.shape
+    band = dark[int(height * .2):int(height * .8)] > 0
+    complete = []
+    for box, fit in fits:
+        left, _, right, _ = box
+        pitch = (right - left - 13) / segmentation.N_SLOTS
+        if (fit.get('ink_coverage', 1.) >= .5
+                or not segmentation.SMOOTH_K < left < right < width - segmentation.SMOOTH_K
+                or not segmentation.PITCH_RANGE[0] <= pitch <= segmentation.PITCH_RANGE[1]):
+            continue
+        rules = [band[:, x - 3:x + 4].any(axis=1) for x in (left, right)]
+        if all(rule.mean() > .85 and all(part.mean() > .75 for part in np.array_split(rule, 4))
+               for rule in rules):
+            complete.append((box, pitch))
+    return [(box, fit) for box, fit in fits
+            if box[0] > segmentation.SMOOTH_K or not any(
+                .5 * pitch <= full[0] - box[0] <= 1.5 * pitch
+                and 0 <= full[2] - box[2] <= 1.5 * pitch
+                for full, pitch in complete)]
+
+
 def slanted_body_candidates(dark, box, fit):
     """Recover a thin/slightly broken rule missed by the column projection.
 
@@ -276,6 +305,7 @@ def detect_grid(dark):
     # left edges still need the fitter's relaxed bounds.
     fits = [(b, f) for b, f in fits
             if b[0] <= segmentation.SMOOTH_K or f['lines'][-1] >= -f['pitch'] * .5]
+    fits = exclude_sparse_spine_crops(dark, fits)
     body_seed = select_body_grid(fits) if fits else None
     recovery_seeds = [body_seed] if body_seed is not None else []
     # A fitting text column can still omit the rightmost slot (@1011), so
@@ -285,7 +315,17 @@ def detect_grid(dark):
                    for b in raw_candidates if b not in candidates]
     recovery_seeds.extend((b, f) for b, f in spine_seeds if f)
     for box, fit in recovery_seeds:
-        for candidate in slanted_body_candidates(dark, box, fit):
+        recovered_candidates = slanted_body_candidates(dark, box, fit)
+        # A sparse page can fail the left-edge check when its recovered right
+        # rule is paired only with the inner of two left rules (@1137). Retry
+        # nearby measured outer left rules sharing this seed's right edge.
+        # Do not infer a left edge or reuse a distant/cropped frame.
+        outer_lefts = {b[0] for b in raw_candidates
+                       if b[2] == box[2] and b[0] > segmentation.SMOOTH_K
+                       and 0 < box[0] - b[0] <= fit['pitch'] / 3}
+        recovered_candidates += [(left, c[1], c[2], c[3])
+                                 for c in recovered_candidates for left in sorted(outer_lefts)]
+        for candidate in recovered_candidates:
             if tail is not None and candidate[2] >= tail-12:
                 continue
             # Supplement an existing body only when the recovered rule adds

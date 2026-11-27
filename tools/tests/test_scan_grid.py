@@ -11,12 +11,93 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'dataset'))
 from scan_grid import scan_grid
-from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, protected_rows,
+from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, exclude_sparse_spine_crops, protected_rows,
                       select_body_grid, segmentation, slanted_body_candidates,
                       slanted_horizontal_border, slanted_right_body_boundary)
 
 
 class ScanGridTests(unittest.TestCase):
+    def test_sparse_spine_crop_exclusion_requires_two_nearby_complete_rules(self):
+        for variant in ('complete', 'dense', 'missing-left', 'missing-right', 'partial',
+                        'clipped-left', 'clipped-right', 'narrow', 'distant-left', 'distant-right'):
+            with self.subTest(variant=variant):
+                left, right = 50, 1004
+                crop_right, coverage = 929, .3
+                if variant == 'dense':
+                    coverage = .8
+                elif variant == 'clipped-left':
+                    left = 1
+                elif variant == 'clipped-right':
+                    right = 1125
+                elif variant == 'narrow':
+                    right = 780
+                elif variant == 'distant-left':
+                    left, right = 150, 1104
+                elif variant == 'distant-right':
+                    crop_right = 800
+                dark = np.zeros((1680, 1130))
+                dark[120:1561, left] = dark[120:1561, right] = 1
+                if variant == 'missing-left':
+                    dark[:, left] = 0
+                elif variant == 'missing-right':
+                    dark[:, right] = 0
+                elif variant == 'partial':
+                    dark[1100:, left] = 0
+                full = ((left, 120, right, 1560), {'ink_coverage': coverage})
+                crops = [((1, 120, r, 1560), {'ink_coverage': .6}) for r in (crop_right, 1004)]
+                # Check both a right edge inside the text and the same right
+                # edge as the full frame. No suitable complete frame: keep both.
+                expected = [full] if variant == 'complete' else [full, *crops]
+                if variant == 'distant-right':
+                    expected = [full, crops[0]]
+                self.assertEqual(exclude_sparse_spine_crops(dark, [full, *crops]), expected)
+
+    def test_p1170_left_spine_cannot_displace_a_complete_sparse_body(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-1170.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        # The x=1 scan edge and a text column at x=929 used to beat the
+        # complete x=50..1004 body, including the left spine in the grid.
+        detected = detect_grid(dark)
+        self.assertAlmostEqual(detected['block'][0], 50, delta=3)
+        self.assertAlmostEqual(detected['block'][2], 1004, delta=3)
+        self.assertAlmostEqual(detected['pitch'], 58.4, delta=1)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 1170, 'image': fixture.name}]}))
+            result = scan_grid({'page': 1170}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][0][2], 991, delta=3)
+        self.assertAlmostEqual(result['bands'][0][0], 874, delta=3)
+        self.assertAlmostEqual(result['bands'][-1][0], 57, delta=3)
+        for left, _, right, _ in result['bands']:
+            self.assertTrue(110 < right - left < 125)
+
+    def test_p1137_recovered_right_rule_checks_the_outer_double_left_frame(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-1137.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        # The thin right rule is found at x=1065, but pairing it only with
+        # x=126 compresses the sparse page and fails the left-edge check.
+        # The measured outer left rule at x=109 restores all sixteen slots.
+        detected = detect_grid(dark)
+        self.assertAlmostEqual(detected['block'][0], 109, delta=3)
+        self.assertAlmostEqual(detected['block'][2], 1065, delta=3)
+        self.assertAlmostEqual(detected['pitch'], 58.4, delta=1)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 1137, 'image': fixture.name}]}))
+            result = scan_grid({'page': 1137}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][0][2], 1057, delta=3)
+        self.assertAlmostEqual(result['bands'][0][0], 940, delta=3)
+        self.assertAlmostEqual(result['bands'][4][2], 589, delta=3)
+        self.assertAlmostEqual(result['bands'][-1][0], 123, delta=3)
+        for left, _, right, _ in result['bands']:
+            self.assertTrue(110 < right - left < 125)
+
     def test_p1011_recovers_rightmost_column_despite_a_fitting_text_candidate(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-1011.jpg'
         with Image.open(fixture) as image:
