@@ -346,7 +346,7 @@ def verify():
         if layout != recipe['verification']['layout'] or dist != {k: recipe['verification'][k] for k in dist}:
             raise ValueError('The layout or the place of the 木 is not the frozen one')
         if dist['mu_to_inner_kou'] > TOUCH_UP_TO or inventory['the_cut']['lost_elsewhere_px'] or inventory['the_cut']['added_px']:
-            raise ValueError(f'The 木 does not meet the 口, or the cut is not the bottom horizontal alone: {dist} {facts["the_cut"]}')
+            raise ValueError(f'The 木 does not meet the 口, or the cut is not the bottom horizontal alone: {dist} {inventory["the_cut"]}')
         if abs(parts[0]['transform'][0] - UPPER) > 1e-9 or abs(parts[2]['transform'][0] - MU_ACROSS) > 1e-9:
             raise ValueError('㔽 or the 木 is not at the scale of the generator')
         probe = part_probe(CP, FONT0.read_bytes(), after, recipe)
