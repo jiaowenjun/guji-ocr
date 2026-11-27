@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-27",
+  "reviewer": "Codex visual review, current task; not an independent human annotator",
+  "primary_audit_sha256": "0da6eee8533ced4297bf29b9b0391205faa25ff1b40919fa7b0456d7573742ec",
+  "assisted_audit_sha256": "70d0410acf464503d39d0227761758e80f195a1addfea5ba15b3ed902a13e609",
+  "review_protocol": "Inspected all 18 blind contact sheets and all 6 assisted contact sheets: whole-page context, raw corner crops alongside marked crops. The two clipped pages without measurable corners remain pending. No YOLO predictions were used to choose reference coordinates. Stable threshold evidence is not an accuracy guarantee. Spine-strip second-pass decisions are recorded separately.",
+  "groups": [
+    {
+      "pages": [484,485,486,487,488,489,490,620,626,631,633,636,638,639,842,843,844,847,858,1240,1241,1242,1246,1252,1254,1255,1256,1258],
+      "tier": "core", "source": "blind",
+      "note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。"
+    },
+    {
+      "pages": [491,492,496,624,629,635,637,840,841,845,849,1250,1253,1259],
+      "tier": "challenge", "source": "blind",
+      "note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。"
+    },
+    {
+      "pages": [493,495,498,1249,1257],
+      "tier": "challenge", "source": "blind",
+      "note": "整页范围及放大角点可对应到粗框内缘；个别角点对二值阈值敏感，最大变化为2至4像素。保留为阈值敏感挑战页，不进入严格核心集。"
+    },
+    {
+      "pages": [494], "tier": "challenge", "source": "blind",
+      "note": "鱼尾分隔线较弱，右侧粗框局部断裂；放大图可辨认上下粗框内缘，角点仍有可追溯的邻近线段支持。弱线、断线挑战页。"
+    },
+    {
+      "pages": [850], "tier": "challenge", "source": "blind",
+      "note": "左鱼尾分隔线较弱，顶部拟合随阈值变化约3.3像素；四角与整体正文范围基本一致，同时有曲边证据，仅作挑战参考。"
+    },
+    {
+      "pages": [854], "tier": "challenge", "source": "blind",
+      "note": "右上粗框及右侧边存在局部弯曲，角点拟合与旧全局参考的差异较大。整页和角点裁片确认所选为粗框内缘；曲边局部外推口径限制了像素级绝对精度。"
+    },
+    {
+      "pages": [480,482], "tier": "challenge", "source": "assisted",
+      "note": "左鱼尾分隔线细弱，独立检测未找到可靠长线。借助旧标签限定区域后测得局部墨线；整页及四角原图复核支持该分隔位置。属于条件复核，不能计作独立双算法一致。"
+    },
+    {
+      "pages": [481,622,625,632,634,846], "tier": "challenge", "source": "assisted",
+      "note": "旧标签限定搜索区域后，局部原图测量给出内缘角点；放大图与整页复核通过。阈值敏感或线段不连续，保留搜索区域依赖，不能升级为独立核心集。"
+    },
+    {
+      "pages": [497], "tier": "challenge", "source": "assisted",
+      "note": "明确拒绝独立候选：其右边误落到鱼尾栏外侧，偏差约67像素。条件测量与整页原图确认正文右边应在鱼尾栏内侧分隔线上；顶部细线需全长外推，标为挑战页。"
+    },
+    {
+      "pages": [499], "tier": "challenge", "source": "assisted",
+      "note": "右鱼尾分隔线局部断续，端点样本不足，采用全长线外推；整体范围和裁片复核支持分隔侧别，但不能作为严格局部角点金标。"
+    },
+    {
+      "pages": [628,852,856,1244], "tier": "challenge", "source": "assisted",
+      "note": "条件测量的三阈值结果稳定，整页与四角原图支持候选。因独立定位未成功，仍标为依赖旧标签搜索区域的挑战参考。"
+    },
+    {
+      "pages": [483], "tier": "pending", "source": "assisted",
+      "note": "左上粗框墨迹不均，阈值改变导致角点约4.6像素变化；暂不作为精确参考。"
+    },
+    {
+      "pages": [623], "tier": "pending", "source": "assisted",
+      "note": "左下粗框局部外鼓，端点拟合随阈值变化约4.4像素，独立测量变化更大；角点口径暂不确定。"
+    },
+    {
+      "pages": [630], "tier": "pending", "source": "assisted",
+      "note": "右下粗框弯曲且墨色不均，两条测量路径均有超过5像素的阈值敏感性；保留原标签历史，不强行确定新的精确角点。"
+    },
+    {
+      "pages": [851], "tier": "pending", "source": "assisted",
+      "note": "右下鱼尾分隔线附近断续、与细内框衔接不清，角点变化约8.3像素；不进入精度分母。"
+    },
+    {
+      "pages": [853,1251], "tier": "pending", "source": "assisted",
+      "note": "右鱼尾分隔线端点证据不足，全长外推仍随阈值变化约6像素；暂缓确认角点。"
+    },
+    {
+      "pages": [857,859], "tier": "pending", "source": "assisted",
+      "note": "整页可见左粗框贴近扫描裁边，两条复核路径均缺少可靠局部样本。本轮没有足够角点证据，不能将旧标签原样提升为可信参考。"
+    }
+  ]
+}

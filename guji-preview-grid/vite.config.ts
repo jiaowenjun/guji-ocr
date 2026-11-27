@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin, type Connect, type ViteDevServer } from 'vite'
 import { scanGridPlugin } from './scripts/scan-grid-plugin.ts'
 import { datasetSavePlugin } from './scripts/dataset-save-plugin.ts'
+import { frameReviewPlugin } from './scripts/frame-review-plugin.ts'
 import { recordTiming, timingFile } from './scripts/flow-timing.ts'
 
 const ANNOTATIONS_DIR = path.resolve(__dirname, '../kangxi-gold/annotations')
@@ -182,6 +183,7 @@ export default defineConfig({
     datasetSavePlugin({ annotationsDir: ANNOTATIONS_DIR, historyDir: EDIT_HISTORY_DIR }),
     datasetPageTool(),
     scanGridPlugin(REPO),
+    frameReviewPlugin(REPO),
     copyStaticAssets(),
   ],
   build: {

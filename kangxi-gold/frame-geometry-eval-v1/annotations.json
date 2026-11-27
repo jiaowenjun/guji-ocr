@@ -1,0 +1,7258 @@
+{
+  "schema_version": 1,
+  "dataset_id": "kangxi-frame-geometry-eval-v1",
+  "boundary_policy": "coarse_inner_minus_spine_v1",
+  "point_order": [
+    "TL",
+    "TR",
+    "BR",
+    "BL"
+  ],
+  "quality": "Agent-reviewed silver; not independent human gold.",
+  "usage": "Model development regression only; no training. Original train/val/test grouping retained.",
+  "counts": {
+    "challenge": 36,
+    "pending": 8,
+    "core": 28
+  },
+  "counts_by_split": {
+    "val": {
+      "challenge": 21,
+      "pending": 3,
+      "core": 14
+    },
+    "test": {
+      "challenge": 15,
+      "core": 14,
+      "pending": 5
+    }
+  },
+  "source_annotations_sha256": "9cf5e78a8f48ffc3c7df82e3433eb5c684f401841c582b862389e36297682bce",
+  "pages": [
+    {
+      "page": 480,
+      "image": "0480.jpg",
+      "image_sha256": "0173f4683de7be650a01f5bb545bcf8d3747a80d4fed8d1f3fa14821813248e3",
+      "width": 1130,
+      "height": 1671,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          65.873,
+          184.748
+        ],
+        [
+          1017.748,
+          169.841
+        ],
+        [
+          1015.824,
+          1542.799
+        ],
+        [
+          64.596,
+          1546.612
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "左鱼尾分隔线细弱，独立检测未找到可靠长线。借助旧标签限定区域后测得局部墨线；整页及四角原图复核支持该分隔位置。属于条件复核，不能计作独立双算法一致。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          63.0,
+          191.06
+        ],
+        [
+          1019.18,
+          169.24
+        ],
+        [
+          1016.44,
+          1543.65
+        ],
+        [
+          63.0,
+          1547.61
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-00.jpg",
+        "assisted_sheet": "evidence/assisted/review-00.jpg"
+      },
+      "candidate_quad": [
+        [
+          65.873,
+          184.748
+        ],
+        [
+          1017.748,
+          169.841
+        ],
+        [
+          1015.824,
+          1542.799
+        ],
+        [
+          64.596,
+          1546.612
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        2.25,
+        0.581,
+        0.876,
+        0.843
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability",
+        "left_weak_support"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        3.25,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 481,
+      "image": "0481.jpg",
+      "image_sha256": "eadf1ea8f8e5081e9a0addf38cab7f954859536e240cad27f303fbb50f4c57ae",
+      "width": 1130,
+      "height": 1671,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          109.937,
+          187.299
+        ],
+        [
+          1062.657,
+          192.804
+        ],
+        [
+          1054.833,
+          1553.017
+        ],
+        [
+          101.881,
+          1560.686
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "旧标签限定搜索区域后，局部原图测量给出内缘角点；放大图与整页复核通过。阈值敏感或线段不连续，保留搜索区域依赖，不能升级为独立核心集。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          106.94,
+          187.47
+        ],
+        [
+          1063.03,
+          190.37
+        ],
+        [
+          1054.52,
+          1552.56
+        ],
+        [
+          101.53,
+          1561.47
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-00.jpg",
+        "assisted_sheet": "evidence/assisted/review-00.jpg"
+      },
+      "candidate_quad": [
+        [
+          109.937,
+          187.299
+        ],
+        [
+          1062.657,
+          192.804
+        ],
+        [
+          1054.833,
+          1553.017
+        ],
+        [
+          101.881,
+          1560.686
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.143,
+        2.246,
+        0.751,
+        0.815
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        3.246,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 482,
+      "image": "0482.jpg",
+      "image_sha256": "6df1b98409233d2f59b55ecf769b81560cad485a8ca6afca41c8c4f6e63525b7",
+      "width": 1130,
+      "height": 1671,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          62.449,
+          186.5
+        ],
+        [
+          1017.165,
+          184.383
+        ],
+        [
+          1015.42,
+          1561.103
+        ],
+        [
+          65.675,
+          1547.154
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "左鱼尾分隔线细弱，独立检测未找到可靠长线。借助旧标签限定区域后测得局部墨线；整页及四角原图复核支持该分隔位置。属于条件复核，不能计作独立双算法一致。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          64.0,
+          187.5
+        ],
+        [
+          1019.6,
+          183.83
+        ],
+        [
+          1016.63,
+          1560.99
+        ],
+        [
+          64.0,
+          1548.71
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-00.jpg",
+        "assisted_sheet": "evidence/assisted/review-00.jpg"
+      },
+      "candidate_quad": [
+        [
+          62.449,
+          186.5
+        ],
+        [
+          1017.165,
+          184.383
+        ],
+        [
+          1015.42,
+          1561.103
+        ],
+        [
+          65.675,
+          1547.154
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        1.155,
+        0.391,
+        0.669,
+        0.607
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "left_weak_support"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.155,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 483,
+      "image": "0483.jpg",
+      "image_sha256": "3d9a39dcd023e97ae25ea781a3e2efd62c4ff4b3c3e87124dc0811aad06b5bbe",
+      "width": 1130,
+      "height": 1669,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "pending",
+      "body_quad": null,
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "unresolved",
+      "review_note": "左上粗框墨迹不均，阈值改变导致角点约4.6像素变化；暂不作为精确参考。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          111.61,
+          166.4
+        ],
+        [
+          1062.19,
+          184.62
+        ],
+        [
+          1063.89,
+          1546.74
+        ],
+        [
+          106.3,
+          1543.37
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-00.jpg",
+        "assisted_sheet": "evidence/assisted/review-00.jpg"
+      },
+      "candidate_quad": [
+        [
+          110.248,
+          167.701
+        ],
+        [
+          1060.199,
+          185.336
+        ],
+        [
+          1060.921,
+          1546.917
+        ],
+        [
+          106.381,
+          1543.321
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        4.554,
+        1.06,
+        2.305,
+        0.591
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        5.554,
+        2.06,
+        3.305,
+        2.0
+      ]
+    },
+    {
+      "page": 484,
+      "image": "0484.jpg",
+      "image_sha256": "88b47017b32f5bf5a82c74a0347d9978d14ab8afd95561fb6cae8f062c33c651",
+      "width": 1130,
+      "height": 1669,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          65.798,
+          153.759
+        ],
+        [
+          1018.5,
+          150.424
+        ],
+        [
+          1013.681,
+          1548.211
+        ],
+        [
+          64.098,
+          1547.091
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          64.85,
+          153.11
+        ],
+        [
+          1018.96,
+          150.52
+        ],
+        [
+          1013.66,
+          1548.51
+        ],
+        [
+          63.11,
+          1547.65
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-01.jpg"
+      },
+      "candidate_quad": [
+        [
+          65.798,
+          153.759
+        ],
+        [
+          1018.5,
+          150.424
+        ],
+        [
+          1013.681,
+          1548.211
+        ],
+        [
+          64.098,
+          1547.091
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.556,
+        0.683,
+        0.863,
+        0.817
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.8288496421796877,
+        "right": 0.742350444051908,
+        "bottom": 0.9200442981109518,
+        "left": 1.9114302443510764
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 485,
+      "image": "0485.jpg",
+      "image_sha256": "90a98a38f91c639598f7d22696f02886ca1fba5ce0867cdeeba8ced7f550ad6b",
+      "width": 1130,
+      "height": 1668,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          104.5,
+          153.673
+        ],
+        [
+          1059.603,
+          154.27
+        ],
+        [
+          1058.373,
+          1548.084
+        ],
+        [
+          105.584,
+          1556.945
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          104.58,
+          152.8
+        ],
+        [
+          1060.0,
+          153.11
+        ],
+        [
+          1060.0,
+          1548.59
+        ],
+        [
+          104.46,
+          1558.16
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-01.jpg"
+      },
+      "candidate_quad": [
+        [
+          104.5,
+          153.673
+        ],
+        [
+          1059.603,
+          154.27
+        ],
+        [
+          1058.373,
+          1548.084
+        ],
+        [
+          105.584,
+          1556.945
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.439,
+        0.47,
+        0.699,
+        1.145
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 1.5134253915706666,
+        "right": 1.9645399419074687,
+        "bottom": 1.3497447777549496,
+        "left": 0.9412851861850355
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.145
+      ]
+    },
+    {
+      "page": 486,
+      "image": "0486.jpg",
+      "image_sha256": "77ba4b7f324e74d05e9620a33de082c2b404d333e75766340716bb7ea9e3d5ae",
+      "width": 1130,
+      "height": 1668,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          63.799,
+          155.153
+        ],
+        [
+          1017.445,
+          154.378
+        ],
+        [
+          1019.5,
+          1561.495
+        ],
+        [
+          66.731,
+          1550.351
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          62.3,
+          153.81
+        ],
+        [
+          1016.54,
+          153.89
+        ],
+        [
+          1019.29,
+          1562.2
+        ],
+        [
+          65.79,
+          1551.1
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-01.jpg"
+      },
+      "candidate_quad": [
+        [
+          63.799,
+          155.153
+        ],
+        [
+          1017.445,
+          154.378
+        ],
+        [
+          1019.5,
+          1561.495
+        ],
+        [
+          66.731,
+          1550.351
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.657,
+        0.676,
+        0.574,
+        0.533
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 1.366556727278794,
+        "right": 0.9927422077304299,
+        "bottom": 1.2883687312410983,
+        "left": 1.8045010325354722
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 487,
+      "image": "0487.jpg",
+      "image_sha256": "ef62ce673b31a3074fbdf193ed8af4b43854b8d3f7b294f0546457d58b107c7a",
+      "width": 1130,
+      "height": 1668,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          105.45,
+          148.7
+        ],
+        [
+          1057.038,
+          153.728
+        ],
+        [
+          1059.381,
+          1549.595
+        ],
+        [
+          105.851,
+          1547.344
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          106.12,
+          147.93
+        ],
+        [
+          1057.44,
+          152.46
+        ],
+        [
+          1062.69,
+          1550.52
+        ],
+        [
+          105.1,
+          1547.41
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-01.jpg"
+      },
+      "candidate_quad": [
+        [
+          105.45,
+          148.7
+        ],
+        [
+          1057.038,
+          153.728
+        ],
+        [
+          1059.381,
+          1549.595
+        ],
+        [
+          105.851,
+          1547.344
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.452,
+        0.388,
+        1.383,
+        0.341
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 1.317556149102569,
+        "right": 2.750850816280308,
+        "bottom": 1.053650764094118,
+        "left": 1.0117258325096057
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.383,
+        2.0
+      ]
+    },
+    {
+      "page": 488,
+      "image": "0488.jpg",
+      "image_sha256": "0920f069b013564678b19a10f1502838e19cf034f90b9e7db64392f55dea09fb",
+      "width": 1130,
+      "height": 1668,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          61.839,
+          153.663
+        ],
+        [
+          1016.655,
+          145.006
+        ],
+        [
+          1017.5,
+          1548.63
+        ],
+        [
+          61.801,
+          1544.393
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          61.0,
+          153.16
+        ],
+        [
+          1015.57,
+          144.98
+        ],
+        [
+          1018.24,
+          1548.26
+        ],
+        [
+          61.0,
+          1544.37
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-02.jpg"
+      },
+      "candidate_quad": [
+        [
+          61.839,
+          153.663
+        ],
+        [
+          1016.655,
+          145.006
+        ],
+        [
+          1017.5,
+          1548.63
+        ],
+        [
+          61.801,
+          1544.393
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.874,
+        0.345,
+        0.252,
+        0.601
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.7696529275335422,
+        "right": 1.2875283470570593,
+        "bottom": 0.8017555290451581,
+        "left": 1.3316634077110892
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 489,
+      "image": "0489.jpg",
+      "image_sha256": "57f3fe03416ebff703c4d76e3878a49cd0a1bd2022900ebb86d497155c4ea34c",
+      "width": 1130,
+      "height": 1668,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          95.066,
+          147.475
+        ],
+        [
+          1052.728,
+          152.5
+        ],
+        [
+          1052.844,
+          1544.741
+        ],
+        [
+          97.212,
+          1555.763
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          94.78,
+          149.12
+        ],
+        [
+          1052.3,
+          152.8
+        ],
+        [
+          1055.78,
+          1544.24
+        ],
+        [
+          99.28,
+          1556.28
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-02.jpg"
+      },
+      "candidate_quad": [
+        [
+          95.066,
+          147.475
+        ],
+        [
+          1052.728,
+          152.5
+        ],
+        [
+          1052.844,
+          1544.741
+        ],
+        [
+          97.212,
+          1555.763
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.426,
+        0.731,
+        0.825,
+        0.853
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 1.9593153570596653,
+        "right": 2.6922859424921173,
+        "bottom": 0.836876085282074,
+        "left": 1.746268353749727
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 490,
+      "image": "0490.jpg",
+      "image_sha256": "bc68995c972a495d67b2e87583731d53a65f5a058a7bafac17d49dd36fb4d308",
+      "width": 1130,
+      "height": 1668,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          60.151,
+          150.679
+        ],
+        [
+          1015.411,
+          146.112
+        ],
+        [
+          1011.353,
+          1551.615
+        ],
+        [
+          61.666,
+          1545.418
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          61.0,
+          149.29
+        ],
+        [
+          1013.76,
+          146.88
+        ],
+        [
+          1011.81,
+          1550.48
+        ],
+        [
+          61.0,
+          1543.78
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-02.jpg"
+      },
+      "candidate_quad": [
+        [
+          60.151,
+          150.679
+        ],
+        [
+          1015.411,
+          146.112
+        ],
+        [
+          1011.353,
+          1551.615
+        ],
+        [
+          61.666,
+          1545.418
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.958,
+        0.405,
+        0.894,
+        1.198
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.7974644345374484,
+        "right": 1.0991164328540435,
+        "bottom": 1.9349823961065793,
+        "left": 0.837511166928216
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.198
+      ]
+    },
+    {
+      "page": 491,
+      "image": "0491.jpg",
+      "image_sha256": "92a0646f092678e0a3d0c978632bf662a227b6a537cd934a9890e4832e0ddeb4",
+      "width": 1130,
+      "height": 1670,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          97.254,
+          151.8
+        ],
+        [
+          1053.264,
+          152.388
+        ],
+        [
+          1053.184,
+          1546.749
+        ],
+        [
+          99.19,
+          1554.583
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          97.78,
+          151.65
+        ],
+        [
+          1053.29,
+          152.39
+        ],
+        [
+          1056.78,
+          1548.4
+        ],
+        [
+          100.18,
+          1553.94
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-02.jpg"
+      },
+      "candidate_quad": [
+        [
+          97.254,
+          151.8
+        ],
+        [
+          1053.264,
+          152.388
+        ],
+        [
+          1053.184,
+          1546.749
+        ],
+        [
+          99.19,
+          1554.583
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.531,
+        0.721,
+        0.547,
+        0.887
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 0.738923605612097,
+        "right": 3.2886228585185107,
+        "bottom": 1.6704547653984263,
+        "left": 1.283920252749391
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 492,
+      "image": "0492.jpg",
+      "image_sha256": "d015d151e1181a33a65ed449cc88168b7b1e7e8ac0b3355e8f3ead50b18b4783",
+      "width": 1130,
+      "height": 1670,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          57.401,
+          187.953
+        ],
+        [
+          1011.735,
+          181.221
+        ],
+        [
+          1012.689,
+          1559.903
+        ],
+        [
+          59.778,
+          1549.792
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          56.81,
+          188.55
+        ],
+        [
+          1011.63,
+          181.14
+        ],
+        [
+          1014.11,
+          1560.3
+        ],
+        [
+          55.11,
+          1548.59
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-03.jpg"
+      },
+      "candidate_quad": [
+        [
+          57.401,
+          187.953
+        ],
+        [
+          1011.735,
+          181.221
+        ],
+        [
+          1012.689,
+          1559.903
+        ],
+        [
+          59.778,
+          1549.792
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.574,
+        0.668,
+        0.982,
+        0.596
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 0.9623239825076324,
+        "right": 1.071677063050697,
+        "bottom": 0.9825988625090302,
+        "left": 3.6912845968989103
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 493,
+      "image": "0493.jpg",
+      "image_sha256": "a94038041d57f4674de130b49482935ae79baf9f9f65ec7846974a732c737ea0",
+      "width": 1130,
+      "height": 1670,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          93.807,
+          181.803
+        ],
+        [
+          1051.236,
+          183.071
+        ],
+        [
+          1052.834,
+          1546.141
+        ],
+        [
+          100.435,
+          1553.14
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围及放大角点可对应到粗框内缘；个别角点对二值阈值敏感，最大变化为2至4像素。保留为阈值敏感挑战页，不进入严格核心集。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          92.94,
+          181.16
+        ],
+        [
+          1052.0,
+          182.18
+        ],
+        [
+          1052.0,
+          1545.79
+        ],
+        [
+          97.85,
+          1550.9
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-03.jpg"
+      },
+      "candidate_quad": [
+        [
+          93.807,
+          181.803
+        ],
+        [
+          1051.236,
+          183.071
+        ],
+        [
+          1052.834,
+          1546.141
+        ],
+        [
+          100.435,
+          1553.14
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        2.341,
+        0.93,
+        0.38,
+        0.736
+      ],
+      "quality_flags": [
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.1667253105584279,
+        "right": 0.9440581506352372,
+        "bottom": 2.70942858018293,
+        "left": 2.1991157926549247
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        3.341,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 494,
+      "image": "0494.jpg",
+      "image_sha256": "8dc5196d6e19c30f290c6c8ab5aced5fdfcf49cb6160e7295c2ec171935ac6b0",
+      "width": 1130,
+      "height": 1670,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          56.2,
+          171.315
+        ],
+        [
+          1012.226,
+          163.66
+        ],
+        [
+          1014.001,
+          1554.633
+        ],
+        [
+          63.374,
+          1552.378
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "鱼尾分隔线较弱，右侧粗框局部断裂；放大图可辨认上下粗框内缘，角点仍有可追溯的邻近线段支持。弱线、断线挑战页。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          56.51,
+          171.25
+        ],
+        [
+          1013.8,
+          162.71
+        ],
+        [
+          1016.95,
+          1552.28
+        ],
+        [
+          61.69,
+          1551.22
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-03.jpg"
+      },
+      "candidate_quad": [
+        [
+          56.2,
+          171.315
+        ],
+        [
+          1012.226,
+          163.66
+        ],
+        [
+          1014.001,
+          1554.633
+        ],
+        [
+          63.374,
+          1552.378
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.638,
+        0.203,
+        0.536,
+        0.448
+      ],
+      "quality_flags": [
+        "left_weak_support"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.633231572079296,
+        "right": 2.586742795318787,
+        "bottom": 2.3094754980893866,
+        "left": 2.508978002775016
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 495,
+      "image": "0495.jpg",
+      "image_sha256": "780f3856a3c2900a376a04b481ff70f773ff0a3b1ac0e2af1810d97afda71565",
+      "width": 1130,
+      "height": 1672,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          94.438,
+          165.772
+        ],
+        [
+          1047.772,
+          166.389
+        ],
+        [
+          1053.977,
+          1549.029
+        ],
+        [
+          102.316,
+          1555.004
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围及放大角点可对应到粗框内缘；个别角点对二值阈值敏感，最大变化为2至4像素。保留为阈值敏感挑战页，不进入严格核心集。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          94.58,
+          165.39
+        ],
+        [
+          1049.49,
+          165.5
+        ],
+        [
+          1054.67,
+          1548.39
+        ],
+        [
+          101.5,
+          1555.51
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-03.jpg"
+      },
+      "candidate_quad": [
+        [
+          94.438,
+          165.772
+        ],
+        [
+          1047.772,
+          166.389
+        ],
+        [
+          1053.977,
+          1549.029
+        ],
+        [
+          102.316,
+          1555.004
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.585,
+        2.074,
+        0.89,
+        0.569
+      ],
+      "quality_flags": [
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 0.8188141939946035,
+        "right": 1.9457280768755478,
+        "bottom": 1.2152880509924668,
+        "left": 1.0039147156132455
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        3.074,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 496,
+      "image": "0496.jpg",
+      "image_sha256": "47901dca39ab4b70fb4f54c0dcf52b4be3ff0b3b21403b25c7f3cd53560c7ec3",
+      "width": 1130,
+      "height": 1672,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          54.344,
+          168.69
+        ],
+        [
+          1009.307,
+          163.272
+        ],
+        [
+          1014.374,
+          1561.874
+        ],
+        [
+          63.392,
+          1554.404
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          51.16,
+          168.46
+        ],
+        [
+          1007.65,
+          163.26
+        ],
+        [
+          1013.48,
+          1562.42
+        ],
+        [
+          63.3,
+          1555.98
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-04.jpg"
+      },
+      "candidate_quad": [
+        [
+          54.344,
+          168.69
+        ],
+        [
+          1009.307,
+          163.272
+        ],
+        [
+          1014.374,
+          1561.874
+        ],
+        [
+          63.392,
+          1554.404
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.662,
+        0.767,
+        0.828,
+        0.675
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 0.8013624731303707,
+        "right": 1.7849025752628447,
+        "bottom": 1.8052907647898335,
+        "left": 3.158600131634887
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 497,
+      "image": "0497.jpg",
+      "image_sha256": "730e1c99d4dd6b461d3dd10ae41b0d1a278ca7754081dcc8caf4974536f67409",
+      "width": 1130,
+      "height": 1668,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          96.161,
+          152.456
+        ],
+        [
+          1048.761,
+          159.042
+        ],
+        [
+          1049.858,
+          1545.683
+        ],
+        [
+          99.64,
+          1545.41
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "明确拒绝独立候选：其右边误落到鱼尾栏外侧，偏差约67像素。条件测量与整页原图确认正文右边应在鱼尾栏内侧分隔线上；顶部细线需全长外推，标为挑战页。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          94.79,
+          151.57
+        ],
+        [
+          1048.31,
+          158.15
+        ],
+        [
+          1051.78,
+          1545.66
+        ],
+        [
+          100.24,
+          1545.63
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-04.jpg",
+        "assisted_sheet": "evidence/assisted/review-01.jpg"
+      },
+      "candidate_quad": [
+        [
+          96.161,
+          152.456
+        ],
+        [
+          1048.761,
+          159.042
+        ],
+        [
+          1049.858,
+          1545.683
+        ],
+        [
+          99.64,
+          1545.41
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.905,
+        3.875,
+        1.39,
+        0.9
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability",
+        "right_global_extrapolation"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        4.875,
+        2.39,
+        2.0
+      ]
+    },
+    {
+      "page": 498,
+      "image": "0498.jpg",
+      "image_sha256": "21917ad8e18e2c10a976eb98118415cbe917774fc40dcf3ae090482199b5314f",
+      "width": 1130,
+      "height": 1668,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          54.308,
+          163.132
+        ],
+        [
+          1008.181,
+          152.075
+        ],
+        [
+          1008.5,
+          1542.158
+        ],
+        [
+          58.548,
+          1547.78
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围及放大角点可对应到粗框内缘；个别角点对二值阈值敏感，最大变化为2至4像素。保留为阈值敏感挑战页，不进入严格核心集。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          55.32,
+          163.2
+        ],
+        [
+          1010.69,
+          150.8
+        ],
+        [
+          1008.66,
+          1542.83
+        ],
+        [
+          58.78,
+          1546.85
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-04.jpg"
+      },
+      "candidate_quad": [
+        [
+          54.308,
+          163.132
+        ],
+        [
+          1008.181,
+          152.075
+        ],
+        [
+          1008.5,
+          1542.158
+        ],
+        [
+          58.548,
+          1547.78
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.374,
+        2.486,
+        0.311,
+        1.308
+      ],
+      "quality_flags": [
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.1017677865558253,
+        "right": 1.4463248121266126,
+        "bottom": 1.185578816063207,
+        "left": 1.3967785161081976
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        3.486,
+        2.0,
+        2.308
+      ]
+    },
+    {
+      "page": 499,
+      "image": "0499.jpg",
+      "image_sha256": "6dc7aa625d119ce8e1fd49ed18c074610bb68b3a4781434267267cf2b130b95c",
+      "width": 1130,
+      "height": 1655,
+      "split": "val",
+      "source_group": "pages-0480-0499",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          101.674,
+          157.218
+        ],
+        [
+          1051.49,
+          158.5
+        ],
+        [
+          1047.639,
+          1536.134
+        ],
+        [
+          98.112,
+          1543.526
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "右鱼尾分隔线局部断续，端点样本不足，采用全长线外推；整体范围和裁片复核支持分隔侧别，但不能作为严格局部角点金标。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          104.59,
+          155.72
+        ],
+        [
+          1055.35,
+          158.13
+        ],
+        [
+          1048.45,
+          1537.12
+        ],
+        [
+          98.45,
+          1543.91
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-04.jpg",
+        "assisted_sheet": "evidence/assisted/review-01.jpg"
+      },
+      "candidate_quad": [
+        [
+          101.674,
+          157.218
+        ],
+        [
+          1051.49,
+          158.5
+        ],
+        [
+          1047.639,
+          1536.134
+        ],
+        [
+          98.112,
+          1543.526
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        1.189,
+        1.874,
+        2.17,
+        0.892
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability",
+        "right_endpoint_noise",
+        "right_global_extrapolation"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.189,
+        2.874,
+        3.17,
+        2.0
+      ]
+    },
+    {
+      "page": 620,
+      "image": "0620.jpg",
+      "image_sha256": "403287f6d0abd71dfb2078136cf7caff75cbb093313be8bd98c6a63e7a27d19a",
+      "width": 1130,
+      "height": 1770,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          59.841,
+          205.352
+        ],
+        [
+          1068.486,
+          187.758
+        ],
+        [
+          1076.356,
+          1649.75
+        ],
+        [
+          72.621,
+          1643.245
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          58.22,
+          206.66
+        ],
+        [
+          1068.45,
+          186.29
+        ],
+        [
+          1076.78,
+          1651.91
+        ],
+        [
+          72.59,
+          1643.81
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-05.jpg"
+      },
+      "candidate_quad": [
+        [
+          59.841,
+          205.352
+        ],
+        [
+          1068.486,
+          187.758
+        ],
+        [
+          1076.356,
+          1649.75
+        ],
+        [
+          72.621,
+          1643.245
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.388,
+        0.386,
+        0.505,
+        0.472
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 1.4265537594111488,
+        "right": 0.7770969244304976,
+        "bottom": 1.8003988973623561,
+        "left": 1.5950231783411537
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 622,
+      "image": "0622.jpg",
+      "image_sha256": "f6bb4f2c0ece9a07e64ef78790b7e12e7250576bb205e69a37e22ad985247cee",
+      "width": 1130,
+      "height": 1769,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          60.063,
+          185.737
+        ],
+        [
+          1062.003,
+          175.753
+        ],
+        [
+          1070.39,
+          1631.039
+        ],
+        [
+          70.328,
+          1642.472
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "旧标签限定搜索区域后，局部原图测量给出内缘角点；放大图与整页复核通过。阈值敏感或线段不连续，保留搜索区域依赖，不能升级为独立核心集。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          58.63,
+          185.29
+        ],
+        [
+          1061.3,
+          172.4
+        ],
+        [
+          1073.47,
+          1633.5
+        ],
+        [
+          67.74,
+          1642.94
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-05.jpg",
+        "assisted_sheet": "evidence/assisted/review-01.jpg"
+      },
+      "candidate_quad": [
+        [
+          60.063,
+          185.737
+        ],
+        [
+          1062.003,
+          175.753
+        ],
+        [
+          1070.39,
+          1631.039
+        ],
+        [
+          70.328,
+          1642.472
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.85,
+        0.354,
+        0.357,
+        2.288
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        3.288
+      ]
+    },
+    {
+      "page": 623,
+      "image": "0623.jpg",
+      "image_sha256": "46bb37149d81c3675702e51fa77d9793d71767e0ff78bf90ce30600f135df171",
+      "width": 1130,
+      "height": 1770,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "pending",
+      "body_quad": null,
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "unresolved",
+      "review_note": "左下粗框局部外鼓，端点拟合随阈值变化约4.4像素，独立测量变化更大；角点口径暂不确定。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          36.26,
+          171.28
+        ],
+        [
+          1040.76,
+          179.14
+        ],
+        [
+          1037.11,
+          1639.6
+        ],
+        [
+          34.2,
+          1649.41
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-05.jpg",
+        "assisted_sheet": "evidence/assisted/review-01.jpg"
+      },
+      "candidate_quad": [
+        [
+          34.123,
+          171.228
+        ],
+        [
+          1040.555,
+          178.5
+        ],
+        [
+          1036.525,
+          1640.097
+        ],
+        [
+          29.912,
+          1649.332
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.452,
+        0.668,
+        0.81,
+        4.438
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        5.438
+      ]
+    },
+    {
+      "page": 624,
+      "image": "0624.jpg",
+      "image_sha256": "5760203494a76ffd2604218449932b90a2bc695ea441d7b1fd584adcb857dcca",
+      "width": 1130,
+      "height": 1770,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          59.924,
+          201.004
+        ],
+        [
+          1063.928,
+          188.181
+        ],
+        [
+          1070.889,
+          1642.647
+        ],
+        [
+          73.038,
+          1640.859
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          54.43,
+          199.54
+        ],
+        [
+          1061.02,
+          186.89
+        ],
+        [
+          1069.0,
+          1640.86
+        ],
+        [
+          72.44,
+          1640.47
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-05.jpg"
+      },
+      "candidate_quad": [
+        [
+          59.924,
+          201.004
+        ],
+        [
+          1063.928,
+          188.181
+        ],
+        [
+          1070.889,
+          1642.647
+        ],
+        [
+          73.038,
+          1640.859
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.276,
+        0.532,
+        0.584,
+        0.487
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.6789881624571763,
+        "right": 3.116648226283405,
+        "bottom": 1.6969810396098637,
+        "left": 4.3083338407498655
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 625,
+      "image": "0625.jpg",
+      "image_sha256": "402eb0496284206072d9c088f82ed8b52a8a171b6c0f01d9b34ace1188b0f01f",
+      "width": 1130,
+      "height": 1776,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          31.432,
+          193.316
+        ],
+        [
+          1035.942,
+          196.025
+        ],
+        [
+          1031.375,
+          1641.895
+        ],
+        [
+          28.452,
+          1642.733
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "旧标签限定搜索区域后，局部原图测量给出内缘角点；放大图与整页复核通过。阈值敏感或线段不连续，保留搜索区域依赖，不能升级为独立核心集。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          28.72,
+          192.46
+        ],
+        [
+          1033.87,
+          195.29
+        ],
+        [
+          1032.06,
+          1642.97
+        ],
+        [
+          26.89,
+          1644.82
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-06.jpg",
+        "assisted_sheet": "evidence/assisted/review-02.jpg"
+      },
+      "candidate_quad": [
+        [
+          31.432,
+          193.316
+        ],
+        [
+          1035.942,
+          196.025
+        ],
+        [
+          1031.375,
+          1641.895
+        ],
+        [
+          28.452,
+          1642.733
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.358,
+        3.471,
+        3.062,
+        0.661
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        4.471,
+        4.062,
+        2.0
+      ]
+    },
+    {
+      "page": 626,
+      "image": "0626.jpg",
+      "image_sha256": "e0d918f194edb561afb6cdc86ac880d658afed84086169e0f5973c0800955052",
+      "width": 1130,
+      "height": 1776,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          52.69,
+          191.087
+        ],
+        [
+          1063.445,
+          178.084
+        ],
+        [
+          1077.991,
+          1642.843
+        ],
+        [
+          72.46,
+          1645.554
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          55.15,
+          190.5
+        ],
+        [
+          1063.9,
+          176.22
+        ],
+        [
+          1081.21,
+          1641.9
+        ],
+        [
+          71.53,
+          1645.94
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-06.jpg"
+      },
+      "candidate_quad": [
+        [
+          52.69,
+          191.087
+        ],
+        [
+          1063.445,
+          178.084
+        ],
+        [
+          1077.991,
+          1642.843
+        ],
+        [
+          72.46,
+          1645.554
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.567,
+        0.316,
+        0.435,
+        0.615
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 1.6399793371772602,
+        "right": 2.927652554543601,
+        "bottom": 0.9297708644431621,
+        "left": 2.2265035446785135
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 628,
+      "image": "0628.jpg",
+      "image_sha256": "0aba0f5c2a25dc4d27db8dedad030df37e7389615bc9506fe1bfdf39faa4a0c9",
+      "width": 1130,
+      "height": 1768,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          56.903,
+          165.635
+        ],
+        [
+          1059.27,
+          154.514
+        ],
+        [
+          1072.014,
+          1633.942
+        ],
+        [
+          70.125,
+          1640.016
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "条件测量的三阈值结果稳定，整页与四角原图支持候选。因独立定位未成功，仍标为依赖旧标签搜索区域的挑战参考。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          56.6,
+          164.04
+        ],
+        [
+          1059.29,
+          152.58
+        ],
+        [
+          1071.28,
+          1636.33
+        ],
+        [
+          67.68,
+          1641.02
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-06.jpg",
+        "assisted_sheet": "evidence/assisted/review-02.jpg"
+      },
+      "candidate_quad": [
+        [
+          56.903,
+          165.635
+        ],
+        [
+          1059.27,
+          154.514
+        ],
+        [
+          1072.014,
+          1633.942
+        ],
+        [
+          70.125,
+          1640.016
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.939,
+        0.484,
+        0.945,
+        0.615
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 629,
+      "image": "0629.jpg",
+      "image_sha256": "ef10fe4fef9362ad798a15daa134abeaa7d898767e7e85f0a2ecf5745137d887",
+      "width": 1130,
+      "height": 1697,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          101.448,
+          144.463
+        ],
+        [
+          1074.844,
+          146.062
+        ],
+        [
+          1068.699,
+          1574.356
+        ],
+        [
+          104.007,
+          1575.401
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          100.96,
+          143.73
+        ],
+        [
+          1075.76,
+          145.02
+        ],
+        [
+          1072.18,
+          1575.55
+        ],
+        [
+          103.22,
+          1574.8
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-06.jpg"
+      },
+      "candidate_quad": [
+        [
+          101.448,
+          144.463
+        ],
+        [
+          1074.844,
+          146.062
+        ],
+        [
+          1068.699,
+          1574.356
+        ],
+        [
+          104.007,
+          1575.401
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.275,
+        0.717,
+        0.437,
+        0.608
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.6751520486453444,
+        "right": 3.528512147535593,
+        "bottom": 1.1274757237348236,
+        "left": 1.0234284558313334
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 630,
+      "image": "0630.jpg",
+      "image_sha256": "d25754c440c67f2d14707727c17702d13f2a1eb59f9bcf3d4428f463f9b2aad1",
+      "width": 1130,
+      "height": 1697,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "pending",
+      "body_quad": null,
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "unresolved",
+      "review_note": "右下粗框弯曲且墨色不均，两条测量路径均有超过5像素的阈值敏感性；保留原标签历史，不强行确定新的精确角点。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          74.12,
+          147.5
+        ],
+        [
+          1043.5,
+          151.5
+        ],
+        [
+          1052.5,
+          1575.5
+        ],
+        [
+          75.91,
+          1573.5
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-07.jpg",
+        "assisted_sheet": "evidence/assisted/review-02.jpg"
+      },
+      "candidate_quad": [
+        [
+          74.329,
+          147.489
+        ],
+        [
+          1043.443,
+          152.058
+        ],
+        [
+          1053.951,
+          1576.208
+        ],
+        [
+          78.423,
+          1574.162
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.765,
+        0.329,
+        5.298,
+        0.324
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        6.298,
+        2.0
+      ]
+    },
+    {
+      "page": 631,
+      "image": "0631.jpg",
+      "image_sha256": "e23e38e5ec0a4cfdf8e8a1977f5eb8e19cf7b11c99d99dd2f42097629e858a87",
+      "width": 1130,
+      "height": 1701,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          92.5,
+          141.381
+        ],
+        [
+          1069.144,
+          151.187
+        ],
+        [
+          1065.491,
+          1580.329
+        ],
+        [
+          93.418,
+          1578.403
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          92.25,
+          138.93
+        ],
+        [
+          1070.75,
+          150.57
+        ],
+        [
+          1067.17,
+          1581.67
+        ],
+        [
+          93.29,
+          1577.8
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-07.jpg"
+      },
+      "candidate_quad": [
+        [
+          92.5,
+          141.381
+        ],
+        [
+          1069.144,
+          151.187
+        ],
+        [
+          1065.491,
+          1580.329
+        ],
+        [
+          93.418,
+          1578.403
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.508,
+        0.583,
+        0.273,
+        0.854
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 2.2365493891300785,
+        "right": 1.834380348355944,
+        "bottom": 0.848119872652023,
+        "left": 0.6264822721860354
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 632,
+      "image": "0632.jpg",
+      "image_sha256": "933776c9b56d48597cca02c654551e58b6f935170a36a30d20d9e6f1474de6d5",
+      "width": 1130,
+      "height": 1701,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          79.656,
+          179.126
+        ],
+        [
+          1046.721,
+          179.103
+        ],
+        [
+          1044.443,
+          1570.03
+        ],
+        [
+          79.571,
+          1574.614
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "旧标签限定搜索区域后，局部原图测量给出内缘角点；放大图与整页复核通过。阈值敏感或线段不连续，保留搜索区域依赖，不能升级为独立核心集。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          77.16,
+          175.92
+        ],
+        [
+          1047.18,
+          177.65
+        ],
+        [
+          1046.1,
+          1571.94
+        ],
+        [
+          78.91,
+          1577.2
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-07.jpg",
+        "assisted_sheet": "evidence/assisted/review-02.jpg"
+      },
+      "candidate_quad": [
+        [
+          79.656,
+          179.126
+        ],
+        [
+          1046.721,
+          179.103
+        ],
+        [
+          1044.443,
+          1570.03
+        ],
+        [
+          79.571,
+          1574.614
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        2.658,
+        0.617,
+        0.36,
+        0.733
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        3.658,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 633,
+      "image": "0633.jpg",
+      "image_sha256": "e128247eb133b29e92c818430d4714a37150e394090c6aba82cab5bd64c301c3",
+      "width": 1130,
+      "height": 1698,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          100.36,
+          173.9
+        ],
+        [
+          1068.887,
+          180.973
+        ],
+        [
+          1059.815,
+          1578.323
+        ],
+        [
+          94.537,
+          1588.234
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          100.37,
+          176.29
+        ],
+        [
+          1069.18,
+          180.38
+        ],
+        [
+          1060.44,
+          1579.06
+        ],
+        [
+          92.8,
+          1586.14
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-07.jpg"
+      },
+      "candidate_quad": [
+        [
+          100.36,
+          173.9
+        ],
+        [
+          1068.887,
+          180.973
+        ],
+        [
+          1059.815,
+          1578.323
+        ],
+        [
+          94.537,
+          1588.234
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.759,
+        0.368,
+        0.703,
+        0.337
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 2.3041416531808694,
+        "right": 0.8446395203653082,
+        "bottom": 1.8297647847931782,
+        "left": 1.3309032909378598
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 634,
+      "image": "0634.jpg",
+      "image_sha256": "82764140e617c1811f5fb7779eb70b720f0c0326f77f9833821d12c06ebdbe1b",
+      "width": 1130,
+      "height": 1698,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          72.619,
+          174.343
+        ],
+        [
+          1040.472,
+          183.708
+        ],
+        [
+          1043.074,
+          1588.642
+        ],
+        [
+          76.188,
+          1576.421
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "旧标签限定搜索区域后，局部原图测量给出内缘角点；放大图与整页复核通过。阈值敏感或线段不连续，保留搜索区域依赖，不能升级为独立核心集。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          69.62,
+          172.47
+        ],
+        [
+          1037.16,
+          183.41
+        ],
+        [
+          1046.64,
+          1588.61
+        ],
+        [
+          76.63,
+          1575.46
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-08.jpg",
+        "assisted_sheet": "evidence/assisted/review-03.jpg"
+      },
+      "candidate_quad": [
+        [
+          72.619,
+          174.343
+        ],
+        [
+          1040.472,
+          183.708
+        ],
+        [
+          1043.074,
+          1588.642
+        ],
+        [
+          76.188,
+          1576.421
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        2.126,
+        0.692,
+        0.708,
+        1.222
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        3.126,
+        2.0,
+        2.0,
+        2.222
+      ]
+    },
+    {
+      "page": 635,
+      "image": "0635.jpg",
+      "image_sha256": "0111c0c28a555233a5ec27fdcbdf7f6bba2df2ab5ad861741fbd0cf74d7d8214",
+      "width": 1130,
+      "height": 1692,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          97.335,
+          166.173
+        ],
+        [
+          1064.121,
+          168.681
+        ],
+        [
+          1065.823,
+          1562.951
+        ],
+        [
+          103.572,
+          1553.595
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          101.71,
+          168.42
+        ],
+        [
+          1065.15,
+          165.92
+        ],
+        [
+          1066.9,
+          1564.16
+        ],
+        [
+          101.56,
+          1554.88
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-08.jpg"
+      },
+      "candidate_quad": [
+        [
+          97.335,
+          166.173
+        ],
+        [
+          1064.121,
+          168.681
+        ],
+        [
+          1065.823,
+          1562.951
+        ],
+        [
+          103.572,
+          1553.595
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.976,
+        0.83,
+        0.897,
+        0.49
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.851796445521046,
+        "right": 2.583217897087115,
+        "bottom": 1.8205428704268343,
+        "left": 3.10392408080217
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 636,
+      "image": "0636.jpg",
+      "image_sha256": "801bea531f732f8b05b7147c85346e795cd8c2e45d76159b04b2c1962026036c",
+      "width": 1130,
+      "height": 1692,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          66.902,
+          163.766
+        ],
+        [
+          1031.517,
+          152.551
+        ],
+        [
+          1045.861,
+          1571.502
+        ],
+        [
+          84.058,
+          1570.491
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          67.32,
+          163.09
+        ],
+        [
+          1032.86,
+          150.38
+        ],
+        [
+          1046.48,
+          1571.98
+        ],
+        [
+          83.15,
+          1570.35
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-08.jpg"
+      },
+      "candidate_quad": [
+        [
+          66.902,
+          163.766
+        ],
+        [
+          1031.517,
+          152.551
+        ],
+        [
+          1045.861,
+          1571.502
+        ],
+        [
+          84.058,
+          1570.491
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.504,
+        0.46,
+        0.432,
+        0.296
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 2.2128881793744086,
+        "right": 1.3372161422983027,
+        "bottom": 0.5186110153691514,
+        "left": 1.0820620365638376
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 637,
+      "image": "0637.jpg",
+      "image_sha256": "a2335ddb57df7f08a1c26c2f2bbd50f2c34f24598d94d88c5d495f08ffebbf45",
+      "width": 1130,
+      "height": 1694,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          90.286,
+          146.075
+        ],
+        [
+          1058.018,
+          158.119
+        ],
+        [
+          1054.921,
+          1570.616
+        ],
+        [
+          87.153,
+          1570.662
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          91.32,
+          144.47
+        ],
+        [
+          1061.59,
+          155.62
+        ],
+        [
+          1056.28,
+          1571.37
+        ],
+        [
+          87.29,
+          1570.13
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-08.jpg"
+      },
+      "candidate_quad": [
+        [
+          90.286,
+          146.075
+        ],
+        [
+          1058.018,
+          158.119
+        ],
+        [
+          1054.921,
+          1570.616
+        ],
+        [
+          87.153,
+          1570.662
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.816,
+        0.211,
+        0.4,
+        0.553
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 4.287266500145385,
+        "right": 2.6858709429242023,
+        "bottom": 1.1513501679082765,
+        "left": 1.4331671533619526
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 638,
+      "image": "0638.jpg",
+      "image_sha256": "c161cf665b5fb3bbb25b25c5c348d7854b0b1dce4a0c19f4ea0116a34e66ecc8",
+      "width": 1130,
+      "height": 1694,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          69.01,
+          167.007
+        ],
+        [
+          1038.253,
+          157.223
+        ],
+        [
+          1042.092,
+          1574.282
+        ],
+        [
+          74.359,
+          1571.002
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          65.59,
+          165.77
+        ],
+        [
+          1035.61,
+          157.09
+        ],
+        [
+          1041.02,
+          1574.77
+        ],
+        [
+          72.63,
+          1572.74
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-09.jpg"
+      },
+      "candidate_quad": [
+        [
+          69.01,
+          167.007
+        ],
+        [
+          1038.253,
+          157.223
+        ],
+        [
+          1042.092,
+          1574.282
+        ],
+        [
+          74.359,
+          1571.002
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.575,
+        1.06,
+        0.639,
+        0.775
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 1.4134369831308218,
+        "right": 2.485628045090061,
+        "bottom": 1.687453680850922,
+        "left": 2.8868171364936868
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.06,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 639,
+      "image": "0639.jpg",
+      "image_sha256": "876fe99e9ead5291bf9a7e9e4461e63a4606ced78a78e30476d45cf50bed3541",
+      "width": 1130,
+      "height": 1702,
+      "split": "val",
+      "source_group": "pages-0620-0639",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          83.448,
+          155.52
+        ],
+        [
+          1055.897,
+          172.228
+        ],
+        [
+          1044.516,
+          1579.545
+        ],
+        [
+          75.46,
+          1575.639
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          81.94,
+          155.05
+        ],
+        [
+          1056.09,
+          172.31
+        ],
+        [
+          1045.53,
+          1580.67
+        ],
+        [
+          73.76,
+          1573.27
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-09.jpg"
+      },
+      "candidate_quad": [
+        [
+          83.448,
+          155.52
+        ],
+        [
+          1055.897,
+          172.228
+        ],
+        [
+          1044.516,
+          1579.545
+        ],
+        [
+          75.46,
+          1575.639
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.492,
+        0.393,
+        0.589,
+        0.461
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.4606269524973356,
+        "right": 1.2820052684184247,
+        "bottom": 1.9668052436146808,
+        "left": 1.9315428717587566
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 840,
+      "image": "0840.jpg",
+      "image_sha256": "d34b795336339e0f42de160a93f1cce8688eb616210a45617967c210d126e5cd",
+      "width": 1130,
+      "height": 1783,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          57.921,
+          195.337
+        ],
+        [
+          1061.718,
+          172.623
+        ],
+        [
+          1067.07,
+          1649.384
+        ],
+        [
+          64.105,
+          1648.789
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          60.26,
+          196.43
+        ],
+        [
+          1066.33,
+          172.98
+        ],
+        [
+          1067.99,
+          1647.22
+        ],
+        [
+          63.89,
+          1648.09
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-09.jpg"
+      },
+      "candidate_quad": [
+        [
+          57.921,
+          195.337
+        ],
+        [
+          1061.718,
+          172.623
+        ],
+        [
+          1067.07,
+          1649.384
+        ],
+        [
+          64.105,
+          1648.789
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.404,
+        0.426,
+        0.491,
+        0.842
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.6339903520342887,
+        "right": 3.4684827811622654,
+        "bottom": 1.9229082188546267,
+        "left": 1.777442177648028
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 841,
+      "image": "0841.jpg",
+      "image_sha256": "5aa91d2c7ed2e78beff0a53461ab4bb667dc5b35c230fe882445cb7cee8dcaac",
+      "width": 1130,
+      "height": 1782,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          43.311,
+          197.551
+        ],
+        [
+          1046.665,
+          191.725
+        ],
+        [
+          1044.728,
+          1647.805
+        ],
+        [
+          42.512,
+          1661.09
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          43.78,
+          200.59
+        ],
+        [
+          1049.87,
+          191.46
+        ],
+        [
+          1048.05,
+          1647.82
+        ],
+        [
+          42.28,
+          1659.6
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-09.jpg"
+      },
+      "candidate_quad": [
+        [
+          43.311,
+          197.551
+        ],
+        [
+          1046.665,
+          191.725
+        ],
+        [
+          1044.728,
+          1647.805
+        ],
+        [
+          42.512,
+          1661.09
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.363,
+        1.868,
+        1.488,
+        1.008
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 2.5084088980475086,
+        "right": 3.5979076948501185,
+        "bottom": 1.364936721487038,
+        "left": 1.0227615103285825
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.868,
+        2.488,
+        2.008
+      ]
+    },
+    {
+      "page": 842,
+      "image": "0842.jpg",
+      "image_sha256": "e482c5d0aeb950ff5245a88575d635a341f24c7a9da85b6e3007c064c3b774c4",
+      "width": 1130,
+      "height": 1782,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          58.077,
+          216.591
+        ],
+        [
+          1065.081,
+          217.954
+        ],
+        [
+          1068.752,
+          1666.297
+        ],
+        [
+          61.442,
+          1649.762
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          57.16,
+          217.13
+        ],
+        [
+          1064.61,
+          215.43
+        ],
+        [
+          1069.02,
+          1664.4
+        ],
+        [
+          58.95,
+          1648.61
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-10.jpg"
+      },
+      "candidate_quad": [
+        [
+          58.077,
+          216.591
+        ],
+        [
+          1065.081,
+          217.954
+        ],
+        [
+          1068.752,
+          1666.297
+        ],
+        [
+          61.442,
+          1649.762
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.623,
+        0.532,
+        0.702,
+        1.842
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 2.2063417505277982,
+        "right": 0.8527818559327894,
+        "bottom": 2.418028685554236,
+        "left": 2.891972710648497
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.842
+      ]
+    },
+    {
+      "page": 843,
+      "image": "0843.jpg",
+      "image_sha256": "c3b221e6448e4576ef1abbe1ff8d413f274d3863e61a1ccb3ac8af1fbeae2862",
+      "width": 1130,
+      "height": 1784,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          36.252,
+          202.816
+        ],
+        [
+          1043.567,
+          221.374
+        ],
+        [
+          1033.019,
+          1653.093
+        ],
+        [
+          28.56,
+          1641.628
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          35.01,
+          203.75
+        ],
+        [
+          1044.2,
+          220.69
+        ],
+        [
+          1035.25,
+          1652.58
+        ],
+        [
+          27.88,
+          1642.31
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-10.jpg"
+      },
+      "candidate_quad": [
+        [
+          36.252,
+          202.816
+        ],
+        [
+          1043.567,
+          221.374
+        ],
+        [
+          1033.019,
+          1653.093
+        ],
+        [
+          28.56,
+          1641.628
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.295,
+        0.569,
+        0.522,
+        0.648
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.8403531532703994,
+        "right": 1.7876974415732092,
+        "bottom": 0.8475877705049242,
+        "left": 1.174276260461707
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 844,
+      "image": "0844.jpg",
+      "image_sha256": "28e940a61c5753a7cc9df3265c03b86b323cf3cdc9685f3c5fc847345f44833a",
+      "width": 1130,
+      "height": 1784,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          59.749,
+          204.654
+        ],
+        [
+          1066.72,
+          197.555
+        ],
+        [
+          1062.308,
+          1644.487
+        ],
+        [
+          62.437,
+          1644.436
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          57.28,
+          205.14
+        ],
+        [
+          1066.21,
+          195.28
+        ],
+        [
+          1065.54,
+          1646.13
+        ],
+        [
+          60.88,
+          1644.43
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-10.jpg"
+      },
+      "candidate_quad": [
+        [
+          59.749,
+          204.654
+        ],
+        [
+          1066.72,
+          197.555
+        ],
+        [
+          1062.308,
+          1644.487
+        ],
+        [
+          62.437,
+          1644.436
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.519,
+        0.713,
+        0.569,
+        0.87
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 1.5793478878754057,
+        "right": 2.309767292954757,
+        "bottom": 2.03449165469583,
+        "left": 2.8280707060435866
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 845,
+      "image": "0845.jpg",
+      "image_sha256": "49cf48bc4995b72c84ba551dbde0bb77282ffeb40522cac124fa316aca9bde83",
+      "width": 1130,
+      "height": 1786,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          28.198,
+          201.39
+        ],
+        [
+          1040.583,
+          208.219
+        ],
+        [
+          1029.75,
+          1652.611
+        ],
+        [
+          23.369,
+          1666.47
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          23.37,
+          201.4
+        ],
+        [
+          1040.43,
+          207.23
+        ],
+        [
+          1033.2,
+          1652.97
+        ],
+        [
+          24.88,
+          1667.45
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-10.jpg"
+      },
+      "candidate_quad": [
+        [
+          28.198,
+          201.39
+        ],
+        [
+          1040.583,
+          208.219
+        ],
+        [
+          1029.75,
+          1652.611
+        ],
+        [
+          23.369,
+          1666.47
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.194,
+        0.657,
+        2.261,
+        0.485
+      ],
+      "quality_flags": [
+        "threshold_instability",
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 0.9246466581198092,
+        "right": 1.7891363978755632,
+        "bottom": 1.6687562910667566,
+        "left": 3.2028598639669843
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        3.261,
+        2.0
+      ]
+    },
+    {
+      "page": 846,
+      "image": "0846.jpg",
+      "image_sha256": "1278b56c51a424b260d0502edcc1d526e0f201cad02ee8852276f2fb7b1daa47",
+      "width": 1130,
+      "height": 1786,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          54.187,
+          170.529
+        ],
+        [
+          1066.303,
+          171.525
+        ],
+        [
+          1070.77,
+          1666.028
+        ],
+        [
+          66.087,
+          1652.556
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "旧标签限定搜索区域后，局部原图测量给出内缘角点；放大图与整页复核通过。阈值敏感或线段不连续，保留搜索区域依赖，不能升级为独立核心集。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          52.67,
+          169.81
+        ],
+        [
+          1067.33,
+          169.41
+        ],
+        [
+          1073.18,
+          1665.64
+        ],
+        [
+          65.66,
+          1653.66
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-11.jpg",
+        "assisted_sheet": "evidence/assisted/review-03.jpg"
+      },
+      "candidate_quad": [
+        [
+          54.187,
+          170.529
+        ],
+        [
+          1066.303,
+          171.525
+        ],
+        [
+          1070.77,
+          1666.028
+        ],
+        [
+          66.087,
+          1652.556
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.506,
+        2.722,
+        0.503,
+        0.662
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        3.722,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 847,
+      "image": "0847.jpg",
+      "image_sha256": "3c736f77aa5059cf6c4334f5a596a55f292181ccaaffd73df2e6fd6b0a1b143f",
+      "width": 1130,
+      "height": 1786,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          28.185,
+          166.093
+        ],
+        [
+          1037.561,
+          171.453
+        ],
+        [
+          1033.076,
+          1655.888
+        ],
+        [
+          31.144,
+          1640.949
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          26.86,
+          167.5
+        ],
+        [
+          1037.9,
+          170.46
+        ],
+        [
+          1036.04,
+          1658.32
+        ],
+        [
+          28.5,
+          1639.55
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-11.jpg"
+      },
+      "candidate_quad": [
+        [
+          28.185,
+          166.093
+        ],
+        [
+          1037.561,
+          171.453
+        ],
+        [
+          1033.076,
+          1655.888
+        ],
+        [
+          31.144,
+          1640.949
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.336,
+        0.499,
+        0.442,
+        0.488
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.78199043730022,
+        "right": 2.3243874620503444,
+        "bottom": 1.412120780790792,
+        "left": 2.5637274512846298
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 849,
+      "image": "0849.jpg",
+      "image_sha256": "a904946a0e2b1388d9ff14353581b49c7b0bda042904ef0031d9e4486231d4ee",
+      "width": 1130,
+      "height": 1786,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          23.664,
+          153.319
+        ],
+        [
+          1030.785,
+          155.533
+        ],
+        [
+          1024.881,
+          1654.441
+        ],
+        [
+          18.5,
+          1659.253
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          22.33,
+          153.03
+        ],
+        [
+          1033.77,
+          155.46
+        ],
+        [
+          1028.14,
+          1654.76
+        ],
+        [
+          16.61,
+          1660.32
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-11.jpg"
+      },
+      "candidate_quad": [
+        [
+          23.664,
+          153.319
+        ],
+        [
+          1030.785,
+          155.533
+        ],
+        [
+          1024.881,
+          1654.441
+        ],
+        [
+          18.5,
+          1659.253
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.424,
+        0.803,
+        2.933,
+        0.607
+      ],
+      "quality_flags": [
+        "threshold_instability",
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 0.9344143615270695,
+        "right": 3.4451894844386515,
+        "bottom": 1.1387519882118338,
+        "left": 2.3177718605491378
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        3.933,
+        2.0
+      ]
+    },
+    {
+      "page": 850,
+      "image": "0850.jpg",
+      "image_sha256": "00ce48f5e8fcccfd0bbf787d0345b2d879f1599d42ea5031c090d6f7b2571906",
+      "width": 1130,
+      "height": 1786,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          61.788,
+          220.516
+        ],
+        [
+          1070.068,
+          204.995
+        ],
+        [
+          1069.324,
+          1652.893
+        ],
+        [
+          63.951,
+          1651.392
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "左鱼尾分隔线较弱，顶部拟合随阈值变化约3.3像素；四角与整体正文范围基本一致，同时有曲边证据，仅作挑战参考。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          56.64,
+          220.22
+        ],
+        [
+          1065.09,
+          207.77
+        ],
+        [
+          1071.79,
+          1650.37
+        ],
+        [
+          63.79,
+          1651.58
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-11.jpg"
+      },
+      "candidate_quad": [
+        [
+          61.788,
+          220.516
+        ],
+        [
+          1070.068,
+          204.995
+        ],
+        [
+          1069.324,
+          1652.893
+        ],
+        [
+          63.951,
+          1651.392
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        3.317,
+        0.37,
+        0.391,
+        0.287
+      ],
+      "quality_flags": [
+        "threshold_instability",
+        "curved_edge_not_represented_by_quad",
+        "left_weak_support"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.8300181615995257,
+        "right": 2.6050261995545947,
+        "bottom": 1.9337254398828008,
+        "left": 3.2214500408851334
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        4.317,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 851,
+      "image": "0851.jpg",
+      "image_sha256": "3bb3d0dffe62b611f5ea9a795bf26e4f783073588d9cf5e77d3013d5549b5e96",
+      "width": 1130,
+      "height": 1787,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "pending",
+      "body_quad": null,
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "unresolved",
+      "review_note": "右下鱼尾分隔线附近断续、与细内框衔接不清，角点变化约8.3像素；不进入精度分母。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          17.84,
+          223.64
+        ],
+        [
+          1031.68,
+          221.71
+        ],
+        [
+          1028.09,
+          1657.29
+        ],
+        [
+          16.49,
+          1659.58
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-12.jpg",
+        "assisted_sheet": "evidence/assisted/review-03.jpg"
+      },
+      "candidate_quad": [
+        [
+          20.371,
+          220.525
+        ],
+        [
+          1032.705,
+          221.567
+        ],
+        [
+          1025.576,
+          1657.006
+        ],
+        [
+          16.909,
+          1660.489
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.42,
+        0.964,
+        8.311,
+        0.753
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        9.311,
+        2.0
+      ]
+    },
+    {
+      "page": 852,
+      "image": "0852.jpg",
+      "image_sha256": "524b02d796bbdcfde1e67d56664ca3c777d1b5134e2ceb0c6fd1faf2d4789818",
+      "width": 1130,
+      "height": 1787,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          58.024,
+          210.526
+        ],
+        [
+          1066.339,
+          199.75
+        ],
+        [
+          1071.31,
+          1662.14
+        ],
+        [
+          64.039,
+          1650.676
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "条件测量的三阈值结果稳定，整页与四角原图支持候选。因独立定位未成功，仍标为依赖旧标签搜索区域的挑战参考。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          56.73,
+          210.23
+        ],
+        [
+          1066.9,
+          201.58
+        ],
+        [
+          1075.96,
+          1660.22
+        ],
+        [
+          65.73,
+          1650.23
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-12.jpg",
+        "assisted_sheet": "evidence/assisted/review-03.jpg"
+      },
+      "candidate_quad": [
+        [
+          58.024,
+          210.526
+        ],
+        [
+          1066.339,
+          199.75
+        ],
+        [
+          1071.31,
+          1662.14
+        ],
+        [
+          64.039,
+          1650.676
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.925,
+        0.572,
+        0.19,
+        1.805
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.805
+      ]
+    },
+    {
+      "page": 853,
+      "image": "0853.jpg",
+      "image_sha256": "2c5d24af41e7b5870a08eccbd09afd9109265653fc081b291d837b8e23b58ae6",
+      "width": 1130,
+      "height": 1787,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "pending",
+      "body_quad": null,
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "unresolved",
+      "review_note": "右鱼尾分隔线端点证据不足，全长外推仍随阈值变化约6像素；暂缓确认角点。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          19.7,
+          205.25
+        ],
+        [
+          1030.4,
+          213.65
+        ],
+        [
+          1023.19,
+          1654.69
+        ],
+        [
+          17.38,
+          1645.67
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-12.jpg",
+        "assisted_sheet": "evidence/assisted/review-04.jpg"
+      },
+      "candidate_quad": [
+        [
+          21.746,
+          202.716
+        ],
+        [
+          1027.919,
+          211.538
+        ],
+        [
+          1019.33,
+          1653.112
+        ],
+        [
+          18.885,
+          1648.22
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.778,
+        6.278,
+        3.237,
+        0.647
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability",
+        "right_global_extrapolation"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        7.278,
+        4.237,
+        2.0
+      ]
+    },
+    {
+      "page": 854,
+      "image": "0854.jpg",
+      "image_sha256": "6dbb308fc7b4d3b5ee9fcf58232ce756f5ce43e56b13578ba06760f6be31fb31",
+      "width": 1130,
+      "height": 1787,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          58.983,
+          200.757
+        ],
+        [
+          1070.548,
+          204.151
+        ],
+        [
+          1073.658,
+          1676.25
+        ],
+        [
+          62.609,
+          1651.781
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "右上粗框及右侧边存在局部弯曲，角点拟合与旧全局参考的差异较大。整页和角点裁片确认所选为粗框内缘；曲边局部外推口径限制了像素级绝对精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          55.81,
+          201.04
+        ],
+        [
+          1067.3,
+          206.85
+        ],
+        [
+          1080.06,
+          1672.32
+        ],
+        [
+          66.68,
+          1651.43
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-12.jpg"
+      },
+      "candidate_quad": [
+        [
+          58.983,
+          200.757
+        ],
+        [
+          1070.548,
+          204.151
+        ],
+        [
+          1073.658,
+          1676.25
+        ],
+        [
+          62.609,
+          1651.781
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.727,
+        0.647,
+        0.522,
+        0.591
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 2.6386368652282157,
+        "right": 3.6941818895355936,
+        "bottom": 3.546360536090515,
+        "left": 2.134668529901077
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 856,
+      "image": "0856.jpg",
+      "image_sha256": "45792641b0572580e269586a0e1e216df045c3af1008531c84cb111ed3183ecd",
+      "width": 1130,
+      "height": 1787,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          57.345,
+          213.266
+        ],
+        [
+          1069.504,
+          194.264
+        ],
+        [
+          1071.861,
+          1655.205
+        ],
+        [
+          63.874,
+          1653.942
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "条件测量的三阈值结果稳定，整页与四角原图支持候选。因独立定位未成功，仍标为依赖旧标签搜索区域的挑战参考。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          57.3,
+          213.6
+        ],
+        [
+          1069.0,
+          194.59
+        ],
+        [
+          1071.05,
+          1653.95
+        ],
+        [
+          60.9,
+          1654.41
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-13.jpg",
+        "assisted_sheet": "evidence/assisted/review-04.jpg"
+      },
+      "candidate_quad": [
+        [
+          57.345,
+          213.266
+        ],
+        [
+          1069.504,
+          194.264
+        ],
+        [
+          1071.861,
+          1655.205
+        ],
+        [
+          63.874,
+          1653.942
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.598,
+        0.309,
+        0.745,
+        0.561
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 857,
+      "image": "0857.jpg",
+      "image_sha256": "ab9fda046bf869385a39e941da9bf94702b0efbdacdd25242a1c633abfb3a2e7",
+      "width": 1130,
+      "height": 1787,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "pending",
+      "body_quad": null,
+      "spine_side": null,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "unresolved",
+      "review_note": "整页可见左粗框贴近扫描裁边，两条复核路径均缺少可靠局部样本。本轮没有足够角点证据，不能将旧标签原样提升为可信参考。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          9.15,
+          210.37
+        ],
+        [
+          1022.4,
+          213.34
+        ],
+        [
+          1015.19,
+          1655.77
+        ],
+        [
+          0.54,
+          1661.94
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-13.jpg",
+        "assisted_sheet": "evidence/assisted/review-04.jpg"
+      },
+      "quality_flags": [
+        "insufficient edge samples"
+      ]
+    },
+    {
+      "page": 858,
+      "image": "0858.jpg",
+      "image_sha256": "d884ebe9cad54bcb5bf2f3105a3bcb16a6ff755ace3444599fc557193c6a6e65",
+      "width": 1130,
+      "height": 1787,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          57.706,
+          191.549
+        ],
+        [
+          1070.481,
+          180.93
+        ],
+        [
+          1071.229,
+          1662.13
+        ],
+        [
+          63.009,
+          1653.162
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          53.61,
+          191.13
+        ],
+        [
+          1069.79,
+          180.66
+        ],
+        [
+          1071.97,
+          1661.21
+        ],
+        [
+          62.74,
+          1652.13
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-13.jpg"
+      },
+      "candidate_quad": [
+        [
+          57.706,
+          191.549
+        ],
+        [
+          1070.481,
+          180.93
+        ],
+        [
+          1071.229,
+          1662.13
+        ],
+        [
+          63.009,
+          1653.162
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.452,
+        0.473,
+        0.637,
+        0.126
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.9707084675397821,
+        "right": 0.6202640022127069,
+        "bottom": 2.1543625070463803,
+        "left": 2.814082882349848
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 859,
+      "image": "0859.jpg",
+      "image_sha256": "750b465a458c578a6ba1436e4dd2c7e6657335f81cda73766187f39bc61b3a25",
+      "width": 1130,
+      "height": 1788,
+      "split": "test",
+      "source_group": "pages-0840-0859",
+      "page_type": "body",
+      "tier": "pending",
+      "body_quad": null,
+      "spine_side": null,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "unresolved",
+      "review_note": "整页可见左粗框贴近扫描裁边，两条复核路径均缺少可靠局部样本。本轮没有足够角点证据，不能将旧标签原样提升为可信参考。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          4.96,
+          182.35
+        ],
+        [
+          1017.5,
+          193.25
+        ],
+        [
+          1010.19,
+          1656.62
+        ],
+        [
+          1.01,
+          1655.45
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-13.jpg",
+        "assisted_sheet": "evidence/assisted/review-04.jpg"
+      },
+      "quality_flags": [
+        "insufficient edge samples"
+      ]
+    },
+    {
+      "page": 1240,
+      "image": "1240.jpg",
+      "image_sha256": "ca7feb199dee89fe895ae43b45ffa4218c5ec06528fba2920506083c0e97ee65",
+      "width": 1130,
+      "height": 1663,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          71.342,
+          155.932
+        ],
+        [
+          1019.927,
+          151.446
+        ],
+        [
+          1020.58,
+          1552.237
+        ],
+        [
+          77.574,
+          1547.348
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          67.93,
+          155.66
+        ],
+        [
+          1016.57,
+          150.78
+        ],
+        [
+          1023.14,
+          1552.05
+        ],
+        [
+          78.37,
+          1547.19
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-14.jpg"
+      },
+      "candidate_quad": [
+        [
+          71.342,
+          155.932
+        ],
+        [
+          1019.927,
+          151.446
+        ],
+        [
+          1020.58,
+          1552.237
+        ],
+        [
+          77.574,
+          1547.348
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.74,
+        0.438,
+        0.688,
+        0.716
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.8061130042100216,
+        "right": 1.8678656748020552,
+        "bottom": 1.034739354336625,
+        "left": 2.2743746752760385
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1241,
+      "image": "1241.jpg",
+      "image_sha256": "5bf5131abc71ad645f808d75999bbb18adf0f1b7ecf470a450ac09ba9c21228b",
+      "width": 1130,
+      "height": 1663,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          110.408,
+          140.191
+        ],
+        [
+          1064.122,
+          151.857
+        ],
+        [
+          1055.157,
+          1544.881
+        ],
+        [
+          114.449,
+          1546.511
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          108.37,
+          140.48
+        ],
+        [
+          1059.85,
+          152.32
+        ],
+        [
+          1058.11,
+          1545.86
+        ],
+        [
+          115.92,
+          1546.44
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-14.jpg"
+      },
+      "candidate_quad": [
+        [
+          110.408,
+          140.191
+        ],
+        [
+          1064.122,
+          151.857
+        ],
+        [
+          1055.157,
+          1544.881
+        ],
+        [
+          114.449,
+          1546.511
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.806,
+        0.883,
+        0.482,
+        0.628
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.9955927729975712,
+        "right": 2.4438529722568996,
+        "bottom": 0.9237854106232588,
+        "left": 1.8611447698217916
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1242,
+      "image": "1242.jpg",
+      "image_sha256": "ff5f37641968ae95e69192e9bfd97bf0e36e45c35d27e9dfe9808697b336c05b",
+      "width": 1130,
+      "height": 1663,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          69.297,
+          169.951
+        ],
+        [
+          1014.5,
+          154.434
+        ],
+        [
+          1021.05,
+          1540.413
+        ],
+        [
+          77.021,
+          1547.31
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          70.52,
+          170.22
+        ],
+        [
+          1013.11,
+          153.74
+        ],
+        [
+          1021.43,
+          1539.39
+        ],
+        [
+          75.68,
+          1546.58
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-14.jpg"
+      },
+      "candidate_quad": [
+        [
+          69.297,
+          169.951
+        ],
+        [
+          1014.5,
+          154.434
+        ],
+        [
+          1021.05,
+          1540.413
+        ],
+        [
+          77.021,
+          1547.31
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.49,
+        0.201,
+        0.306,
+        0.429
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.6971008941867409,
+        "right": 1.1625473986934138,
+        "bottom": 1.5289888785061976,
+        "left": 1.5572989556574268
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1244,
+      "image": "1244.jpg",
+      "image_sha256": "f56c7f9b6307c4a203a8d41a7205be233d2682c82d76424d93efc2c94dea97d3",
+      "width": 1130,
+      "height": 1662,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          69.863,
+          172.259
+        ],
+        [
+          1017.374,
+          167.489
+        ],
+        [
+          1015.179,
+          1546.843
+        ],
+        [
+          75.586,
+          1544.37
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "条件测量的三阈值结果稳定，整页与四角原图支持候选。因独立定位未成功，仍标为依赖旧标签搜索区域的挑战参考。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          67.7,
+          170.22
+        ],
+        [
+          1017.7,
+          166.9
+        ],
+        [
+          1016.51,
+          1546.44
+        ],
+        [
+          74.59,
+          1548.21
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-14.jpg",
+        "assisted_sheet": "evidence/assisted/review-05.jpg"
+      },
+      "candidate_quad": [
+        [
+          69.863,
+          172.259
+        ],
+        [
+          1017.374,
+          167.489
+        ],
+        [
+          1015.179,
+          1546.843
+        ],
+        [
+          75.586,
+          1544.37
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.713,
+        0.783,
+        0.755,
+        0.705
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1246,
+      "image": "1246.jpg",
+      "image_sha256": "499c4b5339fedd527cdf67a9cc9da289c9f27442dbac1cacde03ed3a3e81dc44",
+      "width": 1130,
+      "height": 1661,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          71.354,
+          165.586
+        ],
+        [
+          1015.94,
+          156.428
+        ],
+        [
+          1020.291,
+          1543.261
+        ],
+        [
+          76.648,
+          1544.75
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          69.85,
+          165.97
+        ],
+        [
+          1013.47,
+          156.76
+        ],
+        [
+          1022.37,
+          1545.27
+        ],
+        [
+          78.47,
+          1545.64
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-15.jpg"
+      },
+      "candidate_quad": [
+        [
+          71.354,
+          165.586
+        ],
+        [
+          1015.94,
+          156.428
+        ],
+        [
+          1020.291,
+          1543.261
+        ],
+        [
+          76.648,
+          1544.75
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.659,
+        0.962,
+        0.522,
+        0.807
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.8486490249717292,
+        "right": 1.7542652492956898,
+        "bottom": 1.8887289749161027,
+        "left": 1.935099539305508
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1249,
+      "image": "1249.jpg",
+      "image_sha256": "fe3a22bcaae121c7bb4966798aa5d987dd88985acc4c936cb68f6fedad9d9502",
+      "width": 1130,
+      "height": 1661,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          104.804,
+          166.493
+        ],
+        [
+          1056.565,
+          170.079
+        ],
+        [
+          1052.048,
+          1543.336
+        ],
+        [
+          106.014,
+          1552.305
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围及放大角点可对应到粗框内缘；个别角点对二值阈值敏感，最大变化为2至4像素。保留为阈值敏感挑战页，不进入严格核心集。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          103.47,
+          165.31
+        ],
+        [
+          1056.65,
+          169.62
+        ],
+        [
+          1053.22,
+          1542.73
+        ],
+        [
+          106.11,
+          1551.79
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-15.jpg"
+      },
+      "candidate_quad": [
+        [
+          104.804,
+          166.493
+        ],
+        [
+          1056.565,
+          170.079
+        ],
+        [
+          1052.048,
+          1543.336
+        ],
+        [
+          106.014,
+          1552.305
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.824,
+        0.97,
+        2.212,
+        0.7
+      ],
+      "quality_flags": [
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.1330329138748594,
+        "right": 0.5106931459324185,
+        "bottom": 1.2717068961215772,
+        "left": 1.4888250150539817
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        3.212,
+        2.0
+      ]
+    },
+    {
+      "page": 1250,
+      "image": "1250.jpg",
+      "image_sha256": "b1f5a2926f728add794428c32a45d3dad14d74bced26fbcc174ac2f7079e8d0f",
+      "width": 1130,
+      "height": 1661,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          71.183,
+          186.15
+        ],
+        [
+          1018.461,
+          172.249
+        ],
+        [
+          1024.227,
+          1543.5
+        ],
+        [
+          79.365,
+          1543.949
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          63.56,
+          186.52
+        ],
+        [
+          1014.04,
+          173.39
+        ],
+        [
+          1021.59,
+          1543.41
+        ],
+        [
+          77.13,
+          1543.39
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-15.jpg"
+      },
+      "candidate_quad": [
+        [
+          71.183,
+          186.15
+        ],
+        [
+          1018.461,
+          172.249
+        ],
+        [
+          1024.227,
+          1543.5
+        ],
+        [
+          79.365,
+          1543.949
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.504,
+        0.784,
+        0.265,
+        0.627
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.0290708832297295,
+        "right": 4.574901002278193,
+        "bottom": 0.8862075252147402,
+        "left": 5.23733641981818
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1251,
+      "image": "1251.jpg",
+      "image_sha256": "8b1ffeb0f0f3770d1661e675cd765111a6def7b327f852254fe8901a7f99fbc1",
+      "width": 1130,
+      "height": 1662,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "pending",
+      "body_quad": null,
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "unresolved",
+      "review_note": "右鱼尾分隔线端点证据不足，全长外推仍随阈值变化约6像素；暂缓确认角点。",
+      "evidence_source": "assisted",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          108.63,
+          170.56
+        ],
+        [
+          1053.62,
+          184.14
+        ],
+        [
+          1050.21,
+          1546.38
+        ],
+        [
+          110.29,
+          1550.43
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-15.jpg",
+        "assisted_sheet": "evidence/assisted/review-05.jpg"
+      },
+      "candidate_quad": [
+        [
+          107.171,
+          171.12
+        ],
+        [
+          1055.705,
+          183.172
+        ],
+        [
+          1049.77,
+          1543.911
+        ],
+        [
+          111.324,
+          1550.671
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.621,
+        5.916,
+        4.732,
+        0.627
+      ],
+      "quality_flags": [
+        "label_seeded_conditional_check",
+        "threshold_instability",
+        "right_global_extrapolation"
+      ],
+      "edge_chord_residual_p95_px": null,
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        6.916,
+        5.732,
+        2.0
+      ]
+    },
+    {
+      "page": 1252,
+      "image": "1252.jpg",
+      "image_sha256": "ba224fa1970ec96277d897d043f52c2e25aa6757fdffa66a2a0c86952d281519",
+      "width": 1130,
+      "height": 1662,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          64.218,
+          190.466
+        ],
+        [
+          1016.059,
+          171.201
+        ],
+        [
+          1014.656,
+          1543.422
+        ],
+        [
+          72.065,
+          1546.876
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          64.79,
+          189.37
+        ],
+        [
+          1018.73,
+          172.31
+        ],
+        [
+          1013.98,
+          1543.93
+        ],
+        [
+          71.58,
+          1546.96
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-16.jpg"
+      },
+      "candidate_quad": [
+        [
+          64.218,
+          190.466
+        ],
+        [
+          1016.059,
+          171.201
+        ],
+        [
+          1014.656,
+          1543.422
+        ],
+        [
+          72.065,
+          1546.876
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.618,
+        0.295,
+        0.454,
+        0.526
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 2.2596284388499432,
+        "right": 1.8304854189204889,
+        "bottom": 0.7488886785179601,
+        "left": 1.1989444378512897
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1253,
+      "image": "1253.jpg",
+      "image_sha256": "39c604db62a5ce9fbb44d2a5797bab9e37c83c41179e809d899759f4db8d1b4d",
+      "width": 1130,
+      "height": 1663,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          100.079,
+          188.441
+        ],
+        [
+          1049.233,
+          185.788
+        ],
+        [
+          1047.954,
+          1543.173
+        ],
+        [
+          102.001,
+          1557.811
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          101.85,
+          188.45
+        ],
+        [
+          1051.0,
+          184.95
+        ],
+        [
+          1051.0,
+          1541.32
+        ],
+        [
+          101.91,
+          1555.49
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-16.jpg"
+      },
+      "candidate_quad": [
+        [
+          100.079,
+          188.441
+        ],
+        [
+          1049.233,
+          185.788
+        ],
+        [
+          1047.954,
+          1543.173
+        ],
+        [
+          102.001,
+          1557.811
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.387,
+        0.783,
+        0.409,
+        0.488
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 0.6776999570698818,
+        "right": 3.146205315055795,
+        "bottom": 2.713846541039311,
+        "left": 1.8332820815676683
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1254,
+      "image": "1254.jpg",
+      "image_sha256": "deb013b21a6e43adaf984349937a3974d0529e87951dcbf6d074a61b019cb67a",
+      "width": 1130,
+      "height": 1663,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          64.296,
+          184.436
+        ],
+        [
+          1011.344,
+          184.5
+        ],
+        [
+          1019.766,
+          1556.656
+        ],
+        [
+          74.919,
+          1549.116
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          64.95,
+          184.1
+        ],
+        [
+          1012.9,
+          184.54
+        ],
+        [
+          1019.1,
+          1557.73
+        ],
+        [
+          73.49,
+          1549.78
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-16.jpg"
+      },
+      "candidate_quad": [
+        [
+          64.296,
+          184.436
+        ],
+        [
+          1011.344,
+          184.5
+        ],
+        [
+          1019.766,
+          1556.656
+        ],
+        [
+          74.919,
+          1549.116
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.336,
+        0.614,
+        0.606,
+        0.542
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 0.9614203484625705,
+        "right": 0.9792155639967859,
+        "bottom": 1.1684454415692471,
+        "left": 1.3241911752667959
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1255,
+      "image": "1255.jpg",
+      "image_sha256": "e022e74a9b3e18db92cf998ce4ec13e1e8a4d406d2f39fed5d4d3d9b7d003162",
+      "width": 1130,
+      "height": 1667,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          102.297,
+          161.771
+        ],
+        [
+          1053.461,
+          178.84
+        ],
+        [
+          1049.741,
+          1546.674
+        ],
+        [
+          101.579,
+          1542.875
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          104.81,
+          159.93
+        ],
+        [
+          1054.63,
+          179.94
+        ],
+        [
+          1051.22,
+          1547.24
+        ],
+        [
+          100.35,
+          1544.08
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-16.jpg"
+      },
+      "candidate_quad": [
+        [
+          102.297,
+          161.771
+        ],
+        [
+          1053.461,
+          178.84
+        ],
+        [
+          1049.741,
+          1546.674
+        ],
+        [
+          101.579,
+          1542.875
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.609,
+        0.602,
+        1.738,
+        0.5
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 1.5496528181492295,
+        "right": 1.7494943173059707,
+        "bottom": 1.2255726976879484,
+        "left": 1.4393786739351213
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.738,
+        2.0
+      ]
+    },
+    {
+      "page": 1256,
+      "image": "1256.jpg",
+      "image_sha256": "768626f7228dc5a3bea051a0bdb685a4a834af257e5c93c7ba44769e01079786",
+      "width": 1130,
+      "height": 1667,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          61.748,
+          176.643
+        ],
+        [
+          1012.573,
+          173.559
+        ],
+        [
+          1019.201,
+          1546.581
+        ],
+        [
+          71.941,
+          1548.173
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          59.25,
+          176.04
+        ],
+        [
+          1010.9,
+          172.37
+        ],
+        [
+          1019.41,
+          1545.62
+        ],
+        [
+          71.26,
+          1549.34
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-17.jpg"
+      },
+      "candidate_quad": [
+        [
+          61.748,
+          176.643
+        ],
+        [
+          1012.573,
+          173.559
+        ],
+        [
+          1019.201,
+          1546.581
+        ],
+        [
+          71.941,
+          1548.173
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.341,
+        0.454,
+        0.675,
+        0.693
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 1.2518412461558568,
+        "right": 1.4446591870599148,
+        "bottom": 1.0087890627382872,
+        "left": 2.6827875910957304
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1257,
+      "image": "1257.jpg",
+      "image_sha256": "54f0c4338b63b8e67574f119c8a0f59037eeec7df730042c93760ed9dbca97b1",
+      "width": 1130,
+      "height": 1661,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          105.121,
+          163.956
+        ],
+        [
+          1053.896,
+          172.732
+        ],
+        [
+          1050.758,
+          1544.329
+        ],
+        [
+          108.5,
+          1546.49
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围及放大角点可对应到粗框内缘；个别角点对二值阈值敏感，最大变化为2至4像素。保留为阈值敏感挑战页，不进入严格核心集。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          102.08,
+          164.21
+        ],
+        [
+          1053.0,
+          172.69
+        ],
+        [
+          1053.0,
+          1544.24
+        ],
+        [
+          109.69,
+          1549.03
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-17.jpg"
+      },
+      "candidate_quad": [
+        [
+          105.121,
+          163.956
+        ],
+        [
+          1053.896,
+          172.732
+        ],
+        [
+          1050.758,
+          1544.329
+        ],
+        [
+          108.5,
+          1546.49
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.69,
+        0.587,
+        2.604,
+        0.598
+      ],
+      "quality_flags": [
+        "threshold_instability"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 0.7337733014153628,
+        "right": 1.5929094320548756,
+        "bottom": 1.8496289004518984,
+        "left": 1.9426389796808363
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        3.604,
+        2.0
+      ]
+    },
+    {
+      "page": 1258,
+      "image": "1258.jpg",
+      "image_sha256": "40717032ccbfcbf4a1a5b479a3322c3f7f8e30c0dbba5f70fc2651262ed4a6fc",
+      "width": 1130,
+      "height": 1661,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "core",
+      "body_quad": [
+        [
+          62.721,
+          174.363
+        ],
+        [
+          1013.024,
+          165.46
+        ],
+        [
+          1015.338,
+          1547.5
+        ],
+        [
+          70.384,
+          1546.315
+        ]
+      ],
+      "spine_side": "left",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "逐页检查整页、四角原图与标记图；粗框内缘、鱼尾侧别和正文留白范围相符。独立定位通过三阈值、局部支持和曲边检查。鱼尾侧角点为分隔线与粗框内缘的延长交点，非直接可见墨线交点。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          61.88,
+          171.59
+        ],
+        [
+          1013.5,
+          163.48
+        ],
+        [
+          1017.69,
+          1547.28
+        ],
+        [
+          70.48,
+          1548.06
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-17.jpg"
+      },
+      "candidate_quad": [
+        [
+          62.721,
+          174.363
+        ],
+        [
+          1013.024,
+          165.46
+        ],
+        [
+          1015.338,
+          1547.5
+        ],
+        [
+          70.384,
+          1546.315
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.636,
+        0.578,
+        0.681,
+        0.606
+      ],
+      "quality_flags": [],
+      "edge_chord_residual_p95_px": {
+        "top": 2.8288235220034834,
+        "right": 1.9327123766388468,
+        "bottom": 1.2505302339864097,
+        "left": 1.5497695440512558
+      },
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "page": 1259,
+      "image": "1259.jpg",
+      "image_sha256": "61fec01c0b3ec61d24e40040032d3bd60832f58753ce8aad8cd066235be0c778",
+      "width": 1130,
+      "height": 1663,
+      "split": "test",
+      "source_group": "pages-1240-1259",
+      "page_type": "body",
+      "tier": "challenge",
+      "body_quad": [
+        [
+          100.907,
+          167.84
+        ],
+        [
+          1051.166,
+          174.895
+        ],
+        [
+          1036.903,
+          1548.884
+        ],
+        [
+          93.896,
+          1547.305
+        ]
+      ],
+      "spine_side": "right",
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "codex_visual_reviewed",
+      "human_review_status": "pending",
+      "label_quality": "agent_reviewed_silver",
+      "review_note": "整页范围和四角对应的边线正确；粗框或鱼尾分隔线有弯曲，局部内缘与四角连成的直线存在偏差。保留局部角点参考，单独评测，不将四边形面积指标称为真实曲边精度。",
+      "evidence_source": "blind",
+      "training_allowed": false,
+      "original_reference_quad": [
+        [
+          100.37,
+          169.84
+        ],
+        [
+          1052.76,
+          173.47
+        ],
+        [
+          1040.7,
+          1551.18
+        ],
+        [
+          95.86,
+          1548.47
+        ]
+      ],
+      "review_evidence": {
+        "blind_sheet": "evidence/blind/review-17.jpg"
+      },
+      "candidate_quad": [
+        [
+          100.907,
+          167.84
+        ],
+        [
+          1051.166,
+          174.895
+        ],
+        [
+          1036.903,
+          1548.884
+        ],
+        [
+          93.896,
+          1547.305
+        ]
+      ],
+      "corner_threshold_spread_px": [
+        0.603,
+        0.515,
+        1.16,
+        0.652
+      ],
+      "quality_flags": [
+        "curved_edge_not_represented_by_quad"
+      ],
+      "edge_chord_residual_p95_px": {
+        "top": 1.7366310863106889,
+        "right": 3.443110595283997,
+        "bottom": 2.318474936649363,
+        "left": 1.4011469431057377
+      },
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "corner_sensitivity_radius_px": [
+        2.0,
+        2.0,
+        2.16,
+        2.0
+      ]
+    }
+  ],
+  "provenance": {
+    "primary_sha256": "0da6eee8533ced4297bf29b9b0391205faa25ff1b40919fa7b0456d7573742ec",
+    "assisted_sha256": "70d0410acf464503d39d0227761758e80f195a1addfea5ba15b3ed902a13e609",
+    "decisions_sha256": "bbe8d9ee33cd1db03c7348294ba7263422e28826185418a30c334607682b7692",
+    "finalizer_sha256": "75db6f32209e1c1a84d386cc16aef3c4251bfb44c68242f18bb86269d780099c",
+    "image_hashes_checked": 72
+  },
+  "evidence_files": [
+    {
+      "path": "evidence/blind/review-00.jpg",
+      "sha256": "045594ee5d6938707aa6e64d78d9845d8f72ee56c7f81d84a3f16c3932dc5008"
+    },
+    {
+      "path": "evidence/blind/review-01.jpg",
+      "sha256": "92d8a8b5fb3df92e44bc04e91c866b59f773dd9aef81b64c361592f3c56f7527"
+    },
+    {
+      "path": "evidence/blind/review-02.jpg",
+      "sha256": "5450ccda728478afa06d191c0436ecc66a644ea2e3a8350747079daf1c1dcd17"
+    },
+    {
+      "path": "evidence/blind/review-03.jpg",
+      "sha256": "803b5b93526b84bf22dd5fc55aff56dbad1e7e8328fff5b24a00a67ee5913090"
+    },
+    {
+      "path": "evidence/blind/review-04.jpg",
+      "sha256": "b2743999a7888c730bd5dab5b91718d37942c565906f4f8f526a34bd46ca4895"
+    },
+    {
+      "path": "evidence/blind/review-05.jpg",
+      "sha256": "c455eede31e5cc719db019fed8efbed40460259e74c2e26ee537711b1845c07b"
+    },
+    {
+      "path": "evidence/blind/review-06.jpg",
+      "sha256": "8949c0f6fd42edc08d8b6b7aba1c34f286bf98b2e0fd2fc941f4f993d651f1eb"
+    },
+    {
+      "path": "evidence/blind/review-07.jpg",
+      "sha256": "2c49b0b1b428c17884ca0c1976d34a536442cf234f6a63c7ae1fd5bf5c0c15a3"
+    },
+    {
+      "path": "evidence/blind/review-08.jpg",
+      "sha256": "ddbe120e9dcfd080bba4449256614107aff8a736cb7e7b0b41bd92aef0903703"
+    },
+    {
+      "path": "evidence/blind/review-09.jpg",
+      "sha256": "10f19de62b3acbc5d4094d231dffbf5b743145beb64e52bfcc543b95e8a5b2c0"
+    },
+    {
+      "path": "evidence/blind/review-10.jpg",
+      "sha256": "7f43ede4c9672b2ba396c128135150f00bee0756a1ce097d811b3fd33e17618d"
+    },
+    {
+      "path": "evidence/blind/review-11.jpg",
+      "sha256": "eed5382aef7ad2139cc50e081e52635289d9a1ece1ec149b8255cce804c10fd3"
+    },
+    {
+      "path": "evidence/blind/review-12.jpg",
+      "sha256": "d5ad66942b3b69707175e934320dffc3c1e2eb6d644179b7774ae3585f1d9636"
+    },
+    {
+      "path": "evidence/blind/review-13.jpg",
+      "sha256": "e8b356ffb696a788af3ad69f69d85e9db9876e5482a28a625c357b31977193da"
+    },
+    {
+      "path": "evidence/blind/review-14.jpg",
+      "sha256": "d24154c7e1e92b665da4d50ea1c61e3aeed78e550cd9ffb59945c2e2406f5ce3"
+    },
+    {
+      "path": "evidence/blind/review-15.jpg",
+      "sha256": "b480746d27077fe80d66c8ce83fe5414b8b4a21438a4a3990cbfc600625a3a22"
+    },
+    {
+      "path": "evidence/blind/review-16.jpg",
+      "sha256": "ed329921901afc6754d3c1ec3d058c4adc58d2866b96797f6619dc34fca0c321"
+    },
+    {
+      "path": "evidence/blind/review-17.jpg",
+      "sha256": "4fb53f77997f133ed6b94b3c540a0b29df66520569465a41d24ed8f810aa8a56"
+    },
+    {
+      "path": "evidence/assisted/review-00.jpg",
+      "sha256": "416b02c5982f309dc746a6b5b80cf80516f14dd2d7811450705efad3c8752687"
+    },
+    {
+      "path": "evidence/assisted/review-01.jpg",
+      "sha256": "a2c3f041d2154c94e89034f639abffaca9b6649a2ccd564b7c012114d6a1e2d5"
+    },
+    {
+      "path": "evidence/assisted/review-02.jpg",
+      "sha256": "6eb0aad1ef7dcc31b026594bf77c641b25edf1118765afc03d02f501d3c17aa0"
+    },
+    {
+      "path": "evidence/assisted/review-03.jpg",
+      "sha256": "53a834f936d8aa710c6638397b4f20659fbb7db1dd2e8665ec45c4a6fcda1321"
+    },
+    {
+      "path": "evidence/assisted/review-04.jpg",
+      "sha256": "16dc1018032a09fb87e1293fa5fbcd2bdb648594c876c2f7c7b59e96f6aaa5d0"
+    },
+    {
+      "path": "evidence/assisted/review-05.jpg",
+      "sha256": "2f1f0e01651e2852b86a2a2181fc2247530bab2706d9cd18e7d7010ff6480c81"
+    },
+    {
+      "path": "evidence/spine/spine-00.jpg",
+      "sha256": "84deedb5f39b6917e9e2834e2de9e2523ec2f640ca8ad4a348c4806dea219a43"
+    },
+    {
+      "path": "evidence/spine/spine-01.jpg",
+      "sha256": "fdcf6fac3c1287bb415aeb6c0a0a41bbf33d428b85d8734b0f96961cb29ff055"
+    },
+    {
+      "path": "evidence/spine/spine-02.jpg",
+      "sha256": "73dbb721be0e3291851e617b429e6294944acdc649c51d2cc46a01cb982f9fd1"
+    },
+    {
+      "path": "evidence/spine/spine-03.jpg",
+      "sha256": "8afa2eb755925c82d8c93d0b14302591c0320dc0ed88c610dd71205c289fe16d"
+    },
+    {
+      "path": "evidence/spine/spine-04.jpg",
+      "sha256": "494fc83c70fe79a0179e2d6742d0184529d068a67013e3fd27a81b0ec844ee0d"
+    },
+    {
+      "path": "evidence/spine/spine-05.jpg",
+      "sha256": "278e693ac490c094edf7e32d0bcb4bfeac55a3869d1cadd664c229059a18d43a"
+    },
+    {
+      "path": "evidence/spine/spine-06.jpg",
+      "sha256": "624fd24b1f766d72aaa08eb61bbf88f70de8b6a66a47c787ba7caf929ca31291"
+    },
+    {
+      "path": "evidence/spine/spine-07.jpg",
+      "sha256": "75f7103f2770bfb3c9ff5143e200f7ee6b74c37a4793da8ffaf6c76efd5de8d5"
+    }
+  ]
+}

@@ -6,9 +6,12 @@ import { Toaster } from "sonner";
 import { DatasetView } from "@/components/dataset/DatasetView";
 import { useTheme } from "@/hooks/use-theme";
 import { TOOLBAR_SLOT_ID } from "@/hooks/use-toolbar-slot";
+import { FrameReview } from "@/components/frame-review/FrameReview";
 
 export default function App() {
   const { resolved } = useTheme();
+
+  if (window.location.pathname === "/frame-review") return <FrameReview />;
 
   return (
     <>
@@ -19,6 +22,7 @@ export default function App() {
             id={TOOLBAR_SLOT_ID}
             className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
           />
+          <a href="/frame-review" target="_blank" rel="noreferrer" className="text-muted-foreground text-xs hover:underline">内容框复核</a>
         </header>
 
         <DatasetView editorTheme={resolved} />

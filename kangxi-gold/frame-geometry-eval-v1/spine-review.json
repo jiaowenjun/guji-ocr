@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-27",
+  "reviewer": "Codex visual review in this task; not an independent human annotator",
+  "annotations_sha256": "ab371bedcaf905d6bb39736b2ed872ed97c870a3396419bc6a39320d8503c1c7",
+  "reviewed_pages": [480,481,482,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,620,622,624,625,626,628,629,631,632,633,634,635,636,637,638,639,840,841,842,843,844,845,846,847,849,850,852,854,856,858,1240,1241,1242,1244,1246,1249,1250,1252,1253,1254,1255,1256,1257,1258,1259],
+  "reviewed_sheets": ["evidence/spine/spine-00.jpg","evidence/spine/spine-01.jpg","evidence/spine/spine-02.jpg","evidence/spine/spine-03.jpg","evidence/spine/spine-04.jpg","evidence/spine/spine-05.jpg","evidence/spine/spine-06.jpg","evidence/spine/spine-07.jpg"],
+  "protocol": "Second visual pass over all 64 accepted pages: original-pixel strips at 20%, 50%, and 80% of the fish-tail-side boundary, interpreted together with the previously reviewed whole-page and four-corner sheets. Checked that the chosen side follows the body/fish-tail separator, not the fish-tail outer edge or an interior text-column rule. This is a sampled semantic check, not exhaustive pixel-level boundary verification. No YOLO predictions used.",
+  "result": "No changes to accepted tiers after the second pass. Eight unresolved pages remain pending and are not scored.",
+  "observations": [
+    "Several separators are faint or discontinuous; nearby line segments and whole-page context support the side even where an individual crop shows a gap.",
+    "Page 497: the independent locator chose the fish-tail outer side and was rejected. The accepted assisted candidate follows the body-side separator; it remains a challenge page.",
+    "Curved edges may deviate from the straight chord joining corners. Challenge metrics measure the reviewed quadrilateral reference, not the true continuous curved boundary.",
+    "Core pages 620, 626, and 487 were retained after checking the sampled evidence and recorded chord residuals; the core tier does not imply perfectly straight physical ink edges."
+  ],
+  "limitations": "Agent-reviewed silver, not independent human gold. Threshold sensitivity is not a calibrated confidence interval. Review uses sampled crops and cannot prove subpixel accuracy."
+}
