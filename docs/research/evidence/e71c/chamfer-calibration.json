@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-27T09:51:49+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching the patcher; scratch copies in memory only",
+  "gate": 4.5,
+  "scores": {
+    "composition": 2.794,
+    "top-only": 6.015,
+    "bottom-only": 7.767,
+    "𠨄-top-donor": 3.299,
+    "㐬-bottom-donor": 3.49,
+    "𤽇-the-analogue": 3.714
+  },
+  "decision": "The scan score is a regression tripwire here, not a target: the glyph follows the small font, not the woodblock (user rule, 2026-11-26). The woodblock prints 卤 over the three strokes of 𫶧 in one cell; the font keeps the 卤 of 𠨄 at its own size and height, and gives the 𫶧 of 㐬 the space under it with the middle stroke as far under the 卤 as in 𤽇, its height reduced and its width kept. The gate rejects a missing part (top-only and bottom-only are recorded as controls)."
+}

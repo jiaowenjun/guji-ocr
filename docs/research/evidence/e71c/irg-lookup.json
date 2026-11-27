@@ -1,0 +1,60 @@
+{
+ "database": "IRG WS2024",
+ "page_version": "WS2024v5.0",
+ "retrieved": "2026-11-27",
+ "control": {
+  "query": "⿱丷丁",
+  "sequence_number": "00035",
+  "note": "the control query returns the known candidate, so Record Not Found on the others is a real answer"
+ },
+ "queries": [
+  {
+   "ids": "⿱卤𫶧",
+   "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B1%E5%8D%A4%F0%AB%B6%A7",
+   "record_not_found": true
+  },
+  {
+   "ids": "卤𫶧",
+   "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E5%8D%A4%F0%AB%B6%A7",
+   "record_not_found": true
+  },
+  {
+   "ids": "⿱卤",
+   "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B1%E5%8D%A4",
+   "record_not_found": true
+  },
+  {
+   "ids": "𫶧",
+   "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%F0%AB%B6%A7",
+   "record_not_found": false,
+   "candidates": [
+    {
+     "sequence": "00009",
+     "source_ref_now": "GDM-01009",
+     "source_ref_before": "GDM-00377",
+     "ids": "⿱𠫔𫶧",
+     "note": "a variant of 𠫝 U+20ADD and 㐬 U+342C"
+    },
+    {
+     "sequence": "00377",
+     "source_ref": "UK-30031",
+     "ids": "⿰忄⿱口𫶧",
+     "variants": "侃 (alternative)"
+    },
+    {
+     "sequence": "00510",
+     "source_ref": "VN-F00A5",
+     "ids": "⿱𦍌𫶧"
+    }
+   ],
+   "note": "three candidates whose IDS contains 𫶧; none has 卤 above it"
+  },
+  {
+   "ids": "⿱丷丁",
+   "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B1%E4%B8%B7%E4%B8%81",
+   "record_not_found": false,
+   "sequence_number": "00035"
+  }
+ ],
+ "result": "Record Not Found for ⿱卤𫶧, 卤𫶧 and ⿱卤; the candidates with 𫶧 below something else have 口, 𠫔 or 𦍌 above it"
+}

@@ -1,0 +1,294 @@
+{
+  "tool": "tools/dataset/guji_font_sweep.py",
+  "tool_sha256": "0fff494fca5dbda89301982583f8babee4c9238837a2878cf84daf5ec013e48e",
+  "generated_at": "2026-11-27T09:35:37+08:00",
+  "ruler": {
+    "ink": "guji_pua_patch.norm_ink (128 grid, long side 120, centred)",
+    "distance": "guji_pua_patch.chamfer",
+    "render": {
+      "font_px": 220,
+      "canvas_px": 440,
+      "ink_below": 128
+    },
+    "from_codepoint": "U+2E80"
+  },
+  "queries": [
+    {
+      "name": "rough-e71c",
+      "ink_box": [
+        199,
+        210
+      ],
+      "path": "docs/research/evidence/e71c/rough-e71c.png",
+      "sha256": "4a4950a798d91af0f9c1a393c7b735140be50041dc5c6f71e8abb20e03b45977"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "guji-planef.ttf",
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "swept": 42520,
+      "blank": 5,
+      "seconds": 114.9,
+      "top": {
+        "rough-e71c": [
+          {
+            "cp": "U+F6A65",
+            "char": "󶩥",
+            "glyph": "uF6A65",
+            "score": 2.154
+          },
+          {
+            "cp": "U+F32D1",
+            "char": "󳋑",
+            "glyph": "uF32D1",
+            "score": 2.1951
+          },
+          {
+            "cp": "U+F7E9D",
+            "char": "󷺝",
+            "glyph": "uF7E9D",
+            "score": 2.2359
+          },
+          {
+            "cp": "U+F8486",
+            "char": "󸒆",
+            "glyph": "uF8486",
+            "score": 2.2371
+          },
+          {
+            "cp": "U+FC8D3",
+            "char": "󼣓",
+            "glyph": "uFC8D3",
+            "score": 2.2614
+          },
+          {
+            "cp": "U+FC642",
+            "char": "󼙂",
+            "glyph": "uFC642",
+            "score": 2.2664
+          },
+          {
+            "cp": "U+F9AA6",
+            "char": "󹪦",
+            "glyph": "uF9AA6",
+            "score": 2.2704
+          },
+          {
+            "cp": "U+F05F3",
+            "char": "󰗳",
+            "glyph": "uF05F3",
+            "score": 2.2955
+          },
+          {
+            "cp": "U+F3DFD",
+            "char": "󳷽",
+            "glyph": "uF3DFD",
+            "score": 2.3006
+          },
+          {
+            "cp": "U+F3537",
+            "char": "󳔷",
+            "glyph": "uF3537",
+            "score": 2.3085
+          },
+          {
+            "cp": "U+F148B",
+            "char": "󱒋",
+            "glyph": "uF148B",
+            "score": 2.316
+          },
+          {
+            "cp": "U+F7439",
+            "char": "󷐹",
+            "glyph": "uF7439",
+            "score": 2.3254
+          },
+          {
+            "cp": "U+F1236",
+            "char": "󱈶",
+            "glyph": "uF1236",
+            "score": 2.326
+          },
+          {
+            "cp": "U+F3A53",
+            "char": "󳩓",
+            "glyph": "uF3A53",
+            "score": 2.3517
+          },
+          {
+            "cp": "U+F3432",
+            "char": "󳐲",
+            "glyph": "uF3432",
+            "score": 2.3569
+          },
+          {
+            "cp": "U+F340C",
+            "char": "󳐌",
+            "glyph": "uF340C",
+            "score": 2.3589
+          },
+          {
+            "cp": "U+F3508",
+            "char": "󳔈",
+            "glyph": "uF3508",
+            "score": 2.3738
+          },
+          {
+            "cp": "U+FC90A",
+            "char": "󼤊",
+            "glyph": "uFC90A",
+            "score": 2.3759
+          },
+          {
+            "cp": "U+F122A",
+            "char": "󱈪",
+            "glyph": "uF122A",
+            "score": 2.3803
+          },
+          {
+            "cp": "U+F938E",
+            "char": "󹎎",
+            "glyph": "uF938E",
+            "score": 2.3814
+          },
+          {
+            "cp": "U+F033F",
+            "char": "󰌿",
+            "glyph": "uF033F",
+            "score": 2.3818
+          },
+          {
+            "cp": "U+F542E",
+            "char": "󵐮",
+            "glyph": "uF542E",
+            "score": 2.3826
+          },
+          {
+            "cp": "U+F93EC",
+            "char": "󹏬",
+            "glyph": "uF93EC",
+            "score": 2.386
+          },
+          {
+            "cp": "U+F4E94",
+            "char": "󴺔",
+            "glyph": "uF4E94",
+            "score": 2.3866
+          },
+          {
+            "cp": "U+F3532",
+            "char": "󳔲",
+            "glyph": "uF3532",
+            "score": 2.3884
+          },
+          {
+            "cp": "U+F5627",
+            "char": "󵘧",
+            "glyph": "uF5627",
+            "score": 2.3926
+          },
+          {
+            "cp": "U+F72BE",
+            "char": "󷊾",
+            "glyph": "uF72BE",
+            "score": 2.4006
+          },
+          {
+            "cp": "U+F5414",
+            "char": "󵐔",
+            "glyph": "uF5414",
+            "score": 2.4049
+          },
+          {
+            "cp": "U+F1488",
+            "char": "󱒈",
+            "glyph": "uF1488",
+            "score": 2.4091
+          },
+          {
+            "cp": "U+F7B3E",
+            "char": "󷬾",
+            "glyph": "uF7B3E",
+            "score": 2.4111
+          },
+          {
+            "cp": "U+F1441",
+            "char": "󱑁",
+            "glyph": "uF1441",
+            "score": 2.4131
+          },
+          {
+            "cp": "U+F4F94",
+            "char": "󴾔",
+            "glyph": "uF4F94",
+            "score": 2.4215
+          },
+          {
+            "cp": "U+F185A",
+            "char": "󱡚",
+            "glyph": "uF185A",
+            "score": 2.4256
+          },
+          {
+            "cp": "U+F1C04",
+            "char": "󱰄",
+            "glyph": "uF1C04",
+            "score": 2.4258
+          },
+          {
+            "cp": "U+F5314",
+            "char": "󵌔",
+            "glyph": "uF5314",
+            "score": 2.4288
+          },
+          {
+            "cp": "U+F353D",
+            "char": "󳔽",
+            "glyph": "uF353D",
+            "score": 2.4329
+          },
+          {
+            "cp": "U+F17F6",
+            "char": "󱟶",
+            "glyph": "uF17F6",
+            "score": 2.4333
+          },
+          {
+            "cp": "U+F6F9A",
+            "char": "󶾚",
+            "glyph": "uF6F9A",
+            "score": 2.4369
+          },
+          {
+            "cp": "U+F3411",
+            "char": "󳐑",
+            "glyph": "uF3411",
+            "score": 2.437
+          },
+          {
+            "cp": "U+F533D",
+            "char": "󵌽",
+            "glyph": "uF533D",
+            "score": 2.4399
+          }
+        ]
+      }
+    }
+  ],
+  "review_sheets": [
+    "docs/research/figures/e71c/sweep-B-planef40-guji-planef-rough-e71c-1.png",
+    "docs/research/figures/e71c/sweep-B-planef40-guji-planef-rough-e71c-2.png",
+    "docs/research/figures/e71c/sweep-B-planef40-guji-planef-rough-e71c-3.png",
+    "docs/research/figures/e71c/sweep-B-planef40-guji-planef-rough-e71c-4.png",
+    "docs/research/figures/e71c/sweep-B-planef40-guji-planef-rough-e71c-5.png",
+    "docs/research/figures/e71c/sweep-B-planef40-guji-planef-rough-e71c-6.png",
+    "docs/research/figures/e71c/sweep-B-planef40-guji-planef-rough-e71c-7.png",
+    "docs/research/figures/e71c/sweep-B-planef40-guji-planef-rough-e71c-8.png",
+    "docs/research/figures/e71c/sweep-B-planef40-guji-planef-rough-e71c-9.png",
+    "docs/research/figures/e71c/sweep-B-planef40-guji-planef-rough-e71c-10.png"
+  ],
+  "seconds": 115.6,
+  "note": "A ranking only. Each listed candidate needs review at large size, part by part, against the target; an empty result is \"not found in this sweep\", never proof of absence."
+}
