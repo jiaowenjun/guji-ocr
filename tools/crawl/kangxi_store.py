@@ -68,6 +68,12 @@ CREATE TABLE IF NOT EXISTS page_chars (      -- 页→字头索引（缩略图�
   PRIMARY KEY (page, svg)
 );
 CREATE INDEX IF NOT EXISTS idx_page_chars_codepoint ON page_chars(codepoint);
+-- pages／entries 的行带着整页 HTML：没有小索引时 COUNT(*) 要读遍全表（entries 表 621MB，一次约 4 秒），
+-- 扫描期间连接持读锁、在回滚日志模式下挡住一切写入。三个小索引让 stats() 的每条计数都不碰正文：
+-- 两个表达式索引只有 0／1 两种值（「正文非空」须写成 ``(x IS NOT NULL) IS 1`` 才会走它们，见 stats()）。
+CREATE INDEX IF NOT EXISTS idx_pages_scan_sha ON pages(scan_sha256);
+CREATE INDEX IF NOT EXISTS idx_pages_has_reading ON pages(reading_html IS NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_entries_has_raw_html ON entries(raw_html IS NOT NULL);
 CREATE TABLE IF NOT EXISTS fetch_log (
   id     INTEGER PRIMARY KEY AUTOINCREMENT,
   at     TEXT NOT NULL,
@@ -156,14 +162,20 @@ class KangxiStore:
             )
 
     def stats(self) -> dict:
+        """全库计数（抓取脚本每跑一次都会打印）。
+
+        每条都走 SCHEMA 里的小索引，合计毫秒级。「正文非空」写成 ``(x IS NOT NULL) IS 1``：
+        SQLite 把裸的 ``x IS NOT NULL`` 改写成列约束、不去匹配表达式索引，仍然回表读整张表
+        （实测一次 stats() 10.5 秒，其间持读锁，校对页的加页抢不到写锁）。
+        """
         with self._conn() as c:
             one = lambda sql: c.execute(sql).fetchone()[0]  # noqa: E731
             return {
                 "pages_total": one("SELECT COUNT(*) FROM pages"),
                 "pages_with_scan": one("SELECT COUNT(*) FROM pages WHERE scan_sha256 IS NOT NULL"),
-                "pages_with_reading": one("SELECT COUNT(*) FROM pages WHERE reading_html IS NOT NULL"),
+                "pages_with_reading": one("SELECT COUNT(*) FROM pages WHERE (reading_html IS NOT NULL) IS 1"),
                 "entries_total": one("SELECT COUNT(*) FROM entries"),
-                "entries_with_raw_html": one("SELECT COUNT(*) FROM entries WHERE raw_html IS NOT NULL"),
+                "entries_with_raw_html": one("SELECT COUNT(*) FROM entries WHERE (raw_html IS NOT NULL) IS 1"),
                 "page_chars_total": one("SELECT COUNT(*) FROM page_chars"),
                 "page_chars_unencoded": one("SELECT COUNT(*) FROM page_chars WHERE codepoint IS NULL"),
             }

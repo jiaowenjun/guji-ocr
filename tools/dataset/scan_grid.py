@@ -110,19 +110,25 @@ def _store(cache, page, sha, algorithm, result):
         pass
 
 
-def scan_grid(request, manifest_path=MANIFEST, cache=None):
+def scan_grid(request, manifest_path=MANIFEST, cache=None, image=None):
+    """``image`` names the scan file itself, for a page the manifest does not list yet: the add
+    pipeline warms the next page's cache while the proofreader works on the current one. Without
+    it the page is looked up in the manifest as before."""
     page = request.get('page')
     if type(page) is not int or not 1 <= page <= 7738:
         raise ValueError('原图字格页码无效')
 
-    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-    entry = next((e for e in manifest['pages'] if e['page'] == page), None)
-    if entry is None:
-        raise ValueError(f'页码不在数据集内：{page}')
-    images_dir = (manifest_path.parent / manifest['images_dir']).resolve()
-    image_path = (images_dir / entry['image']).resolve()
-    if not image_path.is_relative_to(images_dir):
-        raise ValueError('扫描图路径不在数据集内')
+    if image is None:
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        entry = next((e for e in manifest['pages'] if e['page'] == page), None)
+        if entry is None:
+            raise ValueError(f'页码不在数据集内：{page}')
+        images_dir = (manifest_path.parent / manifest['images_dir']).resolve()
+        image_path = (images_dir / entry['image']).resolve()
+        if not image_path.is_relative_to(images_dir):
+            raise ValueError('扫描图路径不在数据集内')
+    else:
+        image_path = Path(image).resolve()
     rings = bool(request.get('rings'))
     stored = None
     if cache is not None:

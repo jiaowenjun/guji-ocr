@@ -34,8 +34,10 @@
                         单页预取四步深查（只读现状，不抓取）：爬取/字头详情/
                         OCR/svg 存在性
   prefetch-run --page N
-                        手动执行单页预取链路（同 add 后台预取的四步，同步等待；
-                        未爬页会联网爬取）——独立验证 prefetch_next_page 行为
+                        手动执行单页预取链路（同 add 后台预取，同步等待）：只补缺的
+                        那一步——页数据、字头详情在库里就不联网；整页 OCR 缓存有效
+                        就不识别；最后预热该页的字格检测缓存——独立验证
+                        prefetch_next_page 行为
   prefetch-log --tail 50
                         logs/prefetch.log 尾部行（时间线展示）
   add-timing [--last 50]
@@ -75,6 +77,7 @@ import tempfile
 import time
 import uuid
 import re
+import sqlite3
 import subprocess
 import sys
 from datetime import date
@@ -2333,11 +2336,13 @@ def cmd_dataset_index() -> dict:
 
 
 def _prefetch_pipeline(nxt: int) -> list[dict]:
-    """对单页执行完整预取链路：爬取 → 字头详情 → OCR → svg 回补。
+    """对单页只补缺的那一步：页数据 → 字头详情 → 整页 OCR → svg 回补 → 字格检测预热。
 
-    add 后台预取（prefetch_next_page）与 prefetch-run 子命令共用本函数——
-    调试视图据此逐步核验链路是否正确。每步结果 {step, ok, detail}；
-    日志行为不变：失败写 logs/prefetch.log，③④ 完成各写一行汇总。
+    add 后台预取（prefetch_next_page）与 prefetch-run 子命令共用本函数。
+    全书 2026-11-27 已入库：页数据在库里的页不再起抓取脚本——那个脚本每次联网核查
+    robots.txt、结尾还跑一遍全库统计，无事可做也要 12 秒，期间占着库锁，紧接着的加页
+    会被它挡住（2026-11-27 实测：等 4 秒，或 database is locked）。每步结果
+    {step, ok, detail}；日志行为不变：失败写 logs/prefetch.log，完成各写一行汇总。
     """
     import logging
 
@@ -2361,18 +2366,27 @@ def _prefetch_pipeline(nxt: int) -> list[dict]:
             logging.info(f"@{nxt} {step} 失败: {detail}")
 
     try:
-        # ① 爬取（库里有则零网络；fetch 脚本自带 robots/限速/重试）
-        fetch = subprocess.run(
-            [sys.executable, str(CRAWL / "fetch_kangxi_page.py"), "--pages", str(nxt)],
-            capture_output=True, text=True, timeout=600,
-        )
-        if fetch.returncode != 0:
-            done("fetch", False, f"退出码 {fetch.returncode}: {fetch.stderr[-200:]}")
-            return steps
-        store = kangxi_store.KangxiStore()
-        missing = store.coded_chars_missing_entries(nxt)
-        done("fetch", True, "阅读页+原图已就绪（库内有则零网络）")
+        # 只读连接：这条链路不写库（抓取脚本各写各的），不和加页抢库的写锁
+        try:
+            store = kangxi_store.KangxiStore(readonly=True)
+            missing_page = bool(store.page_missing(nxt, ("reading", "scan")))
+        except sqlite3.OperationalError:  # 库还没建或是旧结构：交给抓取脚本
+            store, missing_page = None, True
+        if not missing_page:
+            done("fetch", True, "库中已有，未起抓取脚本")
+        else:
+            # ① 爬取（脚本自带 robots/限速/重试）
+            fetch = subprocess.run(
+                [sys.executable, str(CRAWL / "fetch_kangxi_page.py"), "--pages", str(nxt)],
+                capture_output=True, text=True, timeout=600,
+            )
+            if fetch.returncode != 0:
+                done("fetch", False, f"退出码 {fetch.returncode}: {fetch.stderr[-200:]}")
+                return steps
+            store = kangxi_store.KangxiStore(readonly=True)
+            done("fetch", True, "阅读页+原图已抓取入库")
         # ② 字头详情（增量；page_chars 为空时 skip）
+        missing = store.coded_chars_missing_entries(nxt)
         if missing:
             e = subprocess.run(
                 [sys.executable, str(CRAWL / "fetch_kangxi_entry.py"), "--pages", str(nxt)],
@@ -2406,6 +2420,25 @@ def _prefetch_pipeline(nxt: int) -> list[dict]:
         except (Exception, SystemExit) as e:  # noqa: BLE001 —— SystemExit：外置盘未挂载
             logging.info(f"@{nxt} svg 缓存异常: {e}")
             done("svg", False, f"异常 {type(e).__name__}: {e}")
+        # ⑤ 字格检测预热：校对页一打开就要这份结果（现算均值近 3 秒、最长 6 秒），而下一页此刻
+        #    正处在空闲期。与校对页的请求写同一份磁盘缓存（图像字节＋检测源码指纹），检测代码
+        #    一变缓存自动作废、照常现算。下一页还没进清单，所以直接把库里的原图交给它。
+        try:
+            with run_timing.stage("scan-grid.warm", page=nxt):
+                found = page_image(nxt, store)
+                if found is None:
+                    done("scan-grid", False, "原图不在，未预热")
+                else:
+                    import scan_grid
+
+                    grid = scan_grid.scan_grid({"page": nxt, "rings": True},
+                                               cache=paths.SCAN_GRID_CACHE_DIR, image=found.path)
+                    done("scan-grid", grid.get("ok") is True,
+                         f"大列 {len(grid.get('bands', []))}，圈注 {len(grid.get('rings', []))}，"
+                         f"空白格 {len(grid.get('blank_cells', []))}")
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            logging.info(f"@{nxt} 字格检测预热异常: {e}")
+            done("scan-grid", False, f"异常 {type(e).__name__}: {e}")
     except Exception as e:  # noqa: BLE001 —— 预取绝不影响 add
         logging.info(f"@{nxt} prefetch 异常: {e}")
         steps.append({"step": "pipeline", "ok": False, "detail": f"异常 {type(e).__name__}: {e}"})
@@ -2413,7 +2446,7 @@ def _prefetch_pipeline(nxt: int) -> list[dict]:
 
 
 def prefetch_next_page(page: int) -> None:
-    """后台预取 page+1：以独立进程运行 prefetch-run（爬取→字头→OCR→svg）。
+    """后台预取 page+1：以独立进程运行 prefetch-run（只补缺的：页数据→字头→OCR→svg→字格检测预热）。
 
     添加第 n 页后自动调用，用户校对完第 n 页再添加 n+1 时 OCR 已就绪。
     独立进程（start_new_session 脱离进程组）：add 子进程 print 结果后立即
@@ -2453,13 +2486,19 @@ def cmd_add(page: int) -> dict:
     if not 1 <= page <= 7738:
         raise RuntimeError(f"页码 {page} 超出站点范围 1-7738")
 
-    store = kangxi_store.KangxiStore()
+    # add 自己不写库（缺的数据由抓取子进程补，它们各写各的）：用只读连接，不去抢库的写锁。
+    # 库是回滚日志模式，别处一条慢查询持有的读锁就足以让可写构造等上数秒（2026-11-27 @1053 实发）
+    try:
+        store = kangxi_store.KangxiStore(readonly=True)
+        page_missing = bool(store.page_missing(page, ("reading", "scan")))
+    except sqlite3.OperationalError:  # 库还没建或是旧结构：交给抓取脚本建库／迁移
+        page_missing = True
     summaries = []
-    page_missing = store.page_missing(page, ("reading", "scan"))
     # 库中已有的步骤照样计时（约 0 秒）：预取命中与否在汇总里分得出来
     with run_timing.stage("add.page_fetch", page=page, skipped=not page_missing):
         if page_missing:
             summaries.append(run_fetch("fetch_kangxi_page.py", page, "页数据"))
+            store = kangxi_store.KangxiStore(readonly=True)
         else:
             summaries.append("页数据：库中已有，未联网")
     with run_timing.stage("add.heads", page=page) as step:

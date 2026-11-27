@@ -81,6 +81,10 @@ class TestDraftContinuation(unittest.TestCase):
             with self.environment() as (_, ann):
                 kpt.run_timing.start_run("add", 406)
                 kpt.cmd_add(406)
+                # add 自己不写库：全程只用只读连接，不去抢库的写锁
+                opened = kpt.kangxi_store.KangxiStore.call_args_list
+                self.assertTrue(opened)
+                self.assertTrue(all(c.kwargs == {"readonly": True} for c in opened), opened)
                 rec = kpt.run_timing.finish_run()
                 self.assertTrue((ann / "0406.gj").exists())
                 written = [json.loads(line) for line in (Path(td) / "timing.jsonl")
