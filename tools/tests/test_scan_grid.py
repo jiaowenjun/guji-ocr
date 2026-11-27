@@ -17,6 +17,31 @@ from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, prot
 
 
 class ScanGridTests(unittest.TestCase):
+    def test_p1011_recovers_rightmost_column_despite_a_fitting_text_candidate(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-1011.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        # A text column at x=996 can fit 16 compressed slots without escaping
+        # the left frame. It must not prevent recovery from the outer spine.
+        with patch('ocr_scan.slanted_body_candidates', return_value=[]):
+            unrecovered = detect_grid(dark)
+        self.assertAlmostEqual(unrecovered['block'][2], 996, delta=3)
+        detected = detect_grid(dark)
+        self.assertAlmostEqual(detected['block'][2], 1055, delta=3)
+        self.assertLess(detected['block'][2], detected['fishtail_x'] - 12)
+        self.assertAlmostEqual(detected['pitch'], 58.6, delta=1)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 1011, 'image': fixture.name}]}))
+            result = scan_grid({'page': 1011}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][0][2], 1048, delta=3)
+        self.assertAlmostEqual(result['bands'][0][0], 931, delta=4)
+        self.assertAlmostEqual(result['bands'][-1][0], 109, delta=3)
+        for left, _, right, _ in result['bands']:
+            self.assertTrue(110 < right - left < 130)
+
     def test_p1005_narrow_text_candidate_does_not_block_body_rule_recovery(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-1005.jpg'
         with Image.open(fixture) as image:

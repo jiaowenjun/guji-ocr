@@ -276,18 +276,23 @@ def detect_grid(dark):
     # left edges still need the fitter's relaxed bounds.
     fits = [(b, f) for b, f in fits
             if b[0] <= segmentation.SMOOTH_K or f['lines'][-1] >= -f['pitch'] * .5]
-    if fits:
-        recovery_seeds = [select_body_grid(fits)]
-    else:
-        # @443/@1005: the thin body rule slopes, leaving only spine frames, all
-        # excluded by the fishtail. Use those frames solely to search inward;
-        # they must never become accepted fits without a measured body rule.
-        recovery_seeds = [(b, segmentation._fit_for_block(dark, b, segmentation.PITCH_RANGE))
-                          for b in raw_candidates if b not in candidates]
-        recovery_seeds = [(b, f) for b, f in recovery_seeds if f]
+    body_seed = select_body_grid(fits) if fits else None
+    recovery_seeds = [body_seed] if body_seed is not None else []
+    # A fitting text column can still omit the rightmost slot (@1011), so
+    # also search inward from fishtail-excluded frames when a body fit exists.
+    # Those spine frames are only search seeds, never accepted body fits.
+    spine_seeds = [(b, segmentation._fit_for_block(dark, b, segmentation.PITCH_RANGE))
+                   for b in raw_candidates if b not in candidates]
+    recovery_seeds.extend((b, f) for b, f in spine_seeds if f)
     for box, fit in recovery_seeds:
         for candidate in slanted_body_candidates(dark, box, fit):
             if tail is not None and candidate[2] >= tail-12:
+                continue
+            # Supplement an existing body only when the recovered rule adds
+            # at least half a slot. A nearby estimate of an already measured
+            # rule must not perturb its established grid (@445).
+            if (body_seed is not None and box not in candidates
+                    and candidate[2] - body_seed[0][2] < body_seed[1]['pitch'] * .5):
                 continue
             recovered = segmentation._fit_for_block(dark, candidate, segmentation.PITCH_RANGE)
             if recovered and 0 <= recovered['lines'][-1] <= recovered['pitch'] * .5:
