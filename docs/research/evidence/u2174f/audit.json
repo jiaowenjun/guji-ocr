@@ -1,0 +1,2285 @@
+{
+  "captured_at": "2026-11-27T19:42:05+08:00",
+  "purpose": "U+2174F 补录前的身份、同形字搜索复核、字体覆盖与校准快照（查询动因：用户要求补录；@1283 嬪字头古文五形的第二形）",
+  "identity": {
+    "char": "𡝏",
+    "codepoint": "U+2174F",
+    "unicode_status": "standard-codepoint-confirmed",
+    "structure": "⿰女𡧍",
+    "block": "CJK Ext B（U+20000–U+2A6DF）",
+    "page": 1283,
+    "site_headword": "1000s/1283-08-K0000.svg",
+    "station_index": "K0000（无 entry_no，站方自家字体无此字形）；@1283 嬪 之后五个 K0000（07–11）自上而下为 嬪 的五个古文，本字形居第二",
+    "station_detail_guwen": "站方 嬪 词条 record_json 的 guwen 字段以「、」分隔列出五个古文，码位依次是 GUWEN 里的五个，第二个即目标码位（见 site_records.headword_pin）",
+    "ctext_kangxi": {
+      "url": "https://ctext.org/dictionary.pl?if=gb&char=嬪",
+      "text": "嬪：〔古文〕𡜷𡝏姘𡣑𡤁《唐韻》符眞切《集韻》《韻會》《正韻》毗賔切……",
+      "note": "ctext 直接以这五个码位写出五个古文（与站方一致）；条末无考證按语（2026-11-27 抓原始页面逐字核对）"
+    },
+    "unihan": {
+      "U+59D8": {
+        "kIRG_GSource": "G0-6630",
+        "kRSUnicode": "38.6",
+        "kTotalStrokes": "9",
+        "kHanYu": "21047.100 21059.060",
+        "kKangXi": "0259.160",
+        "kMorohashi": "06199 06199:E0100 06366:E0101",
+        "kDefinition": "illicit sexual relations",
+        "kJapanese": "ヒン ホウ ヘイ",
+        "kMandarin": "pīn"
+      },
+      "U+5B2A": {
+        "kIRG_GSource": "G1-6649",
+        "kRSUnicode": "38.14",
+        "kTotalStrokes": "17",
+        "kHanYu": "21087.190",
+        "kKangXi": "0272.370",
+        "kMorohashi": "06819 06819:E0101",
+        "kSemanticVariant": "U+2174F U+21D13<kKangXi:T",
+        "kDefinition": "court lady; palace maid",
+        "kJapanese": "ヒン ビン ひめ",
+        "kMandarin": "pín"
+      },
+      "U+21737": {
+        "kIRG_GSource": "GKX-0263.24",
+        "kRSUnicode": "38.7",
+        "kTotalStrokes": "10",
+        "kHanYu": "21054.030",
+        "kKangXi": "0263.240",
+        "kJapanese": "ヒン ビン ひめ つま したがう"
+      },
+      "U+2174F": {
+        "kIRG_GSource": "GHZ-21054.04",
+        "kRSUnicode": "38.7",
+        "kTotalStrokes": "10",
+        "kHanYu": "21054.040",
+        "kKangXi": "0272.390",
+        "kMorohashi": "06344",
+        "kSemanticVariant": "U+5B2A<kKangXi:TZ",
+        "kJapanese": "ヒン"
+      },
+      "U+218D1": {
+        "kIRG_GSource": "GKX-0273.16",
+        "kRSUnicode": "38.14",
+        "kTotalStrokes": "17",
+        "kHanYu": "21088.010",
+        "kKangXi": "0273.160",
+        "kMorohashi": "06840",
+        "kJapanese": "ヒン"
+      },
+      "U+21901": {
+        "kIRG_GSource": "GKX-0273.42",
+        "kRSUnicode": "38.16",
+        "kTotalStrokes": "19",
+        "kHanYu": "21089.200",
+        "kKangXi": "0273.420",
+        "kMorohashi": "06880",
+        "kJapanese": "ヒン"
+      },
+      "U+219CD": {
+        "kIRG_GSource": "GKX-0283.01",
+        "kRSUnicode": "40.4",
+        "kTotalStrokes": "7",
+        "kHanYu": "20916.010",
+        "kKangXi": "0283.010",
+        "kMorohashi": "07088",
+        "kJapanese": "ベン メン",
+        "kMandarin": "miàn"
+      },
+      "IDS": {
+        "U+59D8": {
+          "char": "姘",
+          "IDS": "⿰女并"
+        },
+        "U+5B2A": {
+          "char": "嬪",
+          "IDS": "⿰女賓"
+        },
+        "U+21737": {
+          "char": "𡜷",
+          "IDS": "⿰女𡧎"
+        },
+        "U+2174F": {
+          "char": "𡝏",
+          "IDS": "⿰女𡧍"
+        },
+        "U+218D1": {
+          "char": "𡣑",
+          "IDS": "⿰女𧶉"
+        },
+        "U+21901": {
+          "char": "𡤁",
+          "IDS": "⿰女⿳完目灬"
+        },
+        "U+219CD": {
+          "char": "𡧍",
+          "IDS": "⿱宀丏"
+        }
+      },
+      "IDS_files": [
+        {
+          "file": "IDS-UCS-Basic.txt",
+          "rows": 20992
+        },
+        {
+          "file": "IDS-UCS-Ext-B-1.txt",
+          "rows": 8192
+        },
+        {
+          "file": "IDS-UCS-Ext-B-2.txt",
+          "rows": 8192
+        },
+        {
+          "file": "IDS-UCS-Ext-B.txt",
+          "rows": 0
+        },
+        {
+          "file": "IDS-UCS-Ext-Bcd.txt",
+          "rows": 0
+        }
+      ],
+      "IDS_boundary": "本地 CHISE IDS 快照只有 Basic 与 Ext-B 的 U+20000–U+23FFF 两段，查到的行见 IDS。U+2174F 的 IDS 是 ⿰女𡧍；右半 U+219CD 的 IDS 是 ⿱宀丏、Unihan 记 7 画，是 并 的异体写法。同一行第三形 姘 U+59D8 的 IDS 是 ⿰女并，与目标只差右半的写法。木刻上右半顶部两点一横，下部两竖以一横相连而右竖末端向右弯出，与小字 plane2 的同码位字形同构。"
+    },
+    "guwen_siblings_in_guji_large": {
+      "U+21737": true,
+      "U+59D8": true,
+      "U+218D1": true,
+      "U+21901": true
+    },
+    "ext_b_coverage_before": {
+      "guji-large": {
+        "ext_b_codepoints": 24458,
+        "around_target": {
+          "U+21747": false,
+          "U+21748": true,
+          "U+21749": true,
+          "U+2174A": true,
+          "U+2174B": true,
+          "U+2174C": false,
+          "U+2174D": true,
+          "U+2174E": true,
+          "U+2174F": false,
+          "U+21750": false,
+          "U+21751": false,
+          "U+21752": true,
+          "U+21753": true,
+          "U+21754": false,
+          "U+21755": false,
+          "U+21756": false,
+          "U+21757": false
+        }
+      },
+      "guji-plane0": {
+        "ext_b_codepoints": 0
+      },
+      "guji-plane2": {
+        "ext_b_codepoints": 42713
+      },
+      "guji-planef": {
+        "ext_b_codepoints": 0
+      }
+    },
+    "hidden_glyph_check": {
+      "cmap_subtables": [
+        {
+          "subtable": [
+            0,
+            3,
+            4
+          ],
+          "entries": 24859,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            0,
+            4,
+            12
+          ],
+          "entries": 49414,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            1,
+            0,
+            6
+          ],
+          "entries": 11,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            3,
+            1,
+            4
+          ],
+          "entries": 24859,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            3,
+            10,
+            12
+          ],
+          "entries": 49414,
+          "has_target": false
+        }
+      ],
+      "unmapped_glyphs": [
+        ".notdef",
+        ".null",
+        "nonmarkingreturn"
+      ],
+      "has_format_14": false,
+      "has_GSUB": true
+    },
+    "conclusion": "Unihan kSemanticVariant U+5B2A<kKangXi:TZ、kKangXi 0272.390、kIRG_GSource GHZ-21054.04，紧随 嬪 的 0272.370；kRSUnicode 38.7、kTotalStrokes 10。站方详情元数据、ctext（直接写出同一码位，条末无考證按语）、Unihan 与原页刻形四者一致：嬪字头下「古文」之后自上而下第二个字形，结构 ⿰女𡧍（左 女，右为 并 的异体写法）。guji-large 收 Ext-B 24,458 个码位；在目标前后各 8 个码位里，在库的有 U+21748、U+21749、U+2174A、U+2174B、U+2174D、U+2174E、U+21752、U+21753，缺的有 U+21747、U+2174C、U+2174F、U+21750、U+21751、U+21754、U+21755、U+21756、U+21757——连码邻字 U+2174E 在库而此字缺，属 v14 个案缺口。同一行另四个古文均已在库（见 guwen_siblings_in_guji_large），唯缺此字。"
+  },
+  "shape_sweep": {
+    "spec": "docs/font-replenishment-spec.md v2 §3.1",
+    "checkpoint_A": {
+      "when": "动手分析之前",
+      "query": "站方 SVG 栅格（440 px，白底）",
+      "evidence": "shape-sweep-A.json",
+      "sheets": [
+        "docs/research/figures/u2174f/sweep-A-guji-planef-site-svg-1283-08-1.png",
+        "docs/research/figures/u2174f/sweep-A-guji-planef-site-svg-1283-08-2.png"
+      ],
+      "generated_at": "2026-11-27T16:09:04+08:00",
+      "seconds": 124.2,
+      "fonts": [
+        {
+          "font": "guji-planef.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "query": "site-svg-1283-08",
+          "reviewed": 5,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+F2CF3",
+              "distance": 1.6876,
+              "parts": "实心黑圆（符号），无笔画结构"
+            },
+            {
+              "rank": 2,
+              "cp": "U+FC58B",
+              "distance": 1.8062,
+              "parts": "篆体：左弧笔带钩，右帚形（横、竖、弧底）"
+            },
+            {
+              "rank": 3,
+              "cp": "U+F1484",
+              "distance": 1.8493,
+              "parts": "篆体：左侧密笔曲形，右夂形交叉"
+            },
+            {
+              "rank": 4,
+              "cp": "U+FC6DD",
+              "distance": 1.8548,
+              "parts": "篆体：左弧笔，右爻形交叉下接方框"
+            },
+            {
+              "rank": 5,
+              "cp": "U+F5966",
+              "distance": 1.8787,
+              "parts": "实心黑圆内白色问号（符号）"
+            }
+          ]
+        }
+      ]
+    },
+    "checkpoint_B": {
+      "when": "第一版粗字形之后、任何校准之前",
+      "query": "rough-query.png（/tmp 字体副本上以字头 嬪 为临时锚字转出的字形，220 px／440 画布；比例与最终校准无关）",
+      "dry_run": "dry-run.json",
+      "evidence": "shape-sweep-B.json",
+      "sheets": [
+        "docs/research/figures/u2174f/sweep-B-guji-plane0-rough-query-1.png",
+        "docs/research/figures/u2174f/sweep-B-guji-plane0-rough-query-2.png",
+        "docs/research/figures/u2174f/sweep-B-guji-plane0-rough-query-3.png",
+        "docs/research/figures/u2174f/sweep-B-guji-plane0-rough-query-4.png",
+        "docs/research/figures/u2174f/sweep-B-guji-plane0-rough-query-5.png",
+        "docs/research/figures/u2174f/sweep-B-guji-plane2-rough-query-1.png",
+        "docs/research/figures/u2174f/sweep-B-guji-plane2-rough-query-2.png",
+        "docs/research/figures/u2174f/sweep-B-guji-plane2-rough-query-3.png",
+        "docs/research/figures/u2174f/sweep-B-guji-plane2-rough-query-4.png",
+        "docs/research/figures/u2174f/sweep-B-guji-plane2-rough-query-5.png",
+        "docs/research/figures/u2174f/sweep-B-guji-planef-rough-query-1.png",
+        "docs/research/figures/u2174f/sweep-B-guji-planef-rough-query-2.png",
+        "docs/research/figures/u2174f/sweep-B-guji-planef-rough-query-3.png",
+        "docs/research/figures/u2174f/sweep-B-guji-planef-rough-query-4.png",
+        "docs/research/figures/u2174f/sweep-B-guji-planef-rough-query-5.png",
+        "docs/research/figures/u2174f/sweep-B-guji-large-rough-query-1.png",
+        "docs/research/figures/u2174f/sweep-B-guji-large-rough-query-2.png",
+        "docs/research/figures/u2174f/sweep-B-guji-large-rough-query-3.png",
+        "docs/research/figures/u2174f/sweep-B-guji-large-rough-query-4.png",
+        "docs/research/figures/u2174f/sweep-B-guji-large-rough-query-5.png"
+      ],
+      "generated_at": "2026-11-27T19:23:37+08:00",
+      "seconds": 499.2,
+      "fonts": [
+        {
+          "font": "guji-plane0.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "sha256": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+          "swept": 29018,
+          "query": "rough-query",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+FE52",
+              "distance": 1.7631,
+              "parts": "实心圆点（小句号）"
+            },
+            {
+              "rank": 2,
+              "cp": "U+FF0E",
+              "distance": 1.7631,
+              "parts": "实心圆点（全角句号）"
+            },
+            {
+              "rank": 3,
+              "cp": "U+59BD",
+              "distance": 1.8229,
+              "parts": "⿰女申（妽）"
+            },
+            {
+              "rank": 4,
+              "cp": "U+5A09",
+              "distance": 1.8904,
+              "parts": "⿰女甹（娉）——右半是由形方框加弯脚，没有 丷：近亲，不是同形"
+            },
+            {
+              "rank": 5,
+              "cp": "U+9914",
+              "distance": 1.9558,
+              "parts": "⿰飠甫（餔）"
+            },
+            {
+              "rank": 6,
+              "cp": "U+4B5D",
+              "distance": 1.9741,
+              "parts": "飠旁下 會 形密笔（目测）"
+            },
+            {
+              "rank": 7,
+              "cp": "U+993A",
+              "distance": 1.9848,
+              "parts": "⿰飠尃（餺）"
+            },
+            {
+              "rank": 8,
+              "cp": "U+78DA",
+              "distance": 2.024,
+              "parts": "⿰石專（磚）"
+            },
+            {
+              "rank": 9,
+              "cp": "U+4921",
+              "distance": 2.0273,
+              "parts": "金旁加 甫 形方框（目测）"
+            },
+            {
+              "rank": 10,
+              "cp": "U+34A2",
+              "distance": 2.0307,
+              "parts": "亻旁加 侖 形密笔（目测）"
+            },
+            {
+              "rank": 11,
+              "cp": "U+7837",
+              "distance": 2.0441,
+              "parts": "⿰石申（砷）"
+            },
+            {
+              "rank": 12,
+              "cp": "U+4B53",
+              "distance": 2.0444,
+              "parts": "飠旁下 山 与 呈 形（目测）"
+            },
+            {
+              "rank": 13,
+              "cp": "U+92AC",
+              "distance": 2.0507,
+              "parts": "⿰金考（銬）"
+            },
+            {
+              "rank": 14,
+              "cp": "U+5995",
+              "distance": 2.0626,
+              "parts": "⿰女中（妕）"
+            },
+            {
+              "rank": 15,
+              "cp": "U+4F5B",
+              "distance": 2.096,
+              "parts": "⿰亻弗（佛）"
+            },
+            {
+              "rank": 16,
+              "cp": "U+721A",
+              "distance": 2.1024,
+              "parts": "⿰火龠（爚）"
+            },
+            {
+              "rank": 17,
+              "cp": "U+78D7",
+              "distance": 2.1093,
+              "parts": "⿰石尃（磗）"
+            },
+            {
+              "rank": 18,
+              "cp": "U+9917",
+              "distance": 2.114,
+              "parts": "⿰飠束（餗）"
+            },
+            {
+              "rank": 19,
+              "cp": "U+5AA5",
+              "distance": 2.1214,
+              "parts": "⿰女扁（媥）"
+            },
+            {
+              "rank": 20,
+              "cp": "U+70D0",
+              "distance": 2.1252,
+              "parts": "⿰火舟（烐）"
+            }
+          ]
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+          "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+          "swept": 61120,
+          "query": "rough-query",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+28A06",
+              "distance": 1.8857,
+              "parts": "金旁加 夸 形（大下加亏）"
+            },
+            {
+              "rank": 2,
+              "cp": "U+2A361",
+              "distance": 1.9659,
+              "parts": "來形左旁加 專"
+            },
+            {
+              "rank": 3,
+              "cp": "U+28242",
+              "distance": 1.9662,
+              "parts": "角形左旁加 甹形方框"
+            },
+            {
+              "rank": 4,
+              "cp": "U+2732B",
+              "distance": 1.9882,
+              "parts": "虫旁加 申"
+            },
+            {
+              "rank": 5,
+              "cp": "U+26088",
+              "distance": 1.9882,
+              "parts": "糸旁加 由 与 冏"
+            },
+            {
+              "rank": 6,
+              "cp": "U+26014",
+              "distance": 1.9896,
+              "parts": "糸旁加 甹形方框带弯脚"
+            },
+            {
+              "rank": 7,
+              "cp": "U+2A390",
+              "distance": 1.9968,
+              "parts": "來形左旁上 无 下 巾"
+            },
+            {
+              "rank": 8,
+              "cp": "U+2728B",
+              "distance": 1.9969,
+              "parts": "虫旁加 申"
+            },
+            {
+              "rank": 9,
+              "cp": "U+2970D",
+              "distance": 2.0043,
+              "parts": "飠旁加 東"
+            },
+            {
+              "rank": 10,
+              "cp": "U+254F0",
+              "distance": 2.014,
+              "parts": "石旁加 宀 与 弓形"
+            },
+            {
+              "rank": 11,
+              "cp": "U+29F76",
+              "distance": 2.0142,
+              "parts": "魚旁加 蒦形密笔"
+            },
+            {
+              "rank": 12,
+              "cp": "U+2A98A",
+              "distance": 2.0154,
+              "parts": "女旁加 山形与 丂——没有 丷：近亲，不是同形"
+            },
+            {
+              "rank": 13,
+              "cp": "U+20054",
+              "distance": 2.0237,
+              "parts": "⿰並甹（𠁔）——左半是 並 不是 女"
+            },
+            {
+              "rank": 14,
+              "cp": "U+2CE8F",
+              "distance": 2.0289,
+              "parts": "齒形密笔加 專"
+            },
+            {
+              "rank": 15,
+              "cp": "U+27298",
+              "distance": 2.0449,
+              "parts": "虫旁加 夸"
+            },
+            {
+              "rank": 16,
+              "cp": "U+2978B",
+              "distance": 2.0514,
+              "parts": "飠旁下 庸 形密笔"
+            },
+            {
+              "rank": 17,
+              "cp": "U+27316",
+              "distance": 2.0626,
+              "parts": "虫旁加 舎形（人下加田）"
+            },
+            {
+              "rank": 18,
+              "cp": "U+26C13",
+              "distance": 2.0628,
+              "parts": "艹头下 每"
+            },
+            {
+              "rank": 19,
+              "cp": "U+25532",
+              "distance": 2.0629,
+              "parts": "石旁加 㟴形密笔"
+            },
+            {
+              "rank": 20,
+              "cp": "U+2501B",
+              "distance": 2.0696,
+              "parts": "虫旁加 曹"
+            }
+          ]
+        },
+        {
+          "font": "guji-planef.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "query": "rough-query",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+F2CF3",
+              "distance": 1.6974,
+              "parts": "实心黑圆（符号），无笔画结构"
+            },
+            {
+              "rank": 2,
+              "cp": "U+FC58B",
+              "distance": 1.8134,
+              "parts": "篆体：左弧笔带钩，右帚形"
+            },
+            {
+              "rank": 3,
+              "cp": "U+F1484",
+              "distance": 1.8379,
+              "parts": "篆体：左侧密笔曲形，右夂形交叉"
+            },
+            {
+              "rank": 4,
+              "cp": "U+FC6DD",
+              "distance": 1.8714,
+              "parts": "篆体：左弧笔，右爻形交叉下接方框"
+            },
+            {
+              "rank": 5,
+              "cp": "U+F5966",
+              "distance": 1.8855,
+              "parts": "实心黑圆内白色问号（符号）"
+            },
+            {
+              "rank": 6,
+              "cp": "U+F5F9C",
+              "distance": 1.8864,
+              "parts": "篆体：左女形弧笔，右由形方框带横与弯脚（似 甹 的篆法）——没有 丷、右半是封闭方框：近亲，不是同形"
+            },
+            {
+              "rank": 7,
+              "cp": "U+F1844",
+              "distance": 1.918,
+              "parts": "篆体：左提手形，右甫形方框"
+            },
+            {
+              "rank": 8,
+              "cp": "U+F4C5A",
+              "distance": 1.9393,
+              "parts": "篆体：言旁加 甾形与月形框"
+            },
+            {
+              "rank": 9,
+              "cp": "U+F28B7",
+              "distance": 1.9574,
+              "parts": "篆体：糸旁加 及"
+            },
+            {
+              "rank": 10,
+              "cp": "U+F121F",
+              "distance": 1.9718,
+              "parts": "篆体：馬形"
+            },
+            {
+              "rank": 11,
+              "cp": "U+F3939",
+              "distance": 1.9808,
+              "parts": "篆体：水旁加 釆 与 田"
+            },
+            {
+              "rank": 12,
+              "cp": "U+F571D",
+              "distance": 1.9844,
+              "parts": "篆体：言旁加 由形方框带弯脚"
+            },
+            {
+              "rank": 13,
+              "cp": "U+F0D23",
+              "distance": 2.0012,
+              "parts": "篆体：提手旁加 甫（下有长弧脚）"
+            },
+            {
+              "rank": 14,
+              "cp": "U+F0F29",
+              "distance": 2.01,
+              "parts": "篆体：两竖加多横（非形）"
+            },
+            {
+              "rank": 15,
+              "cp": "U+F1832",
+              "distance": 2.0231,
+              "parts": "篆体：S 形曲笔加一竖一横"
+            },
+            {
+              "rank": 16,
+              "cp": "U+F1A87",
+              "distance": 2.0338,
+              "parts": "篆体：食旁加 爫 与 月"
+            },
+            {
+              "rank": 17,
+              "cp": "U+F7D2B",
+              "distance": 2.0386,
+              "parts": "篆体：食旁加 甶 与 目"
+            },
+            {
+              "rank": 18,
+              "cp": "U+F103B",
+              "distance": 2.0425,
+              "parts": "篆体：象形曲笔"
+            },
+            {
+              "rank": 19,
+              "cp": "U+F1F3F",
+              "distance": 2.0473,
+              "parts": "篆体：食旁加 專"
+            },
+            {
+              "rank": 20,
+              "cp": "U+F234E",
+              "distance": 2.0487,
+              "parts": "同心圆靶形符号（半黑）"
+            }
+          ]
+        },
+        {
+          "font": "guji-large.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+          "sha256": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9",
+          "swept": 49407,
+          "query": "rough-query",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+371A",
+              "distance": 0.9985,
+              "parts": "女旁加右半：上横、下为带内笔的方框（目测）——没有 丷、右半封闭：近亲，不是同形"
+            },
+            {
+              "rank": 2,
+              "cp": "U+5B00",
+              "distance": 1.0444,
+              "parts": "⿰女爲（嬀）"
+            },
+            {
+              "rank": 3,
+              "cp": "U+59AB",
+              "distance": 1.0449,
+              "parts": "⿰女为（妫）"
+            },
+            {
+              "rank": 4,
+              "cp": "U+5AAF",
+              "distance": 1.0449,
+              "parts": "⿰女為（媯）"
+            },
+            {
+              "rank": 5,
+              "cp": "U+5A97",
+              "distance": 1.1225,
+              "parts": "⿰女宣（媗）"
+            },
+            {
+              "rank": 6,
+              "cp": "U+2181B",
+              "distance": 1.1482,
+              "parts": "⿰女患（𡠛）"
+            },
+            {
+              "rank": 7,
+              "cp": "U+5A67",
+              "distance": 1.2219,
+              "parts": "⿰女青（婧）"
+            },
+            {
+              "rank": 8,
+              "cp": "U+86BC",
+              "distance": 1.224,
+              "parts": "⿰虫句（蚼）"
+            },
+            {
+              "rank": 9,
+              "cp": "U+5AE1",
+              "distance": 1.2382,
+              "parts": "⿰女啇（嫡）"
+            },
+            {
+              "rank": 10,
+              "cp": "U+59C9",
+              "distance": 1.2396,
+              "parts": "⿰女市（姉）"
+            },
+            {
+              "rank": 11,
+              "cp": "U+5A82",
+              "distance": 1.2826,
+              "parts": "⿰女帝（媂）"
+            },
+            {
+              "rank": 12,
+              "cp": "U+21273",
+              "distance": 1.2831,
+              "parts": "⿰土𭅄（𡉳）"
+            },
+            {
+              "rank": 13,
+              "cp": "U+5AB8",
+              "distance": 1.2833,
+              "parts": "⿰女蚩（媸）"
+            },
+            {
+              "rank": 14,
+              "cp": "U+21332",
+              "distance": 1.3233,
+              "parts": "⿰圭句（𡌲）"
+            },
+            {
+              "rank": 15,
+              "cp": "U+36CD",
+              "distance": 1.3252,
+              "parts": "女旁加右半：宀形下 从、右长弧脚（目测）"
+            },
+            {
+              "rank": 16,
+              "cp": "U+5A69",
+              "distance": 1.3283,
+              "parts": "⿰女岸（婩）——右半多一厂、上为山形、没有 丷：近亲，不是同形"
+            },
+            {
+              "rank": 17,
+              "cp": "U+5A5D",
+              "distance": 1.3336,
+              "parts": "⿰女定（婝）"
+            },
+            {
+              "rank": 18,
+              "cp": "U+36D3",
+              "distance": 1.3355,
+              "parts": "女旁加 稀 形右半（目测）"
+            },
+            {
+              "rank": 19,
+              "cp": "U+36FD",
+              "distance": 1.339,
+              "parts": "女旁加 来／夾 形右半（目测）"
+            },
+            {
+              "rank": 20,
+              "cp": "U+5A0F",
+              "distance": 1.3414,
+              "parts": "⿰女尨（娏）"
+            }
+          ]
+        }
+      ]
+    },
+    "checkpoint_B_planef_deep": {
+      "evidence": "shape-sweep-B-planef40.json",
+      "why": "planef 的头名不领先（B 的第 1 名与第 2 名相距不到 0.1），按 E718 一轮的做法加深到前 40 名",
+      "sheets": [
+        "docs/research/figures/u2174f/sweep-B-planef40-guji-planef-rough-query-1.png",
+        "docs/research/figures/u2174f/sweep-B-planef40-guji-planef-rough-query-2.png",
+        "docs/research/figures/u2174f/sweep-B-planef40-guji-planef-rough-query-3.png",
+        "docs/research/figures/u2174f/sweep-B-planef40-guji-planef-rough-query-4.png",
+        "docs/research/figures/u2174f/sweep-B-planef40-guji-planef-rough-query-5.png",
+        "docs/research/figures/u2174f/sweep-B-planef40-guji-planef-rough-query-6.png",
+        "docs/research/figures/u2174f/sweep-B-planef40-guji-planef-rough-query-7.png",
+        "docs/research/figures/u2174f/sweep-B-planef40-guji-planef-rough-query-8.png",
+        "docs/research/figures/u2174f/sweep-B-planef40-guji-planef-rough-query-9.png",
+        "docs/research/figures/u2174f/sweep-B-planef40-guji-planef-rough-query-10.png"
+      ],
+      "generated_at": "2026-11-27T19:27:44+08:00",
+      "seconds": 245.1,
+      "fonts": [
+        {
+          "font": "guji-planef.ttf",
+          "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "query": "rough-query",
+          "reviewed": 40,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+F2CF3",
+              "distance": 1.6974,
+              "parts": "实心黑圆（符号），无笔画结构"
+            },
+            {
+              "rank": 2,
+              "cp": "U+FC58B",
+              "distance": 1.8134,
+              "parts": "篆体：左弧笔带钩，右帚形"
+            },
+            {
+              "rank": 3,
+              "cp": "U+F1484",
+              "distance": 1.8379,
+              "parts": "篆体：左侧密笔曲形，右夂形交叉"
+            },
+            {
+              "rank": 4,
+              "cp": "U+FC6DD",
+              "distance": 1.8714,
+              "parts": "篆体：左弧笔，右爻形交叉下接方框"
+            },
+            {
+              "rank": 5,
+              "cp": "U+F5966",
+              "distance": 1.8855,
+              "parts": "实心黑圆内白色问号（符号）"
+            },
+            {
+              "rank": 6,
+              "cp": "U+F5F9C",
+              "distance": 1.8864,
+              "parts": "篆体：左女形弧笔，右由形方框带横与弯脚（似 甹 的篆法）——没有 丷、右半是封闭方框：近亲，不是同形"
+            },
+            {
+              "rank": 7,
+              "cp": "U+F1844",
+              "distance": 1.918,
+              "parts": "篆体：左提手形，右甫形方框"
+            },
+            {
+              "rank": 8,
+              "cp": "U+F4C5A",
+              "distance": 1.9393,
+              "parts": "篆体：言旁加 甾形与月形框"
+            },
+            {
+              "rank": 9,
+              "cp": "U+F28B7",
+              "distance": 1.9574,
+              "parts": "篆体：糸旁加 及"
+            },
+            {
+              "rank": 10,
+              "cp": "U+F121F",
+              "distance": 1.9718,
+              "parts": "篆体：馬形"
+            },
+            {
+              "rank": 11,
+              "cp": "U+F3939",
+              "distance": 1.9808,
+              "parts": "篆体：水旁加 釆 与 田"
+            },
+            {
+              "rank": 12,
+              "cp": "U+F571D",
+              "distance": 1.9844,
+              "parts": "篆体：言旁加 由形方框带弯脚"
+            },
+            {
+              "rank": 13,
+              "cp": "U+F0D23",
+              "distance": 2.0012,
+              "parts": "篆体：提手旁加 甫（下有长弧脚）"
+            },
+            {
+              "rank": 14,
+              "cp": "U+F0F29",
+              "distance": 2.01,
+              "parts": "篆体：两竖加多横（非形）"
+            },
+            {
+              "rank": 15,
+              "cp": "U+F1832",
+              "distance": 2.0231,
+              "parts": "篆体：S 形曲笔加一竖一横"
+            },
+            {
+              "rank": 16,
+              "cp": "U+F1A87",
+              "distance": 2.0338,
+              "parts": "篆体：食旁加 爫 与 月"
+            },
+            {
+              "rank": 17,
+              "cp": "U+F7D2B",
+              "distance": 2.0386,
+              "parts": "篆体：食旁加 甶 与 目"
+            },
+            {
+              "rank": 18,
+              "cp": "U+F103B",
+              "distance": 2.0425,
+              "parts": "篆体：象形曲笔"
+            },
+            {
+              "rank": 19,
+              "cp": "U+F1F3F",
+              "distance": 2.0473,
+              "parts": "篆体：食旁加 專"
+            },
+            {
+              "rank": 20,
+              "cp": "U+F234E",
+              "distance": 2.0487,
+              "parts": "同心圆靶形符号（半黑）"
+            },
+            {
+              "rank": 21,
+              "cp": "U+F2990",
+              "distance": 2.0543,
+              "parts": "篆体：提手旁加 甾 与 雍 形密笔"
+            },
+            {
+              "rank": 22,
+              "cp": "U+F8315",
+              "distance": 2.0629,
+              "parts": "篆体：左天形（大上加横），右由形方框带弯脚"
+            },
+            {
+              "rank": 23,
+              "cp": "U+F3923",
+              "distance": 2.07,
+              "parts": "篆体：水旁加 匈 形框与内钩"
+            },
+            {
+              "rank": 24,
+              "cp": "U+F0E4A",
+              "distance": 2.0701,
+              "parts": "篆体：金旁加 从 形密笔"
+            },
+            {
+              "rank": 25,
+              "cp": "U+F1FC4",
+              "distance": 2.0707,
+              "parts": "篆体：食旁加 虍 与 业"
+            },
+            {
+              "rank": 26,
+              "cp": "U+F1228",
+              "distance": 2.0769,
+              "parts": "篆体：四竖穿过梭形（冊形）"
+            },
+            {
+              "rank": 27,
+              "cp": "U+F65A1",
+              "distance": 2.0813,
+              "parts": "篆体：左女形弧笔，右由形方框带横与弯脚——没有 丷、右半是封闭方框：近亲，不是同形"
+            },
+            {
+              "rank": 28,
+              "cp": "U+F1488",
+              "distance": 2.0896,
+              "parts": "篆体：豕形与 甑 形"
+            },
+            {
+              "rank": 29,
+              "cp": "U+F0EA6",
+              "distance": 2.0922,
+              "parts": "篆体：糸旁加 内"
+            },
+            {
+              "rank": 30,
+              "cp": "U+F1BA8",
+              "distance": 2.0969,
+              "parts": "篆体：食旁加 甫（上有一点）"
+            },
+            {
+              "rank": 31,
+              "cp": "U+F070A",
+              "distance": 2.1,
+              "parts": "篆体：食旁加 余"
+            },
+            {
+              "rank": 32,
+              "cp": "U+FC7A4",
+              "distance": 2.1007,
+              "parts": "篆体：金旁加 甾"
+            },
+            {
+              "rank": 33,
+              "cp": "U+F1220",
+              "distance": 2.104,
+              "parts": "篆体：罒上加叉，下为 爾 形网格"
+            },
+            {
+              "rank": 34,
+              "cp": "U+F6A48",
+              "distance": 2.107,
+              "parts": "篆体：左攵形，右 束 形加长脚"
+            },
+            {
+              "rank": 35,
+              "cp": "U+F016D",
+              "distance": 2.1079,
+              "parts": "篆体：金旁加 專"
+            },
+            {
+              "rank": 36,
+              "cp": "U+F75FA",
+              "distance": 2.1088,
+              "parts": "篆体：人形加 囪 形（框内有乂）"
+            },
+            {
+              "rank": 37,
+              "cp": "U+F0899",
+              "distance": 2.1115,
+              "parts": "篆体：方旁加 人、亼 与 口"
+            },
+            {
+              "rank": 38,
+              "cp": "U+FC712",
+              "distance": 2.1122,
+              "parts": "篆体：帚形象形（圆头与箭头）"
+            },
+            {
+              "rank": 39,
+              "cp": "U+F2928",
+              "distance": 2.1236,
+              "parts": "篆体：廷形（壬与廴）"
+            },
+            {
+              "rank": 40,
+              "cp": "U+F1E03",
+              "distance": 2.1453,
+              "parts": "篆体：食旁加 雋 形"
+            }
+          ]
+        }
+      ]
+    },
+    "conclusion": "未发现同形字。A 扫了 planef 42,520 个码位、复核前 5 名。B 扫了 plane0 29,018、plane2 61,120、planef 42,520、guji-large 49,407 个码位，各复核前 20 名；planef 的头名不领先（第 1 名与第 2 名相差 0.12），加深到前 40 名。逐个放大对照部件，无一是 ⿰女𡧍。plane2 的前 20 名里没有 U+2174F。大字字体里的近亲（不是同形）：女旁加右半：上横、下为带内笔的方框（目测） U+371A（1.00）、⿰女岸（婩） U+5A69（1.33）。木刻查询与宋体设计距离远，排名不是穷尽证明。本次写入的是大字字体的康熙刻形，属标准码位，不涉及另开字位。"
+  },
+  "site_records": {
+    "page_chars": [
+      {
+        "page": 1283,
+        "ord": 0,
+        "page_seq": 1,
+        "entry_no": "05260",
+        "k_code": null,
+        "codepoint": 23334,
+        "char": "嬦",
+        "svg": "1000s/1283-01-05260-5B26.svg"
+      },
+      {
+        "page": 1283,
+        "ord": 1,
+        "page_seq": 2,
+        "entry_no": "05261",
+        "k_code": null,
+        "codepoint": 23335,
+        "char": "嬧",
+        "svg": "1000s/1283-02-05261-5B27.svg"
+      },
+      {
+        "page": 1283,
+        "ord": 2,
+        "page_seq": 3,
+        "entry_no": "05262",
+        "k_code": null,
+        "codepoint": 23336,
+        "char": "嬨",
+        "svg": "1000s/1283-03-05262-5B28.svg"
+      },
+      {
+        "page": 1283,
+        "ord": 3,
+        "page_seq": 4,
+        "entry_no": "05263",
+        "k_code": null,
+        "codepoint": 23337,
+        "char": "嬩",
+        "svg": "1000s/1283-04-05263-5B29.svg"
+      },
+      {
+        "page": 1283,
+        "ord": 4,
+        "page_seq": 5,
+        "entry_no": "05264",
+        "k_code": null,
+        "codepoint": 137416,
+        "char": "𡣈",
+        "svg": "1000s/1283-05-05264-218C8.svg"
+      },
+      {
+        "page": 1283,
+        "ord": 5,
+        "page_seq": 6,
+        "entry_no": "05265",
+        "k_code": null,
+        "codepoint": 23338,
+        "char": "嬪",
+        "svg": "1000s/1283-06-05265-5B2A.svg"
+      },
+      {
+        "page": 1283,
+        "ord": 6,
+        "page_seq": 7,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "1000s/1283-07-K0000.svg"
+      },
+      {
+        "page": 1283,
+        "ord": 7,
+        "page_seq": 8,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "1000s/1283-08-K0000.svg"
+      },
+      {
+        "page": 1283,
+        "ord": 8,
+        "page_seq": 9,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "1000s/1283-09-K0000.svg"
+      },
+      {
+        "page": 1283,
+        "ord": 9,
+        "page_seq": 10,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "1000s/1283-10-K0000.svg"
+      },
+      {
+        "page": 1283,
+        "ord": 10,
+        "page_seq": 11,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "1000s/1283-11-K0000.svg"
+      }
+    ],
+    "entry_rows": {
+      "headword_pin": 1,
+      "guwen_21737": 1,
+      "guwen_59D8": 1,
+      "guwen_218D1": 1,
+      "guwen_21901": 1
+    },
+    "headword_pin": {
+      "sword": "嬪",
+      "unicode": "U+5B2A",
+      "guwen": "𡜷、𡝏、姘、𡣑、𡤁",
+      "radical": "女",
+      "total_strokes": 17,
+      "pinyin": [
+        "pín"
+      ],
+      "tongwen_edition": {
+        "page": 272,
+        "nth_char": 37
+      },
+      "wuying_edition": {
+        "page": 1283,
+        "nth_char": 6
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%E5%AC%AA&detail=y",
+      "text_paragraphs": [
+        "【唐韻】符眞切【集韻】【韻會】【正韻】毗賔切，𠀤音頻。",
+        "【爾雅·釋親】婦也。",
+        "【說文】服也。",
+        "【書·堯典】𡣕于虞。",
+        "【詩·大雅】來嫁于周，曰𡣕于京。　又【禮·曲禮】生曰妻，死曰𡣕。",
+        "【註】𡣕，婦人美稱。妻死，其夫以美號名之，故稱𡣕。　又妃𡣕，婦官也。",
+        "【禮·昏義】古者天子后立六宮，三夫人，九𡣕，二十七世婦，八十一御妻。",
+        "【周禮·天官】九𡣕，掌婦學之法，以敎九御，各率其屬，而以時御敘于王所。",
+        "【正字通】禮記九𡣕，無昭容等號。字彙九𡣕下以昭容、昭儀、昭媛、修容、修儀、修媛、克容、克儀、克媛接連上文，誤。　又仙女號鬱𡣕，九華眞人，見【列仙傳】。　又𡣕然，多貌。",
+        "【前漢·王莽傳】收復絕屬，存亡嬻廢，得比肩首，復爲人者，𡣕然成行。"
+      ],
+      "fetched_at": "2026-11-17T08:41:37"
+    },
+    "guwen_21737": {
+      "sword": "𡜷",
+      "unicode": "U+21737",
+      "guwen": null,
+      "radical": "女",
+      "total_strokes": 10,
+      "pinyin": [],
+      "tongwen_edition": {
+        "page": 263,
+        "nth_char": 24
+      },
+      "wuying_edition": {
+        "page": 1241,
+        "nth_char": 9
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%F0%A1%9C%B7&detail=y",
+      "text_paragraphs": [
+        "【玉篇】古文嬪字。註詳十四畫。",
+        "【集韻】作𡝏。"
+      ],
+      "fetched_at": "2026-11-17T07:01:02"
+    },
+    "guwen_59D8": {
+      "sword": "姘",
+      "unicode": "U+59D8",
+      "guwen": null,
+      "radical": "女",
+      "total_strokes": 9,
+      "pinyin": [
+        "pīn",
+        "pín"
+      ],
+      "tongwen_edition": {
+        "page": 259,
+        "nth_char": 16
+      },
+      "wuying_edition": {
+        "page": 1224,
+        "nth_char": 6
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%E5%A7%98&detail=y",
+      "text_paragraphs": [
+        "【集韻】𡣕古作姘。註詳十四畫。"
+      ],
+      "fetched_at": "2026-11-17T06:20:16"
+    },
+    "guwen_218D1": {
+      "sword": "𡣑",
+      "unicode": "U+218D1",
+      "guwen": null,
+      "radical": "女",
+      "total_strokes": 17,
+      "pinyin": [],
+      "tongwen_edition": {
+        "page": 273,
+        "nth_char": 16
+      },
+      "wuying_edition": {
+        "page": 1287,
+        "nth_char": 5
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%F0%A1%A3%91&detail=y",
+      "text_paragraphs": [
+        "【集韻】嬪古作𡣑。註詳本畫。"
+      ],
+      "fetched_at": "2026-11-17T08:51:33"
+    },
+    "guwen_21901": {
+      "sword": "𡤁",
+      "unicode": "U+21901",
+      "guwen": null,
+      "radical": "女",
+      "total_strokes": 19,
+      "pinyin": [],
+      "tongwen_edition": {
+        "page": 273,
+        "nth_char": 42
+      },
+      "wuying_edition": {
+        "page": 1288,
+        "nth_char": 18
+      },
+      "pua_other": [],
+      "source": "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword=%F0%A1%A4%81&detail=y",
+      "text_paragraphs": [
+        "【集韻】嬪古作𡤁。註詳十四畫。"
+      ],
+      "fetched_at": "2026-11-17T08:57:20"
+    },
+    "entry_for_target": 0
+  },
+  "source": {
+    "target_svg": "tools/dataset/font-sources/u2174f-1283/target-1283-08-K0000.svg",
+    "target_sha256": "9c696e4dc25d9c08a833a7fefe151e5a71614d28d856f460299e2948dfb5d1c2",
+    "served_copy": "guji-preview-grid/public/dataset/head-svg/1000s/1283-08-K0000.svg",
+    "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/1283.jpg",
+    "page_sha256": "2453fc58210b81445e1b1e5ec338d581d104e5e0694ac2fbb010bcb58c995035",
+    "anchor_sources": "K0000 四件取自 WD-2T 本地缓存（与 dev server 提供的副本同哈希）；六个编码字头的两段名 SVG 取自站方图床 https://p.kangxizidian.com/kxzt/1000s/<名>.svg（文件头 <?xml，已逐一核对）"
+  },
+  "fonts_before": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9",
+      "bytes": 46628976,
+      "cmap": 49414,
+      "glyph_order": 49417,
+      "num_glyphs": 49417,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 3
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+      "bytes": 17262200,
+      "cmap": 30729,
+      "glyph_order": 30825,
+      "num_glyphs": 30825,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 96
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "num_glyphs": 61230,
+      "covers_target": true,
+      "target_glyph": "u2174F",
+      "unmapped_count": 1
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "num_glyphs": 42621,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 1
+    },
+    {
+      "path": "~/Library/Fonts/KX_47043_14.ttf",
+      "sha256": "7d916ab6e4bcc935894cd372997ebc7536e315a1e8ae7270d39e53e2dbb9c4fa",
+      "bytes": 46623752,
+      "cmap": 49408,
+      "glyph_order": 49411,
+      "num_glyphs": 49411,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 3
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinA.ttf",
+      "sha256": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7",
+      "bytes": 22761228,
+      "cmap": 41494,
+      "glyph_order": 52008,
+      "num_glyphs": 52008,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 10514
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinB.ttf",
+      "sha256": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+      "bytes": 30739236,
+      "cmap": 60418,
+      "glyph_order": 60421,
+      "num_glyphs": 60421,
+      "covers_target": true,
+      "target_glyph": "u2174F",
+      "unmapped_count": 3
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Songti.ttc",
+      "sha256": "dd2f0628d302f322a2e9c3cf3253d5e73f418275e1f1421c84a7c65ce5a87777",
+      "bytes": 66902744,
+      "covers_target": false,
+      "faces": [
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "STSong",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Fonts/STHeiti Light.ttc",
+      "sha256": "c2ce69631a8100d77e8174da0f719ceff8c6196b9b2abba35e8feb4114138cc5",
+      "bytes": 55775164,
+      "covers_target": false,
+      "faces": [
+        {
+          "name": "Heiti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Heiti SC",
+          "covers_target": false
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+      "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec",
+      "bytes": 23278008,
+      "cmap": 38917,
+      "glyph_order": 50377,
+      "num_glyphs": 50377,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 11460
+    }
+  ],
+  "rendering_before": {
+    "matrix_large_cells": ".m-large / .m-ring：GujiLarge → 康熙傳承版 → HanaMinA → serif，上列字体全缺，补前落系统回退（豆腐框）",
+    "headword_strip": "GujiLarge 判缺后改显站点 SVG 图片；本页五个 K0000 在爬取库里无字符，按设计直接以图片呈现",
+    "editor_large_char": ".cm-guji-large-char 栈含 GujiPlane2，补前显示 plane2 的宋体形"
+  },
+  "calibration": {
+    "method": "kangxi_font_patch.calibrate：锚字字形 bbox × 锚字 SVG 路径 bbox 对齐求统一 scale（scale_raw_tool）；另按去噪点后的墨迹框重算（scale_ink 等），以归一化 chamfer 核对每个锚字的 SVG 与其字体字形是否同一写法（shape_chamfer）；print_measure 把各 SVG 以 0.1 px/单位渲染后与原页扫描做归一化互相关定位，再量墨迹框",
+    "class_rule": "同档＝原刻宽高都与目标相差不超过 5%，且 shape_chamfer ≤ 0.1、横纵 scale 相对差 ≤ 3%；主锚＝同档里 scale 居中的那个；同档有两个成员、没有唯一居中者时，取原刻尺寸更接近目标的那个",
+    "anchors": {
+      "5B26": {
+        "char": "嬦",
+        "svg": "anchor-1283-01-05260-5B26.svg",
+        "svg_sha256": "3800b391d3613979ea4856c18d4e633077a2f12881ac30dd4b675be0d90b2a7e",
+        "contours": 8,
+        "specks": [],
+        "svg_wh_raw": [
+          999,
+          948
+        ],
+        "svg_wh_ink": [
+          999,
+          948
+        ],
+        "print_wh": [
+          99,
+          95
+        ],
+        "font_bbox": [
+          35,
+          -140,
+          982,
+          753
+        ],
+        "font_wh": [
+          947,
+          893
+        ],
+        "font_center": [
+          508.5,
+          306.5
+        ],
+        "scale_raw_tool": 0.9452,
+        "scale_x": 0.9482,
+        "scale_y": 0.9421,
+        "anisotropy": 0.0065,
+        "scale_ink": 0.9452,
+        "translate_ink": [
+          -100.79,
+          -243.12
+        ],
+        "target_bbox_if_used": [
+          53,
+          -139,
+          954,
+          726
+        ],
+        "shape_chamfer": 0.029,
+        "reliable": true
+      },
+      "5B27": {
+        "char": "嬧",
+        "svg": "anchor-1283-02-05261-5B27.svg",
+        "svg_sha256": "bffa6ad5148cc6e62b90d52db203e8809f462c8108ae9c276b3e62bdb0d8805d",
+        "contours": 11,
+        "specks": [],
+        "svg_wh_raw": [
+          967,
+          878
+        ],
+        "svg_wh_ink": [
+          967,
+          878
+        ],
+        "print_wh": [
+          96,
+          88
+        ],
+        "font_bbox": [
+          39,
+          -120,
+          982,
+          731
+        ],
+        "font_wh": [
+          943,
+          851
+        ],
+        "font_center": [
+          510.5,
+          305.5
+        ],
+        "scale_raw_tool": 0.9723,
+        "scale_x": 0.9756,
+        "scale_y": 0.9691,
+        "anisotropy": 0.0067,
+        "scale_ink": 0.9723,
+        "translate_ink": [
+          -127.91,
+          -226.96
+        ],
+        "target_bbox_if_used": [
+          30,
+          -119,
+          958,
+          770
+        ],
+        "shape_chamfer": 0.025,
+        "reliable": true
+      },
+      "5B28": {
+        "char": "嬨",
+        "svg": "anchor-1283-03-05262-5B28.svg",
+        "svg_sha256": "91daf6aa08c5810a520eaee34798481750b01edd6cd0970bb0030019b8209df0",
+        "contours": 9,
+        "specks": [],
+        "svg_wh_raw": [
+          957,
+          920
+        ],
+        "svg_wh_ink": [
+          957,
+          920
+        ],
+        "print_wh": [
+          92,
+          92
+        ],
+        "font_bbox": [
+          59,
+          -156,
+          962,
+          742
+        ],
+        "font_wh": [
+          903,
+          898
+        ],
+        "font_center": [
+          510.5,
+          293.0
+        ],
+        "scale_raw_tool": 0.96,
+        "scale_x": 0.9436,
+        "scale_y": 0.9764,
+        "anisotropy": 0.0342,
+        "scale_ink": 0.96,
+        "translate_ink": [
+          -106.38,
+          -263.7
+        ],
+        "target_bbox_if_used": [
+          50,
+          -158,
+          965,
+          720
+        ],
+        "shape_chamfer": 0.029,
+        "reliable": false
+      },
+      "5B29": {
+        "char": "嬩",
+        "svg": "anchor-1283-04-05263-5B29.svg",
+        "svg_sha256": "3277e64342e02693a014d257668a97fcdcdd56b642bd8937a80e7aae0b3ff709",
+        "contours": 8,
+        "specks": [],
+        "svg_wh_raw": [
+          990,
+          889
+        ],
+        "svg_wh_ink": [
+          990,
+          889
+        ],
+        "print_wh": [
+          100,
+          88
+        ],
+        "font_bbox": [
+          40,
+          -120,
+          988,
+          731
+        ],
+        "font_wh": [
+          948,
+          851
+        ],
+        "font_center": [
+          514.0,
+          305.5
+        ],
+        "scale_raw_tool": 0.9575,
+        "scale_x": 0.9575,
+        "scale_y": 0.9574,
+        "anisotropy": 0.0001,
+        "scale_ink": 0.9575,
+        "translate_ink": [
+          -138.91,
+          -225.46
+        ],
+        "target_bbox_if_used": [
+          17,
+          -120,
+          930,
+          756
+        ],
+        "shape_chamfer": 0.035,
+        "reliable": true
+      },
+      "218C8": {
+        "char": "𡣈",
+        "svg": "anchor-1283-05-05264-218C8.svg",
+        "svg_sha256": "d1867bf415a0aa3ecefa46911b86ead895606afe503ae73468a4f4101b393572",
+        "contours": 9,
+        "specks": [],
+        "svg_wh_raw": [
+          981,
+          918
+        ],
+        "svg_wh_ink": [
+          981,
+          918
+        ],
+        "print_wh": [
+          94,
+          92
+        ],
+        "font_bbox": [
+          30,
+          -142,
+          990,
+          748
+        ],
+        "font_wh": [
+          960,
+          890
+        ],
+        "font_center": [
+          510.0,
+          303.0
+        ],
+        "scale_raw_tool": 0.9743,
+        "scale_x": 0.9786,
+        "scale_y": 0.9699,
+        "anisotropy": 0.009,
+        "scale_ink": 0.9743,
+        "translate_ink": [
+          -124.93,
+          -249.16
+        ],
+        "target_bbox_if_used": [
+          33,
+          -141,
+          963,
+          749
+        ],
+        "shape_chamfer": 0.045,
+        "reliable": true
+      },
+      "5B2A": {
+        "char": "嬪",
+        "svg": "anchor-1283-06-05265-5B2A.svg",
+        "svg_sha256": "f716e87baa26f1000232bbd366ca4e1b17beed10c316cf931c5f038b92c11862",
+        "contours": 8,
+        "specks": [],
+        "svg_wh_raw": [
+          960,
+          979
+        ],
+        "svg_wh_ink": [
+          960,
+          979
+        ],
+        "print_wh": [
+          95,
+          99
+        ],
+        "font_bbox": [
+          52,
+          -165,
+          967,
+          781
+        ],
+        "font_wh": [
+          915,
+          946
+        ],
+        "font_center": [
+          509.5,
+          308.0
+        ],
+        "scale_raw_tool": 0.96,
+        "scale_x": 0.9531,
+        "scale_y": 0.9668,
+        "anisotropy": 0.0142,
+        "scale_ink": 0.96,
+        "translate_ink": [
+          -91.99,
+          -277.54
+        ],
+        "target_bbox_if_used": [
+          64,
+          -171,
+          980,
+          706
+        ],
+        "shape_chamfer": 0.022,
+        "reliable": true
+      },
+      "21737": {
+        "char": "𡜷",
+        "svg": "anchor-1283-07-K0000.svg",
+        "svg_sha256": "786653540b10cda90291d64ec96c103944e1629f69c02ad537f6f13493f30822",
+        "contours": 5,
+        "specks": [],
+        "svg_wh_raw": [
+          960,
+          938
+        ],
+        "svg_wh_ink": [
+          960,
+          938
+        ],
+        "print_wh": [
+          91,
+          93
+        ],
+        "font_bbox": [
+          50,
+          -106,
+          990,
+          738
+        ],
+        "font_wh": [
+          940,
+          844
+        ],
+        "font_center": [
+          520.0,
+          316.0
+        ],
+        "scale_raw_tool": 0.9395,
+        "scale_x": 0.9787,
+        "scale_y": 0.9002,
+        "anisotropy": 0.0836,
+        "scale_ink": 0.9395,
+        "translate_ink": [
+          -91.12,
+          -212.95
+        ],
+        "target_bbox_if_used": [
+          62,
+          -109,
+          958,
+          750
+        ],
+        "shape_chamfer": 1.007,
+        "reliable": false
+      },
+      "59D8": {
+        "char": "姘",
+        "svg": "anchor-1283-09-K0000.svg",
+        "svg_sha256": "4095984208bc460b8b8a352d146226581259b758f860081ea3cd95e99edcd14d",
+        "contours": 4,
+        "specks": [],
+        "svg_wh_raw": [
+          968,
+          882
+        ],
+        "svg_wh_ink": [
+          968,
+          882
+        ],
+        "print_wh": [
+          95,
+          85
+        ],
+        "font_bbox": [
+          42,
+          -162,
+          982,
+          785
+        ],
+        "font_wh": [
+          940,
+          947
+        ],
+        "font_center": [
+          512.0,
+          311.5
+        ],
+        "scale_raw_tool": 1.0226,
+        "scale_x": 0.9715,
+        "scale_y": 1.0736,
+        "anisotropy": 0.0998,
+        "scale_ink": 1.0226,
+        "translate_ink": [
+          -128.63,
+          -255.14
+        ],
+        "target_bbox_if_used": [
+          38,
+          -142,
+          1013,
+          793
+        ],
+        "shape_chamfer": 1.111,
+        "reliable": false
+      },
+      "218D1": {
+        "char": "𡣑",
+        "svg": "anchor-1283-10-K0000.svg",
+        "svg_sha256": "98d3071804e1cc513a6feb2268c6741acd294f6a0adc6a86742e22ddc7b559ee",
+        "contours": 8,
+        "specks": [],
+        "svg_wh_raw": [
+          998,
+          959
+        ],
+        "svg_wh_ink": [
+          998,
+          959
+        ],
+        "print_wh": [
+          94,
+          96
+        ],
+        "font_bbox": [
+          29,
+          -138,
+          985,
+          768
+        ],
+        "font_wh": [
+          956,
+          906
+        ],
+        "font_center": [
+          507.0,
+          315.0
+        ],
+        "scale_raw_tool": 0.9515,
+        "scale_x": 0.958,
+        "scale_y": 0.945,
+        "anisotropy": 0.0137,
+        "scale_ink": 0.9515,
+        "translate_ink": [
+          -94.7,
+          -252.39
+        ],
+        "target_bbox_if_used": [
+          60,
+          -147,
+          968,
+          723
+        ],
+        "shape_chamfer": 1.337,
+        "reliable": false
+      },
+      "21901": {
+        "char": "𡤁",
+        "svg": "anchor-1283-11-K0000.svg",
+        "svg_sha256": "1408550cabf84f8ab3e850dfaa224ea466c779926620b6bbc9b2b6a0e009cf2a",
+        "contours": 9,
+        "specks": [],
+        "svg_wh_raw": [
+          994,
+          969
+        ],
+        "svg_wh_ink": [
+          994,
+          969
+        ],
+        "print_wh": [
+          96,
+          97
+        ],
+        "font_bbox": [
+          35,
+          -152,
+          989,
+          768
+        ],
+        "font_wh": [
+          954,
+          920
+        ],
+        "font_center": [
+          512.0,
+          308.0
+        ],
+        "scale_raw_tool": 0.9546,
+        "scale_x": 0.9593,
+        "scale_y": 0.9498,
+        "anisotropy": 0.0099,
+        "scale_ink": 0.9546,
+        "translate_ink": [
+          -105.76,
+          -257.45
+        ],
+        "target_bbox_if_used": [
+          49,
+          -152,
+          960,
+          721
+        ],
+        "shape_chamfer": 0.886,
+        "reliable": false
+      }
+    },
+    "target": {
+      "raw": [
+        162.5,
+        110.6,
+        1116.5,
+        1025.0
+      ],
+      "ink": [
+        162.5,
+        110.6,
+        1116.5,
+        1025.0
+      ],
+      "specks": [],
+      "contours": 5,
+      "print_wh": [
+        93,
+        92
+      ]
+    },
+    "print_measure": [
+      {
+        "codepoint": "U+5B26",
+        "svg": "anchor-1283-01-05260-5B26.svg",
+        "ncc_peak": 0.88,
+        "svg_ink_wh": [
+          99,
+          95
+        ],
+        "print_ink_wh": [
+          99,
+          95
+        ],
+        "print_ink_bbox": [
+          700,
+          297,
+          799,
+          392
+        ]
+      },
+      {
+        "codepoint": "U+5B27",
+        "svg": "anchor-1283-02-05261-5B27.svg",
+        "ncc_peak": 0.865,
+        "svg_ink_wh": [
+          97,
+          88
+        ],
+        "print_ink_wh": [
+          96,
+          88
+        ],
+        "print_ink_bbox": [
+          696,
+          917,
+          792,
+          1005
+        ]
+      },
+      {
+        "codepoint": "U+5B28",
+        "svg": "anchor-1283-03-05262-5B28.svg",
+        "ncc_peak": 0.9179,
+        "svg_ink_wh": [
+          96,
+          92
+        ],
+        "print_ink_wh": [
+          92,
+          92
+        ],
+        "print_ink_bbox": [
+          698,
+          1312,
+          790,
+          1404
+        ]
+      },
+      {
+        "codepoint": "U+5B29",
+        "svg": "anchor-1283-04-05263-5B29.svg",
+        "ncc_peak": 0.8853,
+        "svg_ink_wh": [
+          99,
+          89
+        ],
+        "print_ink_wh": [
+          100,
+          88
+        ],
+        "print_ink_bbox": [
+          581,
+          579,
+          681,
+          667
+        ]
+      },
+      {
+        "codepoint": "U+218C8",
+        "svg": "anchor-1283-05-05264-218C8.svg",
+        "ncc_peak": 0.8775,
+        "svg_ink_wh": [
+          98,
+          92
+        ],
+        "print_ink_wh": [
+          94,
+          92
+        ],
+        "print_ink_bbox": [
+          578,
+          1429,
+          672,
+          1521
+        ]
+      },
+      {
+        "codepoint": "U+5B2A",
+        "svg": "anchor-1283-06-05265-5B2A.svg",
+        "ncc_peak": 0.9232,
+        "svg_ink_wh": [
+          96,
+          98
+        ],
+        "print_ink_wh": [
+          95,
+          99
+        ],
+        "print_ink_bbox": [
+          466,
+          464,
+          561,
+          563
+        ]
+      },
+      {
+        "codepoint": "U+21737",
+        "svg": "anchor-1283-07-K0000.svg",
+        "ncc_peak": 0.8945,
+        "svg_ink_wh": [
+          96,
+          94
+        ],
+        "print_ink_wh": [
+          91,
+          93
+        ],
+        "print_ink_bbox": [
+          466,
+          691,
+          557,
+          784
+        ]
+      },
+      {
+        "codepoint": "U+59D8",
+        "svg": "anchor-1283-09-K0000.svg",
+        "ncc_peak": 0.8789,
+        "svg_ink_wh": [
+          96,
+          88
+        ],
+        "print_ink_wh": [
+          95,
+          85
+        ],
+        "print_ink_bbox": [
+          464,
+          920,
+          559,
+          1005
+        ]
+      },
+      {
+        "codepoint": "U+218D1",
+        "svg": "anchor-1283-10-K0000.svg",
+        "ncc_peak": 0.9363,
+        "svg_ink_wh": [
+          100,
+          96
+        ],
+        "print_ink_wh": [
+          94,
+          96
+        ],
+        "print_ink_bbox": [
+          465,
+          1030,
+          559,
+          1126
+        ]
+      },
+      {
+        "codepoint": "U+21901",
+        "svg": "anchor-1283-11-K0000.svg",
+        "ncc_peak": 0.8912,
+        "svg_ink_wh": [
+          99,
+          97
+        ],
+        "print_ink_wh": [
+          96,
+          97
+        ],
+        "print_ink_bbox": [
+          462,
+          1142,
+          558,
+          1239
+        ]
+      },
+      {
+        "codepoint": "U+2174F",
+        "svg": "target-1283-08-K0000.svg",
+        "ncc_peak": 0.9121,
+        "svg_ink_wh": [
+          95,
+          92
+        ],
+        "print_ink_wh": [
+          93,
+          92
+        ],
+        "print_ink_bbox": [
+          464,
+          803,
+          557,
+          895
+        ]
+      }
+    ],
+    "same_print_class": [
+      "5B27",
+      "218C8"
+    ],
+    "primary": "U+218C8",
+    "class_rule_applied": "closest print size (even class)",
+    "conclusion": "SVG 坐标系与原刻一致：11 个字形在原页扫描上各命中一处（相关峰 0.86–0.94），SVG 尺寸与原刻墨迹吻合（相差不超过 5 px），例外是 𡣑（U+218D1；SVG 100×96 px，原刻量得 94×96 px，相关峰 0.94）。可靠的 5 个锚字 scale 从 0.9452（嬦）到 0.9743（𡣈）——字体把每个字重新装进高度约 890 的框（纵心约 306），原刻刻得小的字比例大。字头 嬪 本身在原刻 95×99 px（scale 0.9600），宽高至少一项与目标相差超过 5%，不在同档。目标在原刻 93×92 px。同档＝原刻宽高都与目标相差不超过 5% 且写法可靠的锚字，共 2 个；两个成员没有唯一的居中者（scale 相差 0.2%），取原刻尺寸更接近目标的 𡣈 U+218C8 为主锚（原刻 94×92 px，scale 0.9743）。同档其余：嬧 U+5B27 0.9723（-0.2%）。旁证：5 个可靠锚字 scale 的均值 0.9619，按原刻面积线性拟合在目标处的预测 0.9701。不可靠的锚字：嬨 U+5B28（字形一致性 chamfer 0.029，横纵 scale 相对差 3.4%）；𡜷 U+21737（字形一致性 chamfer 1.007，横纵 scale 相对差 8.4%）；姘 U+59D8（字形一致性 chamfer 1.111，横纵 scale 相对差 10.0%）；𡣑 U+218D1（字形一致性 chamfer 1.337）；𡤁 U+21901（字形一致性 chamfer 0.886），只作旁证。"
+  },
+  "annotation": {
+    "path": "kangxi-gold/annotations/1283.gj",
+    "exists": true,
+    "sha256": "bf2142cfccae8d7c54b73570efb6e8fccba796cf4fbb24443a6b696f56b9ad89",
+    "tracked": true,
+    "head_blob": "8609dc732a314d32ed36861482801560373b90a7",
+    "target_occurrences": 1,
+    "edit_history_exists": true,
+    "edit_history_records": 2,
+    "note": "正文该行已含目标码位（出现次数见 target_occurrences）；本次不改 .gj"
+  },
+  "rollback": {
+    "git_head": "744a95f57bb9cb7ae850bbd2091a4c61baee317f",
+    "font_git_blob": "cdce96b2a77785308a7b89dfa2ef19195e6a8dba",
+    "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-large.ttf.04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9.ttf（按补前哈希命名，gitignore 内）"
+  }
+}

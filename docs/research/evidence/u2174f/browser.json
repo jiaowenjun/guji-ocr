@@ -1,0 +1,184 @@
+{
+  "at": "2026-11-27T19:53:51+08:00",
+  "method": "无头 Chrome（CDP）新开临时用户目录打开用户 dev server 的应用页，经页码下拉（页内派发事件）跳到 @1283；读取 document.fonts 与计算样式，做页面内 canvas 单字体族墨迹探针，把探针掩码与字体字形的参考渲染比对以识别实际字体，并截取应用内真实字格、编辑器一行与同栈 96px 注入元素；全程只读（不触碰编辑器缓冲，「重置」按钮前后均为禁用），不占用用户的浏览器标签页；结束后核对页文件哈希与修改时间未变。码位以十六进制参数传给驱动",
+  "page": "http://localhost:5173/（用户 dev server，vite）；.gj 编辑器 · @1283 · 与数据集一致",
+  "font_url_check": {
+    "url": "http://localhost:5173/fonts/guji-large.ttf?v=001022-2bd6e-2e85-2023f-23c9d-201dd-20aa5-2c1cc-2174f",
+    "http_status": 200,
+    "bytes": 46629888,
+    "note": "dev server 直接供应补录后的字体文件，字节数与生产文件一致"
+  },
+  "css_stamp_check": "dev server 提供的 /src/index.css 中 GujiLarge 的 url 已为 ?v=001022-2bd6e-2e85-2023f-23c9d-201dd-20aa5-2c1cc-2174f（缓存戳先于浏览器验收更新，由脚本在旧戳上递增序号并追加码位）",
+  "fonts_api": {
+    "faces": [
+      [
+        "GujiLarge",
+        "loaded"
+      ],
+      [
+        "GujiPlane0",
+        "loaded"
+      ],
+      [
+        "GujiPlane2",
+        "loaded"
+      ],
+      [
+        "GujiPlaneF",
+        "unloaded"
+      ]
+    ],
+    "check_20px_GujiLarge_target": true,
+    "check_20px_GujiLarge_U+E7FF_control": true,
+    "note": "fonts.check 对回退族宽松：未映射的对照码位 U+E7FF 也返回 true，不能作为证据；判定依据是下方的 canvas 探针与掩码比对"
+  },
+  "canvas_probe": {
+    "method": "页面内 canvas 以 textBaseline=middle 居中绘制 96px 单字体族字符，统计 alpha>96 的像素数与外框",
+    "GujiLarge_U+2174F": {
+      "ink_px": 2677,
+      "bbox_wh": [
+        88,
+        84
+      ]
+    },
+    "GujiPlane2_U+2174F": {
+      "ink_px": 2015,
+      "bbox_wh": [
+        94,
+        90
+      ]
+    },
+    "GujiLarge_U+E7FF_control": {
+      "ink_px": 671,
+      "bbox_wh": [
+        27,
+        65
+      ],
+      "note": "大字族下的未映射码位由系统回退画出空心豆腐框，即缺字时的样子"
+    },
+    "GujiPlane0_U+E7FF_control": {
+      "ink_px": 0,
+      "bbox_wh": null,
+      "note": "小字族下的未映射码位为空"
+    },
+    "line_mates_GujiLarge_ink_px": {
+      "U+21737": 2405,
+      "U+59D8": 2752,
+      "U+218D1": 3229,
+      "U+21901": 2872,
+      "U+5B2A": 2904
+    }
+  },
+  "font_identity_match": {
+    "method": "页面内 canvas 探针（96px，单字体族居中绘制）裁到墨迹外框后按面积覆盖率 ≥0.4 降到 64×64 块掩码；PIL 在同样大的画布上以同字号、同锚点、同阈值渲染字体字形并同样降块；两者做对称 chamfer（±3 块内取最小）",
+    "browser_GujiLarge_vs_guji-large_patched": 0.073,
+    "browser_GujiLarge_vs_guji-plane2": 0.861,
+    "browser_GujiPlane2_vs_guji-plane2": 0.073,
+    "browser_GujiPlane2_vs_guji-large": 0.804,
+    "browser_GujiLarge_vs_guji-large_backup_without_target": 5.113,
+    "pre_patch_pil_render": "ink drawn (notdef box [26, 64])",
+    "mask_wh_blocks": {
+      "browser_GujiLarge": [
+        64,
+        64
+      ],
+      "pil_guji-large": [
+        64,
+        64
+      ],
+      "browser_GujiPlane2": [
+        64,
+        64
+      ],
+      "pil_guji-plane2": [
+        64,
+        64
+      ]
+    },
+    "ink_box_px": {
+      "browser_GujiLarge": [
+        88,
+        84
+      ],
+      "pil_guji-large": [
+        86,
+        83
+      ],
+      "browser_GujiPlane2": [
+        94,
+        90
+      ],
+      "pil_guji-plane2": [
+        94,
+        90
+      ]
+    },
+    "conclusion": "应用内 GujiLarge 栈渲染出的 𡝏 与补录后 guji-large 的字形逐块一致（0.073），与 plane2 的宋体形相去甚远（0.861）——实际使用的就是补入的康熙刻形，未落系统回退"
+  },
+  "in_app_elements": {
+    "matrix_large_cells": {
+      "selector": ".m-large",
+      "dom_order_around_target": [
+        "U+218C8",
+        "U+5B2A",
+        "U+21737",
+        "U+2174F",
+        "U+59D8",
+        "U+218D1",
+        "U+21901"
+      ],
+      "target_index_in_dom": 7,
+      "target_cell_rect_px": [
+        1235,
+        718,
+        90,
+        93
+      ],
+      "computed_font_family": "GujiLarge, \"康熙傳承版 KangXiZiDian.com\", HanaMinA, serif",
+      "observed_font_size_px": 81.1,
+      "result": "七个相邻大字格同一字体栈；目标格渲染为康熙刻形（截图 C）"
+    },
+    "editor_large_char": {
+      "selector": ".cm-line 内文本恰为目标字的叶节点 span",
+      "line_codepoints": "0023 21737 2174f 59d8 218d1 21901",
+      "spans_found": 1,
+      "computed_font_family": "GujiLarge, GujiPlane2, GujiPlaneF, GujiPlane0, serif",
+      "font_size_px": "15px",
+      "result": "渲染为康熙刻形（截图 B，放大 3 倍）；补前由栈内的 GujiPlane2 顶替，显示宋体形"
+    },
+    "headword_strip": {
+      "text_nodes_containing_target": 0,
+      "result": "字头条里的 K0000 按设计显示站点 SVG 图片，不随字体变化；字头条没有一个文本节点含该字"
+    },
+    "injected_probe": {
+      "method": "在验收页内注入与 .m-large 计算字体栈相同的 96px 元素（五个古文与字头同一行），截图后移除",
+      "result": "六字同为康熙刻形，大小一致（截图 A）"
+    },
+    "read_only_evidence": {
+      "reset_disabled_before": true,
+      "reset_disabled_after": true,
+      "page_files_unchanged": true,
+      "page_files_after": [
+        "11-27 15:59:28 kangxi-gold/annotations/1283.gj",
+        "11-27 15:59:28 kangxi-gold/edit-history/1283.jsonl"
+      ],
+      "annotation_sha256": "bf2142cfccae8d7c54b73570efb6e8fccba796cf4fbb24443a6b696f56b9ad89",
+      "edit_history_sha256": "c4c7331c756ac7995e40e3caf88ef5e8fe22863e40c611b04f353117d61bb643"
+    }
+  },
+  "runtime_errors": [],
+  "screenshot": "figures/u2174f/browser-verify.png（A 注入 96px 元素；B 编辑器真实一行 ×3；C 矩阵真实大字格 ×3）",
+  "environment": {
+    "browser": "Google Chrome，无头模式（--headless=new），经 CDP 驱动",
+    "window": [
+      3000,
+      1500
+    ],
+    "driver": "临时驱动（/tmp，不入库）；做法同前几例，码位改为十六进制参数"
+  },
+  "limitations": [
+    "矩阵大字格在 3000 宽的窗口里约 90×93 px、编辑器字格 15 px，截图 B、C 为放大 3 倍的位图，细节以 96px 的截图 A 与掩码比对为准",
+    "仅在无头 Chrome 验收，未单独验证 WebKit／Safari 与 Firefox；三处使用同一字体文件与同一 CSS",
+    "字体识别用的是字形轮廓的相似度（回归分），不是字符身份证明；身份见 audit.json"
+  ]
+}
