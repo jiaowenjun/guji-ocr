@@ -598,5 +598,90 @@
       "仅在无头 Chrome 验收，未单独验证 WebKit／Safari 与 Firefox；三处使用同一字体文件与同一 CSS",
       "字体识别用的是字形轮廓的相似度（回归分），不是字符身份证明；身份见 audit.json"
     ]
+  },
+  "git_commits": {
+    "font_change": "41606968f009e0b8e880dbc1d922c9eaba0f8104",
+    "docs_followup": "本回填提交自身（按惯例不自引）",
+    "landed_tree": "1a7af0cd2e6b32f706ad84f353f2a2a21ee1313e",
+    "method": "临时索引拼树→导出隔离验证→commit-tree＋带旧值 update-ref→对本批路径 reset；两份带并行会话在途行的文档以「HEAD＋仅本次改动」的专用版本入库"
+  },
+  "engineering_regression": {
+    "working_tree_snapshot": {
+      "where": "APFS 克隆沙箱（工作区快照，含并行会话的在途代码与草稿），直接用 node 跑，不用 pnpm、不软链；真实项目的依赖未被触碰",
+      "runs": [
+        {
+          "test_files": "1 failed | 46 passed (47)",
+          "tests": "1 failed | 5146 passed (5147)",
+          "failed": [
+            "1111.gj 第 20 行第 1 字处"
+          ]
+        },
+        {
+          "test_files": "1 failed | 46 passed (47)",
+          "tests": "1 failed | 5146 passed (5147)",
+          "failed": [
+            "1111.gj 第 20 行第 1 字处"
+          ]
+        }
+      ],
+      "failing_file_alone": {
+        "test_files": "1 failed (1)",
+        "tests": "1 failed | 199 passed (200)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处"
+        ]
+      },
+      "failing_file_relaxed_limit": {
+        "test_files": "1 failed (1)",
+        "tests": "1 failed | 199 passed (200)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处"
+        ]
+      },
+      "tsc": "通过",
+      "oxlint": "Found 3 warnings and 0 errors.",
+      "build": "通过；dist 字体哈希与生产一致",
+      "python_unit": "tools.tests.test_font_sweep 5 项通过",
+      "json": "七份证据 JSON 有效"
+    },
+    "candidate_tree": {
+      "tree": "1a7af0cd2e6b32f706ad84f353f2a2a21ee1313e",
+      "parent": "744a95f57bb9cb7ae850bbd2091a4c61baee317f",
+      "how": "git archive 导出候选树的 guji-preview-grid、kangxi-gold 与 tools，整份克隆 node_modules，直接用 node 跑；语料为 HEAD 的",
+      "tsc": "通过",
+      "oxlint": "Found 3 warnings and 0 errors.",
+      "vitest": {
+        "test_files": "2 failed | 44 passed (46)",
+        "tests": "2 failed | 5131 passed (5133)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处",
+          "样例 17 页全文"
+        ]
+      },
+      "failing_files_alone": {
+        "test_files": "1 failed | 1 passed (2)",
+        "tests": "1 failed | 1275 passed (1276)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处"
+        ]
+      },
+      "failing_files_relaxed_limit": {
+        "test_files": "1 failed | 1 passed (2)",
+        "tests": "1 failed | 1275 passed (1276)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处"
+        ]
+      },
+      "base_control": {
+        "test_files": "1 failed (1)",
+        "tests": "1 failed | 199 passed (200)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处"
+        ],
+        "how": "把本次改动的两个应用文件（guji-large.ttf、index.css）换回基点版本后单跑 comment-out.spec.ts"
+      },
+      "build": "通过；dist 字体哈希与生产一致，dist 缓存戳为新戳",
+      "known_failure": "comment-out「1111.gj 第 20 行第 1 字处」是 @1111 上的既有语料类失败（登记簿 #40 已记），与本次无关"
+    }
   }
 }

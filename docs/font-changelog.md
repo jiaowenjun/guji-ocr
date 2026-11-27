@@ -59,7 +59,7 @@
 - 仅 guji-large：46,628,976→46,629,888 B，cmap 49,414→49,415、glyphOrder 49,417→49,418；SHA `04a1e86e…`→`e05a3571…`；既有 49,417 个字形／度量保留，此前补入的 7 个字保留，其他字体与系统字体哈希不变。
 - chamfer 0.062（闸 0.15；同法参照 主锚 𡣈 0.045）。对补前备份重放后除 `head` 的保存时间戳与校验和外各表逐字节一致。
 - 缓存戳先行更新；无头 Chrome 对真实 dev server 只读验收（「重置」按钮前后均为禁用，页文件哈希与修改时间未变）：矩阵里 嬪、古文与五个古文一列的大字格、编辑器一行均渲染为康熙刻形；页面内 canvas 探针 GujiLarge 栈墨迹 2,677 px（88×84），同行四形与字头 2,405–3,229 px；与补录后字体字形的参考渲染逐块比对 0.073，对 plane2 字形 0.861，对补前字体的缺字符框 5.113。 APFS 克隆沙箱（工作区快照，含并行会话的在途代码与草稿）直跑：vitest 47 个文件中 46 个通过、5147 项中 5146 项通过，两次全量相同；未过的 1 项是 `1111.gj 第 20 行第 1 字处`，该文件单独重跑与放宽超时上限后同样失败，是语料类的既有失败（登记簿 #40 已记「@1111，既有」），与本次无关；`tsc -b` 通过，oxlint 0 错误（3 条既有提示），`vite build` 通过且 dist 字体哈希与生产一致；同形字搜索工具的单测通过，七份证据 JSON 有效。 1283.gj 不改（该行已含目标码位）。
-- 缓存戳 `001022-2bd6e-2e85-2023f-23c9d-201dd-20aa5-2c1cc-2174f`。字体提交：待提交；文档回填提交为回填提交自身（不自引）。回滚点为补前 blob `cdce96b2a77785308a7b89dfa2ef19195e6a8dba` 及按 `04a1e86e…` 命名的备份。
+- 缓存戳 `001022-2bd6e-2e85-2023f-23c9d-201dd-20aa5-2c1cc-2174f`。字体提交：`41606968f009e0b8e880dbc1d922c9eaba0f8104`；文档回填提交为回填提交自身（不自引）。回滚点为补前 blob `cdce96b2a77785308a7b89dfa2ef19195e6a8dba` 及按 `04a1e86e…` 命名的备份。
 - **[完整报告](research/2026-11-27-U+2174F𡝏补录报告.md)** · [补前审计](research/evidence/u2174f/audit.json) · [同形字搜索 A](research/evidence/u2174f/shape-sweep-A.json)／[B](research/evidence/u2174f/shape-sweep-B.json)／[B 加深](research/evidence/u2174f/shape-sweep-B-planef40.json) · [机器验证](research/evidence/u2174f/patch-verification.json) · [浏览器渲染](research/evidence/u2174f/browser.json)
 
 ### 2026-11-27 19:11:27 — 新增 U+E71F
