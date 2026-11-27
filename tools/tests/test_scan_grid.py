@@ -13,10 +13,83 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'dataset'))
 from scan_grid import scan_grid
 from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, protected_rows,
                       select_body_grid, segmentation, slanted_body_candidates,
-                      slanted_horizontal_border)
+                      slanted_horizontal_border, slanted_right_body_boundary)
 
 
 class ScanGridTests(unittest.TestCase):
+    def test_p1005_narrow_text_candidate_does_not_block_body_rule_recovery(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-1005.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        # The fishtail excludes the outer frame. A dense text column at x=791
+        # used to survive as the sole candidate, pushing the grid to x=-18..785
+        # and preventing recovery of the thin body rule near x=1057.
+        with patch('ocr_scan.slanted_body_candidates', return_value=[]):
+            with self.assertRaisesRegex(ValueError, 'No scan frame/grid evidence'):
+                detect_grid(dark)
+        detected = detect_grid(dark)
+        self.assertAlmostEqual(detected['block'][2], 1057, delta=3)
+        self.assertLess(detected['block'][2], detected['fishtail_x'] - 12)
+        self.assertAlmostEqual(detected['pitch'], 58.8, delta=1)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 1005, 'image': fixture.name}]}))
+            result = scan_grid({'page': 1005}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][0][2], 1050, delta=3)
+        self.assertAlmostEqual(result['bands'][0][0], 932, delta=3)
+        self.assertAlmostEqual(result['bands'][-1][0], 112, delta=3)
+        for left, _, right, _ in result['bands']:
+            self.assertTrue(110 < right - left < 130)
+
+    def test_p807_dense_text_does_not_shrink_the_correct_body_frame(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0807.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        detected = detect_grid(dark)
+        # The correct x=1058 body frame was selected, then dense text near
+        # x=1030 impersonated a slanted rule and pulled the grid to x=1016.
+        self.assertAlmostEqual(detected['block'][2], 1058, delta=3)
+        self.assertAlmostEqual(detected['pitch'], 60, delta=1)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 807, 'image': fixture.name}]}))
+            result = scan_grid({'page': 807}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][0][2], 1051, delta=3)
+        self.assertAlmostEqual(result['bands'][0][0], 934, delta=3)
+        self.assertAlmostEqual(result['bands'][-1][0], 93, delta=3)
+        for left, _, right, _ in result['bands']:
+            self.assertTrue(110 < right - left < 130)
+
+    def test_inward_right_recovery_requires_ink_along_one_slanted_rule(self):
+        for variant in ('rule', 'dense-rule', 'alternating', 'disconnected', 'partial'):
+            with self.subTest(variant=variant):
+                dark = np.zeros((1680, 1130))
+                for y in range(336, 1344):
+                    x = round(1060 + 12 * (y - 336) / 1007)
+                    if variant == 'alternating':
+                        # The wide corridor has ink on every row, but these
+                        # separate glyph strokes do not form a straight rule.
+                        x = 1060 + (y // 8 % 2) * 10
+                    if variant == 'disconnected' and y % 60 > 48:
+                        continue
+                    if variant == 'partial' and y > 1100:
+                        continue
+                    dark[y, x:x + 2] = 1
+                if variant == 'dense-rule':
+                    for col in range(16):
+                        for row in range(24):
+                            dark[145 + row * 58:172 + row * 58, 103 + col * 58:130 + col * 58] = 1
+                fit = {'pitch': 64.2, 'lines': [1027, 0], 'bx0': 86}
+                boundary = slanted_right_body_boundary(dark, (80, 120, 1120, 1560), fit)
+                if variant in ('rule', 'dense-rule'):
+                    self.assertAlmostEqual(boundary, 1061, delta=3)
+                else:
+                    self.assertIsNone(boundary)
+
     def test_p725_text_column_cannot_rescue_the_fishtail_frame(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0725.jpg'
         with Image.open(fixture) as image:

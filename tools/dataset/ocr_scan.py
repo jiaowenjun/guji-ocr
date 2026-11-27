@@ -143,6 +143,8 @@ def slanted_right_body_boundary(dark, box, fit):
     lattice into the spine (@373). In that case the ordinary inward recovery
     cannot help because it only handles a missing left edge. Require a strong,
     sustained slanted rule and use its inner edge to close the measured grid.
+    Dense glyphs can fill a wide corridor (@807); also require ink following
+    one narrow straight path across the band and within each quarter.
     """
     _, _, right, _ = box
     pitch = fit['pitch']
@@ -188,7 +190,19 @@ def slanted_right_body_boundary(dark, box, fit):
                 and .5 * pitch <= fitted_right - inner <= 1.5 * pitch
                 and segmentation.PITCH_RANGE[0] <= new_pitch <= segmentation.PITCH_RANGE[1]
                 and pitch - new_pitch >= 2):
-            return float(inner)
+            ys = np.arange(len(band))
+            centers = np.arange(max(radius + 1, strong[0]), min(width - radius - 1, strong[-1] + 1))
+            # The +/-6 px candidate corridor admits up to 12 px of drift.
+            # Allow a one-pixel fringe around each sampled line for rounding
+            # and small printing defects, rather than joining nearby glyphs.
+            for drift in range(-2 * radius, 2 * radius + 1):
+                offsets = np.rint(np.linspace(-drift / 2, drift / 2, len(band))).astype(int)
+                xs = centers[None, :] + offsets[:, None]
+                sampled = (band[ys[:, None], xs - 1] | band[ys[:, None], xs]
+                           | band[ys[:, None], xs + 1])
+                if np.any((sampled.mean(axis=0) > .85)
+                          & np.all([part.mean(axis=0) > .75 for part in np.array_split(sampled, 4)], axis=0)):
+                    return float(inner)
     return None
 
 
@@ -255,10 +269,17 @@ def detect_grid(dark):
     fits = [(b, f if f is not None else segmentation._fit_for_block(
         dark, b, segmentation.PITCH_RANGE, frame_bounds=True)) for b, f in fits]
     fits = [(b, f) for b, f in fits if f]
+    # A dense text column can impersonate a right rule (@1005). The fitter
+    # relaxes its bounds to fill all 16 slots, but a grid escaping a measured
+    # left frame by over half a slot is not a usable body. Discard it before
+    # choosing recovery seeds so it cannot hide a thin body rule. Cropped
+    # left edges still need the fitter's relaxed bounds.
+    fits = [(b, f) for b, f in fits
+            if b[0] <= segmentation.SMOOTH_K or f['lines'][-1] >= -f['pitch'] * .5]
     if fits:
         recovery_seeds = [select_body_grid(fits)]
     else:
-        # @443: the thin body rule slopes, leaving only spine frames, all
+        # @443/@1005: the thin body rule slopes, leaving only spine frames, all
         # excluded by the fishtail. Use those frames solely to search inward;
         # they must never become accepted fits without a measured body rule.
         recovery_seeds = [(b, segmentation._fit_for_block(dark, b, segmentation.PITCH_RANGE))
