@@ -57,7 +57,7 @@
 - 按规范 v2 做了两个检查点的同形字搜索：A（planef，截图＋两供体，各前 5 再加深到前 20）、B（粗组合为查询，三字体各前 20、planef 前 40），175 行候选、125 个不同的字体与码位逐个放大复核，未发现同形字。IRG WS2024 对 ⿰咢卪、⿰咢卩、咢卪、⿱吅亏 均 Record Not Found。
 - 仅 guji-plane0：05985d96…→20a769ca…，17,261,712→17,262,200 B，cmap 30,728→30,729、glyphOrder 30,824→30,825；原有字形／度量保留。
 - 干跑与正式哈希一致；对截图 1.871（闸 4.5，只作回归绊线：只画左半 5.093、只画右半 7.628 被闸拦下）。验证器：部件并集探针 IoU 1.0（成图墨迹 8,996 px，三个部件逐一拿掉都露白）。应用内只读复核：@742「亦作」下方一格命中，画布探针 4,911 px²（对字体文件 0.096）。0742.gj 一处描述式〈咢卪〉换成 U+E71F（留在校对批次）。候选树隔离回归：候选树隔离回归：vitest 46 文件 4,458 项中 4,456 项通过（1 项负载超时，单独重跑 2347 ms 通过；comment-out 1 项在候选树与基点树上同样失败（@1111，既有））；tsc／oxlint／构建通过，dist 字体与源一致；tools/tests 2 条既有失败与基点相同；`git diff --check` 干净
-- 缓存戳 `…e71f-1`。字体提交：`__FONT_COMMIT__`；文档回填提交：`__DOCS_COMMIT__`。回滚点为按 `05985d96…` 命名的备份。
+- 缓存戳 `…e71f-1`。字体提交：`f5f2d5108c60911ec0e37fd64d01ebf358a53147`；文档回填提交：`__DOCS_COMMIT__`。回滚点为按 `05985d96…` 命名的备份。
 - **[完整报告](research/2026-11-27-U+E71F⿰咢卪补录报告.md)** · [补前审计](research/evidence/e71f/audit.json) · [同形字搜索 A](research/evidence/e71f/shape-sweep-A.json)／[加深](research/evidence/e71f/shape-sweep-A-deep20.json) · [B](research/evidence/e71f/shape-sweep-B.json)／[planef 前 40](research/evidence/e71f/shape-sweep-B-planef40.json) · [干跑](research/evidence/e71f/dry-run.json) · [机器验证](research/evidence/e71f/patch-verification.json) · [浏览器渲染](research/evidence/e71f/browser.json)
 
 ### 2026-11-27 14:23:29 — 新增 U+E71E〈⿱㔽木〉小字（㔽去底横，下接木）
