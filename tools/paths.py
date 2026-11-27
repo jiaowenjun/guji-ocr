@@ -39,6 +39,7 @@ SVG_BACKFILL_EVENTS = VAR_DIR / "crawl" / "kangxi-svg-backfill-events.jsonl"
 DEMO_CACHE_DIR = VAR_DIR / "crawl" / "kangxi-demo-cache"
 OCR_CACHE_DIR = VAR_DIR / "ocr-cache"          # 共享 OCR markdown 缓存（NNNN.json）
 SCAN_GRID_CACHE_DIR = VAR_DIR / "ocr-cache" / "scan-grid"  # 原图字格／空格／圈注识别结果（NNNN.json）
+COLUMN_SEG_CACHE_DIR = VAR_DIR / "ocr-cache" / "column-seg"  # 列分割结果（NNNN.json；图像字节＋列分割源码＋版面框）
 UNENCODED_DIR = VAR_DIR / "unencoded"          # 未编码字头分析产物（svg/png/报告/补丁日志）
 # ---- 仓库根 logs/：运行日志与加页耗时记录（gitignore）。不放 var/：var/ 是可再生缓存，日志丢了补不回来 ----
 LOGS_DIR = REPO_ROOT / "logs"

@@ -102,6 +102,49 @@ class TestDraftContinuation(unittest.TestCase):
         self.assertEqual(rec["page"], 406)
         self.assertTrue(rec["ok"])
 
+    def test_add_can_relabel_the_previous_page_first_then_returns_the_index(self):
+        """「格式化并初校」把改标签并进加页：先改并落盘，成了再加页；响应带回最新清单。"""
+        with self.environment() as (_, ann):
+            kpt.load_manifest.return_value["pages"] = [{"page": 405, "image": "0405.jpg", "status": "draft"}]
+            (kpt.MANIFEST.parent / "dataset-config.json").write_text("{}", encoding="utf-8")  # 响应带清单要读它
+            seen = []
+            real_heads = kpt.page_heads
+
+            def heads(page, store):
+                # 轮到加页自己的活时，标签已经落盘
+                seen.append('"status": "first"' in kpt.MANIFEST.read_text(encoding="utf-8"))
+                return real_heads(page, store)
+
+            with mock.patch.object(kpt, "page_heads", side_effect=heads):
+                result = kpt.cmd_add(406, (405, "first"))
+            self.assertTrue(seen)  # 加页里查了两次字头（开头一次、组装草稿一次）
+            self.assertTrue(all(seen), seen)
+            on_disk = json.loads(kpt.MANIFEST.read_text(encoding="utf-8"))
+            self.assertEqual([(p["page"], p["status"]) for p in on_disk["pages"]], [(405, "first"), (406, "draft")])
+            self.assertTrue((ann / "0406.gj").exists())
+        self.assertEqual([(p["page"], p["status"]) for p in result["index"]["pages"]], [(405, "first"), (406, "draft")])
+
+    def test_add_relabel_failure_adds_nothing(self):
+        with self.environment() as (_, ann):
+            for page, to in ((999, "first"), (405, "bogus")):
+                with self.subTest(page=page, to=to), self.assertRaises(RuntimeError):
+                    kpt.cmd_add(406, (page, to))
+            self.assertFalse((ann / "0406.gj").exists())
+            self.assertFalse(kpt.MANIFEST.exists())  # 标签没改成：清单根本没写
+
+    def test_add_omits_the_index_when_it_cannot_be_read(self):
+        """清单或配置读不到、清单里有残缺的条目：加页照常成功，只是响应不带清单（前端会照旧重读）。"""
+        for broken in ("no-config", "broken-entry"):
+            with self.subTest(broken), self.environment() as (_, ann):
+                if broken == "broken-entry":
+                    (kpt.MANIFEST.parent / "dataset-config.json").write_text("{}", encoding="utf-8")
+                    kpt.load_manifest.return_value["pages"] = [{"page": 405}]  # 缺 image
+                # no-config：夹具目录里本来就没有 dataset-config.json
+                result = kpt.cmd_add(406)
+                self.assertTrue(result["ok"])
+                self.assertNotIn("index", result)
+                self.assertTrue((ann / "0406.gj").exists())
+
     def test_replay_and_evaluation_use_complete_continuation(self):
         with self.environment() as (store, _):
             replay = kpt.cmd_pipeline_replay(406)

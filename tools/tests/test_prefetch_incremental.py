@@ -2,6 +2,7 @@
 全部用临时目录与替身，零网络、不碰真库。"""
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 import sys
@@ -26,7 +27,7 @@ class PrefetchOnlyWhatIsMissingTest(unittest.TestCase):
     """_prefetch_pipeline：库里有的不再抓、缓存有效的不再识别，末尾预热字格检测。"""
 
     def run_pipeline(self, *, page_missing=False, entries_missing=(), fetch_rc=0, db_error=False,
-                     image=True, grid_error=None):
+                     image=True, grid_error=None, columns_error=None):
         with tempfile.TemporaryDirectory() as td:
             store = mock.Mock()
             store.page_missing.return_value = {"reading", "scan"} if page_missing else set()
@@ -54,33 +55,37 @@ class PrefetchOnlyWhatIsMissingTest(unittest.TestCase):
                  mock.patch.object(kangxi_svg_cache, "cache_page_svgs",
                                    return_value={"hit": 0, "adopt": 0, "fetch": 0, "error": 0}), \
                  mock.patch.object(kangxi_svg_cache, "pick_svg_dir", return_value=Path(td)), \
-                 mock.patch.object(scan_grid, "scan_grid", grid) as warm:
+                 mock.patch.object(scan_grid, "scan_grid", grid) as warm, \
+                 mock.patch.object(kpt, "page_columns", return_value={"majors": [{}] * 8},
+                                   **({"side_effect": columns_error} if columns_error else {})) as columns:
                 sub.run.return_value.returncode = fetch_rc
                 sub.run.return_value.stderr = "boom"
                 steps = kpt._prefetch_pipeline(1070)
-            return steps, sub, opened, ocr, warm
+            return steps, sub, opened, ocr, warm, columns
 
     def test_ready_page_runs_no_crawl_script_and_only_opens_read_only(self):
         """全书已入库：页数据、字头详情都在库里——不再起抓取脚本（它联网核查 robots、还做全库统计）。"""
-        steps, sub, opened, ocr, warm = self.run_pipeline()
+        steps, sub, opened, ocr, warm, columns = self.run_pipeline()
         self.assertEqual(steps_of(steps), [("fetch", True), ("entries", True), ("ocr", True),
-                                          ("svg", True), ("scan-grid", True)])
+                                          ("svg", True), ("columns", True), ("scan-grid", True)])
         self.assertEqual(steps[0]["detail"], "库中已有，未起抓取脚本")
         sub.run.assert_not_called()
         self.assertGreaterEqual(len(opened), 1)
         self.assertTrue(all(opened), opened)  # 这条链路不写库，一律只读连接
         ocr.assert_called_once_with(1070, store=ocr.call_args.kwargs["store"])
+        columns.assert_called_once()  # 列分割预热用的是同一个只读 store
+        self.assertIs(columns.call_args.args[1], ocr.call_args.kwargs["store"])
 
     def test_ready_page_warms_the_scan_grid_from_the_stored_scan(self):
         """预热走校对页同一份磁盘缓存；下一页还没进清单，所以直接把原图交给它。"""
-        _, _, _, _, warm = self.run_pipeline()
+        _, _, _, _, warm, _ = self.run_pipeline()
         warm.assert_called_once()
         self.assertEqual(warm.call_args.args[0], {"page": 1070, "rings": True})
         self.assertEqual(warm.call_args.kwargs["cache"], kpt.paths.SCAN_GRID_CACHE_DIR)
         self.assertEqual(warm.call_args.kwargs["image"].name, "1070.jpg")
 
     def test_page_not_in_the_store_is_crawled_then_reopened(self):
-        steps, sub, opened, _, _ = self.run_pipeline(page_missing=True)
+        steps, sub, opened, _, _, _ = self.run_pipeline(page_missing=True)
         self.assertEqual(steps_of(steps)[:2], [("fetch", True), ("entries", True)])
         self.assertEqual(steps[0]["detail"], "阅读页+原图已抓取入库")
         self.assertEqual(sub.run.call_count, 1)
@@ -88,39 +93,115 @@ class PrefetchOnlyWhatIsMissingTest(unittest.TestCase):
         self.assertTrue(all(opened), opened)
 
     def test_failed_crawl_stops_the_pipeline(self):
-        steps, sub, _, _, warm = self.run_pipeline(page_missing=True, fetch_rc=1)
+        steps, sub, _, _, warm, columns = self.run_pipeline(page_missing=True, fetch_rc=1)
         self.assertEqual(steps_of(steps), [("fetch", False)])
         self.assertIn("退出码 1", steps[0]["detail"])
         self.assertEqual(sub.run.call_count, 1)
         warm.assert_not_called()
+        columns.assert_not_called()
 
     def test_missing_entry_details_are_fetched_but_not_the_page(self):
-        steps, sub, _, _, _ = self.run_pipeline(entries_missing=["互"])
+        steps, sub, _, _, _, _ = self.run_pipeline(entries_missing=["互"])
         self.assertEqual(sub.run.call_count, 1)
         self.assertTrue(sub.run.call_args.args[0][1].endswith("fetch_kangxi_entry.py"))
-        self.assertEqual(steps_of(steps), [("fetch", True), ("entries", True), ("ocr", True),
-                                          ("svg", True), ("scan-grid", True)])
+        self.assertEqual(steps_of(steps)[:4], [("fetch", True), ("entries", True), ("ocr", True), ("svg", True)])
         self.assertIn("补抓 1 个字头详情", steps[1]["detail"])
 
     def test_store_that_cannot_be_opened_read_only_is_created_by_the_crawl_script(self):
         """全新环境里库还不存在：只读连接打不开，先让抓取脚本建库，再只读打开。"""
-        steps, sub, opened, _, _ = self.run_pipeline(db_error=True)
+        steps, sub, opened, _, _, _ = self.run_pipeline(db_error=True)
         self.assertEqual(opened, [True, True])
         self.assertEqual(sub.run.call_count, 1)
         self.assertTrue(sub.run.call_args.args[0][1].endswith("fetch_kangxi_page.py"))
         self.assertEqual(steps_of(steps)[0], ("fetch", True))
 
     def test_warm_failure_is_logged_and_does_not_hide_the_earlier_steps(self):
-        steps, _, _, _, _ = self.run_pipeline(grid_error=ValueError("No scan frame/grid evidence"))
+        steps, _, _, _, warm, _ = self.run_pipeline(grid_error=ValueError("No scan frame/grid evidence"))
         self.assertEqual(steps_of(steps), [("fetch", True), ("entries", True), ("ocr", True),
-                                          ("svg", True), ("scan-grid", False)])
+                                          ("svg", True), ("columns", True), ("scan-grid", False)])
         self.assertIn("ValueError", steps[-1]["detail"])
 
     def test_missing_scan_skips_the_warm(self):
-        steps, _, _, _, warm = self.run_pipeline(image=False)
+        steps, _, _, _, warm, columns = self.run_pipeline(image=False)
         warm.assert_not_called()
         self.assertEqual(steps_of(steps)[-1], ("scan-grid", False))
         self.assertEqual(steps[-1]["detail"], "原图不在，未预热")
+        columns.assert_called_once()  # 原图不在也照样走到列分割（它自己定位原图）
+
+    def test_column_warm_failure_is_logged_and_keeps_the_scan_grid_warm(self):
+        """列分割预热失败只记一步，后面的字格预热照做。"""
+        steps, _, _, _, warm, _ = self.run_pipeline(columns_error=ValueError("v cannot be empty"))
+        self.assertEqual(steps_of(steps), [("fetch", True), ("entries", True), ("ocr", True),
+                                          ("svg", True), ("columns", False), ("scan-grid", True)])
+        self.assertIn("ValueError", steps[4]["detail"])
+        warm.assert_called_once()
+
+
+class ColumnSegmentationCacheTest(unittest.TestCase):
+    """page_columns 的结果按「图像字节＋列分割源码＋版面分析的正文框」存取；预取预热后加页直接命中。"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        self.img = root / "1070.jpg"
+        self.img.write_bytes(b"jpeg-bytes-A")
+        patcher = mock.patch.object(kpt.paths, "COLUMN_SEG_CACHE_DIR", root / "column-seg")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def measure(self, vl=None, result=None):
+        """用一份新的列分割模块替身走一遍 page_columns；返回 (替身, 结果)。"""
+        seg = mock.Mock()
+        seg.block_bbox_for.return_value = vl
+        seg.segment.return_value = result if result is not None else {
+            "block": [123, 178, 1081, 1557], "pitch": 59.0, "majors": [{"x1": 958, "x2": 1074, "minors": [{"chars_est": 23}]}]}
+        with mock.patch.object(kpt, "page_image", return_value=kpt.PageImage(self.img, "登记值不用")), \
+             mock.patch.object(kpt, "_column_seg", return_value=seg):
+            return seg, kpt.page_columns(1070)
+
+    def test_first_measures_and_stores_then_hits_the_store(self):
+        seg, first = self.measure()
+        seg.segment.assert_called_once_with(1070, img_path=str(self.img))
+        stored = json.loads((kpt.paths.COLUMN_SEG_CACHE_DIR / "1070.json").read_text(encoding="utf-8"))
+        self.assertEqual(stored["result"], first)
+        self.assertEqual((stored["page"], stored["sha256"]), (1070, hashlib.sha256(b"jpeg-bytes-A").hexdigest()))
+        self.assertIsNone(stored["vl"])
+        again, second = self.measure()
+        again.segment.assert_not_called()
+        again.block_bbox_for.assert_called_once_with(1070)
+        self.assertEqual(second, first)
+
+    def test_changed_scan_source_or_frame_box_invalidates(self):
+        for what, kwargs, patch in (
+            ("图像字节换了", {}, None),
+            ("版面分析的正文框换了", {"vl": (110, 170, 1077, 1661)}, None),
+            ("列分割源码换了", {}, mock.patch.object(kpt, "_column_seg_algorithm", return_value="another-algorithm")),
+        ):
+            with self.subTest(what):
+                _, first = self.measure()
+                if what == "图像字节换了":
+                    self.img.write_bytes(b"jpeg-bytes-B")
+                ctx = patch if patch is not None else mock.patch.object(kpt, "_column_seg_algorithm", return_value=kpt._column_seg_algorithm())
+                with ctx:
+                    seg, second = self.measure(**kwargs)
+                seg.segment.assert_called_once()
+                self.assertEqual(second, first)  # 换的只是输入，替身给的结果一样
+
+    def test_frame_box_that_was_used_is_part_of_the_key(self):
+        self.measure(vl=(1, 2, 3, 4))
+        stored = json.loads((kpt.paths.COLUMN_SEG_CACHE_DIR / "1070.json").read_text(encoding="utf-8"))
+        self.assertEqual(stored["vl"], [1, 2, 3, 4])
+
+    def test_unserializable_result_is_simply_not_stored(self):
+        self.measure(result={"majors": [{"x1": {1, 2}}]})  # 集合转不成 JSON
+        self.assertFalse((kpt.paths.COLUMN_SEG_CACHE_DIR / "1070.json").exists())
+
+    def test_damaged_cache_file_reads_as_a_miss(self):
+        (kpt.paths.COLUMN_SEG_CACHE_DIR).mkdir(parents=True)
+        (kpt.paths.COLUMN_SEG_CACHE_DIR / "1070.json").write_text("not json", encoding="utf-8")
+        seg, _ = self.measure()
+        seg.segment.assert_called_once()
 
 
 class AddNeverTakesTheWriteLockTest(unittest.TestCase):

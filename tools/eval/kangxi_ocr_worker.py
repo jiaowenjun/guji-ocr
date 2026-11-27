@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import kangxi_log  # noqa: E402
 import kangxi_store  # noqa: E402
 import paths  # noqa: E402
+from kangxi_page_tool import ocr_backoff_wait, ocr_retry_delay  # noqa: E402
 from kangxi_page_tool import ocr_service_up, page_ocr  # noqa: E402
 from kangxi_page_tool import ocr_cache_valid as cache_valid  # noqa: E402
 
@@ -53,9 +54,10 @@ def stamp() -> str:
 def pending_pages(store: kangxi_store.KangxiStore) -> list[int]:
     """已爬有图且 OCR 缓存缺失/失效的页，升序。"""
     with store._conn() as c:
-        crawled = [r[0] for r in c.execute(
-            "SELECT page FROM pages WHERE scan_sha256 IS NOT NULL ORDER BY page")]
-    return [p for p in crawled if not cache_valid(p, store)]
+        crawled = [(r[0], r[1]) for r in c.execute(
+            "SELECT page, scan_sha256 FROM pages WHERE scan_sha256 IS NOT NULL ORDER BY page")]
+    # 正在重试退避里的页这一轮不试：同一张图反复得不到结果，间隔会越拉越长（见 ocr_retry_delay）
+    return [p for p, sha in crawled if not cache_valid(p, store) and not ocr_retry_delay(p, sha, 'page')]
 
 
 def main() -> int:
@@ -97,8 +99,10 @@ def main() -> int:
                 idle_rounds += 1
                 if idle_rounds % 30 == 1:  # 约半小时报一次平安
                     kangxi_log.emit("worker_idle", idle_rounds=idle_rounds, done=done)
-                    print(f"[{stamp()}] 待办为空（已处理 {done} 页），{args.idle_seconds:.0f}s 后重扫", flush=True)
-                time.sleep(args.idle_seconds)
+                    print(f"[{stamp()}] 待办为空（已处理 {done} 页），{wait:.0f}s 后重扫", flush=True)
+                # 有页在重试退避里：睡到最早该重试的时候（至多一小时），不必每分钟把全库重扫一遍
+                wait = max(args.idle_seconds, min(ocr_backoff_wait(store, 'page'), 3600))
+                time.sleep(wait)
                 continue
 
             print(f"[{stamp()}] 待办 {len(todo)} 页：@{todo[0]:04d}–@{todo[-1]:04d}", flush=True)

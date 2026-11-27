@@ -78,7 +78,7 @@ function datasetPageTool(): Plugin {
         res.end(JSON.stringify(payload))
       }
       try {
-        const { action, page, status, codepoint, codepoints, text, steps, chain, ok } = JSON.parse(body) as {
+        const { action, page, status, codepoint, codepoints, text, steps, chain, ok, setStatus } = JSON.parse(body) as {
           action?: unknown
           page?: unknown
           status?: unknown
@@ -88,6 +88,7 @@ function datasetPageTool(): Plugin {
           steps?: unknown
           chain?: unknown
           ok?: unknown
+          setStatus?: unknown
         }
         const pageOk = /^\d{1,4}$/.test(String(page))
         // 前端加页各步的耗时（src/lib/flow-timing.ts）：原样落盘，不起子进程
@@ -112,7 +113,12 @@ function datasetPageTool(): Plugin {
           && codepoints.every(cp => Number.isInteger(cp) && cp >= 1 && cp <= 0x10FFFF && !(cp >= 0xD800 && cp <= 0xDFFF))) {
           args = ['crawl-strokes', '--codepoints', ...codepoints.map(String)]
         } else if (action === 'add' && pageOk) {
-          args = ['add', '--page', String(page)]
+          // 「格式化并初校」把「本页标签改为初校」并进加页请求：setStatus = { page, to }
+          const relabel = setStatus as { page?: unknown; to?: unknown } | undefined
+          const relabelArgs = (relabel && typeof relabel === 'object' && /^\d{1,4}$/.test(String(relabel.page))
+            && typeof relabel.to === 'string' && /^[a-z]+$/.test(relabel.to))
+            ? ['--set-status', String(relabel.page), relabel.to] : []
+          args = ['add', '--page', String(page), ...relabelArgs]
         } else if (action === 'crawl-heads' && pageOk && Number(page) >= 1 && Number(page) <= 7738) {
           args = ['crawl-heads', '--page', String(page)]
         } else if (action === 'crawl-entry' && typeof codepoint === 'number' && Number.isInteger(codepoint)

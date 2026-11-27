@@ -588,20 +588,23 @@ describe("点格式化：先把未录的圈注预览都确认掉，再格式化"
     expect(toast.success).toHaveBeenLastCalledWith("@1 已是标准写法，无需格式化");
   });
 
-  it("点「格式化并初校」：同样先确认预览，确认、格式化两次写盘之后才改标签、加页", async () => {
+  it("点「格式化并初校」：同样先确认预览，确认、格式化两次写盘之后才加页（改标签捎带在加页请求里）", async () => {
     await openPage(draft, standard);
     vi.mocked(fetch).mockClear(); // 挂载、识别字格、查余画的请求不算
     await act(async () => button("格式化并初校").click());
     await saved();
     expect(sent()).toEqual([[accepted, undefined, confirmed], [standard, "format", []]]);
     /** 这之后发出的请求按先后（重读清单的不算） */
+    const pageTool = vi.mocked(fetch).mock.calls
+      .filter(([url]) => url === "/dataset/page-tool")
+      .map(([, init]) => JSON.parse(String(init?.body)) as { action?: string; setStatus?: unknown });
     const order = vi.mocked(fetch).mock.calls
       .map(([url, init]) => url === "/dataset/save" ? "save" : (JSON.parse(String(init?.body)) as { action?: string }).action)
       .filter((what) => what === "save" || what === "status" || what === "add");
-    expect(order).toEqual(["save", "save", "status", "add"]);
-    expect(vi.mocked(toast.success).mock.calls.map(([message]) => message).slice(-3)).toEqual([
+    expect(order).toEqual(["save", "save", "add"]);
+    expect(pageTool.find((body) => body.action === "add")?.setStatus).toEqual({ page: 1, to: "first" });
+    expect(vi.mocked(toast.success).mock.calls.map(([message]) => message).slice(-2)).toEqual([
       "@1 已格式化（先确认 3 处圈注；流式＋均式排版、括号归一、字头独占一行）并保存 0001.gj",
-      "@1 标签已改为「初校」",
       "已添加 @2",
     ]);
     expect(insertText).not.toHaveBeenCalled();

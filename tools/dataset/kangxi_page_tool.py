@@ -14,6 +14,9 @@
                         时自动续入）→ 回补本页未编码字形 svg 缓存 →
                         manifest.json 追加该页（status=draft）
                         → 后台预取 N+1（独立进程 prefetch-run，不阻塞 add 退出）
+                        → 响应带回最新清单（index）
+     [--set-status PAGE TO]
+                        先改那一页的标签并落盘，成了再加页（校对页「格式化并初校」用）
   status --page N --to draft|first|final
                         改页标签（草稿/初校/精校），只写 manifest
   dataset-index         只读当前 manifest 和 dataset-config.json
@@ -70,6 +73,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import io
 import json
 import os
@@ -81,6 +85,7 @@ import sqlite3
 import subprocess
 import sys
 from datetime import date
+from importlib import metadata
 from pathlib import Path
 from typing import NamedTuple
 
@@ -819,6 +824,55 @@ def _page_entry_details(chars: list[dict], page: int, store) -> dict:
             for item in chars if item["char"]}
 
 
+# 同一张图连续没得到可用结果后，重试间隔逐次拉长（秒），到头就一天一次。识别服务按图像内容去重，
+# 连失败结果也存着：空页、封面、被上游拒掉的图，重试多少次都是同一个结果，只是白占服务。
+OCR_RETRY_BACKOFF = (900, 1800, 3600, 7200, 14400, 28800, 57600, 86400)
+
+
+def _attempt_file(page: int, kind: str) -> Path:
+    # 放在 OCR 缓存目录下：换了缓存目录（测试、别的库）记账也跟着走
+    return paths.OCR_CACHE_DIR / "attempts" / f"{kind}-{page:04d}.json"
+
+
+def ocr_attempt_failed(page: int, sha: str, kind: str) -> int:
+    """一次识别没得到可用结果：按图指纹记一笔，返回这张图累计几次。记不上不影响调用方。"""
+    entry = _read_cache(_attempt_file(page, kind)) or {}
+    fails = entry.get("fails", 0) + 1 if sha and entry.get("sha256") == sha else 1
+    try:
+        _atomic_json(_attempt_file(page, kind), {"page": page, "sha256": sha, "fails": fails, "last": time.time()})
+    except (TypeError, ValueError, OSError):
+        pass
+    return fails
+
+
+def ocr_attempt_succeeded(page: int, kind: str) -> None:
+    try:
+        _attempt_file(page, kind).unlink()
+    except OSError:
+        pass
+
+
+def ocr_retry_delay(page: int, sha: str, kind: str, now: float | None = None) -> float:
+    """这一页还要等多少秒才该再试；现在就该试、或没有失败记录（图换了也算）→ 0。"""
+    entry = _read_cache(_attempt_file(page, kind))
+    if not entry or not sha or entry.get("sha256") != sha or not entry.get("fails"):
+        return 0.0
+    try:
+        fails, last = int(entry["fails"]), float(entry["last"])
+    except (KeyError, TypeError, ValueError):
+        return 0.0
+    waited = (now if now is not None else time.time()) - last
+    return max(0.0, OCR_RETRY_BACKOFF[min(fails, len(OCR_RETRY_BACKOFF)) - 1] - waited)
+
+
+def ocr_backoff_wait(store: kangxi_store.KangxiStore, kind: str) -> float:
+    """还有页在重试退避里时，最早到期的那一页还要等多少秒；没有 → 0。"""
+    with store._conn() as c:
+        rows = [(r[0], r[1]) for r in c.execute(
+            "SELECT page, scan_sha256 FROM pages WHERE scan_sha256 IS NOT NULL")]
+    return min((delay for page, sha in rows if (delay := ocr_retry_delay(page, sha, kind)) > 0), default=0.0)
+
+
 def page_ocr(page: int, model: str = "paddle",
              store: kangxi_store.KangxiStore | None = None, *, force: bool = False) -> str | None:
     """给定页码 → 该页扫描图的 OCR 文本（markdown）；不可得返回 None。
@@ -857,13 +911,66 @@ def page_columns(page: int, store: kangxi_store.KangxiStore | None = None) -> di
     majors[8]（大列，每项 kind=pair|wide、x1/x2、minors[2] 小列：
     x1/x2/cx + y1/y2 墨迹范围 + cap/chars_est + bound detected|grid）。
     分割失败时含 "error" 键——判断口径同 ocr_regroup_bands。numpy/Pillow
-    惰性导入，即时计算不缓存（单页亚秒级）。
+    惰性导入。结果存 var/ocr-cache/column-seg（加页的后台预取会给下一页先算好）：
+    它只取决于图像字节、列分割源码和版面分析给的正文框，任一变了就重算。
     """
     img = page_image(page, store)
     if img is None:
         return {"page": page, "error": "扫描图不存在（store 与 manifest 均未定位到）"}
+    seg = _column_seg()
+    with run_timing.stage("columns.cache_read", page=page) as step:
+        sha, vl = _file_sha256(img.path), seg.block_bbox_for(page)
+        cached = _column_seg_cache_read(page, sha, vl)
+        if step is not None:
+            step["hit"] = cached is not None
+    if cached is not None:
+        return cached
     with run_timing.stage("columns.segment", page=page):
-        return _column_seg().segment(page, img_path=str(img.path))
+        result = seg.segment(page, img_path=str(img.path))
+    _column_seg_cache_write(page, sha, vl, result)
+    return result
+
+
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _column_seg_algorithm() -> str:
+    """列分割结果除图像外还依赖什么：列分割源码与数值库的版本。"""
+    digest = hashlib.sha256()
+    src = EVAL / "kangxi_column_seg.py"
+    digest.update(src.read_bytes() if src.is_file() else b"absent")
+    for lib in ("numpy", "Pillow"):
+        try:
+            digest.update(f"{lib} {metadata.version(lib)}".encode())
+        except metadata.PackageNotFoundError:
+            pass
+    return digest.hexdigest()
+
+
+def _column_seg_cache_read(page: int, sha: str, vl: tuple | None) -> dict | None:
+    """上次（多半是预取预热）留下的列分割结果；图、源码、版面分析的正文框任一变了就不认。"""
+    entry = _read_cache(paths.COLUMN_SEG_CACHE_DIR / f"{page:04d}.json")
+    wanted = list(vl) if vl is not None else None
+    if (not entry or not sha or entry.get("sha256") != sha or entry.get("page") != page
+            or entry.get("algorithm") != _column_seg_algorithm() or entry.get("vl") != wanted
+            or not isinstance(entry.get("result"), dict) or "majors" not in entry["result"]):
+        return None
+    return entry["result"]
+
+
+def _column_seg_cache_write(page: int, sha: str, vl: tuple | None, result: dict) -> None:
+    """存给下一次用；存不上（结果转不成 JSON、磁盘问题）只是下次再算。"""
+    try:
+        _atomic_json(paths.COLUMN_SEG_CACHE_DIR / f"{page:04d}.json",
+                     {"page": page, "sha256": sha, "algorithm": _column_seg_algorithm(),
+                      "vl": list(vl) if vl is not None else None, "result": result})
+    except (TypeError, ValueError, OSError):
+        pass
 
 
 def _atomic_json(path: Path, value: dict) -> None:
@@ -953,11 +1060,16 @@ def page_column_ocr(page: int, model: str = "paddle",
             out.append({"index": j + 1, "x1": maj["x1"], "x2": maj["x2"],
                         "box": box, "markdown": md})
     if all(c["markdown"] is None for c in out):
+        ocr_attempt_failed(page, img_found.sha256, "column")
         return None
     with run_timing.stage("columns.cache_write", page=page):
         _atomic_json(paths.OCR_CACHE_DIR / "columns" / f"{page:04d}.json",
                      {"page": page, "sha256": img_found.sha256, "model": model,
                       "columns": out, "fetched_at": date.today().isoformat()})
+    if column_ocr_complete(out):
+        ocr_attempt_succeeded(page, "column")
+    else:
+        ocr_attempt_failed(page, img_found.sha256, "column")
     return out
 
 
@@ -1058,7 +1170,6 @@ def ocr_submit_markdown(payload: bytes, filename: str) -> str | None:
         deadline = time.time() + 600
         with run_timing.stage("ocr.poll", file=filename) as poll_step:
             while time.time() < deadline:
-                time.sleep(3)
                 polls += 1
                 if poll_step is not None:
                     poll_step["polls"] = polls
@@ -1069,6 +1180,9 @@ def ocr_submit_markdown(payload: bytes, filename: str) -> str | None:
                     break
                 if view.get("error") is not None:
                     return None
+                # 没好才等。先查后等：服务按图像内容去重，见过的图（连失败结果也算）当场就给已存的结果，
+                # 先睡 3 秒会让每次重复尝试都白等这么久（2026-11-27 实测 3.1 秒 → 0.05 秒）
+                time.sleep(3)
             else:
                 return None
     except Exception:
@@ -1101,7 +1215,9 @@ def _ocr_markdown(page: int, store: kangxi_store.KangxiStore, *, force: bool = F
     md = ocr_submit_markdown(data, img.name)
     with run_timing.stage("ocr.cache_write", page=page, written=bool(md)):
         if not md or not ocr_cache_write(page, store, md, sha=sha):
+            ocr_attempt_failed(page, sha, "page")
             return None
+    ocr_attempt_succeeded(page, "page")
     return md
 
 
@@ -2420,7 +2536,15 @@ def _prefetch_pipeline(nxt: int) -> list[dict]:
         except (Exception, SystemExit) as e:  # noqa: BLE001 —— SystemExit：外置盘未挂载
             logging.info(f"@{nxt} svg 缓存异常: {e}")
             done("svg", False, f"异常 {type(e).__name__}: {e}")
-        # ⑤ 字格检测预热：校对页一打开就要这份结果（现算均值近 3 秒、最长 6 秒），而下一页此刻
+        # ⑤ 列分割预热：加页时「按大列重组」要用它（现算均值 0.37 秒），结果只取决于图、源码和版面框，先算好存下
+        try:
+            with run_timing.stage("columns.warm", page=nxt):
+                res = page_columns(nxt, store)
+            done("columns", "error" not in res, f"大列 {len(res.get('majors', []))}")
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            logging.info(f"@{nxt} 列分割预热异常: {e}")
+            done("columns", False, f"异常 {type(e).__name__}: {e}")
+        # ⑥ 字格检测预热：校对页一打开就要这份结果（现算均值近 3 秒、最长 6 秒），而下一页此刻
         #    正处在空闲期。与校对页的请求写同一份磁盘缓存（图像字节＋检测源码指纹），检测代码
         #    一变缓存自动作废、照常现算。下一页还没进清单，所以直接把库里的原图交给它。
         try:
@@ -2476,7 +2600,9 @@ def _prefetch_inflight(page: int) -> bool:
     return f"prefetch-run --page {page}" in out
 
 
-def cmd_add(page: int) -> dict:
+def cmd_add(page: int, set_status: tuple[int, str] | None = None) -> dict:
+    """加页。set_status=(页码, 标签)：先改那一页的标签并落盘，成了再加页——校对页的「格式化并初校」
+    把这两步并进一次请求，先后与失败时的结果和分两次请求时相同（标签没改成不加页；加页没成，改好的标签留着）。"""
     _log_ts(f"add @{page} 开始")
     run_timing.note(prefetch_inflight=_prefetch_inflight(page))
     manifest = load_manifest()
@@ -2485,6 +2611,10 @@ def cmd_add(page: int) -> dict:
         raise RuntimeError(f"页 {page} 已在数据集中")
     if not 1 <= page <= 7738:
         raise RuntimeError(f"页码 {page} 超出站点范围 1-7738")
+    if set_status is not None:
+        with run_timing.stage("add.set_status", page=set_status[0]):
+            cmd_status(*set_status)  # 页不在数据集、标签不认识：这里抛，后面的事都不做
+        manifest = load_manifest()
 
     # add 自己不写库（缺的数据由抓取子进程补，它们各写各的）：用只读连接，不去抢库的写锁。
     # 库是回滚日志模式，别处一条慢查询持有的读锁就足以让可写构造等上数秒（2026-11-27 @1053 实发）
@@ -2610,6 +2740,13 @@ def cmd_add(page: int) -> dict:
     # 后台预取 n+1：独立进程，不阻塞本进程退出（HTTP 响应 ~1s 内返回）
     prefetch_next_page(page)
 
+    # 最新的清单随响应回去：校对页不必再读一遍。读不到就不带（加页已经做完了，不能因此报失败），
+    # 前端照旧重读清单
+    try:
+        index_payload = {"index": cmd_dataset_index()}
+    except Exception:  # noqa: BLE001 —— 清单只是顺带，任何读不出来都不该让做完的加页报失败
+        index_payload = {}
+
     return {
         "ok": True,
         "page": page,
@@ -2618,6 +2755,7 @@ def cmd_add(page: int) -> dict:
         "gj": str(gj_path.relative_to(REPO)),
         "status": "draft",
         "label": STATUS_LABELS["draft"],
+        **index_payload,
     }
 
 
@@ -2689,6 +2827,8 @@ def main() -> int:
     cs.add_argument("--codepoints", type=int, nargs="+", required=True)
     a = sub.add_parser("add")
     a.add_argument("--page", type=int, required=True)
+    a.add_argument("--set-status", nargs=2, metavar=("PAGE", "TO"),
+                   help="先改这一页的标签（draft/first/final）并落盘，成了再加页")
     s = sub.add_parser("status")
     s.add_argument("--page", type=int, required=True)
     s.add_argument("--to", required=True)
@@ -2724,7 +2864,8 @@ def main() -> int:
         elif args.cmd in ("add", "prefetch-run"):
             run_timing.start_run("add" if args.cmd == "add" else "prefetch", args.page)
             try:
-                result = cmd_add(args.page) if args.cmd == "add" else cmd_prefetch_run(args.page)
+                result = (cmd_add(args.page, (int(args.set_status[0]), args.set_status[1])) if args.set_status
+                          else cmd_add(args.page)) if args.cmd == "add" else cmd_prefetch_run(args.page)
             except Exception as e:
                 run_timing.finish_run(ok=False, error=f"{type(e).__name__}: {e}")
                 raise

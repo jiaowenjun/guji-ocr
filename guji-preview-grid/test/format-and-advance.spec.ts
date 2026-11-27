@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // 编辑器工具栏「格式化并初校」：真实 DatasetView（只替换编辑器输入和无布局能力的外壳），与应用入口一样包在 StrictMode 里。
-// 三步依次做、前一步成了才做下一步：格式化并写盘 → 标签改为「初校」→ 添加新页。fetch 里的 /dataset/save 模拟服务端写盘，
-// /dataset/page-tool 记下 status、add 的先后，每一步都可以让它失败或悬着不回。
+// 依次做、前一件成了才做下一件：格式化并写盘 → 一次加页请求（后端先改标签并落盘、成了再加页）→ 翻到新页。
+// 加页的响应带回最新清单，页面不再重读；响应里没有清单时照旧重读。fetch 里的 /dataset/save 模拟服务端写盘，
+// /dataset/page-tool 记下 add 的先后，改标签、加页各自都可以让它失败或悬着不回。
 // 页上还有预览（未录的圈注、缺的 *）时先确认预览的那一段在 dataset-rings.spec.ts。
 import { StrictMode, act, createElement, useImperativeHandle, type ComponentProps, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -40,19 +41,26 @@ const sources: Record<number, string> = { 1: draft, 2: "@2\n\n#戊己\n", 3: "@3
 const disk: Record<number, string> = { ...sources };
 type Behavior = "ok" | "fail" | "hang";
 let saveBehavior: Behavior;
-/** 服务端对改标签、添加新页的处置 */
+/** 服务端对改标签、添加新页的处置（改标签并进加页请求，先于加页） */
 const tool: { status: Behavior; add: Behavior } = { status: "ok", add: "ok" };
+/** 加页的响应带不带清单 */
+let addReturnsIndex: boolean;
+/** 加页请求里捎带的改标签，按先后 */
+const relabels: Array<{ page: number; to: string }> = [];
 const saves: SaveRequest[] = [];
 /** 悬着不回的请求的放行函数 */
 const held: Array<() => void> = [];
 const hold = () => new Promise<void>((resolve) => { held.push(resolve); });
-/** 发出的请求按先后（只记 save、status、add、dataset-index） */
+/** 发出的请求按先后（记 save、add、dataset-index） */
 const calls: string[] = [];
-/** 三步各自的请求，去掉其间重读清单的 */
+/** 去掉重读清单的 */
 const steps = () => calls.filter((call) => call !== "dataset-index");
 /** 服务端的清单：页标签，以及新页 @3 加进来没有 */
 const labels: Record<number, string> = { 1: "draft", 2: "draft" };
 let added: boolean;
+const indexPages = () => (added ? [1, 2, 3] : [1, 2]).map((page) => ({
+  page, image: `${page}.jpg`, width: 1130, height: 1679, status: labels[page],
+}));
 const typed = (from: number, to: number, insert: string): DocChange => ({ ops: [{ from, to, insert }], event: "input.type", t: 5 });
 
 let root: Root | null;
@@ -96,6 +104,8 @@ beforeEach(async () => {
   localStorage.clear();
   saveBehavior = "ok";
   tool.status = "ok"; tool.add = "ok";
+  addReturnsIndex = true;
+  relabels.length = 0;
   saves.length = 0;
   held.length = 0;
   calls.length = 0;
@@ -112,29 +122,29 @@ beforeEach(async () => {
   });
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
     if (url === "/dataset/page-tool") {
-      const body = JSON.parse(String(init?.body)) as { action: string; page: number; status?: string };
+      const body = JSON.parse(String(init?.body)) as { action: string; page: number; setStatus?: { page: number; to: string } };
       if (body.action === "dataset-index") {
         calls.push("dataset-index");
-        return {
-          ok: true,
-          json: async () => ({ ok: true, config: KANGXI_DATASET, pages: (added ? [1, 2, 3] : [1, 2]).map((page) => ({
-            page, image: `${page}.jpg`, width: 1130, height: 1679, status: labels[page],
-          })) }),
-        };
-      }
-      if (body.action === "status") {
-        calls.push("status");
-        if (tool.status === "hang") await hold();
-        if (tool.status === "fail") return { ok: false, json: async () => ({ ok: false, error: "manifest.json 被占用" }) };
-        labels[body.page] = body.status!;
-        return { ok: true, json: async () => ({ ok: true, page: body.page, status: body.status, label: "初校" }) };
+        return { ok: true, json: async () => ({ ok: true, config: KANGXI_DATASET, pages: indexPages() }) };
       }
       if (body.action === "add") {
         calls.push("add");
+        // 捎带的改标签先做：没改成，后面的加页不做
+        const relabel = body.setStatus;
+        if (relabel) {
+          relabels.push(relabel);
+          if (tool.status === "hang") await hold();
+          if (tool.status === "fail") return { ok: false, json: async () => ({ ok: false, error: `页 ${relabel.page} 不在数据集中` }) };
+          labels[relabel.page] = relabel.to;
+        }
         if (tool.add === "hang") await hold();
         if (tool.add === "fail") return { ok: false, json: async () => ({ ok: false, error: `页 ${body.page} 已在数据集中` }) };
         added = true;
-        return { ok: true, json: async () => ({ ok: true, page: body.page, counts: { chars: 2, with_text: 2, unencoded: 0 }, summaries: ["前页续入：@1 字头「甲」余 2 段"] }) };
+        return { ok: true, json: async () => ({
+          ok: true, page: body.page, counts: { chars: 2, with_text: 2, unencoded: 0 }, summaries: ["前页续入：@1 字头「甲」余 2 段"],
+          // 后端读不到清单时不带这一项
+          ...(addReturnsIndex ? { index: { ok: true, config: KANGXI_DATASET, pages: indexPages() } } : {}),
+        }) };
       }
       return { ok: false, status: 400, json: async () => ({ ok: false, error: "Unexpected action" }) };
     }
@@ -165,20 +175,24 @@ afterEach(async () => {
 });
 
 describe("编辑器工具栏「格式化并初校」", () => {
-  it("三步依次做：格式化并写盘 → 标签改为「初校」→ 添加清单最大页的下一页，加完翻到新页", async () => {
+  it("依次做：格式化并写盘 → 一次加页请求先改标签后加页，清单随响应回来、不再重读，加完翻到新页", async () => {
     expect(standard).not.toBe(draft);
     expect(button("格式化并初校").title).toContain("页标签改为「初校」");
     await advance();
-    expect(steps()).toEqual(["save", "status", "add"]);
+    expect(steps()).toEqual(["save", "add"]);
+    expect(relabels).toEqual([{ page: 1, to: "first" }]);
     expect(saves).toEqual([{ page: 1, content: standard, changes: [], reason: "format" }]);
     expect(disk[1]).toBe(standard);
     expect(labels[1]).toBe("first");
     expect(added).toBe(true);
+    // 挂载时读过清单（严格模式下两遍），加页之后没有再读：用的是加页响应里带回来的
+    expect(calls.lastIndexOf("dataset-index")).toBeLessThan(calls.indexOf("save"));
     expect(toast.success).toHaveBeenLastCalledWith("已添加 @3", expect.objectContaining({
-      description: "字头 2 个，含释义 2，未编码 0；前页续入：@1 字头「甲」余 2 段",
+      description: "字头 2 个，含释义 2，未编码 0；前页续入：@1 字头「甲」余 2 段；@1 标签已改为「初校」",
     }));
     // 新页进了清单，翻过去了；本页的标签读回来是「初校」
     expect(header()).toContain(".gj 编辑器 · @3");
+    expect(labelButton().textContent).toContain("初校");
     expect(editor.value).toBe(sources[3]);
     expect(button("重置").disabled).toBe(true);
     expect(button("格式化并初校").disabled).toBe(false);
@@ -197,7 +211,7 @@ describe("编辑器工具栏「格式化并初校」", () => {
     expect(steps()).toEqual(["save"]);
 
     await release();
-    expect(steps()).toEqual(["save", "status", "add"]);
+    expect(steps()).toEqual(["save", "add"]);
     expect(header()).toContain(".gj 编辑器 · @3");
   });
 
@@ -210,17 +224,17 @@ describe("编辑器工具栏「格式化并初校」", () => {
     expect(editor.value).toBe(standard);
     expect(header()).toContain("未保存：内容首行应为 @1，实际是 x");
     expect(toast.error).toHaveBeenCalledWith("@1 没保存上：内容首行应为 @1，实际是 x", expect.objectContaining({ duration: Infinity }));
-    expect(toast.success).not.toHaveBeenCalledWith("@1 标签已改为「初校」");
+    expect(relabels).toEqual([]);
     expect(button("格式化并初校").disabled).toBe(false);
 
     saveBehavior = "ok";
     await advance();
-    expect(steps()).toEqual(["save", "save", "status", "add"]);
+    expect(steps()).toEqual(["save", "save", "add"]);
     expect(saves[1]).toMatchObject({ page: 1, content: standard, reason: "format" }); // 重试仍是那次整篇改写
     expect(header()).toContain(".gj 编辑器 · @3");
   });
 
-  it("已是标准写法、没有没写盘的改动：不写盘，直接改标签、加页", async () => {
+  it("已是标准写法、没有没写盘的改动：不写盘，直接加页（请求里捎带改标签）", async () => {
     disk[1] = standard;
     await act(async () => root!.unmount());
     document.body.replaceChildren();
@@ -229,7 +243,8 @@ describe("编辑器工具栏「格式化并初校」", () => {
     calls.length = 0;
 
     await advance();
-    expect(steps()).toEqual(["status", "add"]);
+    expect(steps()).toEqual(["add"]);
+    expect(relabels).toEqual([{ page: 1, to: "first" }]);
     expect(saves).toEqual([]);
     expect(toast.success).toHaveBeenCalledWith("@1 已是标准写法，无需格式化");
     expect(labels[1]).toBe("first");
@@ -247,7 +262,7 @@ describe("编辑器工具栏「格式化并初校」", () => {
     expect(steps()).toEqual([]);
 
     await advance();
-    expect(steps()).toEqual(["save", "status", "add"]);
+    expect(steps()).toEqual(["save", "add"]);
     expect(saves).toHaveLength(1);
     // 送出的是键入的那一笔改动，不是整篇改写
     expect(saves[0]).toMatchObject({ page: 1, content: edited, changes: [change] });
@@ -257,19 +272,22 @@ describe("编辑器工具栏「格式化并初校」", () => {
     expect(header()).toContain(".gj 编辑器 · @3");
   });
 
-  it("改标签没成功：不加页。格式化的结果已经写盘，出错通知留着；再点一次从改标签接着做", async () => {
+  it("改标签没成功：不加页，标签也没变。格式化的结果已经写盘，出错通知留着；再点一次接着做完", async () => {
     tool.status = "fail";
     await advance();
-    expect(steps()).toEqual(["save", "status"]);
+    expect(steps()).toEqual(["save", "add"]);
+    expect(relabels).toEqual([{ page: 1, to: "first" }]);
     expect(disk[1]).toBe(standard);
+    expect(labels[1]).toBe("draft");
     expect(added).toBe(false);
     expect(header()).toContain(".gj 编辑器 · @1");
-    expect(toast.error).toHaveBeenCalledWith("manifest.json 被占用", { duration: Infinity });
+    expect(labelButton().textContent).toContain("草稿");
+    expect(toast.error).toHaveBeenLastCalledWith("添加 @3 失败", expect.objectContaining({ description: "页 1 不在数据集中", duration: Infinity }));
     expect(button("格式化并初校").disabled).toBe(false);
 
     tool.status = "ok";
     await advance();
-    expect(steps()).toEqual(["save", "status", "status", "add"]);
+    expect(steps()).toEqual(["save", "add", "add"]);
     expect(saves).toHaveLength(1);
     expect(header()).toContain(".gj 编辑器 · @3");
   });
@@ -277,32 +295,40 @@ describe("编辑器工具栏「格式化并初校」", () => {
   it("改标签悬着的时候不加页；加页、改标签的入口都停用", async () => {
     tool.status = "hang";
     await advance();
-    expect(steps()).toEqual(["save", "status"]);
+    expect(steps()).toEqual(["save", "add"]);
     expect(button("格式化并初校").disabled).toBe(true);
     expect(labelButton().disabled).toBe(true);
     expect(toast.success).toHaveBeenLastCalledWith("@1 已格式化（占位空格→* 1 处；流式＋均式排版、括号归一、字头独占一行）并保存 0001.gj");
 
     await release();
-    expect(steps()).toEqual(["save", "status", "add"]);
+    expect(steps()).toEqual(["save", "add"]);
+    expect(header()).toContain(".gj 编辑器 · @3");
   });
 
-  it("添加新页没成功：格式化、改标签的结果留着，出错通知说明原因，入口恢复", async () => {
+  it("添加新页没成功：格式化、改标签的结果留着，出错通知说明原因，入口恢复；再点一次把页加上", async () => {
     tool.add = "fail";
     await advance();
-    expect(steps()).toEqual(["save", "status", "add"]);
+    expect(steps()).toEqual(["save", "add"]);
     expect(disk[1]).toBe(standard);
     expect(labels[1]).toBe("first");
+    expect(labelButton().textContent).toContain("初校");
     expect(toast.error).toHaveBeenLastCalledWith("添加 @3 失败", expect.objectContaining({ description: "页 3 已在数据集中", duration: Infinity }));
     expect(header()).toContain(".gj 编辑器 · @1");
     expect(button("格式化并初校").disabled).toBe(false);
     expect(button("添加新页").disabled).toBe(false);
     expect(labelButton().disabled).toBe(false);
+
+    tool.add = "ok";
+    await advance();
+    expect(steps()).toEqual(["save", "add", "add"]);
+    expect(saves).toHaveLength(1);
+    expect(header()).toContain(".gj 编辑器 · @3");
   });
 
   it("添加进行中：加页、改标签、格式化的入口都停用，加完恢复", async () => {
     tool.add = "hang";
     await advance();
-    expect(steps()).toEqual(["save", "status", "add"]);
+    expect(steps()).toEqual(["save", "add"]);
     expect(toast.loading).toHaveBeenLastCalledWith("正在添加 @3…");
     for (const label of ["格式化并初校", "格式化", "添加中…"]) expect(button(label).disabled, label).toBe(true);
     expect(labelButton().disabled).toBe(true);
@@ -329,6 +355,16 @@ describe("编辑器工具栏「格式化并初校」", () => {
     await release();
     expect(header()).toContain(".gj 编辑器 · @3");
     expect(labels[1]).toBe("draft");
+    expect(relabels).toEqual([]); // 单独加页不捎带改标签
+  });
+
+  it("加页的响应没带清单（后端读不到）：照旧重读一遍清单，再翻到新页", async () => {
+    addReturnsIndex = false;
+    await advance();
+    expect(calls.slice(-3)).toEqual(["save", "add", "dataset-index"]);
+    expect(calls.slice(0, -3).every((call) => call === "dataset-index")).toBe(true);
+    expect(labels[1]).toBe("first");
+    expect(header()).toContain(".gj 编辑器 · @3");
   });
 
   it("「格式化」照旧只格式化并写盘：不改标签、不加页；两个按钮挨着，「格式化并初校」在后", async () => {

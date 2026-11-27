@@ -80,7 +80,10 @@ class OcrCacheTest(unittest.TestCase):
             partial = kpt.page_column_ocr(367, store=self.store)
             self.assertFalse(kpt.column_ocr_complete(partial))
             self.assertFalse(kpt.column_cache_valid(367, self.store))
+            # 没补齐就记一笔退避；补齐了清掉
+            self.assertGreater(kpt.ocr_retry_delay(367, 'sha', 'column'), 0)
             complete = kpt.page_column_ocr(367, store=self.store)
+            self.assertEqual(kpt.ocr_retry_delay(367, 'sha', 'column'), 0)
             self.assertEqual(submit.call_count, 9)
             self.assertEqual(complete[0]['markdown'], '')
             self.assertEqual(complete[1]['markdown'], '补成')

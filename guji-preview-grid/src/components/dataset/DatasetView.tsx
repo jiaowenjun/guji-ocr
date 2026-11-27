@@ -97,7 +97,13 @@ function useDatasetIndex() {
     };
   }, [reloadKey]);
   const reload = useCallback(() => setReloadKey((k) => k + 1), []);
-  return { index, config, error, reload };
+  /** 不重读清单，直接用一次请求捎带回来的（加页的响应里有） */
+  const apply = useCallback((data: { source?: string; config?: unknown; pages: PageEntry[] }) => {
+    setConfig(resolveDatasetIndexConfig(data.config, data.source));
+    setIndex(data.pages);
+    setError(null);
+  }, []);
+  return { index, config, error, reload, apply };
 }
 
 /** 各页 .gj 原文缓存；ensure() 缺失即取（含预取），失败页可重试 */
@@ -132,7 +138,7 @@ export function DatasetView({
 }: {
   editorTheme?: "light" | "dark";
 }) {
-  const { index, config, error, reload } = useDatasetIndex();
+  const { index, config, error, reload, apply } = useDatasetIndex();
   const [idx, setIdx] = useState(0);
   // 页清单状态筛选（默认全显；只作用于清单列表，翻页仍在全集循环）
   const [statusFilter, setStatusFilter] = useState<Set<NonNullable<PageEntry["status"]>>>(
@@ -262,9 +268,11 @@ export function DatasetView({
   // 直接添加的下一页：清单最大页 +1，封顶 7738，无需二次确认（「添加新页」与「格式化并初校」共用）
   const nextPage = Math.min(7738, (index?.[index.length - 1]?.page ?? 312) + 1);
 
-  /** 添加新页：桥接 kangxi_page_tool.py（sqlite 优先，缺则增量爬取），完成后刷新清单并跳转。
+  /** 添加新页：桥接 kangxi_page_tool.py（sqlite 优先，缺则增量爬取），完成后跳到新页。
+   *  响应带回最新清单（index），不必再读一遍；响应里没有就照旧重读。
+   *  setStatus：「格式化并初校」把「本页标签改为初校」并进这一次请求——后端先改标签并落盘，成了再加页。
    *  新页页首接着上一页末字头的余文，取的是盘上的上一页 .gj：上一页有没写盘的改动，先写盘再添加 */
-  const addPage = async (n: number) => {
+  const addPage = async (n: number, setStatus?: { page: number; to: NonNullable<PageEntry["status"]> }) => {
     if (!Number.isInteger(n) || n < 1 || n > 7738) {
       toast.error(`页码应为 1-7738 的整数（当前：${n}）`, { duration: Infinity });
       return;
@@ -278,14 +286,18 @@ export function DatasetView({
       const data = await callPageTool<{
         counts?: { chars: number; unencoded: number; with_text: number };
         summaries?: string[];
-      }>({ action: "add", page: n });
-      timing.lap("add"); // 点击到响应返回：网络往返＋Python 进程全程
+        index?: { source?: string; config?: unknown; pages: PageEntry[] };
+      }>({ action: "add", page: n, ...(setStatus ? { setStatus } : {}) });
+      timing.lap("add"); // 点击到响应返回：网络往返＋Python 进程全程（并进来的改标签也在里面）
       const { counts, summaries } = data;
-      reload();
+      if (data.index) apply(data.index);
+      else reload();
       setJumpTo(n);
       toast.success(`已添加 @${n}`, {
         id: notification,
-        description: `字头 ${counts?.chars ?? "?"} 个，含释义 ${counts?.with_text ?? "?"}，未编码 ${counts?.unencoded ?? 0}${summaries?.length ? "；" + summaries.join("；") : ""}`,
+        description: `字头 ${counts?.chars ?? "?"} 个，含释义 ${counts?.with_text ?? "?"}，未编码 ${counts?.unencoded ?? 0}${summaries?.length ? "；" + summaries.join("；") : ""}${
+          setStatus ? `；@${setStatus.page} 标签已改为「${STATUS_META[setStatus.to].label}」` : ""
+        }`,
       });
     } catch (e) {
       toast.error(`添加 @${n} 失败`, {
@@ -293,6 +305,8 @@ export function DatasetView({
         description: e instanceof Error ? e.message : String(e),
         duration: Infinity,
       });
+      // 捎带的改标签可能已经落盘、只是加页那一段没成：重读清单，标签按钮照实显示
+      if (setStatus) reload();
       timing.lap("add"); // 失败等了多久同样要记
       flow.current = null;
       timing.send(false);
@@ -430,6 +444,7 @@ export function DatasetView({
   };
 
   /** 「格式化并初校」：收尾的三件事一步做完，前一件成了才做下一件——格式化并写盘 → 标签改为「初校」→ 添加新页。
+   *  后两步并进一次加页请求：后端先改标签并落盘，成了再加页。
    *  新页页首接着本页末字头的余文，加页时读的是盘上的本页：写盘没成功就停下，不改标签、不加页。改标签没成功也不加页——
    *  加完就翻到新页去了，这一步没做成没人看见。
    *  从格式化起就置 addBusy：三步里加页、改标签、格式化的入口都不再响应，连点两下不会加出两页 */
@@ -444,12 +459,11 @@ export function DatasetView({
         return;
       }
       timing.lap("format");
-      if (!(await setStatusOf("first"))) {
+      if (page === undefined) {
         flow.current = null;
         return;
       }
-      timing.lap("status");
-      await addPage(nextPage);
+      await addPage(nextPage, { page, to: "first" });
     } finally {
       setAddBusy(false);
     }
