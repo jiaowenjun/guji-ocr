@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-27T15:53:42+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching the patcher; scratch copies in memory only",
+  "gate": 4.5,
+  "scores": {
+    "composition": 1.871,
+    "left-half-only": 5.093,
+    "right-half-only": 7.628,
+    "卾-the-donor": 2.236,
+    "卵-the-donor": 4.151,
+    "咢-near": 4.021,
+    "卪-near": 5.995,
+    "卩-near": 6.12,
+    "鄂-near": 1.554
+  },
+  "decision": "The scan score is a regression tripwire here, not a target: the glyph follows the small font, not the woodblock (user rule, 2026-11-26). The glyph is the 咢 of 卾 with the right half of 卵 as the user specified. The headword 卾 of plane0 is itself printed with a dotted 卩 on the right: the nearest form, recorded here as a control, not the same glyph (its dot is small, low and joined to the outline; the right half here is wider and carries a slanting stroke inside). The gate rejects a missing half (left alone and right alone are recorded as controls)."
+}

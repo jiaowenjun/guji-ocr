@@ -1,0 +1,232 @@
+{
+  "checked_at": "2026-11-27T19:17:03+08:00",
+  "operation": {
+    "version": 1,
+    "at": "2026-11-27T19:11:27+08:00",
+    "operation": "insert",
+    "results": [
+      {
+        "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+        "scheme": "compose",
+        "source": "tools/dataset/font-sources/e71f-songti-v1.json",
+        "sha256_before": "05985d96a1ea452c77acc4e806b33aa3305309bda37ca1fa7fe57d4f4400a2bf",
+        "sha256_after": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+        "bytes_before": 17261712,
+        "bytes_after": 17262200,
+        "chamfer": 1.871,
+        "chamfer_gate": 4.5,
+        "cmap_before": 30728,
+        "cmap_after": 30729,
+        "other_glyphs_and_metrics_unchanged": true,
+        "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.05985d96a1ea452c77acc4e806b33aa3305309bda37ca1fa7fe57d4f4400a2bf.ttf"
+      }
+    ],
+    "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1"
+  },
+  "font_before": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "05985d96a1ea452c77acc4e806b33aa3305309bda37ca1fa7fe57d4f4400a2bf",
+    "bytes": 17261712,
+    "cmap": 30728,
+    "glyph_order": 30824,
+    "has_E71F": false
+  },
+  "final_font": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+    "bytes": 17262200,
+    "cmap": 30729,
+    "glyph_order": 30825,
+    "has_E71F": true
+  },
+  "insertion": {
+    "glyph": {
+      "name": "uniE71F",
+      "contours": 8,
+      "points": 159,
+      "bbox": [
+        22,
+        -120,
+        1002,
+        807
+      ],
+      "hmtx": [
+        1024,
+        22
+      ],
+      "vmtx": [
+        1024,
+        22
+      ],
+      "compiled_sha256": "4d684e0918ca54333de0b4b189a0f937a106c57585ebb5eff9a752287f881e65"
+    },
+    "taken": {
+      "left_half_of_卾": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "right_half_of_卵": [
+        1,
+        2
+      ]
+    },
+    "layout": {
+      "left_half": "the six contours of the 咢 of 卾, where 卾 has them",
+      "right_half": "the right half of 卵 at its own size, on the place of the right half of 卾: base on base, left edge on left edge",
+      "right_shift_native": [
+        123,
+        7
+      ],
+      "gap_between_the_halves_native": 7.9,
+      "common": [
+        0.979
+      ],
+      "shift": [
+        -18.14,
+        -9.37
+      ],
+      "ink_box": [
+        22.0,
+        -120.0,
+        1002.0,
+        807.13
+      ],
+      "right_top_below_left_top": 47.97,
+      "right_base_below_left_base": 20.56,
+      "gap_between_the_halves": 27.31
+    },
+    "the_halves": {
+      "half_gap": 27.31,
+      "left_box": [
+        22.0,
+        -99.44,
+        628.12,
+        807.13
+      ],
+      "right_box": [
+        635.85,
+        -120.0,
+        1002.0,
+        759.16
+      ]
+    },
+    "part_boxes": {
+      "左半（卾的咢：两个口与亏）": [
+        22.0,
+        -99.44,
+        628.12,
+        807.13
+      ],
+      "右半（卵的卩带钩）": [
+        635.85,
+        -120.0,
+        1002.0,
+        759.16
+      ],
+      "右半里的短斜竖（卵的）": [
+        742.56,
+        360.7,
+        864.42,
+        571.19
+      ]
+    },
+    "part_probe": {
+      "parts_in_the_union": [
+        "左半（卾的咢：两个口与亏）",
+        "右半（卵的卩带钩）",
+        "右半里的短斜竖（卵的）"
+      ],
+      "whole_px": 8996,
+      "part_px": [
+        5302,
+        3329,
+        365
+      ],
+      "iou_whole_vs_union": 1.0,
+      "part_pixels_not_in_whole": [
+        0,
+        0,
+        0
+      ],
+      "part_pixels_not_in_whole_ratio": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "whole_pixels_outside_parts": 0
+    },
+    "probe_controls": {
+      "咢": {
+        "whole_pixels_uncovered": 5302,
+        "share_of_the_glyph": 0.5894
+      },
+      "卩带钩": {
+        "whole_pixels_uncovered": 3329,
+        "share_of_the_glyph": 0.3701
+      },
+      "短斜竖": {
+        "whole_pixels_uncovered": 365,
+        "share_of_the_glyph": 0.0406
+      }
+    },
+    "rebuild_matches_production": true,
+    "corruption_rejected": [
+      "donor-hash-卾",
+      "donor-hash-卵",
+      "frozen-outline"
+    ]
+  },
+  "other_fonts": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "has_E71F": false,
+      "unchanged_since_baseline": true
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "has_E71F": false,
+      "unchanged_since_baseline": true
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9",
+      "bytes": 46628976,
+      "cmap": 49414,
+      "glyph_order": 49417,
+      "has_E71F": false,
+      "unchanged_since_baseline": true
+    }
+  ],
+  "all_previous_glyphs_and_metrics_unchanged": true,
+  "registry_shared_hashes_match": true,
+  "annotation": {
+    "path": "kangxi-gold/annotations/0742.gj",
+    "working_tree_sha256": "18b0c48794e41777b4d2451e360984d09151e3c8a3c9b9071cd414a55222a65f",
+    "working_tree_has_E71F": 0,
+    "working_tree_descriptive_left": 1,
+    "baseline": {
+      "working_tree_line": "也。亦作〈咢卪〉。與从邑作鄂者別。",
+      "committed_line": "也。亦作〈咢卪〉。與从邑作鄂者別。",
+      "working_tree_descriptive_count": 1,
+      "committed_descriptive_count": 1,
+      "working_tree_has_E71F": 0,
+      "note": "The draft carries the station's description 〈咢卪〉 where the form goes. After the insertion the description is replaced on disk by U+E71F and left for the proofreading batch."
+    }
+  },
+  "rollback": {
+    "git_head": "774175529e783c2a59774960ffb8e1e270d0044b",
+    "font_git_blob": "1a18d4d9017d905b69e0e310d2d9ee34ed6f410a"
+  }
+}

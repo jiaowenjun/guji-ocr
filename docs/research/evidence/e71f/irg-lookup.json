@@ -1,0 +1,45 @@
+{
+  "database": "IRG WS2024",
+  "page_version": "WS2024v5.0",
+  "retrieved": "2026-11-27",
+  "queries": [
+    {
+      "ids": "⿰咢卪",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B0%E5%92%A2%E5%8D%AA",
+      "http_bytes": 3851,
+      "record_not_found": true,
+      "sequence_numbers_seen": [],
+      "page_version_seen": []
+    },
+    {
+      "ids": "⿰咢卩",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B0%E5%92%A2%E5%8D%A9",
+      "http_bytes": 3851,
+      "record_not_found": true,
+      "sequence_numbers_seen": [],
+      "page_version_seen": []
+    },
+    {
+      "ids": "咢卪",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E5%92%A2%E5%8D%AA",
+      "http_bytes": 3850,
+      "record_not_found": true,
+      "sequence_numbers_seen": [],
+      "page_version_seen": []
+    },
+    {
+      "ids": "⿱吅亏",
+      "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B1%E5%90%85%E4%BA%8F",
+      "http_bytes": 3851,
+      "record_not_found": true,
+      "sequence_numbers_seen": [],
+      "page_version_seen": []
+    }
+  ],
+  "control": {
+    "query": "⿱丷丁",
+    "sequence_number": "00035",
+    "note": "the control query returned the known candidate in the lookup of U+E71E on the same day (docs/research/evidence/e71e/irg-lookup.json), so Record Not Found here is a real answer"
+  },
+  "result": "Record Not Found for ⿰咢卪, ⿰咢卩, 咢卪 and ⿱吅亏"
+}
