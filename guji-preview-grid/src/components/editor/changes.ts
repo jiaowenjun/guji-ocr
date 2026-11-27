@@ -13,8 +13,14 @@ export function changesOf(transactions: readonly Transaction[]): DocChange[] {
   for (const tr of transactions) {
     if (!tr.docChanged || tr.annotation(ExternalChange)) continue;
     const ops: EditOp[] = [];
+    // 同一次改动里各处的位置都相对改动前的全文；草稿变动历史是把 ops 按顺序施行到上一处改完的文本上
+    // （见 edit-ops.ts）。所以后面各处要加上前面各处的净增减——单处改动时两者相同，多处时就差在这里
+    let shift = 0;
     tr.changes.iterChanges((from, to, _fromA, _toB, inserted) => {
-      if (from !== to || inserted.length > 0) ops.push({ from, to, insert: inserted.toString() });
+      if (from === to && inserted.length === 0) return;
+      const insert = inserted.toString();
+      ops.push({ from: from + shift, to: to + shift, insert });
+      shift += insert.length - (to - from);
     });
     if (ops.length) changes.push({ ops, event: tr.annotation(Transaction.userEvent) ?? null, t: now });
   }

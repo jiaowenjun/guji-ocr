@@ -33,6 +33,7 @@
   `event` 常见值：`input.type` 键入与输入法（输入法的中间态 `input.type.compose` 也逐条记）、
   `delete.*` 删除、`paste` 粘贴、`undo` / `redo`、`input.hint` 点提示补 `*` 或圈注、
   `input.heading` 点工具栏「插入标题行」（在页首第一个字头前插入 `#**X部$`）、
+  `input.comment` 点工具栏「注释」（在光标处，或选区首行的选区起点与其后各行行首插入 `//：`；一次点击记一条）、
   `input.ring-confirm`、`input.star-confirm` 点「格式化」时自动补上的预览（先于格式化逐处补圈注 `#(标签)`、缺的 `*`，
   每处一条；逐个左键确认的仍记 `input.hint`）；
   自定义键位和 vim 的一部分改动没有事件名，记 `null`。

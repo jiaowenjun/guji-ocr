@@ -8,6 +8,7 @@ import { ExternalChange } from "@uiw/react-codemirror";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GujiEditor, type GujiEditorHandle } from "../src/components/editor/GujiEditor";
 import { changesOf, type DocChange } from "../src/components/editor/changes";
+import { applyOps } from "../scripts/dataset-save-plugin";
 import type { InlineHint } from "../src/components/editor/inline-hints";
 
 Object.defineProperties(Range.prototype, {
@@ -65,20 +66,28 @@ describe("编辑器上报逐处改动", () => {
     expect(reported()).toHaveLength(1);
   });
 
-  it("没有事件名的改动（自定义键位、vim 的一部分）记 null；一个事务里的多处改动合成一条", async () => {
+  it("没有事件名的改动（自定义键位、vim 的一部分）记 null；一个事务里的多处改动合成一条，位置按顺序施行", async () => {
     const view = EditorView.findFromDOM(container.querySelector(".cm-content")!)!;
     await act(async () => view.dispatch({
       changes: [{ from: at("甲"), insert: "*" }, { from: at("乙"), to: at("乙") + 1, insert: "丙" }],
     }));
     expect(reported()).toHaveLength(1);
     expect(reported()[0][0]).toMatchObject({ event: null });
-    expect(reported()[0][0].ops).toHaveLength(2);
-    // 撤销是一步带事件名的改动
+    // 编辑器给出的第二处位置相对改动前的全文；报上去时已经计入第一处插进来的一个字
+    expect(reported()[0][0].ops).toEqual([
+      { from: at("甲"), to: at("甲"), insert: "*" }, { from: at("乙") + 1, to: at("乙") + 2, insert: "丙" },
+    ]);
+    const changed = source.replace("甲", "*甲").replace("乙", "丙");
+    expect(onChange.mock.lastCall?.[0]).toBe(changed);
+    // 按顺序施行能从改前的全文得到改后的全文——草稿变动历史正是这样读的，对不上就只能记成整篇改写
+    expect(applyOps(source, reported()[0][0].ops)).toBe(changed);
+    // 撤销是一步带事件名的改动，同样施行得回去
     await act(async () => view.contentDOM.dispatchEvent(
       new KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true, cancelable: true }),
     ));
     expect(onChange.mock.lastCall?.[0]).toBe(source);
     expect(reported().at(-1)?.[0].event).toBe("undo");
+    expect(applyOps(changed, reported().at(-1)![0].ops)).toBe(source);
   });
 
   it("宿主经 value 换入新全文（翻页、格式化）不是编辑器里的改动：不报", async () => {

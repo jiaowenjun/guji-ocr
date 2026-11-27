@@ -1,6 +1,6 @@
 // 单页校对区：光标与尺寸状态留在三栏内部，数据集工具栏只响应文本和业务操作。
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CheckCheck, Heading, SquareTerminal, Wand2 } from "lucide-react";
+import { CheckCheck, Heading, MessageSquareText, SquareTerminal, Wand2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
@@ -27,6 +27,7 @@ import { ScanRingLayer } from "./ScanRingLayer";
 import { useScanGrid } from "./use-scan-grid";
 import { useCrawlStrokes } from "./crawl-entries";
 import { planHeadingInsertion } from "./insert-heading";
+import { COMMENT_MARK, planComment } from "./comment-out";
 import { activeCellRect, compareBlankCells } from "./scan-grid";
 import { cellKey, findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 import { resolveRings, type RingHint } from "./circled-labels";
@@ -318,6 +319,21 @@ export function DatasetWorkspace({
     editorRef.current?.insertText(plan.from, plan.insert, "input.heading");
     toast.success(`@${page} 已插入标题行 ${plan.line}`);
   }, [text, page]);
+  // 工具栏「注释」：光标到行尾、或选区（起点到首行行尾，其后每行行首）改成注释 //：（往哪里插见 comment-out.ts）。
+  // 全文与选区取编辑器此刻的状态；走编辑器事务，多行也是一步、撤销一次还原。光标到行尾已经是注释的只提示。
+  // 每次点击现算，不另设 hook——加了热更新会重挂校对区
+  const comment = () => {
+    const editor = editorRef.current;
+    if (!editor) return;
+    const snap = editor.snapshot();
+    if (!snap) return;
+    const plan = planComment(snap.doc, snap.from, snap.to);
+    if (plan.kind === "skip") {
+      toast(`@${page} ${plan.reason}`);
+      return;
+    }
+    editor.insertTextAt(plan.inserts, COMMENT_MARK, plan.caret, "input.comment");
+  };
   // 标签读不出时补 #( )，光标落进括号里等用户填；已经补过空的 #( ) 就只把光标放回去
   const onRingHint = useCallback((hint: RingHint) => {
     if (hint.insertAt === null) return;
@@ -476,6 +492,16 @@ export function DatasetWorkspace({
             >
               <CheckCheck data-icon="inline-start" />
               格式化并初校
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={text === undefined}
+              onClick={comment}
+              title="把光标到行尾的内容改成注释（不印出、不占格）；有选区时从选区起点注到首行行尾，选区里后面每一行行首都加注释符 //："
+            >
+              <MessageSquareText data-icon="inline-start" />
+              注释
             </Button>
             {headingInsertable(text) ? (
               <Button

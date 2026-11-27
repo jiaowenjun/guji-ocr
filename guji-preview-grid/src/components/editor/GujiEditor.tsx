@@ -25,6 +25,11 @@ export interface GujiEditorHandle {
    *  event 是这次改动的事件名（草稿变动历史里据此区分来源），缺省为点提示补字。
    *  replace 给了 to 就把 [position, to) 换成这段文本（一次改动，撤销一步还原）；caret 是光标落在插入文本的第几个字符之后（缺省末尾） */
   insertText(position: number, text: string, event?: string, replace?: { to?: number; caret?: number }): void;
+  /** 当前的全文与主选区 [from, to)（源文本偏移，from ≤ to；没有选区时两头相等）。编辑器没挂上返回 null */
+  snapshot(): { doc: string; from: number; to: number } | null;
+  /** 在若干位置各插入同一段文本：一次改动，撤销一步还原；位置按当前文档范围截取，同一处只插一次。
+   *  caret 是做完后光标的位置（按改后的文本算）；event 是这次改动的事件名 */
+  insertTextAt(positions: readonly number[], text: string, caret: number, event: string): void;
 }
 
 export function GujiEditor({
@@ -80,6 +85,27 @@ export function GujiEditor({
         // 记下事件名（缺省是点提示补的字）：草稿变动历史里与键入区分
         annotations: Transaction.userEvent.of(event),
         selection: { anchor: from + Math.max(0, Math.min(replace?.caret ?? text.length, text.length)) },
+        scrollIntoView: true,
+      });
+      view.focus();
+    },
+    snapshot() {
+      const view = codeMirrorRef.current?.view;
+      if (!view) return null;
+      const { from, to } = view.state.selection.main;
+      return { doc: view.state.doc.toString(), from, to };
+    },
+    insertTextAt(positions, text, caret, event) {
+      const view = codeMirrorRef.current?.view;
+      if (!view) return;
+      const limit = view.state.doc.length;
+      // 同一处只插一次；改动按位置从小到大（CodeMirror 的要求）
+      const at = [...new Set(positions.map((p) => Math.max(0, Math.min(p, limit))))].sort((a, b) => a - b);
+      if (!at.length) return;
+      view.dispatch({
+        changes: at.map((from) => ({ from, to: from, insert: text })),
+        annotations: Transaction.userEvent.of(event),
+        selection: { anchor: Math.max(0, Math.min(caret, limit + at.length * text.length)) },
         scrollIntoView: true,
       });
       view.focus();
