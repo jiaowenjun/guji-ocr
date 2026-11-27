@@ -173,7 +173,7 @@ def predict(args):
     model = YOLO(str(args.weights))
     started = time.perf_counter()
     result = model.predict(str(args.image), device=args.device, imgsz=args.imgsz,
-                           conf=.1, max_det=5, verbose=False)[0]
+                           conf=.1, max_det=5, verbose=False, nms=False if args.end2end else None)[0]
     quad = None
     confidence = None
     valid = False
@@ -194,8 +194,8 @@ def predict(args):
                'point_order': ['TL', 'TR', 'BR', 'BL'], 'body_quad': quad,
                'image_size': list(reversed(result.orig_shape)), 'confidence': confidence,
                'valid_geometry': valid, 'needs_review': True,
-               'note': 'Pilot only; detection confidence is not geometric accuracy.',
-               'imgsz': args.imgsz, 'device': args.device,
+               'note': 'Experimental frame model; detection confidence is not geometric accuracy.',
+               'imgsz': args.imgsz, 'device': args.device, 'nms': False if args.end2end else None,
                'wall_s_including_first_inference': time.perf_counter()-started}
     args.out.mkdir(parents=True, exist_ok=True)
     stem = args.image.stem
@@ -222,6 +222,7 @@ def main():
     inference.add_argument('--image',type=Path,required=True);inference.add_argument('--weights',type=Path,required=True)
     inference.add_argument('--out',type=Path,default=ROOT/'var/frame-pilot/predictions')
     inference.add_argument('--imgsz',type=int,default=640);inference.add_argument('--device',default='mps')
+    inference.add_argument('--end2end',action='store_true',help='Use YOLO26 one-to-one inference (nms=False).')
     args=p.parse_args()
     if args.command=='build':build()
     elif args.command=='train':train(args)

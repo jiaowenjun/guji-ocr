@@ -5,6 +5,7 @@ import type { CharHighlight } from "@/ir/types";
 import type { L3Page } from "@/ir/layout3";
 
 export type ScanBandBox = [number, number, number, number];
+export type FrameStrategy = "rules" | "yolo" | "yolo-rules";
 /** 原图识别出的圈注（字头上方的带圈序号／增）：细笔画正圆，圆心在大列中轴的行界上。 */
 export interface ScanRing {
   /** 所在大列，从右数（0 = 最右），与 bands 同序 */
@@ -26,6 +27,13 @@ export interface ScanRing {
   conflict?: { label: string; extra: number };
 }
 export interface ScanGrid {
+  frame?: {
+    quad: Array<[number, number]>;
+    provider: string;
+    confidence: number | null;
+    boundary_policy: string;
+    diagnostics: { fallback_used?: boolean; needs_review?: boolean };
+  };
   width: number;
   height: number;
   /** 八个大列，从右到左；每列独立拟合纵向起点与行距。 */

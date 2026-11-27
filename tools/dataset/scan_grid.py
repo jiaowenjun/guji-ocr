@@ -26,15 +26,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import paths  # noqa: E402
 
 import ocr_scan
+import body_frame
 from ocr_scan import detect_blank_cells, detect_grid, detect_rings, fit_vertical, load_ring_labels, protected_rows, segmentation
 
 MANIFEST = Path(__file__).resolve().parents[2] / 'kangxi-gold' / 'manifest.json'
 
 
-def band_boxes(gray, width, height):
+def band_boxes(gray, width, height, *, frame=None, image_path=None, frame_out=None, prepared=None):
     """The eight fitted band boxes of a scan, rightmost first; each to its own top edge and row pitch."""
     dark = (gray < segmentation.DARK_THR).astype(float)
-    detected = detect_grid(dark)
+    located = prepared or body_frame.detect_frame(body_frame.FrameContext(gray, image_path, detect_grid), frame)
+    detected = body_frame.grid_from_frame(dark, located)
+    if frame_out is not None:
+        frame_out.update(located.public(), requested=body_frame.normalize_spec(frame))
     _, top, _, bottom = detected['block']
     boxes = []
     glyphs = [{'grid_bbox': [0, row, 1, row + 1]} for row in range(24)]
@@ -53,7 +57,8 @@ def band_boxes(gray, width, height):
 # the numerical libraries. Each stored result carries the digest of these, so none outlives the code
 # that produced it and no version number has to be bumped by hand.
 SOURCES = (Path(__file__).resolve(), Path(ocr_scan.__file__).resolve(),
-           Path(ocr_scan.segmentation.__file__).resolve(), ocr_scan.RING_LABEL_FILE)
+           Path(ocr_scan.segmentation.__file__).resolve(), ocr_scan.RING_LABEL_FILE,
+           Path(body_frame.__file__).resolve())
 LIBRARIES = f'numpy {np.__version__} / Pillow {Image.__version__}'
 KEYS = ('ok', 'width', 'height', 'bands', 'blank_cells', 'large_rows', 'centered_rows')
 
@@ -110,10 +115,9 @@ def _store(cache, page, sha, algorithm, result):
         pass
 
 
-def scan_grid(request, manifest_path=MANIFEST, cache=None, image=None):
-    """``image`` names the scan file itself, for a page the manifest does not list yet: the add
-    pipeline warms the next page's cache while the proofreader works on the current one. Without
-    it the page is looked up in the manifest as before."""
+def resolve_image(request, manifest_path=MANIFEST, image=None):
+    if not isinstance(request, dict):
+        raise ValueError('原图识别请求必须为对象')
     page = request.get('page')
     if type(page) is not int or not 1 <= page <= 7738:
         raise ValueError('原图字格页码无效')
@@ -129,10 +133,37 @@ def scan_grid(request, manifest_path=MANIFEST, cache=None, image=None):
             raise ValueError('扫描图路径不在数据集内')
     else:
         image_path = Path(image).resolve()
+    return page, image_path
+
+
+def scan_frame(request, manifest_path=MANIFEST, image=None):
+    """Read-only frame endpoint; does not run cells, blanks, rings, or OCR."""
+    _, image_path = resolve_image(request, manifest_path, image)
+    with Image.open(image_path) as im:
+        gray = np.asarray(im.convert('L'))
+    spec = body_frame.normalize_spec(request.get('frame'))
+    result = body_frame.detect_frame(body_frame.FrameContext(gray, image_path), spec)
+    return {'ok': True, 'width': gray.shape[1], 'height': gray.shape[0],
+            'frame': {**result.public(), 'requested': spec}}
+
+
+def scan_grid(request, manifest_path=MANIFEST, cache=None, image=None, *, frame_result=None):
+    """``image`` is a trusted local override for prewarming/batch evaluation.
+    ``frame_result`` reuses a measured frame in batch runs, never HTTP or cached.
+    """
+    page, image_path = resolve_image(request, manifest_path, image)
+    spec = body_frame.normalize_spec(request.get('frame'))
+    explicit_frame = 'frame' in request or frame_result is not None
+    if frame_result is not None and cache is not None:
+        raise ValueError('Prepared experimental frames cannot use the production cache')
     rings = bool(request.get('rings'))
     stored = None
     if cache is not None:
         sha, algorithm = _file_digest(image_path), algorithm_digest()
+        if explicit_frame:
+            strategy = body_frame.fingerprint(spec)
+            cache = Path(cache)/'frames'/strategy
+            algorithm = hashlib.sha256((algorithm+strategy).encode()).hexdigest()
         stored = _stored(cache, page, sha, algorithm)
         if stored is not None and (not rings or 'rings' in stored):
             return {key: value for key, value in stored.items() if rings or key != 'rings'}
@@ -140,27 +171,34 @@ def scan_grid(request, manifest_path=MANIFEST, cache=None, image=None):
         width, height = image.size
         gray = np.asarray(image.convert('L'))
     if stored is None:
-        boxes = band_boxes(gray, width, height)
+        metadata = {}
+        boxes = band_boxes(gray, width, height, frame=spec, image_path=image_path,
+                           frame_out=metadata, prepared=frame_result)
         protected = protected_rows(gray, boxes)
         result = {'ok': True, 'width': width, 'height': height, 'bands': boxes,
                   'blank_cells': detect_blank_cells(gray, boxes, protected),
                   # 字头/居中标签所在行：阅读序对齐的锚点，只来自原图墨迹。
                   'large_rows': [rows['large'] for rows in protected],
                   'centered_rows': [rows['centered'] for rows in protected]}
+        if explicit_frame:
+            result['frame'] = metadata
     else:
         # 字格与空格已存、只缺圈注：圈注按存下的同一份大列框检测
         result, boxes = dict(stored), stored['bands']
     # 圈注只按请求检测：其它调用方（测试、导出）不必多付这一步的时间。
     if rings:
         result['rings'] = detect_rings(gray, boxes, load_ring_labels())
-    if cache is not None:
+    # A transient model failure must not pin the fallback result in cache.
+    if cache is not None and not result.get('frame', {}).get('diagnostics', {}).get('fallback_used'):
         _store(cache, page, sha, algorithm, result)
     return result
 
 
 def main():
     try:
-        print(json.dumps(scan_grid(json.load(sys.stdin), MANIFEST, cache=paths.SCAN_GRID_CACHE_DIR),
+        request = json.load(sys.stdin)
+        result = scan_frame(request) if '--frame-only' in sys.argv else scan_grid(request, MANIFEST, cache=paths.SCAN_GRID_CACHE_DIR)
+        print(json.dumps(result,
                          ensure_ascii=False))
         return 0
     except Exception as error:

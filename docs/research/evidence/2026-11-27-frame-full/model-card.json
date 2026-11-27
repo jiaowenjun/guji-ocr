@@ -1,0 +1,81 @@
+{
+  "model_id": "kangxi-body-frame-full-v1",
+  "created_at": "2026-11-27T13:09:14.332611+00:00",
+  "status": "experimental; not accepted for replacing production rules",
+  "task": "coarse outer frame inner-edge quadrilateral, excluding the whole visible spine strip; no OCR",
+  "architecture": "YOLO26n-pose, 1 class, 4 keypoints",
+  "parameters": 2743854,
+  "corner_order": [
+    "TL",
+    "TR",
+    "BR",
+    "BL"
+  ],
+  "coordinates": "original image pixels",
+  "weights_path": "var/models/frame-full/body-frame-full-v1.pt",
+  "weights_sha256": "16bb5426c88005259f3dfa37634c0509312889525fef0268a1f9d038eb5e5605",
+  "weights_bytes": 5972327,
+  "server_workspace": "/home/tantra/workspace/guji-frame-training",
+  "server_checkpoint": "var/runs/full867-smoothl1-960-ddp-v2/weights/best.pt",
+  "training_run": "full867-smoothl1-960-ddp-v2",
+  "completed_epochs": 60,
+  "training_elapsed_s": 4432.833852052689,
+  "annotations_sha256": "9cf5e78a8f48ffc3c7df82e3433eb5c684f401841c582b862389e36297682bce",
+  "dataset_counts": {
+    "source": 982,
+    "excluded": 115,
+    "included": 867,
+    "train": 795,
+    "val": 38,
+    "test": 34
+  },
+  "label_quality": "640 machine-proposed training labels; 227 agent visually reviewed labels; none independently human verified",
+  "inference": {
+    "ultralytics": "8.4.215",
+    "imgsz": 960,
+    "nms": false,
+    "rect": true,
+    "conf": 0.1,
+    "max_det": 5,
+    "selection": "highest-confidence detection"
+  },
+  "test_metrics": {
+    "body_pages": 34,
+    "detected_valid": 34,
+    "miss_or_invalid": 0,
+    "pass4_pages": 0,
+    "pass8_pages": 1,
+    "corner_mean_px": 9.745138637927322,
+    "corner_p95_px": 17.561183568120622,
+    "negative_pages": 0,
+    "negative_false_positives": 0,
+    "corner_max_px_mean": 14.362501049158105,
+    "corner_max_px_max": 23.28613958369747,
+    "spine_endpoint_max_px_mean": 13.549882135884017,
+    "spine_endpoint_max_px_max": 21.929341769119027,
+    "spine_edge_p95_px_mean": 8.67462269110586,
+    "spine_edge_p95_px_max": 16.880503696598606,
+    "iou_mean": 0.9816241143181247,
+    "iou_max": 0.991208143214463,
+    "body_removed_fraction_mean": 0.008703194694369606,
+    "body_removed_fraction_max": 0.02367208913105734,
+    "visible_spine_residual_fraction_mean": 0.03784468420334794,
+    "visible_spine_residual_fraction_max": 0.11677763409603403,
+    "selection_score_px": 9.745138637927322
+  },
+  "local_verification": {
+    "cpu_median_ms": 100.3645210294053,
+    "mps_median_ms": 46.22010444290936,
+    "mps_test_corner_mean_px": 9.747777429832267,
+    "mps_cuda_max_corner_delta_px": 0.22101697463057146
+  },
+  "limitations": [
+    "Pass@8 is 1/34, below the proposed acceptance target",
+    "No independent human geometric gold labels",
+    "Only one scan source",
+    "Blank and cover pages excluded: rejection capability not evaluated",
+    "Four straight edges approximate curved printed lines",
+    "Not integrated into the proofreading application"
+  ],
+  "report": "docs/research/2026-11-27-正文粗框全量数据与126训练.md"
+}

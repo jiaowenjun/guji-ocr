@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ScanGridLines, ScanGridOverlay } from "../src/components/dataset/ScanGridOverlay";
-import { assertScanGridLayout, activeCellRect, cellCharAt, compareBlankCells, scanCellAt, type ScanGrid } from "../src/components/dataset/scan-grid";
+import { assertScanGridLayout, activeCellRect, cellCharAt, compareBlankCells, scanCellAt, type ScanGrid, type FrameStrategy } from "../src/components/dataset/scan-grid";
 import { useScanGrid } from "../src/components/dataset/use-scan-grid";
 import { MatrixPages } from "../src/components/matrix/MatrixPages";
 import type { CharHighlight } from "../src/ir/types";
@@ -220,15 +220,39 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
-function Overlay({ entry, layout, enabled }: { entry: PageEntry; layout: L3Page; enabled: boolean }) {
-  const state = useScanGrid(entry, layout, enabled);
+function Overlay({ entry, layout, enabled, frame }: { entry: PageEntry; layout: L3Page; enabled: boolean; frame?: FrameStrategy }) {
+  const state = useScanGrid(entry, layout, enabled, frame);
   return enabled ? createElement(ScanGridOverlay, { state }) : null;
 }
-function show(page: number, source = `@${page}\n#甲\n`, enabled = true) {
+function show(page: number, source = `@${page}\n#甲\n`, enabled = true, frame?: FrameStrategy) {
   const entry: PageEntry = { page, image: `${page}.jpg`, gj: `${page}.gj`, width: 1130, height: 1679 };
-  return act(async () => root.render(createElement(Overlay, { entry, layout: laid(source), enabled })));
+  return act(async () => root.render(createElement(Overlay, { entry, layout: laid(source), enabled, frame })));
 }
 const flush = () => act(async () => { await vi.advanceTimersByTimeAsync(250); });
+
+it("切换版框识别器隔离缓存并取消旧响应，重新选 YOLO 会核对服务器权重", async () => {
+  const pending: { signal: AbortSignal; frame: FrameStrategy; resolve: (value: unknown) => void }[] = [];
+  vi.stubGlobal("fetch", vi.fn((_url, init) => new Promise((resolve) =>
+    pending.push({ signal: init.signal, frame: JSON.parse(init.body).frame, resolve }))));
+  await show(319, undefined, true, "rules");
+  await flush();
+  await show(319, undefined, true, "yolo");
+  expect(pending[0].signal.aborted).toBe(true);
+  await flush();
+  expect(pending.map(p => p.frame)).toEqual(["rules", "yolo"]);
+  await act(async () => pending[0].resolve({ ok: true, json: async () => ({ ok: true, ...grid }) }));
+  expect(container.querySelector("[data-scan-grid]")).toBeNull();
+  await act(async () => pending[1].resolve({ ok: true, json: async () => ({ ok: true, ...grid }) }));
+  expect(container.querySelectorAll("[data-scan-band]")).toHaveLength(8);
+  await show(319, undefined, true, "yolo-rules");
+  expect(container.querySelector("[data-scan-grid]")).toBeNull();
+  await flush();
+  await show(319, undefined, true, "yolo");
+  expect(container.querySelector("[data-scan-grid]")).toBeNull();
+  await flush();
+  expect(pending.map(p => p.frame)).toEqual(["rules", "yolo", "yolo-rules", "yolo"]);
+  expect(pending[2].signal.aborted).toBe(true);
+});
 
 it("切页取消旧请求，晚到响应不会覆盖新页；关闭时取消计算", async () => {
   const pending: { signal: AbortSignal; resolve: (value: unknown) => void }[] = [];

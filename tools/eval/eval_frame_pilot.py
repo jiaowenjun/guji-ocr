@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[2]
 ANNOTATIONS=ROOT/'kangxi-gold/frame-pilot-v1/annotations.json'
 DATA=ROOT/'var/datasets/kangxi-frame-pilot-v1'
+PREDICT_NMS=None
 
 
 def sha(p):
@@ -91,7 +92,7 @@ def evaluate(model,rows,imgsz,device):
     for row in rows:
         path=DATA/'images'/row['split']/f"{row['page']:04d}.jpg"
         start=time.perf_counter()
-        r=model.predict(str(path),imgsz=imgsz,device=device,conf=.1,max_det=5,verbose=False)[0]
+        r=model.predict(str(path),imgsz=imgsz,device=device,conf=.1,max_det=5,verbose=False,nms=PREDICT_NMS)[0]
         elapsed=time.perf_counter()-start
         q=None;conf=None
         if len(r.boxes):
@@ -125,8 +126,16 @@ def render(rows,results,out):
 
 
 def main():
+    global ANNOTATIONS, DATA, PREDICT_NMS
     p=argparse.ArgumentParser();p.add_argument('--run',type=Path,required=True);p.add_argument('--device',default='mps');p.add_argument('--imgsz',type=int,default=640)
+    p.add_argument('--annotations',type=Path,default=ANNOTATIONS)
+    p.add_argument('--data',type=Path,default=DATA)
+    p.add_argument('--end2end',action='store_true',help='Explicit YOLO26 one-to-one inference (nms=False).')
+    p.add_argument('--fit-check',action='store_true',help='Evaluate checkpoints on training images; never a held-out score.')
     p.add_argument('--select',action='store_true');p.add_argument('--evaluate',action='store_true');args=p.parse_args()
+    ANNOTATIONS=args.annotations.resolve();DATA=args.data.resolve()
+    PREDICT_NMS=False if args.end2end else None
+    if args.fit_check and (args.select or args.evaluate):raise ValueError('Fit diagnostic is separate from held-out evaluation.')
     import torch
     from ultralytics import YOLO
     torch.set_num_threads(4)
@@ -134,6 +143,14 @@ def main():
     for row in rows:
         path=DATA/'images'/row['split']/f"{row['page']:04d}.jpg"
         assert sha(path)==row['image_sha256'], f"Image changed: {row['page']}"
+    if args.fit_check:
+        scores=[]
+        for checkpoint in sorted((args.run/'weights').glob('*.pt')):
+            rs=evaluate(YOLO(str(checkpoint)),[r for r in rows if r['split']=='train'],args.imgsz,args.device)
+            score={'checkpoint':str(checkpoint),'sha256':sha(checkpoint),'summary':summarize(rs)}
+            scores.append(score);print(checkpoint.name,json.dumps(score['summary']),flush=True)
+        (out/'fit-check.json').write_text(json.dumps({'purpose':'training-set fitting diagnostic, not held-out accuracy',
+                                                     'annotation_sha256':sha(ANNOTATIONS),'nms':PREDICT_NMS,'candidates':scores},indent=2)+'\n')
     if (args.select or args.evaluate) and (out/'evaluation.json').exists():
         raise ValueError('Test report is frozen; use a separate run for a new experiment.')
     if args.select:
@@ -151,7 +168,7 @@ def main():
         selected=min(scores,key=lambda x:x['summary']['selection_score_px'])
         selection={'created_at':datetime.now(timezone.utc).isoformat(),
                    'criterion':'mean validation corner Euclidean error; missing/invalid punished by image diagonal',
-                   'annotation_sha256':sha(ANNOTATIONS),'imgsz':args.imgsz,'confidence_threshold':.1,
+                   'annotation_sha256':sha(ANNOTATIONS),'imgsz':args.imgsz,'confidence_threshold':.1,'nms':PREDICT_NMS,
                    'selected':selected,'candidates':scores,'test_used_for_selection':False}
         (out/'selection.json').write_text(json.dumps(selection,indent=2)+'\n')
         (out/'validation-predictions.json').write_text(json.dumps(predictions[selected['checkpoint']],indent=2)+'\n')
@@ -160,6 +177,7 @@ def main():
         selection=json.loads((out/'selection.json').read_text())
         assert selection['annotation_sha256']==sha(ANNOTATIONS), 'Annotations changed after selection.'
         assert selection['imgsz']==args.imgsz, 'Use the selection input resolution.'
+        assert selection.get('nms')==PREDICT_NMS, 'Use the selected inference branch.'
         selected=selection['selected']
         assert sha(selected['checkpoint'])==selected['sha256']
         model=YOLO(selected['checkpoint']);rs=evaluate(model,rows,args.imgsz,args.device)
@@ -175,8 +193,8 @@ def main():
                 side_baseline.append({**baseline[-1],'pred_quad':q.tolist(),'geometry':geometry(q,row)})
         report={'created_at':datetime.now(timezone.utc).isoformat(),
                 'evaluator_sha256':sha(Path(__file__)),
-                'selected':selected,'annotations_sha256':sha(ANNOTATIONS),'imgsz':args.imgsz,'device':args.device,
-                'reference_quality':'agent visually reviewed, not independently human verified',
+                'selected':selected,'annotations_sha256':sha(ANNOTATIONS),'imgsz':args.imgsz,'device':args.device,'nms':PREDICT_NMS,
+                'reference_quality':'See per-page annotations: machine candidates and/or agent review; not independently human verified',
                 'latency_note':'wall times include decode and preprocessing; first call includes warmup; model kept loaded',
                 'summaries':{s:summarize([r for r in rs if r['split']==s]) for s in ['train','val','test']},
                 'static_train_mean_baseline':{s:summarize([r for r in baseline if r['split']==s]) for s in ['val','test']},

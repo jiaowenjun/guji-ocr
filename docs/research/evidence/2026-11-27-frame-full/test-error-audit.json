@@ -1,0 +1,270 @@
+{
+  "note": "Post-selection descriptive test audit only; no fitting, correction or model tuning.",
+  "test_by_spine_side": {
+    "left": {
+      "body_pages": 18,
+      "detected_valid": 18,
+      "miss_or_invalid": 0,
+      "pass4_pages": 0,
+      "pass8_pages": 0,
+      "corner_mean_px": 10.551601114863495,
+      "corner_p95_px": 19.229023193173365,
+      "negative_pages": 0,
+      "negative_false_positives": 0,
+      "corner_max_px_mean": 15.509325334475314,
+      "corner_max_px_max": 23.28613958369747,
+      "spine_endpoint_max_px_mean": 14.913851045613699,
+      "spine_endpoint_max_px_max": 21.929341769119027,
+      "spine_edge_p95_px_mean": 8.656720439241646,
+      "spine_edge_p95_px_max": 15.132276705134425,
+      "iou_mean": 0.9798811264018842,
+      "iou_max": 0.985510186535703,
+      "body_removed_fraction_mean": 0.006566903145493729,
+      "body_removed_fraction_max": 0.01276765773862032,
+      "visible_spine_residual_fraction_mean": 0.07022566542065961,
+      "visible_spine_residual_fraction_max": 0.11677763409603403,
+      "selection_score_px": 10.551601114863495
+    },
+    "right": {
+      "body_pages": 16,
+      "detected_valid": 16,
+      "miss_or_invalid": 0,
+      "pass4_pages": 0,
+      "pass8_pages": 1,
+      "corner_mean_px": 8.83786835137413,
+      "corner_p95_px": 16.688721398656355,
+      "negative_pages": 0,
+      "negative_false_positives": 0,
+      "corner_max_px_mean": 13.072323728176247,
+      "corner_max_px_max": 18.130384355097853,
+      "spine_endpoint_max_px_mean": 12.015417112438126,
+      "spine_endpoint_max_px_max": 18.130384355097853,
+      "spine_edge_p95_px_mean": 8.6947627244531,
+      "spine_edge_p95_px_max": 16.880503696598606,
+      "iou_mean": 0.983584975723895,
+      "iou_max": 0.991208143214463,
+      "body_removed_fraction_mean": 0.01110652268685497,
+      "body_removed_fraction_max": 0.02367208913105734,
+      "visible_spine_residual_fraction_mean": 0.0014160803338723123,
+      "visible_spine_residual_fraction_max": 0.016088466198947122,
+      "selection_score_px": 8.83786835137413
+    }
+  },
+  "test_by_source_group": {
+    "pages-0840-0859": {
+      "body_pages": 18,
+      "detected_valid": 18,
+      "miss_or_invalid": 0,
+      "pass4_pages": 0,
+      "pass8_pages": 0,
+      "corner_mean_px": 11.332930705455986,
+      "corner_p95_px": 19.229023193173365,
+      "negative_pages": 0,
+      "negative_false_positives": 0,
+      "corner_max_px_mean": 17.282554773455978,
+      "corner_max_px_max": 23.28613958369747,
+      "spine_endpoint_max_px_mean": 15.901516066717626,
+      "spine_endpoint_max_px_max": 21.929341769119027,
+      "spine_edge_p95_px_mean": 9.784298509973294,
+      "spine_edge_p95_px_max": 16.880503696598606,
+      "iou_mean": 0.9794688712769606,
+      "iou_max": 0.9852076099087217,
+      "body_removed_fraction_mean": 0.011758522649485958,
+      "body_removed_fraction_max": 0.02367208913105734,
+      "visible_spine_residual_fraction_mean": 0.02519286341525834,
+      "visible_spine_residual_fraction_max": 0.09966823334254907,
+      "selection_score_px": 11.332930705455986
+    },
+    "pages-1240-1259": {
+      "body_pages": 16,
+      "detected_valid": 16,
+      "miss_or_invalid": 0,
+      "pass4_pages": 0,
+      "pass8_pages": 1,
+      "corner_mean_px": 7.958872561957575,
+      "corner_p95_px": 13.233188193106512,
+      "negative_pages": 0,
+      "negative_false_positives": 0,
+      "corner_max_px_mean": 11.077440609322997,
+      "corner_max_px_max": 16.17732498759911,
+      "spine_endpoint_max_px_mean": 10.90429396369621,
+      "spine_endpoint_max_px_max": 16.17732498759911,
+      "spine_edge_p95_px_mean": 7.426237394879997,
+      "spine_edge_p95_px_max": 12.728937004600333,
+      "iou_mean": 0.9840487627394343,
+      "iou_max": 0.991208143214463,
+      "body_removed_fraction_mean": 0.005265950744863711,
+      "body_removed_fraction_max": 0.010059670910566254,
+      "visible_spine_residual_fraction_mean": 0.05207798258994875,
+      "visible_spine_residual_fraction_max": 0.11677763409603403,
+      "selection_score_px": 7.958872561957576
+    }
+  },
+  "corner_order": [
+    "TL",
+    "TR",
+    "BR",
+    "BL"
+  ],
+  "test_signed_mean_dx_dy_px": [
+    [
+      2.5357692460452808,
+      -6.091214294433592
+    ],
+    [
+      -4.92514892578125,
+      -3.1151056626263784
+    ],
+    [
+      -7.118529770795042,
+      6.093027630974261
+    ],
+    [
+      -4.166663596770343,
+      3.041186379825363
+    ]
+  ],
+  "test_mean_corner_error_px": [
+    10.923381021355869,
+    8.49883702554917,
+    10.937089262769874,
+    8.621247242034379
+  ],
+  "test_worst_pages": [
+    {
+      "page": 854,
+      "valid": true,
+      "corner_errors_px": [
+        16.989998477478615,
+        10.948519664583541,
+        23.28613958369747,
+        16.910296690448504
+      ],
+      "corner_mean_px": 17.033738604052033,
+      "corner_max_px": 23.28613958369747,
+      "edge_p95_px": [
+        9.344821581232495,
+        21.65210849226662,
+        6.464371613695886,
+        14.3557769830067
+      ],
+      "worst_geometry_px": 23.28613958369747,
+      "spine_endpoint_max_px": 16.989998477478615,
+      "spine_edge_p95_px": 14.3557769830067,
+      "iou": 0.9761560881976112,
+      "body_removed_fraction": 0.011983602454220144,
+      "visible_spine_residual_fraction": 0.06395275931646927,
+      "pass4": false,
+      "pass8": false
+    },
+    {
+      "page": 856,
+      "valid": true,
+      "corner_errors_px": [
+        21.929341769119027,
+        6.163222815128525,
+        13.614440052686232,
+        6.242001223938393
+      ],
+      "corner_mean_px": 11.987251465218044,
+      "corner_max_px": 21.929341769119027,
+      "edge_p95_px": [
+        20.859281346702346,
+        11.618500037884179,
+        6.510767256265275,
+        4.400851120555367
+      ],
+      "worst_geometry_px": 21.929341769119027,
+      "spine_endpoint_max_px": 21.929341769119027,
+      "spine_edge_p95_px": 4.400851120555367,
+      "iou": 0.977387990226557,
+      "body_removed_fraction": 0.009601126851891628,
+      "visible_spine_residual_fraction": 0.028730723606168445,
+      "pass4": false,
+      "pass8": false
+    },
+    {
+      "page": 840,
+      "valid": true,
+      "corner_errors_px": [
+        20.27873809964344,
+        8.894632622998158,
+        11.07387295997776,
+        7.2575045423207785
+      ],
+      "corner_mean_px": 11.876187056235034,
+      "corner_max_px": 20.27873809964344,
+      "edge_p95_px": [
+        18.91326878567598,
+        7.8196606654736085,
+        7.794719015902802,
+        6.318096247784634
+      ],
+      "worst_geometry_px": 20.27873809964344,
+      "spine_endpoint_max_px": 20.27873809964344,
+      "spine_edge_p95_px": 6.318096247784634,
+      "iou": 0.9788595409136565,
+      "body_removed_fraction": 0.007789083465041813,
+      "visible_spine_residual_fraction": 0.07320186784022575,
+      "pass4": false,
+      "pass8": false
+    },
+    {
+      "page": 850,
+      "valid": true,
+      "corner_errors_px": [
+        20.02913681556529,
+        5.359393763653918,
+        15.567511575004465,
+        9.040940555833059
+      ],
+      "corner_mean_px": 12.499245677514184,
+      "corner_max_px": 20.02913681556529,
+      "edge_p95_px": [
+        19.236231590375482,
+        13.23918338975515,
+        6.971152972580665,
+        5.9161220442665945
+      ],
+      "worst_geometry_px": 20.02913681556529,
+      "spine_endpoint_max_px": 20.02913681556529,
+      "spine_edge_p95_px": 5.9161220442665945,
+      "iou": 0.9768649185681236,
+      "body_removed_fraction": 0.007743131787648072,
+      "visible_spine_residual_fraction": 0.03849584526548049,
+      "pass4": false,
+      "pass8": false
+    },
+    {
+      "page": 852,
+      "valid": true,
+      "corner_errors_px": [
+        18.574384774852692,
+        5.090992326975355,
+        18.555294358024778,
+        13.284980836688222
+      ],
+      "corner_mean_px": 13.876413074135261,
+      "corner_max_px": 18.574384774852692,
+      "edge_p95_px": [
+        16.431055077730615,
+        17.002443795182593,
+        6.475517727092945,
+        10.814314031878538
+      ],
+      "worst_geometry_px": 18.574384774852692,
+      "spine_endpoint_max_px": 18.574384774852692,
+      "spine_edge_p95_px": 10.814314031878538,
+      "iou": 0.9780799698480963,
+      "body_removed_fraction": 0.008329199213618743,
+      "visible_spine_residual_fraction": 0.05600321395775941,
+      "pass4": false,
+      "pass8": false
+    }
+  ],
+  "test_pass8_pages": [
+    1257
+  ],
+  "test_max_spine_residual_page": 1254,
+  "test_max_body_removed_page": 851
+}

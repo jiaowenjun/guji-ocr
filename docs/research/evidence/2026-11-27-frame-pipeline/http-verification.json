@@ -1,0 +1,80 @@
+[
+  {
+    "request": {
+      "page": 578,
+      "frame": "rules"
+    },
+    "endpoint": "body-frame",
+    "status": 200,
+    "ok": true,
+    "provider": "rules",
+    "seconds": 1.164
+  },
+  {
+    "request": {
+      "page": 578,
+      "frame": {
+        "type": "yolo",
+        "device": "mps"
+      }
+    },
+    "endpoint": "body-frame",
+    "status": 200,
+    "ok": true,
+    "provider": "yolo",
+    "seconds": 6.939
+  },
+  {
+    "request": {
+      "page": 578,
+      "rings": true,
+      "frame": "rules"
+    },
+    "endpoint": "scan-grid",
+    "status": 200,
+    "ok": true,
+    "provider": "rules",
+    "seconds": 3.284
+  },
+  {
+    "request": {
+      "page": 578,
+      "rings": true,
+      "frame": {
+        "type": "yolo",
+        "device": "mps"
+      }
+    },
+    "endpoint": "scan-grid",
+    "status": 200,
+    "ok": true,
+    "provider": "yolo",
+    "seconds": 7.167
+  },
+  {
+    "request": {
+      "page": 578,
+      "rings": true,
+      "frame": "yolo-rules"
+    },
+    "endpoint": "scan-grid",
+    "status": 200,
+    "ok": true,
+    "provider": "yolo",
+    "seconds": 4.948
+  },
+  {
+    "request": {
+      "page": 578,
+      "frame": {
+        "type": "yolo",
+        "weights": "/tmp/x.pt"
+      }
+    },
+    "endpoint": "body-frame",
+    "status": 400,
+    "ok": false,
+    "provider": null,
+    "seconds": 0.446
+  }
+]

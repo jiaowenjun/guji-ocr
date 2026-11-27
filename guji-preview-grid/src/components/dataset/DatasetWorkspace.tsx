@@ -28,7 +28,7 @@ import { useScanGrid } from "./use-scan-grid";
 import { useCrawlStrokes } from "./crawl-entries";
 import { planHeadingInsertion } from "./insert-heading";
 import { COMMENT_MARK, planComment } from "./comment-out";
-import { activeCellRect, compareBlankCells } from "./scan-grid";
+import { activeCellRect, compareBlankCells, type FrameStrategy } from "./scan-grid";
 import { cellKey, findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 import { resolveRings, type RingHint } from "./circled-labels";
 import { ringHintsFor, ringStrokeHeads } from "./ring-strokes";
@@ -130,7 +130,8 @@ export function DatasetWorkspace({
   const laidPages = useMemo(() => config ? layout3(irDoc) : [], [irDoc, config]);
   // 空格高亮常开、与格线无关；网格识别常开——光标字格描边需要大列锚点，
   // 与字格开关解耦，识别结果按页缓存。
-  const scanGrid = useScanGrid(entry, laidPages[0], true);
+  const [frameStrategy, setFrameStrategy] = useState<FrameStrategy>("rules");
+  const scanGrid = useScanGrid(entry, laidPages[0], true, frameStrategy);
   // 右键删除的提示：同一原图格在继续编辑后不再出现，换页即清
   const [dismissed, setDismissed] = useState<Dismissed>({ page: undefined, cells: NO_CELLS });
   const dismissedCells = dismissed.page === page ? dismissed.cells : NO_CELLS;
@@ -384,6 +385,22 @@ export function DatasetWorkspace({
           <ColumnHeader>
             原图 · {entry?.image} · {entry ? `${entry.width}×${entry.height}` : ""} · 显示宽 {displayWidth}px
           </ColumnHeader>
+          <div className="flex flex-wrap items-center gap-2 border-b px-3 py-1 text-xs">
+            <label>
+              版框定位：
+              <select aria-label="正文版框识别方式" value={frameStrategy}
+                onChange={(event) => {
+                  setFrameStrategy(event.target.value as FrameStrategy);
+                  setDismissed({ page, cells: NO_CELLS });
+                }} className="rounded border bg-background px-1 py-0.5">
+                <option value="rules">规则</option>
+                <option value="yolo">YOLO（实验）</option>
+                <option value="yolo-rules">YOLO → 规则兜底（实验）</option>
+              </select>
+            </label>
+            <button type="button" onClick={scanGrid.retry} className="underline">重新识别</button>
+            {scanGrid.grid?.frame?.diagnostics.fallback_used ? <span>本页已使用规则兜底</span> : null}
+          </div>
           <div ref={scanRef} className="min-h-0 flex-1 overflow-auto bg-neutral-100 p-2 dark:bg-neutral-900">
             {entry ? (
               <ScanImage

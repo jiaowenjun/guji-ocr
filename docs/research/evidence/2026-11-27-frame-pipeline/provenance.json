@@ -1,0 +1,24 @@
+{
+  "scope_counts": {
+    "source": 982,
+    "excluded": 115,
+    "included": 867,
+    "train": 795,
+    "val": 38,
+    "test": 34
+  },
+  "compared_pages": 867,
+  "annotation_sha256": "9cf5e78a8f48ffc3c7df82e3433eb5c684f401841c582b862389e36297682bce",
+  "pipeline_sha256": "db6808493d046403be0e3114e81384b7802760cf992cb8ead477af3a66d4a7cc",
+  "frame_fingerprint": "b6413743b9b403b534f4a782ec7ada7a0b799179b98a951856a93d6b1dfe0126",
+  "frame_spec": {
+    "type": "yolo",
+    "device": "0",
+    "imgsz": 960,
+    "min_confidence": 0.1
+  },
+  "weights_sha256": "16bb5426c88005259f3dfa37634c0509312889525fef0268a1f9d038eb5e5605",
+  "script_sha256": "a6f79c05dcaf10957284c6a1154b6931958254d4c3a15e6195e28523da9ee708",
+  "note": "Agreement only; rules are not gold. Labels and transcription are never used in inference.",
+  "ring_matching": "One-to-one greedy ascending centre distance <=20px, radius difference <=8px; band ignored for physical matching; then compare band/rounded row and raw template label."
+}

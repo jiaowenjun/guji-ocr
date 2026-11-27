@@ -56,7 +56,7 @@ class ScanGridCacheTests(unittest.TestCase):
         for name, value in (('band_boxes', BOXES),
                             ('protected_rows', [{'large': rows, 'centered': []} for rows in EXPECTED['large_rows']]),
                             ('detect_blank_cells', EXPECTED['blank_cells']), ('detect_rings', RINGS)):
-            stub = patch.object(module, name, side_effect=lambda *args, name=name, value=value:
+            stub = patch.object(module, name, side_effect=lambda *args, name=name, value=value, **kwargs:
                                 calls.append(name) or copy.deepcopy(value))
             stub.start()
             self.addCleanup(stub.stop)
@@ -66,7 +66,7 @@ class ScanGridCacheTests(unittest.TestCase):
         return json.loads((self.cache / '0578.json').read_text(encoding='utf-8'))
 
     def test_every_detector_source_and_the_templates_are_fingerprinted(self):
-        self.assertEqual(set(REAL_SOURCES), {Path(m.__file__).resolve() for m in DETECTORS[:3]} | {DETECTORS[3]})
+        self.assertEqual(set(REAL_SOURCES), {Path(m.__file__).resolve() for m in DETECTORS[:3]} | {DETECTORS[3], Path(module.body_frame.__file__).resolve()})
         with patch.object(module, 'SOURCES', REAL_SOURCES), patch.object(module, 'LIBRARIES', REAL_LIBRARIES):
             digest, real = module.algorithm_digest(), module._file_digest
             for source in REAL_SOURCES:
