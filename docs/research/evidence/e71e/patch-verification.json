@@ -1,0 +1,239 @@
+{
+  "checked_at": "2026-11-27T14:34:53+08:00",
+  "operation": {
+    "version": 1,
+    "at": "2026-11-27T14:23:29+08:00",
+    "operation": "insert",
+    "results": [
+      {
+        "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+        "scheme": "compose",
+        "source": "tools/dataset/font-sources/e71e-songti-v1.json",
+        "sha256_before": "b99a754ff485b22866fe1c03a568ae2c904a319ed2287641027be75b1a0bda24",
+        "sha256_after": "05985d96a1ea452c77acc4e806b33aa3305309bda37ca1fa7fe57d4f4400a2bf",
+        "bytes_before": 17261336,
+        "bytes_after": 17261712,
+        "chamfer": 2.141,
+        "chamfer_gate": 4.5,
+        "cmap_before": 30727,
+        "cmap_after": 30728,
+        "other_glyphs_and_metrics_unchanged": true,
+        "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.b99a754ff485b22866fe1c03a568ae2c904a319ed2287641027be75b1a0bda24.ttf"
+      }
+    ],
+    "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1"
+  },
+  "font_before": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "b99a754ff485b22866fe1c03a568ae2c904a319ed2287641027be75b1a0bda24",
+    "bytes": 17261336,
+    "cmap": 30727,
+    "glyph_order": 30823,
+    "has_E71E": false
+  },
+  "final_font": {
+    "path": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "05985d96a1ea452c77acc4e806b33aa3305309bda37ca1fa7fe57d4f4400a2bf",
+    "bytes": 17261712,
+    "cmap": 30728,
+    "glyph_order": 30824,
+    "has_E71E": true
+  },
+  "insertion": {
+    "glyph": {
+      "name": "uniE71E",
+      "contours": 4,
+      "points": 122,
+      "bbox": [
+        32,
+        -136,
+        992,
+        848
+      ],
+      "hmtx": [
+        1024,
+        32
+      ],
+      "vmtx": [
+        1024,
+        22
+      ],
+      "compiled_sha256": "fb087d873e1da2816e964619b542c1ed34bbded98ba0d542be539df37c69a5be"
+    },
+    "taken": {
+      "outer_frame_of_㔽_without_its_bottom_bar": [
+        0
+      ],
+      "inner_kou_of_㔽": [
+        2,
+        3
+      ],
+      "mu_whole": [
+        0
+      ]
+    },
+    "layout": {
+      "upper_scale": 0.575,
+      "mu_scale": [
+        1.0,
+        0.5873
+      ],
+      "mu_axis_on_frame_axis": true,
+      "top_of_mu": "the bottom line of the inner 口 of 㔽 (kept literally: it meets it and does not enter it)",
+      "reference_top_and_base": [
+        848.0,
+        -130.0
+      ],
+      "common_shift_x": -2.0,
+      "measured_on_㔽": {
+        "top": 855,
+        "inner_kou_bottom_line": 138.0,
+        "feet": -130
+      },
+      "measured_on_木": {
+        "vertical_top": 838.6,
+        "feet": -124.6,
+        "axis": 526.0
+      }
+    },
+    "where_the_mu_stands": {
+      "mu_to_inner_kou": 0.29,
+      "mu_to_frame": 0.05,
+      "inner_kou_bottom_line": 435.72,
+      "mu_axis_top": 435.72,
+      "mu_tip_above_the_line": 10.22,
+      "mu_tip_native": 17.399999999999977,
+      "feet_of_the_frame": 281.63,
+      "feet_of_the_mu": -135.52
+    },
+    "the_cut": {
+      "rendering": "512 px on an alphabetic baseline at (40, 600)",
+      "ink_㔽_px": 38262,
+      "ink_cut_px": 34874,
+      "bar_px": [
+        368.0,
+        -90.0,
+        1602.0,
+        -50.0
+      ],
+      "lost_inside_the_bar_px": 3388,
+      "lost_elsewhere_px": 0,
+      "added_px": 0
+    },
+    "part_boxes": {
+      "上部（㔽的外框与⺊，去掉底横）": [
+        309.81,
+        281.63,
+        781.71,
+        848.0
+      ],
+      "㔽里的小口": [
+        415.61,
+        382.83,
+        638.97,
+        601.33
+      ],
+      "木（原宽，压低）": [
+        32.0,
+        -135.52,
+        992.0,
+        445.94
+      ]
+    },
+    "part_probe": {
+      "parts_in_the_union": [
+        "上部（㔽的外框与⺊，去掉底横）",
+        "㔽里的小口",
+        "木（原宽，压低）"
+      ],
+      "whole_px": 5567,
+      "part_px": [
+        1568,
+        615,
+        3410
+      ],
+      "iou_whole_vs_union": 0.9995,
+      "part_pixels_not_in_whole": [
+        0,
+        0,
+        0
+      ],
+      "part_pixels_not_in_whole_ratio": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "whole_pixels_outside_parts": 3
+    },
+    "probe_controls": {
+      "外框": {
+        "whole_pixels_uncovered": 1551,
+        "share_of_the_glyph": 0.277
+      },
+      "小口": {
+        "whole_pixels_uncovered": 609,
+        "share_of_the_glyph": 0.1058
+      },
+      "木": {
+        "whole_pixels_uncovered": 3384,
+        "share_of_the_glyph": 0.6079
+      }
+    },
+    "rebuild_matches_production": true,
+    "corruption_rejected": [
+      "donor-hash-㔽",
+      "donor-hash-木",
+      "frozen-outline"
+    ]
+  },
+  "other_fonts": [
+    {
+      "path": "guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "bytes": 39845524,
+      "cmap": 61229,
+      "glyph_order": 61230,
+      "has_E71E": false,
+      "unchanged_since_baseline": true
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "has_E71E": false,
+      "unchanged_since_baseline": true
+    },
+    {
+      "path": "guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9",
+      "bytes": 46628976,
+      "cmap": 49414,
+      "glyph_order": 49417,
+      "has_E71E": false,
+      "unchanged_since_baseline": true
+    }
+  ],
+  "all_previous_glyphs_and_metrics_unchanged": true,
+  "registry_shared_hashes_match": true,
+  "annotation": {
+    "path": "kangxi-gold/annotations/0734.gj",
+    "working_tree_sha256": "7417aca2d23a62c2e2b0381799ef7ed5e71f341efe873b264f75a0522bbfc540",
+    "working_tree_has_E71E": 0,
+    "working_tree_descriptive_left": 1,
+    "baseline": {
+      "working_tree_line": "作〈㔽下木〉。",
+      "committed_line": "作〈㔽下木〉。",
+      "working_tree_descriptive_count": 1,
+      "committed_descriptive_count": 1,
+      "working_tree_has_E71D": 1,
+      "working_tree_has_E71E": 0,
+      "note": "The draft carries the station's description 〈㔽下木〉 where the form goes. After the insertion the description is replaced on disk by U+E71E and left for the proofreading batch."
+    }
+  },
+  "rollback": {
+    "git_head": "4ec57d6d666b6dadf98756cf0c7b20fff0b26589",
+    "font_git_blob": "479be1ede56b4c8778668645ff49adcb28a8e6f5"
+  }
+}

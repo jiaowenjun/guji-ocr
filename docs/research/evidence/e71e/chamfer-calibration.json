@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-11-27T14:03:06+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching the patcher; scratch copies in memory only",
+  "gate": 4.5,
+  "scores": {
+    "composition": 2.141,
+    "frame-and-kou-only": 4.173,
+    "mu-only": 5.343,
+    "㔽-the-donor": 4.025,
+    "木-the-donor": 3.782,
+    "桌-the-analogue": 2.084,
+    "呆-the-analogue": 3.347
+  },
+  "decision": "The scan score is a regression tripwire here, not a target: the glyph follows the small font, not the woodblock (user rule, 2026-11-26). The woodblock prints 卝 over a single 口 whose bottom is open, a 木 under it; the glyph takes the small font's 㔽 (⺊ over 回) with its bottom horizontal out and the inner 口 kept, and a 木 that meets the bottom line of that 口, as the user specified. The gate rejects a missing part (frame alone, 木 alone are recorded as controls)."
+}

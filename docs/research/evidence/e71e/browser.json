@@ -1,0 +1,148 @@
+{
+  "checked_at": "2026-11-27T14:37:05+08:00",
+  "app": "guji-preview-grid dev (vite, localhost:5173) as the user runs it; read-only: system Chrome headless over CDP with its own profile, window 3000x1500; nothing typed, format and reset not touched",
+  "cache_stamp": {
+    "stamp": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1",
+    "served": "the stylesheet and the font as served carried this stamp and the production bytes (05985d96a1ea…) in the run after the draft update"
+  },
+  "canvas_probe": {
+    "method": "page canvas, 150px, single family, alphabetic baseline at (30,170) in a 220x220 canvas; ink = alpha>96; compared with PIL renderings at the same size and origin (norm_ink128 + symmetric chamfer)",
+    "U+E71E": {
+      "page_probe_ink": 3170,
+      "page_probe_bbox": [
+        35,
+        45,
+        175,
+        189
+      ],
+      "font_file_ink": 2489,
+      "font_file_bbox": [
+        35,
+        46,
+        174,
+        189
+      ],
+      "normalised_chamfer_probe_vs_font_file": 0.135,
+      "chamfer_vs_the_donor_㔽": 5.354,
+      "chamfer_vs_the_donor_木": 4.613,
+      "chamfer_vs_桌_the_analogue": 3.668,
+      "plane2_alone_ink": 3164
+    },
+    "controls": {
+      "unmapped_E71F_GujiPlane0_ink": 0,
+      "donor_353D_GujiPlane0_ink": 3844,
+      "donor_6728_GujiPlane0_ink": 3144,
+      "headword_20A01_GujiPlane2_ink": 4659
+    },
+    "fonts_status": [
+      "GujiLarge:loaded",
+      "GujiPlane0:loaded",
+      "GujiPlane2:loaded",
+      "GujiPlaneF:unloaded"
+    ]
+  },
+  "dom": {
+    "before_the_draft_update": {
+      "checked_at": "2026-11-27T14:35:23+08:00",
+      "picker": "第 423/827 页 · @734",
+      "header": ".gj 编辑器 · @734 · 与数据集一致",
+      "total_cells_on_page": 160,
+      "cells_found": [
+        {
+          "letter": "\\ue71d",
+          "index": 105,
+          "context": "\\u4eba \\u540d \\u53c8 \\u4f5c \\ue71d \\u3008 \\u353d \\u4e0b",
+          "rect": [
+            1319,
+            440,
+            45,
+            46
+          ],
+          "fontFamily": "GujiPlane0, GujiPlane2, GujiPlaneF, \\u4e2d\\u534e\\u4e66\\u5c40\\u5b8b\\u4f5300\\u5e73\\u9762, \\u4e2d\\u534e\\u4e66\\u5c40\\u5b8b\\u4f5302\\u5e73\\u9762, ",
+          "fontSize": "35.6208px"
+        },
+        {
+          "letter": "\\u3008",
+          "index": 106,
+          "context": "\\u540d \\u53c8 \\u4f5c \\ue71d \\u3008 \\u353d \\u4e0b \\u6728",
+          "rect": [
+            1319,
+            486,
+            45,
+            46
+          ],
+          "fontFamily": "GujiPlane0, GujiPlane2, GujiPlaneF, \\u4e2d\\u534e\\u4e66\\u5c40\\u5b8b\\u4f5300\\u5e73\\u9762, \\u4e2d\\u534e\\u4e66\\u5c40\\u5b8b\\u4f5302\\u5e73\\u9762, ",
+          "fontSize": "35.6208px"
+        }
+      ],
+      "note": "the station's description 〈㔽下木〉 sat in the column after the U+E71D cell as five cells, where the woodblock has one (that run still used the E71D driver: its cell list stops at the opening bracket)"
+    },
+    "after_the_draft_update": {
+      "checked_at": "2026-11-27T14:36:35+08:00",
+      "picker": "第 423/827 页 · @734",
+      "header": ".gj 编辑器 · @734 · 与数据集一致",
+      "total_cells_on_page": 156,
+      "target_cell": {
+        "letter": "\\ue71e",
+        "index": 106,
+        "context": "\\u540d \\u53c8 \\u4f5c \\ue71d \\ue71e \\u5b57 \\u5f59 \\u88dc",
+        "rect": [
+          1319,
+          579,
+          45,
+          46
+        ],
+        "fontFamily": "GujiPlane0, GujiPlane2, GujiPlaneF, \\u4e2d\\u534e\\u4e66\\u5c40\\u5b8b\\u4f5300\\u5e73\\u9762, \\u4e2d\\u534e\\u4e66\\u5c40\\u5b8b\\u4f5302\\u5e73\\u9762, ",
+        "fontSize": "35.6208px"
+      },
+      "note": "after the description was replaced on disk by U+E71E: one cell right after the U+E71D cell, the font stack starting with GujiPlane0"
+    }
+  },
+  "screenshots": [
+    "evidence/e71e/browser-matrix-description.png (the matrix while the draft still had the description, scale 3)",
+    "evidence/e71e/browser-cell-e71e.png (the matrix around the cell 作 U+E71D U+E71E, scale 3)",
+    "evidence/e71e/browser-sample-96px.png (an injected strip in the small-cell font stack)",
+    "evidence/e71e/browser-probe-e71e.png (the canvas probe)"
+  ],
+  "read_only_proof": {
+    "before": {
+      "guard_before": {
+        "resetDisabled": true,
+        "dirty": false
+      },
+      "guard_after": {
+        "resetDisabled": true,
+        "dirty": false
+      },
+      "files_before": {
+        "annotations/0734.gj": "7417aca2d23a62c2e2b0381799ef7ed5e71f341efe873b264f75a0522bbfc540",
+        "edit-history/0734.jsonl": "f7e03ca7c910dd8881e7456c4a31a5282c288f6676fc61a948203f3d1b63f6b4"
+      },
+      "files_after": {
+        "annotations/0734.gj": "7417aca2d23a62c2e2b0381799ef7ed5e71f341efe873b264f75a0522bbfc540",
+        "edit-history/0734.jsonl": "f7e03ca7c910dd8881e7456c4a31a5282c288f6676fc61a948203f3d1b63f6b4"
+      },
+      "unchanged": true
+    },
+    "after": {
+      "guard_before": {
+        "resetDisabled": true,
+        "dirty": false
+      },
+      "guard_after": {
+        "resetDisabled": true,
+        "dirty": false
+      },
+      "files_before": {
+        "annotations/0734.gj": "eadc509534c9710c079a8e31878443a8d04cb5985c32167526e78293ca4c2bfa",
+        "edit-history/0734.jsonl": "f7e03ca7c910dd8881e7456c4a31a5282c288f6676fc61a948203f3d1b63f6b4"
+      },
+      "files_after": {
+        "annotations/0734.gj": "eadc509534c9710c079a8e31878443a8d04cb5985c32167526e78293ca4c2bfa",
+        "edit-history/0734.jsonl": "f7e03ca7c910dd8881e7456c4a31a5282c288f6676fc61a948203f3d1b63f6b4"
+      },
+      "unchanged": true
+    }
+  },
+  "runtime_errors": []
+}

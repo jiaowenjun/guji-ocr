@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-11-27T14:55:02+08:00",
+  "environment": {
+    "macOS": "27.2.1",
+    "python": "3.9.6",
+    "fontTools": "4.60.2",
+    "Pillow": "11.3.0",
+    "numpy": "1.26.2",
+    "scipy": "1.13.1",
+    "node": "v26.13.0",
+    "vitest": "5.1.0"
+  },
+  "candidate_tree": {
+    "base_commit": "3deeae4c401f5a0c2cce3bb00c0a5539f8e700a6",
+    "tree": "bf83297e35f6bde1d4dcc8be182ae6a87ff68853",
+    "paths_differing_from_base": 82,
+    "evidence_files": 17,
+    "figure_files": 51,
+    "method": "temporary index (read-tree HEAD; add the paths of this change: the evidence and figure directories of E71E and the listed files; guji-preview-grid/README.md as a blob of HEAD plus the two edits of this change, because the working-tree file also carries a hunk of the parallel session) → write-tree → git archive into a scratch directory → clone of node_modules; vitest with --cache=false --fsModuleCache=false. The shared working tree carries other sessions' in-flight code and the user's proofreading pages (the updated 0734.gj among them), which are therefore not part of the tested tree; the draft is not part of the font commit."
+  },
+  "commands": [
+    "python3 tools/dataset/guji_yun_mu_components.py  (the frozen recipe rebuilds in the export, digest fb087d873e1d...)",
+    "node node_modules/vitest/vitest.mjs run --cache=false --fsModuleCache=false  (46 files, 3,897 tests: 3,896 passed; 1 failed = test/format-document.spec.ts > formatDocument 全语料不变量：字符流/大字/overlay/带数不变（◎→〇、<U+xxxx>→字符 调整） > 样例 17 页全文: timed out in 5000ms with the machine busy (10395 ms); rerun alone 780 passed, that test 3072 ms (attempts [3072]))",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.node.json  (clean)",
+    "node_modules/.bin/tsc --noEmit -p tsconfig.app.json  (clean)",
+    "node_modules/.bin/oxlint  (exit 0; Found 3 warnings and 0 errors.)",
+    "npm run build  (passed; the pre-existing large-chunk warning remains)",
+    "dist/fonts against public/fonts: plane0, plane2, planef and large sha256-equal; the built stylesheet carries the stamp ending in -e71d-2-e71e-1 and no longer the one ending in -e71d-2",
+    "python3 -m unittest discover -s tools/tests  (279 tests; 2 not passing: test_ocr_dataset.IncrementalContracts.test_review_merge_and_stale_import_are_safe; test_ocr_dataset.LayoutContracts.test_short_page_aligns_text_and_book_frames_to_the_right; the same set fails on the plain base exported the same way)",
+    "git diff --check on the candidate tree: clean",
+    "JSON: the registry (22 glyphs, E71E at version 1 inserted once, every entry on plane0 at the current hash), the frozen recipe and the evidence files parse; the stylesheet carries the stamp ending in -e71d-2-e71e-1"
+  ],
+  "registry_json_valid": true,
+  "dist_fonts_sha256": {
+    "guji-plane0.ttf": "05985d96a1ea452c77acc4e806b33aa3305309bda37ca1fa7fe57d4f4400a2bf",
+    "guji-plane2.ttf": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+    "guji-planef.ttf": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "guji-large.ttf": "04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9"
+  },
+  "tool_tests": {
+    "ran": 279,
+    "not_passing": [
+      "test_ocr_dataset.IncrementalContracts.test_review_merge_and_stale_import_are_safe",
+      "test_ocr_dataset.LayoutContracts.test_short_page_aligns_text_and_book_frames_to_the_right"
+    ],
+    "same_on_base": true
+  },
+  "working_tree_verifier": "python3 tools/dataset/verify_e71c.py ran on the working tree before this (it needs the untracked backups under var/): the insertion (every other glyph and metric preserved), the recipe rebuilt from the native donors, the ink test of the cut (the bottom horizontal alone), the place of the 木 against the inner 口, the part-union probe (each of the three parts is missed when left out) PASS; corruption rejected for the donor hash of 㔽, the donor hash of 木 and the frozen outline.",
+  "note": "The documents in the tested tree still carried the placeholders for the commit hashes and for this paragraph; they were filled afterwards (text only) together with this file, so the landed tree differs from the tested tree in those documents alone."
+}
