@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-27T11:54:34+08:00",
+  "method": "norm_ink128 and PIL220 at (44,44), matching the patcher; scratch copies in memory only",
+  "gate": 4.5,
+  "scores": {
+    "composition": 2.609,
+    "lower-unit-only": 7.065,
+    "upper-unit-only": 6.958,
+    "𥜽-the-reference": 3.257,
+    "𠨁-the-encoded-headword": 3.028
+  },
+  "decision": "The scan score is a regression tripwire here, not a target: the glyph follows the small font, not the woodblock (user rule, 2026-11-26). The woodblock prints a ⺊ on a small 禸 over a ⺊ on a larger 禸 in one cell; the font keeps the ⺊ with the frame under it as 𥜽 has it, with a 厶 inside each, both units pressed down a little, the upper one smaller than the lower. The gate rejects a missing unit (lower-only and upper-only are recorded as controls)."
+}

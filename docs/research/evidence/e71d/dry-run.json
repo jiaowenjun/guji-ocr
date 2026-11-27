@@ -1,0 +1,23 @@
+{
+  "runs": {
+    "e71d-songti-v1.json": {
+      "ran_at": "2026-11-27T12:09:10+08:00",
+      "command": "python3 tools/dataset/guji_pua_patch.py --cp E71D --dry-run --cache-version e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-1",
+      "result": {
+        "font": "guji-preview-grid/public/fonts/guji-plane0.ttf",
+        "scheme": "compose",
+        "source": "tools/dataset/font-sources/e71d-songti-v1.json",
+        "sha256_before": "2a1481e746c005779f14d7253f19c1750470c2f5f0568c393859c09b5dcf595a",
+        "sha256_after": "6e57b2eeca1dbee8e3f4bc4c7b2b5b999606a3d658c3262d2189db8c2f66cb19",
+        "bytes_before": 17260716,
+        "bytes_after": 17261340,
+        "chamfer": 2.609,
+        "chamfer_gate": 4.5,
+        "cmap_before": 30726,
+        "cmap_after": 30727,
+        "other_glyphs_and_metrics_unchanged": true
+      },
+      "note": "Dry run of the insertion against the font as it is; the font, the registry versions and the jsonl are left untouched."
+    }
+  }
+}

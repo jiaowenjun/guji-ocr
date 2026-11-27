@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-11-27T12:15:57+08:00",
+  "page": 734,
+  "path": "kangxi-gold/annotations/0734.gj",
+  "tracked": true,
+  "replacements": 1,
+  "before_sha256": "06a96b958b2383e476b9f32f5382ff9fb83cc48c5d32047635540d1c6fb0c958",
+  "after_sha256": "7417aca2d23a62c2e2b0381799ef7ed5e71f341efe873b264f75a0522bbfc540",
+  "before_line": "作〈𠧚下禸〉〈㔽下木〉。",
+  "after_line": "作〈㔽下木〉。",
+  "committed_line_at_head": "作〈𠧚下禸〉〈㔽下木〉。",
+  "where": [
+    "text: 又作⿱⿱⺊禸⿱⺊禸〈㔽下木〉。"
+  ],
+  "other_text_unchanged": true,
+  "derived_text": {
+    "E71D": 1,
+    "E71C_still_there": 1,
+    "descriptive_left": 0,
+    "ir_E71D": 1,
+    "line": "𠨁字林與禼同蟲名又人名又作〈㔽下木〉𠨂字彙補古文我字註詳戈部三畫十一𠨅",
+    "small_runs": [
+      "名。又作〈㔽下木〉。"
+    ],
+    "source_sha256": "7417aca2d23a62c2e2b0381799ef7ed5e71f341efe873b264f75a0522bbfc540",
+    "reader": "tools/dataset/annotation_source.mjs readAnnotations (the production reader)"
+  },
+  "note": "The page is being proofread by the user (the other description of the same page, 〈卤下巛〉, was replaced by U+E71C earlier today). The description was replaced on disk by U+E71D; the replacement does not pass through the editor, so the edit history of the page has no entry for it. HEAD carries the description (committed with the gold batch); the change stays in the working tree for the user's proofreading batch and is not part of the font commit.",
+  "git_scope": "not committed with the font work; belongs to the next kangxi-gold batch"
+}

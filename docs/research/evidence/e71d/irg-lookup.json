@@ -1,0 +1,34 @@
+{
+ "database": "IRG WS2024",
+ "page_version": "WS2024v5.0",
+ "retrieved": "2026-11-27",
+ "control": {
+  "query": "⿱丷丁",
+  "sequence_number": "00035",
+  "note": "the control query returns the known candidate, so Record Not Found on the others is a real answer"
+ },
+ "queries": [
+  {
+   "ids": "⿱⿱⺊禸⿱⺊禸",
+   "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B1%E2%BF%B1%E2%BA%8A%E7%A6%B8%E2%BF%B1%E2%BA%8A%E7%A6%B8",
+   "record_not_found": true
+  },
+  {
+   "ids": "⿱⺊禸",
+   "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B1%E2%BA%8A%E7%A6%B8",
+   "record_not_found": true
+  },
+  {
+   "ids": "⺊禸",
+   "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BA%8A%E7%A6%B8",
+   "record_not_found": true
+  },
+  {
+   "ids": "⿱丷丁",
+   "url": "https://hc.jsecs.org/irg/ws2024/app/index.php?ids=%E2%BF%B1%E4%B8%B7%E4%B8%81",
+   "record_not_found": false,
+   "sequence_number": "00035"
+  }
+ ],
+ "result": "Record Not Found for ⿱⿱⺊禸⿱⺊禸, ⿱⺊禸 and ⺊禸"
+}
