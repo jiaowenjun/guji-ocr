@@ -56,7 +56,7 @@
 - 按规范 v2 做了两个检查点的同形字搜索：A（planef，截图＋两供体，各前 5 再加深到前 20）、B（粗组合为查询，三字体各前 20、planef 前 40），175 行候选、135 个不同的字体与码位逐个放大复核，未发现同形字；最近的是 桌 及其异写、呆、⿱廿木、乘、来。IRG WS2024 对 ⿱㔽木、⿱⺊回木、㔽木 均 Record Not Found。
 - 仅 guji-plane0：b99a754f…→05985d96…，17,261,336→17,261,712 B，cmap 30,727→30,728、glyphOrder 30,823→30,824；原有字形／度量保留。
 - 干跑与正式哈希一致；对截图 2.141（闸 4.5，只作回归绊线：只画外框与小口 4.173、只画木 5.343 被闸拦下）。验证器：部件并集探针 IoU 0.9995（成图墨迹 5,567 px，三个部件逐一拿掉都露白）。应用内只读复核：@734「作」下方 E71D 之后一格命中，画布探针 3,170 px²（对字体文件 0.135）。0734.gj 一处描述式〈㔽下木〉换成 U+E71E（留在校对批次）。候选树隔离回归：候选树隔离回归：vitest 46 文件 3,897 项中 3,896 项通过（1 项负载超时，单独重跑 3072 ms 通过）；tsc／oxlint／构建通过，dist 字体与源一致；tools/tests 2 条既有失败与基点相同；`git diff --check` 干净
-- 缓存戳 `…e71e-1`。字体提交：`a755af1e38d910ad34817b4d13ae07473c60589b`；文档回填提交：`__DOCS_COMMIT__`。回滚点为按 `b99a754f…` 命名的备份。
+- 缓存戳 `…e71e-1`。字体提交：`a755af1e38d910ad34817b4d13ae07473c60589b`；文档回填提交：`7a922295f29a8a4e0cc6337f7943fb072deb14be`。回滚点为按 `b99a754f…` 命名的备份。
 - **[完整报告](research/2026-11-27-U+E71E⿱㔽木补录报告.md)** · [补前审计](research/evidence/e71e/audit.json) · [同形字搜索 A](research/evidence/e71e/shape-sweep-A.json)／[加深](research/evidence/e71e/shape-sweep-A-deep20.json) · [B](research/evidence/e71e/shape-sweep-B.json)／[planef 前 40](research/evidence/e71e/shape-sweep-B-planef40.json) · [干跑](research/evidence/e71e/dry-run.json) · [机器验证](research/evidence/e71e/patch-verification.json) · [浏览器渲染](research/evidence/e71e/browser.json)
 
 ### 2026-11-27 13:25:36 — U+E71D 升级 v2：厶缩小
