@@ -17,14 +17,17 @@ const NOTE = "页尾待核：";
 const NONE = "（无）";
 const MARKER = /^@(\d+)\s*(?:\/\/.*)?$/;
 
-/** 某处最后一个内容记号（文字或圈注）之后的位置；它是小字时新字可以直接接在后面 */
+/** 某处最后一个内容之后的位置；它前面是小字时新字可以直接接在后面 */
 interface Anchor { at: number; small: boolean }
 
-/** 一行最后一个内容记号之后的位置。行尾的 $、注释不算；页码行没有 */
+/** 一行最后一个内容之后的位置。内容＝文字、圈注和书名号的括号：闭括号跟着它前面的书名，
+ *  新字排在闭括号之后（@1103 页尾「【正⏎韻】」，邻文第一字曾排成「韻郞】」）；
+ *  行尾没闭合的开括号之后接着排（新字是那个书名的第一字）。行尾的 $、注释不算；页码行没有 */
 function lastContent(line: { text: string; from: number }): Anchor | null {
   if (MARKER.test(line.text)) return null;
-  const token = scanInline(line.text).tokens.findLast((t) => t.kind === "text" || t.kind === "circle");
-  return token ? { at: line.from + token.to, small: token.kind === "text" && token.size === "small" } : null;
+  const end = scanInline(line.text).tokens.findLast((t) => t.kind !== "break" && t.kind !== "comment");
+  // 记号带着它当时的字号：括号沿用前面文字的；圈注和 # 之后是大字，接不上，另起一行
+  return end ? { at: line.from + end.to, small: end.size === "small" } : null;
 }
 
 /** pos 处换行符的长度：\r\n 是 2，\n 是 1，没有是 0 */

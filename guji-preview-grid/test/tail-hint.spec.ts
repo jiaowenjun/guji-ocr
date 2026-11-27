@@ -66,6 +66,20 @@ describe("页尾待核：读注释", () => {
     expect(parseTailReview(crlf, 1)).toMatchObject({ before: { at: 8, small: true }, from: 10, to: crlf.length - 2 });
   });
 
+  it("书名号的括号也算内容：页尾以闭括号收尾时接在闭括号之后，不进书名号（@1103「【正⏎韻】」）", () => {
+    const before = (text: string) => parseTailReview(text, 1)!.before;
+    // 接在 】 之后（原来停在「韻」之后，补的字成了「韻公】」）
+    expect(before(`@1\n\n#乙\n【正\n韻】\n${NOTE}\n`)).toEqual({ at: 12, small: true });
+    // 闭括号独占一行：接在它后面、同一行
+    expect(before(`@1\n\n#乙\n【正\n】\n${NOTE}\n`)).toEqual({ at: 11, small: true });
+    // 闭括号后面的 $ 留在行尾
+    expect(before(`@1\n\n#乙\n【正\n韻】$\n${NOTE}\n`)).toEqual({ at: 12, small: true });
+    // 行尾是没闭合的开括号：排在它后面（新字是那个书名的第一字）
+    expect(before(`@1\n\n#乙\n又【\n${NOTE}\n`)).toEqual({ at: 9, small: true });
+    // 括号跟着前面的字走：大字后面的括号之后照样另起一行
+    expect(before(`@1\n\n#乙】\n${NOTE}\n`)).toEqual({ at: 7, small: false });
+  });
+
   it("邻文是「（无）」、没有邻文、不是本页的，都不算", () => {
     expect(parseTailReview(draft.replace("「公則可衆」", "「（无）」"), 1)).toBeNull();
     expect(parseTailReview(draft.replace("，库文邻文「公則可衆」", ""), 1)).toBeNull();
@@ -228,6 +242,27 @@ describe("页尾待核：候选字提示", () => {
     expect(adopt(first, hint4)).toBe(`@1\n#乙\n公\n${withNote("（无）")}\n`);
   });
 
+  it("页尾以书名号收尾（@1103）：字排在闭括号之后，不进书名号；闭括号独占一行时接在同一行；注释行后面有内容时也一样", () => {
+    const head = "@1\n\n#甲\n乙乙乙$\n#乙\n";
+    // 41 个丙加「集韻」共 43 字，均分 22＋21；原图在页尾多一个字
+    const closed = `${head}${BING}【集韻】\n${withNote("公則可衆")}\n`;
+    const closedHint = findAgainst(`${head}${BING}【集韻】公\n`, closed)!;
+    expect(closedHint).toMatchObject({ char: "公", caret: 1 });
+    expect(closedHint.replaceFrom).toBe(closed.indexOf("【集韻】") + "【集韻】".length);
+    const once = adopt(closed, closedHint);
+    expect(once).toBe(`${head}${BING}【集韻】公\n${withNote("則可衆")}\n`);
+    expect(once).not.toContain("公】");
+    // 闭括号独占一行（40 个丙加「集」共 41 字，均分 21＋20；原图左小列第 22 行多一个字）
+    const orphan = `${head}${"丙".repeat(40)}【集\n】\n${withNote("公則可衆")}\n`;
+    expect(adopt(orphan, findAgainst(`${head}${"丙".repeat(40)}【集\n】公\n`, orphan)!))
+      .toBe(`${head}${"丙".repeat(40)}【集\n】公\n${withNote("則可衆")}\n`);
+    // 注释行后面有内容、以闭括号收尾：新字接在闭括号之后，注释行挪到最后
+    const typed = `${draft}【丁】\n`;
+    const typedHint = find(typed)!;
+    expect([typedHint.char, typedHint.caret]).toEqual(["公", "【丁】公".length]); // 光标落在新字之后
+    expect(adopt(typed, typedHint)).toBe(`@1\n\n#甲\n乙乙乙$\n#乙\n${BING}\n【丁】公\n${withNote("則可衆")}\n`);
+  });
+
   it("邻文用完、下一字是新字头、没有可取的字：不提示", () => {
     for (const nearby of ["#公則可", "（无）"]) expect(find(draft.replace("「公則可衆」", `「${nearby}」`))).toBeNull();
   });
@@ -335,5 +370,27 @@ describe("渲染图的页尾候选字", () => {
     ));
     expect(view.state.doc.toString()).toBe(draft);
     expect((onDocChange.mock.calls as unknown as Array<[DocChange[]]>).at(-1)?.[0][0].event).toBe("undo");
+  });
+
+  it("编辑器：页尾以书名号收尾（@1103），补的字排在闭括号之后；撤销一步还原", async () => {
+    const closed = `@1\n\n#甲\n乙乙乙$\n#乙\n${BING}【集韻】\n${NOTE}\n`;
+    const closedHint = findAgainst(`@1\n\n#甲\n乙乙乙$\n#乙\n${BING}【集韻】公\n`, closed)!;
+    const editor = createRef<GujiEditorHandle>();
+    const onChange = vi.fn(), onDocChange = vi.fn();
+    await act(async () => root.render(createElement(GujiEditor, { ref: editor, value: closed, onChange, onDocChange })));
+    await act(async () => editor.current!.insertText(closedHint.replaceFrom, closedHint.insert, undefined, { to: closedHint.replaceTo, caret: closedHint.caret }));
+    const once = onChange.mock.lastCall?.[0] as string;
+    expect(once.slice(once.indexOf("【集韻】"), once.indexOf("【集韻】") + "【集韻】公\n".length)).toBe("【集韻】公\n");
+    expect(once).not.toContain("公】");
+    expect(once.endsWith(`${withNote("則可衆")}\n`)).toBe(true);
+    const view = EditorView.findFromDOM(container.querySelector(".cm-content")!)!;
+    expect(view.state.selection.main.anchor).toBe(closedHint.replaceFrom + 1);
+    const [[changes]] = onDocChange.mock.calls as unknown as Array<[DocChange[]]>;
+    expect(changes).toHaveLength(1);
+    expect(changes[0]).toMatchObject({ event: "input.hint", ops: [{ from: closedHint.replaceFrom, to: closedHint.replaceTo, insert: closedHint.insert }] });
+    await act(async () => view.contentDOM.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "z", ctrlKey: true, bubbles: true, cancelable: true }),
+    ));
+    expect(view.state.doc.toString()).toBe(closed);
   });
 });
