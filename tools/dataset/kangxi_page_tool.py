@@ -37,7 +37,11 @@
                         手动执行单页预取链路（同 add 后台预取的四步，同步等待；
                         未爬页会联网爬取）——独立验证 prefetch_next_page 行为
   prefetch-log --tail 50
-                        var/ocr-cache/prefetch.log 尾部行（时间线展示）
+                        logs/prefetch.log 尾部行（时间线展示）
+  add-timing [--last 50]
+                        加页／预取各步耗时汇总：读 logs/add-timing.jsonl
+                        （每次 add、prefetch-run 追加一行分步记录；开发服务器
+                        另记 http／browser 两类），打印各步均值／p95／最大
   replay-pages          流程演示样例集：所有初校（first）页 + 金标带/行数
   pipeline-replay --page N
                         单页全管线只读重放（零写盘）：数据现状→前页续入→
@@ -85,6 +89,7 @@ from kangxi_entry_parser import resolve_entry  # noqa: E402
 from kangxi_semantics import (  # noqa: E402
     IGNORED, _line_tokens, find_host_marks, strip_guwen_prefix, section_heading,
 )
+import run_timing  # noqa: E402 —— 加页／预取分步耗时记录（tools/dataset/run_timing.py）
 
 HERE = Path(__file__).resolve().parent          # tools/dataset
 CRAWL = HERE.parent / "crawl"
@@ -96,18 +101,16 @@ PAGE_BOUNDARIES = REPO / "kangxi-gold" / "page-boundaries.json"
 
 STATUS_LABELS = {"draft": "草稿", "first": "初校", "final": "精校"}
 
-# —— add 计时打点（[timing] 前缀，stderr + prefetch.log 双写；仅 add 链路调用）——
-_ADD_T0 = time.monotonic()
-
-
 def _log_ts(marker: str) -> None:
-    msg = f"[timing] {marker} (+{time.monotonic() - _ADD_T0:.1f}s since add-start)"
+    """里程碑打点（[timing] 前缀，stderr + prefetch.log 双写）：分步耗时另见 run_timing。"""
+    msg = f"[timing] {marker}"
     print(f"{time.strftime('%H:%M:%S')} {msg}", file=sys.stderr, flush=True)
+    run_timing.mark(marker)
     try:
         import logging
 
         logging.basicConfig(
-            filename=paths.OCR_CACHE_DIR / "prefetch.log", filemode="a",
+            filename=paths.LOGS_DIR / "prefetch.log", filemode="a",
             level=logging.INFO, format="%(asctime)s %(message)s",
         )
         logging.info(msg)
@@ -131,11 +134,14 @@ def _fetch_summary(last: str, label: str) -> str:
 
 def run_fetch(script: str, page: int, label: str) -> str:
     """复用既有爬取 CLI 增量补数据（库里有则零网络）；摘要转换在 _fetch_summary。"""
-    r = subprocess.run(
-        [sys.executable, str(CRAWL / script), "--pages", str(page)],
-        capture_output=True, text=True, timeout=600,
-    )
+    with run_timing.stage(f"subprocess.{script}", page=page) as step:
+        r = subprocess.run(
+            [sys.executable, str(CRAWL / script), "--pages", str(page)],
+            capture_output=True, text=True, timeout=600,
+        )
     if r.returncode != 0:
+        if step is not None:
+            step["rc"] = r.returncode
         raise RuntimeError(f"{script} 退出码 {r.returncode}\n{r.stdout}\n{r.stderr}")
     last = (r.stdout or r.stderr).strip().splitlines()[-1] if (r.stdout or r.stderr) else ""
     return _fetch_summary(last, label)
@@ -853,7 +859,8 @@ def page_columns(page: int, store: kangxi_store.KangxiStore | None = None) -> di
     img = page_image(page, store)
     if img is None:
         return {"page": page, "error": "扫描图不存在（store 与 manifest 均未定位到）"}
-    return _column_seg().segment(page, img_path=str(img.path))
+    with run_timing.stage("columns.segment", page=page):
+        return _column_seg().segment(page, img_path=str(img.path))
 
 
 def _atomic_json(path: Path, value: dict) -> None:
@@ -910,8 +917,12 @@ def page_column_ocr(page: int, model: str = "paddle",
     if model != "paddle":
         raise NotImplementedError(f"OCR 模型 {model} 暂不可用（当前仅 paddle）")
     store = store or kangxi_store.KangxiStore(readonly=True)
-    cached = _column_cache_read(page, _page_sha(page, store), model)
-    if column_ocr_complete(cached):
+    with run_timing.stage("columns.cache_read", page=page) as step:
+        cached = _column_cache_read(page, _page_sha(page, store), model)
+        complete = column_ocr_complete(cached)
+        if step is not None:
+            step["hit"] = complete
+    if complete:
         return cached
     img_found = page_image(page, store)
     if img_found is None or not ocr_service_up():
@@ -934,14 +945,16 @@ def page_column_ocr(page: int, model: str = "paddle",
                 continue
             buf = io.BytesIO()
             g.crop(box).save(buf, format="JPEG", quality=92)
-            md = ocr_submit_markdown(buf.getvalue(), f"{page:04d}-c{j + 1}.jpg")
+            with run_timing.stage("columns.job", page=page, column=j + 1, reused=False):
+                md = ocr_submit_markdown(buf.getvalue(), f"{page:04d}-c{j + 1}.jpg")
             out.append({"index": j + 1, "x1": maj["x1"], "x2": maj["x2"],
                         "box": box, "markdown": md})
     if all(c["markdown"] is None for c in out):
         return None
-    _atomic_json(paths.OCR_CACHE_DIR / "columns" / f"{page:04d}.json",
-                 {"page": page, "sha256": img_found.sha256, "model": model,
-                  "columns": out, "fetched_at": date.today().isoformat()})
+    with run_timing.stage("columns.cache_write", page=page):
+        _atomic_json(paths.OCR_CACHE_DIR / "columns" / f"{page:04d}.json",
+                     {"page": page, "sha256": img_found.sha256, "model": model,
+                      "columns": out, "fetched_at": date.today().isoformat()})
     return out
 
 
@@ -1015,8 +1028,9 @@ def ocr_submit_markdown(payload: bytes, filename: str) -> str | None:
     import urllib.request
 
     base = "http://127.0.0.1:8010"
-    if not ocr_service_up():
-        return None
+    with run_timing.stage("ocr.health", file=filename):
+        if not ocr_service_up():
+            return None
     boundary = uuid.uuid4().hex
     file_field = (
         f"--{boundary}\r\n"
@@ -1030,24 +1044,30 @@ def ocr_submit_markdown(payload: bytes, filename: str) -> str | None:
         method="POST",
     )
     view: dict = {}
+    polls = 0
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            submit = json.loads(r.read())
+        with run_timing.stage("ocr.submit", file=filename):
+            with urllib.request.urlopen(req, timeout=120) as r:
+                submit = json.loads(r.read())
         image_id = submit.get("image_id")
         if not image_id:
             return None
         deadline = time.time() + 600
-        while time.time() < deadline:
-            time.sleep(3)
-            with urllib.request.urlopen(f"{base}/ocr/images/{image_id}", timeout=30) as r:
-                view = json.loads(r.read())
-            # weimo 视图：result 非 null 即终态成功；error 非 null 即失败
-            if view.get("result") is not None:
-                break
-            if view.get("error") is not None:
+        with run_timing.stage("ocr.poll", file=filename) as poll_step:
+            while time.time() < deadline:
+                time.sleep(3)
+                polls += 1
+                if poll_step is not None:
+                    poll_step["polls"] = polls
+                with urllib.request.urlopen(f"{base}/ocr/images/{image_id}", timeout=30) as r:
+                    view = json.loads(r.read())
+                # weimo 视图：result 非 null 即终态成功；error 非 null 即失败
+                if view.get("result") is not None:
+                    break
+                if view.get("error") is not None:
+                    return None
+            else:
                 return None
-        else:
-            return None
     except Exception:
         return None
 
@@ -1064,15 +1084,21 @@ def ocr_submit_markdown(payload: bytes, filename: str) -> str | None:
 def _ocr_markdown(page: int, store: kangxi_store.KangxiStore, *, force: bool = False) -> str | None:
     """执行路径：先读有效持久缓存，未命中才识别。失败不缓存，下次调用可重试。"""
     if not force:
-        cached = _ocr_cache_read(page, store)
+        with run_timing.stage("ocr.cache_read", page=page) as step:
+            cached = _ocr_cache_read(page, store)
+            if step is not None:
+                step["hit"] = cached is not None
         if cached is not None:
             return cached
-    img, sha = _scan_for(page, store)
+    with run_timing.stage("ocr.image_read", page=page):
+        img, sha = _scan_for(page, store)
+        data = img.read_bytes() if img is not None else None
     if img is None:
         return None
-    md = ocr_submit_markdown(img.read_bytes(), img.name)
-    if not md or not ocr_cache_write(page, store, md, sha=sha):
-        return None
+    md = ocr_submit_markdown(data, img.name)
+    with run_timing.stage("ocr.cache_write", page=page, written=bool(md)):
+        if not md or not ocr_cache_write(page, store, md, sha=sha):
+            return None
     return md
 
 
@@ -1851,17 +1877,21 @@ def build_draft_gj(
         }
         return f"@{page}\n", counts
 
-    details = _page_entry_details(chars, page, store)
+    with run_timing.stage("draft.details", page=page, heads=len(chars)):
+        details = _page_entry_details(chars, page, store)
     bands, counts = _draft_bands(chars, details, continuation, skip_head)
     notes = [d["selection_note"] for d in details.values() if d and d.get("selection_note")]
 
-    bands, note = _trim_bands_to_page(page, bands, store)
+    with run_timing.stage("draft.trim", page=page):
+        bands, note = _trim_bands_to_page(page, bands, store)
     notes.append(note)
 
     if fold:
-        bands, note = ocr_fold_page_lines(page, bands, store)
+        with run_timing.stage("draft.fold", page=page):
+            bands, note = ocr_fold_page_lines(page, bands, store)
         notes.append(note)
-        bands, note = ocr_regroup_bands(page, bands)
+        with run_timing.stage("draft.regroup", page=page):
+            bands, note = ocr_regroup_bands(page, bands)
         notes.append(note)
 
     # 不写首行草稿注释：页状态以 manifest status 为准，且人工校对页同样
@@ -1978,9 +2008,17 @@ def cmd_prefetch_run(page: int) -> dict:
 
 def cmd_prefetch_log(tail_n: int = 50) -> dict:
     """prefetch.log 尾部行（时间线展示）。"""
-    f = paths.OCR_CACHE_DIR / "prefetch.log"
+    f = paths.LOGS_DIR / "prefetch.log"
     lines = f.read_text(encoding="utf-8", errors="replace").splitlines() if f.exists() else []
     return {"ok": True, "total": len(lines), "lines": lines[-tail_n:]}
+
+
+def cmd_add_timing(last_n: int = 50) -> dict:
+    """最近 last_n 条耗时记录（add／prefetch／http／browser）的逐步汇总；
+    表格文本在 table（也直接打印），机器可读的分步统计在 summary。"""
+    summary = run_timing.summarize(run_timing.read_records()[-last_n:])
+    return {"ok": True, "file": str(run_timing.TIMING_FILE), "summary": summary,
+            "table": run_timing.format_summary(summary)}
 
 
 def cmd_replay_pages() -> dict:
@@ -2299,12 +2337,12 @@ def _prefetch_pipeline(nxt: int) -> list[dict]:
 
     add 后台预取（prefetch_next_page）与 prefetch-run 子命令共用本函数——
     调试视图据此逐步核验链路是否正确。每步结果 {step, ok, detail}；
-    日志行为不变：失败写 var/ocr-cache/prefetch.log，③④ 完成各写一行汇总。
+    日志行为不变：失败写 logs/prefetch.log，③④ 完成各写一行汇总。
     """
     import logging
 
     logging.basicConfig(
-        filename=paths.OCR_CACHE_DIR / "prefetch.log", filemode="a",
+        filename=paths.LOGS_DIR / "prefetch.log", filemode="a",
         level=logging.INFO, format="%(asctime)s %(message)s",
     )
     steps: list[dict] = []
@@ -2314,6 +2352,7 @@ def _prefetch_pipeline(nxt: int) -> list[dict]:
         now = time.monotonic()
         steps.append({"step": step, "ok": ok, "detail": detail,
                       "secs": round(now - step_marks[-1], 1)})
+        run_timing.add(step, now - step_marks[-1], ok=ok, detail=detail)
         step_marks.append(now)
         # 成功也写一行带耗时（原版只写失败）——prefetch-log 时间线数据源
         if ok:
@@ -2392,10 +2431,21 @@ def prefetch_next_page(page: int) -> None:
     _log_ts(f"预取 @{nxt} 已移交独立进程（prefetch-run）")
 
 
+def _prefetch_inflight(page: int) -> bool:
+    """本页的后台预取（上一次 add 交给独立进程的 prefetch-run）是否还在跑。
+    它联网抓取期间占着库的写锁，此刻 add 会等它、等不到就 database is locked——
+    耗时记录里带上这个标记，快慢才有解释。查不到进程表按没有算。"""
+    try:
+        out = subprocess.run(["ps", "-axo", "command="], capture_output=True,
+                             text=True, timeout=5).stdout
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return f"prefetch-run --page {page}" in out
+
+
 def cmd_add(page: int) -> dict:
-    global _ADD_T0
-    _ADD_T0 = time.monotonic()
     _log_ts(f"add @{page} 开始")
+    run_timing.note(prefetch_inflight=_prefetch_inflight(page))
     manifest = load_manifest()
     existing = {p["page"] for p in manifest.get("pages", [])}
     if page in existing:
@@ -2405,15 +2455,24 @@ def cmd_add(page: int) -> dict:
 
     store = kangxi_store.KangxiStore()
     summaries = []
-    if store.page_missing(page, ("reading", "scan")):
-        summaries.append(run_fetch("fetch_kangxi_page.py", page, "页数据"))
-    else:
-        summaries.append("页数据：库中已有，未联网")
-    chars = page_heads(page, store)
-    missing_entries = [
-        c["char"] for c in chars
-        if c["char"] and entry_detail(c["codepoint"], store) is None
-    ]
+    page_missing = store.page_missing(page, ("reading", "scan"))
+    # 库中已有的步骤照样计时（约 0 秒）：预取命中与否在汇总里分得出来
+    with run_timing.stage("add.page_fetch", page=page, skipped=not page_missing):
+        if page_missing:
+            summaries.append(run_fetch("fetch_kangxi_page.py", page, "页数据"))
+        else:
+            summaries.append("页数据：库中已有，未联网")
+    with run_timing.stage("add.heads", page=page) as step:
+        chars = page_heads(page, store)
+        if step is not None:
+            step["heads"] = len(chars)
+    with run_timing.stage("add.entry_details", page=page) as step:
+        missing_entries = [
+            c["char"] for c in chars
+            if c["char"] and entry_detail(c["codepoint"], store) is None
+        ]
+        if step is not None:
+            step["missing"] = len(missing_entries)
     if chars and missing_entries:
         summaries.append(run_fetch("fetch_kangxi_entry.py", page, "字头详情"))
     elif chars:
@@ -2424,9 +2483,12 @@ def cmd_add(page: int) -> dict:
     try:
         import kangxi_svg_cache
 
-        svg_stat = kangxi_svg_cache.cache_page_svgs(
-            store, page, kangxi_svg_cache.pick_svg_dir(None)
-        )
+        with run_timing.stage("add.svg", page=page) as step:
+            svg_stat = kangxi_svg_cache.cache_page_svgs(
+                store, page, kangxi_svg_cache.pick_svg_dir(None)
+            )
+        if step is not None:
+            step.update({k: v for k, v in svg_stat.items() if v})
         if any(svg_stat.values()):
             summaries.append(
                 f"字头 svg：命中 {svg_stat['hit']} 采纳 {svg_stat['adopt']}"
@@ -2453,12 +2515,18 @@ def cmd_add(page: int) -> dict:
         # 爬取时用了别的 --out：把图复制到数据集图片目录
         images_dir.mkdir(parents=True, exist_ok=True)
         target = images_dir / f"{page:04d}.jpg"
-        target.write_bytes(scan_file.read_bytes())
+        with run_timing.stage("add.scan_copy", page=page):
+            target.write_bytes(scan_file.read_bytes())
         scan_file = target
 
     # 前页未完字头续入（只读前页 .gj，不回写；站点 page_chars 不标延续字头）
-    page_ocr(page, store=store)
-    continuation, cont_info = continuation_from_prev(page, store)
+    with run_timing.stage("add.page_ocr", page=page):
+        page_ocr(page, store=store)
+    with run_timing.stage("add.continuation", page=page) as step:
+        continuation, cont_info = continuation_from_prev(page, store)
+    if step is not None:
+        step.update(paragraphs=cont_info.get("paragraphs") or 0,
+                    skipped=bool(cont_info.get("skipped")))
     if cont_info.get("source_note"):
         summaries.append(cont_info["source_note"])
     if cont_info.get("skipped"):
@@ -2468,13 +2536,16 @@ def cmd_add(page: int) -> dict:
             f"前页续入：@{cont_info['prev_page']} 字头「{cont_info['head']}」余 {cont_info['paragraphs']} 段"
         )
 
-    draft, counts = build_draft_gj(
-        page, store, continuation=continuation or None, skip_head=cont_info.get("head")
-    )
+    with run_timing.stage("add.draft", page=page):
+        draft, counts = build_draft_gj(
+            page, store, continuation=continuation or None, skip_head=cont_info.get("head")
+        )
     summaries.extend(counts.pop("ocr_notes", []))
+    run_timing.note(counts=counts)
     stem = f"{page:04d}"
     gj_path = ANNOTATIONS / f"{stem}.gj"
-    gj_path.write_text(draft, encoding="utf-8")
+    with run_timing.stage("add.write_gj", page=page, chars=len(draft)):
+        gj_path.write_text(draft, encoding="utf-8")
 
     manifest["pages"] = sorted(
         manifest["pages"]
@@ -2493,7 +2564,8 @@ def cmd_add(page: int) -> dict:
         }],
         key=lambda p: p["page"],
     )
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with run_timing.stage("add.write_manifest", page=page, pages=len(manifest["pages"])):
+        MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     _log_ts(f"草稿+manifest 写盘完成（{gj_path.name}）")
 
     # 后台预取 n+1：独立进程，不阻塞本进程退出（HTTP 响应 ~1s 内返回）
@@ -2598,6 +2670,8 @@ def main() -> int:
     pr.add_argument("--page", type=int, required=True)
     pl = sub.add_parser("prefetch-log")
     pl.add_argument("--tail", type=int, default=50)
+    at = sub.add_parser("add-timing", help="加页／预取各步耗时汇总（读 logs/add-timing.jsonl）")
+    at.add_argument("--last", type=int, default=50, help="统计最近多少条记录（默认 50）")
     sub.add_parser("replay-pages")
     rp = sub.add_parser("pipeline-replay")
     rp.add_argument("--page", type=int, required=True)
@@ -2608,8 +2682,14 @@ def main() -> int:
     try:
         if args.cmd == "dataset-index":
             result = cmd_dataset_index()
-        elif args.cmd == "add":
-            result = cmd_add(args.page)
+        elif args.cmd in ("add", "prefetch-run"):
+            run_timing.start_run("add" if args.cmd == "add" else "prefetch", args.page)
+            try:
+                result = cmd_add(args.page) if args.cmd == "add" else cmd_prefetch_run(args.page)
+            except Exception as e:
+                run_timing.finish_run(ok=False, error=f"{type(e).__name__}: {e}")
+                raise
+            run_timing.finish_run()
         elif args.cmd == "crawl-heads":
             result = cmd_crawl_heads(args.page)
         elif args.cmd == "crawl-entry":
@@ -2628,10 +2708,10 @@ def main() -> int:
             result = cmd_ocr_pages()
         elif args.cmd == "prefetch-status":
             result = cmd_prefetch_status(args.page)
-        elif args.cmd == "prefetch-run":
-            result = cmd_prefetch_run(args.page)
         elif args.cmd == "prefetch-log":
             result = cmd_prefetch_log(args.tail)
+        elif args.cmd == "add-timing":
+            result = cmd_add_timing(args.last)
         elif args.cmd == "replay-pages":
             result = cmd_replay_pages()
         elif args.cmd == "pipeline-replay":
@@ -2640,7 +2720,10 @@ def main() -> int:
             result = cmd_ocr_skeleton_replay(args.page)
         else:
             result = cmd_status(args.page, args.to)
-        print(json.dumps(result, ensure_ascii=False), flush=True)
+        if args.cmd == "add-timing":
+            print(result["table"], end="", flush=True)  # 表给人看，不走 JSON 桥接
+        else:
+            print(json.dumps(result, ensure_ascii=False), flush=True)
         if args.cmd == "add":
             # 计时打点仅 add 链路输出，避免轮询类子命令（ocr-pages 等）刷日志
             _log_ts("结果 JSON 已 print——add 进程即将退出（预取已在独立进程）")

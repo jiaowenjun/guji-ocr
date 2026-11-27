@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""统一路径解析：外置盘（WD-2T）与仓库本地 var/ 的唯一事实源。
+"""统一路径解析：外置盘（WD-2T）与仓库本地 var/、logs/ 的唯一事实源。
 
 规范见 docs/data-storage.md。要点：
 - 外置盘根可用环境变量 GUJI_WD_ROOT 覆盖（默认 /Volumes/WD-2T/guji-ocr）
 - 采集类入口调用 require_wd()：外置盘未挂载直接报错退出，绝不静默回退本地
   （历史教训：分散的 fallback 目录不存在也不报错，会造成数据静默分裂）
 - var/ 为仓库本地数据（gitignore 整目录），与挂载无关
+- logs/ 为运行日志与耗时记录（仓库根下，同样 gitignore）：不放 var/——var/ 是可再生缓存，日志丢了补不回来
 - REPO_ROOT 由本文件位置推导（tools/ 的上一级），仓库整体搬迁无需改代码
 
 用法（各入口脚本顶部）：
@@ -39,7 +40,8 @@ DEMO_CACHE_DIR = VAR_DIR / "crawl" / "kangxi-demo-cache"
 OCR_CACHE_DIR = VAR_DIR / "ocr-cache"          # 共享 OCR markdown 缓存（NNNN.json）
 SCAN_GRID_CACHE_DIR = VAR_DIR / "ocr-cache" / "scan-grid"  # 原图字格／空格／圈注识别结果（NNNN.json）
 UNENCODED_DIR = VAR_DIR / "unencoded"          # 未编码字头分析产物（svg/png/报告/补丁日志）
-LOGS_DIR = VAR_DIR / "logs"
+# ---- 仓库根 logs/：运行日志与加页耗时记录（gitignore）。不放 var/：var/ 是可再生缓存，日志丢了补不回来 ----
+LOGS_DIR = REPO_ROOT / "logs"
 
 
 def wd_mounted() -> bool:

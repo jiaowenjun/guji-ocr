@@ -13,7 +13,7 @@
 
 用法（自仓库根）：
   python3 tools/crawl/kangxi_crawl_loop.py                 # 前台运行，Ctrl+C 退出
-  nohup python3 tools/crawl/kangxi_crawl_loop.py > var/logs/crawl.log 2>&1 &   # 长期后台（推荐）
+  nohup python3 tools/crawl/kangxi_crawl_loop.py > logs/crawl.log 2>&1 &   # 长期后台（推荐）
   python3 tools/crawl/kangxi_crawl_loop.py --max-pages 5   # 试运行：抓 5 页后退出
 仅依赖标准库。
 """

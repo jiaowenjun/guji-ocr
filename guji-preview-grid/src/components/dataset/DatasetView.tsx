@@ -29,6 +29,7 @@ import { Separator } from "@/components/ui/separator";
 import { formatDocument } from "@/components/dataset/format-document";
 import { HeadwordStrip } from "@/components/dataset/HeadwordStrip";
 import { resolvePageContinuation } from "@/components/dataset/headwords";
+import { FlowTiming } from "@/lib/flow-timing";
 import { DatasetWorkspace } from "./DatasetWorkspace";
 import { useToolbarSlot } from "@/hooks/use-toolbar-slot";
 import type { DatasetConfig } from "@/datasets/config";
@@ -170,6 +171,8 @@ export function DatasetView({
   // 添加新页进行中；「格式化并初校」从格式化那一步起就置上（见 formatAndAdvance）：这期间加页、改标签、格式化的入口都停用
   const [addBusy, setAddBusy] = useState(false);
   const [jumpTo, setJumpTo] = useState<number | null>(null); // 添加成功后跳转
+  // 进行中的加页计时（FlowTiming）：加页响应回来后，等清单刷新、新页文本取到再收尾
+  const flow = useRef<FlowTiming | null>(null);
   const toolbarSlot = useToolbarSlot(); // 工具栏注入壳层插槽（见 JSX 内 portal）
 
   // 清单刷新后跳到新添加的页
@@ -186,6 +189,18 @@ export function DatasetView({
   const entry = index?.[idx];
   const page = entry?.page;
   const original = page !== undefined ? texts[page] : undefined;
+
+  // 加页各步的前端耗时：清单里出现新页记一步，新页文本取到再记一步并送出（写 logs/add-timing.jsonl）
+  useEffect(() => {
+    const running = flow.current;
+    if (!running) return;
+    if (!running.has("index") && index?.some((p) => p.page === running.page)) running.lap("index");
+    if (running.has("index") && running.page in texts) {
+      running.lap("text");
+      flow.current = null;
+      running.send();
+    }
+  }, [index, texts]);
   const text = page !== undefined ? (edits[page] ?? original) : undefined;
   const dirty = page !== undefined && edits[page] !== undefined && edits[page] !== original;
 
@@ -256,11 +271,15 @@ export function DatasetView({
     }
     setAddBusy(true);
     const notification = toast.loading(`正在添加 @${n}…`);
+    // 「格式化并初校」已为这一页开了计时就接着用，否则从点击起算
+    const timing = flow.current?.page === n ? flow.current : new FlowTiming(n, "add");
+    flow.current = timing;
     try {
       const data = await callPageTool<{
         counts?: { chars: number; unencoded: number; with_text: number };
         summaries?: string[];
       }>({ action: "add", page: n });
+      timing.lap("add"); // 点击到响应返回：网络往返＋Python 进程全程
       const { counts, summaries } = data;
       reload();
       setJumpTo(n);
@@ -274,6 +293,9 @@ export function DatasetView({
         description: e instanceof Error ? e.message : String(e),
         duration: Infinity,
       });
+      timing.lap("add"); // 失败等了多久同样要记
+      flow.current = null;
+      timing.send(false);
     } finally {
       setAddBusy(false);
     }
@@ -414,9 +436,19 @@ export function DatasetView({
   const formatAndAdvance = async (confirmed?: ConfirmedPreviews) => {
     if (addBusy) return;
     setAddBusy(true);
+    const timing = new FlowTiming(nextPage, "advance");
+    flow.current = timing;
     try {
-      if (!(await formatText(confirmed))) return;
-      if (!(await setStatusOf("first"))) return;
+      if (!(await formatText(confirmed))) {
+        flow.current = null; // 没走到加页：这份计时没有对照的 add 记录，不送
+        return;
+      }
+      timing.lap("format");
+      if (!(await setStatusOf("first"))) {
+        flow.current = null;
+        return;
+      }
+      timing.lap("status");
       await addPage(nextPage);
     } finally {
       setAddBusy(false);

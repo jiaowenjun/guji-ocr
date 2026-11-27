@@ -7,12 +7,16 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin, type Connect, type ViteDevServer } from 'vite'
 import { scanGridPlugin } from './scripts/scan-grid-plugin.ts'
 import { datasetSavePlugin } from './scripts/dataset-save-plugin.ts'
+import { recordTiming, timingFile } from './scripts/flow-timing.ts'
 
 const ANNOTATIONS_DIR = path.resolve(__dirname, '../kangxi-gold/annotations')
 // 草稿变动历史：每次保存的逐处改动追加到这里（格式见 kangxi-gold/edit-history/README.md）
 const EDIT_HISTORY_DIR = path.resolve(__dirname, '../kangxi-gold/edit-history')
 const REPO = path.resolve(__dirname, '..')
 const PAGE_TOOL = path.join(REPO, 'tools', 'dataset', 'kangxi_page_tool.py')
+// 加页耗时记录（各动作的往返耗时；分步记录由 Python 侧写同一文件）
+const TIMING_FILE = timingFile(REPO)
+const TIMING_STEPS_MAX = 20
 
 // 数据集动作桥接 kangxi_page_tool.py；crawl-heads/crawl-entry 只读本地库。
 // add 缺数据时增量补抓，子进程最长 10 分钟，stdout 末行是 JSON。
@@ -20,7 +24,13 @@ const PAGE_TOOL = path.join(REPO, 'tools', 'dataset', 'kangxi_page_tool.py')
 const PAGE_TEXT_LIMIT = 200_000
 function datasetPageTool(): Plugin {
   // 此处 connect 类型的 res 即 NextHandleFunction 的第二参（有 statusCode/setHeader/end）
-  const run = (args: string[], res: { statusCode: number; setHeader(k: string, v: string): void; end(body: string): void }, input?: string) => {
+  const run = (
+    args: string[],
+    res: { statusCode: number; setHeader(k: string, v: string): void; end(body: string): void },
+    input: string | undefined,
+    meta: { action: string; page?: number },
+  ) => {
+    const started = Date.now()
     const child = execFile(
       'python3',
       [PAGE_TOOL, ...args],
@@ -38,6 +48,10 @@ function datasetPageTool(): Plugin {
         res.setHeader('content-type', 'application/json')
         res.setHeader('cache-control', 'no-store')
         res.end(JSON.stringify(payload))
+        recordTiming(TIMING_FILE, {
+          kind: 'http', action: meta.action, page: meta.page,
+          total: Math.round((Date.now() - started) / 10) / 100, ok,
+        })
       },
     )
     // 本页文本经 stdin 交给子进程；没给也要关上 stdin，否则读 stdin 的子命令会一直等
@@ -56,16 +70,39 @@ function datasetPageTool(): Plugin {
     req.on('end', () => {
       let args: string[] | null = null
       let input: string | undefined
+      let meta: { action: string; page?: number } = { action: 'invalid' }
+      const reply = (status: number, payload: unknown) => {
+        res.statusCode = status
+        res.setHeader('content-type', 'application/json')
+        res.setHeader('cache-control', 'no-store')
+        res.end(JSON.stringify(payload))
+      }
       try {
-        const { action, page, status, codepoint, codepoints, text } = JSON.parse(body) as {
+        const { action, page, status, codepoint, codepoints, text, steps, chain, ok } = JSON.parse(body) as {
           action?: unknown
           page?: unknown
           status?: unknown
           codepoint?: unknown
           codepoints?: unknown
           text?: unknown
+          steps?: unknown
+          chain?: unknown
+          ok?: unknown
         }
         const pageOk = /^\d{1,4}$/.test(String(page))
+        // 前端加页各步的耗时（src/lib/flow-timing.ts）：原样落盘，不起子进程
+        if (action === 'timing' && pageOk && Array.isArray(steps) && steps.length <= TIMING_STEPS_MAX
+          && steps.every(s => s && typeof s.name === 'string' && s.name.length <= 40
+            && typeof s.secs === 'number' && Number.isFinite(s.secs))) {
+          recordTiming(TIMING_FILE, {
+            kind: 'browser', page: Number(page), chain: chain === 'advance' ? 'advance' : 'add',
+            ok: ok !== false,
+            total: Math.round((steps as { secs: number }[]).reduce((sum, s) => sum + s.secs, 0) * 100) / 100,
+            steps,
+          })
+          reply(200, { ok: true })
+          return
+        }
         if (action === 'dataset-index') {
           args = ['dataset-index']
         } else if (action === 'crawl-glyphs' && Array.isArray(codepoints) && codepoints.length > 0 && codepoints.length <= 64
@@ -92,16 +129,15 @@ function datasetPageTool(): Plugin {
           // 给了本页文本就用它（编辑缓冲）；缺省或超长时子进程读盘上的 .gj
           if (typeof text === 'string' && text.length <= PAGE_TEXT_LIMIT) input = text
         }
+        meta = { action: String(action), page: pageOk ? Number(page) : undefined }
       } catch {
         args = null
       }
       if (!args) {
-        res.statusCode = 400
-        res.setHeader('content-type', 'application/json')
-        res.end(JSON.stringify({ ok: false, error: '请求动作或参数无效（crawl-heads 需 page: 1–7738；crawl-entry 需有效整数 codepoint）' }))
+        reply(400, { ok: false, error: '请求动作或参数无效（crawl-heads 需 page: 1–7738；crawl-entry 需有效整数 codepoint）' })
         return
       }
-      run(args, res, input)
+      run(args, res, input, meta)
     })
   }
   return {

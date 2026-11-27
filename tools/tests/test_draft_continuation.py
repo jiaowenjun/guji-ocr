@@ -74,6 +74,30 @@ class TestDraftContinuation(unittest.TestCase):
         self.assertIn("甚矣。不可不辨。", draft)
         self.assertEqual(self.body(draft), self.body(self.fixture["expected_gj"]))
 
+    def test_add_records_step_timings(self):
+        """CLI 入口开了记录时，cmd_add 的每一步都进耗时记录（采集/识别被夹具替换）。"""
+        with tempfile.TemporaryDirectory() as td, \
+                mock.patch.object(kpt.run_timing, "TIMING_FILE", Path(td) / "timing.jsonl"):
+            with self.environment() as (_, ann):
+                kpt.run_timing.start_run("add", 406)
+                kpt.cmd_add(406)
+                rec = kpt.run_timing.finish_run()
+                self.assertTrue((ann / "0406.gj").exists())
+                written = [json.loads(line) for line in (Path(td) / "timing.jsonl")
+                           .read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(written, [rec])
+        names = {s["name"] for s in rec["steps"]}
+        self.assertLessEqual({
+            "add.page_fetch", "add.heads", "add.entry_details", "add.svg", "add.page_ocr",
+            "add.continuation", "draft.details", "draft.trim", "draft.fold", "draft.regroup",
+            "add.draft", "add.write_gj", "add.write_manifest",
+        }, names)
+        by = {s["name"]: s for s in rec["steps"]}
+        self.assertEqual((by["add.page_fetch"]["skipped"], by["add.heads"]["heads"]),
+                         (True, len(self.fixture["heads"])))
+        self.assertEqual(rec["page"], 406)
+        self.assertTrue(rec["ok"])
+
     def test_replay_and_evaluation_use_complete_continuation(self):
         with self.environment() as (store, _):
             replay = kpt.cmd_pipeline_replay(406)

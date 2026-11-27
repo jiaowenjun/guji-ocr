@@ -13,7 +13,8 @@
 | **草稿变动历史** | 校对页自动保存时追加的逐处改动 `kangxi-gold/edit-history/NNNN.jsonl` | git 仓库，与对应页的 `.gj` 同一批提交 | 只追加，丢了无法重建（2026-11-25 定）。是校对过程的留痕，日后用它训练自动校对模型；格式见 [edit-history/README.md](../kangxi-gold/edit-history/README.md) |
 | **刻本字体** | `guji-preview-grid/public/fonts/*.ttf`（128M） | git 仓库内 | Safari `local()` 伪命中须 url() 直载；克隆即用、部署自包含。是 git 内唯一的大文件例外 |
 | **自定义字形来源与补录证据** | 经采用的单字截图、二值图、SVG、冻结配方、验证 JSON 与对照图 | `tools/dataset/font-sources/`、`docs/research/evidence/`、`docs/research/figures/`，随 git | 属于重建依据，不能只留临时缓存；如 [@398 U+2E85 来源](../tools/dataset/font-sources/0398-person-radical/)。完整字体备份和机器流水留 `var/unencoded/kangxi-unencoded/`，文档及 Git 提交另存回滚依据 |
-| **可再生缓存 / 工作状态** | 丢了能重算、或随进度自会重建 | 仓库本地 `var/`（整目录 gitignore） | OCR 缓存丢了重跑 prefetch；demo 缓存/日志随建随有 |
+| **可再生缓存 / 工作状态** | 丢了能重算、或随进度自会重建 | 仓库本地 `var/`（整目录 gitignore） | OCR 缓存丢了重跑 prefetch；demo 缓存随建随有 |
+| **运行日志 / 耗时记录** | 常驻进程的输出日志（`crawl.log`、`ocr-worker.log`…）、预取时间线 `prefetch.log`、加页分步耗时 `add-timing.jsonl` | 仓库根 `logs/`（gitignore） | 2026-11-27 定：不放 `var/`——那是可再生缓存，日志丢了补不回来。路径 `paths.LOGS_DIR`；耗时汇总 `kangxi_page_tool.py add-timing` |
 | **爬取状态库** | `var/crawl/kangxi-crawl.sqlite3`（93M+，随全书爬取增长） | **只留仓库本地**，定期快照到 WD `backup/` | exFAT 无 POSIX 锁、断写易损坏，SQLite 高频写**禁止**直接落外置盘 |
 | **自采原始数据** | 爬虫抓来的、丢了要重爬（礼貌限速下代价极高） | WD-2T `raw/<站点>/<类别>/`，只增不改 | — |
 | **第三方数据集** | 下载的调研数据集 | WD-2T `datasets/<名称>/`（原始包 + 解压目录并存） | 原始 zip 保留作溯源校验，不删 |
@@ -40,13 +41,17 @@ guji-ocr/
 │   ├── dataset/             # 数据集：kangxi_page_tool、kangxi_font_patch、make_manifest
 │   ├── eval/                # 评测与 OCR 辅助：eval_*、column_seg*、prefetch_ocr
 │   └── download/            # 通用下载：hf_snapshot、parallel_fetch
+├── logs/                    # gitignore；运行日志与耗时记录（paths.LOGS_DIR），2026-11-27 从 var/logs 迁出
+│   ├── add-timing.jsonl     #   加页各步耗时：每次 add／prefetch-run、每个开发服务器往返、前端各步各一行；
+│   │                        #   `python3 tools/dataset/kangxi_page_tool.py add-timing` 汇总（run_timing.py）
+│   ├── prefetch.log         #   加页后台预取的时间线（`kangxi_page_tool.py prefetch-log` 读它）
+│   └── *.log                #   常驻进程的输出：crawl.log、ocr-worker.log、column-ocr-worker.log、demo.log
 └── var/                     # gitignore 整目录；结构见下
     ├── crawl/               #   kangxi-crawl.sqlite3（状态库）+ *-events.jsonl + kangxi-demo-cache/
     ├── ocr-cache/           #   共享 OCR markdown 缓存 NNNN.json（prefetch_ocr 产，5 处消费）
     │   └── scan-grid/       #   原图字格／空格／圈注识别结果 NNNN.json（scan_grid.py 命令行产；图像或检测源码变了自动作废）
     ├── datasets/            #   自建可再生 OCR 导出：原图副本、合成图、标签、裁剪、核对页
     ├── unencoded/           #   未编码字头分析产物：svg/ png/ report + font-patches.jsonl
-    └── logs/                #   crawl.log、demo.log
 ```
 
 ### 外置盘 /Volumes/WD-2T/guji-ocr/（exFAT，1.8T）

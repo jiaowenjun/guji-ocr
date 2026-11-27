@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process'
 import path from 'node:path'
 import type { Plugin } from 'vite'
+import { recordTiming, timingFile } from './flow-timing.ts'
 
 /** 独立测量原图；不读取草稿占格，不写标注，不依赖预先导出的 OCR 数据集。 */
 export function scanGridPlugin(repo: string): Plugin {
@@ -24,6 +25,10 @@ export function scanGridPlugin(repo: string): Plugin {
         })
         req.on('end', () => {
           if (tooLarge) return
+          const started = Date.now()
+          // 往返耗时入加页耗时记录（kind=http，action=scan-grid）；页码尽力取
+          let timedPage: number | undefined
+          try { timedPage = Number(JSON.parse(body).page) || undefined } catch { /* 无页码照常处理 */ }
           const child = execFile('python3', [path.join(repo, 'tools/dataset/scan_grid.py')],
             { cwd: repo, timeout: 30_000, maxBuffer: 1024 * 1024 }, (error, stdout) => {
               if (res.destroyed) return
@@ -33,7 +38,12 @@ export function scanGridPlugin(repo: string): Plugin {
               } catch {
                 result = { ok: false, error: error?.message ?? '原图字格定位结果无法解析' }
               }
-              res.writeHead(!error && result.ok ? 200 : 400, {
+              const status = !error && result.ok ? 200 : 400
+              recordTiming(timingFile(repo), {
+                kind: 'http', action: 'scan-grid', page: timedPage,
+                total: Math.round((Date.now() - started) / 10) / 100, ok: status === 200,
+              })
+              res.writeHead(status, {
                 'content-type': 'application/json', 'cache-control': 'no-store',
               })
               res.end(JSON.stringify(result))

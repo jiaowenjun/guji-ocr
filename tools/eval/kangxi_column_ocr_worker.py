@@ -15,7 +15,7 @@ columns/NNNN.json——8 大列各自的识别结果（阅读序右→左），�
 - 事件日志 JSONL，与整页 worker 分文件。
 
 用法：
-  nohup python3 tools/eval/kangxi_column_ocr_worker.py > var/logs/column-ocr-worker.log 2>&1 &
+  nohup python3 tools/eval/kangxi_column_ocr_worker.py > logs/column-ocr-worker.log 2>&1 &
   python3 tools/eval/kangxi_column_ocr_worker.py --once --max-pages 2   # 试运行
 仅依赖标准库；OCR 经本地 paddleocr-baseline 服务（127.0.0.1:8010）。
 """

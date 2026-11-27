@@ -16,7 +16,7 @@ page_ocr 均零等待命中。
 - 事件日志 JSONL（kangxi_log），与爬虫事件流同目录分文件。
 
 用法：
-  nohup python3 tools/eval/kangxi_ocr_worker.py > var/logs/ocr-worker.log 2>&1 &
+  nohup python3 tools/eval/kangxi_ocr_worker.py > logs/ocr-worker.log 2>&1 &
   python3 tools/eval/kangxi_ocr_worker.py --once --max-pages 3   # 试运行
 仅依赖标准库；OCR 经本地 paddleocr-baseline 服务（127.0.0.1:8010）。
 """
