@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-27",
+  "method": "Official documentation and repositories retrieved over HTTPS; no model training or latency benchmark. Main documentation pages returning 403 were read from their official GitHub documentation sources.",
+  "repository_heads": {
+    "repo-ultralytics": {
+      "sha": "3a3a5d162eaede296c9d31f28a5ac414941a84d8",
+      "url": "https://github.com/ultralytics/ultralytics/commit/3a3a5d162eaede296c9d31f28a5ac414941a84d8",
+      "committer_date": "2026-11-27T04:20:26Z"
+    },
+    "repo-rfdetr": {
+      "sha": "b1c46d557b595a9a01b7c4d6286c4a2429845762",
+      "url": "https://github.com/roboflow/rf-detr/commit/b1c46d557b595a9a01b7c4d6286c4a2429845762",
+      "committer_date": "2026-11-26T14:20:05Z"
+    }
+  },
+  "sources": [
+    {
+      "name": "yolo26",
+      "url": "https://docs.ultralytics.com/models/yolo26/",
+      "retrieved_from": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/models/yolo26.md",
+      "sha256": "63e4d6dc63b0f9b7b6927d5eea5dbba29c0dee3769a72cd70c7983423487ea61",
+      "finding": "通用视觉模型族包含检测、实例分割、语义分割、关键点、OBB；NMS-free 为可选路径。"
+    },
+    {
+      "name": "pose",
+      "url": "https://docs.ultralytics.com/tasks/pose/",
+      "retrieved_from": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/tasks/pose.md",
+      "sha256": "c963c1664701c61fd9905b86d25a634f21b54953736f41fa0a0b8e8c1847dfac",
+      "finding": "pose 默认预训练为人体关键点；支持自定义关键点任务和 ONNX/CoreML 导出。"
+    },
+    {
+      "name": "pose-data",
+      "url": "https://docs.ultralytics.com/datasets/pose/",
+      "retrieved_from": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/datasets/pose/index.md",
+      "sha256": "f3af723912afa065538c6d03803c40777e859ee1ceb1315b1a9aab3859a4d8b9",
+      "finding": "可配置 kpt_shape、flip_idx、kpt_oks_sigmas；非人体四点应采用自己的几何评测。"
+    },
+    {
+      "name": "yolo-pose-perf",
+      "url": "https://github.com/ultralytics/ultralytics/blob/main/docs/macros/yolo-pose-perf.md",
+      "retrieved_from": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/yolo-pose-perf.md",
+      "sha256": "5f2721637c6255ecd6e9f5ab54bd61911bb90782fe43b51279f9036198e9bcb3",
+      "finding": "官方部署态参数：n-pose 2.9 M，s-pose 10.4 M；人体 COCO 指标不能当本任务精度。"
+    },
+    {
+      "name": "yolo-seg-perf",
+      "url": "https://github.com/ultralytics/ultralytics/blob/main/docs/macros/yolo-seg-perf.md",
+      "retrieved_from": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/macros/yolo-seg-perf.md",
+      "sha256": "48305a8429972c84dbf55c011371699241417298518f52a578284b76b7adc7b5",
+      "finding": "官方部署态参数：n-seg 2.7 M，s-seg 10.4 M；可以作为正文区域掩码对照。"
+    },
+    {
+      "name": "obb",
+      "url": "https://docs.ultralytics.com/tasks/obb/",
+      "retrieved_from": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/tasks/obb.md",
+      "sha256": "7dba6f72c0d9e3e7ab8d070adccebb59748a1aa5b73aa520a8e1b073442d8c1c",
+      "finding": "内部表示 xywhr，输出是旋转矩形，不是任意四边形。"
+    },
+    {
+      "name": "export",
+      "url": "https://docs.ultralytics.com/modes/export/",
+      "retrieved_from": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/docs/en/modes/export.md",
+      "sha256": "4d98684f6be377487d55e8aecd3875ee9223c300eca6c9e83463ffe8a1501829",
+      "finding": "支持 ONNX/CoreML；当前文档 NMS-free 检测默认 max_det=300，需核对密集任务的导出上限。"
+    },
+    {
+      "name": "train-pose",
+      "url": "https://github.com/ultralytics/ultralytics/blob/main/ultralytics/models/yolo/pose/train.py",
+      "retrieved_from": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/models/yolo/pose/train.py",
+      "sha256": "5a5a0fe8f913209266e60ce9620e31c1faa39734493dad593cf4ed6b8af655d2",
+      "finding": "get_model 由数据集提供 nc、data_kpt_shape，再加载可匹配权重。"
+    },
+    {
+      "name": "yolo-license",
+      "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+      "retrieved_from": "https://raw.githubusercontent.com/ultralytics/ultralytics/main/LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "finding": "代码为 AGPL-3.0；发布集成时同时核对所用权重及商业许可选项。"
+    },
+    {
+      "name": "rfdetr",
+      "url": "https://github.com/roboflow/rf-detr",
+      "retrieved_from": "https://raw.githubusercontent.com/roboflow/rf-detr/develop/README.md",
+      "sha256": "eeb12960e5dcc702f530629eb3b3f147acd725fa606253eec613727a5893b60e",
+      "finding": "官方当前 Nano 检测 30.5 M，Seg-N 33.6 M；Apache 2.0 基础变体与 plus/PML 变体应区分。"
+    },
+    {
+      "name": "rtdetr",
+      "url": "https://github.com/lyuwenyu/RT-DETR",
+      "retrieved_from": "https://raw.githubusercontent.com/lyuwenyu/RT-DETR/main/README.md",
+      "sha256": "599e90b38354c7c5cb7f7f1679454fd0537a608b5feab5703210ba79353f30c9",
+      "finding": "RT-DETRv2-S 为 20 M；官方支持 PyTorch、自定义微调、ONNX 等部署。"
+    },
+    {
+      "name": "rtdetr-license",
+      "url": "https://github.com/lyuwenyu/RT-DETR/blob/main/LICENSE",
+      "retrieved_from": "https://raw.githubusercontent.com/lyuwenyu/RT-DETR/main/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "finding": "Apache-2.0。"
+    },
+    {
+      "name": "doclayout",
+      "url": "https://github.com/opendatalab/DocLayout-YOLO",
+      "retrieved_from": "https://raw.githubusercontent.com/opendatalab/DocLayout-YOLO/main/README.md",
+      "sha256": "afe40d6c589b65681b673ae40810ce2d8f40a93dc36cbdce684aebf6b1638ed8",
+      "finding": "YOLOv10 系列，DocSynth-300K 预训练，任务为文档内容块，不是康熙固定网格。"
+    },
+    {
+      "name": "paddle-layout-raw",
+      "url": "https://www.paddleocr.ai/latest/en/version3.x/module_usage/layout_detection.html",
+      "retrieved_from": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/main/docs/version3.x/module_usage/layout_detection.en.md",
+      "sha256": "742d40e43dc4af9f8a86cc03ba4dc8bbda4b52b6fc859fd3d79b435722e487c3",
+      "finding": "PP-DocLayout 文档块类别包含正文、标题、页脚等；目标粒度与无内部界线的字格不同。"
+    },
+    {
+      "name": "segformer",
+      "url": "https://github.com/NVlabs/SegFormer",
+      "retrieved_from": "https://raw.githubusercontent.com/NVlabs/SegFormer/master/README.md",
+      "sha256": "cb3845da24a1c919edef5806ccfae251fa0a16ebd773bb036d2a3d287f9ae3a7",
+      "finding": "可选轻量分割路线；官方实现及权重注明非商业用途，不能直接假定无限制许可。"
+    },
+    {
+      "name": "mobilenetv3-source",
+      "url": "https://docs.pytorch.org/vision/main/models/mobilenetv3.html",
+      "retrieved_from": "https://raw.githubusercontent.com/pytorch/vision/main/torchvision/models/mobilenetv3.py",
+      "sha256": "5444909362734ab54f07ba64cd2d54e90854965d4d1ce6b2b337e055d0fcbb3e",
+      "finding": "提供预训练轻量编码器；用于网格回归、空格分类需自行实现任务头与训练。"
+    }
+  ]
+}

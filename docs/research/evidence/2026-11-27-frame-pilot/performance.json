@@ -1,0 +1,7 @@
+{
+  "resident_model_pages": 36,
+  "first_predict_wall_s": 3.282446000026539,
+  "warm_wall_p50_ms": 35.644875024445355,
+  "warm_wall_p95_ms": 63.90678120078519,
+  "note": "MPS, sequential 37-page evaluation; excludes first call for warm quantiles. Includes image decode/preprocess/postprocess, excludes initial model loading, metric computation, rendering and app UI. Small single-pass sample, not sustained benchmark."
+}

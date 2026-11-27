@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-27",
+  "observed_at": "2026-11-27T17:23:43+08:00",
+  "scope": "Read-only hardware, active GPU process, current Python and tool availability checks. No installation, training, workload changes, image transfer or model download.",
+  "local": {
+    "cpu": "Apple M1",
+    "gpu_cores": 8,
+    "unified_memory_bytes": 8589934592,
+    "system_python": "3.9.6",
+    "training_venv": "var/venvs/yolo-ocr",
+    "venv_python": "3.13.18",
+    "packages": {
+      "torch": "2.15.0",
+      "ultralytics": "8.4.215",
+      "onnxruntime": "1.32.0"
+    },
+    "mps_built": true,
+    "mps_available": true,
+    "training_forward_backward_tested": false
+  },
+  "server": {
+    "ssh_alias": "126",
+    "hostname": "server126",
+    "os": "Linux 6.8.0-107-generic x86_64 glibc 2.35",
+    "cpu": "Intel Xeon E5-2640 v4 @ 2.40GHz",
+    "sockets": 2,
+    "cores_per_socket": 10,
+    "logical_cpus": 40,
+    "memory_total_kib": 49292464,
+    "memory_available_kib": 45616236,
+    "swap_total_kib": 0,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA TITAN Xp",
+        "compute_capability": "6.1",
+        "memory_total_mib": 12288,
+        "memory_used_mib": 5221,
+        "memory_free_mib": 6962,
+        "utilization_percent": 100,
+        "active_compute_process": "hashcat",
+        "process_memory_mib": 5212
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA TITAN Xp",
+        "compute_capability": "6.1",
+        "memory_total_mib": 12288,
+        "memory_used_mib": 5221,
+        "memory_free_mib": 6962,
+        "utilization_percent": 100,
+        "active_compute_process": "hashcat",
+        "process_memory_mib": 5212
+      }
+    ],
+    "driver": "550.144.03",
+    "nvidia_smi_cuda_version": "12.4",
+    "python": "3.10.12",
+    "python_path": "/usr/bin/python3",
+    "packages_in_current_python": {
+      "torch": null,
+      "ultralytics": null,
+      "onnxruntime": null
+    },
+    "tools_on_path": {
+      "conda": false,
+      "mamba": false,
+      "uv": false,
+      "docker": false,
+      "nvcc": false
+    },
+    "root_fs_free_human": "55G",
+    "training_forward_backward_tested": false
+  },
+  "recommendation": {
+    "formal_training": "126, one idle 12 GiB GPU first",
+    "local": "MPS smoke tests and deployment validation",
+    "candidate_server_environment": "Python 3.10 + PyTorch 2.7.1 / torchvision 0.22.1 cu118; uninstalled and unvalidated",
+    "server_initial_trial": {
+      "model": "YOLO26n-pose with 4 custom keypoints",
+      "imgsz": 960,
+      "batch": 2,
+      "workers": "2-4",
+      "cache": false,
+      "amp": false
+    },
+    "local_initial_trial": {
+      "device": "mps",
+      "imgsz": 640,
+      "batch": 1,
+      "workers": 0,
+      "cache": false
+    },
+    "note": "Configurations are suggested starting points, not measured throughput or memory guarantees."
+  },
+  "sources": [
+    {
+      "url": "https://pytorch.org/get-started/previous-versions/",
+      "retrieved_text_sha256": "ca9cd07b773ef695832aa66e5585987613ab9df6989ad55f28f3be151b3cb7d5"
+    },
+    {
+      "url": "https://developer.nvidia.com/cuda-legacy-gpus",
+      "retrieved_text_sha256": "f2916e98469e6b11edde42a27e9f0359a948e4ddcaf8fa02a6e4eae1acf6e92f"
+    },
+    {
+      "url": "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html",
+      "retrieved_text_sha256": "bed99a68aca13c3c6d4821aad7551f45cba9832a6631093f50d82f367739d9c3"
+    }
+  ]
+}

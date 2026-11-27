@@ -1,0 +1,42 @@
+{
+  "image": "/Users/jwj/workspace/guji-ocr/var/datasets/kangxi-frame-pilot-v1/images/test/0502.jpg",
+  "image_sha256": "f5ca1dbdd5baed0d039295bf634b6314c27b610e82bb81a2543dae981f463478",
+  "checkpoint": "/Users/jwj/workspace/guji-ocr/var/models/frame-pilot/body-frame-pilot-v1.pt",
+  "checkpoint_sha256": "b37badf00a2bf18337fb68a6e789582f6ab3c1ef67289835fe51915f69ca2e5b",
+  "boundary_policy": "coarse_inner_minus_spine_v1",
+  "point_order": [
+    "TL",
+    "TR",
+    "BR",
+    "BL"
+  ],
+  "body_quad": [
+    [
+      31.78895378112793,
+      145.84092712402344
+    ],
+    [
+      982.3141479492188,
+      143.24603271484375
+    ],
+    [
+      989.1535034179688,
+      1521.528076171875
+    ],
+    [
+      34.228797912597656,
+      1534.436279296875
+    ]
+  ],
+  "image_size": [
+    1130,
+    1658
+  ],
+  "confidence": 0.9449253678321838,
+  "valid_geometry": true,
+  "needs_review": true,
+  "note": "Pilot only; detection confidence is not geometric accuracy.",
+  "imgsz": 640,
+  "device": "mps",
+  "wall_s_including_first_inference": 2.5758530830498785
+}

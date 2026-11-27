@@ -1,0 +1,442 @@
+{
+  "date": "2026-11-27",
+  "scope": "12 purposively selected scans; not a prevalence survey.",
+  "annotation_status": "No training labels; all crop boxes are documentary viewing windows.",
+  "exclusion_diagrams": {
+    "status": "Approximate illustrative overlays; not reviewed geometry gold.",
+    "samples": [
+      {
+        "page": 427,
+        "side": "right",
+        "body": [
+          [
+            78,
+            158
+          ],
+          [
+            1064,
+            156
+          ],
+          [
+            1071,
+            1603
+          ],
+          [
+            88,
+            1604
+          ]
+        ],
+        "strip": [
+          [
+            1064,
+            156
+          ],
+          [
+            1129,
+            156
+          ],
+          [
+            1129,
+            1603
+          ],
+          [
+            1071,
+            1603
+          ]
+        ],
+        "separator": [
+          [
+            1064,
+            156
+          ],
+          [
+            1071,
+            1603
+          ]
+        ]
+      },
+      {
+        "page": 578,
+        "side": "left",
+        "body": [
+          [
+            51,
+            175
+          ],
+          [
+            1021,
+            173
+          ],
+          [
+            1027,
+            1578
+          ],
+          [
+            59,
+            1575
+          ]
+        ],
+        "strip": [
+          [
+            0,
+            175
+          ],
+          [
+            51,
+            175
+          ],
+          [
+            59,
+            1575
+          ],
+          [
+            0,
+            1575
+          ]
+        ],
+        "separator": [
+          [
+            51,
+            175
+          ],
+          [
+            59,
+            1575
+          ]
+        ]
+      }
+    ]
+  },
+  "manifest_sha256": "0be8146247fcba70fdca223e98c0360cf45fb80bbce14fd4843d379dfc6c0bb8",
+  "generator_sha256": "73f0420417cabcc139ea3fecf54af80248f91f808dc396d33fbb7627fadad3fe",
+  "pages": [
+    {
+      "page": 427,
+      "path": "/Users/jwj/workspace/guji-ocr/tools/tests/fixtures/kangxi-0427.jpg",
+      "source": "repository fixture",
+      "sha256": "9735cdb89e2cdb7f96c817472ea8b17b1ab818f2a8bf093e3a29567725c5a9e3",
+      "size": [
+        1130,
+        1736
+      ]
+    },
+    {
+      "page": 567,
+      "path": "/Users/jwj/workspace/guji-ocr/tools/tests/fixtures/kangxi-0567.jpg",
+      "source": "repository fixture",
+      "sha256": "51c0a571eefa8ddb0cd736e6920ddabf23e1b2e2c13076d8855de3b15a52b277",
+      "size": [
+        1130,
+        1679
+      ]
+    },
+    {
+      "page": 578,
+      "path": "/Users/jwj/workspace/guji-ocr/tools/tests/fixtures/kangxi-0578.jpg",
+      "source": "repository fixture",
+      "sha256": "10acc563fff991af7f4b5326723d6c466b34b9316c84d38be3654d6be6c10479",
+      "size": [
+        1130,
+        1697
+      ]
+    },
+    {
+      "page": 1137,
+      "path": "/Users/jwj/workspace/guji-ocr/tools/tests/fixtures/kangxi-1137.jpg",
+      "source": "repository fixture",
+      "sha256": "5edf00008a52fe0df554e8da4cc7d118b66e4d1543cc5bebe60deb9a86e7b32b",
+      "size": [
+        1130,
+        1658
+      ]
+    },
+    {
+      "page": 1170,
+      "path": "/Users/jwj/workspace/guji-ocr/tools/tests/fixtures/kangxi-1170.jpg",
+      "source": "repository fixture",
+      "sha256": "a0a5720f3d7c2f1d308fa63a327b235fde4c85b3090005b534d419895f9942fc",
+      "size": [
+        1130,
+        1657
+      ]
+    },
+    {
+      "page": 1211,
+      "path": "/Users/jwj/workspace/guji-ocr/tools/tests/fixtures/kangxi-1211.jpg",
+      "source": "repository fixture",
+      "sha256": "b62c9db12717e256db84796aae142d1542b8235dd9c299acbc888f185e4df395",
+      "size": [
+        1130,
+        1662
+      ]
+    },
+    {
+      "page": 312,
+      "path": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0312.jpg",
+      "source": "manifest scan",
+      "sha256": "ac6a89dd08818c9a8e020673c6cb71d39ecf870592fc222e0732a9bb6dbd9c2b",
+      "size": [
+        1130,
+        1679
+      ]
+    },
+    {
+      "page": 390,
+      "path": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0390.jpg",
+      "source": "manifest scan",
+      "sha256": "194b4f254a99d3cff1ba0326454c601d58de6a0316f7f5fed7bd5303cdea0803",
+      "size": [
+        1130,
+        1710
+      ]
+    },
+    {
+      "page": 419,
+      "path": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0419.jpg",
+      "source": "manifest scan",
+      "sha256": "841eee5a6820173cc25c1d0aa73528572f1be71f0a2548cad778a1b77bcf131f",
+      "size": [
+        1130,
+        1713
+      ]
+    },
+    {
+      "page": 443,
+      "path": "/Users/jwj/workspace/guji-ocr/tools/tests/fixtures/kangxi-0443.jpg",
+      "source": "repository fixture",
+      "sha256": "c34b79a5ef92df1982e421ae3677ce164ee87b23479f65f402a7869ab7f9ab71",
+      "size": [
+        1130,
+        1756
+      ]
+    },
+    {
+      "page": 807,
+      "path": "/Users/jwj/workspace/guji-ocr/tools/tests/fixtures/kangxi-0807.jpg",
+      "source": "repository fixture",
+      "sha256": "0c0065ad8b891b7308b61529ccbe672af64cd34b6fea3a7f11c5fdd9b3e397e1",
+      "size": [
+        1130,
+        1712
+      ]
+    },
+    {
+      "page": 373,
+      "path": "/Users/jwj/workspace/guji-ocr/tools/tests/fixtures/kangxi-0373.jpg",
+      "source": "repository fixture",
+      "sha256": "5bca5d647b59029c1ca2c03506f34871dbf4cd3eb829b829554567d94d9c7fa9",
+      "size": [
+        1130,
+        1676
+      ]
+    }
+  ],
+  "resolution_demo": {
+    "resize": "whole-page, long side; PIL bilinear; no padding in displayed crop",
+    "display": "same crop at 2x original size using nearest sampling",
+    "long_sides": [
+      null,
+      1280,
+      960,
+      640
+    ],
+    "crops": [
+      {
+        "page": 1137,
+        "xyxy": [
+          90,
+          185,
+          185,
+          300
+        ],
+        "label": "Double frame / top-left"
+      },
+      {
+        "page": 1211,
+        "xyxy": [
+          1020,
+          350,
+          1080,
+          550
+        ],
+        "label": "Weak right rule / text nearby"
+      }
+    ]
+  },
+  "scanline_example": {
+    "page": 1211,
+    "x": 500,
+    "gray_profile": [
+      {
+        "y": 105,
+        "gray": 179
+      },
+      {
+        "y": 106,
+        "gray": 183
+      },
+      {
+        "y": 107,
+        "gray": 167
+      },
+      {
+        "y": 108,
+        "gray": 177
+      },
+      {
+        "y": 109,
+        "gray": 173
+      },
+      {
+        "y": 110,
+        "gray": 181
+      },
+      {
+        "y": 111,
+        "gray": 173
+      },
+      {
+        "y": 112,
+        "gray": 176
+      },
+      {
+        "y": 113,
+        "gray": 165
+      },
+      {
+        "y": 114,
+        "gray": 169
+      },
+      {
+        "y": 115,
+        "gray": 128
+      },
+      {
+        "y": 116,
+        "gray": 29
+      },
+      {
+        "y": 117,
+        "gray": 53
+      },
+      {
+        "y": 118,
+        "gray": 48
+      },
+      {
+        "y": 119,
+        "gray": 46
+      },
+      {
+        "y": 120,
+        "gray": 33
+      },
+      {
+        "y": 121,
+        "gray": 39
+      },
+      {
+        "y": 122,
+        "gray": 53
+      },
+      {
+        "y": 123,
+        "gray": 60
+      },
+      {
+        "y": 124,
+        "gray": 59
+      },
+      {
+        "y": 125,
+        "gray": 50
+      },
+      {
+        "y": 126,
+        "gray": 165
+      },
+      {
+        "y": 127,
+        "gray": 184
+      },
+      {
+        "y": 128,
+        "gray": 164
+      },
+      {
+        "y": 129,
+        "gray": 144
+      },
+      {
+        "y": 130,
+        "gray": 144
+      },
+      {
+        "y": 131,
+        "gray": 161
+      },
+      {
+        "y": 132,
+        "gray": 162
+      },
+      {
+        "y": 133,
+        "gray": 161
+      },
+      {
+        "y": 134,
+        "gray": 136
+      },
+      {
+        "y": 135,
+        "gray": 75
+      },
+      {
+        "y": 136,
+        "gray": 118
+      },
+      {
+        "y": 137,
+        "gray": 164
+      },
+      {
+        "y": 138,
+        "gray": 150
+      },
+      {
+        "y": 139,
+        "gray": 161
+      },
+      {
+        "y": 140,
+        "gray": 178
+      },
+      {
+        "y": 141,
+        "gray": 156
+      },
+      {
+        "y": 142,
+        "gray": 160
+      },
+      {
+        "y": 143,
+        "gray": 167
+      },
+      {
+        "y": 144,
+        "gray": 188
+      }
+    ],
+    "threshold": 140,
+    "outer_run_y_inclusive": [
+      115,
+      125
+    ],
+    "inner_run_y_inclusive": [
+      134,
+      136
+    ],
+    "caution": "Local thresholded runs only; not geometric gold or whole-book line statistics."
+  }
+}

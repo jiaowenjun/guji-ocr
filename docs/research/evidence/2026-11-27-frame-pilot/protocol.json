@@ -1,0 +1,6 @@
+{
+  "v1_callback_note": "The raw journal includes epoch=31 from the final best-checkpoint validation callback. Actual training completed 30 epochs; results.csv and config are authoritative. Later script excludes this callback.",
+  "validation_test_protocol": "Only validation predictions inspected during v1/v2/refinement. Test evaluation follows final checkpoint selection.",
+  "preprocessing": "Ultralytics predict default rect=True, imgsz=640; conf=0.1, max_det=5; highest box confidence object retained.",
+  "no_postprocessing": "No rule snapping or OCR; four points are raw network output."
+}

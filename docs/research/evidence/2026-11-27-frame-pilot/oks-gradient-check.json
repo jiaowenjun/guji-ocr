@@ -1,0 +1,52 @@
+{
+  "purpose": "Illustrative gradient saturation check, not measured optimizer gradients. Identical example geometry at two sigma values.",
+  "initial_keypoints": [
+    [
+      160,
+      160
+    ],
+    [
+      160,
+      160
+    ],
+    [
+      160,
+      160
+    ],
+    [
+      160,
+      160
+    ]
+  ],
+  "target": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      320.0,
+      0.0
+    ],
+    [
+      320.0,
+      520.0
+    ],
+    [
+      0.0,
+      520.0
+    ]
+  ],
+  "area": 166400,
+  "results": [
+    {
+      "sigma": 0.025,
+      "loss": 1.0,
+      "gradient_l2": 0.0
+    },
+    {
+      "sigma": 0.25,
+      "loss": 0.6523652076721191,
+      "gradient_l2": 0.0011614176910370588
+    }
+  ]
+}

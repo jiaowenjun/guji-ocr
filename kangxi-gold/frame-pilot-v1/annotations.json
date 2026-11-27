@@ -1,0 +1,3655 @@
+{
+  "schema_version": 1,
+  "pages": [
+    {
+      "page": 312,
+      "split": "train",
+      "source_group": "pages-0300-0319",
+      "image": "0312.jpg",
+      "image_sha256": "ac6a89dd08818c9a8e020673c6cb71d39ecf870592fc222e0732a9bb6dbd9c2b",
+      "width": 1130,
+      "height": 1679,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "section_opening",
+      "body_quad": [
+        [
+          51.16,
+          168.5
+        ],
+        [
+          1008.5,
+          163.5
+        ],
+        [
+          1007.5,
+          1568.5
+        ],
+        [
+          52.9,
+          1562.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          50.16,
+          168.12
+        ],
+        [
+          1007.7,
+          162.68
+        ],
+        [
+          1008.68,
+          1570.4
+        ],
+        [
+          51.9,
+          1562.82
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          0.38
+        ],
+        [
+          0.8,
+          0.82
+        ],
+        [
+          -1.18,
+          -1.9
+        ],
+        [
+          1.0,
+          -0.32
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-00.jpg",
+      "attributes": [
+        "left_spine",
+        "section_opening"
+      ],
+      "spine_boundary": [
+        [
+          51.16,
+          168.5
+        ],
+        [
+          52.9,
+          1562.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 373,
+      "split": "train",
+      "source_group": "pages-0360-0379",
+      "image": "0373.jpg",
+      "image_sha256": "5bca5d647b59029c1ca2c03506f34871dbf4cd3eb829b829554567d94d9c7fa9",
+      "width": 1130,
+      "height": 1676,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          110.5,
+          152.5
+        ],
+        [
+          1067.59,
+          157.5
+        ],
+        [
+          1074.57,
+          1549.5
+        ],
+        [
+          112.5,
+          1552.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          108.56,
+          150.66
+        ],
+        [
+          1068.59,
+          156.68
+        ],
+        [
+          1075.57,
+          1551.71
+        ],
+        [
+          113.2,
+          1552.17
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.94,
+          1.84
+        ],
+        [
+          -1.0,
+          0.82
+        ],
+        [
+          -1.0,
+          -2.21
+        ],
+        [
+          -0.7,
+          0.33
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-00.jpg",
+      "attributes": [
+        "right_spine",
+        "sparse"
+      ],
+      "spine_boundary": [
+        [
+          1067.59,
+          157.5
+        ],
+        [
+          1074.57,
+          1549.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 383,
+      "split": "train",
+      "source_group": "pages-0380-0399",
+      "image": "0383.jpg",
+      "image_sha256": "d75d5d2c7eb96bcbf744517aad1cbe4b627d316d5a7c6f91c333cf317481b574",
+      "width": 1130,
+      "height": 1668,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          111.5,
+          140.5
+        ],
+        [
+          1066.64,
+          136.5
+        ],
+        [
+          1075.43,
+          1541.5
+        ],
+        [
+          120.5,
+          1547.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          111.39,
+          140.16
+        ],
+        [
+          1067.64,
+          136.2
+        ],
+        [
+          1076.43,
+          1542.49
+        ],
+        [
+          120.57,
+          1548.96
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          0.11,
+          0.34
+        ],
+        [
+          -1.0,
+          0.3
+        ],
+        [
+          -1.0,
+          -0.99
+        ],
+        [
+          -0.07,
+          -1.46
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-00.jpg",
+      "attributes": [
+        "right_spine",
+        "sparse"
+      ],
+      "spine_boundary": [
+        [
+          1066.64,
+          136.5
+        ],
+        [
+          1075.43,
+          1541.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 419,
+      "split": "train",
+      "source_group": "pages-0400-0419",
+      "image": "0419.jpg",
+      "image_sha256": "841eee5a6820173cc25c1d0aa73528572f1be71f0a2548cad778a1b77bcf131f",
+      "width": 1130,
+      "height": 1713,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          58.5,
+          165.5
+        ],
+        [
+          1033.13,
+          161.5
+        ],
+        [
+          1034.91,
+          1584.5
+        ],
+        [
+          64.5,
+          1589.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          60.16,
+          164.29
+        ],
+        [
+          1034.13,
+          160.4
+        ],
+        [
+          1035.91,
+          1585.79
+        ],
+        [
+          63.41,
+          1590.1
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -1.66,
+          1.21
+        ],
+        [
+          -1.0,
+          1.1
+        ],
+        [
+          -1.0,
+          -1.29
+        ],
+        [
+          1.09,
+          -0.6
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-01.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1033.13,
+          161.5
+        ],
+        [
+          1034.91,
+          1584.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 427,
+      "split": "train",
+      "source_group": "pages-0420-0439",
+      "image": "0427.jpg",
+      "image_sha256": "9735cdb89e2cdb7f96c817472ea8b17b1ab818f2a8bf093e3a29567725c5a9e3",
+      "width": 1130,
+      "height": 1736,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          75.5,
+          156.5
+        ],
+        [
+          1061.64,
+          153.5
+        ],
+        [
+          1072.5,
+          1601.5
+        ],
+        [
+          89.5,
+          1606.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          78.29,
+          155.87
+        ],
+        [
+          1062.64,
+          153.83
+        ],
+        [
+          1073.5,
+          1600.75
+        ],
+        [
+          90.44,
+          1605.26
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -2.79,
+          0.63
+        ],
+        [
+          -1.0,
+          -0.33
+        ],
+        [
+          -1.0,
+          0.75
+        ],
+        [
+          -0.94,
+          1.24
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-01.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1061.64,
+          153.5
+        ],
+        [
+          1072.5,
+          1601.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 443,
+      "split": "train",
+      "source_group": "pages-0440-0459",
+      "image": "0443.jpg",
+      "image_sha256": "c34b79a5ef92df1982e421ae3677ce164ee87b23479f65f402a7869ab7f9ab71",
+      "width": 1130,
+      "height": 1756,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          33.5,
+          143.5
+        ],
+        [
+          1030.36,
+          127.5
+        ],
+        [
+          1041.54,
+          1615.5
+        ],
+        [
+          41.5,
+          1623.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          34.1,
+          141.92
+        ],
+        [
+          1031.36,
+          125.53
+        ],
+        [
+          1042.54,
+          1616.99
+        ],
+        [
+          46.28,
+          1625.51
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -0.6,
+          1.58
+        ],
+        [
+          -1.0,
+          1.97
+        ],
+        [
+          -1.0,
+          -1.49
+        ],
+        [
+          -4.78,
+          -2.01
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-01.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1030.36,
+          127.5
+        ],
+        [
+          1041.54,
+          1615.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 445,
+      "split": "train",
+      "source_group": "pages-0440-0459",
+      "image": "0445.jpg",
+      "image_sha256": "a48b6c7a54362656c006d5d5798963d8e902eea6b79e8ad40794e37eb5636044",
+      "width": 1130,
+      "height": 1755,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          34.5,
+          165.5
+        ],
+        [
+          1029.32,
+          162.5
+        ],
+        [
+          1034.79,
+          1620.5
+        ],
+        [
+          38.5,
+          1630.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          36.26,
+          165.11
+        ],
+        [
+          1030.32,
+          161.92
+        ],
+        [
+          1035.79,
+          1620.39
+        ],
+        [
+          42.52,
+          1629.96
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -1.76,
+          0.39
+        ],
+        [
+          -1.0,
+          0.58
+        ],
+        [
+          -1.0,
+          0.11
+        ],
+        [
+          -4.02,
+          0.54
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-02.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1029.32,
+          162.5
+        ],
+        [
+          1034.79,
+          1620.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 567,
+      "split": "train",
+      "source_group": "pages-0560-0579",
+      "image": "0567.jpg",
+      "image_sha256": "51c0a571eefa8ddb0cd736e6920ddabf23e1b2e2c13076d8855de3b15a52b277",
+      "width": 1130,
+      "height": 1679,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          92.5,
+          143.5
+        ],
+        [
+          1049.82,
+          182.5
+        ],
+        [
+          1048.1,
+          1558.5
+        ],
+        [
+          86.5,
+          1546.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          90.75,
+          143.53
+        ],
+        [
+          1050.82,
+          183.39
+        ],
+        [
+          1049.1,
+          1556.67
+        ],
+        [
+          88.6,
+          1541.41
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.75,
+          -0.03
+        ],
+        [
+          -1.0,
+          -0.89
+        ],
+        [
+          -1.0,
+          1.83
+        ],
+        [
+          -2.1,
+          5.09
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-02.jpg",
+      "attributes": [
+        "right_spine",
+        "trapezoid"
+      ],
+      "spine_boundary": [
+        [
+          1049.82,
+          182.5
+        ],
+        [
+          1048.1,
+          1558.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 578,
+      "split": "train",
+      "source_group": "pages-0560-0579",
+      "image": "0578.jpg",
+      "image_sha256": "10acc563fff991af7f4b5326723d6c466b34b9316c84d38be3654d6be6c10479",
+      "width": 1130,
+      "height": 1697,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          50.77,
+          174.5
+        ],
+        [
+          1022.5,
+          172.0
+        ],
+        [
+          1029.5,
+          1584.5
+        ],
+        [
+          59.56,
+          1577.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          49.77,
+          171.3
+        ],
+        [
+          1021.92,
+          170.4
+        ],
+        [
+          1031.06,
+          1584.55
+        ],
+        [
+          58.56,
+          1578.22
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          3.2
+        ],
+        [
+          0.58,
+          1.6
+        ],
+        [
+          -1.56,
+          -0.05
+        ],
+        [
+          1.0,
+          -0.72
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-02.jpg",
+      "attributes": [
+        "left_spine",
+        "sparse"
+      ],
+      "spine_boundary": [
+        [
+          50.77,
+          174.5
+        ],
+        [
+          59.56,
+          1577.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 673,
+      "split": "train",
+      "source_group": "pages-0660-0679",
+      "image": "0673.jpg",
+      "image_sha256": "e91e0c15773f5caddef70bf7928dda1677baaca85218f8c68d94850655ba0364",
+      "width": 1130,
+      "height": 1689,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          97.5,
+          158.5
+        ],
+        [
+          1068.42,
+          157.5
+        ],
+        [
+          1073.69,
+          1562.5
+        ],
+        [
+          107.5,
+          1570.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          98.26,
+          158.06
+        ],
+        [
+          1069.42,
+          156.85
+        ],
+        [
+          1074.69,
+          1562.68
+        ],
+        [
+          105.75,
+          1571.93
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -0.76,
+          0.44
+        ],
+        [
+          -1.0,
+          0.65
+        ],
+        [
+          -1.0,
+          -0.18
+        ],
+        [
+          1.75,
+          -1.43
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-03.jpg",
+      "attributes": [
+        "right_spine",
+        "sparse"
+      ],
+      "spine_boundary": [
+        [
+          1068.42,
+          157.5
+        ],
+        [
+          1073.69,
+          1562.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 674,
+      "split": "train",
+      "source_group": "pages-0660-0679",
+      "image": "0674.jpg",
+      "image_sha256": "281bf8ac7c29065161bc42db0e2b1fb2443374b9a430d5650c037c0290b7316d",
+      "width": 1130,
+      "height": 1689,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "section_opening",
+      "body_quad": [
+        [
+          64.57,
+          158.5
+        ],
+        [
+          1029.5,
+          153.5
+        ],
+        [
+          1034.5,
+          1569.5
+        ],
+        [
+          71.62,
+          1568.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          63.57,
+          158.24
+        ],
+        [
+          1030.02,
+          154.08
+        ],
+        [
+          1036.01,
+          1570.66
+        ],
+        [
+          70.62,
+          1568.35
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          0.26
+        ],
+        [
+          -0.52,
+          -0.58
+        ],
+        [
+          -1.51,
+          -1.16
+        ],
+        [
+          1.0,
+          0.15
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-03.jpg",
+      "attributes": [
+        "left_spine",
+        "section_opening"
+      ],
+      "spine_boundary": [
+        [
+          64.57,
+          158.5
+        ],
+        [
+          71.62,
+          1568.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 715,
+      "split": "train",
+      "source_group": "pages-0700-0719",
+      "image": "0715.jpg",
+      "image_sha256": "5a4bb7c9da4c8c60393c0434c09bc8207c9f4a8ebc3bf4b0944b577cd1bc4914",
+      "width": 1130,
+      "height": 1698,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          88.5,
+          152.5
+        ],
+        [
+          1065.88,
+          148.5
+        ],
+        [
+          1064.09,
+          1572.5
+        ],
+        [
+          89.5,
+          1569.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          89.36,
+          150.97
+        ],
+        [
+          1066.88,
+          147.24
+        ],
+        [
+          1065.09,
+          1576.11
+        ],
+        [
+          88.28,
+          1571.75
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -0.86,
+          1.53
+        ],
+        [
+          -1.0,
+          1.26
+        ],
+        [
+          -1.0,
+          -3.61
+        ],
+        [
+          1.22,
+          -2.25
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-03.jpg",
+      "attributes": [
+        "right_spine",
+        "sparse"
+      ],
+      "spine_boundary": [
+        [
+          1065.88,
+          148.5
+        ],
+        [
+          1064.09,
+          1572.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 716,
+      "split": "train",
+      "source_group": "pages-0700-0719",
+      "image": "0716.jpg",
+      "image_sha256": "09e361a11e27ee0c05483679b7064f7b636a6cbe5fb1691a326f5c22fecdc3e6",
+      "width": 1130,
+      "height": 1698,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "section_opening",
+      "body_quad": [
+        [
+          53.63,
+          174.5
+        ],
+        [
+          1031.5,
+          171.5
+        ],
+        [
+          1028.5,
+          1585.5
+        ],
+        [
+          60.63,
+          1574.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          52.63,
+          175.22
+        ],
+        [
+          1031.25,
+          172.28
+        ],
+        [
+          1029.57,
+          1585.03
+        ],
+        [
+          59.63,
+          1574.18
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          -0.72
+        ],
+        [
+          0.25,
+          -0.78
+        ],
+        [
+          -1.07,
+          0.47
+        ],
+        [
+          1.0,
+          0.32
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-04.jpg",
+      "attributes": [
+        "left_spine",
+        "section_opening"
+      ],
+      "spine_boundary": [
+        [
+          53.63,
+          174.5
+        ],
+        [
+          60.63,
+          1574.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 725,
+      "split": "train",
+      "source_group": "pages-0720-0739",
+      "image": "0725.jpg",
+      "image_sha256": "85aa69884f2c9dabfe5fd8bd91e00931879878af9d8c9a028b715197e2828715",
+      "width": 1130,
+      "height": 1669,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          98.5,
+          141.5
+        ],
+        [
+          1058.86,
+          147.5
+        ],
+        [
+          1057.11,
+          1548.5
+        ],
+        [
+          97.5,
+          1554.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          98.48,
+          139.8
+        ],
+        [
+          1059.86,
+          146.43
+        ],
+        [
+          1058.11,
+          1550.15
+        ],
+        [
+          96.75,
+          1554.19
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          0.02,
+          1.7
+        ],
+        [
+          -1.0,
+          1.07
+        ],
+        [
+          -1.0,
+          -1.65
+        ],
+        [
+          0.75,
+          0.31
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-04.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1058.86,
+          147.5
+        ],
+        [
+          1057.11,
+          1548.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 726,
+      "split": "train",
+      "source_group": "pages-0720-0739",
+      "image": "0726.jpg",
+      "image_sha256": "04e816ed0089097d0e755e27d34c865250f2a783f50b3d11c44046f8669826ef",
+      "width": 1130,
+      "height": 1669,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          77.86,
+          147.5
+        ],
+        [
+          1033.5,
+          149.5
+        ],
+        [
+          1023.5,
+          1553.5
+        ],
+        [
+          76.11,
+          1545.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          76.86,
+          146.47
+        ],
+        [
+          1032.62,
+          148.78
+        ],
+        [
+          1023.79,
+          1552.06
+        ],
+        [
+          75.11,
+          1546.48
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          1.03
+        ],
+        [
+          0.88,
+          0.72
+        ],
+        [
+          -0.29,
+          1.44
+        ],
+        [
+          1.0,
+          -0.98
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-04.jpg",
+      "attributes": [
+        "left_spine"
+      ],
+      "spine_boundary": [
+        [
+          77.86,
+          147.5
+        ],
+        [
+          76.11,
+          1545.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 807,
+      "split": "train",
+      "source_group": "pages-0800-0819",
+      "image": "0807.jpg",
+      "image_sha256": "0c0065ad8b891b7308b61529ccbe672af64cd34b6fea3a7f11c5fdd9b3e397e1",
+      "width": 1130,
+      "height": 1712,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          75.5,
+          170.5
+        ],
+        [
+          1057.85,
+          174.5
+        ],
+        [
+          1056.09,
+          1585.5
+        ],
+        [
+          76.5,
+          1580.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          76.38,
+          169.46
+        ],
+        [
+          1058.85,
+          173.76
+        ],
+        [
+          1057.09,
+          1585.08
+        ],
+        [
+          78.27,
+          1579.51
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -0.88,
+          1.04
+        ],
+        [
+          -1.0,
+          0.74
+        ],
+        [
+          -1.0,
+          0.42
+        ],
+        [
+          -1.77,
+          0.99
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-05.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1057.85,
+          174.5
+        ],
+        [
+          1056.09,
+          1585.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 808,
+      "split": "train",
+      "source_group": "pages-0800-0819",
+      "image": "0808.jpg",
+      "image_sha256": "36594f46eb9b49baea2934d79b6ff85cd035225dafe9d172249d5c10a1251735",
+      "width": 1130,
+      "height": 1712,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          48.51,
+          193.5
+        ],
+        [
+          1032.5,
+          197.5
+        ],
+        [
+          1031.5,
+          1596.5
+        ],
+        [
+          53.73,
+          1584.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          47.51,
+          192.37
+        ],
+        [
+          1028.24,
+          195.9
+        ],
+        [
+          1030.93,
+          1600.22
+        ],
+        [
+          52.73,
+          1584.56
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          1.13
+        ],
+        [
+          4.26,
+          1.6
+        ],
+        [
+          0.57,
+          -3.72
+        ],
+        [
+          1.0,
+          -0.06
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-05.jpg",
+      "attributes": [
+        "left_spine"
+      ],
+      "spine_boundary": [
+        [
+          48.51,
+          193.5
+        ],
+        [
+          53.73,
+          1584.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1005,
+      "split": "train",
+      "source_group": "pages-1000-1019",
+      "image": "1005.jpg",
+      "image_sha256": "ee30c3499b6f6ee9eea78884dd7c9bb36eb46455a3d9687c175262464f00af0f",
+      "width": 1130,
+      "height": 1674,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          96.5,
+          147.5
+        ],
+        [
+          1052.53,
+          144.5
+        ],
+        [
+          1059.58,
+          1550.5
+        ],
+        [
+          101.5,
+          1558.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          97.17,
+          145.77
+        ],
+        [
+          1053.53,
+          143.43
+        ],
+        [
+          1060.58,
+          1552.65
+        ],
+        [
+          102.13,
+          1560.31
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -0.67,
+          1.73
+        ],
+        [
+          -1.0,
+          1.07
+        ],
+        [
+          -1.0,
+          -2.15
+        ],
+        [
+          -0.63,
+          -1.81
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-05.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1052.53,
+          144.5
+        ],
+        [
+          1059.58,
+          1550.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1006,
+      "split": "train",
+      "source_group": "pages-1000-1019",
+      "image": "1006.jpg",
+      "image_sha256": "65726e4b640e27c7ab793f0144c4d4e00eca9604d2ce6ecc9c337668d5bb5c54",
+      "width": 1130,
+      "height": 1674,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          54.33,
+          125.5
+        ],
+        [
+          1013.5,
+          128.5
+        ],
+        [
+          1013.5,
+          1557.5
+        ],
+        [
+          59.68,
+          1551.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          53.33,
+          126.18
+        ],
+        [
+          1013.92,
+          127.08
+        ],
+        [
+          1012.42,
+          1558.36
+        ],
+        [
+          58.68,
+          1551.21
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          -0.68
+        ],
+        [
+          -0.42,
+          1.42
+        ],
+        [
+          1.08,
+          -0.86
+        ],
+        [
+          1.0,
+          0.29
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-06.jpg",
+      "attributes": [
+        "left_spine"
+      ],
+      "spine_boundary": [
+        [
+          54.33,
+          125.5
+        ],
+        [
+          59.68,
+          1551.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1011,
+      "split": "train",
+      "source_group": "pages-1000-1019",
+      "image": "1011.jpg",
+      "image_sha256": "6db6ed6ea5797f9250b4d69704fd05c74e80537c93b52570c568cf083d2b5216",
+      "width": 1130,
+      "height": 1675,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          89.5,
+          134.5
+        ],
+        [
+          1051.37,
+          134.5
+        ],
+        [
+          1056.69,
+          1553.5
+        ],
+        [
+          99.5,
+          1559.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          88.61,
+          135.13
+        ],
+        [
+          1052.37,
+          135.19
+        ],
+        [
+          1057.69,
+          1554.15
+        ],
+        [
+          98.71,
+          1560.42
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          0.89,
+          -0.63
+        ],
+        [
+          -1.0,
+          -0.69
+        ],
+        [
+          -1.0,
+          -0.65
+        ],
+        [
+          0.79,
+          -0.92
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-06.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1051.37,
+          134.5
+        ],
+        [
+          1056.69,
+          1553.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1137,
+      "split": "train",
+      "source_group": "pages-1120-1139",
+      "image": "1137.jpg",
+      "image_sha256": "5edf00008a52fe0df554e8da4cc7d118b66e4d1543cc5bebe60deb9a86e7b32b",
+      "width": 1130,
+      "height": 1658,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          113.5,
+          207.5
+        ],
+        [
+          1063.5,
+          214.5
+        ],
+        [
+          1059.0,
+          1544.5
+        ],
+        [
+          113.5,
+          1554.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          116.37,
+          203.14
+        ],
+        [
+          1074.91,
+          214.61
+        ],
+        [
+          1059.94,
+          1545.1
+        ],
+        [
+          114.96,
+          1555.07
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -2.87,
+          4.36
+        ],
+        [
+          -11.41,
+          -0.11
+        ],
+        [
+          -0.94,
+          -0.6
+        ],
+        [
+          -1.46,
+          -0.57
+        ]
+      ],
+      "review_note": "Separator is curved: global straight-line proposal missed upper endpoint. Visually corrected endpoints; intermediate deviations about 6 px remain outside four-corner representation.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-06.jpg",
+      "attributes": [
+        "right_spine",
+        "sparse",
+        "curved_separator"
+      ],
+      "spine_boundary": [
+        [
+          1063.5,
+          214.5
+        ],
+        [
+          1059.0,
+          1544.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1138,
+      "split": "train",
+      "source_group": "pages-1120-1139",
+      "image": "1138.jpg",
+      "image_sha256": "7f9b18ee74d113a380235ca8c7960b53cef25790844b191b488090c2ee402763",
+      "width": 1130,
+      "height": 1658,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "section_opening",
+      "body_quad": [
+        [
+          59.5,
+          220.5
+        ],
+        [
+          1008.5,
+          203.0
+        ],
+        [
+          1007.5,
+          1554.5
+        ],
+        [
+          69.0,
+          1539.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          67.0,
+          221.79
+        ],
+        [
+          1010.42,
+          203.12
+        ],
+        [
+          1007.75,
+          1554.53
+        ],
+        [
+          67.0,
+          1537.17
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -7.5,
+          -1.29
+        ],
+        [
+          -1.92,
+          -0.12
+        ],
+        [
+          -0.25,
+          -0.03
+        ],
+        [
+          2.0,
+          2.33
+        ]
+      ],
+      "review_note": "Separator proposal was spuriously vertical; visually corrected upper/lower endpoints using enlarged raw strips.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-07.jpg",
+      "attributes": [
+        "left_spine",
+        "section_opening"
+      ],
+      "spine_boundary": [
+        [
+          59.5,
+          220.5
+        ],
+        [
+          69.0,
+          1539.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1170,
+      "split": "train",
+      "source_group": "pages-1160-1179",
+      "image": "1170.jpg",
+      "image_sha256": "a0a5720f3d7c2f1d308fa63a327b235fde4c85b3090005b534d419895f9942fc",
+      "width": 1130,
+      "height": 1657,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          51.16,
+          156.5
+        ],
+        [
+          999.5,
+          146.5
+        ],
+        [
+          997.5,
+          1542.5
+        ],
+        [
+          52.89,
+          1544.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          50.16,
+          155.73
+        ],
+        [
+          999.31,
+          144.7
+        ],
+        [
+          997.53,
+          1543.38
+        ],
+        [
+          51.89,
+          1543.65
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          0.77
+        ],
+        [
+          0.19,
+          1.8
+        ],
+        [
+          -0.03,
+          -0.88
+        ],
+        [
+          1.0,
+          0.85
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-07.jpg",
+      "attributes": [
+        "left_spine",
+        "sparse"
+      ],
+      "spine_boundary": [
+        [
+          51.16,
+          156.5
+        ],
+        [
+          52.89,
+          1544.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1211,
+      "split": "train",
+      "source_group": "pages-1200-1219",
+      "image": "1211.jpg",
+      "image_sha256": "b62c9db12717e256db84796aae142d1542b8235dd9c299acbc888f185e4df395",
+      "width": 1130,
+      "height": 1662,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          102.5,
+          119.5
+        ],
+        [
+          1058.35,
+          136.5
+        ],
+        [
+          1049.49,
+          1550.5
+        ],
+        [
+          97.5,
+          1546.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          102.2,
+          118.42
+        ],
+        [
+          1059.35,
+          135.52
+        ],
+        [
+          1050.49,
+          1552.1
+        ],
+        [
+          95.34,
+          1548.2
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          0.3,
+          1.08
+        ],
+        [
+          -1.0,
+          0.98
+        ],
+        [
+          -1.0,
+          -1.6
+        ],
+        [
+          2.16,
+          -1.7
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-07.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1058.35,
+          136.5
+        ],
+        [
+          1049.49,
+          1550.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 390,
+      "split": "train",
+      "source_group": "pages-0380-0399",
+      "image": "0390.jpg",
+      "image_sha256": "194b4f254a99d3cff1ba0326454c601d58de6a0316f7f5fed7bd5303cdea0803",
+      "width": 1130,
+      "height": 1710,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "not_applicable",
+      "page_type": "decorative",
+      "body_quad": null,
+      "spine_side": "none",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-08.jpg",
+      "attributes": [
+        "decorative_negative"
+      ],
+      "review_note": "Decorative cover visually verified; no body_frame target. Only training negative, not an independently evaluated negative class."
+    },
+    {
+      "page": 900,
+      "split": "val",
+      "source_group": "pages-0900-0919",
+      "image": "0900.jpg",
+      "image_sha256": "8155dae4a73bf91ba985295a5c63e309443da9cd94cd12079a9b99f2d5a1f749",
+      "width": 1130,
+      "height": 1737,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          59.34,
+          123.5
+        ],
+        [
+          1055.5,
+          123.5
+        ],
+        [
+          1054.5,
+          1606.5
+        ],
+        [
+          68.62,
+          1605.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          58.34,
+          122.47
+        ],
+        [
+          1049.88,
+          122.78
+        ],
+        [
+          1055.37,
+          1606.15
+        ],
+        [
+          67.62,
+          1608.12
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          1.03
+        ],
+        [
+          5.62,
+          0.72
+        ],
+        [
+          -0.87,
+          0.35
+        ],
+        [
+          1.0,
+          -2.62
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-08.jpg",
+      "attributes": [
+        "left_spine"
+      ],
+      "spine_boundary": [
+        [
+          59.34,
+          123.5
+        ],
+        [
+          68.62,
+          1605.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 901,
+      "split": "val",
+      "source_group": "pages-0900-0919",
+      "image": "0901.jpg",
+      "image_sha256": "a4dedea60d02331b85893509f7582a4928218648176045de05e9ffa6fe2eb1d8",
+      "width": 1130,
+      "height": 1742,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          45.5,
+          120.5
+        ],
+        [
+          1031.28,
+          119.5
+        ],
+        [
+          1040.62,
+          1607.5
+        ],
+        [
+          49.5,
+          1616.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          44.83,
+          120.71
+        ],
+        [
+          1032.28,
+          115.63
+        ],
+        [
+          1041.62,
+          1610.51
+        ],
+        [
+          49.64,
+          1618.04
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          0.67,
+          -0.21
+        ],
+        [
+          -1.0,
+          3.87
+        ],
+        [
+          -1.0,
+          -3.01
+        ],
+        [
+          -0.14,
+          -1.54
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-08.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1031.28,
+          119.5
+        ],
+        [
+          1040.62,
+          1607.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 902,
+      "split": "val",
+      "source_group": "pages-0900-0919",
+      "image": "0902.jpg",
+      "image_sha256": "87fd45963914f784bcbf1c195b85997731c1e3771c1bdf5784ac517b39d6ae72",
+      "width": 1130,
+      "height": 1742,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          62.09,
+          107.5
+        ],
+        [
+          1051.5,
+          92.5
+        ],
+        [
+          1055.5,
+          1610.5
+        ],
+        [
+          65.85,
+          1611.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          61.09,
+          106.43
+        ],
+        [
+          1050.85,
+          90.01
+        ],
+        [
+          1056.37,
+          1610.2
+        ],
+        [
+          64.85,
+          1612.86
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          1.07
+        ],
+        [
+          0.65,
+          2.49
+        ],
+        [
+          -0.87,
+          0.3
+        ],
+        [
+          1.0,
+          -1.36
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-09.jpg",
+      "attributes": [
+        "left_spine"
+      ],
+      "spine_boundary": [
+        [
+          62.09,
+          107.5
+        ],
+        [
+          65.85,
+          1611.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 903,
+      "split": "val",
+      "source_group": "pages-0900-0919",
+      "image": "0903.jpg",
+      "image_sha256": "e6fb612d78496870ba91bbb6ae55af354545ad407ce6162ae1efede6e69c1d79",
+      "width": 1130,
+      "height": 1739,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          43.5,
+          104.5
+        ],
+        [
+          1033.09,
+          102.5
+        ],
+        [
+          1036.85,
+          1606.5
+        ],
+        [
+          48.5,
+          1614.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          44.79,
+          100.4
+        ],
+        [
+          1034.09,
+          104.99
+        ],
+        [
+          1037.85,
+          1608.72
+        ],
+        [
+          47.39,
+          1617.01
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -1.29,
+          4.1
+        ],
+        [
+          -1.0,
+          -2.49
+        ],
+        [
+          -1.0,
+          -2.22
+        ],
+        [
+          1.11,
+          -2.51
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-09.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1033.09,
+          102.5
+        ],
+        [
+          1036.85,
+          1606.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 904,
+      "split": "val",
+      "source_group": "pages-0900-0919",
+      "image": "0904.jpg",
+      "image_sha256": "1d2e2f20adf39393138ec4a5e1678d2a04d6f371ab7878055db53752fb37e1dc",
+      "width": 1130,
+      "height": 1739,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          63.06,
+          114.5
+        ],
+        [
+          1054.5,
+          114.5
+        ],
+        [
+          1047.5,
+          1617.5
+        ],
+        [
+          64.92,
+          1608.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          62.06,
+          115.42
+        ],
+        [
+          1055.95,
+          111.16
+        ],
+        [
+          1048.88,
+          1617.21
+        ],
+        [
+          63.92,
+          1608.01
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          -0.92
+        ],
+        [
+          -1.45,
+          3.34
+        ],
+        [
+          -1.38,
+          0.29
+        ],
+        [
+          1.0,
+          0.49
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-09.jpg",
+      "attributes": [
+        "left_spine"
+      ],
+      "spine_boundary": [
+        [
+          63.06,
+          114.5
+        ],
+        [
+          64.92,
+          1608.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 905,
+      "split": "val",
+      "source_group": "pages-0900-0919",
+      "image": "0905.jpg",
+      "image_sha256": "eb514722bbd350f191853f99a898893a5de60f2b4a035b22295b3086e7be3b20",
+      "width": 1130,
+      "height": 1738,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          43.5,
+          93.0
+        ],
+        [
+          1032.0,
+          109.5
+        ],
+        [
+          1032.0,
+          1604.5
+        ],
+        [
+          42.5,
+          1605.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          43.55,
+          91.95
+        ],
+        [
+          1033.0,
+          110.07
+        ],
+        [
+          1033.0,
+          1604.89
+        ],
+        [
+          43.48,
+          1607.19
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -0.05,
+          1.05
+        ],
+        [
+          -1.0,
+          -0.57
+        ],
+        [
+          -1.0,
+          -0.39
+        ],
+        [
+          -0.98,
+          -1.69
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-10.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1032.0,
+          109.5
+        ],
+        [
+          1032.0,
+          1604.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 502,
+      "split": "test",
+      "source_group": "pages-0500-0519",
+      "image": "0502.jpg",
+      "image_sha256": "f5ca1dbdd5baed0d039295bf634b6314c27b610e82bb81a2543dae981f463478",
+      "width": 1130,
+      "height": 1658,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          58.62,
+          154.5
+        ],
+        [
+          1019.5,
+          152.5
+        ],
+        [
+          1017.5,
+          1544.5
+        ],
+        [
+          65.54,
+          1538.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          57.62,
+          152.6
+        ],
+        [
+          1016.3,
+          153.3
+        ],
+        [
+          1016.91,
+          1545.34
+        ],
+        [
+          64.54,
+          1537.28
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          1.9
+        ],
+        [
+          3.2,
+          -0.8
+        ],
+        [
+          0.59,
+          -0.84
+        ],
+        [
+          1.0,
+          1.22
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-10.jpg",
+      "attributes": [
+        "left_spine"
+      ],
+      "spine_boundary": [
+        [
+          58.62,
+          154.5
+        ],
+        [
+          65.54,
+          1538.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 503,
+      "split": "test",
+      "source_group": "pages-0500-0519",
+      "image": "0503.jpg",
+      "image_sha256": "1f2f6e46f5f87bf60ea0fef89cee770773a059900ae484819b48e48f118cc961",
+      "width": 1130,
+      "height": 1656,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          94.5,
+          148.5
+        ],
+        [
+          1045.68,
+          156.5
+        ],
+        [
+          1042.22,
+          1538.5
+        ],
+        [
+          93.5,
+          1543.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          91.99,
+          150.45
+        ],
+        [
+          1046.68,
+          155.64
+        ],
+        [
+          1043.22,
+          1538.66
+        ],
+        [
+          93.95,
+          1543.61
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          2.51,
+          -1.95
+        ],
+        [
+          -1.0,
+          0.86
+        ],
+        [
+          -1.0,
+          -0.16
+        ],
+        [
+          -0.45,
+          -0.11
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-10.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1045.68,
+          156.5
+        ],
+        [
+          1042.22,
+          1538.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1040,
+      "split": "test",
+      "source_group": "pages-1040-1059",
+      "image": "1040.jpg",
+      "image_sha256": "516cf5ce421aec9f74b2fc284d0faf8bb8e5cb41916475fc4a706cc9d982017b",
+      "width": 1130,
+      "height": 1661,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "section_opening",
+      "body_quad": [
+        [
+          50.0,
+          126.5
+        ],
+        [
+          1002.5,
+          129.5
+        ],
+        [
+          999.5,
+          1545.5
+        ],
+        [
+          50.0,
+          1539.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          49.0,
+          125.83
+        ],
+        [
+          1003.54,
+          128.39
+        ],
+        [
+          999.6,
+          1546.36
+        ],
+        [
+          49.0,
+          1541.08
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          0.67
+        ],
+        [
+          -1.04,
+          1.11
+        ],
+        [
+          -0.1,
+          -0.86
+        ],
+        [
+          1.0,
+          -1.58
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-11.jpg",
+      "attributes": [
+        "left_spine",
+        "section_opening"
+      ],
+      "spine_boundary": [
+        [
+          50.0,
+          126.5
+        ],
+        [
+          50.0,
+          1539.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1041,
+      "split": "test",
+      "source_group": "pages-1040-1059",
+      "image": "1041.jpg",
+      "image_sha256": "1bd4fb6f2a7d577751c5287cec3b510d2960d8a00d75c58419cebc8f8c01c55c",
+      "width": 1130,
+      "height": 1660,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          94.5,
+          124.5
+        ],
+        [
+          1051.64,
+          128.5
+        ],
+        [
+          1046.32,
+          1543.5
+        ],
+        [
+          98.5,
+          1537.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          95.94,
+          124.35
+        ],
+        [
+          1052.64,
+          127.25
+        ],
+        [
+          1047.32,
+          1543.36
+        ],
+        [
+          97.75,
+          1537.8
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -1.44,
+          0.15
+        ],
+        [
+          -1.0,
+          1.25
+        ],
+        [
+          -1.0,
+          0.14
+        ],
+        [
+          0.75,
+          -0.3
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-11.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1051.64,
+          128.5
+        ],
+        [
+          1046.32,
+          1543.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1042,
+      "split": "test",
+      "source_group": "pages-1040-1059",
+      "image": "1042.jpg",
+      "image_sha256": "a0c0afe70ce4cf0e811a8fb05d26507a2613b072d25a0e2ebe609b4e4fb256b6",
+      "width": 1130,
+      "height": 1660,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          50.12,
+          127.5
+        ],
+        [
+          1002.5,
+          131.5
+        ],
+        [
+          1001.5,
+          1537.5
+        ],
+        [
+          51.89,
+          1539.5
+        ]
+      ],
+      "spine_side": "left",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "initial_quad": [
+        [
+          49.12,
+          126.1
+        ],
+        [
+          1003.42,
+          130.35
+        ],
+        [
+          1000.54,
+          1538.82
+        ],
+        [
+          50.89,
+          1540.55
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          1.0,
+          1.4
+        ],
+        [
+          -0.92,
+          1.15
+        ],
+        [
+          0.96,
+          -1.32
+        ],
+        [
+          1.0,
+          -1.05
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-11.jpg",
+      "attributes": [
+        "left_spine"
+      ],
+      "spine_boundary": [
+        [
+          50.12,
+          127.5
+        ],
+        [
+          51.89,
+          1539.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "coarse_inner",
+        "coarse_inner",
+        "spine_boundary"
+      ],
+      "annotation_uncertainty_px": 4
+    },
+    {
+      "page": 1043,
+      "split": "test",
+      "source_group": "pages-1040-1059",
+      "image": "1043.jpg",
+      "image_sha256": "11762779bbb3979a4ca1f5ab8c89b3add36e8cac6c405ddda045d5ad74b9bc0a",
+      "width": 1130,
+      "height": 1682,
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "annotation_source": "independent_pixel_guides_pending_visual_review",
+      "target_status": "complete",
+      "page_type": "body",
+      "body_quad": [
+        [
+          115.5,
+          129.5
+        ],
+        [
+          1076.77,
+          133.5
+        ],
+        [
+          1073.2,
+          1562.5
+        ],
+        [
+          117.5,
+          1568.5
+        ]
+      ],
+      "spine_side": "right",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "initial_quad": [
+        [
+          117.86,
+          128.42
+        ],
+        [
+          1077.77,
+          133.16
+        ],
+        [
+          1074.2,
+          1562.87
+        ],
+        [
+          115.71,
+          1567.95
+        ]
+      ],
+      "review_adjustment_px": [
+        [
+          -2.36,
+          1.08
+        ],
+        [
+          -1.0,
+          0.34
+        ],
+        [
+          -1.0,
+          -0.37
+        ],
+        [
+          1.79,
+          0.55
+        ]
+      ],
+      "review_note": "Whole page, four enlarged corners and two separator samples checked; coarse stroke inner edges locally refined, separator shifted to body side.",
+      "human_review_status": "pending",
+      "reviewer": "Codex visual inspection (two passes, not independent human review)",
+      "reviewed_at": "2026-11-27T18:18:35.007909+08:00",
+      "review_sheet": "review-12.jpg",
+      "attributes": [
+        "right_spine"
+      ],
+      "spine_boundary": [
+        [
+          1076.77,
+          133.5
+        ],
+        [
+          1073.2,
+          1562.5
+        ]
+      ],
+      "edge_source": [
+        "coarse_inner",
+        "spine_boundary",
+        "coarse_inner",
+        "coarse_inner"
+      ],
+      "annotation_uncertainty_px": 4
+    }
+  ],
+  "dataset_id": "kangxi-frame-pilot-v1",
+  "created_at": "2026-11-27T18:18:35.007909+08:00",
+  "boundary_policy": "coarse_inner_minus_spine_v1",
+  "quality_level": "provisional_reference_agent_reviewed_not_human_gold",
+  "review_protocol": "Whole page plus four 90x90 original-pixel corner crops and two separator samples at 2x; two visual passes; 1137/1138 additionally inspected at 4x. Pixel guides are independent of production detect_grid.",
+  "split_policy": "Source page blocks of 20; groups and source hashes disjoint. Test pages frozen before any model training or inference. Prior development pages training only.",
+  "limitations": [
+    "No human independent review yet; cannot claim certified human gold.",
+    "37 pages, single source edition; 6 validation pages from one source group, 6 test pages from two groups.",
+    "Curved separator on 1137 cannot be represented exactly by four corners.",
+    "Only one training negative; no negative-page generalization test."
+  ]
+}
