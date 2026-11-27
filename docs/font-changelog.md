@@ -55,7 +55,7 @@
 - 规范 v2 检查点 B 以新粗组合重搜：三份小字字体各前 20 名、planef 前 40 名，共 100 行、80 个码位，v1 清单之外的新面孔 24 个逐个放大（plane0 的第 1 名是本字位的 v1），未发现同形字；检查点 A 的查询未变，沿用 v1。
 - 仅 guji-plane0：同码位 `--replace`，cmap 30,727／glyphOrder 30,823 不变，除 E71D 外 30,822 个字形与度量保留；17,261,340 → 17,261,336 B，SHA `6e57b2ee…`→`b99a754f…`；字形 `51a1fa1b…`→`ee44e19c…`。生成器改为按修订版本构建，v1 的配方、校准、图与证据原样保留，v1 配方仍逐字重建。
 - 干跑与正式替换的哈希一致；对截图 2.865（v1 2.609；闸 4.5，绊线）。验证器：两版配方重建、结构检查（框不动、厶同比例缩、底边与轴线不动）、六条留白带探针（v1 32–88 px²，v2 全为 0）、部件并集探针 IoU 1.0、三类篡改拒绝。应用内只读复核：@734「作」正下方一格，画布探针对 v2 0.119、对 v1 0.49。候选树隔离回归：候选树隔离回归：vitest 46 文件 3,890 项中 3,889 项通过（1 项负载超时，单独重跑 2427 ms 通过）；tsc／oxlint／构建通过，dist 字体与源一致；tools/tests 2 条既有失败与基点相同；`git diff --check` 干净
-- 缓存戳 `…e71c-1-e71d-2`。字体提交：`3c60311439ebbf553ce467f86734ac664b951ef1`；文档回填提交：`__DOCS_COMMIT_V2__`。回滚到 v1：按哈希备份 `6e57b2ee…`，见 #38。
+- 缓存戳 `…e71c-1-e71d-2`。字体提交：`3c60311439ebbf553ce467f86734ac664b951ef1`；文档回填提交：`7da375c12aed1495317e8c80c65d2454df47b3c5`。回滚到 v1：按哈希备份 `6e57b2ee…`，见 #38。
 - **[完整报告](research/2026-11-27-U+E71D⿱⿱⺊禸⿱⺊禸补录报告.md)（开头「修订 v2」一节）** · [补前审计](research/evidence/e71d/audit-v2.json) · [同形字搜索 B（v2）](research/evidence/e71d/shape-sweep-B-v2.json)／[planef 前 40](research/evidence/e71d/shape-sweep-B-v2-planef40.json) · [干跑](research/evidence/e71d/dry-run-v2.json) · [机器验证](research/evidence/e71d/patch-verification-v2.json) · [浏览器渲染](research/evidence/e71d/browser-v2.json)
 
 ### 2026-11-27 12:09:24 — 新增 U+E71D〈⿱⿱⺊禸⿱⺊禸〉小字（两个⿱⺊禸上下相叠）
