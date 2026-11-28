@@ -11,7 +11,20 @@ import { FrameReview } from "@/components/frame-review/FrameReview";
 export default function App() {
   const { resolved } = useTheme();
 
-  if (window.location.pathname === "/frame-review") return <FrameReview />;
+  if (window.location.pathname === "/frame-review") return (
+    <>
+      <FrameReview />
+      <Toaster
+        theme={resolved}
+        position="bottom-right"
+        richColors
+        closeButton
+        duration={6000}
+        containerAriaLabel="通知"
+        toastOptions={{ closeButtonAriaLabel: "关闭通知" }}
+      />
+    </>
+  );
 
   return (
     <>
