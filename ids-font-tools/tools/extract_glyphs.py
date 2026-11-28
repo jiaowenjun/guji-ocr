@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""从中华书局宋体三份平面字体中提取指定码位的字形轮廓，输出 glyphs.json。
+"""从 guji 小字字体三份平面 TTF 中提取指定码位的字形轮廓，输出 glyphs.json。
 
-三份字体按 Unicode 平面分工、覆盖互斥，本脚本即"跨字体 cmap 合并路由层"：
-按 00→02→15 顺序查找，首个命中者即为该码位的字形来源。
+字体源：../guji-preview-grid/public/fonts/guji-plane{0,2,f}.ttf（中华书局宋体的
+项目衍生副本；原厂三份 TTF 已从 assets/ 移除）。三份字体按 Unicode 平面分工、
+覆盖互斥，本脚本即"跨字体 cmap 合并路由层"：按 0→2→f 顺序查找，首个命中者
+即为该码位的字形来源。
 
 用法:
     python3 tools/extract_glyphs.py                    # 解析 testcases/ids.txt
@@ -12,7 +14,7 @@
   { "upem": 1024,
     "faceBox": [x0, y0, x1, y1],          # 标准字面框（常用字 ink 包络，字体坐标 y-up）
     "hhea": { "ascent": int, "descent": int },
-    "glyphs": { "<大写hex>": {"path": str, "advance": int, "bounds": [x0,y0,x1,y1], "plane": "00|02|15"} } }
+    "glyphs": { "<大写hex>": {"path": str, "advance": int, "bounds": [x0,y0,x1,y1], "plane": "0|2|f"} } }
 
 坐标保留字体原始坐标系（y 轴向上、单位 upem），由渲染端统一处理翻转。
 """
@@ -25,11 +27,11 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT_DIR = ROOT / "assets" / "中华书局宋体"
+FONT_DIR = ROOT.parent / "guji-preview-grid" / "public" / "fonts"
 FONTS = [
-    ("00", FONT_DIR / "中华书局宋体00平面_20211201.TTF"),
-    ("02", FONT_DIR / "中华书局宋体02平面_20221110.TTF"),
-    ("15", FONT_DIR / "中华书局宋体15平面_20230105.TTF"),
+    ("0", FONT_DIR / "guji-plane0.ttf"),
+    ("2", FONT_DIR / "guji-plane2.ttf"),
+    ("f", FONT_DIR / "guji-planef.ttf"),
 ]
 OUT = ROOT / "web" / "public" / "glyphs.json"
 

@@ -15,7 +15,7 @@ import {
 import { searchSimilar, suggestPatterns } from '../similarSearch'
 import type { UnicodeIndex } from '../unicodeIndex'
 import { inRanges, isPua, lookupUnicode, lookupUnicodeVariants, mergePuaIds, type PuaIds } from '../unicodeIndex'
-import { webFontCovers } from '../zhswFont'
+import { webFontCovers } from '../gujiFont'
 
 interface SimpleLeaf {
   char: string
@@ -558,7 +558,7 @@ describe('私用区对照表（mergePuaIds）', () => {
     const load = (f: string): unknown =>
       JSON.parse(readFileSync(fileURLToPath(new URL(`../../../public/${f}`, import.meta.url)), 'utf-8'))
     const real = load('ids-unicode-index.json') as UnicodeIndex
-    const pua = load('zhsw-pua-ids.json') as PuaIds
+    const pua = load('guji-pua-ids.json') as PuaIds
     const fallback = load('chise-fallback.json') as Record<string, string>
     // 不并入对照表时确实无命中——对照表存在的理由
     expect(lookupUnicodeVariants(real, '⿱一𢁒', fallback).candidates).toEqual([])

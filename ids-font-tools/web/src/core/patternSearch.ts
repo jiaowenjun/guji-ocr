@@ -281,7 +281,7 @@ export function prepareSearchIndex(
 /**
  * 全扫描匹配。结果按笔画升序，同笔画内高频在前、码位升序；无笔画记录者（私用区）排末尾；
  * 同码位多条描述去重合并。
- * fontOnly=true 时仅保留中华书局宋体 cmap 已收录的码位。
+ * fontOnly=true 时仅保留 guji 小字字体 cmap 已收录的码位。
  * fallback 为兜底映射：传入后部件与其拆解式互认（见文件头）。
  */
 export function searchByPattern(

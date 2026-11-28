@@ -6,13 +6,13 @@
  * IDS 与字符是多对多：返回全部候选，首个为首选（预览对象）。
  * 单字输入不走描述反查而是「单字直查」：候选即该字自身，Unicode 收录查
  * Unihan、字体收录查三平面 cmap，见 lookupUnicodeVariants。
- * 私用区对照表（zhsw-pua-ids.json）在加载时并入 index，命中后与其余描述同路。
+ * 私用区对照表（guji-pua-ids.json）在加载时并入 index，命中后与其余描述同路。
  */
 
 export interface UnicodeCandidate {
   /** 大写 hex，无 U+ 前缀 */
   cp: string
-  /** 码位是否在中华书局宋体三平面 cmap 中 */
+  /** 码位是否在 guji 小字字体三平面 cmap 中 */
   inFont: boolean
   /**
    * Unicode 是否已分配该码位。CHISE / cjkvi 描述反查命中的候选恒为已收录（不设此字段）；
@@ -24,7 +24,7 @@ export interface UnicodeCandidate {
 
 export interface UnicodeIndex {
   index: Record<string, [string, number][]>
-  /** 中华书局宋体三平面 cmap 并集的闭区间（大写 hex，升序互不相接）；缺失 = 旧版数据 */
+  /** guji 小字字体三平面 cmap 并集的闭区间（大写 hex，升序互不相接）；缺失 = 旧版数据 */
   font?: [string, string][]
   /** 索引内码位的总笔画（kTotalStrokes 首值，大写 hex → 笔画数）；缺失 = 旧版数据，无记录者排在末尾 */
   strokes?: Record<string, number>
@@ -34,8 +34,8 @@ export interface UnicodeIndex {
 }
 
 /**
- * 私用区对照表（web/public/zhsw-pua-ids.json，人工维护、入库）。
- * 中华书局宋体 15 平面的 4.2 万私用区字形：字体文件不含结构信息（post 3.0 无字形名、
+ * 私用区对照表（web/public/guji-pua-ids.json，人工维护、入库）。
+ * guji 小字字体 plane15（原中华书局宋体 15 平面）的 4.2 万私用区字形：字体文件不含结构信息（post 3.0 无字形名、
  * 全字体无复合字形），CHISE / cjkvi-ids 只描述 Unicode 已分配码位——没有本表，
  * 这些字形无法由 IDS 描述反查到。键 = IDS 描述，值 = 大写 hex 码位。
  */
@@ -53,7 +53,7 @@ export function loadUnicodeIndex(): Promise<UnicodeIndex> {
       return r.json() as Promise<UnicodeIndex>
     }),
     // 对照表缺失/损坏不致命：退化为不含私用区条目的索引
-    fetch(import.meta.env.BASE_URL + 'zhsw-pua-ids.json')
+    fetch(import.meta.env.BASE_URL + 'guji-pua-ids.json')
       .then((r) => (r.ok ? (r.json() as Promise<PuaIds>) : null))
       .catch(() => null),
   ]).then(([idx, pua]) => mergePuaIds(idx, pua))

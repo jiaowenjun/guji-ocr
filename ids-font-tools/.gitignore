@@ -1,13 +1,12 @@
 .DS_Store
-assets/
 references/
 
-# 方正字体 / CHISE 衍生产物（版权原因不入库，用 tools/ 脚本再生成）
+# 方正字体 / CHISE 衍生产物（版权原因不入库，用 tools/ 脚本再生成；源字体取 ../guji-preview-grid/public/fonts）
 web/public/glyphs.json
 web/public/chise-fallback.json
 web/public/ids-unicode-index.json
 web/public/glyphs-frequent.txt
 web/node_modules/
 web/dist/
-# 三平面 TTF 原字体（@font-face 按需渲染用，版权不入库）
+# 三平面 TTF web 副本（@font-face 按需渲染用，版权不入库）
 web/public/fonts/

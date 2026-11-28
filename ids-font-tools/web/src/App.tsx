@@ -12,8 +12,8 @@ import {
   type UnicodeCandidate,
 } from './core/unicodeIndex'
 import { IDSRenderer } from './components/IDSRenderer'
-import { GlyphView, ZhswChar } from './components/GlyphView'
-import { registerZhswFonts, preloadZhsw, webFontCovers, ZHSW_STACK } from './core/zhswFont'
+import { GlyphView, GujiChar } from './components/GlyphView'
+import { registerGujiFonts, preloadGuji, webFontCovers, GUJI_STACK } from './core/gujiFont'
 import { IdsText, InlineGlyph } from './components/IdsText'
 import {
   parsePattern,
@@ -40,7 +40,7 @@ export default function App() {
 
   useEffect(() => {
     loadGlyphDB().then(setDb).catch((e) => setErr(String(e)))
-    registerZhswFonts() // 三平面 TTF @font-face（unicode-range 按需下载）
+    registerGujiFonts() // 三平面 TTF @font-face（unicode-range 按需下载）
     loadUnicodeIndex().then(setUnicodeIdx).catch(() => setUnicodeIdx(null))
     // 加载 CHISE 兜底映射（缺字时递归拆解；v2 可解析闭包，99k 码位）
     fetch('chise-fallback.json')
@@ -77,7 +77,7 @@ export default function App() {
         <h1>IDS 合字工坊</h1>
         <p>
           输入 IDS 序列（如 <IdsText ids="⿰𠦝一" db={db} />）或单个汉字（如 袤）→ 判定 Unicode / 字体收录 →
-          字体收录时真字形与方案 A 合成并排对比 · 部件取自中华书局宋体（三平面 TTF）
+          字体收录时真字形与方案 A 合成并排对比 · 部件取自 guji 小字字体（三平面 TTF）
         </p>
       </header>
 
@@ -182,9 +182,9 @@ function PatternSearch(props: {
 }) {
   const { db, unicodeIdx, prepared, buildErr, fallbackMap, pattern, setPattern, onPick } = props
   const [fontOnly, setFontOnly] = useState(true)
-  // Safari/系统字体对 IDS 运算符与生僻部件无覆盖：反查输入框同样用宋体栈
+  // Safari/系统字体对 IDS 运算符与生僻部件无覆盖：反查输入框同样用字体栈
   useEffect(() => {
-    ;[...pattern].forEach(preloadZhsw)
+    ;[...pattern].forEach(preloadGuji)
   }, [pattern])
 
   const parsed = useMemo(() => parsePattern(pattern), [pattern])
@@ -209,7 +209,7 @@ function PatternSearch(props: {
           onChange={(e) => setPattern(e.target.value)}
           placeholder="如 ⿰x几"
           spellCheck={false}
-          style={{ fontFamily: ZHSW_STACK }}
+          style={{ fontFamily: GUJI_STACK }}
         />
         <label>
           <input type="checkbox" checked={fontOnly} onChange={(e) => setFontOnly(e.target.checked)} />
@@ -253,7 +253,7 @@ function PatternSearch(props: {
               title={h.idsAll.join('\n')}
               onClick={() => onPick(h.ids, h.cp)}
             >
-              <ZhswChar ch={charOf(h.cp)} size={22} />
+              <GujiChar ch={charOf(h.cp)} size={22} />
               <span className="cp">{cpLabel(h.cp)}</span>
               {h.strokes !== null && <span className="mini">{h.strokes}画</span>}
               {!h.inFont && <span className="mini bad">字体✗</span>}
@@ -274,9 +274,9 @@ function PatternSearch(props: {
 function Composer(props: { ids: string; setIds: (s: string) => void; db: GlyphDB }) {
   const { ids, setIds } = props
   const [copied, setCopied] = useState(false)
-  // Safari/系统字体对 IDS 运算符与生僻部件无覆盖（方框/横条）：输入框用宋体栈
+  // Safari/系统字体对 IDS 运算符与生僻部件无覆盖（方框/横条）：输入框用字体栈
   useEffect(() => {
-    ;[...ids].forEach(preloadZhsw)
+    ;[...ids].forEach(preloadGuji)
   }, [ids])
   const copy = async () => {
     try {
@@ -295,7 +295,7 @@ function Composer(props: { ids: string; setIds: (s: string) => void; db: GlyphDB
         onChange={(e) => setIds(e.target.value)}
         placeholder="输入 IDS 序列（如 ⿰𠦝一）或单个汉字"
         spellCheck={false}
-        style={{ fontFamily: ZHSW_STACK }}
+        style={{ fontFamily: GUJI_STACK }}
       />
       <button className="primary" onClick={copy}>
         {copied ? '已复制 ✓' : '复制 IDS'}
@@ -394,7 +394,7 @@ function VerdictPanel(props: {
       {/* 描述未命中 = 无码位可查字体：字体一栏如实标「未判定」，不能让红标「未收录」被读成字体也没有 */}
       {!stale && !target && (
         <div className="verdict-row">
-          <span className="badge source">中华书局宋体 未判定</span>
+          <span className="badge source">guji 小字字体 未判定</span>
           <span className="hint">
             字体私用区的 4.2 万字形没有 IDS 描述数据，只有私用区对照表收录的能由描述命中；已知码位时直接输入该字符走单字直查
           </span>
@@ -423,7 +423,7 @@ function VerdictPanel(props: {
                 title={h.ids}
                 onClick={() => setIds(h.ids)}
               >
-                <ZhswChar ch={charOf(h.cp)} size={18} />
+                <GujiChar ch={charOf(h.cp)} size={18} />
                 <span className="cp">{cpLabel(h.cp)}</span>
                 <span className="cp">{Math.round(h.score * 100)}%</span>
                 <span className={`mini ${h.inFont ? 'ok' : 'bad'}`}>{h.inFont ? '字体✓' : '字体✗'}</span>
@@ -466,7 +466,7 @@ function VerdictPanel(props: {
       )}
       {target && (
         <div className="verdict-row">
-          <span className={`badge ${target.inFont ? 'ok' : 'bad'}`}>中华书局宋体 {target.inFont ? '已收录' : '未收录'}</span>
+          <span className={`badge ${target.inFont ? 'ok' : 'bad'}`}>guji 小字字体 {target.inFont ? '已收录' : '未收录'}</span>
           <span className="hint">
             {target.inFont
               ? `预览并排显示字体真实字形与方案 A 合成，便于对比（字形未提取时${realGlyphSource(target.cp)}）`
@@ -480,11 +480,11 @@ function VerdictPanel(props: {
 
 /**
  * 真字形的渲染来源（字形库未提取时）。Web 字体只登记 CJK 区段：单字直查可输入
- * 区外字符（如拉丁字母），其 cmap 虽收录，页面实际由系统字体渲染，不能声称是宋体。
+ * 区外字符（如拉丁字母），其 cmap 虽收录，页面实际由系统字体渲染，不能声称是小字字体。
  */
 function realGlyphSource(cp: string): string {
   return webFontCovers(charOf(cp))
-    ? '按需加载宋体 TTF 由浏览器渲染真字形'
+    ? '按需加载小字 TTF 由浏览器渲染真字形'
     : '由系统字体渲染（Web 字体仅登记 CJK 区段）'
 }
 
@@ -511,7 +511,7 @@ function CandidateChip(props: { c: UnicodeCandidate; active: boolean; onClick: (
   const { c, active, onClick } = props
   return (
     <button className={`chip cand ${active ? 'active' : ''}`} onClick={onClick}>
-      <ZhswChar ch={charOf(c.cp)} size={18} />
+      <GujiChar ch={charOf(c.cp)} size={18} />
       <span className="cp">{cpLabel(c.cp)}</span>
       <span className={`mini ${c.inFont ? 'ok' : 'bad'}`}>{c.inFont ? '字体✓' : '字体✗'}</span>
     </button>
@@ -567,7 +567,7 @@ function Preview(props: {
               <GlyphView cp={previewCp!} db={db} size={size} />
               <span className="hint">
                 {realGlyph
-                  ? `中华书局宋体原生字形 · ${cpLabel(previewCp!)}`
+                  ? `小字字体原生字形 · ${cpLabel(previewCp!)}`
                   : `字形数据未提取（高频 3000 字之外），${realGlyphSource(previewCp!)} · ${cpLabel(previewCp!)}`}
               </span>
             </div>
@@ -633,11 +633,11 @@ function TreeView(props: {
   if (n.kind === 'leaf') {
     return (
       <div style={{ paddingLeft: depth * 18 }} {...leafProps}>
-        {/* Safari/系统字体对生僻部件无覆盖：库内字用内联 SVG，库外回退宋体栈 */}
+        {/* Safari/系统字体对生僻部件无覆盖：库内字用内联 SVG，库外回退字体栈 */}
         <InlineGlyph char={n.char} db={db} size={15} />
         <span className="cp">U+{n.cp}</span>
         {n.missing && (
-          <span className="cp">字形库缺字{n.inferred ? '·兜底失败' : '·宋体直渲染'}</span>
+          <span className="cp">字形库缺字{n.inferred ? '·兜底失败' : '·字体直渲染'}</span>
         )}
         {n.inferred && !n.missing && <span className="cp">兜底拆解</span>}
       </div>

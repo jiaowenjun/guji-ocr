@@ -5,7 +5,7 @@
  * 字形数据为字体原始坐标（y 轴向上），在叶节点 transform 中完成翻转。
  *
  * IDS 只描述相对结构，不含比例——布局表为本项目的调参核心，
- * 所有子格参数集中在 SPLITS，便于对照真实宋体字形迭代。
+ * 所有子格参数集中在 SPLITS，便于对照真实小字字形迭代。
  */
 import type { IDS } from './parse'
 import { children, parse } from './parse'

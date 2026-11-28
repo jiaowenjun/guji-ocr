@@ -2,7 +2,7 @@
 
 > 日期：2026-11-20 · 状态：**已验收（方案 A · SVG 动态合成）**
 >
-> 项目目标：给定 IDS 序列（如 `⿰𠦝一`），从中华书局宋体（三平面 TTF）找到所需部件并拼成单字，在网页中展示。
+> 项目目标：给定 IDS 序列（如 `⿰𠦝一`），从三平面小字字体找到所需部件并拼成单字，在网页中展示。（2026-11-28 起字体源由 assets/中华书局宋体 切换为 guji-preview-grid 的 guji 小字字体，见 9.14；本文历史记录仍按当时字体记述）
 > 立项时要求三种方案（A SVG 动态合成 / B OpenType 连字 / C 图片字库）全部实现并对比，验收后保留最优方案。
 
 ---
@@ -157,7 +157,7 @@ web/src/App.tsx             单页应用（输入/字号/用例 chips/构件树�
 ```bash
 python3 tools/extract_glyphs.py      # glyphs.json（faceBox + 字形，含 IDS 运算符）
 python3 tools/build_fallback.py      # chise-fallback.json（2686 高频构件兜底）
-python3 tools/prepare_web_fonts.py   # fonts/zhsw-*.ttf + zhswRanges.ts（@font-face 按需渲染原字体）
+python3 tools/prepare_web_fonts.py   # fonts/guji-plane*.ttf + gujiRanges.ts（@font-face 按需渲染原字体，源取 guji-preview-grid）
 cd web && npm install && npm run dev
 ```
 
@@ -550,3 +550,30 @@ cd web && npm install && npm run dev
 2. 高频门槛随语料增长由 8 升到 11，老成员出局 96 个：9 个是标签字符（`[ ] G T K J V U H`），87 个频数 ≤ 10。其中 ⑩（频数 9）、𪜀 U+2A700（频数 9）等原子部件自身没有拆解式，退出后依赖它们的 30 个码位失去兜底（15 个字体里也没有，另 15 个仍可由字体直接渲染）。如需找回，把 N 设为约 3,460（门槛降到 9）即可恢复 ⑩、𪜀 及其带动的 17 个字
 3. 源数据中仍有 639 个键无法解析，如实跳过并计数
 4. `web/dist` 是 gitignored 的本地产物，本次未重建；部署前需 `npm run build`
+
+### 9.14 字体切换：中华书局宋体 → guji 小字字体（2026-11-28）
+
+**背景**：原 `assets/中华书局宋体` 三份原厂 TTF 改为本项目（guji-ocr）的小字字体
+`../guji-preview-grid/public/fonts/guji-plane{0,2,f}.ttf`——两者同源（中华书局宋体的
+项目衍生副本），guji 侧还含补录字形；原厂副本随之删除，本项目不再单独存放。
+
+**同源实证**：`guji-planef.ttf` 与原厂 15 平面 TTF 字节相同（md5 一致）；切换的实质
+差异在 plane0/plane2 的项目改动——再生成的 unicode-range 即证据：
+
+- plane0：`U+E76C-E864` → `U+E701-E864`（补录私用区字形 E701+ 落入登记区段，BMP PUA 字形共 146 个）
+- plane2：新增 `U+313BC`（Ext-H 𱎼，小字栈首个 TIP 补录）
+
+**全链改名**（中华书局 → guji）：`zhswFont.ts`→`gujiFont.ts`（族名 `ZHSW-Web`→`Guji-Web`，
+栈中删除系统字体兜底项「中华书局宋体」）、`zhswRanges.ts`→`gujiRanges.ts`、平面标记
+`00/02/15`→`0/2/f`、`zhsw-{00,02,15}.ttf`→`guji-plane{0,2,f}.ttf`、`zhsw-pua-ids.json`→
+`guji-pua-ids.json`（git mv，note 注明 plane15 即原 15 平面）、组件 `ZhswChar`→`GujiChar`、
+UI 徽标「中华书局宋体 已收录/未收录/未判定」→「guji 小字字体 …」。三个 tools 脚本的
+`FONTS` 一并指向新源；净化重存（剔 vhea/vmtx/GSUB + 只留 platform 3 cmap 子表）保留
+——plane0 上游即被 WebKit OTS 拒收的原厂 00 平面。
+
+**覆盖口径变化**：`extract_glyphs.py` 实测 3125 码位中 25 个 MISSING（多为 Ext-G/H
+高频构件，原厂 02 平面本就不覆盖；另有 `⑫` U+246B——guji plane0 较原厂 00 少的
+个别带圈数字），字形库 3100 字；字体收录判定 = guji cmap，如实反映。
+
+**验证**：`tsc --noEmit` 零错误；vitest 49/49（含 9.13 的真实数据回归——对照表码位
+须在三平面 cmap 与 Web 字体登记区段内，全部对再生成的 guji 区间成立）。

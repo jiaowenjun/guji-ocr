@@ -12,7 +12,7 @@
 
   web/public/glyphs-frequent.txt    # 高频构件码位清单（扩字形提取用）
 
-fontFlag = 1 表示该码位在中华书局宋体三平面任一 cmap 中（"字体已收录"判定口径）。
+fontFlag = 1 表示该码位在 guji 小字字体三平面任一 cmap 中（"字体已收录"判定口径）。
 高频清单 = 码位作为构件在全部描述中出现的频率前 N（与第 N 位同频者一并入选；
 既是常用整字也是常用构件）。
 
@@ -49,10 +49,11 @@ SOURCES = [
 # 列出全部已分配汉字（统一表意文字 + 兼容表意文字）的 Unihan 文件；版本号取自文件头
 UNIHAN_IRG = ROOT / "references" / "unihan" / "Unihan_IRGSources.txt"
 STROKES_FIELD = "kTotalStrokes"
+# guji 小字字体三平面（guji-preview-grid/public/fonts，中华书局宋体衍生副本）
 FONTS = [
-    ROOT / "assets" / "中华书局宋体" / "中华书局宋体00平面_20211201.TTF",
-    ROOT / "assets" / "中华书局宋体" / "中华书局宋体02平面_20221110.TTF",
-    ROOT / "assets" / "中华书局宋体" / "中华书局宋体15平面_20230105.TTF",
+    ROOT.parent / "guji-preview-grid" / "public" / "fonts" / "guji-plane0.ttf",
+    ROOT.parent / "guji-preview-grid" / "public" / "fonts" / "guji-plane2.ttf",
+    ROOT.parent / "guji-preview-grid" / "public" / "fonts" / "guji-planef.ttf",
 ]
 OUT_INDEX = ROOT / "web" / "public" / "ids-unicode-index.json"
 OUT_FREQ = ROOT / "web" / "public" / "glyphs-frequent.txt"
@@ -169,7 +170,7 @@ def main():
             "unihan": {"version": version, "ranges": to_runs(unihan_cps)},
             "strokes": strokes,
             "note": "Unicode 收录判定口径：CHISE-IDS + cjkvi-ids 反查（Unihan 无 IDS 字段）；"
-                    "未命中不等于 Unicode 绝对未收录。fontFlag=1 表示码位在中华书局宋体三平面 cmap 中。"
+                    "未命中不等于 Unicode 绝对未收录。fontFlag=1 表示码位在 guji 小字字体三平面 cmap 中。"
                     "font = 三平面 cmap 并集闭区间；unihan = Unihan 已分配汉字闭区间（单字直查用）；"
                     "strokes = 索引内码位的总笔画（kTotalStrokes 首值，按部件反查排序用）。",
         }, ensure_ascii=False),

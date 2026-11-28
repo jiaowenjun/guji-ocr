@@ -4,7 +4,7 @@
 
 ## Context
 
-项目目标：给定 IDS 序列（如 `⿰𠦝一`），从 `assets/中华书局宋体` 三份 TTF 中取部件字形、合成为单字并在网页展示。**三种方案（A 动态 SVG / B OpenType 连字 / C 图片字库）全部实现以对比效果**。
+项目目标：给定 IDS 序列（如 `⿰𠦝一`），从 guji 小字字体三份平面 TTF（`../guji-preview-grid/public/fonts/guji-plane*.ttf`，2026-11-28 起替代原 assets/中华书局宋体）中取部件字形、合成为单字并在网页展示。**三种方案（A 动态 SVG / B OpenType 连字 / C 图片字库）全部实现以对比效果**。
 
 ## 可行性实测结论
 
