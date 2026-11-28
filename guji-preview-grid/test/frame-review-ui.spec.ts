@@ -13,7 +13,8 @@ const detail = { ok: true, row: { ...index.pages[0], width: 100, height: 160, im
 };
 const requests: Record<string, unknown>[] = [];
 const button = (label: string) => [...container.querySelectorAll<HTMLButtonElement>("button")].find(b => b.textContent === label)!;
-const cornerChecks = () => [...container.querySelectorAll<HTMLInputElement>(".fr-check input")];
+const cornerBadges = () => [...container.querySelectorAll<HTMLElement>(".fr-badge")];
+const confirmedCount = () => cornerBadges().filter(b => b.classList.contains("is-confirmed")).length;
 
 beforeEach(async () => {
   localStorage.clear(); requests.length = 0;
@@ -36,19 +37,24 @@ afterEach(async () => {
   await act(async () => root.unmount()); container.remove(); vi.unstubAllGlobals();
 });
 
-it("candidate selection revokes only its corner confirmation, and undo restores it", async () => {
+it("one click confirms all corners; moving one corner revokes only it, and undo restores it", async () => {
   expect(container.querySelectorAll(".fr-crop")).toHaveLength(4);
-  await act(async () => cornerChecks()[0].click());
-  expect(cornerChecks()[0].checked).toBe(true);
+  expect(confirmedCount()).toBe(0);
+  expect(button("一键确认四角").disabled).toBe(false);
+  await act(async () => button("一键确认四角").click());
+  expect(confirmedCount()).toBe(4);
+  expect(button("一键确认四角").disabled).toBe(true);
   await act(async () => button("旧参考").click());
-  expect(cornerChecks()[0].checked).toBe(false);
+  expect(cornerBadges()[0].classList.contains("is-confirmed")).toBe(false);
+  expect(confirmedCount()).toBe(3);
   expect(container.querySelector<HTMLInputElement>('[aria-label="左上X"]')!.value).toBe("11");
+  expect(button("一键确认四角").disabled).toBe(false);
   await act(async () => button("撤销").click());
-  expect(cornerChecks()[0].checked).toBe(true);
+  expect(confirmedCount()).toBe(4);
   expect(container.querySelector<HTMLInputElement>('[aria-label="左上X"]')!.value).toBe("10");
 });
 
-it("draft save never confirms a page, and completion requires all four checks and a reviewer", async () => {
+it("draft save never confirms a page, and completion requires only all four corners", async () => {
   expect(button("完成本页复核").disabled).toBe(true);
   await act(async () => button("保存草稿").click());
   const saved = requests.find(r => r.action === "save")!;
@@ -57,13 +63,14 @@ it("draft save never confirms a page, and completion requires all four checks an
   expect(saved.source_annotations_sha256).toBe("source");
   expect(saved.image_sha256).toBe("image");
   expect(saved.corner_confirmed).toEqual([false, false, false, false]);
-  await act(async () => { for (const input of cornerChecks()) input.click(); });
-  expect(button("完成本页复核").disabled).toBe(true);
-  const reviewer = container.querySelector<HTMLInputElement>('[placeholder="姓名或代号"]')!;
-  await act(async () => {
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(reviewer, "Test reviewer");
-    reviewer.dispatchEvent(new Event("input", { bubbles: true }));
-  });
+  expect(saved.reviewer).toBe("");
+  expect(saved.note).toBe("");
+  await act(async () => button("一键确认四角").click());
+  expect(confirmedCount()).toBe(4);
+  expect(button("完成本页复核").disabled).toBe(false);
+  await act(async () => button("暂缓复核").click());
+  const deferred = requests.filter(r => r.action === "save").at(-1)!;
+  expect(deferred.status).toBe("deferred");
   expect(button("完成本页复核").disabled).toBe(false);
 });
 

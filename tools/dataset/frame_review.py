@@ -208,12 +208,10 @@ class ReviewService:
             raise ValueError('复核状态无效')
         if not isinstance(reviewer, str) or len(reviewer) > 80 or not isinstance(note, str) or len(note) > 3000:
             raise ValueError('复核人或备注过长')
-        if status == 'confirmed' and (not all(checked) or not reviewer.strip()):
-            raise ValueError('请逐角确认并填写复核人后再完成复核')
+        if status == 'confirmed' and not all(checked):
+            raise ValueError('请逐角确认后再完成复核')
         if request.get('spine_side') not in ('left', 'right'):
             raise ValueError('请选择鱼尾栏所在侧')
-        if status == 'deferred' and not note.strip():
-            raise ValueError('请填写暂缓原因')
         self.output.mkdir(parents=True, exist_ok=True)
         # Serialize separate Python requests from multiple browser tabs.
         with (self.output/'.lock').open('a') as lock:

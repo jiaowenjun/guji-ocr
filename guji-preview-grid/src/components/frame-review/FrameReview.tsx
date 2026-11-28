@@ -8,7 +8,7 @@ interface Detail {
   row: PageItem & { width: number; height: number; image: string; image_sha256: string; spine_side: string | null; body_quad: Quad | null; original_reference_quad: Quad };
   initial_quad: Quad; review: Review | null; source_annotations_sha256: string; aids: Aids[];
 }
-interface Edit { quad: Quad; checked: boolean[]; side: string; note: string }
+interface Edit { quad: Quad; checked: boolean[]; side: string }
 const names = ["左上", "右上", "右下", "左下"];
 const tierNames: Record<string, string> = { pending: "待复核", core: "核心", challenge: "挑战" };
 const statusNames: Record<string, string> = { unreviewed: "未复核", draft: "草稿", confirmed: "已复核", deferred: "暂缓" };
@@ -27,10 +27,10 @@ function localPoint(svg: SVGSVGElement, clientX: number, clientY: number): Point
   return [p.x, p.y];
 }
 
-function Corner({ index, detail, point, checked, aids, options, zoom, guides, active, onActive, onStart, onMove, onConfirm, onSearch }: {
+function Corner({ index, detail, point, checked, aids, options, zoom, guides, active, onActive, onStart, onMove, onSearch }: {
   index: number; detail: Detail; point: Point; checked: boolean; aids: Aids; options: SnapOptions;
   zoom: number; guides: boolean; active: boolean; onActive: () => void; onStart: () => void;
-  onMove: (point: Point) => void; onConfirm: (value: boolean) => void; onSearch: (center: Point) => Promise<void>;
+  onMove: (point: Point) => void; onSearch: (center: Point) => Promise<void>;
 }) {
   const [center, setCenter] = useState<Point>(point);
   const [hit, setHit] = useState("拖动十字或点击原图定位");
@@ -65,7 +65,7 @@ function Corner({ index, detail, point, checked, aids, options, zoom, guides, ac
   };
   return <section className={`fr-corner ${active ? "is-active" : ""}`} data-corner={index} onFocus={onActive}>
     <div className="fr-card-head"><strong><span>{index + 1}</span> {names[index]}角</strong>
-      <label className="fr-check"><input type="checkbox" checked={checked} onChange={e => onConfirm(e.target.checked)} />已确认此角</label>
+      <span className={`fr-badge ${checked ? "is-confirmed" : ""}`}>{checked ? "✓ 已确认" : "未确认"}</span>
     </div>
     <svg ref={svgRef} viewBox={box.join(" ")} className="fr-crop" tabIndex={0} aria-label={`${names[index]}角放大图`}
       onPointerDown={event => {
@@ -147,7 +147,6 @@ export function FrameReview() {
   const [edit, setEdit] = useState<Edit | null>(null);
   const [history, setHistory] = useState<Edit[]>([]);
   const [savedEdit, setSavedEdit] = useState("");
-  const [reviewer, setReviewer] = useState(() => localStorage.getItem("frame-reviewer") || "");
   const [active, setActive] = useState(0);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -186,7 +185,7 @@ export function FrameReview() {
     api<Detail>({ action: "page", page }, controller.signal).then(data => {
       if (generation.current !== id) return;
       setDetail(data);
-      const initial: Edit = { quad: clone(data.initial_quad), checked: data.review?.corner_confirmed ?? [false, false, false, false], side: data.review?.spine_side ?? data.row.spine_side ?? "", note: data.review?.note ?? "" };
+      const initial: Edit = { quad: clone(data.initial_quad), checked: data.review?.corner_confirmed ?? [false, false, false, false], side: data.review?.spine_side ?? data.row.spine_side ?? "" };
       setSavedEdit(JSON.stringify(initial));
       const key = `frame-review:${data.source_annotations_sha256}:${page}`;
       let draft: { revision: number; edit: Edit } | null = null;
@@ -194,9 +193,9 @@ export function FrameReview() {
       const validDraft = draft?.edit && Array.isArray(draft.edit.quad) && draft.edit.quad.length === 4
         && draft.edit.quad.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))
         && Array.isArray(draft.edit.checked) && draft.edit.checked.length === 4 && draft.edit.checked.every(v => typeof v === "boolean")
-        && ["", "left", "right"].includes(draft.edit.side) && typeof draft.edit.note === "string";
+        && ["", "left", "right"].includes(draft.edit.side);
       if (validDraft && draft && draft.revision === (data.review?.revision ?? 0) && !quadError(draft.edit.quad, data.row.width, data.row.height)) {
-        setEdit(draft.edit); setMessage("已恢复此浏览器的未保存草稿");
+        setEdit({ quad: draft.edit.quad, checked: draft.edit.checked, side: draft.edit.side }); setMessage("已恢复此浏览器的未保存草稿");
       } else setEdit(initial);
       if (draft && draft.revision !== (data.review?.revision ?? 0)) setMessage("本地旧草稿与磁盘版本不同，已加载磁盘最新修订");
       const url = new URL(location.href); url.searchParams.set("page", String(page)); window.history.replaceState(null, "", url);
@@ -232,7 +231,7 @@ export function FrameReview() {
     try {
       const result = await api<{ review: Review }>({ action: "save", page, source_annotations_sha256: detail.source_annotations_sha256,
         image_sha256: detail.row.image_sha256, base_revision: detail.review?.revision ?? 0, body_quad: edit.quad,
-        corner_confirmed: edit.checked, spine_side: edit.side, reviewer, note: edit.note, status });
+        corner_confirmed: edit.checked, spine_side: edit.side, reviewer: "", note: "", status });
       setDetail({ ...detail, review: result.review }); setSavedEdit(JSON.stringify(edit));
       setPages(old => old.map(p => p.page === page ? { ...p, status, revision: result.review.revision } : p));
       setMessage(`${statusNames[status]}已保存 · 修订 ${result.review.revision}`);
@@ -243,7 +242,7 @@ export function FrameReview() {
     if (!edit || !detail) return;
     const payload = { schema: "guji-frame-human-review-draft/1", page, source_annotations_sha256: detail.source_annotations_sha256,
       image_sha256: detail.row.image_sha256, base_revision: detail.review?.revision ?? 0,
-      body_quad: edit.quad, corner_confirmed: edit.checked, spine_side: edit.side, reviewer, note: edit.note, status: "draft" };
+      body_quad: edit.quad, corner_confirmed: edit.checked, spine_side: edit.side, reviewer: "", note: "", status: "draft" };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" }));
     const a = document.createElement("a"); a.href = url; a.download = `frame-review-${page}-draft.json`; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -295,14 +294,14 @@ export function FrameReview() {
         <div className="fr-legend"><span className="fr-legend-current">＋ 当前角点</span><span className="fr-legend-candidate">○ 候选点</span><span className="fr-legend-pixel">— 原图线段</span><span className="fr-legend-fit">┄ 拟合／延长线</span></div>
       </aside>
       <div className="fr-work"><div className="fr-corners">{[0, 1, 3, 2].map(i => <Corner key={`${page}-${i}`} index={i} detail={detail} point={edit.quad[i]} checked={edit.checked[i]} aids={detail.aids[i]} options={options} zoom={zoom} guides={guides} active={active === i}
-        onActive={() => setActive(i)} onStart={checkpoint} onMove={p => update(i, p)} onConfirm={value => { checkpoint(); setEdit(old => old ? { ...old, checked: old.checked.map((v, j) => j === i ? value : v) } : old); }} onSearch={center => search(i, center)} />)}</div>
-        <div className="fr-save-panel"><div className="fr-save-fields"><label>复核人<input value={reviewer} placeholder="姓名或代号" maxLength={80} onChange={e => { setReviewer(e.target.value); localStorage.setItem("frame-reviewer", e.target.value); }} /></label>
-          <label className="fr-note">备注<textarea value={edit.note} placeholder="记录断线、裁边、外推依据或暂缓原因" maxLength={3000} onChange={e => setEdit({ ...edit, note: e.target.value })} /></label></div>
+        onActive={() => setActive(i)} onStart={checkpoint} onMove={p => update(i, p)} onSearch={center => search(i, center)} />)}</div>
+        <div className="fr-save-panel">
           <div className="fr-save-actions"><span>{invalid || `${edit.checked.filter(Boolean).length}/4 角已确认 · ${dirty ? "有未保存修订" : detail.review ? statusNames[detail.review.status] : "尚未保存"}`}</span>
+            <button disabled={busy || !!invalid || edit.checked.every(Boolean)} onClick={() => { checkpoint(); setEdit({ ...edit, checked: [true, true, true, true] }); }}>一键确认四角</button>
             <button disabled={busy || !!invalid} onClick={() => void save("draft")}>保存草稿</button>
-            <button disabled={busy || !!invalid || !edit.note.trim()} onClick={() => void save("deferred")}>暂缓复核</button>
-            <button className="fr-primary" disabled={busy || !!invalid || !edit.checked.every(Boolean) || !reviewer.trim() || !edit.side} onClick={() => void save("confirmed")}>{busy ? "保存中…" : "完成本页复核"}</button>
-          </div><p className="fr-save-help">移动角点会取消该角确认。候选点与拟合线用于辅助观察；确认后才记为人工复核，修订保存到独立人工记录。</p>
+            <button disabled={busy || !!invalid} onClick={() => void save("deferred")}>暂缓复核</button>
+            <button className="fr-primary" disabled={busy || !!invalid || !edit.checked.every(Boolean) || !edit.side} onClick={() => void save("confirmed")}>{busy ? "保存中…" : "完成本页复核"}</button>
+          </div><p className="fr-save-help">逐角核查后一键确认；移动角点会取消该角确认，需重新一键确认。候选点与拟合线用于辅助观察；确认后才记为人工复核，修订保存到独立人工记录。</p>
         </div>
       </div>
     </main>}

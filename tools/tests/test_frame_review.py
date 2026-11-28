@@ -44,7 +44,7 @@ class FrameReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '逐角确认'):
             self.service.save({**self.request, 'base_revision': 1, 'status': 'confirmed'})
         confirmed = self.service.save({**self.request, 'base_revision': 1, 'status': 'confirmed',
-                                       'corner_confirmed': [True]*4, 'reviewer': 'Reviewer'})['review']
+                                       'corner_confirmed': [True]*4})['review']
         self.assertEqual([r['status'] for r in confirmed['history']], ['draft', 'confirmed'])
         self.assertFalse(confirmed['training_allowed'])
         self.assertEqual((self.data/'annotations.json').read_text(), self.source)
@@ -66,8 +66,8 @@ class FrameReviewTests(unittest.TestCase):
                 valid_quad(q, 100, 160)
         with self.assertRaises(ValueError):
             self.service.save({**self.request, 'page': 999})
-        with self.assertRaisesRegex(ValueError, '暂缓原因'):
-            self.service.save({**self.request, 'status': 'deferred'})
+        deferred = self.service.save({**self.request, 'status': 'deferred'})['review']
+        self.assertEqual(deferred['status'], 'deferred')
 
     def test_pixel_aids_keep_observed_segment_extents_and_parallel_edges(self):
         image = np.full((300,300), 230, np.uint8)
