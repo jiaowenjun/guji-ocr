@@ -439,9 +439,53 @@
       "python_unit": "tools.tests.test_font_sweep 5 项通过；verify_u21d4f.py／kangxi_font_patch.py 语法解析通过",
       "known_failure": "comment-out「1111.gj 第 20 行第 1 字处」是 @1111 上的既有语料类失败（登记簿 #40 起在册），单独重跑与放宽上限后同样失败",
       "note": "首次写入（SHA 6ece6e81…，字形与字节量相同、仅 head 时间戳不同）的快照回归结果相同，被本次取代"
+    },
+    "candidate_tree": {
+      "tree": "7c93b3733aebebe83b244cf8910eb6f3f333141e",
+      "parent": "9524088887789e70c8fc45310e409e57c78ce8d7",
+      "how": "git archive 导出候选树的 guji-preview-grid、kangxi-gold、tools、docs，整份克隆 node_modules，直接用 node 跑；语料为 HEAD 的",
+      "tsc": "通过（0 行日志）",
+      "oxlint": "Found 6 warnings and 0 errors.",
+      "vitest": {
+        "test_files": "1 failed | 48 passed (49)",
+        "tests": "1 failed | 5155 passed (5156)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处"
+        ]
+      },
+      "failing_files_alone": {
+        "test_files": "1 failed (1)",
+        "tests": "1 failed | 199 passed (200)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处"
+        ]
+      },
+      "failing_files_relaxed_limit": {
+        "test_files": "1 failed (1)",
+        "tests": "1 failed | 199 passed (200)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处"
+        ]
+      },
+      "base_control": {
+        "test_files": "1 failed (1)",
+        "tests": "1 failed | 199 passed (200)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处"
+        ],
+        "how": "把本次改动的两个应用文件（guji-large.ttf、index.css）换回基点版本后单跑 comment-out.spec.ts——同样失败，既有"
+      },
+      "build": "通过；dist 字体哈希与生产一致（fd0c14aa…），dist 缓存戳为新戳",
+      "known_failure": "comment-out「1111.gj 第 20 行第 1 字处」是 @1111 上的既有语料类失败（登记簿 #40 起在册），与本次无关"
     }
   },
   "write_history": {
     "note": "font-patches.jsonl 有两条 U+21D4F 记录：首次写入 2026-11-28T15:50:25（SHA 6ece6e81…）；采集脚本家族元组漏了竞争码位 U+21D01（audit 的 IDS_boundary 打成 None），从哈希备份还原字体、修 verify_u21d4f.py 的 family 后重新采集，再以同一命令重写（SHA fd0c14aa…，字形与字节量相同、仅 head 时间戳不同）。两条都是真实操作；最终状态以第二条为准。"
+  },
+  "git_commits": {
+    "font_change": "e5476d7a3206dd2abc70bbddf4250e5a271674ff",
+    "docs_followup": "本回填提交自身（按惯例不自引）",
+    "landed_tree": "7c93b3733aebebe83b244cf8910eb6f3f333141e",
+    "method": "临时索引拼树→导出隔离验证→commit-tree＋带旧值 update-ref→对本批路径 reset；本批 61 个路径全部单写者、无专用 blob"
   }
 }
