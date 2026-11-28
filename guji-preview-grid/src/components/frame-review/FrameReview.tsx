@@ -122,11 +122,11 @@ function Corner({ index, detail, point, quad, checked, aids, zoom, active, onAct
         <path d={`M${point[0] - 14 / zoom},${point[1]}h${28 / zoom} M${point[0]},${point[1] - 14 / zoom}v${28 / zoom}`} />
       </g>}
       {!hidden && ([["←", "left", -1, 0], ["↑", "up", 0, -1], ["↓", "down", 0, 1], ["→", "right", 1, 0]] as const).map(([label, dir, dx, dy]) => {
-        const s = 18 / zoom, off = 26 / zoom, bx = point[0] + dx * off, by = point[1] + dy * off;
+        const s = 28 / zoom, off = 34 / zoom, bx = point[0] + dx * off, by = point[1] + dy * off;
         return <g key={dir} className="fr-float-btn" data-nudge={dir} role="button" aria-label={`${names[index]}角向${label}微调 1 px`}
           onPointerDown={event => { if (event.button !== 0 || event.shiftKey || event.altKey) return; event.stopPropagation(); event.preventDefault(); choose([point[0] + dx, point[1] + dy]); }}>
-          <rect x={bx - s / 2} y={by - s / 2} width={s} height={s} rx={4 / zoom} />
-          <text x={bx} y={by} fontSize={11 / zoom}>{label}</text>
+          <rect x={bx - s / 2} y={by - s / 2} width={s} height={s} rx={5 / zoom} />
+          <text x={bx} y={by} fontSize={14 / zoom}>{label}</text>
         </g>;
       })}
     </svg>
