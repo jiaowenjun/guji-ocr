@@ -70,6 +70,21 @@ it("completion confirms all corners, saves, and advances to the next page", asyn
   expect(pageLoads[1].page).toBe(484);
 });
 
+it("completion without a spine side stays on the page and asks for it instead of being disabled", async () => {
+  // simulate a page whose row has no spine side and no saved review (e.g. @857)
+  const select = container.querySelector<HTMLSelectElement>(".fr-overview select")!;
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!.call(select, "");
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  expect(button("完成并下一页").disabled).toBe(false);
+  expect(container.querySelector(".fr-status")!.textContent).toContain("待选择鱼尾栏侧");
+  await act(async () => button("完成并下一页").click());
+  await act(async () => {});
+  expect(requests.some(r => r.action === "save")).toBe(false);
+  expect(container.querySelector(".fr-overview select")).toBe(document.activeElement as HTMLSelectElement);
+});
+
 it("arrow keys nudge the active corner and revoke only its confirmation; undo restores", async () => {
   await act(async () => button("完成并下一页").click());
   await act(async () => {});
@@ -82,6 +97,14 @@ it("arrow keys nudge the active corner and revoke only its confirmation; undo re
   await act(async () => button("撤销").click());
   expect(cornerX()).toBe("10");
   expect(confirmedCount()).toBe(4);
+  // the floating nudge buttons around the crosshair move by 1 px in the labelled direction
+  const nudge = (dir: string) => container.querySelector(`[data-corner="0"] [data-nudge="${dir}"]`)!;
+  const tap = (el: Element) => el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, button: 0 }));
+  await act(async () => { tap(nudge("left")); });
+  expect(cornerX()).toBe("9");
+  expect(confirmedCount()).toBe(3);
+  await act(async () => { tap(nudge("right")); });
+  expect(cornerX()).toBe("10");
 });
 
 it("unsaved browser drafts retain the source revision and update no server labels", async () => {

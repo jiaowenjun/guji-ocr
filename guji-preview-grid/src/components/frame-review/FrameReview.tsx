@@ -121,6 +121,14 @@ function Corner({ index, detail, point, quad, checked, aids, zoom, active, onAct
         <circle cx={point[0]} cy={point[1]} r={8 / zoom} />
         <path d={`M${point[0] - 14 / zoom},${point[1]}h${28 / zoom} M${point[0]},${point[1] - 14 / zoom}v${28 / zoom}`} />
       </g>}
+      {!hidden && ([["←", "left", -1, 0], ["↑", "up", 0, -1], ["↓", "down", 0, 1], ["→", "right", 1, 0]] as const).map(([label, dir, dx, dy]) => {
+        const s = 18 / zoom, off = 26 / zoom, bx = point[0] + dx * off, by = point[1] + dy * off;
+        return <g key={dir} className="fr-float-btn" data-nudge={dir} role="button" aria-label={`${names[index]}角向${label}微调 1 px`}
+          onPointerDown={event => { if (event.button !== 0 || event.shiftKey || event.altKey) return; event.stopPropagation(); event.preventDefault(); choose([point[0] + dx, point[1] + dy]); }}>
+          <rect x={bx - s / 2} y={by - s / 2} width={s} height={s} rx={4 / zoom} />
+          <text x={bx} y={by} fontSize={11 / zoom}>{label}</text>
+        </g>;
+      })}
     </svg>
   </section>;
 }
@@ -235,7 +243,12 @@ export function FrameReview() {
   };
   // One button: confirm every corner, save the confirmed revision, then move on.
   const finish = async () => {
-    if (!detail || !edit || busy || invalid || !edit.side) return;
+    if (!detail || !edit || busy || invalid) return;
+    if (!edit.side) {
+      toast.error("请先在左侧选择鱼尾栏所在侧，再完成本页复核");
+      document.querySelector<HTMLSelectElement>(".fr-overview select")?.focus();
+      return;
+    }
     const finalEdit: Edit = { ...edit, checked: [true, true, true, true] };
     checkpoint(); setEdit(finalEdit);
     if (await saveEdit(finalEdit, "confirmed")) {
@@ -245,7 +258,7 @@ export function FrameReview() {
   };
   const invalid = edit && detail ? quadError(edit.quad, detail.row.width, detail.row.height) : null;
   return <div className="frame-review">
-    <header className="fr-header"><div><a href="/">← 返回校对</a><h1>内容框四角复核</h1></div><span className="fr-progress">{pages.filter(p => p.status === "confirmed").length} / {pages.length} 页已复核</span>
+    <header className="fr-header"><a className="fr-back" href="/">← 返回校对</a><span className="fr-progress">{pages.filter(p => p.status === "confirmed").length} / {pages.length} 页已复核</span>
       <label>范围<select value={filter} onChange={e => setFilter(e.target.value)}><option value="all">全部 72 页</option><option value="unreviewed">尚未完成</option><option value="pending">待复核难页</option><option value="core">核心集</option><option value="challenge">挑战集</option></select></label>
       <button disabled={busy || currentIndex <= 0} onClick={() => navigate(visiblePages[currentIndex - 1].page)}>上一页</button>
       <select aria-label="复核页码" value={page ?? ""} onChange={e => navigate(Number(e.target.value))} disabled={busy}>
@@ -254,8 +267,8 @@ export function FrameReview() {
       </select><button disabled={busy || currentIndex >= visiblePages.length - 1 || !visiblePages.length} onClick={() => navigate(visiblePages[currentIndex + 1].page)}>下一页</button>
       <label>放大<select value={zoom} onChange={e => setZoom(Number(e.target.value))}>{[2, 3, 4, 6, 8].map(z => <option key={z} value={z}>{z}×</option>)}</select></label>
       <button disabled={!history.length || busy} onClick={() => { setEdit(clone(history[history.length - 1])); setHistory(h => h.slice(0, -1)); }}>撤销</button>
-      <span className={`fr-status ${invalid ? "is-invalid" : ""}`}>{!edit || !detail ? busy ? "读取中…" : "" : invalid || `${edit.checked.filter(Boolean).length}/4 角已确认 · ${dirty ? "有未保存修订" : detail.review ? statusNames[detail.review.status] : "尚未保存"}`}</span>
-      <button className="fr-primary" disabled={!edit || busy || !!invalid || !edit.side} onClick={() => void finish()}>{busy ? "保存中…" : "完成并下一页"}</button>
+      <span className={`fr-status ${invalid ? "is-invalid" : ""}`}>{!edit || !detail ? busy ? "读取中…" : "" : invalid || `${edit.checked.filter(Boolean).length}/4 角已确认 · ${!edit.side ? "待选择鱼尾栏侧" : dirty ? "有未保存修订" : detail.review ? statusNames[detail.review.status] : "尚未保存"}`}</span>
+      <button className="fr-primary" disabled={!edit || busy || !!invalid} onClick={() => void finish()}>{busy ? "保存中…" : "完成并下一页"}</button>
     </header>
     {!detail || !edit ? <div className="fr-loading">{busy ? "正在读取原图与角点候选…" : "等待复核数据"}</div> : <main className="fr-layout">
       <aside className="fr-overview"><div className="fr-section-title"><strong>@{page}</strong><span>{tierNames[detail.row.tier]} · {detail.row.split}</span></div>
