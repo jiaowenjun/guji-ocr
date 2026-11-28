@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "bounded fine-tune, new optimizer; not resume or automatic release",
+  "initial_weights_sha256": "16bb5426c88005259f3dfa37634c0509312889525fef0268a1f9d038eb5e5605",
+  "source_annotations_sha256": "9cf5e78a8f48ffc3c7df82e3433eb5c684f401841c582b862389e36297682bce",
+  "data_config_sha256": "bfda4862a71a4675481d1036ec708166a1d3d8e7704286f19ddc3b819cd46e6a",
+  "data_identity_sha256": "c402518889e1e2190e7e3a952e0cfed8babe954048a761ee1f88dba089734d6a",
+  "validation_sha256": "56c810da1887ef7b74a419655a2e624d98af2d1dd0d9bb817c729f5f8625accf",
+  "reviewed_annotations_sha256": "ab371bedcaf905d6bb39736b2ed872ed97c870a3396419bc6a39320d8503c1c7",
+  "max_epochs": 60,
+  "eval_every": 5,
+  "patience_epochs": 20,
+  "min_delta_px": 0.2,
+  "challenge_margin_px": 0.5,
+  "lr0": 0.0001,
+  "warmup_bias_lr": 0.0,
+  "imgsz": 960,
+  "batch": 24,
+  "nbs": 24,
+  "loss": "smooth_l1",
+  "seed": 20261127,
+  "selection": "minimum core-val missing-penalized mean corner error; no missing/Pass@8 regression in either tier; challenge mean <= baseline+0.5px",
+  "test_used_for_selection": false,
+  "source_files": {
+    "tools/train/finetune_frame.py": "3d34452c88db9cb09a2bbc781db276434bd6073b28c2fba9e77c60c769985b5e",
+    "tools/train/train_frame.py": "be1f76d2a079ee701e972a9ccc55a21bd6cfdf90e3aeb39d8b4eb0b991605288",
+    "tools/train/run_frame_finetune_126.sh": "d07c5059162c0ce06332ff7e63a6ca36a99e72e02b1a1938139f7335525dfd33",
+    "tools/eval/eval_frame_pilot.py": "57ccbf0b478ed82fdb94b4d5dc28c7847d1bebc71443e4e735f47fdd66d02f0d"
+  }
+}

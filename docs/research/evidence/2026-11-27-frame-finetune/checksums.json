@@ -1,0 +1,33 @@
+{
+  "files": {
+    "baseline.json": "300d853d714313a201909d4ccfe9a1e71cf36ff9350711a91bdfe918371e919b",
+    "complete.json": "bddd64041b79dd9657d325b74aa3f518c11a32f4393c626e963df2b94655026e",
+    "data-identity.json": "c402518889e1e2190e7e3a952e0cfed8babe954048a761ee1f88dba089734d6a",
+    "downstream-baseline38-summary.json": "f1328d1c60c27a5b3febabc334b38325d3d0178e5e50c2ac6249fa9826eb43f2",
+    "downstream-rejected20-val38-summary.json": "5f6dcb51178fe44a855c774fe17db8d7e88ff9b625b4764808ce4a8f923c8a77",
+    "downstream-rejected20-val38.json": "4b1bfc65a879863a9816bce4cede75a95d56a7f87a5b87daaa2753bbdfc7aaab",
+    "epochs.jsonl": "a6239ca9eb211671764b2266103c2224c29f97c9d35d8551b9b3dc3f880fb398",
+    "experiment-summary.json": "4f8a082277ad3d9168dc861745a0438fb4e8c4255760c255aa0a03f7cee8d4ca",
+    "geometry/epoch-005.json": "9ea2602b102e8d8ef1174aaebb60796663777525bc5528d37a6301b8d5701f41",
+    "geometry/epoch-010.json": "5ce5837ae3af0153e694f2631f41be0d693579e931c4821e201dd019ad75933a",
+    "geometry/epoch-015.json": "fd7f6ca7835c31da03af01da05866840b8b1368647a90f76065174c42cf06bae",
+    "geometry/epoch-020.json": "9f35889caaa5d06d5f2a0ef5b0c0dbee5249b43dfa52c45d8f1ece683c943bc1",
+    "protocol.json": "597c4112e691d77409fd017abf7e1d5e11dabd477131b38437a8c9287cda4871",
+    "rejected20-val38-mps-geometry.json": "4129d2256566bdb05205de9ba6cb2da863d3e7b502fc1dd29704972a09027ad2",
+    "runner.exitcode": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "selection.json": "501e9b32727016cffd0393e4ccbd31e8e84d1ed02a9e23e87ac9b6c20c74bc9a",
+    "started.json": "fc52d9575dfae077e1542867cb28fb90a9558be6bb6237736229b61e76c79b6f",
+    "training-args.yaml": "c018ceca7e98c0e879604487bf456fee9a08a1d24027044b791edbebd02213bb",
+    "training-results.csv": "2b7ef110aed05a500e508ef70376e2113af05cb9100bbb18b711cce49ff3f8f1",
+    "validation-curve.png": "945cbd701716ada7eb572116389f5c8280ecb0460916db4c703a40342ec93250",
+    "validation.json": "56c810da1887ef7b74a419655a2e624d98af2d1dd0d9bb817c729f5f8625accf"
+  },
+  "additional_source_files": {
+    "tools/eval/eval_frame_candidate.py": "047f48d4feebb7e1a9667070b76d6893be34a138158810083177b5d3035fd9eb",
+    "tools/eval/compare_frame_versions.py": "7694e29ac3cd590a62866e5ebf483eb7a6d2ea1aaa66a37b5f595cee6e655550",
+    "tools/tests/test_frame_finetune.py": "b61e48bc6e1df5b74518f215608ca09f07086a97e941f3fb81109e47b48bed03",
+    "tools/tests/test_frame_versions.py": "5dc8fc260412240b099730554611e73a64ac4dccda89627210ab50913166177c"
+  },
+  "pipeline_commit": "c49666f",
+  "production_weights_unchanged": true
+}

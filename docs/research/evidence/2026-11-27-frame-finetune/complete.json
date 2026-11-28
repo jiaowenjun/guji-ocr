@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "epochs_completed": 20,
+  "elapsed_s": 1492.2048466205597,
+  "selected": {
+    "epoch": 0,
+    "checkpoint": "/home/tantra/workspace/guji-frame-training/var/runs/full867-smoothl1-960-ddp-v2/weights/best.pt",
+    "sha256": "16bb5426c88005259f3dfa37634c0509312889525fef0268a1f9d038eb5e5605",
+    "core_score_px": 8.3053296408968
+  },
+  "early_stop": true,
+  "test_used_for_selection": false
+}
