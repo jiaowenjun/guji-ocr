@@ -1,0 +1,3412 @@
+{
+  "schema": "guji-image-ids-prediction-showcase/1",
+  "experiment": {
+    "name": "weak45-dualencoder-20261128-v1",
+    "selected_epoch": 20,
+    "seed": 20261128,
+    "candidate_count": 113901,
+    "image_size": 128,
+    "embedding_dim": 256,
+    "weak_label_caveat": "No crop or IDS reference was manually verified; metrics measure agreement with weak labels."
+  },
+  "metrics": {
+    "page_holdout": {
+      "samples": 1522,
+      "candidate_count": 113901,
+      "target_coverage": 1.0,
+      "top1_hit": 0.9126149802890933,
+      "top5_hit": 0.9526938239159002,
+      "macro_codepoint_top1_hit": 0.8364676780863624,
+      "mean_reciprocal_rank": 0.9318111202585379
+    },
+    "codepoint_holdout": {
+      "samples": 2429,
+      "candidate_count": 113901,
+      "target_coverage": 1.0,
+      "top1_hit": 0.0716344174557431,
+      "top5_hit": 0.13956360642239604,
+      "macro_codepoint_top1_hit": 0.09670956861232266,
+      "mean_reciprocal_rank": 0.10696270378157346
+    }
+  },
+  "sample_policy": "Random within Top-1 hit/miss strata; stratum proportions follow the full split.",
+  "samples": {
+    "page_holdout": [
+      {
+        "sample_id": "p0316-b1-l0-run-0-g13",
+        "codepoint": "U+967D",
+        "character": "陽",
+        "page": 316,
+        "target_ids": [
+          "⿰⻖昜",
+          "⿰阝昜"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰⻖昜",
+            "cosine_similarity": 0.8318431973457336
+          },
+          {
+            "ids": "⿰阝昜",
+            "cosine_similarity": 0.8145540952682495
+          },
+          {
+            "ids": "⿰昜阝",
+            "cosine_similarity": 0.7775906324386597
+          },
+          {
+            "ids": "⿰虫昜",
+            "cosine_similarity": 0.7096342444419861
+          },
+          {
+            "ids": "⿰臼昜",
+            "cosine_similarity": 0.698485255241394
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0316-b1-l0-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0316-b2-l0-run-0-g11",
+        "codepoint": "U+547D",
+        "character": "命",
+        "page": 316,
+        "target_ids": [
+          "⿱亼叩",
+          "⿹令口"
+        ],
+        "predictions": [
+          {
+            "ids": "⿹令口",
+            "cosine_similarity": 0.7464364171028137
+          },
+          {
+            "ids": "⿱亼叩",
+            "cosine_similarity": 0.6497319936752319
+          },
+          {
+            "ids": "⿱令口",
+            "cosine_similarity": 0.6114585399627686
+          },
+          {
+            "ids": "⿰彳⿹戈⿱口山",
+            "cosine_similarity": 0.6031564474105835
+          },
+          {
+            "ids": "⿰骨⿱竹𭾬",
+            "cosine_similarity": 0.596077561378479
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0316-b2-l0-run-0-g11.png"
+      },
+      {
+        "sample_id": "p0316-b3-l0-run-0-g19",
+        "codepoint": "U+9918",
+        "character": "餘",
+        "page": 316,
+        "target_ids": [
+          "⿰飠余"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰飠余",
+            "cosine_similarity": 0.6975692510604858
+          },
+          {
+            "ids": "⿰飠⿱余思",
+            "cosine_similarity": 0.6360361576080322
+          },
+          {
+            "ids": "⿰飠宣",
+            "cosine_similarity": 0.5859337449073792
+          },
+          {
+            "ids": "⿰飠替",
+            "cosine_similarity": 0.5767552256584167
+          },
+          {
+            "ids": "⿰飠玉",
+            "cosine_similarity": 0.5726277232170105
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0316-b3-l0-run-0-g19.png"
+      },
+      {
+        "sample_id": "p0316-b4-l0-run-0-g14",
+        "codepoint": "U+540D",
+        "character": "名",
+        "page": 316,
+        "target_ids": [
+          "⿱夕口"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱夕口",
+            "cosine_similarity": 0.8696599006652832
+          },
+          {
+            "ids": "⿰口⿱⑧夕",
+            "cosine_similarity": 0.6862524747848511
+          },
+          {
+            "ids": "⿰示⿱口夕",
+            "cosine_similarity": 0.6426152586936951
+          },
+          {
+            "ids": "⿰口⿱夕交",
+            "cosine_similarity": 0.6390500068664551
+          },
+          {
+            "ids": "⿰禾⿱口夕",
+            "cosine_similarity": 0.638267993927002
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0316-b4-l0-run-0-g14.png"
+      },
+      {
+        "sample_id": "p0316-b7-l1-run-0-g2",
+        "codepoint": "U+6F22",
+        "character": "漢",
+        "page": 316,
+        "target_ids": [
+          "⿰氵⿱廿⿻口夫",
+          "⿰氵𦰩"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰氵𦰩",
+            "cosine_similarity": 0.8464306592941284
+          },
+          {
+            "ids": "⿰氵⿱廿⿻口夫",
+            "cosine_similarity": 0.8199743032455444
+          },
+          {
+            "ids": "⿰氵峻",
+            "cosine_similarity": 0.6870508193969727
+          },
+          {
+            "ids": "⿰草⿱廿⿻口夫",
+            "cosine_similarity": 0.6839096546173096
+          },
+          {
+            "ids": "⿰扌⿱廿⿻口夫",
+            "cosine_similarity": 0.6614211797714233
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0316-b7-l1-run-0-g2.png"
+      },
+      {
+        "sample_id": "p0321-b0-l0-run-0-g21",
+        "codepoint": "U+6CE8",
+        "character": "注",
+        "page": 321,
+        "target_ids": [
+          "⿰氵主"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰氵主",
+            "cosine_similarity": 0.7407084703445435
+          },
+          {
+            "ids": "⿰言主",
+            "cosine_similarity": 0.7118887901306152
+          },
+          {
+            "ids": "⿰魚主",
+            "cosine_similarity": 0.6256896257400513
+          },
+          {
+            "ids": "⿰虫主",
+            "cosine_similarity": 0.6081914901733398
+          },
+          {
+            "ids": "⿰忄主",
+            "cosine_similarity": 0.6047819256782532
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0321-b0-l0-run-0-g21.png"
+      },
+      {
+        "sample_id": "p0321-b0-l1-run-0-g0",
+        "codepoint": "U+9F4A",
+        "character": "齊",
+        "page": 321,
+        "target_ids": [
+          "⿱⿱亠⿲刀丫③⿲丿二丨"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱⿱亠⿲刀丫③⿲丿二丨",
+            "cosine_similarity": 0.825421929359436
+          },
+          {
+            "ids": "⿱⿱亠⿲刀丫③⿲丿魚丨",
+            "cosine_similarity": 0.7840250730514526
+          },
+          {
+            "ids": "⿱⿱亠⿲刀丫③二",
+            "cosine_similarity": 0.7693823575973511
+          },
+          {
+            "ids": "⿱⿱亠⿲刀丫③⿲丿月丨",
+            "cosine_similarity": 0.7584298253059387
+          },
+          {
+            "ids": "⿱⿱亠⿲刀丫③韭",
+            "cosine_similarity": 0.7462520003318787
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0321-b0-l1-run-0-g0.png"
+      },
+      {
+        "sample_id": "p0321-b1-l1-run-0-g15",
+        "codepoint": "U+7F85",
+        "character": "羅",
+        "page": 321,
+        "target_ids": [
+          "⿱罒維"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱罒維",
+            "cosine_similarity": 0.7757182717323303
+          },
+          {
+            "ids": "⿱罒難",
+            "cosine_similarity": 0.6920901536941528
+          },
+          {
+            "ids": "⿱罒絹",
+            "cosine_similarity": 0.6903512477874756
+          },
+          {
+            "ids": "⿱罒隹",
+            "cosine_similarity": 0.6857154369354248
+          },
+          {
+            "ids": "⿱罒𣅀",
+            "cosine_similarity": 0.6836111545562744
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0321-b1-l1-run-0-g15.png"
+      },
+      {
+        "sample_id": "p0321-b2-l0-run-0-g16",
+        "codepoint": "U+82E5",
+        "character": "若",
+        "page": 321,
+        "target_ids": [
+          "⿱艹右"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱艹右",
+            "cosine_similarity": 0.7781205773353577
+          },
+          {
+            "ids": "⿱竹右",
+            "cosine_similarity": 0.602837860584259
+          },
+          {
+            "ids": "⿰木右",
+            "cosine_similarity": 0.5821900367736816
+          },
+          {
+            "ids": "⿺辶右",
+            "cosine_similarity": 0.574347972869873
+          },
+          {
+            "ids": "⿱竹⿱一右",
+            "cosine_similarity": 0.5535847544670105
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0321-b2-l0-run-0-g16.png"
+      },
+      {
+        "sample_id": "p0321-b3-l1-run-0-g13",
+        "codepoint": "U+4E0D",
+        "character": "不",
+        "page": 321,
+        "target_ids": [
+          "⿱一③"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱一③",
+            "cosine_similarity": 0.8601070642471313
+          },
+          {
+            "ids": "⿹③一",
+            "cosine_similarity": 0.6560165882110596
+          },
+          {
+            "ids": "⿱③③",
+            "cosine_similarity": 0.6105542778968811
+          },
+          {
+            "ids": "⿱𠂉⿻一③",
+            "cosine_similarity": 0.5993640422821045
+          },
+          {
+            "ids": "⿱幺③",
+            "cosine_similarity": 0.5890485048294067
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0321-b3-l1-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0321-b5-l1-run-0-g12",
+        "codepoint": "U+4ECA",
+        "character": "今",
+        "page": 321,
+        "target_ids": [
+          "⿱亼㇇",
+          "⿱亽㇇"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱亼㇇",
+            "cosine_similarity": 0.8077923655509949
+          },
+          {
+            "ids": "⿱亽㇇",
+            "cosine_similarity": 0.8005761504173279
+          },
+          {
+            "ids": "⿱丶㇇",
+            "cosine_similarity": 0.6213871240615845
+          },
+          {
+            "ids": "⿱㇇小",
+            "cosine_similarity": 0.5130059123039246
+          },
+          {
+            "ids": "⿱木冰",
+            "cosine_similarity": 0.507489800453186
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0321-b5-l1-run-0-g12.png"
+      },
+      {
+        "sample_id": "p0321-b7-l1-run-0-g13",
+        "codepoint": "U+853D",
+        "character": "蔽",
+        "page": 321,
+        "target_ids": [
+          "⿱艹敝"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱艹敝",
+            "cosine_similarity": 0.6516880989074707
+          },
+          {
+            "ids": "⿰古攵",
+            "cosine_similarity": 0.609793484210968
+          },
+          {
+            "ids": "⿱艹櫐",
+            "cosine_similarity": 0.5627645254135132
+          },
+          {
+            "ids": "⿱艹𦀓",
+            "cosine_similarity": 0.556065559387207
+          },
+          {
+            "ids": "⿱艹卿",
+            "cosine_similarity": 0.5483167171478271
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0321-b7-l1-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0331-b0-l1-run-0-g0",
+        "codepoint": "U+4F5C",
+        "character": "作",
+        "page": 331,
+        "target_ids": [
+          "⿰亻乍"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰亻乍",
+            "cosine_similarity": 0.8617798089981079
+          },
+          {
+            "ids": "⿸疒乍",
+            "cosine_similarity": 0.7874662280082703
+          },
+          {
+            "ids": "⿰飠乍",
+            "cosine_similarity": 0.7608151435852051
+          },
+          {
+            "ids": "⿰木乍",
+            "cosine_similarity": 0.7497040033340454
+          },
+          {
+            "ids": "⿰麥乍",
+            "cosine_similarity": 0.7489039301872253
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0331-b0-l1-run-0-g0.png"
+      },
+      {
+        "sample_id": "p0331-b0-l1-run-0-g18",
+        "codepoint": "U+4E8C",
+        "character": "二",
+        "page": 331,
+        "target_ids": [
+          "⿱一一"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱一一",
+            "cosine_similarity": 0.7597154378890991
+          },
+          {
+            "ids": "⿰氵一",
+            "cosine_similarity": 0.5920091271400452
+          },
+          {
+            "ids": "⿰一田",
+            "cosine_similarity": 0.5374330282211304
+          },
+          {
+            "ids": "⿰木一",
+            "cosine_similarity": 0.5080037117004395
+          },
+          {
+            "ids": "⿰彳⿱平一",
+            "cosine_similarity": 0.5070556402206421
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0331-b0-l1-run-0-g18.png"
+      },
+      {
+        "sample_id": "p0331-b3-l0-run-0-g19",
+        "codepoint": "U+7FA9",
+        "character": "義",
+        "page": 331,
+        "target_ids": [
+          "⿱𦍌我"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱𦍌我",
+            "cosine_similarity": 0.8725608587265015
+          },
+          {
+            "ids": "⿱𦍌④",
+            "cosine_similarity": 0.7083277106285095
+          },
+          {
+            "ids": "⿱𦍌灬",
+            "cosine_similarity": 0.6991903781890869
+          },
+          {
+            "ids": "⿱𦍌次",
+            "cosine_similarity": 0.6533235311508179
+          },
+          {
+            "ids": "⿱𦍌𣱵",
+            "cosine_similarity": 0.6408395171165466
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0331-b3-l0-run-0-g19.png"
+      },
+      {
+        "sample_id": "p0331-b3-l1-run-0-g9",
+        "codepoint": "U+4E2A",
+        "character": "个",
+        "page": 331,
+        "target_ids": [
+          "⿱人丨",
+          "⿱𠆢丨"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱人丨",
+            "cosine_similarity": 0.8088009357452393
+          },
+          {
+            "ids": "⿱𠆢丨",
+            "cosine_similarity": 0.7962262034416199
+          },
+          {
+            "ids": "⿱夭丨",
+            "cosine_similarity": 0.7256349325180054
+          },
+          {
+            "ids": "⿱幺丨",
+            "cosine_similarity": 0.6749898791313171
+          },
+          {
+            "ids": "⿱白丨",
+            "cosine_similarity": 0.6623978614807129
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0331-b3-l1-run-0-g9.png"
+      },
+      {
+        "sample_id": "p0331-b4-l0-run-0-g2",
+        "codepoint": "U+4E2A",
+        "character": "个",
+        "page": 331,
+        "target_ids": [
+          "⿱人丨",
+          "⿱𠆢丨"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱𠆢丨",
+            "cosine_similarity": 0.7883332967758179
+          },
+          {
+            "ids": "⿱人丨",
+            "cosine_similarity": 0.7601597905158997
+          },
+          {
+            "ids": "⿱夭丨",
+            "cosine_similarity": 0.7028072476387024
+          },
+          {
+            "ids": "⿱幺丨",
+            "cosine_similarity": 0.665729284286499
+          },
+          {
+            "ids": "⿱白丨",
+            "cosine_similarity": 0.6578781008720398
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0331-b4-l0-run-0-g2.png"
+      },
+      {
+        "sample_id": "p0331-b6-l4-run-0-g7",
+        "codepoint": "U+5927",
+        "character": "大",
+        "page": 331,
+        "target_ids": [
+          "⿻一人"
+        ],
+        "predictions": [
+          {
+            "ids": "⿻一人",
+            "cosine_similarity": 0.8327667713165283
+          },
+          {
+            "ids": "⿱一人",
+            "cosine_similarity": 0.551756739616394
+          },
+          {
+            "ids": "⿻臼人",
+            "cosine_similarity": 0.5435584783554077
+          },
+          {
+            "ids": "⿻人為",
+            "cosine_similarity": 0.5420178771018982
+          },
+          {
+            "ids": "⿻日人",
+            "cosine_similarity": 0.5342462062835693
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0331-b6-l4-run-0-g7.png"
+      },
+      {
+        "sample_id": "p0331-b7-l1-run-0-g15",
+        "codepoint": "U+5DE6",
+        "character": "左",
+        "page": 331,
+        "target_ids": [
+          "⿸𠂇工"
+        ],
+        "predictions": [
+          {
+            "ids": "⿸𠂇工",
+            "cosine_similarity": 0.8172656893730164
+          },
+          {
+            "ids": "⿸𠂇土",
+            "cosine_similarity": 0.613074004650116
+          },
+          {
+            "ids": "⿸𠂇厶",
+            "cosine_similarity": 0.5824843049049377
+          },
+          {
+            "ids": "⿸𠂇子",
+            "cosine_similarity": 0.5769731402397156
+          },
+          {
+            "ids": "⿸羊工",
+            "cosine_similarity": 0.5449754595756531
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0331-b7-l1-run-0-g15.png"
+      },
+      {
+        "sample_id": "p0332-b2-l1-run-0-g18",
+        "codepoint": "U+7F6A",
+        "character": "罪",
+        "page": 332,
+        "target_ids": [
+          "⿱罒非"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱覀辰",
+            "cosine_similarity": 0.7173916101455688
+          },
+          {
+            "ids": "⿱覀非",
+            "cosine_similarity": 0.6982876062393188
+          },
+          {
+            "ids": "⿱罒非",
+            "cosine_similarity": 0.6930152177810669
+          },
+          {
+            "ids": "⿱罒某",
+            "cosine_similarity": 0.6891754865646362
+          },
+          {
+            "ids": "⿱罒難",
+            "cosine_similarity": 0.6866547465324402
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": true,
+        "target_rank": 3,
+        "image": "/model-preview/crops/p0332-b2-l1-run-0-g18.png"
+      },
+      {
+        "sample_id": "p0332-b2-l1-run-0-g22",
+        "codepoint": "U+5F97",
+        "character": "得",
+        "page": 332,
+        "target_ids": [
+          "⿰彳㝵"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰彳㝵",
+            "cosine_similarity": 0.789496898651123
+          },
+          {
+            "ids": "⿰钅㝵",
+            "cosine_similarity": 0.6273125410079956
+          },
+          {
+            "ids": "⿰冫㝵",
+            "cosine_similarity": 0.5798766016960144
+          },
+          {
+            "ids": "⿰石㝵",
+            "cosine_similarity": 0.5797005891799927
+          },
+          {
+            "ids": "⿰鼻㝵",
+            "cosine_similarity": 0.5747241377830505
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0332-b2-l1-run-0-g22.png"
+      },
+      {
+        "sample_id": "p0332-b4-l0-run-0-g8",
+        "codepoint": "U+4EA1",
+        "character": "亡",
+        "page": 332,
+        "target_ids": [
+          "⿱亠𠃊"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱一土",
+            "cosine_similarity": 0.5136772394180298
+          },
+          {
+            "ids": "⿰𤣩斥",
+            "cosine_similarity": 0.4910135269165039
+          },
+          {
+            "ids": "⿱⿱一巛土",
+            "cosine_similarity": 0.48411470651626587
+          },
+          {
+            "ids": "⿰土齧",
+            "cosine_similarity": 0.47033995389938354
+          },
+          {
+            "ids": "⿰王斥",
+            "cosine_similarity": 0.4640997052192688
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 4356,
+        "image": "/model-preview/crops/p0332-b4-l0-run-0-g8.png"
+      },
+      {
+        "sample_id": "p0332-b4-l1-run-0-g19",
+        "codepoint": "U+6210",
+        "character": "成",
+        "page": 332,
+        "target_ids": [
+          "⿵戊𠃌"
+        ],
+        "predictions": [
+          {
+            "ids": "⿵戊𠃌",
+            "cosine_similarity": 0.8063478469848633
+          },
+          {
+            "ids": "⿵戊要",
+            "cosine_similarity": 0.6507037878036499
+          },
+          {
+            "ids": "⿵戊瓦",
+            "cosine_similarity": 0.6461613178253174
+          },
+          {
+            "ids": "⿵戊刀",
+            "cosine_similarity": 0.6414710283279419
+          },
+          {
+            "ids": "⿵戊心",
+            "cosine_similarity": 0.6228890419006348
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0332-b4-l1-run-0-g19.png"
+      },
+      {
+        "sample_id": "p0332-b5-l0-run-0-g23",
+        "codepoint": "U+8A3B",
+        "character": "註",
+        "page": 332,
+        "target_ids": [
+          "⿰言主"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰言主",
+            "cosine_similarity": 0.8451756238937378
+          },
+          {
+            "ids": "⿰言立",
+            "cosine_similarity": 0.5447834730148315
+          },
+          {
+            "ids": "⿰手主",
+            "cosine_similarity": 0.530346691608429
+          },
+          {
+            "ids": "⿰言感",
+            "cosine_similarity": 0.5227977633476257
+          },
+          {
+            "ids": "⿰言皋",
+            "cosine_similarity": 0.5139997005462646
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0332-b5-l0-run-0-g23.png"
+      },
+      {
+        "sample_id": "p0332-b7-l0-run-0-g15",
+        "codepoint": "U+6709",
+        "character": "有",
+        "page": 332,
+        "target_ids": [
+          "⿸𠂇月"
+        ],
+        "predictions": [
+          {
+            "ids": "⿸𠂇月",
+            "cosine_similarity": 0.8420493006706238
+          },
+          {
+            "ids": "⿰月⿱⿸𠂇二月",
+            "cosine_similarity": 0.6582871675491333
+          },
+          {
+            "ids": "⿸庚月",
+            "cosine_similarity": 0.6319795846939087
+          },
+          {
+            "ids": "⿸𠩵月",
+            "cosine_similarity": 0.6258882284164429
+          },
+          {
+            "ids": "⿰⺼⿱⿸𠂇二月",
+            "cosine_similarity": 0.6135714054107666
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0332-b7-l0-run-0-g15.png"
+      },
+      {
+        "sample_id": "p0332-b7-l0-run-0-g5",
+        "codepoint": "U+76DB",
+        "character": "盛",
+        "page": 332,
+        "target_ids": [
+          "⿱成皿"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱成皿",
+            "cosine_similarity": 0.7944735288619995
+          },
+          {
+            "ids": "⿱𡗜皿",
+            "cosine_similarity": 0.6902889609336853
+          },
+          {
+            "ids": "⿱安皿",
+            "cosine_similarity": 0.6817670464515686
+          },
+          {
+            "ids": "⿱社皿",
+            "cosine_similarity": 0.6715041399002075
+          },
+          {
+            "ids": "⿱它皿",
+            "cosine_similarity": 0.6700558662414551
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0332-b7-l0-run-0-g5.png"
+      },
+      {
+        "sample_id": "p0336-b0-l2-run-0-g4",
+        "codepoint": "U+4ECE",
+        "character": "从",
+        "page": 336,
+        "target_ids": [
+          "⿰人人"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰门人",
+            "cosine_similarity": 0.6939035654067993
+          },
+          {
+            "ids": "⿰人人",
+            "cosine_similarity": 0.6824778318405151
+          },
+          {
+            "ids": "⿰人车",
+            "cosine_similarity": 0.6376280188560486
+          },
+          {
+            "ids": "⿰方人",
+            "cosine_similarity": 0.6336994171142578
+          },
+          {
+            "ids": "⿰饣人",
+            "cosine_similarity": 0.6054994463920593
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": true,
+        "target_rank": 2,
+        "image": "/model-preview/crops/p0336-b0-l2-run-0-g4.png"
+      },
+      {
+        "sample_id": "p0336-b1-l0-run-0-g13",
+        "codepoint": "U+65B9",
+        "character": "方",
+        "page": 336,
+        "target_ids": [
+          "⿱亠⿰丿𠃌"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱亠⿰丿𠃌",
+            "cosine_similarity": 0.855728268623352
+          },
+          {
+            "ids": "⿱一⿰丿𠃌",
+            "cosine_similarity": 0.7028492093086243
+          },
+          {
+            "ids": "⿱龶⿰丿𠃌",
+            "cosine_similarity": 0.6642961502075195
+          },
+          {
+            "ids": "⿰⿹𠃌⿱丿丿⿹𠃌⿱丿丿",
+            "cosine_similarity": 0.6307539343833923
+          },
+          {
+            "ids": "⿳亠⿹⿱𠃌丨丿大",
+            "cosine_similarity": 0.6219825148582458
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0336-b1-l0-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0336-b1-l1-run-0-g2",
+        "codepoint": "U+7FA9",
+        "character": "義",
+        "page": 336,
+        "target_ids": [
+          "⿱𦍌我"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱𦍌我",
+            "cosine_similarity": 0.851577877998352
+          },
+          {
+            "ids": "⿱𦍌灬",
+            "cosine_similarity": 0.7332388162612915
+          },
+          {
+            "ids": "⿱𦍌④",
+            "cosine_similarity": 0.6820633411407471
+          },
+          {
+            "ids": "⿳𦍌八虫",
+            "cosine_similarity": 0.6614644527435303
+          },
+          {
+            "ids": "⿰言⿱𦍌又",
+            "cosine_similarity": 0.6262912750244141
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0336-b1-l1-run-0-g2.png"
+      },
+      {
+        "sample_id": "p0336-b3-l0-run-0-g3",
+        "codepoint": "U+7BC7",
+        "character": "篇",
+        "page": 336,
+        "target_ids": [
+          "⿱竹扁"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱竹扁",
+            "cosine_similarity": 0.852170467376709
+          },
+          {
+            "ids": "⿰鱼扁",
+            "cosine_similarity": 0.6520552635192871
+          },
+          {
+            "ids": "⿺辶扁",
+            "cosine_similarity": 0.6396809816360474
+          },
+          {
+            "ids": "⿱艹扁",
+            "cosine_similarity": 0.6165498495101929
+          },
+          {
+            "ids": "⿱竹枯",
+            "cosine_similarity": 0.5936717391014099
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0336-b3-l0-run-0-g3.png"
+      },
+      {
+        "sample_id": "p0338-b1-l1-run-0-g10",
+        "codepoint": "U+20024",
+        "character": "𠀤",
+        "page": 338,
+        "target_ids": [
+          "⿱夶一"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱夶一",
+            "cosine_similarity": 0.8205046057701111
+          },
+          {
+            "ids": "⿰⿵大一⿵大一",
+            "cosine_similarity": 0.5667588114738464
+          },
+          {
+            "ids": "⿰𡗓𡗓",
+            "cosine_similarity": 0.559654951095581
+          },
+          {
+            "ids": "⿱大夶",
+            "cosine_similarity": 0.5283098816871643
+          },
+          {
+            "ids": "⿰炙巢",
+            "cosine_similarity": 0.4963982403278351
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0338-b1-l1-run-0-g10.png"
+      },
+      {
+        "sample_id": "p0338-b3-l1-run-0-g15",
+        "codepoint": "U+540D",
+        "character": "名",
+        "page": 338,
+        "target_ids": [
+          "⿱夕口"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱夕口",
+            "cosine_similarity": 0.8434762954711914
+          },
+          {
+            "ids": "⿱刀口",
+            "cosine_similarity": 0.6234430074691772
+          },
+          {
+            "ids": "⿰示⿱口夕",
+            "cosine_similarity": 0.620153546333313
+          },
+          {
+            "ids": "⿱口刀",
+            "cosine_similarity": 0.6183207035064697
+          },
+          {
+            "ids": "⿰口⿱⑧夕",
+            "cosine_similarity": 0.6088331341743469
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0338-b3-l1-run-0-g15.png"
+      },
+      {
+        "sample_id": "p0338-b4-l1-run-0-g13",
+        "codepoint": "U+6CBB",
+        "character": "治",
+        "page": 338,
+        "target_ids": [
+          "⿰氵台"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰氵台",
+            "cosine_similarity": 0.8068599104881287
+          },
+          {
+            "ids": "⿰魚台",
+            "cosine_similarity": 0.6535747051239014
+          },
+          {
+            "ids": "⿰扌台",
+            "cosine_similarity": 0.6533738374710083
+          },
+          {
+            "ids": "⿰冫台",
+            "cosine_similarity": 0.6493594646453857
+          },
+          {
+            "ids": "⿰糹台",
+            "cosine_similarity": 0.6370377540588379
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0338-b4-l1-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0338-b4-l1-run-0-g15",
+        "codepoint": "U+8CDE",
+        "character": "賞",
+        "page": 338,
+        "target_ids": [
+          "⿱𫩠貝"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱𫩠貝",
+            "cosine_similarity": 0.7107864618301392
+          },
+          {
+            "ids": "⿱𭴘貝",
+            "cosine_similarity": 0.651658833026886
+          },
+          {
+            "ids": "⿱升貝",
+            "cosine_similarity": 0.6514289379119873
+          },
+          {
+            "ids": "⿱䇨貝",
+            "cosine_similarity": 0.6185805201530457
+          },
+          {
+            "ids": "⿱武貝",
+            "cosine_similarity": 0.6128499507904053
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0338-b4-l1-run-0-g15.png"
+      },
+      {
+        "sample_id": "p0338-b5-l1-run-0-g0",
+        "codepoint": "U+7D42",
+        "character": "終",
+        "page": 338,
+        "target_ids": [
+          "⿰糸冬",
+          "⿰糹冬"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰糹冬",
+            "cosine_similarity": 0.6926392316818237
+          },
+          {
+            "ids": "⿰糸冬",
+            "cosine_similarity": 0.6774914860725403
+          },
+          {
+            "ids": "⿰糸夅",
+            "cosine_similarity": 0.66325443983078
+          },
+          {
+            "ids": "⿰糹夅",
+            "cosine_similarity": 0.6596471071243286
+          },
+          {
+            "ids": "⿰糹𤊽",
+            "cosine_similarity": 0.6589580774307251
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0338-b5-l1-run-0-g0.png"
+      },
+      {
+        "sample_id": "p0342-b2-l0-run-0-g4",
+        "codepoint": "U+5EE3",
+        "character": "廣",
+        "page": 342,
+        "target_ids": [
+          "⿸广黃",
+          "⿸广黄"
+        ],
+        "predictions": [
+          {
+            "ids": "⿸广黄",
+            "cosine_similarity": 0.8497725129127502
+          },
+          {
+            "ids": "⿸广黃",
+            "cosine_similarity": 0.8220721483230591
+          },
+          {
+            "ids": "⿸广章",
+            "cosine_similarity": 0.671290397644043
+          },
+          {
+            "ids": "⿸广阴",
+            "cosine_similarity": 0.6687519550323486
+          },
+          {
+            "ids": "⿸广⿱𡈼回",
+            "cosine_similarity": 0.6681902408599854
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0342-b2-l0-run-0-g4.png"
+      },
+      {
+        "sample_id": "p0342-b4-l3-run-0-g8",
+        "codepoint": "U+652F",
+        "character": "支",
+        "page": 342,
+        "target_ids": [
+          "⿱十又"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱十又",
+            "cosine_similarity": 0.7259552478790283
+          },
+          {
+            "ids": "⿱⑫又",
+            "cosine_similarity": 0.639114260673523
+          },
+          {
+            "ids": "⿱又𢆯",
+            "cosine_similarity": 0.6216104030609131
+          },
+          {
+            "ids": "⿱𮥷又",
+            "cosine_similarity": 0.6058228015899658
+          },
+          {
+            "ids": "⿰言⿱又又",
+            "cosine_similarity": 0.6056787967681885
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0342-b4-l3-run-0-g8.png"
+      },
+      {
+        "sample_id": "p0342-b5-l1-run-0-g15",
+        "codepoint": "U+7D71",
+        "character": "統",
+        "page": 342,
+        "target_ids": [
+          "⿰糸充",
+          "⿰糹充"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰糸充",
+            "cosine_similarity": 0.7103931307792664
+          },
+          {
+            "ids": "⿰糹充",
+            "cosine_similarity": 0.6940064430236816
+          },
+          {
+            "ids": "⿰糸壬",
+            "cosine_similarity": 0.6543790102005005
+          },
+          {
+            "ids": "⿰糹屰",
+            "cosine_similarity": 0.6506103277206421
+          },
+          {
+            "ids": "⿰糹壬",
+            "cosine_similarity": 0.6415020823478699
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0342-b5-l1-run-0-g15.png"
+      },
+      {
+        "sample_id": "p0343-b1-l3-run-0-g8",
+        "codepoint": "U+6703",
+        "character": "會",
+        "page": 343,
+        "target_ids": [
+          "⿱亼𭥴"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱亼𭥴",
+            "cosine_similarity": 0.8739622831344604
+          },
+          {
+            "ids": "⿱亼⑥",
+            "cosine_similarity": 0.6034857034683228
+          },
+          {
+            "ids": "⿱竹⿱𡗗㔾",
+            "cosine_similarity": 0.5690598487854004
+          },
+          {
+            "ids": "⿱丷𭥴",
+            "cosine_similarity": 0.5585857629776001
+          },
+          {
+            "ids": "⿱亼皀",
+            "cosine_similarity": 0.5525733828544617
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0343-b1-l3-run-0-g8.png"
+      },
+      {
+        "sample_id": "p0343-b3-l0-run-0-g11",
+        "codepoint": "U+96E3",
+        "character": "難",
+        "page": 343,
+        "target_ids": [
+          "⿰⿱廿⿻口夫隹",
+          "⿰𦰩隹"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰𦰩隹",
+            "cosine_similarity": 0.6827493906021118
+          },
+          {
+            "ids": "⿰⿱廿⑪隹",
+            "cosine_similarity": 0.6426258683204651
+          },
+          {
+            "ids": "⿰⿱廿⿻口夫隹",
+            "cosine_similarity": 0.6269543170928955
+          },
+          {
+            "ids": "⿰癸隹",
+            "cosine_similarity": 0.610944926738739
+          },
+          {
+            "ids": "⿰其隹",
+            "cosine_similarity": 0.6082610487937927
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0343-b3-l0-run-0-g11.png"
+      },
+      {
+        "sample_id": "p0343-b7-l1-run-0-g15",
+        "codepoint": "U+5FD7",
+        "character": "志",
+        "page": 343,
+        "target_ids": [
+          "⿱士心"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱士心",
+            "cosine_similarity": 0.7338390350341797
+          },
+          {
+            "ids": "⿱𠩵心",
+            "cosine_similarity": 0.616905927658081
+          },
+          {
+            "ids": "⿱蔄心",
+            "cosine_similarity": 0.5992914438247681
+          },
+          {
+            "ids": "⿱仞心",
+            "cosine_similarity": 0.5977123379707336
+          },
+          {
+            "ids": "⿱佘心",
+            "cosine_similarity": 0.5975754857063293
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0343-b7-l1-run-0-g15.png"
+      },
+      {
+        "sample_id": "p0355-b1-l0-run-0-g5",
+        "codepoint": "U+8A9E",
+        "character": "語",
+        "page": 355,
+        "target_ids": [
+          "⿰言吾"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰言吾",
+            "cosine_similarity": 0.8577926158905029
+          },
+          {
+            "ids": "⿰讠吾",
+            "cosine_similarity": 0.6525903940200806
+          },
+          {
+            "ids": "⿰骨吾",
+            "cosine_similarity": 0.633205771446228
+          },
+          {
+            "ids": "⿱吾叱",
+            "cosine_similarity": 0.6141412854194641
+          },
+          {
+            "ids": "⿰角吾",
+            "cosine_similarity": 0.6073348522186279
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0355-b1-l0-run-0-g5.png"
+      },
+      {
+        "sample_id": "p0355-b1-l1-run-0-g11",
+        "codepoint": "U+5EE3",
+        "character": "廣",
+        "page": 355,
+        "target_ids": [
+          "⿸广黃",
+          "⿸广黄"
+        ],
+        "predictions": [
+          {
+            "ids": "⿸广黄",
+            "cosine_similarity": 0.8788602352142334
+          },
+          {
+            "ids": "⿸广黃",
+            "cosine_similarity": 0.8710147142410278
+          },
+          {
+            "ids": "⿸广来",
+            "cosine_similarity": 0.7449844479560852
+          },
+          {
+            "ids": "⿸广很",
+            "cosine_similarity": 0.7429423332214355
+          },
+          {
+            "ids": "⿸广至",
+            "cosine_similarity": 0.7337146401405334
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0355-b1-l1-run-0-g11.png"
+      },
+      {
+        "sample_id": "p0355-b3-l1-run-0-g6",
+        "codepoint": "U+8A3B",
+        "character": "註",
+        "page": 355,
+        "target_ids": [
+          "⿰言主"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰言主",
+            "cosine_similarity": 0.8350149393081665
+          },
+          {
+            "ids": "⿰手主",
+            "cosine_similarity": 0.6586277484893799
+          },
+          {
+            "ids": "⿰虫主",
+            "cosine_similarity": 0.6132586002349854
+          },
+          {
+            "ids": "⿰片主",
+            "cosine_similarity": 0.6111314296722412
+          },
+          {
+            "ids": "⿰主主",
+            "cosine_similarity": 0.6107496619224548
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0355-b3-l1-run-0-g6.png"
+      },
+      {
+        "sample_id": "p0355-b3-l4-run-0-g4",
+        "codepoint": "U+4E09",
+        "character": "三",
+        "page": 355,
+        "target_ids": [
+          "⿱一二",
+          "⿱一𠄞"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱一𠄞",
+            "cosine_similarity": 0.8087460398674011
+          },
+          {
+            "ids": "⿱一二",
+            "cosine_similarity": 0.7839723825454712
+          },
+          {
+            "ids": "⿱二二",
+            "cosine_similarity": 0.6284714341163635
+          },
+          {
+            "ids": "⿱艹二",
+            "cosine_similarity": 0.6159121990203857
+          },
+          {
+            "ids": "⿰艹二",
+            "cosine_similarity": 0.6036501526832581
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0355-b3-l4-run-0-g4.png"
+      },
+      {
+        "sample_id": "p0355-b4-l4-run-0-g6",
+        "codepoint": "U+79FB",
+        "character": "移",
+        "page": 355,
+        "target_ids": [
+          "⿰禾多"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰禾咠",
+            "cosine_similarity": 0.720547080039978
+          },
+          {
+            "ids": "⿰禾亡",
+            "cosine_similarity": 0.7170274257659912
+          },
+          {
+            "ids": "⿰禾翟",
+            "cosine_similarity": 0.71005779504776
+          },
+          {
+            "ids": "⿰禾䖝",
+            "cosine_similarity": 0.6934511661529541
+          },
+          {
+            "ids": "⿰禾禾",
+            "cosine_similarity": 0.6932312250137329
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 8,
+        "image": "/model-preview/crops/p0355-b4-l4-run-0-g6.png"
+      },
+      {
+        "sample_id": "p0355-b5-l3-run-0-g1",
+        "codepoint": "U+7BC7",
+        "character": "篇",
+        "page": 355,
+        "target_ids": [
+          "⿱竹扁"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱竹扁",
+            "cosine_similarity": 0.8668699264526367
+          },
+          {
+            "ids": "⿱艹扁",
+            "cosine_similarity": 0.6582710146903992
+          },
+          {
+            "ids": "⿺辶扁",
+            "cosine_similarity": 0.641516923904419
+          },
+          {
+            "ids": "⿸广扁",
+            "cosine_similarity": 0.60391765832901
+          },
+          {
+            "ids": "⿰氵扁",
+            "cosine_similarity": 0.6002724766731262
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0355-b5-l3-run-0-g1.png"
+      },
+      {
+        "sample_id": "p0355-b6-l1-run-0-g1",
+        "codepoint": "U+7BC7",
+        "character": "篇",
+        "page": 355,
+        "target_ids": [
+          "⿱竹扁"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱竹扁",
+            "cosine_similarity": 0.8396182060241699
+          },
+          {
+            "ids": "⿱艹扁",
+            "cosine_similarity": 0.6905200481414795
+          },
+          {
+            "ids": "⿸广扁",
+            "cosine_similarity": 0.6507704257965088
+          },
+          {
+            "ids": "⿺辶扁",
+            "cosine_similarity": 0.6277062892913818
+          },
+          {
+            "ids": "⿰鱼扁",
+            "cosine_similarity": 0.6256637573242188
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0355-b6-l1-run-0-g1.png"
+      }
+    ],
+    "codepoint_holdout": [
+      {
+        "sample_id": "p0312-b3-l0-run-1-g1",
+        "codepoint": "U+6587",
+        "character": "文",
+        "page": 312,
+        "target_ids": [
+          "⿱亠乂"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰久女",
+            "cosine_similarity": 0.49238502979278564
+          },
+          {
+            "ids": "⿸广⿱大𣚨",
+            "cosine_similarity": 0.48618683218955994
+          },
+          {
+            "ids": "⿸广夆",
+            "cosine_similarity": 0.4815939962863922
+          },
+          {
+            "ids": "⿱亠乂",
+            "cosine_similarity": 0.47530555725097656
+          },
+          {
+            "ids": "⿰女久",
+            "cosine_similarity": 0.4752754271030426
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": true,
+        "target_rank": 4,
+        "image": "/model-preview/crops/p0312-b3-l0-run-1-g1.png"
+      },
+      {
+        "sample_id": "p0312-b4-l0-run-0-g15",
+        "codepoint": "U+5730",
+        "character": "地",
+        "page": 312,
+        "target_ids": [
+          "⿰土也"
+        ],
+        "predictions": [
+          {
+            "ids": "⿳④一⿰𠄌⿺乀丿",
+            "cosine_similarity": 0.635643482208252
+          },
+          {
+            "ids": "⿳田一⿰𠄌⿺乀丿",
+            "cosine_similarity": 0.6126522421836853
+          },
+          {
+            "ids": "⿰言⿱亼⑥",
+            "cosine_similarity": 0.6049903631210327
+          },
+          {
+            "ids": "⿰土聶",
+            "cosine_similarity": 0.5866891145706177
+          },
+          {
+            "ids": "⿰止屠",
+            "cosine_similarity": 0.5763582587242126
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 571,
+        "image": "/model-preview/crops/p0312-b4-l0-run-0-g15.png"
+      },
+      {
+        "sample_id": "p0312-b4-l1-run-0-g13",
+        "codepoint": "U+79AE",
+        "character": "禮",
+        "page": 312,
+        "target_ids": [
+          "⿰示豊",
+          "⿰礻豊"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰示瑩",
+            "cosine_similarity": 0.7096511721611023
+          },
+          {
+            "ids": "⿰礻危",
+            "cosine_similarity": 0.6632585525512695
+          },
+          {
+            "ids": "⿰礻齋",
+            "cosine_similarity": 0.657203197479248
+          },
+          {
+            "ids": "⿰示危",
+            "cosine_similarity": 0.6557495594024658
+          },
+          {
+            "ids": "⿰示原",
+            "cosine_similarity": 0.6235679984092712
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 53,
+        "image": "/model-preview/crops/p0312-b4-l1-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0313-b4-l1-run-0-g21",
+        "codepoint": "U+66F8",
+        "character": "書",
+        "page": 313,
+        "target_ids": [
+          "⿱聿曰"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱啵女",
+            "cosine_similarity": 0.5202760696411133
+          },
+          {
+            "ids": "⿱倠女",
+            "cosine_similarity": 0.5065574049949646
+          },
+          {
+            "ids": "⿱伯女",
+            "cosine_similarity": 0.48652392625808716
+          },
+          {
+            "ids": "⿱鑫车",
+            "cosine_similarity": 0.47298476099967957
+          },
+          {
+            "ids": "⿱巸女",
+            "cosine_similarity": 0.4729003310203552
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 64036,
+        "image": "/model-preview/crops/p0313-b4-l1-run-0-g21.png"
+      },
+      {
+        "sample_id": "p0313-b7-l1-run-0-g11",
+        "codepoint": "U+5207",
+        "character": "切",
+        "page": 313,
+        "target_ids": [
+          "⿰七刀"
+        ],
+        "predictions": [
+          {
+            "ids": "⿸耂日",
+            "cosine_similarity": 0.8299723863601685
+          },
+          {
+            "ids": "⿱耂日",
+            "cosine_similarity": 0.8092433214187622
+          },
+          {
+            "ids": "⿸耂⿱丶日",
+            "cosine_similarity": 0.7804479002952576
+          },
+          {
+            "ids": "⿱⿸耂丶日",
+            "cosine_similarity": 0.7632783055305481
+          },
+          {
+            "ids": "⿸耂者",
+            "cosine_similarity": 0.7470892667770386
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 108958,
+        "image": "/model-preview/crops/p0313-b7-l1-run-0-g11.png"
+      },
+      {
+        "sample_id": "p0313-b7-l1-run-0-g17",
+        "codepoint": "U+8AAA",
+        "character": "說",
+        "page": 313,
+        "target_ids": [
+          "⿰言兌"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰阝必",
+            "cosine_similarity": 0.5518872737884521
+          },
+          {
+            "ids": "⿰𦈢⻏",
+            "cosine_similarity": 0.5444944500923157
+          },
+          {
+            "ids": "⿰必阝",
+            "cosine_similarity": 0.5402402877807617
+          },
+          {
+            "ids": "⿰𦈢阝",
+            "cosine_similarity": 0.5383531451225281
+          },
+          {
+            "ids": "⿰⻖鬵",
+            "cosine_similarity": 0.5383175015449524
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 112782,
+        "image": "/model-preview/crops/p0313-b7-l1-run-0-g17.png"
+      },
+      {
+        "sample_id": "p0314-b1-l1-run-0-g17",
+        "codepoint": "U+5F8C",
+        "character": "後",
+        "page": 314,
+        "target_ids": [
+          "⿰彳⿱幺夂"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰言己",
+            "cosine_similarity": 0.6100159883499146
+          },
+          {
+            "ids": "⿰彳及",
+            "cosine_similarity": 0.609137773513794
+          },
+          {
+            "ids": "⿰己攵",
+            "cosine_similarity": 0.5867301821708679
+          },
+          {
+            "ids": "⿰彳皮",
+            "cosine_similarity": 0.5673490762710571
+          },
+          {
+            "ids": "⿱夕口",
+            "cosine_similarity": 0.5557198524475098
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 7960,
+        "image": "/model-preview/crops/p0314-b1-l1-run-0-g17.png"
+      },
+      {
+        "sample_id": "p0314-b7-l0-run-0-g3",
+        "codepoint": "U+53EE",
+        "character": "叮",
+        "page": 314,
+        "target_ids": [
+          "⿰口丁"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰口丁",
+            "cosine_similarity": 0.7288753986358643
+          },
+          {
+            "ids": "⿰口党",
+            "cosine_similarity": 0.6915572285652161
+          },
+          {
+            "ids": "⿰口翣",
+            "cosine_similarity": 0.6904300451278687
+          },
+          {
+            "ids": "⿰口柄",
+            "cosine_similarity": 0.6828569173812866
+          },
+          {
+            "ids": "⿰口寮",
+            "cosine_similarity": 0.6755287647247314
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0314-b7-l0-run-0-g3.png"
+      },
+      {
+        "sample_id": "p0315-b1-l1-run-0-g0",
+        "codepoint": "U+7621",
+        "character": "瘡",
+        "page": 315,
+        "target_ids": [
+          "⿸疒倉"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰火屈",
+            "cosine_similarity": 0.531064510345459
+          },
+          {
+            "ids": "⿰火𡕩",
+            "cosine_similarity": 0.5012823343276978
+          },
+          {
+            "ids": "⿸鹿祿",
+            "cosine_similarity": 0.5004523396492004
+          },
+          {
+            "ids": "⿸广掣",
+            "cosine_similarity": 0.4944922626018524
+          },
+          {
+            "ids": "⿰火扇",
+            "cosine_similarity": 0.4917677640914917
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 1577,
+        "image": "/model-preview/crops/p0315-b1-l1-run-0-g0.png"
+      },
+      {
+        "sample_id": "p0315-b5-l0-run-0-g6",
+        "codepoint": "U+5207",
+        "character": "切",
+        "page": 315,
+        "target_ids": [
+          "⿰七刀"
+        ],
+        "predictions": [
+          {
+            "ids": "⿸𠂇月",
+            "cosine_similarity": 0.5769944787025452
+          },
+          {
+            "ids": "⿺走咨",
+            "cosine_similarity": 0.5620399713516235
+          },
+          {
+            "ids": "⿰曲月",
+            "cosine_similarity": 0.5537998676300049
+          },
+          {
+            "ids": "⿺走彖",
+            "cosine_similarity": 0.5381258130073547
+          },
+          {
+            "ids": "⿰彳⿺走月",
+            "cosine_similarity": 0.5313397645950317
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 2115,
+        "image": "/model-preview/crops/p0315-b5-l0-run-0-g6.png"
+      },
+      {
+        "sample_id": "p0315-b6-l3-run-0-g5",
+        "codepoint": "U+82E6",
+        "character": "苦",
+        "page": 315,
+        "target_ids": [
+          "⿱艹古"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱艹囚",
+            "cosine_similarity": 0.6212203502655029
+          },
+          {
+            "ids": "⿱艹切",
+            "cosine_similarity": 0.6106961965560913
+          },
+          {
+            "ids": "⿱亦口",
+            "cosine_similarity": 0.6089286804199219
+          },
+          {
+            "ids": "⿱艹織",
+            "cosine_similarity": 0.6007866859436035
+          },
+          {
+            "ids": "⿱艹春",
+            "cosine_similarity": 0.5971338748931885
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 16,
+        "image": "/model-preview/crops/p0315-b6-l3-run-0-g5.png"
+      },
+      {
+        "sample_id": "p0317-b2-l1-run-0-g13",
+        "codepoint": "U+8AAA",
+        "character": "說",
+        "page": 317,
+        "target_ids": [
+          "⿰言兌"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰孚頁",
+            "cosine_similarity": 0.5467139482498169
+          },
+          {
+            "ids": "⿰孚比",
+            "cosine_similarity": 0.5355006456375122
+          },
+          {
+            "ids": "⿱殸耳",
+            "cosine_similarity": 0.531193733215332
+          },
+          {
+            "ids": "⿱殸弓",
+            "cosine_similarity": 0.5098398327827454
+          },
+          {
+            "ids": "⿰耳孚",
+            "cosine_similarity": 0.5013159513473511
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 17448,
+        "image": "/model-preview/crops/p0317-b2-l1-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0317-b2-l1-run-0-g8",
+        "codepoint": "U+727D",
+        "character": "牽",
+        "page": 317,
+        "target_ids": [
+          "⿱⿱亠⿻幺冖牛"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰魚隹",
+            "cosine_similarity": 0.5628589391708374
+          },
+          {
+            "ids": "⿰言隹",
+            "cosine_similarity": 0.551405668258667
+          },
+          {
+            "ids": "⿰魚⿴互⺀",
+            "cosine_similarity": 0.5437276363372803
+          },
+          {
+            "ids": "⿱⿻羊⿰合合隹",
+            "cosine_similarity": 0.5358598828315735
+          },
+          {
+            "ids": "⿰合隹",
+            "cosine_similarity": 0.5322988033294678
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 9030,
+        "image": "/model-preview/crops/p0317-b2-l1-run-0-g8.png"
+      },
+      {
+        "sample_id": "p0317-b4-l0-run-0-g11",
+        "codepoint": "U+8B02",
+        "character": "謂",
+        "page": 317,
+        "target_ids": [
+          "⿰言胃"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰言訇",
+            "cosine_similarity": 0.5856424570083618
+          },
+          {
+            "ids": "⿰月言",
+            "cosine_similarity": 0.555464506149292
+          },
+          {
+            "ids": "⿰言月",
+            "cosine_similarity": 0.5504552125930786
+          },
+          {
+            "ids": "⿰言到",
+            "cosine_similarity": 0.5409358143806458
+          },
+          {
+            "ids": "⿰言胥",
+            "cosine_similarity": 0.5330129861831665
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 1708,
+        "image": "/model-preview/crops/p0317-b4-l0-run-0-g11.png"
+      },
+      {
+        "sample_id": "p0319-b0-l1-run-0-g4",
+        "codepoint": "U+5207",
+        "character": "切",
+        "page": 319,
+        "target_ids": [
+          "⿰七刀"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰彳⿺走月",
+            "cosine_similarity": 0.5571302771568298
+          },
+          {
+            "ids": "⿺走咨",
+            "cosine_similarity": 0.5559877157211304
+          },
+          {
+            "ids": "⿰月吏",
+            "cosine_similarity": 0.5551141500473022
+          },
+          {
+            "ids": "⿺走𣇛",
+            "cosine_similarity": 0.5545085668563843
+          },
+          {
+            "ids": "⿰曲月",
+            "cosine_similarity": 0.5541204810142517
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 12982,
+        "image": "/model-preview/crops/p0319-b0-l1-run-0-g4.png"
+      },
+      {
+        "sample_id": "p0319-b4-l0-run-0-g13",
+        "codepoint": "U+5207",
+        "character": "切",
+        "page": 319,
+        "target_ids": [
+          "⿰七刀"
+        ],
+        "predictions": [
+          {
+            "ids": "⿸𠂇月",
+            "cosine_similarity": 0.5975613594055176
+          },
+          {
+            "ids": "⿱一大",
+            "cosine_similarity": 0.5869418978691101
+          },
+          {
+            "ids": "⿱大一",
+            "cosine_similarity": 0.5672118663787842
+          },
+          {
+            "ids": "⿱大岁",
+            "cosine_similarity": 0.5349007248878479
+          },
+          {
+            "ids": "⿱大嵗",
+            "cosine_similarity": 0.5253551006317139
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 9766,
+        "image": "/model-preview/crops/p0319-b4-l0-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0323-b7-l0-run-0-g7",
+        "codepoint": "U+5207",
+        "character": "切",
+        "page": 323,
+        "target_ids": [
+          "⿰七刀"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱𦍌我",
+            "cosine_similarity": 0.7113430500030518
+          },
+          {
+            "ids": "⿱𦍌灬",
+            "cosine_similarity": 0.6617158651351929
+          },
+          {
+            "ids": "⿱𦍌心",
+            "cosine_similarity": 0.5604894757270813
+          },
+          {
+            "ids": "⿰亻乍",
+            "cosine_similarity": 0.5518214702606201
+          },
+          {
+            "ids": "⿰扌乍",
+            "cosine_similarity": 0.5377991199493408
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 91838,
+        "image": "/model-preview/crops/p0323-b7-l0-run-0-g7.png"
+      },
+      {
+        "sample_id": "p0324-b3-l0-run-0-g11",
+        "codepoint": "U+97F3",
+        "character": "音",
+        "page": 324,
+        "target_ids": [
+          "⿱立日"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱⿻一曲日",
+            "cosine_similarity": 0.5589416027069092
+          },
+          {
+            "ids": "⿱⿻一曲酉",
+            "cosine_similarity": 0.5568232536315918
+          },
+          {
+            "ids": "⿱亚日",
+            "cosine_similarity": 0.5301851034164429
+          },
+          {
+            "ids": "⿱日亚",
+            "cosine_similarity": 0.5166842937469482
+          },
+          {
+            "ids": "⿰⿳⿻⿻コ一木田一刂",
+            "cosine_similarity": 0.498852014541626
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 4401,
+        "image": "/model-preview/crops/p0324-b3-l0-run-0-g11.png"
+      },
+      {
+        "sample_id": "p0324-b4-l1-run-0-g1",
+        "codepoint": "U+5730",
+        "character": "地",
+        "page": 324,
+        "target_ids": [
+          "⿰土也"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰止夌",
+            "cosine_similarity": 0.5977986454963684
+          },
+          {
+            "ids": "⿰④止",
+            "cosine_similarity": 0.5929843187332153
+          },
+          {
+            "ids": "⿰罒止",
+            "cosine_similarity": 0.5852482318878174
+          },
+          {
+            "ids": "⿳止八⑥",
+            "cosine_similarity": 0.583422064781189
+          },
+          {
+            "ids": "⿳④一⿰𠄌⿺乀丿",
+            "cosine_similarity": 0.5802323222160339
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 1354,
+        "image": "/model-preview/crops/p0324-b4-l1-run-0-g1.png"
+      },
+      {
+        "sample_id": "p0324-b4-l1-run-0-g5",
+        "codepoint": "U+8B02",
+        "character": "謂",
+        "page": 324,
+        "target_ids": [
+          "⿰言胃"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰月言",
+            "cosine_similarity": 0.7279263734817505
+          },
+          {
+            "ids": "⿰言月",
+            "cosine_similarity": 0.7176845073699951
+          },
+          {
+            "ids": "⿰言言",
+            "cosine_similarity": 0.6433470845222473
+          },
+          {
+            "ids": "⿰言周",
+            "cosine_similarity": 0.635590136051178
+          },
+          {
+            "ids": "⿰⺼言",
+            "cosine_similarity": 0.6204962730407715
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 2307,
+        "image": "/model-preview/crops/p0324-b4-l1-run-0-g5.png"
+      },
+      {
+        "sample_id": "p0327-b0-l3-run-0-g1",
+        "codepoint": "U+97FB",
+        "character": "韻",
+        "page": 327,
+        "target_ids": [
+          "⿰音員"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰礻⿵乃𠮷",
+            "cosine_similarity": 0.5744786262512207
+          },
+          {
+            "ids": "⿵⿱𦍌八鬲",
+            "cosine_similarity": 0.5582748651504517
+          },
+          {
+            "ids": "⿳𠂊𫩏𧰨",
+            "cosine_similarity": 0.5498642921447754
+          },
+          {
+            "ids": "⿻𠃍大",
+            "cosine_similarity": 0.5359784364700317
+          },
+          {
+            "ids": "⿵乃彡",
+            "cosine_similarity": 0.5312825441360474
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 37939,
+        "image": "/model-preview/crops/p0327-b0-l3-run-0-g1.png"
+      },
+      {
+        "sample_id": "p0328-b1-l1-run-0-g3",
+        "codepoint": "U+5B57",
+        "character": "字",
+        "page": 328,
+        "target_ids": [
+          "⿱宀子"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱樊手",
+            "cosine_similarity": 0.6465847492218018
+          },
+          {
+            "ids": "⿱𫩠手",
+            "cosine_similarity": 0.5840903520584106
+          },
+          {
+            "ids": "⿱宀于",
+            "cosine_similarity": 0.5768197774887085
+          },
+          {
+            "ids": "⿰阝⿱予子",
+            "cosine_similarity": 0.5679973363876343
+          },
+          {
+            "ids": "⿱𫩠子",
+            "cosine_similarity": 0.5644048452377319
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 6,
+        "image": "/model-preview/crops/p0328-b1-l1-run-0-g3.png"
+      },
+      {
+        "sample_id": "p0328-b2-l6-run-0-g2",
+        "codepoint": "U+97F3",
+        "character": "音",
+        "page": 328,
+        "target_ids": [
+          "⿱立日"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱亚日",
+            "cosine_similarity": 0.5575520992279053
+          },
+          {
+            "ids": "⿱日亚",
+            "cosine_similarity": 0.5457744002342224
+          },
+          {
+            "ids": "⿻一巾",
+            "cosine_similarity": 0.5183398127555847
+          },
+          {
+            "ids": "⿱一日",
+            "cosine_similarity": 0.509843111038208
+          },
+          {
+            "ids": "⿰日刂",
+            "cosine_similarity": 0.5034540891647339
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 2326,
+        "image": "/model-preview/crops/p0328-b2-l6-run-0-g2.png"
+      },
+      {
+        "sample_id": "p0330-b3-l7-run-0-g0",
+        "codepoint": "U+96C6",
+        "character": "集",
+        "page": 330,
+        "target_ids": [
+          "⿱隹木"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱旦勿",
+            "cosine_similarity": 0.5695464611053467
+          },
+          {
+            "ids": "⿱日⿱一勿",
+            "cosine_similarity": 0.5580219626426697
+          },
+          {
+            "ids": "⿱日勿",
+            "cosine_similarity": 0.5512201189994812
+          },
+          {
+            "ids": "⿱勿日",
+            "cosine_similarity": 0.5461180210113525
+          },
+          {
+            "ids": "⿱勿云",
+            "cosine_similarity": 0.5383448004722595
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 810,
+        "image": "/model-preview/crops/p0330-b3-l7-run-0-g0.png"
+      },
+      {
+        "sample_id": "p0330-b4-l0-run-0-g13",
+        "codepoint": "U+6B21",
+        "character": "次",
+        "page": 330,
+        "target_ids": [
+          "⿰冫欠"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰⿱棥示欠",
+            "cosine_similarity": 0.5676771402359009
+          },
+          {
+            "ids": "⿰⿱眔魚欠",
+            "cosine_similarity": 0.5603405237197876
+          },
+          {
+            "ids": "⿰氵⿱夭金",
+            "cosine_similarity": 0.5509735345840454
+          },
+          {
+            "ids": "⿱竹夭",
+            "cosine_similarity": 0.5178660154342651
+          },
+          {
+            "ids": "⿰氵⿱夭水",
+            "cosine_similarity": 0.5157948136329651
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 672,
+        "image": "/model-preview/crops/p0330-b4-l0-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0330-b6-l1-run-0-g6",
+        "codepoint": "U+8B02",
+        "character": "謂",
+        "page": 330,
+        "target_ids": [
+          "⿰言胃"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰言慮",
+            "cosine_similarity": 0.6011782884597778
+          },
+          {
+            "ids": "⿵门言",
+            "cosine_similarity": 0.5672584772109985
+          },
+          {
+            "ids": "⿰言𡗢",
+            "cosine_similarity": 0.5639041662216187
+          },
+          {
+            "ids": "⿰言𠧧",
+            "cosine_similarity": 0.5576428771018982
+          },
+          {
+            "ids": "⿰言言",
+            "cosine_similarity": 0.5573490858078003
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 1452,
+        "image": "/model-preview/crops/p0330-b6-l1-run-0-g6.png"
+      },
+      {
+        "sample_id": "p0335-b7-l4-run-0-g0",
+        "codepoint": "U+97F3",
+        "character": "音",
+        "page": 335,
+        "target_ids": [
+          "⿱立日"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱⿳一厸一日",
+            "cosine_similarity": 0.5359877943992615
+          },
+          {
+            "ids": "⿱寍一",
+            "cosine_similarity": 0.5106554627418518
+          },
+          {
+            "ids": "⿱一⿱口䒑",
+            "cosine_similarity": 0.5072367191314697
+          },
+          {
+            "ids": "⿳口一里",
+            "cosine_similarity": 0.49551600217819214
+          },
+          {
+            "ids": "⿰⿳一口冋虫",
+            "cosine_similarity": 0.4924941658973694
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 97,
+        "image": "/model-preview/crops/p0335-b7-l4-run-0-g0.png"
+      },
+      {
+        "sample_id": "p0339-b1-l0-run-0-g14",
+        "codepoint": "U+5207",
+        "character": "切",
+        "page": 339,
+        "target_ids": [
+          "⿰七刀"
+        ],
+        "predictions": [
+          {
+            "ids": "⿸𠂇月",
+            "cosine_similarity": 0.5746138095855713
+          },
+          {
+            "ids": "⿱夕口",
+            "cosine_similarity": 0.564046323299408
+          },
+          {
+            "ids": "⿰曲月",
+            "cosine_similarity": 0.5530490875244141
+          },
+          {
+            "ids": "⿰氵⿱大月",
+            "cosine_similarity": 0.5519282817840576
+          },
+          {
+            "ids": "⿰犭⿱大刀",
+            "cosine_similarity": 0.5318731665611267
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 4355,
+        "image": "/model-preview/crops/p0339-b1-l0-run-0-g14.png"
+      },
+      {
+        "sample_id": "p0339-b6-l1-run-0-g6",
+        "codepoint": "U+79C9",
+        "character": "秉",
+        "page": 339,
+        "target_ids": [
+          "⿻禾⿻コ一"
+        ],
+        "predictions": [
+          {
+            "ids": "⿻禾北",
+            "cosine_similarity": 0.5913597345352173
+          },
+          {
+            "ids": "⿱𦍌我",
+            "cosine_similarity": 0.5738193988800049
+          },
+          {
+            "ids": "⿱𦍌④",
+            "cosine_similarity": 0.5392867922782898
+          },
+          {
+            "ids": "⿱𦍌豕",
+            "cosine_similarity": 0.5041760206222534
+          },
+          {
+            "ids": "⿱我䖵",
+            "cosine_similarity": 0.49338018894195557
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 601,
+        "image": "/model-preview/crops/p0339-b6-l1-run-0-g6.png"
+      },
+      {
+        "sample_id": "p0344-b7-l6-run-0-g7",
+        "codepoint": "U+96C6",
+        "character": "集",
+        "page": 344,
+        "target_ids": [
+          "⿱隹木"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱勿日",
+            "cosine_similarity": 0.5440717935562134
+          },
+          {
+            "ids": "⿱勿云",
+            "cosine_similarity": 0.5429458618164062
+          },
+          {
+            "ids": "⿱日勿",
+            "cosine_similarity": 0.5397083759307861
+          },
+          {
+            "ids": "⿱旦勿",
+            "cosine_similarity": 0.5206841826438904
+          },
+          {
+            "ids": "⿱日⿱一勿",
+            "cosine_similarity": 0.5068755149841309
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 3307,
+        "image": "/model-preview/crops/p0344-b7-l6-run-0-g7.png"
+      },
+      {
+        "sample_id": "p0347-b0-l1-run-0-g6",
+        "codepoint": "U+96C6",
+        "character": "集",
+        "page": 347,
+        "target_ids": [
+          "⿱隹木"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱父耳",
+            "cosine_similarity": 0.5387316942214966
+          },
+          {
+            "ids": "⿱一亅",
+            "cosine_similarity": 0.532183051109314
+          },
+          {
+            "ids": "⿱殸耳",
+            "cosine_similarity": 0.4980087876319885
+          },
+          {
+            "ids": "⿱父玉",
+            "cosine_similarity": 0.4783618152141571
+          },
+          {
+            "ids": "⿻一亅",
+            "cosine_similarity": 0.47513264417648315
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 255,
+        "image": "/model-preview/crops/p0347-b0-l1-run-0-g6.png"
+      },
+      {
+        "sample_id": "p0347-b2-l1-run-0-g7",
+        "codepoint": "U+5F48",
+        "character": "彈",
+        "page": 347,
+        "target_ids": [
+          "⿰弓單"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰弓單",
+            "cosine_similarity": 0.7156620025634766
+          },
+          {
+            "ids": "⿰弓多",
+            "cosine_similarity": 0.6070964932441711
+          },
+          {
+            "ids": "⿻大弓",
+            "cosine_similarity": 0.599642276763916
+          },
+          {
+            "ids": "⿰弓⿱龷⿻巾㸚",
+            "cosine_similarity": 0.5939183235168457
+          },
+          {
+            "ids": "⿰弓巨",
+            "cosine_similarity": 0.5887265205383301
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0347-b2-l1-run-0-g7.png"
+      },
+      {
+        "sample_id": "p0348-b0-l0-run-0-g22",
+        "codepoint": "U+7372",
+        "character": "獲",
+        "page": 348,
+        "target_ids": [
+          "⿰犭蒦"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰犭竿",
+            "cosine_similarity": 0.5415334701538086
+          },
+          {
+            "ids": "⿰衤𰙉",
+            "cosine_similarity": 0.5320212841033936
+          },
+          {
+            "ids": "⿰犭伏",
+            "cosine_similarity": 0.5285813808441162
+          },
+          {
+            "ids": "⿰犭茶",
+            "cosine_similarity": 0.5249879956245422
+          },
+          {
+            "ids": "⿲衤耳衣",
+            "cosine_similarity": 0.5221930146217346
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 14,
+        "image": "/model-preview/crops/p0348-b0-l0-run-0-g22.png"
+      },
+      {
+        "sample_id": "p0348-b2-l6-run-0-g1",
+        "codepoint": "U+97FB",
+        "character": "韻",
+        "page": 348,
+        "target_ids": [
+          "⿰音員"
+        ],
+        "predictions": [
+          {
+            "ids": "⿵⿱𦍌八鬲",
+            "cosine_similarity": 0.5459543466567993
+          },
+          {
+            "ids": "⿱𦍌⿵八廾",
+            "cosine_similarity": 0.5369085073471069
+          },
+          {
+            "ids": "⿱八啚",
+            "cosine_similarity": 0.5116158723831177
+          },
+          {
+            "ids": "⿳𠂊𫩏比",
+            "cosine_similarity": 0.5096853375434875
+          },
+          {
+            "ids": "⿳𠂊⿵冂八大",
+            "cosine_similarity": 0.5013526082038879
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 16860,
+        "image": "/model-preview/crops/p0348-b2-l6-run-0-g1.png"
+      },
+      {
+        "sample_id": "p0349-b6-l0-run-0-g5",
+        "codepoint": "U+97FB",
+        "character": "韻",
+        "page": 349,
+        "target_ids": [
+          "⿰音員"
+        ],
+        "predictions": [
+          {
+            "ids": "⿵⿱𦍌八鬲",
+            "cosine_similarity": 0.5430670380592346
+          },
+          {
+            "ids": "⿱𦍌⿵八廾",
+            "cosine_similarity": 0.5202945470809937
+          },
+          {
+            "ids": "⿳𦍌八鬲",
+            "cosine_similarity": 0.4874931573867798
+          },
+          {
+            "ids": "⿳𦍌八虫",
+            "cosine_similarity": 0.48664456605911255
+          },
+          {
+            "ids": "⿳𠂊𫩏比",
+            "cosine_similarity": 0.48444753885269165
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 11922,
+        "image": "/model-preview/crops/p0349-b6-l0-run-0-g5.png"
+      },
+      {
+        "sample_id": "p0350-b1-l1-run-0-g1",
+        "codepoint": "U+53D7",
+        "character": "受",
+        "page": 350,
+        "target_ids": [
+          "⿱⿱爫冖又"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱⿱⿱亠口冖戈",
+            "cosine_similarity": 0.6111272573471069
+          },
+          {
+            "ids": "⿱⿱爫冖又",
+            "cosine_similarity": 0.5822772979736328
+          },
+          {
+            "ids": "⿹⿶戈⿱亠丷矢",
+            "cosine_similarity": 0.5732831954956055
+          },
+          {
+            "ids": "⿳⿱爫冖必夂",
+            "cosine_similarity": 0.5628125667572021
+          },
+          {
+            "ids": "⿱⿳艹罒冖戈",
+            "cosine_similarity": 0.5596683025360107
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": true,
+        "target_rank": 2,
+        "image": "/model-preview/crops/p0350-b1-l1-run-0-g1.png"
+      },
+      {
+        "sample_id": "p0350-b2-l1-run-0-g18",
+        "codepoint": "U+5E7E",
+        "character": "幾",
+        "page": 350,
+        "target_ids": [
+          "⿹⿻戈𢆶人"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰火垔",
+            "cosine_similarity": 0.5830422043800354
+          },
+          {
+            "ids": "⿰垔欠",
+            "cosine_similarity": 0.5662595629692078
+          },
+          {
+            "ids": "⿰火坚",
+            "cosine_similarity": 0.5643277764320374
+          },
+          {
+            "ids": "⿰魚勞",
+            "cosine_similarity": 0.5543520450592041
+          },
+          {
+            "ids": "⿰火勞",
+            "cosine_similarity": 0.5524808168411255
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 8191,
+        "image": "/model-preview/crops/p0350-b2-l1-run-0-g18.png"
+      },
+      {
+        "sample_id": "p0350-b4-l0-run-0-g3",
+        "codepoint": "U+8A73",
+        "character": "詳",
+        "page": 350,
+        "target_ids": [
+          "⿰言羊"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰言丨",
+            "cosine_similarity": 0.6210224628448486
+          },
+          {
+            "ids": "⿰言乍",
+            "cosine_similarity": 0.6094473004341125
+          },
+          {
+            "ids": "⿰言致",
+            "cosine_similarity": 0.609226644039154
+          },
+          {
+            "ids": "⿰言下",
+            "cosine_similarity": 0.5836054086685181
+          },
+          {
+            "ids": "⿰言慧",
+            "cosine_similarity": 0.5776825547218323
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 132,
+        "image": "/model-preview/crops/p0350-b4-l0-run-0-g3.png"
+      },
+      {
+        "sample_id": "p0353-b1-l0-run-0-g5",
+        "codepoint": "U+8207",
+        "character": "與",
+        "page": 353,
+        "target_ids": [
+          "⿶⿳𦥑一八⿹②丿"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰⿱幺八⿱幺八",
+            "cosine_similarity": 0.5759490728378296
+          },
+          {
+            "ids": "⿰骨⿱八干",
+            "cosine_similarity": 0.5399402379989624
+          },
+          {
+            "ids": "⿱吾乙",
+            "cosine_similarity": 0.5176612734794617
+          },
+          {
+            "ids": "⿱⿲幺⿱丿幺幺𡚴",
+            "cosine_similarity": 0.5168304443359375
+          },
+          {
+            "ids": "⿱⿰⿱⑥目易灬",
+            "cosine_similarity": 0.5137860774993896
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 12988,
+        "image": "/model-preview/crops/p0353-b1-l0-run-0-g5.png"
+      },
+      {
+        "sample_id": "p0353-b4-l1-run-0-g13",
+        "codepoint": "U+7B97",
+        "character": "算",
+        "page": 353,
+        "target_ids": [
+          "⿳竹目廾"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱尔理",
+            "cosine_similarity": 0.5814756155014038
+          },
+          {
+            "ids": "⿱理尔",
+            "cosine_similarity": 0.5744868516921997
+          },
+          {
+            "ids": "⿱雔乃",
+            "cosine_similarity": 0.5577976703643799
+          },
+          {
+            "ids": "⿱竹虗",
+            "cosine_similarity": 0.5391508936882019
+          },
+          {
+            "ids": "⿱穀乃",
+            "cosine_similarity": 0.5323303937911987
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 9905,
+        "image": "/model-preview/crops/p0353-b4-l1-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0354-b3-l1-run-0-g12",
+        "codepoint": "U+7A7F",
+        "character": "穿",
+        "page": 354,
+        "target_ids": [
+          "⿱穴牙"
+        ],
+        "predictions": [
+          {
+            "ids": "⿱穴禹",
+            "cosine_similarity": 0.6113290786743164
+          },
+          {
+            "ids": "⿱穴𠭥",
+            "cosine_similarity": 0.5591916441917419
+          },
+          {
+            "ids": "⿱穴𡋣",
+            "cosine_similarity": 0.5410327911376953
+          },
+          {
+            "ids": "⿱穴佴",
+            "cosine_similarity": 0.5403006672859192
+          },
+          {
+            "ids": "⿱穴躬",
+            "cosine_similarity": 0.5312598943710327
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 2930,
+        "image": "/model-preview/crops/p0354-b3-l1-run-0-g12.png"
+      },
+      {
+        "sample_id": "p0354-b3-l1-run-0-g20",
+        "codepoint": "U+52FC",
+        "character": "勼",
+        "page": 354,
+        "target_ids": [
+          "⿹勹九"
+        ],
+        "predictions": [
+          {
+            "ids": "⿹勹炗",
+            "cosine_similarity": 0.6157363057136536
+          },
+          {
+            "ids": "⿹勹川",
+            "cosine_similarity": 0.6084123849868774
+          },
+          {
+            "ids": "⿹勹元",
+            "cosine_similarity": 0.6082470417022705
+          },
+          {
+            "ids": "⿹⺄䖝",
+            "cosine_similarity": 0.6080052852630615
+          },
+          {
+            "ids": "⿹勹䋣",
+            "cosine_similarity": 0.6055759191513062
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 13,
+        "image": "/model-preview/crops/p0354-b3-l1-run-0-g20.png"
+      },
+      {
+        "sample_id": "p0354-b7-l1-run-0-g1",
+        "codepoint": "U+66F8",
+        "character": "書",
+        "page": 354,
+        "target_ids": [
+          "⿱聿曰"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰委鬼",
+            "cosine_similarity": 0.6483994722366333
+          },
+          {
+            "ids": "⿳大𡗗夫",
+            "cosine_similarity": 0.5628321170806885
+          },
+          {
+            "ids": "⿱艹霍",
+            "cosine_similarity": 0.5481125712394714
+          },
+          {
+            "ids": "⿻大⿱コ冂",
+            "cosine_similarity": 0.5402474403381348
+          },
+          {
+            "ids": "⿱竹霍",
+            "cosine_similarity": 0.5316879153251648
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 27712,
+        "image": "/model-preview/crops/p0354-b7-l1-run-0-g1.png"
+      },
+      {
+        "sample_id": "p0356-b1-l0-run-0-g0",
+        "codepoint": "U+5207",
+        "character": "切",
+        "page": 356,
+        "target_ids": [
+          "⿰七刀"
+        ],
+        "predictions": [
+          {
+            "ids": "⿸𠂇月",
+            "cosine_similarity": 0.567531943321228
+          },
+          {
+            "ids": "⿰反力",
+            "cosine_similarity": 0.5616901516914368
+          },
+          {
+            "ids": "⿰刀大",
+            "cosine_similarity": 0.5574404001235962
+          },
+          {
+            "ids": "⿰月刀",
+            "cosine_similarity": 0.5546629428863525
+          },
+          {
+            "ids": "⿰大刀",
+            "cosine_similarity": 0.5526278614997864
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 1087,
+        "image": "/model-preview/crops/p0356-b1-l0-run-0-g0.png"
+      },
+      {
+        "sample_id": "p0357-b0-l3-run-0-g2",
+        "codepoint": "U+4FD7",
+        "character": "俗",
+        "page": 357,
+        "target_ids": [
+          "⿰亻谷"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰亻𡕰",
+            "cosine_similarity": 0.5183725953102112
+          },
+          {
+            "ids": "⿰亻新",
+            "cosine_similarity": 0.50865238904953
+          },
+          {
+            "ids": "⿰亻囙",
+            "cosine_similarity": 0.5005132555961609
+          },
+          {
+            "ids": "⿰亻𥫠",
+            "cosine_similarity": 0.49482375383377075
+          },
+          {
+            "ids": "⿰亻耶",
+            "cosine_similarity": 0.49453622102737427
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 26,
+        "image": "/model-preview/crops/p0357-b0-l3-run-0-g2.png"
+      },
+      {
+        "sample_id": "p0357-b6-l0-run-0-g0",
+        "codepoint": "U+5730",
+        "character": "地",
+        "page": 357,
+        "target_ids": [
+          "⿰土也"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰土窟",
+            "cosine_similarity": 0.6127824783325195
+          },
+          {
+            "ids": "⿰土彼",
+            "cosine_similarity": 0.6113599538803101
+          },
+          {
+            "ids": "⿰土夺",
+            "cosine_similarity": 0.6047513484954834
+          },
+          {
+            "ids": "⿰土聶",
+            "cosine_similarity": 0.5978163480758667
+          },
+          {
+            "ids": "⿰土𱽐",
+            "cosine_similarity": 0.5930041670799255
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 25,
+        "image": "/model-preview/crops/p0357-b6-l0-run-0-g0.png"
+      },
+      {
+        "sample_id": "p0358-b6-l1-run-0-g13",
+        "codepoint": "U+6B21",
+        "character": "次",
+        "page": 358,
+        "target_ids": [
+          "⿰冫欠"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰⿱棥示欠",
+            "cosine_similarity": 0.6251927018165588
+          },
+          {
+            "ids": "⿰氵芷",
+            "cosine_similarity": 0.5529447793960571
+          },
+          {
+            "ids": "⿱欠⿰欠欠",
+            "cosine_similarity": 0.5443300604820251
+          },
+          {
+            "ids": "⿰矣欠",
+            "cosine_similarity": 0.544299840927124
+          },
+          {
+            "ids": "⿰者欠",
+            "cosine_similarity": 0.5430961847305298
+          }
+        ],
+        "hit_top1": false,
+        "hit_top5": false,
+        "target_rank": 315,
+        "image": "/model-preview/crops/p0358-b6-l1-run-0-g13.png"
+      },
+      {
+        "sample_id": "p0358-b7-l0-run-0-g18",
+        "codepoint": "U+4E82",
+        "character": "亂",
+        "page": 358,
+        "target_ids": [
+          "⿰𤔔乚"
+        ],
+        "predictions": [
+          {
+            "ids": "⿰𤔔乚",
+            "cosine_similarity": 0.7529125809669495
+          },
+          {
+            "ids": "⿰孚乚",
+            "cosine_similarity": 0.6936845779418945
+          },
+          {
+            "ids": "⿰𬴘比",
+            "cosine_similarity": 0.6188807487487793
+          },
+          {
+            "ids": "⿰𤔔见",
+            "cosine_similarity": 0.6045074462890625
+          },
+          {
+            "ids": "⿳曰⿰乚匕⿰丆丨",
+            "cosine_similarity": 0.6036376953125
+          }
+        ],
+        "hit_top1": true,
+        "hit_top5": true,
+        "target_rank": 1,
+        "image": "/model-preview/crops/p0358-b7-l0-run-0-g18.png"
+      }
+    ]
+  }
+}

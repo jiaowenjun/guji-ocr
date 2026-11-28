@@ -73,8 +73,11 @@ export default function App() {
 
   return (
     <div className="container">
-      <header>
-        <h1>IDS 合字工坊</h1>
+      <header className="app-header">
+        <div className="app-header-title">
+          <h1>IDS 合字工坊</h1>
+          <a className="model-preview-link" href="./model-preview.html">模型预测样例</a>
+        </div>
         <p>
           输入 IDS 序列（如 <IdsText ids="⿰𠦝一" db={db} />）或单个汉字（如 袤）→ 判定 Unicode / 字体收录 →
           字体收录时真字形与方案 A 合成并排对比 · 部件取自 guji 小字字体（三平面 TTF）
