@@ -120,7 +120,10 @@ def patch_font(font_path: str, args) -> dict:
     if cp in cmap:
         sys.exit(f"error: U+{cp:X} already in {font_path} cmap ({cmap[cp]})")
 
-    s, tx, ty = calibrate(font, args.anchor_cp, args.anchor_svg)
+    if getattr(args, "transform", None):
+        s, tx, ty = args.transform  # 直给变换（零同档锚字时由验证脚本按同行高度归一算好）
+    else:
+        s, tx, ty = calibrate(font, args.anchor_cp, args.anchor_svg)
     tp = TTGlyphPen(font.getGlyphSet())
     pen = Cu2QuPen(TransformPen(tp, Transform(s, 0, 0, s, tx, ty)),
                    max_err=1.0, reverse_direction=True)
@@ -134,7 +137,7 @@ def patch_font(font_path: str, args) -> dict:
     font["maxp"].numGlyphs = len(font.glyphOrder)
 
     hm = font["hmtx"]
-    adv, _ = hm[cmap[args.anchor_cp]]
+    adv = hm[cmap[args.anchor_cp]][0] if getattr(args, "anchor_cp", None) else 1024
     n_metrics = font["hhea"].numberOfHMetrics
     if len(hm.metrics) == n_metrics:          # 每字形一组的度量表
         hm.metrics[name] = (adv, glyph.xMin)
@@ -183,10 +186,21 @@ def main():
     ap.add_argument("--font", action="append", required=True, help="目标 ttf，可多次")
     ap.add_argument("--svg", required=True, help="站方字头缩略图 SVG（字形源）")
     ap.add_argument("--cp", required=True, type=parse_cp, help="码位，如 2BD6E")
-    ap.add_argument("--anchor-svg", required=True, help="同页邻字 SVG（基线校准）")
-    ap.add_argument("--anchor-cp", required=True, type=parse_cp, help="邻字码位")
+    ap.add_argument("--anchor-svg", help="同页邻字 SVG（基线校准；与 --transform 二选一）")
+    ap.add_argument("--anchor-cp", type=parse_cp, help="邻字码位；给了它则 advance 取邻字的")
+    ap.add_argument("--transform", metavar="S,TX,TY",
+                    help="直给变换（零同档锚字时由验证脚本按同行高度归一算好）")
     ap.add_argument("--gate", type=float, default=0.15, help="chamfer 验证闸（默认 0.15）")
     args = ap.parse_args()
+    if args.transform:
+        try:
+            args.transform = tuple(float(x) for x in args.transform.split(","))
+        except ValueError:
+            ap.error("--transform 需要 S,TX,TY 三个数")
+        if len(args.transform) != 3:
+            ap.error("--transform 需要 S,TX,TY 三个数")
+    elif not (args.anchor_svg and args.anchor_cp):
+        ap.error("需要 --anchor-svg/--anchor-cp，或 --transform S,TX,TY")
 
     results = []
     for fp in args.font:
