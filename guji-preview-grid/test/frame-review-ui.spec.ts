@@ -39,6 +39,13 @@ afterEach(async () => {
 
 it("one click confirms all corners; moving one corner revokes only it, and undo restores it", async () => {
   expect(container.querySelectorAll(".fr-crop")).toHaveLength(4);
+  // Candidates/intersections stay hidden by default (revealed on cursor proximity in real browsers);
+  // detected guide lines are never drawn, while the quad edges are always present.
+  expect(container.querySelectorAll(".fr-candidate")).toHaveLength(0);
+  expect(container.querySelectorAll(".fr-intersection")).toHaveLength(0);
+  expect(container.querySelectorAll(".fr-guide")).toHaveLength(0);
+  expect(container.querySelectorAll(".fr-quad line")).toHaveLength(16);
+  expect(container.querySelectorAll(".fr-candidate-list button")).toHaveLength(4);
   expect(confirmedCount()).toBe(0);
   expect(button("一键确认四角").disabled).toBe(false);
   await act(async () => button("一键确认四角").click());
@@ -54,24 +61,45 @@ it("one click confirms all corners; moving one corner revokes only it, and undo 
   expect(container.querySelector<HTMLInputElement>('[aria-label="左上X"]')!.value).toBe("10");
 });
 
-it("draft save never confirms a page, and completion requires only all four corners", async () => {
+it("completion saves a confirmed revision once every corner is confirmed", async () => {
   expect(button("完成本页复核").disabled).toBe(true);
-  await act(async () => button("保存草稿").click());
-  const saved = requests.find(r => r.action === "save")!;
-  expect(saved.status).toBe("draft");
-  expect(saved.base_revision).toBe(0);
-  expect(saved.source_annotations_sha256).toBe("source");
-  expect(saved.image_sha256).toBe("image");
-  expect(saved.corner_confirmed).toEqual([false, false, false, false]);
-  expect(saved.reviewer).toBe("");
-  expect(saved.note).toBe("");
   await act(async () => button("一键确认四角").click());
   expect(confirmedCount()).toBe(4);
   expect(button("完成本页复核").disabled).toBe(false);
-  await act(async () => button("暂缓复核").click());
-  const deferred = requests.filter(r => r.action === "save").at(-1)!;
-  expect(deferred.status).toBe("deferred");
-  expect(button("完成本页复核").disabled).toBe(false);
+  await act(async () => button("完成本页复核").click());
+  const saved = requests.find(r => r.action === "save")!;
+  expect(saved.status).toBe("confirmed");
+  expect(saved.corner_confirmed).toEqual([true, true, true, true]);
+  expect(saved.reviewer).toBe("");
+  expect(saved.note).toBe("");
+  expect(saved.base_revision).toBe(0);
+  expect(saved.source_annotations_sha256).toBe("source");
+  expect(saved.image_sha256).toBe("image");
+});
+
+it("arrow keys nudge the active corner from anywhere, Shift for 0.1 px, form fields exempt", async () => {
+  const value = (label: string) => container.querySelector<HTMLInputElement>(`[aria-label="${label}"]`)!.value;
+  const press = (key: string, init: KeyboardEventInit = {}) => container.querySelector(".fr-corners")!
+    .dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }));
+  expect(value("左上X")).toBe("10");
+  await act(async () => { press("ArrowRight"); });
+  expect(value("左上X")).toBe("11");
+  await act(async () => { press("ArrowUp"); });
+  expect(value("左上Y")).toBe("19");
+  await act(async () => { press("ArrowRight", { shiftKey: true }); });
+  expect(value("左上X")).toBe("11.1");
+  // number inputs keep their native arrow-key behavior
+  await act(async () => { container.querySelector<HTMLInputElement>('[aria-label="左上X"]')!
+    .dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true })); });
+  expect(value("左上X")).toBe("11.1");
+  // nudging revokes the corner's confirmation; undo restores the whole nudge
+  await act(async () => button("一键确认四角").click());
+  expect(confirmedCount()).toBe(4);
+  await act(async () => { press("ArrowDown"); });
+  expect(confirmedCount()).toBe(3);
+  await act(async () => button("撤销").click());
+  expect(value("左上Y")).toBe("19");
+  expect(confirmedCount()).toBe(4);
 });
 
 it("unsaved browser drafts retain the source revision and update no server labels", async () => {

@@ -27,8 +27,14 @@ function localPoint(svg: SVGSVGElement, clientX: number, clientY: number): Point
   return [p.x, p.y];
 }
 
-function Corner({ index, detail, point, checked, aids, options, zoom, guides, active, onActive, onStart, onMove, onSearch }: {
-  index: number; detail: Detail; point: Point; checked: boolean; aids: Aids; options: SnapOptions;
+function nudge(edit: Edit, i: number, point: Point): Edit {
+  const next = clone(edit); next.quad[i] = point.map(v => Math.round(v * 1000) / 1000) as Point;
+  if (distance(edit.quad[i], next.quad[i]) > .0001) next.checked[i] = false;
+  return next;
+}
+
+function Corner({ index, detail, point, quad, checked, aids, options, zoom, guides, active, onActive, onStart, onMove, onSearch }: {
+  index: number; detail: Detail; point: Point; quad: Quad; checked: boolean; aids: Aids; options: SnapOptions;
   zoom: number; guides: boolean; active: boolean; onActive: () => void; onStart: () => void;
   onMove: (point: Point) => void; onSearch: (center: Point) => Promise<void>;
 }) {
@@ -36,6 +42,8 @@ function Corner({ index, detail, point, checked, aids, options, zoom, guides, ac
   const [hit, setHit] = useState("拖动十字或点击原图定位");
   const [searching, setSearching] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [nearPoint, setNearPoint] = useState<string | null>(null);
+  const [nearCross, setNearCross] = useState<string | null>(null);
   const [selectedLines, setSelectedLines] = useState({ horizontal: "", vertical: "" });
   const svgRef = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState([400, 260]);
@@ -76,35 +84,34 @@ function Corner({ index, detail, point, checked, aids, options, zoom, guides, ac
         if (!event.shiftKey) { onStart(); move(event); }
       }}
       onPointerMove={event => {
+        // Reveal the nearest candidate/intersection near the cursor without requiring a drag; snapping always sees them all.
+        const svg = event.currentTarget, p = localPoint(svg, event.clientX, event.clientY);
+        const scale = Math.abs(svg.getScreenCTM()!.a);
+        const reach = 14 / scale;
+        const nearestOf = (list: { id: string; point: Point }[]) => list.reduce((best, c) => {
+          const d = distance(c.point, p);
+          return best && best.d <= d ? best : { id: c.id, d };
+        }, null as { id: string; d: number } | null);
+        const nearP = nearestOf(options.points ? aids.points : []);
+        const nearC = nearestOf(options.intersections ? cross : []);
+        setNearPoint(nearP && nearP.d < reach ? nearP.id : null);
+        setNearCross(nearC && nearC.d < reach ? nearC.id : null);
         const d = drag.current;
         if (!d || d.id !== event.pointerId) return;
         if (d.pan) {
-          const scale = Math.abs(event.currentTarget.getScreenCTM()!.a);
           setCenter([d.center[0] - (event.clientX - d.start[0]) / scale, d.center[1] - (event.clientY - d.start[1]) / scale]);
         } else move(event);
       }}
       onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}
-      onKeyDown={event => {
-        if (event.code === "Space") { event.preventDefault(); setHidden(true); return; }
-        const delta: Record<string, Point> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-        if (delta[event.key]) {
-          event.preventDefault(); const amount = event.shiftKey ? .1 : 1;
-          choose([point[0] + delta[event.key][0] * amount, point[1] + delta[event.key][1] * amount], `手动微调 ${amount} px`);
-        }
-      }} onKeyUp={event => { if (event.code === "Space") setHidden(false); }} onBlur={() => setHidden(false)}>
+      onPointerLeave={() => { setNearPoint(null); setNearCross(null); }}
+      onKeyDown={event => { if (event.code === "Space") { event.preventDefault(); setHidden(true); } }}
+      onKeyUp={event => { if (event.code === "Space") setHidden(false); }} onBlur={() => setHidden(false)}>
       <image href={`/dataset/images/${detail.row.image}`} width={detail.row.width} height={detail.row.height} />
-      {visible && <g pointerEvents="none">
-        {filteredAids.lines.map(line => {
-          const dx = line.b[0] - line.a[0], dy = line.b[1] - line.a[1], length = Math.hypot(dx, dy);
-          const t = 500 / Math.max(length, 1);
-          return <g key={line.id} className={`fr-guide ${line.source === "fit" ? "fr-fit" : ""}`}>
-            {options.extensions && <line x1={line.a[0] - dx * t} y1={line.a[1] - dy * t} x2={line.b[0] + dx * t} y2={line.b[1] + dy * t} className="fr-extension" />}
-            {options.lines && <line x1={line.a[0]} y1={line.a[1]} x2={line.b[0]} y2={line.b[1]} className={line.source === "fit" ? "fr-extension" : ""} />}
-          </g>;
-        })}
+      {!hidden && <g className="fr-quad" pointerEvents="none">
+        {quad.map((p, j) => <line key={j} x1={p[0]} y1={p[1]} x2={quad[(j + 1) % 4][0]} y2={quad[(j + 1) % 4][1]} />)}
       </g>}
-      {visible && options.intersections && cross.filter(c => inImage(c.point)).map(c => <circle key={c.id} cx={c.point[0]} cy={c.point[1]} r={2.5 / zoom} className="fr-intersection" pointerEvents="none" />)}
-      {visible && options.points && aids.points.map(c => <g key={c.id} className="fr-candidate" onPointerDown={event => {
+      {visible && options.intersections && cross.filter(c => inImage(c.point) && c.id === nearCross).map(c => <circle key={c.id} cx={c.point[0]} cy={c.point[1]} r={2.5 / zoom} className="fr-intersection" pointerEvents="none" />)}
+      {visible && options.points && aids.points.filter(c => c.id === nearPoint).map(c => <g key={c.id} className="fr-candidate" onPointerDown={event => {
         if (event.shiftKey || event.altKey) return;
         event.stopPropagation(); event.preventDefault();
         const svg = event.currentTarget.ownerSVGElement!;
@@ -218,12 +225,26 @@ export function FrameReview() {
   }, [dirty]);
 
   const checkpoint = () => { if (editRef.current) setHistory(h => [...h.slice(-59), clone(editRef.current!)]); };
-  const update = (i: number, point: Point) => setEdit(old => {
-    if (!old) return old;
-    const next = clone(old); next.quad[i] = point.map(v => Math.round(v * 1000) / 1000) as Point;
-    if (distance(old.quad[i], next.quad[i]) > .0001) next.checked[i] = false;
-    return next;
-  });
+  const update = (i: number, point: Point) => setEdit(old => old ? nudge(old, i, point) : old);
+  // Arrow keys nudge the active corner from anywhere on the page, no focus required.
+  useEffect(() => {
+    if (!detail || !edit) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if ((event.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
+      const delta: Record<string, Point> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      const d = delta[event.key];
+      if (!d) return;
+      event.preventDefault();
+      const p = edit.quad[active];
+      const next: Point = [p[0] + d[0] * (event.shiftKey ? .1 : 1), p[1] + d[1] * (event.shiftKey ? .1 : 1)];
+      if (next[0] < 0 || next[1] < 0 || next[0] >= detail.row.width || next[1] >= detail.row.height) return;
+      setHistory(h => [...h.slice(-59), clone(edit)]);
+      setEdit(old => old ? nudge(old, active, next) : old);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [detail, edit, active]);
   const navigate = (target: number) => { if (!busy && (!dirty || confirm("本页有未保存修订，浏览器已保留草稿。仍要切换页面吗？"))) setPage(target); };
   const save = async (status: string) => {
     if (!detail || !edit) return;
@@ -262,6 +283,9 @@ export function FrameReview() {
         {page !== null && !visiblePages.some(p => p.page === page) && <option value={page}>@{page} · 当前页</option>}
         {visiblePages.map(p => <option key={p.page} value={p.page}>@{p.page} · {tierNames[p.tier]} · {statusNames[p.status]}</option>)}
       </select><button disabled={busy || currentIndex >= visiblePages.length - 1 || !visiblePages.length} onClick={() => navigate(visiblePages[currentIndex + 1].page)}>下一页</button>
+      <span className={`fr-status ${invalid ? "is-invalid" : ""}`}>{!edit || !detail ? busy ? "读取中…" : "" : invalid || `${edit.checked.filter(Boolean).length}/4 角已确认 · ${dirty ? "有未保存修订" : detail.review ? statusNames[detail.review.status] : "尚未保存"}`}</span>
+      <button disabled={!edit || busy || !!invalid || edit.checked.every(Boolean)} onClick={() => { checkpoint(); setEdit({ ...edit, checked: [true, true, true, true] }); }}>一键确认四角</button>
+      <button className="fr-primary" disabled={!edit || busy || !!invalid || !edit.checked.every(Boolean) || !edit.side} onClick={() => void save("confirmed")}>{busy ? "保存中…" : "完成本页复核"}</button>
     </header>
     <div className="fr-tools"><label><input type="checkbox" checked={options.enabled} onChange={e => setOptions({ ...options, enabled: e.target.checked })} />自动磁吸</label>
       {([['points', '候选角点'], ['intersections', '交叉点'], ['lines', '边缘线'], ['extensions', '延长线']] as const).map(([key, title]) => <label key={key}><input type="checkbox" checked={options[key]} onChange={e => setOptions({ ...options, [key]: e.target.checked })} />{title}</label>)}
@@ -275,7 +299,7 @@ export function FrameReview() {
         localStorage.removeItem(`frame-review:${detail.source_annotations_sha256}:${detail.row.page}`);
         setReloadKey(k => k + 1);
       }}>重载本页</button>
-      <span className="fr-help">Alt 暂停磁吸 · Shift 拖动平移 · 方向键 1 px，Shift 0.1 px · 空格查看净图</span>
+      <span className="fr-help">Alt 暂停磁吸 · Shift 拖动平移 · 方向键 1 px，Shift 0.1 px · 空格查看净图 · 鼠标靠近候选点/交叉点时显示</span>
     </div>
     {error && <div className="fr-alert" role="alert">{error}</div>}
     {message && <div className="fr-message" role="status">{message}</div>}
@@ -291,18 +315,10 @@ export function FrameReview() {
         <p className="fr-policy">取粗框的正文侧内缘，沿正文分隔线排除整条鱼尾栏。鱼尾侧角点允许使用边线延长交点。</p>
         <label>鱼尾栏所在侧<select value={edit.side} onChange={e => { checkpoint(); setEdit({ ...edit, side: e.target.value, checked: [false, false, false, false] }); }}><option value="">请选择</option><option value="left">左侧</option><option value="right">右侧</option></select></label>
         <details><summary>原复核说明</summary><p>{detail.row.review_note}</p></details>
-        <div className="fr-legend"><span className="fr-legend-current">＋ 当前角点</span><span className="fr-legend-candidate">○ 候选点</span><span className="fr-legend-pixel">— 原图线段</span><span className="fr-legend-fit">┄ 拟合／延长线</span></div>
+        <div className="fr-legend"><span className="fr-legend-current">＋ 当前角点</span><span className="fr-legend-candidate">○ 候选／交叉点（靠近显示）</span><span className="fr-legend-quad">— 内容框边线</span></div>
       </aside>
-      <div className="fr-work"><div className="fr-corners">{[0, 1, 3, 2].map(i => <Corner key={`${page}-${i}`} index={i} detail={detail} point={edit.quad[i]} checked={edit.checked[i]} aids={detail.aids[i]} options={options} zoom={zoom} guides={guides} active={active === i}
+      <div className="fr-work"><div className="fr-corners">{[0, 1, 3, 2].map(i => <Corner key={`${page}-${i}`} index={i} detail={detail} point={edit.quad[i]} quad={edit.quad} checked={edit.checked[i]} aids={detail.aids[i]} options={options} zoom={zoom} guides={guides} active={active === i}
         onActive={() => setActive(i)} onStart={checkpoint} onMove={p => update(i, p)} onSearch={center => search(i, center)} />)}</div>
-        <div className="fr-save-panel">
-          <div className="fr-save-actions"><span>{invalid || `${edit.checked.filter(Boolean).length}/4 角已确认 · ${dirty ? "有未保存修订" : detail.review ? statusNames[detail.review.status] : "尚未保存"}`}</span>
-            <button disabled={busy || !!invalid || edit.checked.every(Boolean)} onClick={() => { checkpoint(); setEdit({ ...edit, checked: [true, true, true, true] }); }}>一键确认四角</button>
-            <button disabled={busy || !!invalid} onClick={() => void save("draft")}>保存草稿</button>
-            <button disabled={busy || !!invalid} onClick={() => void save("deferred")}>暂缓复核</button>
-            <button className="fr-primary" disabled={busy || !!invalid || !edit.checked.every(Boolean) || !edit.side} onClick={() => void save("confirmed")}>{busy ? "保存中…" : "完成本页复核"}</button>
-          </div><p className="fr-save-help">逐角核查后一键确认；移动角点会取消该角确认，需重新一键确认。候选点与拟合线用于辅助观察；确认后才记为人工复核，修订保存到独立人工记录。</p>
-        </div>
       </div>
     </main>}
   </div>;
