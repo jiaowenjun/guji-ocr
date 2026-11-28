@@ -18,7 +18,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'tools/eval'))
-from eval_frame_pilot import geometry, summarize
+from eval_frame_pilot import convex, geometry, summarize
 from train_frame import install_worker_loss, frame_keypoint_forward
 
 
@@ -71,6 +71,25 @@ def validate_validation(rows):
     for tier in ('core', 'challenge'):
         if not any(r['tier'] == tier and r['body_quad'] is not None for r in rows):
             raise ValueError('Both quality tiers required')
+
+
+def confirmed_validation_row(row, record, record_hash, source_hash):
+    """Promote confirmed pending pages into challenge, retaining their history."""
+    for key in ('page', 'image', 'image_sha256', 'split', 'source_group'):
+        if record.get(key) != row.get(key):
+            raise ValueError(f'Human validation {key} mismatch on page {row["page"]}')
+    if (row['split'] != 'val' or record.get('source_annotations_sha256') != source_hash or
+            record.get('status') != 'confirmed' or record.get('corner_confirmed') != [True]*4 or
+            record.get('training_allowed') is not False or
+            record.get('boundary_policy') != row['boundary_policy'] or
+            record.get('spine_side') not in ('left', 'right')):
+        raise ValueError(f'Unconfirmed or stale human validation page {row["page"]}')
+    q = np.asarray(record.get('body_quad'), dtype=float)
+    if not convex(q) or (q < 0).any() or (q >= [row['width'], row['height']]).any():
+        raise ValueError(f'Invalid human validation geometry on page {row["page"]}')
+    return dict(row, body_quad=record['body_quad'], spine_side=record['spine_side'],
+                tier='challenge' if row['tier'] == 'pending' else row['tier'],
+                prior_review_tier=row['tier'], human_record_sha256=record_hash, human_reviewed=True)
 
 
 def score_validation(rows, predictions):
@@ -184,26 +203,53 @@ def prepare(args):
     if args.work.exists():
         raise ValueError('Use a new experiment directory')
     original = json.loads(args.original.read_text())
+    training_annotations_path = args.training_annotations or args.original
+    training_annotations = json.loads(training_annotations_path.read_text())
     reviewed = load_reviewed_dataset(args.reviewed, args.original)
     rows = [r for r in reviewed['pages'] if r['split']=='val']
+    human_record_hashes = None
+    if args.human_pages_dir:
+        human_dir = args.human_pages_dir
+        human = {}
+        for path in human_dir.glob('*.json'):
+            record = json.loads(path.read_text())
+            if path.stem != f"{record.get('page', -1):04d}":
+                raise ValueError(f'Human validation filename mismatch: {path.name}')
+            human[record['page']] = (record, sha(path))
+        if len(human) != 72:
+            raise ValueError('Expected all 72 confirmed geometry pages for human-gold validation.')
+        if {r['page'] for r in rows} - human.keys():
+            raise ValueError('Human review records do not cover all validation pages.')
+        validated_rows = []
+        human_record_hashes = {}
+        for row in rows:
+            record, record_hash = human[row['page']]
+            row = confirmed_validation_row(row, record, record_hash, sha(args.reviewed))
+            validated_rows.append(row)
+            human_record_hashes[f'{record["page"]:04d}.json'] = record_hash
+        rows = validated_rows
     validate_validation(rows)
-    identity = data_identity(args.data, original)
+    identity = data_identity(args.data, training_annotations)
     if identity['counts'] != {'train':795,'val':38}:
         raise ValueError('This controlled experiment uses the frozen 795/38 split')
     args.work.mkdir(parents=True)
     write(args.work/'validation.json', {'pages': rows, 'reviewed_annotations_sha256': sha(args.reviewed),
-                                      'quality': reviewed['quality']})
+                                      'quality': ('Manually confirmed four-corner records; page records do not contain reviewer names.'
+                                                  if human_record_hashes else reviewed['quality']),
+                                      'human_validation_record_hashes': human_record_hashes})
     write(args.work/'data-identity.json', identity)
     protocol = {'schema_version':1, 'purpose':'bounded fine-tune, new optimizer; not resume or automatic release',
                 'initial_weights_sha256':sha(args.weights), 'source_annotations_sha256':sha(args.original),
+                'training_annotations_sha256':sha(training_annotations_path),
                 'data_config_sha256':sha(args.data/'data.json'), 'data_identity_sha256':sha(args.work/'data-identity.json'),
                 'validation_sha256':sha(args.work/'validation.json'), 'reviewed_annotations_sha256':sha(args.reviewed),
+                'human_validation_record_hashes':human_record_hashes,
                 'max_epochs':60, 'eval_every':5, 'patience_epochs':20, 'min_delta_px':.2, 'challenge_margin_px':.5,
                 'lr0':.0001, 'warmup_bias_lr':0.0, 'imgsz':960, 'batch':24, 'nbs':24, 'loss':'smooth_l1', 'seed':20261127,
                 'selection':'minimum core-val missing-penalized mean corner error; no missing/Pass@8 regression in either tier; challenge mean <= baseline+0.5px',
                 'test_used_for_selection':False, 'source_files': {str(p.relative_to(ROOT)):sha(p) for p in
                     [Path(__file__),ROOT/'tools/train/train_frame.py',ROOT/'tools/train/run_frame_finetune_126.sh',
-                     ROOT/'tools/eval/eval_frame_pilot.py']}}
+                     ROOT/'tools/train/run_frame_human30_126.sh',ROOT/'tools/eval/eval_frame_pilot.py']}}
     write(args.work/'protocol.json', protocol)
     print(json.dumps({k:protocol[k] for k in ('max_epochs','lr0','eval_every','patience_epochs','validation_sha256')}))
 
@@ -219,15 +265,23 @@ def train(args):
     if (work/'started.json').exists() or (work/'run').exists():
         raise ValueError('Experiment already started; never silently overwrite or restart')
     protocol = json.loads((work/'protocol.json').read_text())
+    training_annotations_path = args.training_annotations or args.original
     checks = [(args.weights,protocol['initial_weights_sha256']), (args.original,protocol['source_annotations_sha256']),
+              (training_annotations_path,protocol.get('training_annotations_sha256', protocol['source_annotations_sha256'])),
               (data/'data.json',protocol['data_config_sha256']), (work/'data-identity.json',protocol['data_identity_sha256']),
               (work/'validation.json',protocol['validation_sha256'])]
+    if protocol.get('human_validation_record_hashes'):
+        if args.human_pages_dir is None:
+            raise ValueError('This experiment requires its frozen human validation records.')
+        checks += [(args.human_pages_dir/name, digest)
+                   for name, digest in protocol['human_validation_record_hashes'].items()]
     checks += [(ROOT/p,digest) for p,digest in protocol['source_files'].items()]
     if any(sha(p)!=digest for p,digest in checks):
         raise ValueError('Frozen experiment input changed')
     original = json.loads(args.original.read_text())
+    training_annotations = json.loads(training_annotations_path.read_text())
     expected = json.loads((work/'data-identity.json').read_text())
-    actual = data_identity(data, original)
+    actual = data_identity(data, training_annotations)
     if actual != expected:
         raise ValueError('Training images or labels changed after the local snapshot')
     rows = json.loads((work/'validation.json').read_text())['pages']
@@ -266,6 +320,10 @@ def main():
     p.add_argument('--data', type=Path, required=True)
     p.add_argument('--weights', type=Path, required=True)
     p.add_argument('--original', type=Path, required=True)
+    p.add_argument('--training-annotations', type=Path,
+                   help='Optional separate training label snapshot; source validation identities stay bound to --original.')
+    p.add_argument('--human-pages-dir', type=Path,
+                   help='Use manually confirmed held-out pages for geometry selection instead of silver coordinates.')
     p.add_argument('--reviewed', type=Path, default=ROOT/'kangxi-gold/frame-geometry-eval-v1/annotations.json')
     p.add_argument('--device', default='0,1')
     args = p.parse_args()

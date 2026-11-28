@@ -109,9 +109,26 @@ class ReviewService:
         self.annotation_hash = sha(self.data/'annotations.json')
         self.dataset = json.loads((self.data/'annotations.json').read_text())
         self.rows = {r['page']: r for r in self.dataset['pages']}
+        if self.dataset.get('review_context') == 'training_label_audit':
+            parent = ROOT/'kangxi-gold/frame-full-v1/annotations.json'
+            if self.dataset.get('source_annotations_sha256') != sha(parent):
+                raise ValueError('训练抽查批次绑定的原始训练标注已经变化')
+            source = {r['page']: r for r in json.loads(parent.read_text())['pages']}
+            for row in self.rows.values():
+                original = source.get(row['page'])
+                if (original is None or original['split'] != 'train' or row.get('split') != 'train' or
+                        row.get('training_allowed') is not False or
+                        row.get('image_sha256') != original['image_sha256'] or
+                        row.get('body_quad') != original['body_quad']):
+                    raise ValueError('训练抽查批次含有变更、非训练或可训练页面')
+                record_hash = hashlib.sha256(json.dumps(original, ensure_ascii=False, sort_keys=True,
+                                                        separators=(',', ':')).encode()).hexdigest()
+                if row.get('source_record_sha256') != record_hash:
+                    raise ValueError(f'训练抽查源标注校验失败：{row["page"]}')
         self.audits = {}
         for kind in ('blind', 'assisted'):
-            payload = json.loads((self.data/f'evidence/{kind}/audit.json').read_text())
+            path = self.data/f'evidence/{kind}/audit.json'
+            payload = json.loads(path.read_text()) if path.exists() else {'pages': []}
             self.audits[kind] = {r['page']: r.get('audit') for r in payload['pages']}
         if images is None:
             manifest = ROOT/'kangxi-gold/manifest.json'
@@ -120,7 +137,7 @@ class ReviewService:
 
     def row(self, page):
         if type(page) is not int or page not in self.rows:
-            raise ValueError('页码不在冻结复核清单内')
+            raise ValueError('页码不在当前内容框复核清单内')
         return self.rows[page]
 
     def image(self, row):
@@ -140,10 +157,23 @@ class ReviewService:
 
     def index(self):
         rows = []
+        priorities = {}
+        if self.dataset.get('review_context') == 'training_label_audit':
+            audit_path = self.data/'pixel-audit/audit.json'
+            if audit_path.exists():
+                audit = json.loads(audit_path.read_text())
+                if audit.get('batch_annotations_sha256') != self.annotation_hash:
+                    raise ValueError('训练抽查优先级报告与当前批次不匹配')
+                priorities = {r['page']: r['pixel_audit']['priority'] for r in audit['pages']}
         for row in self.rows.values():
             saved = self.saved(row['page'])
             rows.append({k: row[k] for k in ('page', 'tier', 'split', 'review_note')})
             rows[-1].update(status=saved['status'] if saved else 'unreviewed', revision=saved['revision'] if saved else 0)
+            if row['page'] in priorities:
+                rows[-1]['audit_priority'] = priorities[row['page']]
+        if priorities:
+            priority_order = {'high': 0, 'medium': 1, 'low': 2}
+            rows.sort(key=lambda row: (priority_order.get(row.get('audit_priority'), 3), row['page']))
         return {'pages': rows, 'source_annotations_sha256': self.annotation_hash,
                 'dataset_id': self.dataset['dataset_id']}
 
@@ -155,7 +185,8 @@ class ReviewService:
             raise ValueError('搜索中心超出原图范围')
         lines = pixel_lines(self.image(row), center)
         points = []
-        for key, label in (('body_quad', '银标参考'), ('candidate_quad', '待复核提案'), ('original_reference_quad', '旧参考')):
+        source_label = '当前训练标签' if self.dataset.get('review_context') == 'training_label_audit' else '银标参考'
+        for key, label in (('body_quad', source_label), ('candidate_quad', '待复核提案'), ('original_reference_quad', '旧参考')):
             if row.get(key):
                 p = row[key][corner]
                 if not any(np.linalg.norm(np.array(x['point'])-p) < .2 for x in points):
@@ -257,7 +288,16 @@ class ReviewService:
 
 if __name__ == '__main__':
     try:
-        result = ReviewService().dispatch(json.load(sys.stdin))
+        request = json.load(sys.stdin)
+        scope = request.pop('scope', 'geometry-eval-v1')
+        if scope == 'geometry-eval-v1':
+            service = ReviewService()
+        elif scope == 'training-audit-v1':
+            data = ROOT/'kangxi-gold/frame-training-audit-v1'
+            service = ReviewService(data, data/'reviews')
+        else:
+            raise ValueError('未知内容框复核范围')
+        result = service.dispatch(request)
         print(json.dumps({'ok': True, **result}, ensure_ascii=False, allow_nan=False))
     except (ValueError, OSError, KeyError, TypeError) as error:
         print(json.dumps({'ok': False, 'error': str(error), 'conflict': isinstance(error, Conflict)}, ensure_ascii=False))

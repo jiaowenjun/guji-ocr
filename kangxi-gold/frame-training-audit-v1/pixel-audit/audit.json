@@ -1,0 +1,2802 @@
+{
+  "schema_version": 1,
+  "scope": "train-only label QA sample",
+  "batch_annotations_sha256": "8b293441bfdd959eb689f189eaad83a0dc999a93566b1f4e6cdd81885ec249cf",
+  "source_annotations_sha256": "9cf5e78a8f48ffc3c7df82e3433eb5c684f401841c582b862389e36297682bce",
+  "auditor_sha256": "11808701223c26ec016f7ee2959dbd68fbf3c737b317211248771cffe009993e",
+  "locator_sha256": "f06f4ac118e80238469fd25390b1c0cc6447ab2a8647f4df789ed7b1008fc669",
+  "quality": "Independent pixel proposals for prioritizing human review; not ground truth and not used to change labels.",
+  "thresholds": [
+    90,
+    120,
+    150
+  ],
+  "triage": {
+    "high": {
+      "pages": 12,
+      "page_numbers": [
+        325,
+        400,
+        427,
+        645,
+        705,
+        707,
+        886,
+        901,
+        934,
+        1018,
+        1040,
+        1191
+      ]
+    },
+    "medium": {
+      "pages": 11,
+      "page_numbers": [
+        448,
+        528,
+        558,
+        607,
+        794,
+        879,
+        968,
+        1086,
+        1135,
+        1156,
+        1310
+      ]
+    },
+    "low": {
+      "pages": 7,
+      "page_numbers": [
+        312,
+        377,
+        381,
+        557,
+        560,
+        699,
+        1343
+      ]
+    }
+  },
+  "pages": [
+    {
+      "page": 312,
+      "image": "0312.jpg",
+      "image_sha256": "ac6a89dd08818c9a8e020673c6cb71d39ecf870592fc222e0732a9bb6dbd9c2b",
+      "width": 1130,
+      "height": 1679,
+      "status": "first",
+      "source_group": "pages-0300-0319",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "frame-pilot-v1 agent-reviewed reference",
+      "review_note": "special_page_type",
+      "body_quad": [
+        [
+          51.16,
+          168.5
+        ],
+        [
+          1008.5,
+          163.5
+        ],
+        [
+          1007.5,
+          1568.5
+        ],
+        [
+          52.9,
+          1562.5
+        ]
+      ],
+      "spine_side": "left",
+      "split": "train",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "d31a065d721e860a4839b66cec4f4fd51900b1664ad5ef825302b0324da93cac",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            50.284,
+            168.891
+          ],
+          [
+            1008.556,
+            163.377
+          ],
+          [
+            1007.511,
+            1568.415
+          ],
+          [
+            54.464,
+            1562.794
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          0.959,
+          0.135,
+          0.086,
+          1.591
+        ],
+        "mean_corner_delta_px": 0.6928875606290721,
+        "max_corner_delta_px": 1.5913931003997903,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.699,
+          0.303,
+          0.539,
+          0.412
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 0.9955591049269911,
+          "right": 0.8572577786270358,
+          "bottom": 1.2774100613145036,
+          "left": 1.4228915034924994
+        },
+        "priority": "low",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 325,
+      "image": "0325.jpg",
+      "image_sha256": "97e5130ea701a7b5e936c98e8f9a7917aac953788cc0e385e81c26ad9b6fad5c",
+      "width": 1130,
+      "height": 1698,
+      "status": "first",
+      "source_group": "pages-0320-0339",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          99.14,
+          155.09
+        ],
+        [
+          1066.57,
+          163.37
+        ],
+        [
+          1073.62,
+          1572.71
+        ],
+        [
+          101.96,
+          1585.77
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "c132cf0cc7aae4175b0aeb41219a6f83f8685d50d8614ee6a0ced1d4114d71c7",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            102.742,
+            155.113
+          ],
+          [
+            1073.035,
+            161.42
+          ],
+          [
+            1072.361,
+            1574.286
+          ],
+          [
+            105.386,
+            1586.38
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          3.602,
+          6.753,
+          2.017,
+          3.48
+        ],
+        "mean_corner_delta_px": 3.9629446590775386,
+        "max_corner_delta_px": 6.752682800191487,
+        "flags": [
+          "threshold_instability",
+          "curved_edge_not_represented_by_quad"
+        ],
+        "corner_threshold_spread_px": [
+          0.348,
+          2.075,
+          0.952,
+          0.445
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.6208368866714067,
+          "right": 3.2445191165153573,
+          "bottom": 1.7118955276244832,
+          "left": 4.437048242103063
+        },
+        "priority": "high",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 377,
+      "image": "0377.jpg",
+      "image_sha256": "dfcf108f7e804ab76a1ea60d2c6fa03e88606e39b32acc19ee1ea27c22c466ee",
+      "width": 1130,
+      "height": 1674,
+      "status": "first",
+      "source_group": "pages-0360-0379",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          106.17,
+          129.55
+        ],
+        [
+          1065.46,
+          129.2
+        ],
+        [
+          1072.55,
+          1547.89
+        ],
+        [
+          116.0,
+          1558.75
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "71d47de9e2596bbd1ffb00e06955950de727109a5b2c6cb48de81b76dab7437f",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            105.374,
+            129.204
+          ],
+          [
+            1065.163,
+            129.493
+          ],
+          [
+            1072.24,
+            1549.222
+          ],
+          [
+            115.239,
+            1557.186
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          0.868,
+          0.417,
+          1.368,
+          1.739
+        ],
+        "mean_corner_delta_px": 1.0980156452189986,
+        "max_corner_delta_px": 1.7393150950877871,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.33,
+          0.559,
+          0.424,
+          0.558
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 0.7520405586745197,
+          "right": 1.2446004078526585,
+          "bottom": 1.2853661120042033,
+          "left": 1.4548637173549508
+        },
+        "priority": "low",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 381,
+      "image": "0381.jpg",
+      "image_sha256": "b27a80956f93f4be4c632773d6e594328acfc141c02984d2decfde67e6862c53",
+      "width": 1130,
+      "height": 1667,
+      "status": "first",
+      "source_group": "pages-0380-0399",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          111.82,
+          155.52
+        ],
+        [
+          1063.3,
+          155.42
+        ],
+        [
+          1066.78,
+          1546.27
+        ],
+        [
+          116.91,
+          1549.25
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "3a6114bd2d3b4aedd7aed5e93b864a5d59c050e956771458a594b0fb199b6ded",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            112.488,
+            156.377
+          ],
+          [
+            1063.194,
+            155.5
+          ],
+          [
+            1066.415,
+            1544.927
+          ],
+          [
+            118.511,
+            1548.076
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.087,
+          0.133,
+          1.392,
+          1.985
+        ],
+        "mean_corner_delta_px": 1.1491049819063934,
+        "max_corner_delta_px": 1.985315340191564,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.846,
+          0.376,
+          0.758,
+          0.64
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 0.7648416090439581,
+          "right": 0.7422546935765238,
+          "bottom": 1.6307160636976732,
+          "left": 1.62411901957349
+        },
+        "priority": "low",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 400,
+      "image": "0400.jpg",
+      "image_sha256": "a121544b85cba05aad54c959a1b6e7d76f77144d80de2988bbe3317e87ac7da4",
+      "width": 1130,
+      "height": 1661,
+      "status": "first",
+      "source_group": "pages-0400-0419",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          58.6,
+          136.59
+        ],
+        [
+          1010.72,
+          133.87
+        ],
+        [
+          1001.69,
+          1539.8
+        ],
+        [
+          53.34,
+          1539.35
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "f4992403d6708883127d19ed9a61efd8c5bc6282d52d002740e03d526bc99cbe",
+      "pixel_audit": {
+        "status": "failed",
+        "error": "no supported fish-tail separator",
+        "priority": "high",
+        "priority_policy": "A failed independent locator is high-priority for visual review."
+      }
+    },
+    {
+      "page": 427,
+      "image": "0427.jpg",
+      "image_sha256": "9735cdb89e2cdb7f96c817472ea8b17b1ab818f2a8bf093e3a29567725c5a9e3",
+      "width": 1130,
+      "height": 1736,
+      "status": "first",
+      "source_group": "pages-0420-0439",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "frame-pilot-v1 agent-reviewed reference",
+      "review_note": "separator_support_stratum",
+      "body_quad": [
+        [
+          75.5,
+          156.5
+        ],
+        [
+          1061.64,
+          153.5
+        ],
+        [
+          1072.5,
+          1601.5
+        ],
+        [
+          89.5,
+          1606.5
+        ]
+      ],
+      "spine_side": "right",
+      "split": "train",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "596e569d283e86179be652920fa4ffc1696d50e4c7cc3957838848ec1d60f876",
+      "pixel_audit": {
+        "status": "failed",
+        "error": "no supported fish-tail separator",
+        "priority": "high",
+        "priority_policy": "A failed independent locator is high-priority for visual review."
+      }
+    },
+    {
+      "page": 448,
+      "image": "0448.jpg",
+      "image_sha256": "038a45b665e883f7612207b037d1d218fbfe675bb21e63a2f6cf76aff5670ca8",
+      "width": 1130,
+      "height": 1663,
+      "status": "first",
+      "source_group": "pages-0440-0459",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          73.17,
+          167.02
+        ],
+        [
+          1028.46,
+          158.41
+        ],
+        [
+          1027.11,
+          1557.03
+        ],
+        [
+          74.89,
+          1541.67
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "212b2afad473e36987bab7b0eeea0a2aabc6a17230c4c3664cadc052c9d17f5d",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            72.599,
+            167.762
+          ],
+          [
+            1028.585,
+            159.742
+          ],
+          [
+            1025.966,
+            1557.762
+          ],
+          [
+            74.589,
+            1541.787
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          0.936,
+          1.338,
+          1.358,
+          0.323
+        ],
+        "mean_corner_delta_px": 0.9888024158447405,
+        "max_corner_delta_px": 1.3581457948246831,
+        "flags": [
+          "threshold_instability"
+        ],
+        "corner_threshold_spread_px": [
+          0.406,
+          0.657,
+          0.685,
+          4.136
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.4000032030831615,
+          "right": 1.0262983953211005,
+          "bottom": 0.8872286404990517,
+          "left": 0.6285301568352536
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 528,
+      "image": "0528.jpg",
+      "image_sha256": "70f4815fd8cd92208c623d64690d987c737475793b14ac2cf49867bf066da538",
+      "width": 1130,
+      "height": 1667,
+      "status": "first",
+      "source_group": "pages-0520-0539",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          64.5,
+          167.72
+        ],
+        [
+          1021.07,
+          160.9
+        ],
+        [
+          1021.84,
+          1553.06
+        ],
+        [
+          69.68,
+          1549.09
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "c835cf683d00a42ad9c28a23b9e4e12c62b24327fcf8cd1f1573011c33d65de1",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            66.032,
+            168.097
+          ],
+          [
+            1021.415,
+            161.506
+          ],
+          [
+            1021.791,
+            1553.668
+          ],
+          [
+            69.996,
+            1548.926
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.578,
+          0.697,
+          0.61,
+          0.356
+        ],
+        "mean_corner_delta_px": 0.8102557330367116,
+        "max_corner_delta_px": 1.577704978758702,
+        "flags": [
+          "threshold_instability",
+          "bottom_endpoint_noise"
+        ],
+        "corner_threshold_spread_px": [
+          0.959,
+          1.001,
+          0.645,
+          3.47
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.0042571562632017,
+          "right": 1.0262901091343564,
+          "bottom": 0.8478025019927825,
+          "left": 2.081334792219894
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 557,
+      "image": "0557.jpg",
+      "image_sha256": "92df5d4b24a59dfd85fc05b337e0566cd29b7c9b3253c4fb63b798b323379dc6",
+      "width": 1130,
+      "height": 1679,
+      "status": "first",
+      "source_group": "pages-0540-0559",
+      "action": "accept_reviewed",
+      "page_type": "index",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          113.36,
+          139.28
+        ],
+        [
+          1070.49,
+          142.18
+        ],
+        [
+          1063.42,
+          1555.07
+        ],
+        [
+          105.2,
+          1556.99
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "803e111f2b282ba45988d5d807c0a8a5cb2e2a557f7ea9a645db427ced3b4b2c",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            113.836,
+            140.455
+          ],
+          [
+            1069.852,
+            143.196
+          ],
+          [
+            1061.524,
+            1556.781
+          ],
+          [
+            106.159,
+            1557.623
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.268,
+          1.2,
+          2.554,
+          1.149
+        ],
+        "mean_corner_delta_px": 1.5426056993382815,
+        "max_corner_delta_px": 2.5538866458793246,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.8,
+          0.626,
+          1.196,
+          0.188
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.506370149598399,
+          "right": 1.4375050106788874,
+          "bottom": 1.8024425411013454,
+          "left": 1.2416316745138543
+        },
+        "priority": "low",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 558,
+      "image": "0558.jpg",
+      "image_sha256": "22daf63e610a3d794a3f40ab1f01f9de4fcf4b2a589e34016708688a08231f55",
+      "width": 1130,
+      "height": 1679,
+      "status": "first",
+      "source_group": "pages-0540-0559",
+      "action": "accept_reviewed",
+      "page_type": "index",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          50.62,
+          139.08
+        ],
+        [
+          1014.94,
+          130.03
+        ],
+        [
+          1024.44,
+          1558.86
+        ],
+        [
+          59.51,
+          1561.4
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "089041e2d66f35e3344213c77588c7dc894e5787a87ff39f53e4163bcb235065",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            50.685,
+            140.926
+          ],
+          [
+            1014.861,
+            131.093
+          ],
+          [
+            1021.441,
+            1557.048
+          ],
+          [
+            61.724,
+            1560.468
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.847,
+          1.066,
+          3.504,
+          2.402
+        ],
+        "mean_corner_delta_px": 2.204787408157969,
+        "max_corner_delta_px": 3.503904250974871,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.475,
+          0.423,
+          0.434,
+          0.516
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.7309748965404537,
+          "right": 2.1442364891475787,
+          "bottom": 1.9757130628547654,
+          "left": 1.6076453386766985
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 560,
+      "image": "0560.jpg",
+      "image_sha256": "d78e0d06b0090c2413ee5166b2c3aa82fb47a56e2f0449ac675d92d6c904e53e",
+      "width": 1130,
+      "height": 1678,
+      "status": "first",
+      "source_group": "pages-0560-0579",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          51.52,
+          142.46
+        ],
+        [
+          1009.58,
+          139.35
+        ],
+        [
+          1025.81,
+          1558.63
+        ],
+        [
+          58.61,
+          1561.71
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "0d1d5917bb21e74d312565b60c33fcfdf072e38ddd83da0915641250031c4278",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            49.713,
+            144.241
+          ],
+          [
+            1010.111,
+            139.54
+          ],
+          [
+            1025.213,
+            1557.53
+          ],
+          [
+            60.65,
+            1560.374
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          2.537,
+          0.564,
+          1.252,
+          2.439
+        ],
+        "mean_corner_delta_px": 1.6978102908428978,
+        "max_corner_delta_px": 2.5371657415312914,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.759,
+          0.856,
+          0.387,
+          0.857
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.3361446449583978,
+          "right": 0.8109372080497451,
+          "bottom": 2.0256591187010597,
+          "left": 1.6080087261947893
+        },
+        "priority": "low",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 607,
+      "image": "0607.jpg",
+      "image_sha256": "d93a4772b468d925db2c36587fe07cc912b510cfb26a1c362d1b7f557bdd7a56",
+      "width": 1130,
+      "height": 1765,
+      "status": "first",
+      "source_group": "pages-0600-0619",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          60.69,
+          146.81
+        ],
+        [
+          1064.42,
+          159.44
+        ],
+        [
+          1053.34,
+          1636.61
+        ],
+        [
+          50.84,
+          1636.38
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "280823636313e1dbb4b5110ab7d047c45da12450283e4ce8d7af3928f8e781af",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            60.922,
+            147.837
+          ],
+          [
+            1063.187,
+            160.884
+          ],
+          [
+            1051.462,
+            1636.474
+          ],
+          [
+            52.017,
+            1635.171
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.053,
+          1.899,
+          1.883,
+          1.687
+        ],
+        "mean_corner_delta_px": 1.6304751406046867,
+        "max_corner_delta_px": 1.8987956709452434,
+        "flags": [
+          "threshold_instability"
+        ],
+        "corner_threshold_spread_px": [
+          0.399,
+          0.622,
+          4.139,
+          0.852
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.6419225355378613,
+          "right": 2.1122096854811843,
+          "bottom": 1.0043469630321396,
+          "left": 1.0181382910790657
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 645,
+      "image": "0645.jpg",
+      "image_sha256": "3ee7edf0378800f7aef9310ee3b3b4bf1efe825205d53731624fc3fdb8cfac5f",
+      "width": 1130,
+      "height": 1707,
+      "status": "first",
+      "source_group": "pages-0640-0659",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          73.34,
+          165.33
+        ],
+        [
+          1049.5,
+          173.38
+        ],
+        [
+          1031.87,
+          1583.86
+        ],
+        [
+          64.23,
+          1578.3
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "db4d4a243213811e837bd29623db725ce96242a2ae864c4089c7a706e7f3c1ea",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            72.73,
+            166.845
+          ],
+          [
+            1042.827,
+            174.511
+          ],
+          [
+            1031.306,
+            1582.692
+          ],
+          [
+            62.817,
+            1579.192
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.633,
+          6.768,
+          1.297,
+          1.671
+        ],
+        "mean_corner_delta_px": 2.842350630487252,
+        "max_corner_delta_px": 6.768167403367031,
+        "flags": [
+          "threshold_instability",
+          "curved_edge_not_represented_by_quad"
+        ],
+        "corner_threshold_spread_px": [
+          0.54,
+          0.877,
+          2.618,
+          0.421
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.6747174563887086,
+          "right": 3.8145459293868496,
+          "bottom": 1.2046426043923928,
+          "left": 1.9335172585526434
+        },
+        "priority": "high",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 699,
+      "image": "0699.jpg",
+      "image_sha256": "b7cc9eb61c3778bbfaa189ed6425223bb53135c93dbf0508c0497cb5fd72265d",
+      "width": 1130,
+      "height": 1696,
+      "status": "first",
+      "source_group": "pages-0680-0699",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "agent-guided local pixel measurement",
+      "review_note": "rare_proposal_issue:proposal_failed",
+      "body_quad": [
+        [
+          72.67,
+          142.04
+        ],
+        [
+          1037.77,
+          136.05
+        ],
+        [
+          1050.28,
+          1566.0
+        ],
+        [
+          85.69,
+          1576.72
+        ]
+      ],
+      "spine_side": "right",
+      "split": "train",
+      "proposal_issues": [
+        "proposal_failed"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "rare_proposal_issue:proposal_failed"
+      ],
+      "source_record_sha256": "8c915cf568fbf2c2fd1757979a6cd337cd29a8eab4b2f57f16b4dec29ec86667",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            72.052,
+            143.745
+          ],
+          [
+            1035.729,
+            137.064
+          ],
+          [
+            1049.703,
+            1564.874
+          ],
+          [
+            86.376,
+            1575.819
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.814,
+          2.279,
+          1.265,
+          1.132
+        ],
+        "mean_corner_delta_px": 1.6225531973121616,
+        "max_corner_delta_px": 2.2790078981872175,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.367,
+          0.76,
+          0.673,
+          0.497
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.969994041730763,
+          "right": 2.3894088215110965,
+          "bottom": 1.3354963334278636,
+          "left": 0.6582975987333639
+        },
+        "priority": "low",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 705,
+      "image": "0705.jpg",
+      "image_sha256": "326dc4649b0af89ff31cfd05de11dd98695e3bb7b8c0bba24745cf6b2d7d986f",
+      "width": 1130,
+      "height": 1696,
+      "status": "first",
+      "source_group": "pages-0700-0719",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "rare_proposal_issue:outer_fit",
+      "split": "train",
+      "body_quad": [
+        [
+          103.5,
+          153.56
+        ],
+        [
+          1073.55,
+          168.95
+        ],
+        [
+          1068.28,
+          1572.03
+        ],
+        [
+          90.2,
+          1580.06
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "outer_fit"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "rare_proposal_issue:outer_fit"
+      ],
+      "source_record_sha256": "127f41d0b9d86a3af8a2cb0c61b1cbd644f9a62c846cd5966cbc053cd49ae7e4",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            99.04,
+            153.38
+          ],
+          [
+            1072.502,
+            168.116
+          ],
+          [
+            1067.98,
+            1571.999
+          ],
+          [
+            101.752,
+            1580.864
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          4.464,
+          1.339,
+          0.302,
+          11.58
+        ],
+        "mean_corner_delta_px": 4.4211308859895055,
+        "max_corner_delta_px": 11.579944732165174,
+        "flags": [
+          "curved_edge_not_represented_by_quad"
+        ],
+        "corner_threshold_spread_px": [
+          0.343,
+          0.88,
+          0.666,
+          1.902
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 0.8287030686903619,
+          "right": 1.5239559828720757,
+          "bottom": 1.631275228385675,
+          "left": 6.634508298786897
+        },
+        "priority": "high",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 707,
+      "image": "0707.jpg",
+      "image_sha256": "ab4a18c5d39b380f06a74756f2c568ec22ed6b784790b01c594e11394a5bb536",
+      "width": 1130,
+      "height": 1697,
+      "status": "first",
+      "source_group": "pages-0700-0719",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "rare_proposal_issue:top_fit",
+      "split": "train",
+      "body_quad": [
+        [
+          95.04,
+          176.5
+        ],
+        [
+          1069.85,
+          171.54
+        ],
+        [
+          1068.1,
+          1571.69
+        ],
+        [
+          96.84,
+          1577.99
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "top_fit"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "rare_proposal_issue:top_fit"
+      ],
+      "source_record_sha256": "5940d89a5ac66dc9f0424a56abef91235b6835d7b1fd420f3e753500b634a3bd",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            93.801,
+            175.519
+          ],
+          [
+            1065.904,
+            177.13
+          ],
+          [
+            1067.279,
+            1570.516
+          ],
+          [
+            97.912,
+            1580.092
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.58,
+          6.842,
+          1.433,
+          2.36
+        ],
+        "mean_corner_delta_px": 3.053737330413434,
+        "max_corner_delta_px": 6.842442254049306,
+        "flags": [
+          "threshold_instability",
+          "curved_edge_not_represented_by_quad"
+        ],
+        "corner_threshold_spread_px": [
+          0.661,
+          2.524,
+          0.639,
+          0.447
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 5.192202028795418,
+          "right": 3.839879560699546,
+          "bottom": 1.6727114056573098,
+          "left": 1.0556984401286968
+        },
+        "priority": "high",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 794,
+      "image": "0794.jpg",
+      "image_sha256": "06fcd34477fc5df48e9124b83d231cf695eafa385d23744f550401fd3fa824f6",
+      "width": 1130,
+      "height": 1665,
+      "status": "first",
+      "source_group": "pages-0780-0799",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          49.36,
+          175.35
+        ],
+        [
+          1006.1,
+          167.37
+        ],
+        [
+          1008.29,
+          1548.23
+        ],
+        [
+          52.77,
+          1541.23
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "8e2674772e3ae923495ddc769af2e5cd48ccdc9a635472227a84168025f1e315",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            51.27,
+            174.918
+          ],
+          [
+            1005.877,
+            169.382
+          ],
+          [
+            1006.462,
+            1547.69
+          ],
+          [
+            52.075,
+            1542.282
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.958,
+          2.024,
+          1.906,
+          1.261
+        ],
+        "mean_corner_delta_px": 1.7873753398112446,
+        "max_corner_delta_px": 2.024320379781825,
+        "flags": [
+          "threshold_instability"
+        ],
+        "corner_threshold_spread_px": [
+          0.609,
+          2.394,
+          0.284,
+          0.979
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.5940650089579491,
+          "right": 1.3979606183257829,
+          "bottom": 1.0881042218488346,
+          "left": 1.990405880550263
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 879,
+      "image": "0879.jpg",
+      "image_sha256": "20f3b7d163a32f7bd0d6bda2842abcebddcac1cb17e168172143c42dc78aa392",
+      "width": 1130,
+      "height": 1731,
+      "status": "first",
+      "source_group": "pages-0860-0879",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          54.86,
+          168.3
+        ],
+        [
+          1037.29,
+          179.45
+        ],
+        [
+          1028.37,
+          1606.98
+        ],
+        [
+          48.7,
+          1606.79
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "f5b0ec544507e857fc0dcdf83f0e2501bcbe1b471f82a6ff8eb0c2bcb1e6abf6",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            53.167,
+            168.257
+          ],
+          [
+            1032.388,
+            181.075
+          ],
+          [
+            1028.947,
+            1606.869
+          ],
+          [
+            48.262,
+            1606.076
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.694,
+          5.164,
+          0.588,
+          0.838
+        ],
+        "mean_corner_delta_px": 2.070772002830075,
+        "max_corner_delta_px": 5.164322704866576,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.429,
+          0.364,
+          0.735,
+          0.562
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.4012578091632917,
+          "right": 2.874238397398903,
+          "bottom": 1.1316723273511797,
+          "left": 1.8799643031821742
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 886,
+      "image": "0886.jpg",
+      "image_sha256": "0d6dc842072a3e48d8e2e422c0a4cca1874729bc9f0f8e97382bb557dcd0fba9",
+      "width": 1130,
+      "height": 1733,
+      "status": "first",
+      "source_group": "pages-0880-0899",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          74.66,
+          158.27
+        ],
+        [
+          1053.96,
+          146.83
+        ],
+        [
+          1049.74,
+          1592.38
+        ],
+        [
+          69.25,
+          1600.49
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "fadb482ad144944799484ba38a161edce292570e85804e2cbd82ab3805963548",
+      "pixel_audit": {
+        "status": "failed",
+        "error": "no supported fish-tail separator",
+        "priority": "high",
+        "priority_policy": "A failed independent locator is high-priority for visual review."
+      }
+    },
+    {
+      "page": 901,
+      "image": "0901.jpg",
+      "image_sha256": "a4dedea60d02331b85893509f7582a4928218648176045de05e9ffa6fe2eb1d8",
+      "width": 1130,
+      "height": 1742,
+      "status": "first",
+      "source_group": "pages-0900-0919",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "frame-pilot-v1 agent-reviewed reference",
+      "review_note": "separator_support_stratum",
+      "body_quad": [
+        [
+          45.5,
+          120.5
+        ],
+        [
+          1031.28,
+          119.5
+        ],
+        [
+          1040.62,
+          1607.5
+        ],
+        [
+          49.5,
+          1616.5
+        ]
+      ],
+      "spine_side": "right",
+      "split": "train",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "3ca9750f28ec8784fa9577d1fe0af0c68dc80bfb2a7e518a0328cc1021a749dd",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            45.483,
+            120.379
+          ],
+          [
+            1038.058,
+            119.339
+          ],
+          [
+            1037.033,
+            1607.957
+          ],
+          [
+            49.012,
+            1616.111
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          0.122,
+          6.78,
+          3.616,
+          0.624
+        ],
+        "mean_corner_delta_px": 2.7855415768339373,
+        "max_corner_delta_px": 6.779911872583616,
+        "flags": [
+          "threshold_instability",
+          "curved_edge_not_represented_by_quad"
+        ],
+        "corner_threshold_spread_px": [
+          0.244,
+          4.52,
+          5.052,
+          0.701
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 3.1516356121707134,
+          "right": 2.320163258815171,
+          "bottom": 2.8294295581599727,
+          "left": 0.9165472836562543
+        },
+        "priority": "high",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 934,
+      "image": "0934.jpg",
+      "image_sha256": "b3d54fa910637a46736e069ac2294405c3057c5e43c4667e611a4ae4aef1bda6",
+      "width": 1130,
+      "height": 1689,
+      "status": "first",
+      "source_group": "pages-0920-0939",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          75.19,
+          203.21
+        ],
+        [
+          1039.17,
+          193.05
+        ],
+        [
+          1044.71,
+          1567.94
+        ],
+        [
+          85.37,
+          1560.94
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "a5ad70f1c3d72ed6634b1bdc901a04230228e151d6601e3e52812fb85f7f439e",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            76.644,
+            202.922
+          ],
+          [
+            1040.673,
+            191.581
+          ],
+          [
+            1036.298,
+            1569.095
+          ],
+          [
+            79.695,
+            1565.016
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          1.482,
+          2.102,
+          8.491,
+          6.987
+        ],
+        "mean_corner_delta_px": 4.765479516362738,
+        "max_corner_delta_px": 8.49092274137508,
+        "flags": [
+          "curved_edge_not_represented_by_quad"
+        ],
+        "corner_threshold_spread_px": [
+          0.59,
+          0.428,
+          0.467,
+          0.49
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.4374553504040704,
+          "right": 5.850822829514163,
+          "bottom": 4.061887006264669,
+          "left": 3.8029118264989306
+        },
+        "priority": "high",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 968,
+      "image": "0968.jpg",
+      "image_sha256": "ad3e6d1270d4a71b28c4c72d4370283846bd04b3321af2f3798effd93875d2fa",
+      "width": 1130,
+      "height": 1704,
+      "status": "first",
+      "source_group": "pages-0960-0979",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          71.14,
+          163.82
+        ],
+        [
+          1044.11,
+          156.81
+        ],
+        [
+          1041.75,
+          1586.75
+        ],
+        [
+          72.91,
+          1579.69
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "39d2d12aee790f03793a2e125fd927c7e7d5bd1096a2669d05d1b8fe0d815555",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            73.941,
+            164.497
+          ],
+          [
+            1046.356,
+            158.252
+          ],
+          [
+            1042.133,
+            1586.162
+          ],
+          [
+            75.021,
+            1580.333
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          2.882,
+          2.669,
+          0.702,
+          2.207
+        ],
+        "mean_corner_delta_px": 2.114801260168098,
+        "max_corner_delta_px": 2.881654038915851,
+        "flags": [
+          "curved_edge_not_represented_by_quad"
+        ],
+        "corner_threshold_spread_px": [
+          0.611,
+          0.491,
+          0.425,
+          0.434
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.5348036188411243,
+          "right": 2.0445563532627147,
+          "bottom": 0.7933380651085371,
+          "left": 3.187994752576691
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 1018,
+      "image": "1018.jpg",
+      "image_sha256": "1b05e4afa4fc03d3d62f840f8dae373b8c9cf10fd008dad618e93d2b564b44ee",
+      "width": 1130,
+      "height": 1661,
+      "status": "first",
+      "source_group": "pages-1000-1019",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          68.73,
+          137.04
+        ],
+        [
+          1017.27,
+          141.07
+        ],
+        [
+          1019.15,
+          1544.23
+        ],
+        [
+          65.22,
+          1541.0
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "ce8139bb00755f5527934d6a58a5a5568388b12a0f8d43ab932f63281b74c710",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            62.173,
+            138.627
+          ],
+          [
+            1017.46,
+            139.87
+          ],
+          [
+            1018.458,
+            1545.415
+          ],
+          [
+            68.024,
+            1540.5
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          6.746,
+          1.215,
+          1.372,
+          2.848
+        ],
+        "mean_corner_delta_px": 3.0454386586440823,
+        "max_corner_delta_px": 6.7463188480830105,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.872,
+          0.352,
+          0.652,
+          0.629
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.7401913127673196,
+          "right": 0.5555130038029119,
+          "bottom": 1.2930996647378377,
+          "left": 1.862406416274069
+        },
+        "priority": "high",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 1040,
+      "image": "1040.jpg",
+      "image_sha256": "516cf5ce421aec9f74b2fc284d0faf8bb8e5cb41916475fc4a706cc9d982017b",
+      "width": 1130,
+      "height": 1661,
+      "status": "first",
+      "source_group": "pages-1040-1059",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "frame-pilot-v1 agent-reviewed reference",
+      "review_note": "special_page_type",
+      "body_quad": [
+        [
+          50.0,
+          126.5
+        ],
+        [
+          1002.5,
+          129.5
+        ],
+        [
+          999.5,
+          1545.5
+        ],
+        [
+          50.0,
+          1539.5
+        ]
+      ],
+      "spine_side": "left",
+      "split": "train",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "c37192f48a903d0aa0c7acd08b2246875f50038b697742333bf7e32a4244c0e5",
+      "pixel_audit": {
+        "status": "failed",
+        "error": "no supported fish-tail separator",
+        "priority": "high",
+        "priority_policy": "A failed independent locator is high-priority for visual review."
+      }
+    },
+    {
+      "page": 1086,
+      "image": "1086.jpg",
+      "image_sha256": "b577136843d6e313ecb64c0fc469cdfa7d6f34bc1ec494a719d58d64b4129e74",
+      "width": 1130,
+      "height": 1672,
+      "status": "first",
+      "source_group": "pages-1080-1099",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          52.35,
+          177.0
+        ],
+        [
+          1010.62,
+          163.38
+        ],
+        [
+          1014.85,
+          1547.97
+        ],
+        [
+          55.78,
+          1548.62
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "4ded79cb3ea1c559c8ea6a54d37e98261edbcc804e1789e679d9292bc13a432d",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            57.823,
+            177.069
+          ],
+          [
+            1013.832,
+            162.872
+          ],
+          [
+            1017.054,
+            1547.292
+          ],
+          [
+            58.508,
+            1548.903
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          5.473,
+          3.252,
+          2.306,
+          2.743
+        ],
+        "mean_corner_delta_px": 3.4434814016667077,
+        "max_corner_delta_px": 5.473434936125576,
+        "flags": [
+          "curved_edge_not_represented_by_quad",
+          "left_weak_support"
+        ],
+        "corner_threshold_spread_px": [
+          0.291,
+          0.606,
+          0.314,
+          0.674
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.340067329797824,
+          "right": 3.604567041876635,
+          "bottom": 1.315530187635295,
+          "left": 4.7096988267676565
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 1135,
+      "image": "1135.jpg",
+      "image_sha256": "632218a517ba566dac8f781e756d4b5f833f52df1232a6f07b6b5746c0f6cb52",
+      "width": 1130,
+      "height": 1658,
+      "status": "first",
+      "source_group": "pages-1120-1139",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "rare_proposal_issue:outer_fit",
+      "split": "train",
+      "body_quad": [
+        [
+          117.89,
+          143.33
+        ],
+        [
+          1069.34,
+          160.15
+        ],
+        [
+          1062.43,
+          1543.76
+        ],
+        [
+          114.75,
+          1548.54
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "outer_fit"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "rare_proposal_issue:outer_fit"
+      ],
+      "source_record_sha256": "59cd5161d7da4bc38d7df6c8950228257201138000ab04656efab3a398a6e6f4",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            115.316,
+            143.454
+          ],
+          [
+            1063.541,
+            159.535
+          ],
+          [
+            1060.853,
+            1544.373
+          ],
+          [
+            116.087,
+            1547.828
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          2.577,
+          5.832,
+          1.692,
+          1.515
+        ],
+        "mean_corner_delta_px": 2.9038052613183964,
+        "max_corner_delta_px": 5.831520041978743,
+        "flags": [
+          "threshold_instability",
+          "curved_edge_not_represented_by_quad"
+        ],
+        "corner_threshold_spread_px": [
+          2.842,
+          4.547,
+          1.093,
+          0.431
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 0.4424386358201157,
+          "right": 4.166841527421729,
+          "bottom": 0.958296556166806,
+          "left": 2.317961776214646
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 1156,
+      "image": "1156.jpg",
+      "image_sha256": "8593e090cda36da3c2403c690db8c341f1c03669e38d02431af6f4bb2b7ef1f4",
+      "width": 1130,
+      "height": 1655,
+      "status": "first",
+      "source_group": "pages-1140-1159",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          50.64,
+          155.08
+        ],
+        [
+          1006.57,
+          152.61
+        ],
+        [
+          1011.78,
+          1541.05
+        ],
+        [
+          57.57,
+          1542.13
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "876b368112056b36ee196f30939650f1f8752e325586ea26617b788664aa5fd5",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            53.243,
+            155.847
+          ],
+          [
+            1010.419,
+            152.83
+          ],
+          [
+            1011.714,
+            1538.837
+          ],
+          [
+            57.914,
+            1542.287
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          2.714,
+          3.855,
+          2.214,
+          0.378
+        ],
+        "mean_corner_delta_px": 2.290262517380435,
+        "max_corner_delta_px": 3.855282220538398,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.71,
+          0.367,
+          0.588,
+          0.703
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 0.8596506052086567,
+          "right": 2.7593781916066513,
+          "bottom": 1.8096029147598072,
+          "left": 2.5617474452945244
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 1191,
+      "image": "1191.jpg",
+      "image_sha256": "1c3dc48c2889321b1f4b5bf534bad58d1d3222c1251e003d3142a54a2bd5c0da",
+      "width": 1130,
+      "height": 1704,
+      "status": "first",
+      "source_group": "pages-1180-1199",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          53.84,
+          175.55
+        ],
+        [
+          1026.49,
+          183.9
+        ],
+        [
+          1031.74,
+          1581.57
+        ],
+        [
+          57.69,
+          1598.23
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "4a7d6dbeb746f7b33e083e9b3fa167accde3c05f1da11c162422f7d3373d466d",
+      "pixel_audit": {
+        "status": "failed",
+        "error": "insufficient edge samples",
+        "priority": "high",
+        "priority_policy": "A failed independent locator is high-priority for visual review."
+      }
+    },
+    {
+      "page": 1310,
+      "image": "1310.jpg",
+      "image_sha256": "36bac948ef90bef906f47fc2aa6cd7028c7808a41b2ba09e8b8d669536a1e1bb",
+      "width": 1130,
+      "height": 1658,
+      "status": "first",
+      "source_group": "pages-1300-1319",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          48.13,
+          136.66
+        ],
+        [
+          997.95,
+          137.19
+        ],
+        [
+          992.51,
+          1545.79
+        ],
+        [
+          49.89,
+          1538.09
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "7fed1696f24da670248deba108255abd21b6d71e19dfe1fed90509d2c22b7159",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            52.528,
+            136.962
+          ],
+          [
+            999.991,
+            138.447
+          ],
+          [
+            993.307,
+            1545.681
+          ],
+          [
+            49.533,
+            1538.037
+          ]
+        ],
+        "spine_side": "left",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          4.408,
+          2.397,
+          0.804,
+          0.361
+        ],
+        "mean_corner_delta_px": 1.9926784066261292,
+        "max_corner_delta_px": 4.408356609894436,
+        "flags": [
+          "curved_edge_not_represented_by_quad"
+        ],
+        "corner_threshold_spread_px": [
+          0.698,
+          0.719,
+          1.016,
+          1.042
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 1.395424664071203,
+          "right": 1.796772749329284,
+          "bottom": 0.6151618826421781,
+          "left": 3.2104958193162525
+        },
+        "priority": "medium",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    },
+    {
+      "page": 1343,
+      "image": "1343.jpg",
+      "image_sha256": "12c27617ca4b076c11027805963b0ca5ad42350a211d2e2402c548c5f9306e01",
+      "width": 1130,
+      "height": 1720,
+      "status": "first",
+      "source_group": "pages-1340-1359",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          78.76,
+          144.67
+        ],
+        [
+          1059.0,
+          149.34
+        ],
+        [
+          1059.0,
+          1596.26
+        ],
+        [
+          81.8,
+          1596.64
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "347681873e4628a63ad27c82a0b87ae7d69b5a41104834a51c9449e1b4feb8bd",
+      "pixel_audit": {
+        "status": "proposal",
+        "body_quad": [
+          [
+            78.236,
+            145.487
+          ],
+          [
+            1059.492,
+            149.934
+          ],
+          [
+            1057.597,
+            1595.027
+          ],
+          [
+            81.511,
+            1595.286
+          ]
+        ],
+        "spine_side": "right",
+        "spine_side_agrees": true,
+        "corner_delta_px": [
+          0.971,
+          0.771,
+          1.868,
+          1.384
+        ],
+        "mean_corner_delta_px": 1.248550607080972,
+        "max_corner_delta_px": 1.867805664409423,
+        "flags": [],
+        "corner_threshold_spread_px": [
+          0.646,
+          0.357,
+          0.762,
+          0.414
+        ],
+        "edge_chord_residual_p95_px": {
+          "top": 0.9457981017908651,
+          "right": 1.3179031828392453,
+          "bottom": 1.4080626031543944,
+          "left": 0.8596519076548446
+        },
+        "priority": "low",
+        "priority_policy": "Triage only: high for side mismatch or max corner delta >=6px; medium for delta >=3px or pixel-fit flags; low otherwise."
+      }
+    }
+  ]
+}

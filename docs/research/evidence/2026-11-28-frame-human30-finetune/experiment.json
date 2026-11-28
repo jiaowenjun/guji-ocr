@@ -1,0 +1,24 @@
+{
+  "training_label_snapshot": "kangxi-gold/frame-full-human30-v2/annotations.json",
+  "training_dataset": "var/datasets/kangxi-frame-full-human30-v2",
+  "experiment_id": "ft60-human30-lr1e4-960-v3",
+  "server": "126",
+  "server_work": "/home/tantra/workspace/guji-frame-training/experiments/ft60-human30-lr1e4-960-v3/work",
+  "local_work": "var/frame-finetune/ft60-human30-lr1e4-960-v3",
+  "evidence_directory": "docs/research/evidence/2026-11-28-frame-human30-finetune",
+  "status": "complete",
+  "model_release": "No production model changes authorized by this experiment; validation selects a candidate only.",
+  "test_policy": "34-page test regression only after frozen validation selection; already used historically, not a fresh blind test.",
+  "aborted_predecessor": {
+    "experiment_id": "ft60-human30-lr1e4-960-v2",
+    "record": "aborted-v2.json",
+    "reason": "Already confirmed pending-tier validation pages were still being skipped; corrected in v3 before any usable geometry check."
+  },
+  "epochs_completed": 20,
+  "early_stop": true,
+  "selected_epoch": 0,
+  "terminal_checkpoint_sha256": "c7a3b44f6292a8f7c912959ae6cecc1751ccadc72adcf82d96e24960629015e4",
+  "production_updated": false,
+  "regression_report": "terminal-regression.json",
+  "training_fit_report": "train30-terminal.json"
+}

@@ -89,6 +89,21 @@ class FrameReviewTests(unittest.TestCase):
         self.assertEqual(len(detail['aids']), 4)
         self.assertTrue(all(len(a['points']) == 2 for a in detail['aids']))
 
+    def test_training_audit_scope_uses_separate_reviews_and_stays_out_of_training(self):
+        row = self.service.rows[483]
+        row.update(review_context='training_label_audit', split='train', body_quad=[[10,20],[90,20],[90,140],[10,140]],
+                   original_reference_quad=[[10,20],[90,20],[90,140],[10,140]])
+        self.service.dataset['review_context'] = 'training_label_audit'
+        detail = self.service.detail(483)
+        self.assertEqual(detail['aids'][0]['points'][0]['label'], '当前训练标签')
+        review = self.service.save({**self.request, 'status': 'confirmed',
+                                    'corner_confirmed': [True]*4})['review']
+        saved = json.loads((self.base/'human/pages/0483.json').read_text())
+        self.assertEqual(saved['split'], 'train')
+        self.assertFalse(saved['training_allowed'])
+        self.assertEqual(review['reviewer'], '')
+        self.assertEqual((self.data/'annotations.json').read_text(), self.source)
+
 
 if __name__ == '__main__':
     unittest.main()

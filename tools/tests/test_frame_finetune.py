@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'tools/train'))
-from finetune_frame import advance, eligible, score_validation, validate_validation
+from finetune_frame import advance, confirmed_validation_row, eligible, score_validation, validate_validation, sha
 
 
 def report(core=8.3, challenge=8.2, missing=0, passes=0):
@@ -66,6 +66,33 @@ class FrameFinetuneTests(unittest.TestCase):
         self.assertEqual(result['summaries']['core']['miss_or_invalid'],14)
         self.assertEqual(result['summaries']['challenge']['miss_or_invalid'],21)
         self.assertGreater(result['summaries']['core']['selection_score_px'],1000)
+
+    def test_all_confirmed_human_validation_pages_are_scored_including_old_pending(self):
+        source = ROOT/'kangxi-gold/frame-geometry-eval-v1/annotations.json'
+        rows = [r for r in json.loads(source.read_text())['pages'] if r['split']=='val']
+        confirmed = []
+        for row in rows:
+            record = dict(row, source_annotations_sha256=sha(source), status='confirmed',
+                          corner_confirmed=[True]*4, training_allowed=False,
+                          body_quad=[[10,10],[90,10],[90,90],[10,90]])
+            confirmed.append(confirmed_validation_row(row, record, 'fixture-record-hash', sha(source)))
+        result = score_validation(confirmed, [])
+        self.assertEqual(result['pending_pages'], [])
+        self.assertEqual(len(result['pages']), 38)
+        self.assertEqual(result['summaries']['core']['body_pages'], 14)
+        self.assertEqual(result['summaries']['challenge']['body_pages'], 24)
+        self.assertEqual([r['page'] for r in confirmed if r['prior_review_tier']=='pending'], [483,623,630])
+
+    def test_human_validation_rejects_stale_or_invalid_geometry(self):
+        row = {'page':1,'image':'0001.jpg','image_sha256':'image','source_group':'group','split':'val',
+               'boundary_policy':'coarse_inner_minus_spine_v1','width':100,'height':100,'tier':'pending'}
+        record = dict(row, source_annotations_sha256='source',status='confirmed',corner_confirmed=[True]*4,
+                      training_allowed=False,spine_side='left',body_quad=[[10,10],[90,10],[90,90],[10,90]])
+        for updates in ({'source_annotations_sha256':'stale'}, {'split':'test'}, {'status':'draft'},
+                        {'body_quad':[[10,10],[90,90],[90,10],[10,90]]},
+                        {'body_quad':[[10,10],[100,10],[90,90],[10,90]]}):
+            with self.assertRaises(ValueError):
+                confirmed_validation_row(row, dict(record, **updates), 'record-hash', 'source')
 
 
 if __name__=='__main__':unittest.main()

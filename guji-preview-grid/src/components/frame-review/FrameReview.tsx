@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { distance, intersections, quadError, snapPoint, type Aids, type Point, type Quad, type SnapOptions } from "./geometry";
 import "./frame-review.css";
 
-interface PageItem { page: number; tier: string; split: string; review_note: string; status: string; revision: number }
+interface PageItem { page: number; tier: string; split: string; review_note: string; status: string; revision: number; audit_priority?: string }
 interface Review { revision: number; status: string; body_quad: Quad; corner_confirmed: boolean[]; reviewer: string; note: string; spine_side: string }
 interface Detail {
   row: PageItem & { width: number; height: number; image: string; image_sha256: string; spine_side: string | null; body_quad: Quad | null; original_reference_quad: Quad };
@@ -11,8 +11,9 @@ interface Detail {
 }
 interface Edit { quad: Quad; checked: boolean[]; side: string }
 const names = ["左上", "右上", "右下", "左下"];
-const tierNames: Record<string, string> = { pending: "待复核", core: "核心", challenge: "挑战" };
+const tierNames: Record<string, string> = { pending: "待复核", core: "核心", challenge: "挑战", "training-audit": "训练集抽查" };
 const statusNames: Record<string, string> = { unreviewed: "未复核", draft: "草稿", confirmed: "已复核", deferred: "暂缓" };
+const priorityNames: Record<string, string> = { high: "高优先", medium: "中优先", low: "低优先" };
 const clone = <T,>(value: T): T => structuredClone(value);
 const DEFAULT_SNAP: SnapOptions = { enabled: true, points: true, intersections: true, lines: true, extensions: true };
 
@@ -134,6 +135,8 @@ function Corner({ index, detail, point, quad, checked, aids, zoom, active, onAct
 }
 
 export function FrameReview() {
+  const scope = new URLSearchParams(location.search).get("scope") === "training-audit-v1" ? "training-audit-v1" : "geometry-eval-v1";
+  const trainingAudit = scope === "training-audit-v1";
   const [pages, setPages] = useState<PageItem[]>([]);
   const [page, setPage] = useState<number | null>(null);
   const [filter, setFilter] = useState("all");
@@ -152,26 +155,29 @@ export function FrameReview() {
 
   useEffect(() => {
     const originalTitle = document.title;
-    document.title = "内容框四角复核 · 康熙字典";
+    document.title = trainingAudit ? "训练集内容框抽查 · 康熙字典" : "内容框四角复核 · 康熙字典";
     return () => { document.title = originalTitle; };
-  }, []);
+  }, [trainingAudit]);
 
   useEffect(() => {
     const controller = new AbortController();
-    api<{ pages: PageItem[] }>({ action: "index" }, controller.signal).then(data => {
+    api<{ pages: PageItem[] }>({ action: "index", scope }, controller.signal).then(data => {
       setPages(data.pages);
       const query = Number(new URLSearchParams(location.search).get("page"));
-      setPage(data.pages.find(p => p.page === query)?.page ?? data.pages.find(p => p.tier === "pending" && p.status !== "confirmed")?.page ?? data.pages[0]?.page ?? null);
+      setPage(data.pages.find(p => p.page === query)?.page
+        ?? data.pages.find(p => p.audit_priority === "high" && p.status !== "confirmed")?.page
+        ?? data.pages.find(p => p.tier === "pending" && p.status !== "confirmed")?.page
+        ?? data.pages[0]?.page ?? null);
     }).catch(e => { if (!controller.signal.aborted) toast.error(String(e.message)); });
     return () => controller.abort();
-  }, []);
+  }, [scope]);
 
   useEffect(() => {
     if (page === null) return;
     const controller = new AbortController();
     const id = ++generation.current;
     setBusy(true); setDetail(null); setEdit(null); setHistory([]);
-    api<Detail>({ action: "page", page }, controller.signal).then(data => {
+    api<Detail>({ action: "page", page, scope }, controller.signal).then(data => {
       if (generation.current !== id) return;
       setDetail(data);
       const initial: Edit = { quad: clone(data.initial_quad), checked: data.review?.corner_confirmed ?? [false, false, false, false], side: data.review?.spine_side ?? data.row.spine_side ?? "" };
@@ -232,7 +238,7 @@ export function FrameReview() {
     if (!detail) return false;
     setBusy(true);
     try {
-      const result = await api<{ review: Review }>({ action: "save", page, source_annotations_sha256: detail.source_annotations_sha256,
+      const result = await api<{ review: Review }>({ action: "save", page, scope, source_annotations_sha256: detail.source_annotations_sha256,
         image_sha256: detail.row.image_sha256, base_revision: detail.review?.revision ?? 0, body_quad: editData.quad,
         corner_confirmed: editData.checked, spine_side: editData.side, reviewer: "", note: "", status });
       setDetail({ ...detail, review: result.review }); setSavedEdit(JSON.stringify(editData));
@@ -259,11 +265,11 @@ export function FrameReview() {
   const invalid = edit && detail ? quadError(edit.quad, detail.row.width, detail.row.height) : null;
   return <div className="frame-review">
     <header className="fr-header"><a className="fr-back" href="/">← 返回校对</a><span className="fr-progress">{pages.filter(p => p.status === "confirmed").length} / {pages.length} 页已复核</span>
-      <label>范围<select value={filter} onChange={e => setFilter(e.target.value)}><option value="all">全部 72 页</option><option value="unreviewed">尚未完成</option><option value="pending">待复核难页</option><option value="core">核心集</option><option value="challenge">挑战集</option></select></label>
+      <label>范围<select value={filter} onChange={e => setFilter(e.target.value)}><option value="all">全部 {pages.length} 页</option><option value="unreviewed">尚未完成</option>{!trainingAudit && <><option value="pending">待复核难页</option><option value="core">核心集</option><option value="challenge">挑战集</option></>}</select></label>
       <button disabled={busy || currentIndex <= 0} onClick={() => navigate(visiblePages[currentIndex - 1].page)}>上一页</button>
       <select aria-label="复核页码" value={page ?? ""} onChange={e => navigate(Number(e.target.value))} disabled={busy}>
         {page !== null && !visiblePages.some(p => p.page === page) && <option value={page}>@{page} · 当前页</option>}
-        {visiblePages.map(p => <option key={p.page} value={p.page}>@{p.page} · {tierNames[p.tier]} · {statusNames[p.status]}</option>)}
+        {visiblePages.map(p => <option key={p.page} value={p.page}>@{p.page} · {tierNames[p.tier]} · {priorityNames[p.audit_priority || ""] || statusNames[p.status]}</option>)}
       </select><button disabled={busy || currentIndex >= visiblePages.length - 1 || !visiblePages.length} onClick={() => navigate(visiblePages[currentIndex + 1].page)}>下一页</button>
       <label>放大<select value={zoom} onChange={e => setZoom(Number(e.target.value))}>{[2, 3, 4, 6, 8].map(z => <option key={z} value={z}>{z}×</option>)}</select></label>
       <button disabled={!history.length || busy} onClick={() => { setEdit(clone(history[history.length - 1])); setHistory(h => h.slice(0, -1)); }}>撤销</button>
@@ -271,7 +277,7 @@ export function FrameReview() {
       <button className="fr-primary" disabled={!edit || busy || !!invalid} onClick={() => void finish()}>{busy ? "保存中…" : "完成并下一页"}</button>
     </header>
     {!detail || !edit ? <div className="fr-loading">{busy ? "正在读取原图与角点候选…" : "等待复核数据"}</div> : <main className="fr-layout">
-      <aside className="fr-overview"><div className="fr-section-title"><strong>@{page}</strong><span>{tierNames[detail.row.tier]} · {detail.row.split}</span></div>
+      <aside className="fr-overview"><div className="fr-section-title"><strong>@{page}</strong><span>{tierNames[detail.row.tier]} · {detail.row.split}{detail.row.audit_priority ? ` · ${priorityNames[detail.row.audit_priority]}` : ""}</span></div>
         <svg viewBox={`0 0 ${detail.row.width} ${detail.row.height}`} aria-label="整页内容框预览">
           <image href={`/dataset/images/${detail.row.image}`} width={detail.row.width} height={detail.row.height} />
           <polygon points={edit.quad.map(p => p.join(",")).join(" ")} className="fr-outline" />
@@ -281,7 +287,7 @@ export function FrameReview() {
         </svg>
         <p className="fr-policy">取粗框的正文侧内缘，沿正文分隔线排除整条鱼尾栏。鱼尾侧角点允许使用边线延长交点。</p>
         <label>鱼尾栏所在侧<select value={edit.side} onChange={e => { checkpoint(); setEdit({ ...edit, side: e.target.value, checked: [false, false, false, false] }); }}><option value="">请选择</option><option value="left">左侧</option><option value="right">右侧</option></select></label>
-        <details><summary>原复核说明</summary><p>{detail.row.review_note}</p></details>
+        <details><summary>{trainingAudit ? "抽样原因与来源标签" : "原复核说明"}</summary><p>{detail.row.review_note}</p></details>
         <div className="fr-legend"><span className="fr-legend-current">＋ 当前角点</span><span className="fr-legend-candidate">○ 候选／交叉点（靠近显示）</span><span className="fr-legend-quad">— 内容框边线</span></div>
       </aside>
       <div className="fr-work"><div className="fr-corners">{[0, 1, 3, 2].map(i => <Corner key={`${page}-${i}`} index={i} detail={detail} point={edit.quad[i]} quad={edit.quad} checked={edit.checked[i]} aids={detail.aids[i]} zoom={zoom} active={active === i}

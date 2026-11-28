@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "page": 492,
+  "image": "0492.jpg",
+  "image_sha256": "d015d151e1181a33a65ed449cc88168b7b1e7e8ac0b3355e8f3ead50b18b4783",
+  "source_annotations_sha256": "ab371bedcaf905d6bb39736b2ed872ed97c870a3396419bc6a39320d8503c1c7",
+  "boundary_policy": "coarse_inner_minus_spine_v1",
+  "split": "val",
+  "source_group": "pages-0480-0499",
+  "training_allowed": false,
+  "revision": 3,
+  "saved_at": "2026-11-28T05:10:38.365822+00:00",
+  "body_quad": [
+    [
+      56.81,
+      188.55
+    ],
+    [
+      1012.735,
+      182.221
+    ],
+    [
+      1014.11,
+      1560.3
+    ],
+    [
+      58.778,
+      1549.792
+    ]
+  ],
+  "spine_side": "left",
+  "corner_confirmed": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "status": "confirmed",
+  "reviewer": "",
+  "note": "",
+  "history": [
+    {
+      "revision": 1,
+      "saved_at": "2026-11-28T05:09:44.414372+00:00",
+      "body_quad": [
+        [
+          57.401,
+          187.953
+        ],
+        [
+          1011.735,
+          181.221
+        ],
+        [
+          1013.689,
+          1559.903
+        ],
+        [
+          59.778,
+          1549.792
+        ]
+      ],
+      "spine_side": "left",
+      "corner_confirmed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "confirmed",
+      "reviewer": "",
+      "note": ""
+    },
+    {
+      "revision": 2,
+      "saved_at": "2026-11-28T05:10:08.426890+00:00",
+      "body_quad": [
+        [
+          56.81,
+          188.55
+        ],
+        [
+          1011.735,
+          181.221
+        ],
+        [
+          1013.689,
+          1559.903
+        ],
+        [
+          58.778,
+          1549.792
+        ]
+      ],
+      "spine_side": "left",
+      "corner_confirmed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "confirmed",
+      "reviewer": "",
+      "note": ""
+    },
+    {
+      "revision": 3,
+      "saved_at": "2026-11-28T05:10:38.365822+00:00",
+      "body_quad": [
+        [
+          56.81,
+          188.55
+        ],
+        [
+          1012.735,
+          182.221
+        ],
+        [
+          1014.11,
+          1560.3
+        ],
+        [
+          58.778,
+          1549.792
+        ]
+      ],
+      "spine_side": "left",
+      "corner_confirmed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "confirmed",
+      "reviewer": "",
+      "note": ""
+    }
+  ]
+}

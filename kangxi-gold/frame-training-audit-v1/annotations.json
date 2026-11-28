@@ -1,0 +1,1560 @@
+{
+  "schema_version": 1,
+  "dataset_id": "kangxi-frame-training-audit-v1",
+  "review_context": "training_label_audit",
+  "boundary_policy": "coarse_inner_minus_spine_v1",
+  "point_order": [
+    "TL",
+    "TR",
+    "BR",
+    "BL"
+  ],
+  "source_annotations_sha256": "9cf5e78a8f48ffc3c7df82e3433eb5c684f401841c582b862389e36297682bce",
+  "sample_seed": "frame-training-audit-v1-seed-20261128",
+  "sample_size": 30,
+  "sampling_policy": "Include all non-body page types and rare non-separator proposal issues; sample separator-support cases and machine-proposed labels with spine-side balance and source-group diversity. This is a diagnostic, enriched sample, not a prevalence estimate.",
+  "counts": {
+    "page_type": {
+      "section_opening": 7,
+      "body": 21,
+      "index": 2
+    },
+    "spine_side": {
+      "left": 15,
+      "right": 15
+    },
+    "review_status": {
+      "agent_visual_reviewed": 21,
+      "machine_proposed": 9
+    },
+    "source_group": 28,
+    "proposal_issue_pages": 12
+  },
+  "training_allowed": false,
+  "pages": [
+    {
+      "page": 312,
+      "image": "0312.jpg",
+      "image_sha256": "ac6a89dd08818c9a8e020673c6cb71d39ecf870592fc222e0732a9bb6dbd9c2b",
+      "width": 1130,
+      "height": 1679,
+      "status": "first",
+      "source_group": "pages-0300-0319",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "frame-pilot-v1 agent-reviewed reference",
+      "review_note": "special_page_type",
+      "body_quad": [
+        [
+          51.16,
+          168.5
+        ],
+        [
+          1008.5,
+          163.5
+        ],
+        [
+          1007.5,
+          1568.5
+        ],
+        [
+          52.9,
+          1562.5
+        ]
+      ],
+      "spine_side": "left",
+      "split": "train",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "d31a065d721e860a4839b66cec4f4fd51900b1664ad5ef825302b0324da93cac"
+    },
+    {
+      "page": 325,
+      "image": "0325.jpg",
+      "image_sha256": "97e5130ea701a7b5e936c98e8f9a7917aac953788cc0e385e81c26ad9b6fad5c",
+      "width": 1130,
+      "height": 1698,
+      "status": "first",
+      "source_group": "pages-0320-0339",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          99.14,
+          155.09
+        ],
+        [
+          1066.57,
+          163.37
+        ],
+        [
+          1073.62,
+          1572.71
+        ],
+        [
+          101.96,
+          1585.77
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "c132cf0cc7aae4175b0aeb41219a6f83f8685d50d8614ee6a0ced1d4114d71c7"
+    },
+    {
+      "page": 377,
+      "image": "0377.jpg",
+      "image_sha256": "dfcf108f7e804ab76a1ea60d2c6fa03e88606e39b32acc19ee1ea27c22c466ee",
+      "width": 1130,
+      "height": 1674,
+      "status": "first",
+      "source_group": "pages-0360-0379",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          106.17,
+          129.55
+        ],
+        [
+          1065.46,
+          129.2
+        ],
+        [
+          1072.55,
+          1547.89
+        ],
+        [
+          116.0,
+          1558.75
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "71d47de9e2596bbd1ffb00e06955950de727109a5b2c6cb48de81b76dab7437f"
+    },
+    {
+      "page": 381,
+      "image": "0381.jpg",
+      "image_sha256": "b27a80956f93f4be4c632773d6e594328acfc141c02984d2decfde67e6862c53",
+      "width": 1130,
+      "height": 1667,
+      "status": "first",
+      "source_group": "pages-0380-0399",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          111.82,
+          155.52
+        ],
+        [
+          1063.3,
+          155.42
+        ],
+        [
+          1066.78,
+          1546.27
+        ],
+        [
+          116.91,
+          1549.25
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "3a6114bd2d3b4aedd7aed5e93b864a5d59c050e956771458a594b0fb199b6ded"
+    },
+    {
+      "page": 400,
+      "image": "0400.jpg",
+      "image_sha256": "a121544b85cba05aad54c959a1b6e7d76f77144d80de2988bbe3317e87ac7da4",
+      "width": 1130,
+      "height": 1661,
+      "status": "first",
+      "source_group": "pages-0400-0419",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          58.6,
+          136.59
+        ],
+        [
+          1010.72,
+          133.87
+        ],
+        [
+          1001.69,
+          1539.8
+        ],
+        [
+          53.34,
+          1539.35
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "f4992403d6708883127d19ed9a61efd8c5bc6282d52d002740e03d526bc99cbe"
+    },
+    {
+      "page": 427,
+      "image": "0427.jpg",
+      "image_sha256": "9735cdb89e2cdb7f96c817472ea8b17b1ab818f2a8bf093e3a29567725c5a9e3",
+      "width": 1130,
+      "height": 1736,
+      "status": "first",
+      "source_group": "pages-0420-0439",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "frame-pilot-v1 agent-reviewed reference",
+      "review_note": "separator_support_stratum",
+      "body_quad": [
+        [
+          75.5,
+          156.5
+        ],
+        [
+          1061.64,
+          153.5
+        ],
+        [
+          1072.5,
+          1601.5
+        ],
+        [
+          89.5,
+          1606.5
+        ]
+      ],
+      "spine_side": "right",
+      "split": "train",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "596e569d283e86179be652920fa4ffc1696d50e4c7cc3957838848ec1d60f876"
+    },
+    {
+      "page": 448,
+      "image": "0448.jpg",
+      "image_sha256": "038a45b665e883f7612207b037d1d218fbfe675bb21e63a2f6cf76aff5670ca8",
+      "width": 1130,
+      "height": 1663,
+      "status": "first",
+      "source_group": "pages-0440-0459",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          73.17,
+          167.02
+        ],
+        [
+          1028.46,
+          158.41
+        ],
+        [
+          1027.11,
+          1557.03
+        ],
+        [
+          74.89,
+          1541.67
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "212b2afad473e36987bab7b0eeea0a2aabc6a17230c4c3664cadc052c9d17f5d"
+    },
+    {
+      "page": 528,
+      "image": "0528.jpg",
+      "image_sha256": "70f4815fd8cd92208c623d64690d987c737475793b14ac2cf49867bf066da538",
+      "width": 1130,
+      "height": 1667,
+      "status": "first",
+      "source_group": "pages-0520-0539",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          64.5,
+          167.72
+        ],
+        [
+          1021.07,
+          160.9
+        ],
+        [
+          1021.84,
+          1553.06
+        ],
+        [
+          69.68,
+          1549.09
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "c835cf683d00a42ad9c28a23b9e4e12c62b24327fcf8cd1f1573011c33d65de1"
+    },
+    {
+      "page": 557,
+      "image": "0557.jpg",
+      "image_sha256": "92df5d4b24a59dfd85fc05b337e0566cd29b7c9b3253c4fb63b798b323379dc6",
+      "width": 1130,
+      "height": 1679,
+      "status": "first",
+      "source_group": "pages-0540-0559",
+      "action": "accept_reviewed",
+      "page_type": "index",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          113.36,
+          139.28
+        ],
+        [
+          1070.49,
+          142.18
+        ],
+        [
+          1063.42,
+          1555.07
+        ],
+        [
+          105.2,
+          1556.99
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "803e111f2b282ba45988d5d807c0a8a5cb2e2a557f7ea9a645db427ced3b4b2c"
+    },
+    {
+      "page": 558,
+      "image": "0558.jpg",
+      "image_sha256": "22daf63e610a3d794a3f40ab1f01f9de4fcf4b2a589e34016708688a08231f55",
+      "width": 1130,
+      "height": 1679,
+      "status": "first",
+      "source_group": "pages-0540-0559",
+      "action": "accept_reviewed",
+      "page_type": "index",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          50.62,
+          139.08
+        ],
+        [
+          1014.94,
+          130.03
+        ],
+        [
+          1024.44,
+          1558.86
+        ],
+        [
+          59.51,
+          1561.4
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "089041e2d66f35e3344213c77588c7dc894e5787a87ff39f53e4163bcb235065"
+    },
+    {
+      "page": 560,
+      "image": "0560.jpg",
+      "image_sha256": "d78e0d06b0090c2413ee5166b2c3aa82fb47a56e2f0449ac675d92d6c904e53e",
+      "width": 1130,
+      "height": 1678,
+      "status": "first",
+      "source_group": "pages-0560-0579",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          51.52,
+          142.46
+        ],
+        [
+          1009.58,
+          139.35
+        ],
+        [
+          1025.81,
+          1558.63
+        ],
+        [
+          58.61,
+          1561.71
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "0d1d5917bb21e74d312565b60c33fcfdf072e38ddd83da0915641250031c4278"
+    },
+    {
+      "page": 607,
+      "image": "0607.jpg",
+      "image_sha256": "d93a4772b468d925db2c36587fe07cc912b510cfb26a1c362d1b7f557bdd7a56",
+      "width": 1130,
+      "height": 1765,
+      "status": "first",
+      "source_group": "pages-0600-0619",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          60.69,
+          146.81
+        ],
+        [
+          1064.42,
+          159.44
+        ],
+        [
+          1053.34,
+          1636.61
+        ],
+        [
+          50.84,
+          1636.38
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "280823636313e1dbb4b5110ab7d047c45da12450283e4ce8d7af3928f8e781af"
+    },
+    {
+      "page": 645,
+      "image": "0645.jpg",
+      "image_sha256": "3ee7edf0378800f7aef9310ee3b3b4bf1efe825205d53731624fc3fdb8cfac5f",
+      "width": 1130,
+      "height": 1707,
+      "status": "first",
+      "source_group": "pages-0640-0659",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          73.34,
+          165.33
+        ],
+        [
+          1049.5,
+          173.38
+        ],
+        [
+          1031.87,
+          1583.86
+        ],
+        [
+          64.23,
+          1578.3
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "db4d4a243213811e837bd29623db725ce96242a2ae864c4089c7a706e7f3c1ea"
+    },
+    {
+      "page": 699,
+      "image": "0699.jpg",
+      "image_sha256": "b7cc9eb61c3778bbfaa189ed6425223bb53135c93dbf0508c0497cb5fd72265d",
+      "width": 1130,
+      "height": 1696,
+      "status": "first",
+      "source_group": "pages-0680-0699",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "agent-guided local pixel measurement",
+      "review_note": "rare_proposal_issue:proposal_failed",
+      "body_quad": [
+        [
+          72.67,
+          142.04
+        ],
+        [
+          1037.77,
+          136.05
+        ],
+        [
+          1050.28,
+          1566.0
+        ],
+        [
+          85.69,
+          1576.72
+        ]
+      ],
+      "spine_side": "right",
+      "split": "train",
+      "proposal_issues": [
+        "proposal_failed"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "rare_proposal_issue:proposal_failed"
+      ],
+      "source_record_sha256": "8c915cf568fbf2c2fd1757979a6cd337cd29a8eab4b2f57f16b4dec29ec86667"
+    },
+    {
+      "page": 705,
+      "image": "0705.jpg",
+      "image_sha256": "326dc4649b0af89ff31cfd05de11dd98695e3bb7b8c0bba24745cf6b2d7d986f",
+      "width": 1130,
+      "height": 1696,
+      "status": "first",
+      "source_group": "pages-0700-0719",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "rare_proposal_issue:outer_fit",
+      "split": "train",
+      "body_quad": [
+        [
+          103.5,
+          153.56
+        ],
+        [
+          1073.55,
+          168.95
+        ],
+        [
+          1068.28,
+          1572.03
+        ],
+        [
+          90.2,
+          1580.06
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "outer_fit"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "rare_proposal_issue:outer_fit"
+      ],
+      "source_record_sha256": "127f41d0b9d86a3af8a2cb0c61b1cbd644f9a62c846cd5966cbc053cd49ae7e4"
+    },
+    {
+      "page": 707,
+      "image": "0707.jpg",
+      "image_sha256": "ab4a18c5d39b380f06a74756f2c568ec22ed6b784790b01c594e11394a5bb536",
+      "width": 1130,
+      "height": 1697,
+      "status": "first",
+      "source_group": "pages-0700-0719",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "rare_proposal_issue:top_fit",
+      "split": "train",
+      "body_quad": [
+        [
+          95.04,
+          176.5
+        ],
+        [
+          1069.85,
+          171.54
+        ],
+        [
+          1068.1,
+          1571.69
+        ],
+        [
+          96.84,
+          1577.99
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "top_fit"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "rare_proposal_issue:top_fit"
+      ],
+      "source_record_sha256": "5940d89a5ac66dc9f0424a56abef91235b6835d7b1fd420f3e753500b634a3bd"
+    },
+    {
+      "page": 794,
+      "image": "0794.jpg",
+      "image_sha256": "06fcd34477fc5df48e9124b83d231cf695eafa385d23744f550401fd3fa824f6",
+      "width": 1130,
+      "height": 1665,
+      "status": "first",
+      "source_group": "pages-0780-0799",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          49.36,
+          175.35
+        ],
+        [
+          1006.1,
+          167.37
+        ],
+        [
+          1008.29,
+          1548.23
+        ],
+        [
+          52.77,
+          1541.23
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "8e2674772e3ae923495ddc769af2e5cd48ccdc9a635472227a84168025f1e315"
+    },
+    {
+      "page": 879,
+      "image": "0879.jpg",
+      "image_sha256": "20f3b7d163a32f7bd0d6bda2842abcebddcac1cb17e168172143c42dc78aa392",
+      "width": 1130,
+      "height": 1731,
+      "status": "first",
+      "source_group": "pages-0860-0879",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          54.86,
+          168.3
+        ],
+        [
+          1037.29,
+          179.45
+        ],
+        [
+          1028.37,
+          1606.98
+        ],
+        [
+          48.7,
+          1606.79
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "f5b0ec544507e857fc0dcdf83f0e2501bcbe1b471f82a6ff8eb0c2bcb1e6abf6"
+    },
+    {
+      "page": 886,
+      "image": "0886.jpg",
+      "image_sha256": "0d6dc842072a3e48d8e2e422c0a4cca1874729bc9f0f8e97382bb557dcd0fba9",
+      "width": 1130,
+      "height": 1733,
+      "status": "first",
+      "source_group": "pages-0880-0899",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          74.66,
+          158.27
+        ],
+        [
+          1053.96,
+          146.83
+        ],
+        [
+          1049.74,
+          1592.38
+        ],
+        [
+          69.25,
+          1600.49
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "fadb482ad144944799484ba38a161edce292570e85804e2cbd82ab3805963548"
+    },
+    {
+      "page": 901,
+      "image": "0901.jpg",
+      "image_sha256": "a4dedea60d02331b85893509f7582a4928218648176045de05e9ffa6fe2eb1d8",
+      "width": 1130,
+      "height": 1742,
+      "status": "first",
+      "source_group": "pages-0900-0919",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "frame-pilot-v1 agent-reviewed reference",
+      "review_note": "separator_support_stratum",
+      "body_quad": [
+        [
+          45.5,
+          120.5
+        ],
+        [
+          1031.28,
+          119.5
+        ],
+        [
+          1040.62,
+          1607.5
+        ],
+        [
+          49.5,
+          1616.5
+        ]
+      ],
+      "spine_side": "right",
+      "split": "train",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "3ca9750f28ec8784fa9577d1fe0af0c68dc80bfb2a7e518a0328cc1021a749dd"
+    },
+    {
+      "page": 934,
+      "image": "0934.jpg",
+      "image_sha256": "b3d54fa910637a46736e069ac2294405c3057c5e43c4667e611a4ae4aef1bda6",
+      "width": 1130,
+      "height": 1689,
+      "status": "first",
+      "source_group": "pages-0920-0939",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          75.19,
+          203.21
+        ],
+        [
+          1039.17,
+          193.05
+        ],
+        [
+          1044.71,
+          1567.94
+        ],
+        [
+          85.37,
+          1560.94
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "a5ad70f1c3d72ed6634b1bdc901a04230228e151d6601e3e52812fb85f7f439e"
+    },
+    {
+      "page": 968,
+      "image": "0968.jpg",
+      "image_sha256": "ad3e6d1270d4a71b28c4c72d4370283846bd04b3321af2f3798effd93875d2fa",
+      "width": 1130,
+      "height": 1704,
+      "status": "first",
+      "source_group": "pages-0960-0979",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          71.14,
+          163.82
+        ],
+        [
+          1044.11,
+          156.81
+        ],
+        [
+          1041.75,
+          1586.75
+        ],
+        [
+          72.91,
+          1579.69
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "39d2d12aee790f03793a2e125fd927c7e7d5bd1096a2669d05d1b8fe0d815555"
+    },
+    {
+      "page": 1018,
+      "image": "1018.jpg",
+      "image_sha256": "1b05e4afa4fc03d3d62f840f8dae373b8c9cf10fd008dad618e93d2b564b44ee",
+      "width": 1130,
+      "height": 1661,
+      "status": "first",
+      "source_group": "pages-1000-1019",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          68.73,
+          137.04
+        ],
+        [
+          1017.27,
+          141.07
+        ],
+        [
+          1019.15,
+          1544.23
+        ],
+        [
+          65.22,
+          1541.0
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "ce8139bb00755f5527934d6a58a5a5568388b12a0f8d43ab932f63281b74c710"
+    },
+    {
+      "page": 1040,
+      "image": "1040.jpg",
+      "image_sha256": "516cf5ce421aec9f74b2fc284d0faf8bb8e5cb41916475fc4a706cc9d982017b",
+      "width": 1130,
+      "height": 1661,
+      "status": "first",
+      "source_group": "pages-1040-1059",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "frame-pilot-v1 agent-reviewed reference",
+      "review_note": "special_page_type",
+      "body_quad": [
+        [
+          50.0,
+          126.5
+        ],
+        [
+          1002.5,
+          129.5
+        ],
+        [
+          999.5,
+          1545.5
+        ],
+        [
+          50.0,
+          1539.5
+        ]
+      ],
+      "spine_side": "left",
+      "split": "train",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "c37192f48a903d0aa0c7acd08b2246875f50038b697742333bf7e32a4244c0e5"
+    },
+    {
+      "page": 1086,
+      "image": "1086.jpg",
+      "image_sha256": "b577136843d6e313ecb64c0fc469cdfa7d6f34bc1ec494a719d58d64b4129e74",
+      "width": 1130,
+      "height": 1672,
+      "status": "first",
+      "source_group": "pages-1080-1099",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          52.35,
+          177.0
+        ],
+        [
+          1010.62,
+          163.38
+        ],
+        [
+          1014.85,
+          1547.97
+        ],
+        [
+          55.78,
+          1548.62
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "4ded79cb3ea1c559c8ea6a54d37e98261edbcc804e1789e679d9292bc13a432d"
+    },
+    {
+      "page": 1135,
+      "image": "1135.jpg",
+      "image_sha256": "632218a517ba566dac8f781e756d4b5f833f52df1232a6f07b6b5746c0f6cb52",
+      "width": 1130,
+      "height": 1658,
+      "status": "first",
+      "source_group": "pages-1120-1139",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "rare_proposal_issue:outer_fit",
+      "split": "train",
+      "body_quad": [
+        [
+          117.89,
+          143.33
+        ],
+        [
+          1069.34,
+          160.15
+        ],
+        [
+          1062.43,
+          1543.76
+        ],
+        [
+          114.75,
+          1548.54
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "outer_fit"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "rare_proposal_issue:outer_fit"
+      ],
+      "source_record_sha256": "59cd5161d7da4bc38d7df6c8950228257201138000ab04656efab3a398a6e6f4"
+    },
+    {
+      "page": 1156,
+      "image": "1156.jpg",
+      "image_sha256": "8593e090cda36da3c2403c690db8c341f1c03669e38d02431af6f4bb2b7ef1f4",
+      "width": 1130,
+      "height": 1655,
+      "status": "first",
+      "source_group": "pages-1140-1159",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          50.64,
+          155.08
+        ],
+        [
+          1006.57,
+          152.61
+        ],
+        [
+          1011.78,
+          1541.05
+        ],
+        [
+          57.57,
+          1542.13
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "876b368112056b36ee196f30939650f1f8752e325586ea26617b788664aa5fd5"
+    },
+    {
+      "page": 1191,
+      "image": "1191.jpg",
+      "image_sha256": "1c3dc48c2889321b1f4b5bf534bad58d1d3222c1251e003d3142a54a2bd5c0da",
+      "width": 1130,
+      "height": 1704,
+      "status": "first",
+      "source_group": "pages-1180-1199",
+      "action": "accept_reviewed",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "separator_support_stratum",
+      "split": "train",
+      "body_quad": [
+        [
+          53.84,
+          175.55
+        ],
+        [
+          1026.49,
+          183.9
+        ],
+        [
+          1031.74,
+          1581.57
+        ],
+        [
+          57.69,
+          1598.23
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [
+        "separator_support"
+      ],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "separator_support_stratum"
+      ],
+      "source_record_sha256": "4a7d6dbeb746f7b33e083e9b3fa167accde3c05f1da11c162422f7d3373d466d"
+    },
+    {
+      "page": 1310,
+      "image": "1310.jpg",
+      "image_sha256": "36bac948ef90bef906f47fc2aa6cd7028c7808a41b2ba09e8b8d669536a1e1bb",
+      "width": 1130,
+      "height": 1658,
+      "status": "first",
+      "source_group": "pages-1300-1319",
+      "action": "accept_reviewed",
+      "page_type": "section_opening",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "special_page_type",
+      "split": "train",
+      "body_quad": [
+        [
+          48.13,
+          136.66
+        ],
+        [
+          997.95,
+          137.19
+        ],
+        [
+          992.51,
+          1545.79
+        ],
+        [
+          49.89,
+          1538.09
+        ]
+      ],
+      "spine_side": "left",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "agent_visual_reviewed",
+      "human_review_status": "pending",
+      "point_status": [
+        "inferred",
+        "visible",
+        "visible",
+        "inferred"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "special_page_type"
+      ],
+      "source_record_sha256": "7fed1696f24da670248deba108255abd21b6d71e19dfe1fed90509d2c22b7159"
+    },
+    {
+      "page": 1343,
+      "image": "1343.jpg",
+      "image_sha256": "12c27617ca4b076c11027805963b0ca5ad42350a211d2e2402c548c5f9306e01",
+      "width": 1130,
+      "height": 1720,
+      "status": "first",
+      "source_group": "pages-1340-1359",
+      "action": "accept_machine_candidate",
+      "page_type": "body",
+      "annotation_source": "independent_pixel_lines_v2",
+      "review_note": "machine_proposed_representative",
+      "split": "train",
+      "body_quad": [
+        [
+          78.76,
+          144.67
+        ],
+        [
+          1059.0,
+          149.34
+        ],
+        [
+          1059.0,
+          1596.26
+        ],
+        [
+          81.8,
+          1596.64
+        ]
+      ],
+      "spine_side": "right",
+      "proposal_issues": [],
+      "boundary_policy": "coarse_inner_minus_spine_v1",
+      "review_status": "machine_proposed",
+      "human_review_status": "pending",
+      "point_status": [
+        "visible",
+        "inferred",
+        "inferred",
+        "visible"
+      ],
+      "tier": "training-audit",
+      "training_allowed": false,
+      "review_context": "training_label_audit",
+      "sampling_reasons": [
+        "machine_proposed_representative"
+      ],
+      "source_record_sha256": "347681873e4628a63ad27c82a0b87ae7d69b5a41104834a51c9449e1b4feb8bd"
+    }
+  ]
+}

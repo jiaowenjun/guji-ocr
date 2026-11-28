@@ -1,6 +1,6 @@
 # 内容框四角人工复核
 
-入口：校对应用工具栏的 **内容框复核**，或开发服务的 [`/frame-review`](http://localhost:5173/frame-review)。可用 `?page=483` 直接打开一页。当前范围是 `frame-geometry-eval-v1` 冻结的 72 页，默认进入尚未完成的待复核难页。
+入口：校对应用工具栏的 **内容框复核**，或开发服务的 [`/frame-review`](http://localhost:5173/frame-review)。可用 `?page=483` 直接打开一页。默认范围是 `frame-geometry-eval-v1` 的 72 页留出评测数据；训练标注抽查使用独立范围 `?scope=training-audit-v1`，对应[训练集抽查批次 v1](../../kangxi-gold/frame-training-audit-v1/README.md)。
 
 ## 操作流程
 
@@ -37,9 +37,9 @@
 
 ## 保存与隔离
 
-人工记录保存到 `kangxi-gold/frame-geometry-human-v1/pages/NNNN.json`。首次保存时创建目录；每页保存完整修订历史：四角、鱼尾侧、逐角确认、复核人、备注、状态、时间、递增修订号，以及源图／源标注哈希、原验证／测试划分。
+留出评测集人工记录保存到 `kangxi-gold/frame-geometry-human-v1/pages/NNNN.json`；训练抽查记录另存到 `kangxi-gold/frame-training-audit-v1/reviews/pages/NNNN.json`。每页保存完整修订历史：四角、鱼尾侧、逐角确认、复核人、备注、状态、时间、递增修订号，以及源图／源清单哈希和原划分。两种记录都不覆盖原内容框标签。
 
-原银标评测包、训练标签及 `.gj` 转写不会被这个页面覆盖。人工记录是独立层，仍为 `training_allowed=false`；本轮不自动把已确认记录合并进冻结评测包。后续生成新人工确认版本时，应校验本层的哈希、原图、复核人及最终确认状态。
+原银标评测包、训练标签及 `.gj` 转写不会被这个页面覆盖。复核记录是独立层，始终为 `training_allowed=false`；训练抽查中的确认坐标也不会自动加入训练。后续要修正训练标签时，需人工检查修订并另行生成新训练快照；留出集则继续禁止训练。后续生成新人工确认版本时，应校验本层的哈希、原图、复核人及最终确认状态。
 
 后端使用文件锁与原子替换，保存时对照 `base_revision`：另一标签页抢先保存时返回 409，不覆盖较新修订。发生冲突可先导出本页，重载磁盘修订后合并。保存前再次核对原图哈希，拒绝跨图／跨源版本记录。
 
@@ -71,3 +71,11 @@ npm run build
 ```
 
 保存测试在临时目录进行，不产生虚假的人工确认记录。浏览器验证覆盖原图放大、候选点选择、指定边线交点吸附、拖动、微调撤销确认、撤销和页面加载。
+
+训练集抽查的可选初筛：
+
+```bash
+var/venvs/yolo-ocr/bin/python tools/dataset/audit_frame_training_labels.py
+```
+
+该只读像素审计将差异较大或定位失败页排在前面，仅用于人工复核优先级；不得据此自动改写训练标签或断言差异来自模型训练标签。

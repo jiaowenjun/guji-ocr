@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "page": 645,
+  "image": "0645.jpg",
+  "image_sha256": "3ee7edf0378800f7aef9310ee3b3b4bf1efe825205d53731624fc3fdb8cfac5f",
+  "source_annotations_sha256": "8b293441bfdd959eb689f189eaad83a0dc999a93566b1f4e6cdd81885ec249cf",
+  "boundary_policy": "coarse_inner_minus_spine_v1",
+  "split": "train",
+  "source_group": "pages-0640-0659",
+  "training_allowed": false,
+  "revision": 1,
+  "saved_at": "2026-11-28T06:54:18.429258+00:00",
+  "body_quad": [
+    [
+      73.34,
+      167.33
+    ],
+    [
+      1044.5,
+      174.38
+    ],
+    [
+      1032.87,
+      1583.86
+    ],
+    [
+      63.23,
+      1578.3
+    ]
+  ],
+  "spine_side": "right",
+  "corner_confirmed": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "status": "confirmed",
+  "reviewer": "",
+  "note": "",
+  "history": [
+    {
+      "revision": 1,
+      "saved_at": "2026-11-28T06:54:18.429258+00:00",
+      "body_quad": [
+        [
+          73.34,
+          167.33
+        ],
+        [
+          1044.5,
+          174.38
+        ],
+        [
+          1032.87,
+          1583.86
+        ],
+        [
+          63.23,
+          1578.3
+        ]
+      ],
+      "spine_side": "right",
+      "corner_confirmed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "confirmed",
+      "reviewer": "",
+      "note": ""
+    }
+  ]
+}
