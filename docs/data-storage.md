@@ -53,13 +53,13 @@ guji-ocr/
 │   ├── add-timing.jsonl     #   加页各步耗时：每次 add／prefetch-run、每个开发服务器往返、前端各步各一行；
 │   │                        #   `python3 tools/dataset/kangxi_page_tool.py add-timing` 汇总（run_timing.py）
 │   ├── prefetch.log         #   加页后台预取的时间线（`kangxi_page_tool.py prefetch-log` 读它）
-│   └── *.log                #   常驻进程的输出：crawl.log、ocr-worker.log、column-ocr-worker.log、demo.log
+│   └── *.log                #   常驻进程的输出：crawl.log、ocr-worker.log、demo.log
 └── var/                     # gitignore 整目录；结构见下
     ├── crawl/               #   kangxi-crawl.sqlite3（状态库）+ *-events.jsonl + kangxi-demo-cache/
     ├── ocr-cache/           #   共享 OCR markdown 缓存 NNNN.json（prefetch_ocr 产，5 处消费）
     │   ├── scan-grid/       #   原图字格／空格／圈注识别结果 NNNN.json（scan_grid.py 命令行产；图像或检测源码变了自动作废）
     │   ├── column-seg/      #   列分割结果 NNNN.json（kangxi_page_tool.page_columns 产；图像字节、列分割源码或版面框变了自动作废）
-    │   └── attempts/        #   识别重试退避记账 page-／column-NNNN.json（同一张图连续没得到可用结果就拉长重试间隔）
+    │   └── attempts/        #   识别重试退避记账 page-NNNN.json（同一张图连续没得到可用结果就拉长重试间隔）
     ├── datasets/            #   自建可再生 OCR 导出：原图副本、合成图、标签、裁剪、核对页
     ├── unencoded/           #   未编码字头分析产物：svg/ png/ report + font-patches.jsonl
 ```

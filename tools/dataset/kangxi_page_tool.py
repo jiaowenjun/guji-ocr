@@ -52,10 +52,6 @@
                         单页全管线只读重放（零写盘）：数据现状→前页续入→
                         草稿四态演化（完整续文组装/整页尾裁/折行/重组）→
                         金标对照（字符流/行界带界 F1/漏多折/首分歧）
-  ocr-skeleton-replay --page N
-                        新版流程实验（只读演示）：整页 OCR 底稿→分列分段→
-                        库文蓝本对齐替换→按列切段终稿→金标对照——
-                        OCR 骨架范式的各步骤与实证弱点展示
 
 按页码访问（供 import 的消费者 API，不走子命令）：
   page_image(page)       → PageImage(path, sha256) | None（扫描图，两级定位同 _scan_for）
@@ -64,7 +60,6 @@
   entry_detail(head)     → dict | None（字头详情：pinyin/guwen/text_paragraphs…，收单字或码位）
   page_ocr(page, model)  → str | None（执行识别：优先缓存，未命中提交服务并写缓存）
   page_columns(page)     → dict（列分割坐标：majors[8]/minors[16] 像素范围；失败含 error 键）
-  page_column_ocr(page)  → list[8] | None（执行列级识别：持久保存部分成功，下次补失败列）
 用法：python3 kangxi_page_tool.py add --page 329
       sys.path.insert(0, "tools/dataset"); from kangxi_page_tool import page_image, page_heads
 仅依赖标准库。
@@ -74,7 +69,6 @@ from __future__ import annotations
 import argparse
 import difflib
 import hashlib
-import io
 import json
 import os
 import tempfile
@@ -994,85 +988,6 @@ def _read_cache(path: Path) -> dict | None:
         return None
 
 
-def _column_cache_read(page: int, sha: str, model: str = "paddle") -> list[dict] | None:
-    entry = _read_cache(paths.OCR_CACHE_DIR / "columns" / f"{page:04d}.json")
-    if not entry or not sha or entry.get("sha256") != sha or entry.get("model") != model:
-        return None
-    cols = entry.get("columns")
-    if (not isinstance(cols, list) or len(cols) != 8
-            or any(not isinstance(c, dict) or c.get("index") != i + 1
-                   or not isinstance(c.get("x1"), (int, float))
-                   or not isinstance(c.get("x2"), (int, float))
-                   or "markdown" not in c
-                   or (c["markdown"] is not None and not isinstance(c["markdown"], str))
-                   for i, c in enumerate(cols))):
-        return None
-    return cols
-
-
-def column_ocr_complete(columns: list[dict] | None) -> bool:
-    # 空串是成功但无文字；None 是提交失败，必须重试。
-    return bool(columns and len(columns) == 8
-                and all(isinstance(c.get("markdown"), str) for c in columns))
-
-
-def column_cache_valid(page: int, store: kangxi_store.KangxiStore | None = None) -> bool:
-    store = store or kangxi_store.KangxiStore(readonly=True)
-    return column_ocr_complete(_column_cache_read(page, _page_sha(page, store)))
-
-
-def page_column_ocr(page: int, model: str = "paddle",
-                    store: kangxi_store.KangxiStore | None = None) -> list[dict] | None:
-    """按列识别；持久保存部分成功结果，后续只补失败列。没有进程级负缓存。"""
-    if model != "paddle":
-        raise NotImplementedError(f"OCR 模型 {model} 暂不可用（当前仅 paddle）")
-    store = store or kangxi_store.KangxiStore(readonly=True)
-    with run_timing.stage("columns.cache_read", page=page) as step:
-        cached = _column_cache_read(page, _page_sha(page, store), model)
-        complete = column_ocr_complete(cached)
-        if step is not None:
-            step["hit"] = complete
-    if complete:
-        return cached
-    img_found = page_image(page, store)
-    if img_found is None or not ocr_service_up():
-        return cached
-    if img_found.sha256 != _page_sha(page, store):
-        cached = None
-    seg = page_columns(page, store)
-    if "error" in seg or len(seg.get("majors", [])) != 8:
-        return None
-    from PIL import Image
-
-    out: list[dict] = []
-    with Image.open(img_found.path) as g:
-        _, by0, _, by1 = seg["block"]
-        for j, maj in enumerate(seg["majors"]):
-            box = [max(0, maj["x1"] - 4), by0, min(g.width, maj["x2"] + 4), by1]
-            old = cached[j] if cached else None
-            if old and old.get("box") == box and isinstance(old["markdown"], str):
-                out.append(old)
-                continue
-            buf = io.BytesIO()
-            g.crop(box).save(buf, format="JPEG", quality=92)
-            with run_timing.stage("columns.job", page=page, column=j + 1, reused=False):
-                md = ocr_submit_markdown(buf.getvalue(), f"{page:04d}-c{j + 1}.jpg")
-            out.append({"index": j + 1, "x1": maj["x1"], "x2": maj["x2"],
-                        "box": box, "markdown": md})
-    if all(c["markdown"] is None for c in out):
-        ocr_attempt_failed(page, img_found.sha256, "column")
-        return None
-    with run_timing.stage("columns.cache_write", page=page):
-        _atomic_json(paths.OCR_CACHE_DIR / "columns" / f"{page:04d}.json",
-                     {"page": page, "sha256": img_found.sha256, "model": model,
-                      "columns": out, "fetched_at": date.today().isoformat()})
-    if column_ocr_complete(out):
-        ocr_attempt_succeeded(page, "column")
-    else:
-        ocr_attempt_failed(page, img_found.sha256, "column")
-    return out
-
-
 def ocr_text_valid(markdown: str) -> bool:
     return len(_norm("".join(_ocr_groups(markdown)))) >= _MIN_OCR_CHARS
 
@@ -1136,9 +1051,8 @@ def ocr_service_up() -> bool:
 def ocr_submit_markdown(payload: bytes, filename: str) -> str | None:
     """提交图片字节到本地 OCR 服务（job → 轮询 → 提取 markdown）。
 
-    _ocr_markdown（整页）与 page_column_ocr（大列条带）共用的服务调用段：
-    服务未运行 / 提交失败 / 轮询超时 → None；成功终态但无文本 → ""（列条带
-    可能整列漏识——确定性结果，与失败区分，调用方按需回退）。
+    服务未运行 / 提交失败 / 轮询超时 → None；成功终态但无文本 → ""（空页、
+    封面这类无字图——确定性结果，与失败区分，调用方按需回退）。
     """
     import urllib.request
 
@@ -1333,15 +1247,13 @@ def _prefix_edit_costs(source: str, observed: str) -> list[int]:
     return row
 
 
-def _review_tail_cut(cand_n: str, ocr_n: str, end: int,
-                     column_n: str | None) -> tuple[int, str]:
-    """短尾局部复核（纯函数）。原文字不替换，只返回经末列确认的裁点。
+def _review_tail_cut(cand_n: str, ocr_n: str, end: int) -> tuple[int, str]:
+    """短尾局部复核（纯函数）：裁点不动，只说明 OCR 余文为什么不能自动延伸。
 
-    自动延伸要求：唯一的 ≥12 字连续锚点；OCR 余文 1–4 字；候选正长度
-    前缀中编辑距离最小的终点唯一且至多 1 次替换；有效末列 OCR 在同一锚点
-    后恰好结束于该尾文（库文或整页 OCR 写法）。插入/删除、跨字头及冲突
-    均待核。零长度解释（OCR 多识）不能仅靠文本距离排除，必须有末列证据。
-    同模型两次识别仍可能共同误识；这是有边界的恢复规则，不是绝对真值。
+    有余文即待核。能判的原因逐条给出——余文超过 4 字、连续锚点不足 12 字、
+    前文定位不唯一、库文已结束或下一字是新字头、局部差异超过 1 字、容错裁点
+    不唯一、需要插入/删除字符、OCR 尾文还匹配到更后面的库文；都不成立时同样
+    待核：只凭文本距离分不清「一字之差」与「OCR 多识」，没有独立旁证不延伸。
     """
     anchor, rest = _tail_context(cand_n, ocr_n, end)
     if not rest:
@@ -1380,25 +1292,16 @@ def _review_tail_cut(cand_n: str, ocr_n: str, end: int,
     blocks = difflib.SequenceMatcher(None, cand_n, ocr_n, autojunk=False).get_matching_blocks()
     if any(b.size and b.a >= end + size for b in blocks):
         return pending("OCR 尾文还匹配到更后面的库文，位置存在歧义")
-    if column_n is None:
-        return pending("无有效末列 OCR 缓存，未自动延伸")
-    if anchor not in column_n or column_n.find(anchor) != column_n.rfind(anchor):
-        return pending("末列 OCR 无法唯一定位前文，未自动延伸")
-    column_tail = column_n.split(anchor, 1)[1]
-    if column_tail not in (rest, addition):
-        return pending("末列 OCR 与整页尾文不一致，未自动延伸")
-    return end + size, (
-        f"，末列 OCR 复核通过：局部 {best} 字差异，保留库文尾字「{addition}」"
-    )
+    return pending(f"局部只差 {best} 字但没有独立旁证，未自动延伸")
 
 
 def _review_next_page_gap(cand_n: str, ocr_n: str, end: int,
-                          next_n: str | None, column_n: str | None) -> tuple[int, str]:
+                          next_n: str | None) -> tuple[int, str]:
     """用下一页开头反向检查本页 OCR 末界；只处理相邻的 1–4 字短缺口。
 
     下一页开头在候选中采用固定长度窗口，至多容许 1 字替换，且最优位置必须
-    唯一。它只能证明两页 OCR 锚点之间有缺口，不能证明缺字属于哪一页；只有
-    当前页末列 OCR 在同一尾锚后完整读出库文缺口时才自动延伸，否则标记待核。
+    唯一。它只能证明两页 OCR 锚点之间有缺口，不能证明缺字属于哪一页——两页
+    OCR 都没读出这段字，所以裁点不动，只标记待核。
     """
     if not next_n or len(next_n) < _TAIL_ANCHOR_MIN:
         return end, ""
@@ -1437,16 +1340,7 @@ def _review_next_page_gap(cand_n: str, ocr_n: str, end: int,
             f"{reason}；不能仅按缺口字数补入，请核对本页末列原图"
         )
 
-    if column_n is None:
-        return pending("无有效末列 OCR 缓存，归页未确认")
-    if anchor not in column_n or column_n.find(anchor) != column_n.rfind(anchor):
-        return pending("末列 OCR 无法唯一定位本页尾锚")
-    column_tail = column_n.split(anchor, 1)[1]
-    if column_tail != gap:
-        if not column_tail:
-            return pending("末列 OCR 同样漏掉该缺口，归页未确认")
-        return pending(f"末列 OCR 尾文「{column_tail[:_TAIL_REVIEW_MAX]}」与缺口不一致")
-    return next_pos, f"，跨页首尾复核通过：末列 OCR 保留库文尾字「{gap}」"
+    return pending("两页 OCR 都没读出这段字，归页未确认")
 
 
 def _page_boundary_reviews() -> dict:
@@ -1489,7 +1383,7 @@ def ocr_page_cut(
     判信规则见 _align_cut；整页模式还检查 OCR 未匹配尾文、相邻两页 OCR 锚点
     之间的短缺口，以及绑定扫描指纹和两侧文本锚的已核页界记录。
     说明含「页尾待核」时返回的只是暂定裁点，调用方必须保留待核提示，不能
-    将裁后全部文字直接宣称为已确认的下页内容。复核只读有效末列 OCR 缓存。
+    将裁后全部文字直接宣称为已确认的下页内容。
     """
     md_text = _ocr_cache_read(page, store)
     cand_n = _norm(text)
@@ -1510,24 +1404,17 @@ def ocr_page_cut(
         )
         why += verified
         if not verified:
-            # 查询/回放保持只读：OCR 有短余文时复核局部差异；无余文时再用下页
-            # 开头检查两端锚点之间的短缺口。缺失/过期/冲突均显式待核，不启动
-            # 整页或分列识别，也不按余文或缺口长度补字。已核页界优先于自动复核。
+            # OCR 有短余文时复核局部差异；无余文时再用下页开头检查两端锚点之间
+            # 的短缺口。两者都只给出待核的原因、不改裁点：不启动识别，也不按余文
+            # 或缺口长度补字。已核页界优先，不再提示待核。
             _, rest = _tail_context(cand_n, ocr_n, end)
             if rest:
-                columns = _column_cache_read(page, scan_sha)
-                last_md = columns[-1]["markdown"] if columns else None
-                column_n = _norm("".join(_ocr_groups(last_md))) if last_md else None
-                end, review = _review_tail_cut(cand_n, ocr_n, end, column_n)
-                why += review
+                _, review = _review_tail_cut(cand_n, ocr_n, end)
             else:
                 next_md = _ocr_cache_read(page + 1, store)
                 next_n = _norm("".join(_ocr_groups(next_md))) if next_md else None
-                columns = _column_cache_read(page, scan_sha) if next_n else None
-                last_md = columns[-1]["markdown"] if columns else None
-                column_n = _norm("".join(_ocr_groups(last_md))) if last_md else None
-                end, review = _review_next_page_gap(cand_n, ocr_n, end, next_n, column_n)
-                why += review
+                _, review = _review_next_page_gap(cand_n, ocr_n, end, next_n)
+            why += review
     return end, len(cand_n), why
 
 
@@ -2274,154 +2161,6 @@ def cmd_pipeline_replay(page: int) -> dict:
     }
 
 
-def cmd_ocr_skeleton_replay(page: int) -> dict:
-    """新版流程实验（只读演示，评估用）：OCR 为骨架、库文为校对蓝本。
-
-    与生产流程（库文字符 + OCR 标尺）相反的范式——各步骤：
-      ① 整页 OCR = 文字底稿；② 分列 OCR = 分段（列界=带界）；
-      ③ 蓝本（完整前页续文 + 本页字头详情，统一组装并尾裁的库文流）
-        对底稿做对齐替换（SequenceMatcher 非等块：replace=错字改库文、
-        insert=OCR 伪读删去、delete=OCR 漏识补入）；
-      ④ 终稿 = 纠错后字符流按列字符量切段（每列一带）。
-    演示要点（评估实证）：替换完全的终稿字符≡蓝本（殊途同归）；分段为
-    累计偏移推断，空列/漏识会雪崩（后续列界全错）；折行证据缺位
-    （分列行组真值率仅 32%，见实验记录）。"""
-    store = kangxi_store.KangxiStore(readonly=True)
-
-    # ① 底稿：整页 OCR（剥邊題）
-    md = _ocr_cache_read(page, store)
-    if md is None:
-        raise RuntimeError(f"@{page} 整页 OCR 缓存不可用，请先执行预取")
-    groups = _ocr_groups(md)
-    ocr_n = _norm("".join(groups))
-
-    # ② 分段：分列 OCR（列界 = 带界）
-    cols = _column_cache_read(page, _page_sha(page, store))
-    if not column_ocr_complete(cols):
-        raise RuntimeError(f"@{page} 分列 OCR 缓存不完整，请先执行列级预取")
-    _, gold_bands = parse_gj_bands(page_gj(page) or "")
-    col_infos = []
-    for j, c in enumerate(cols):
-        cn = len(_norm(c["markdown"] or ""))
-        gn = (sum(len(_norm(l)) for l in gold_bands[j])
-              if j < len(gold_bands) else None)
-        col_infos.append({
-            "index": c["index"], "norm_len": cn,
-            "groups_n": len([g for g in (c["markdown"] or "").split("\n\n") if g.strip()]),
-            "markdown": c["markdown"] or "",
-            "empty": cn == 0,
-            "gold_band_chars": gn,
-            "gold_band_lines": len(gold_bands[j]) if j < len(gold_bands) else None,
-        })
-
-    # ②' 归列重排：整页行组按分列证据归列（同列聚合一段、列间空行）。
-    # 实测（37 初校页）：整页行组 100% 可子串定位到唯一列且列聚簇（竖排
-    # OCR 按列扫描输出）；分列正常页的重排结构与金标带逐字吻合（@332 类
-    # bf1 0.86+），失败模式明确可判——首尾大字列漏识产生无主行组
-    # （@356：19 组）、列分割坐标崩页列字符分布畸形（@336）。
-    col_norms = [_norm(c["markdown"] or "") for c in cols]
-    # 严格约束版：不修改文字/文字顺序/行组顺序，只重排空行——行组按原顺序
-    # 遍历归列，列号变化处开新段（\n\n），同列内组间用 \n；组原文保留
-    # （含组内换行，不剥邊題组——邊題归 None 段独立成节）。误判最多导致
-    # 段界位置偏移，永不重排内容。
-    raw_groups = [g for g in md.split("\n\n") if g.strip()]
-    col_of: list[int | None] = []
-    stray_n = 0
-    last_col: int | None = None
-    for g in raw_groups:
-        gn = _norm(g)
-        hits = [j for j, cn in enumerate(col_norms) if gn and gn in cn]
-        if hits:
-            last_col = hits[0] if len(hits) == 1 else max(
-                hits, key=lambda k: difflib.SequenceMatcher(None, gn, col_norms[k]).ratio())
-        # 无主（分列漏识区）：沿用前一组列号（阅读序连续）；页首无主 → None
-        col_of.append(last_col)
-    parts: list[str] = []
-    seg_lines: list[int] = []
-    buf: list[str] = []
-    prev: int | None = None
-    for g, c in zip(raw_groups, col_of):
-        if c != prev:
-            if buf:
-                parts.append("\n".join(buf))
-                seg_lines.append(len(buf))
-                buf = []
-        buf.append(g.rstrip("\n"))
-        prev = c
-    if buf:
-        parts.append("\n".join(buf))
-        seg_lines.append(len(buf))
-    regrouped_md = "\n\n".join(parts)
-    stray = sum(1 for c in col_of if c is None)
-
-    # ③ 蓝本纠错：库文流（同生产流程字符源）对底稿整页对齐
-    chars = page_heads(page, store)
-    cont, info = continuation_from_prev(page, store)
-    details = _page_entry_details(chars, page, store)
-    bands0, _ = _draft_bands(chars, details, cont or None, info.get("head"))
-    bp_bands, bp_note = _trim_bands_to_page(page, bands0, store)
-    bp_n = _norm("".join(l.strip(" \t") for b in bp_bands for l in b
-                        if not l.lstrip().startswith("//")))
-    sm = difflib.SequenceMatcher(None, bp_n, ocr_n, autojunk=False)
-    n_replace = n_ocr_only = n_bp_only = 0
-    diff_blocks = []
-    for tag, i1, i2, j1, j2 in sm.get_opcodes():
-        if tag == "equal":
-            continue
-        if tag == "replace":
-            n_replace += i2 - i1
-        elif tag == "insert":
-            n_ocr_only += j2 - j1
-        else:
-            n_bp_only += i2 - i1
-        diff_blocks.append({
-            "tag": tag,
-            "blueprint": bp_n[i1:i2][:40],
-            "ocr": ocr_n[j1:j2][:40],
-        })
-        if len(diff_blocks) >= 30:
-            break
-
-    # ④ 终稿：蓝本字符流按列 norm 长度切段（每列一带；折行证据缺位，平铺）
-    result_bands: list[list[str]] = []
-    pos = 0
-    for c in col_infos:
-        seg = bp_n[pos:pos + c["norm_len"]]
-        pos += c["norm_len"]
-        result_bands.append([seg] if seg else [])
-    result_bands = [b for b in result_bands if b]
-    residual = bp_n[pos:]  # 蓝本剩余（列字符总量 < 蓝本时）
-
-    empty_cols = sum(1 for c in col_infos if c["empty"])
-    return {
-        "ok": True,
-        "page": page,
-        "draft_ocr": {"markdown": md, "norm_len": len(ocr_n), "groups_n": len(groups)},
-        "columns": col_infos,
-        "blueprint": {"norm_len": len(bp_n), "source": f"完整续文与本页字头详情统一尾裁；{bp_note}"},
-        "fix": {
-            "replace_chars": n_replace,
-            "ocr_only_chars": n_ocr_only,
-            "blueprint_only_chars": n_bp_only,
-            "diff_blocks": diff_blocks,
-            "diff_blocks_total": sum(1 for t, *_ in sm.get_opcodes() if t != "equal"),
-        },
-        "result": {"bands": result_bands, "residual_chars": len(residual)},
-        "regrouped_ocr": {
-            "markdown": regrouped_md,
-            "seg_lines": seg_lines,
-            "gold_band_lines": [len(b) for b in gold_bands],
-            "stray": stray,
-        },
-        "compare": _compare_bands(result_bands, gold_bands),
-        "verdict": {
-            "empty_cols": empty_cols,
-            "cols_n": len(col_infos),
-            "gold_bands_n": len(gold_bands),
-        },
-    }
-
-
 def load_manifest() -> dict:
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
@@ -2854,8 +2593,6 @@ def main() -> int:
     sub.add_parser("replay-pages")
     rp = sub.add_parser("pipeline-replay")
     rp.add_argument("--page", type=int, required=True)
-    sk = sub.add_parser("ocr-skeleton-replay")
-    sk.add_argument("--page", type=int, required=True)
     args = ap.parse_args()
 
     try:
@@ -2896,8 +2633,6 @@ def main() -> int:
             result = cmd_replay_pages()
         elif args.cmd == "pipeline-replay":
             result = cmd_pipeline_replay(args.page)
-        elif args.cmd == "ocr-skeleton-replay":
-            result = cmd_ocr_skeleton_replay(args.page)
         else:
             result = cmd_status(args.page, args.to)
         if args.cmd == "add-timing":

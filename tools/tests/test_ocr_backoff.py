@@ -13,7 +13,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dataset"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crawl"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
 import kangxi_ocr_worker  # noqa: E402
-import kangxi_column_ocr_worker  # noqa: E402
 import kangxi_page_tool as kpt  # noqa: E402
 import kangxi_store  # noqa: E402
 
@@ -85,7 +84,6 @@ class BackoffLedgerTest(unittest.TestCase):
         self.assertEqual(kpt.ocr_retry_delay(7, "sha", "page"), 0.0)
         kpt.ocr_attempt_failed(7, "sha", "page")
         self.assertGreater(kpt.ocr_retry_delay(7, "sha", "page"), 0.0)
-        self.assertEqual(kpt.ocr_retry_delay(7, "sha", "column"), 0.0)  # 整页与列级各记各的
         self.assertEqual(kpt.ocr_retry_delay(7, "换了一张图", "page"), 0.0)  # 图换了，旧账不算
         self.assertEqual(kpt.ocr_retry_delay(8, "sha", "page"), 0.0)
 
@@ -151,13 +149,6 @@ class WorkerTodoTest(unittest.TestCase):
         self.assertGreater(kpt.ocr_backoff_wait(self.store, "page"), 0.0)
         kpt.ocr_attempt_succeeded(2, "page")
         self.assertEqual(kangxi_ocr_worker.pending_pages(self.store), [1, 2, 3])
-
-    def test_column_worker_skips_pages_in_backoff_separately(self):
-        kpt.ocr_attempt_failed(3, "sha-3", "column")
-        self.assertEqual(kangxi_column_ocr_worker.pending_pages(self.store), [1, 2])
-        self.assertEqual(kangxi_ocr_worker.pending_pages(self.store), [1, 2, 3])  # 整页的记账不受影响
-        self.assertGreater(kpt.ocr_backoff_wait(self.store, "column"), 0.0)
-        self.assertEqual(kpt.ocr_backoff_wait(self.store, "page"), 0.0)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,6 @@
 import json
 import sys
 import tempfile
-import types
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -65,28 +64,3 @@ class OcrCacheTest(unittest.TestCase):
             bands = [[TEXT]]
             self.assertEqual(kpt.ocr_fold_page_lines(367, bands, self.store)[0], bands)
             self.assertFalse((kpt.paths.OCR_CACHE_DIR / '0367.json').exists())
-
-    def test_partial_columns_survive_and_retry_only_failed_columns(self):
-        image = Mock(width=100)
-        image.__enter__ = Mock(return_value=image)
-        image.__exit__ = Mock(return_value=False)
-        pil = types.ModuleType('PIL')
-        pil.Image = Mock()
-        pil.Image.open.return_value = image
-        seg = {'block': [0, 0, 100, 100], 'majors': [{'x1': i * 10, 'x2': i * 10 + 10} for i in range(8)]}
-        with patch.dict(sys.modules, {'PIL': pil}), patch.object(kpt, 'page_columns', return_value=seg), \
-             patch.object(kpt, 'ocr_service_up', return_value=True), \
-             patch.object(kpt, 'ocr_submit_markdown', side_effect=['', None, '甲', '乙', '丙', '丁', '戊', '己', '补成']) as submit:
-            partial = kpt.page_column_ocr(367, store=self.store)
-            self.assertFalse(kpt.column_ocr_complete(partial))
-            self.assertFalse(kpt.column_cache_valid(367, self.store))
-            # 没补齐就记一笔退避；补齐了清掉
-            self.assertGreater(kpt.ocr_retry_delay(367, 'sha', 'column'), 0)
-            complete = kpt.page_column_ocr(367, store=self.store)
-            self.assertEqual(kpt.ocr_retry_delay(367, 'sha', 'column'), 0)
-            self.assertEqual(submit.call_count, 9)
-            self.assertEqual(complete[0]['markdown'], '')
-            self.assertEqual(complete[1]['markdown'], '补成')
-            self.assertTrue(kpt.column_cache_valid(367, self.store))
-            self.assertEqual(kpt.page_column_ocr(367, store=self.store), complete)
-            self.assertEqual(submit.call_count, 9)
