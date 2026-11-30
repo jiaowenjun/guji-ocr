@@ -17,8 +17,8 @@ registerHooks({ resolve(specifier, context, nextResolve) {
 } });
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const { parseKangxiDocument } = await import('../../guji-preview-grid/src/datasets/kangxi.ts');
-const { planLayoutBand, layout3 } = await import('../../guji-preview-grid/src/ir/layout3.ts');
+const { parseKangxiDocument } = await import('../../apps/guji-preview-grid/src/datasets/kangxi.ts');
+const { planLayoutBand, layout3 } = await import('../../apps/guji-preview-grid/src/ir/layout3.ts');
 const sha = value => createHash('sha256').update(value).digest('hex');
 const hist = values => values.reduce((out, value) => {
   out[value] = (out[value] ?? 0) + 1;
@@ -26,13 +26,13 @@ const hist = values => values.reduce((out, value) => {
 }, {});
 const balanced = (runs, key) => runs.length === 2
   && runs[0][key] - runs[1][key] >= 0 && runs[0][key] - runs[1][key] <= 1;
-const manifestText = readFileSync(resolve(root, 'kangxi-gold/manifest.json'), 'utf8');
+const manifestText = readFileSync(resolve(root, 'datasets/kangxi-gold/manifest.json'), 'utf8');
 const manifest = JSON.parse(manifestText);
 const pages = [];
 const groups = [];
 
 for (const entry of manifest.pages) {
-  const file = `kangxi-gold/annotations/${entry.annotations.gj}`;
+  const file = `datasets/kangxi-gold/annotations/${entry.annotations.gj}`;
   const source = readFileSync(resolve(root, file), 'utf8');
   const doc = parseKangxiDocument(source);
   if (doc.pages.length !== 1 || doc.pages[0].no !== entry.page)
@@ -86,10 +86,10 @@ function summarize(selectedPages, selectedGroups) {
 }
 
 const implementation = ['tools/eval/audit_small_column_balance.mjs',
-  'kangxi-gold/dataset-config.json', 'guji-preview-grid/src/datasets/kangxi.ts',
-  'guji-preview-grid/src/ir/gj2ir.ts', 'guji-preview-grid/src/ir/layout3.ts',
-  'guji-preview-grid/src/ir/profile.ts', 'guji-preview-grid/src/ir/types.ts',
-  'guji-preview-grid/src/parser/inline-tokens.ts'];
+  'datasets/kangxi-gold/dataset-config.json', 'apps/guji-preview-grid/src/datasets/kangxi.ts',
+  'apps/guji-preview-grid/src/ir/gj2ir.ts', 'apps/guji-preview-grid/src/ir/layout3.ts',
+  'apps/guji-preview-grid/src/ir/profile.ts', 'apps/guji-preview-grid/src/ir/types.ts',
+  'apps/guji-preview-grid/src/parser/inline-tokens.ts'];
 const result = {
   schema: 'kangxi-small-column-audit/1', auditedAt: new Date().toISOString(), node: process.version,
   scope: 'Current manifest and .gj; counts include only explicitly recorded blanks; no scan verification by this script',

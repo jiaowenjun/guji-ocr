@@ -15,7 +15,7 @@ from export_frame_dataset import validate
 
 class FrameFullDatasetTests(unittest.TestCase):
     def setUp(self):
-        base = ROOT/'kangxi-gold/frame-full-v1'
+        base = ROOT/'datasets/kangxi-gold/frame-full-v1'
         self.source = json.loads((base/'source-manifest.json').read_text())['pages']
         data = json.loads((base/'annotations.json').read_text())
         self.rows, self.excluded = data['pages'], data['excluded']

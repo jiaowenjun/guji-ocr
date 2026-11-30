@@ -17,8 +17,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT/'kangxi-gold/frame-full-v1/source-manifest.json'
-PILOT = ROOT/'kangxi-gold/frame-pilot-v1/annotations.json'
+SOURCE = ROOT/'datasets/kangxi-gold/frame-full-v1/source-manifest.json'
+PILOT = ROOT/'datasets/kangxi-gold/frame-pilot-v1/annotations.json'
 OUT = ROOT/'var/datasets/kangxi-frame-full-v1'
 POLICY = 'coarse_inner_minus_spine_v1'
 
@@ -184,7 +184,7 @@ def main():
         subset={int(p) for p in args.pages.split(',')}
         if subset-{r['page'] for r in rows}:raise ValueError('Requested pages outside allowlist.')
         rows=[r for r in rows if r['page'] in subset]
-    manifest_path=ROOT/'kangxi-gold/manifest.json'
+    manifest_path=ROOT/'datasets/kangxi-gold/manifest.json'
     source=(manifest_path.parent/json.loads(manifest_path.read_text())['images_dir']).resolve()
     args.output.mkdir(parents=True,exist_ok=True)
     started=time.time();results=[]

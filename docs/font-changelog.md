@@ -2,7 +2,7 @@
 
 本文件汇总截至 **2026-11-26** 能由 Git、补录流水、注册表和已有报告核实的全部字体补录、修改及撤销。正式字体操作与临时试验分开记录；不把“已调研／建议补录”写成“已补录”。后续每次正式变更在此追加并链接详报。时间采用 Asia/Shanghai。
 
-操作规范与当前全文件哈希见[字体操作留痕登记簿](font-operations.md)，PUA 身份／版本见[注册表](../guji-preview-grid/src/pua-registry.json)。机器流水为 `var/unencoded/kangxi-unencoded/font-patches.jsonl`；详报与版本库另保留关键证据，避免只依赖本机缓存。
+操作规范与当前全文件哈希见[字体操作留痕登记簿](font-operations.md)，PUA 身份／版本见[注册表](../apps/guji-preview-grid/src/pua-registry.json)。机器流水为 `var/unencoded/kangxi-unencoded/font-patches.jsonl`；详报与版本库另保留关键证据，避免只依赖本机缓存。
 
 ## 当前正式补录状态
 
@@ -54,7 +54,7 @@
 
 #### 2026-11-28 15:50:25 — 新增 U+21D4F〈𡵏〉大字（專字头古文）
 
-- 仅 `guji-large.ttf`：站方 SVG（`tools/dataset/font-sources/u21d4f-1392/target-1392-04-K0000.svg`）整字描摹，2 轮廓 212 点，bbox [111, -175, 912, 783]；SHA `e05a3571…`→`fd0c14aa…`；缓存戳 `001023-2bd6e-2e85-2023f-23c9d-201dd-20aa5-2c1cc-2174f-21d4f`。
+- 仅 `guji-large.ttf`：站方 SVG（`tools/fonts/sources/u21d4f-1392/target-1392-04-K0000.svg`）整字描摹，2 轮廓 212 点，bbox [111, -175, 912, 783]；SHA `e05a3571…`→`fd0c14aa…`；缓存戳 `001023-2bd6e-2e85-2023f-23c9d-201dd-20aa5-2c1cc-2174f-21d4f`。
 - 定标＝同行高度归一（同档锚字为零）；写入经 `kangxi_font_patch.py --transform 1.0289,-156.35,-287.53`（工具本轮新增该模式）。
 - 转录分歧与用户决定、同形字搜索、原刻测量等全部证据见 `evidence/u21d4f/audit.json`；详报与检查点清单见补录报告。
 - 字体提交：`e5476d7a3206dd2abc70bbddf4250e5a271674ff`；文档回填提交为回填提交自身（不自引）。
@@ -357,7 +357,7 @@
 - `kangxi_font_patch.py` 方案 A 原管线：站方 SVG 刻形为源（非 HanaMinB donor），同页紧邻前字 𠈾 U+2023E 锚定校准（scale 0.8755）。glyph `u2023F`，4 轮廓，bbox `[34,-154,987,695]`，chamfer 0.033（闸 0.15，与首例 U+2BD6E 的 0.029 同级）。
 - 仅 guji-large：cmap 49,409→49,410，glyphOrder 49,412→49,413，46,624,948→46,625,740 B，SHA `3973ccbe…`→`447a77da…`；U+2BD6E、U+2E85 保留；按补前哈希备份于 `font-backups/`，回滚点=补前 Git blob。系统字体未同步（与 U+2E85 同边界）。
 - 验收（规范 v1 四层）：干跑重放 glyf/cmap/hmtx/maxp 逐字节一致（仅 head 校验和 4 字节自算差，先例已知坑）；vitest 1138/1138、`npm run build` 通过且 dist 字体哈希一致；dev server 新缓存戳 200 供应，应用页同栈 96px 元素 fonts.check=true 渲染刻形非 tofu；JSON 校验与 `git diff --check` 通过。
-- 缓存戳更新为 `001017-2bd6e-2e85-2023f`。字形源与锚 SVG 归档 `tools/dataset/font-sources/u2023f-0467/`。正文与 .gj 无变更。提交：`55b2436690bfd2ea69aec1d4173328387f15aafa`。
+- 缓存戳更新为 `001017-2bd6e-2e85-2023f`。字形源与锚 SVG 归档 `tools/fonts/sources/u2023f-0467/`。正文与 .gj 无变更。提交：`55b2436690bfd2ea69aec1d4173328387f15aafa`。
 - **[完整报告](research/2026-11-19-U+2023F𠈿补录报告.md)** · [补前审计](research/evidence/u2023f/audit.json) · [补录验证](research/evidence/u2023f/patch-verification.json) · [浏览器记录](research/evidence/u2023f/browser.json)
 
 ### 2026-11-19 14:48:26 — U+E707 调整右司供体为飼，升级 v3
@@ -452,7 +452,7 @@
 - guji-plane0：cmap 30,706→30,707，18,386,644→17,251,716 B；guji-large：49,408→49,409，46,623,752→46,624,036 B。
 - 小字 chamfer 0.366、大字 0.405，均过 0.5 闸。体积变化含 fontTools 重序列化效应，不能据体积缩减推定删除了字形。
 - 字体提交 **`ad09533`**，为初版回溯点。小字后来被宋体替换，大字后来移除。
-- [造字纪实与初版对比](research/2026-11-15-U+E701造字纪实.md) · [注册表历史](../guji-preview-grid/src/pua-registry.json)
+- [造字纪实与初版对比](research/2026-11-15-U+E701造字纪实.md) · [注册表历史](../apps/guji-preview-grid/src/pua-registry.json)
 
 ### 2026-11-13 19:41:39 — 首次补入 U+2BD6E 𫵮，仓库与系统同步
 
@@ -475,7 +475,7 @@
 | 2026-11-18，E704 补录前 | 临时字体中调整支部位置／连接 | 接横处去独立衬线后审定，正式只插入一次 E704 v1；见本次报告 §5 |
 | 2026-11-18，U+2E85 补录后 | 核对字体相关文档，补齐导航、证据索引、应用字体说明、BMP 截图补录路径与来源存放规范；澄清旧报告快照时间 | 仅文档补全，字体字节、码位和缓存戳未再次修改；U+2E85 正式事件仍为上文 `81959da` |
 | 2026-11-18，E705 补录前 | 临时 A–J 布局，比较口旁比例、完整𠂹位置与间距 | 采用 J；最终生产字形独立复核，参数与对比图见 E705 报告 §5 |
-| 2026-11-25 | 补录规范升至 v2：写入前的同形字搜索（规范 §3.1）列为强制步骤，新增 `tools/dataset/guji_font_sweep.py`（与写入闸同源的尺子，每份字体前 20 名出放大复核图） | `7e856d9`，仅文档与工具，字体字节、码位、注册表和缓存戳均未变，不计一次补字；依据是两例做完组合才发现 plane15 已有同形字、改用厂商码，见下「已核验但未补录」 |
+| 2026-11-25 | 补录规范升至 v2：写入前的同形字搜索（规范 §3.1）列为强制步骤，新增 `tools/fonts/guji_font_sweep.py`（与写入闸同源的尺子，每份字体前 20 名出放大复核图） | `7e856d9`，仅文档与工具，字体字节、码位、注册表和缓存戳均未变，不计一次补字；依据是两例做完组合才发现 plane15 已有同形字、改用厂商码，见下「已核验但未补录」 |
 
 试验版本号与正式注册表版本不同。旧材料中的 E702 v3 与现行 E704 v1 不是同一字，也不是同一码位的前后版本。没有可核实精确时刻的试验只记日期／先后，不补造时间戳。
 

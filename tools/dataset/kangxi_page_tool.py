@@ -6,7 +6,7 @@
 （两者自身即「库里有则零网络请求」，页码页 2 个请求、字头详情每字 1 个请求）。
 
 动作：
-  add --page N          补数据 → 生成 kangxi-gold/annotations/NNNN.gj 草稿
+  add --page N          补数据 → 生成 datasets/kangxi-gold/annotations/NNNN.gj 草稿
                         （字头行 + 释义段落带；未编码字形按全库实测语义归并：
                         K 码＝前字头古文变体——guwen 数量精确匹配时并入字头行
                         「#头 / 古文 / #AB」，不匹配时 #□ 占位紧跟主字头；2 段名伴随
@@ -103,9 +103,9 @@ HERE = Path(__file__).resolve().parent          # tools/dataset
 CRAWL = HERE.parent / "crawl"
 EVAL = HERE.parent / "eval"
 REPO = HERE.parents[1]
-MANIFEST = REPO / "kangxi-gold" / "manifest.json"
-ANNOTATIONS = REPO / "kangxi-gold" / "annotations"
-PAGE_BOUNDARIES = REPO / "kangxi-gold" / "page-boundaries.json"
+MANIFEST = paths.GOLD_DIR / "manifest.json"
+ANNOTATIONS = paths.GOLD_DIR / "annotations"
+PAGE_BOUNDARIES = paths.GOLD_DIR / "page-boundaries.json"
 
 STATUS_LABELS = {"draft": "草稿", "first": "初校", "final": "精校"}
 

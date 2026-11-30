@@ -7,7 +7,7 @@ import json
 import re
 from pathlib import Path
 
-RULES = json.loads((Path(__file__).resolve().parents[2] / 'guji-preview-grid/src/semantics/kangxi-rules.json').read_text())
+RULES = json.loads((Path(__file__).resolve().parents[2] / 'apps/guji-preview-grid/src/semantics/kangxi-rules.json').read_text())
 IGNORED = RULES['ignored']
 
 

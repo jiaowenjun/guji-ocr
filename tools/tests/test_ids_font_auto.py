@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'dataset'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'fonts'))
 from ids_font_auto import (LocalRecognizer, auto_review, build_archive, image_digest,
                           reserve_trial_cp, run_auto, render_outline, verify_renders)
 from ids_font_compose import Composer, FONT_NAMES, ROOT, file_hash, json_write, write_package
@@ -25,10 +25,10 @@ class AutoWorkflow(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        font_dir = self.root/'guji-preview-grid/public/fonts'; font_dir.mkdir(parents=True)
+        font_dir = self.root/'apps/guji-preview-grid/public/fonts'; font_dir.mkdir(parents=True)
         for name in FONT_NAMES:
             fixture_font(font_dir/name, {ord(c): f'g{ord(c):X}' for c in '木火丁㐺'})
-        registry = self.root/'guji-preview-grid/src/pua-registry.json'; registry.parent.mkdir(parents=True)
+        registry = self.root/'apps/guji-preview-grid/src/pua-registry.json'; registry.parent.mkdir(parents=True)
         json_write(registry, {'glyphs': []})
         self.composer = Composer(self.root)
         self.composed = self.composer.compose({'ids': '⿰木火', 'use_recipe': False})
@@ -149,12 +149,12 @@ class AutoWorkflow(unittest.TestCase):
         self.assertEqual(set(one['source_fonts']), set(FONT_NAMES))
 
 
-@unittest.skipUnless((ROOT/'guji-preview-grid/public/fonts/guji-plane0.ttf').exists(), 'real fonts unavailable')
+@unittest.skipUnless((ROOT/'apps/guji-preview-grid/public/fonts/guji-plane0.ttf').exists(), 'real fonts unavailable')
 class RealRecognizer(unittest.TestCase):
     def test_archived_scan_replays_existing_design_and_new_combinations_decode(self):
         composer=Composer()
         try:
-            with Image.open(ROOT/'tools/dataset/font-sources/e716-scan-original.png') as image:
+            with Image.open(ROOT/'tools/fonts/sources/e716-scan-original.png') as image:
                 replay=LocalRecognizer(composer).decode(image)
             self.assertEqual(replay['method'],'archived-source-replay')
             self.assertEqual(replay['hypotheses'][0]['ids'],'⿱丷丁')

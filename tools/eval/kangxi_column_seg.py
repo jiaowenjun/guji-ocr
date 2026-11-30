@@ -40,7 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import paths  # noqa: E402
 
 MD = paths.OCR_CACHE_DIR
-DB = REPO / "paddleocr-baseline/data/ocr/ocr.sqlite3"
+DB = REPO / "services/paddleocr-baseline/data/ocr/ocr.sqlite3"
 IMGDIR = paths.RAW_KANGXI_PAGES
 
 DARK_THR = 140          # 二值化阈值（刻本墨色 < 140）
@@ -468,7 +468,7 @@ def draw(page: int, result: dict, img_path=None, out_path=None):
 def gold_line_count(page: int):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from eval_ocr_fold import gj_bands
-    f = REPO / "kangxi-gold/annotations" / f"{page:04d}.gj"
+    f = REPO / "datasets/kangxi-gold/annotations" / f"{page:04d}.gj"
     if not f.exists():
         return None
     return sum(len(b) for b in gj_bands(f))

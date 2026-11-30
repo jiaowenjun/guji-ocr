@@ -49,19 +49,19 @@ def render_priority(rows, images, out):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--batch', type=Path, default=ROOT/'kangxi-gold/frame-training-audit-v1/annotations.json')
-    parser.add_argument('--output', type=Path, default=ROOT/'kangxi-gold/frame-training-audit-v1/pixel-audit')
+    parser.add_argument('--batch', type=Path, default=ROOT/'datasets/kangxi-gold/frame-training-audit-v1/annotations.json')
+    parser.add_argument('--output', type=Path, default=ROOT/'datasets/kangxi-gold/frame-training-audit-v1/pixel-audit')
     args = parser.parse_args()
     if args.output.exists():
         raise ValueError('Use a new pixel-audit output directory')
     package = json.loads(args.batch.read_text())
-    original_path = ROOT/'kangxi-gold/frame-full-v1/annotations.json'
+    original_path = ROOT/'datasets/kangxi-gold/frame-full-v1/annotations.json'
     if package.get('source_annotations_sha256') != sha(original_path):
         raise ValueError('Training labels changed after the sample was frozen')
     original = json.loads(original_path.read_text())
     source_rows = {row['page']: row for row in original['pages']}
-    manifest = json.loads((ROOT/'kangxi-gold/manifest.json').read_text())
-    images = (ROOT/'kangxi-gold'/manifest['images_dir']).resolve()
+    manifest = json.loads((ROOT/'datasets/kangxi-gold/manifest.json').read_text())
+    images = (ROOT/'datasets/kangxi-gold'/manifest['images_dir']).resolve()
     if not images.is_dir():
         images = Path(manifest['images_dir']).resolve()
     rows = []

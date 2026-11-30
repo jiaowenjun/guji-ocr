@@ -15,11 +15,11 @@ from PIL import Image
 
 PAGES = [312, 318, 328, 342, 349, 358]
 SCAN = '/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/%04d.jpg'
-GOLD = '/Users/jwj/workspace/guji-ocr/kangxi-gold/annotations/%04d.txt'
+GOLD = '/Users/jwj/workspace/guji-ocr/datasets/kangxi-gold/annotations/%04d.txt'
 CROP_ROOT = '/Users/jwj/workspace/guji-ocr/var/datasets/kangxi-ocr/'
-DB = '/Users/jwj/workspace/guji-ocr/paddleocr-baseline/data/ocr/ocr.sqlite3'
+DB = '/Users/jwj/workspace/guji-ocr/services/paddleocr-baseline/data/ocr/ocr.sqlite3'
 OUT = '/Users/jwj/workspace/guji-ocr/var/scratch/pagecmp.html'
-FONTS_SRC = '/Users/jwj/workspace/guji-ocr/guji-preview-grid/public/fonts'
+FONTS_SRC = '/Users/jwj/workspace/guji-ocr/apps/guji-preview-grid/public/fonts'
 FONTS_DIR = '/Users/jwj/workspace/guji-ocr/var/scratch/fonts'
 DISPLAY_W = 760
 

@@ -73,7 +73,7 @@ def sync(workspace, output, exporter, wait_seconds):
     write(status_path, {'state': 'publishing_preview', 'selected_run': selected})
     subprocess.run([sys.executable, str(exporter), '--data', str(workspace / 'var/datasets/ids-font-planef-v1'),
                     '--runs', *map(str, run_paths), '--comparison', str(comparison),
-                    '--public', str(workspace / 'ids-font-tools/web/public/planef-preview-data'),
+                    '--public', str(workspace / 'apps/ids-font-tools/web/public/planef-preview-data'),
                     '--version', 'comparison-20261128-v1'], check=True)
     evidence = workspace / 'docs/research/evidence/2026-11-28-planef-generation-final.json'
     if evidence.exists():

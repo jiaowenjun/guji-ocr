@@ -29,7 +29,7 @@ import ocr_scan
 import body_frame
 from ocr_scan import detect_blank_cells, detect_grid, detect_rings, fit_vertical, load_ring_labels, protected_rows, segmentation
 
-MANIFEST = Path(__file__).resolve().parents[2] / 'kangxi-gold' / 'manifest.json'
+MANIFEST = paths.GOLD_DIR / 'manifest.json'
 
 
 def band_boxes(gray, width, height, *, frame=None, image_path=None, frame_out=None, prepared=None):

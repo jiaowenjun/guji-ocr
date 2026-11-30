@@ -24,7 +24,7 @@ except ImportError:
                                              build_dataset, write_dataset)
 
 SCHEMA = 'guji-image-ids-font-pairs/1'
-FONT_DIR = ROOT / 'guji-preview-grid/public/fonts'
+FONT_DIR = ROOT / 'apps/guji-preview-grid/public/fonts'
 # Unicode 17 unified/compatibility ideographs. Radicals/strokes are permitted as leaves only.
 IDEOGRAPH_RANGES = [(0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF),
                     (0x20000, 0x2A6DF), (0x2A700, 0x2B73F), (0x2B740, 0x2B81F),

@@ -127,4 +127,4 @@
 
 超过一页 8 大列时会提示溢出，不会擅自创建新页码。其他书籍的列数、格高由其版式配置决定，格式化和预览使用同一配置。
 
-实现入口：[词法](../guji-preview-grid/src/parser/inline-tokens.ts)、[语义解析](../guji-preview-grid/src/ir/gj2ir.ts)、[自动排版](../guji-preview-grid/src/ir/auto-flow.ts)、[格式化](../guji-preview-grid/src/parser/format-flow.ts)。
+实现入口：[词法](../apps/guji-preview-grid/src/parser/inline-tokens.ts)、[语义解析](../apps/guji-preview-grid/src/ir/gj2ir.ts)、[自动排版](../apps/guji-preview-grid/src/ir/auto-flow.ts)、[格式化](../apps/guji-preview-grid/src/parser/format-flow.ts)。

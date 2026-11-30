@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT=Path(__file__).resolve().parents[2]
-ANNOTATIONS=ROOT/'kangxi-gold/frame-pilot-v1/annotations.json'
+ANNOTATIONS=ROOT/'datasets/kangxi-gold/frame-pilot-v1/annotations.json'
 DATA=ROOT/'var/datasets/kangxi-frame-pilot-v1'
 PREDICT_NMS=None
 

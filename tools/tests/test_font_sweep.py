@@ -11,7 +11,7 @@ from PIL import Image, ImageFont
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'dataset'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'fonts'))
 import guji_font_sweep as sweep
 from guji_pua_patch import chamfer, norm_ink
 

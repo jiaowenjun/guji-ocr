@@ -106,7 +106,7 @@ def main():
     if decisions['primary_audit_sha256']!=sha(a.primary) or decisions['assisted_audit_sha256']!=sha(a.assisted):raise ValueError('Stale visual review')
     if assisted['source_audit_sha256']!=sha(a.primary):raise ValueError('Assisted audit source changed')
     if primary['source_annotations_sha256']!=assisted['source_annotations_sha256']:raise ValueError('Mixed label revisions')
-    manifest=ROOT/'kangxi-gold/manifest.json';images=(manifest.parent/json.loads(manifest.read_text())['images_dir']).resolve()
+    manifest=ROOT/'datasets/kangxi-gold/manifest.json';images=(manifest.parent/json.loads(manifest.read_text())['images_dir']).resolve()
     for r in primary['pages']:
         if sha(images/r['image'])!=r['image_sha256']:raise ValueError('Image changed after review')
     dataset=freeze(primary,assisted,decisions)

@@ -67,7 +67,7 @@ def measure(gray, reference, spine_side):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--audit',type=Path,required=True)
-    p.add_argument('--annotations',type=Path,default=ROOT/'kangxi-gold/frame-full-v1/annotations.json')
+    p.add_argument('--annotations',type=Path,default=ROOT/'datasets/kangxi-gold/frame-full-v1/annotations.json')
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--pages',required=True)
     a=p.parse_args()
@@ -77,7 +77,7 @@ def main():
     old={r['page']:r for r in source['pages']};lookup={r['page']:r for r in primary['pages']}
     pages=[int(x) for x in a.pages.split(',')]
     if len(pages)!=len(set(pages)) or set(pages)-set(lookup):raise ValueError('Invalid explicit pages')
-    manifest=ROOT/'kangxi-gold/manifest.json';images=(manifest.parent/json.loads(manifest.read_text())['images_dir']).resolve()
+    manifest=ROOT/'datasets/kangxi-gold/manifest.json';images=(manifest.parent/json.loads(manifest.read_text())['images_dir']).resolve()
     rows=[]
     for page in pages:
         r=lookup[page];path=images/r['image']

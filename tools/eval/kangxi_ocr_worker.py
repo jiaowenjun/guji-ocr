@@ -42,7 +42,7 @@ from kangxi_page_tool import ocr_cache_valid as cache_valid  # noqa: E402
 RESTART_HINT = (
     "paddleocr-baseline 服务未运行（127.0.0.1:8010/health）。重启法见 "
     "memory/paddleocr-baseline-service：TOKEN 从 reflog 150cf35 取入临时 env，"
-    "cd paddleocr-baseline && OCR_TOKEN=$TOKEN nohup .venv/bin/python "
+    "cd services/paddleocr-baseline && OCR_TOKEN=$TOKEN nohup .venv/bin/python "
     "-m paddleocr_baseline >> data/service.log 2>&1 &"
 )
 

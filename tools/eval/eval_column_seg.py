@@ -69,7 +69,7 @@ def validate(page: int):
     wide_cols = {2 * j for j in range(8) if res["majors"][j]["kind"] == "wide"}
     ests = [m["chars_est"] for m in cols]
 
-    lines = [l for b in gj_bands(REPO / "kangxi-gold/annotations" / f"{page:04d}.gj")
+    lines = [l for b in gj_bands(REPO / "datasets/kangxi-gold/annotations" / f"{page:04d}.gj")
              for l in b]
     lens = [len(norm(l)) for l in lines]
     ranges = assign_lines(lens, ests)

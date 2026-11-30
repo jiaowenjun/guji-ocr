@@ -50,11 +50,11 @@
 
 | 位置 | 原有职责 | 与本次故障的关系 |
 | --- | --- | --- |
-| [keymap.ts](../../guji-preview-grid/src/components/editor/keymap.ts)，`altInsertHandler` | 按 `event.code` 识别 `Digit1…Digit9`、`KeyZ`、`KeyX`，调用 `insertSnippet` 并取消默认行为 | 片段插入成功只能说明应用命令执行，不能证明输入法未消费同一物理键 |
+| [keymap.ts](../../apps/guji-preview-grid/src/components/editor/keymap.ts)，`altInsertHandler` | 按 `event.code` 识别 `Digit1…Digit9`、`KeyZ`、`KeyX`，调用 `insertSnippet` 并取消默认行为 | 片段插入成功只能说明应用命令执行，不能证明输入法未消费同一物理键 |
 | 同文件，`beforeinput` | 拦截 `insertText` 中 `¢`、`Ω`、`≈` 等 Option 布局字符 | 不覆盖 `insertCompositionText`，也不能取消不可取消的原生组合输入 |
-| [vim-input.ts](../../guji-preview-grid/src/components/editor/vim-input.ts)，`vimInputGuard` | normal/visual 关闭原生输入；insert 和等待字面字符时允许输入 | insert 下允许正常中文输入符合设计，因此这里会放行意外的预编辑 |
-| [DatasetView.tsx](../../guji-preview-grid/src/components/dataset/DatasetView.tsx)，保存监听 | `window` 冒泡阶段识别 Ctrl/Cmd + `key="s"`，取消浏览器默认保存，按 dirty/busy 条件调用保存 | 最初怀疑保存没有匹配，原生日志随后排除了本次路径中的这一解释 |
-| [GujiEditor.tsx](../../guji-preview-grid/src/components/editor/GujiEditor.tsx) | 组合 Vim、应用快捷键、语法和 React CodeMirror | 最终修复需兼容扩展整树重配置，不能因此重建或丢失 Vim 状态 |
+| [vim-input.ts](../../apps/guji-preview-grid/src/components/editor/vim-input.ts)，`vimInputGuard` | normal/visual 关闭原生输入；insert 和等待字面字符时允许输入 | insert 下允许正常中文输入符合设计，因此这里会放行意外的预编辑 |
+| [DatasetView.tsx](../../apps/guji-preview-grid/src/components/dataset/DatasetView.tsx)，保存监听 | `window` 冒泡阶段识别 Ctrl/Cmd + `key="s"`，取消浏览器默认保存，按 dirty/busy 条件调用保存 | 最初怀疑保存没有匹配，原生日志随后排除了本次路径中的这一解释 |
+| [GujiEditor.tsx](../../apps/guji-preview-grid/src/components/editor/GujiEditor.tsx) | 组合 Vim、应用快捷键、语法和 React CodeMirror | 最终修复需兼容扩展整树重配置，不能因此重建或丢失 Vim 状态 |
 
 按 `event.code` 匹配 Option 快捷键仍然必要：macOS 的 `event.key` 可能是布局生成字符，例如英文布局的 Option+4 可以产生 `¢`。本次修复保留物理键匹配，不把快捷键改回布局相关的字符匹配。
 
@@ -247,8 +247,8 @@ provide: (plugin) => EditorView.contentAttributes.of((view) =>
 
 | 文件 | 改动 |
 | --- | --- |
-| [keymap.ts](../../guji-preview-grid/src/components/editor/keymap.ts) | 增加 `optionInputGuard`、统一 `altSnippet()`、组合输入期间片段快捷键让位 |
-| [alt-input.spec.ts](../../guji-preview-grid/test/alt-input.spec.ts) | 新增 14 个参数展开后的回归用例 |
+| [keymap.ts](../../apps/guji-preview-grid/src/components/editor/keymap.ts) | 增加 `optionInputGuard`、统一 `altSnippet()`、组合输入期间片段快捷键让位 |
+| [alt-input.spec.ts](../../apps/guji-preview-grid/test/alt-input.spec.ts) | 新增 14 个参数展开后的回归用例 |
 | 本报告及[证据文件](evidence/2026-11-18-safari-option-ime.json) | 记录过程、最终契约、原生证据与验证边界 |
 
 本修复不依赖调整 `DatasetView` 保存监听、修改 Vim 上游包、切换输入法或更换快捷键。工作区内同日还有其他任务的改动，不能把那些 diff 归入本问题。
@@ -278,7 +278,7 @@ v5 正式实现的最终用户反馈是：**“两种模式都正常，中文也
 在修复期间执行以下命令：
 
 ```sh
-cd guji-preview-grid
+cd apps/guji-preview-grid
 pnpm exec vitest run test/alt-input.spec.ts test/vim-input.spec.ts test/vim-mode.spec.ts test/editor-command.spec.ts
 pnpm build
 pnpm exec oxlint src/components/editor/keymap.ts test/alt-input.spec.ts
@@ -386,10 +386,10 @@ jsdom 没有系统拼音候选窗和原生输入上下文。测试派发 `compos
 
 ## 10. 留存与后续定位入口
 
-- [实现](../../guji-preview-grid/src/components/editor/keymap.ts)：`optionInputGuard`、`altSnippet`、`altInsertHandler`。
-- [Vim 输入保护](../../guji-preview-grid/src/components/editor/vim-input.ts)：核对 editable facet 的归属与等待字面字符行为。
-- [新增回归](../../guji-preview-grid/test/alt-input.spec.ts)：本次边界契约。
-- [已有 Vim 输入回归](../../guji-preview-grid/test/vim-input.spec.ts)、[模态回归](../../guji-preview-grid/test/vim-mode.spec.ts)、[定位回归](../../guji-preview-grid/test/editor-command.spec.ts)。
+- [实现](../../apps/guji-preview-grid/src/components/editor/keymap.ts)：`optionInputGuard`、`altSnippet`、`altInsertHandler`。
+- [Vim 输入保护](../../apps/guji-preview-grid/src/components/editor/vim-input.ts)：核对 editable facet 的归属与等待字面字符行为。
+- [新增回归](../../apps/guji-preview-grid/test/alt-input.spec.ts)：本次边界契约。
+- [已有 Vim 输入回归](../../apps/guji-preview-grid/test/vim-input.spec.ts)、[模态回归](../../apps/guji-preview-grid/test/vim-mode.spec.ts)、[定位回归](../../apps/guji-preview-grid/test/editor-command.spec.ts)。
 - [结构化证据](evidence/2026-11-18-safari-option-ime.json)：保序事件摘录、各版结果、依赖版本、源码快照哈希、验证范围。
 
 临时 `ime-diagnostic-tmp.html` 与 Safari 验证标签页已在验收后清理。早期 `/tmp` 分析文件不作为长期依赖；本报告与证据文件保留了关键内容。上游源码链接指向可变化的 `main`，排查下一次问题时应记录新的版本与事件，不能把本次结论无条件外推。

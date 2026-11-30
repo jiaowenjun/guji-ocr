@@ -13,7 +13,7 @@ import shutil
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-ANNOTATIONS = ROOT / 'kangxi-gold/frame-pilot-v1/annotations.json'
+ANNOTATIONS = ROOT / 'datasets/kangxi-gold/frame-pilot-v1/annotations.json'
 DATA = ROOT / 'var/datasets/kangxi-frame-pilot-v1'
 RUNS = ROOT / 'var/models/frame-pilot/runs'
 
@@ -27,7 +27,7 @@ def records():
 
 
 def source_root():
-    path = ROOT / 'kangxi-gold/manifest.json'
+    path = ROOT / 'datasets/kangxi-gold/manifest.json'
     manifest = json.loads(path.read_text())
     return (path.parent / manifest['images_dir']).resolve()
 

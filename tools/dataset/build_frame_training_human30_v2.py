@@ -14,11 +14,11 @@ import shutil
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SOURCE = ROOT/'kangxi-gold/frame-full-v1/annotations.json'
-DEFAULT_BATCH = ROOT/'kangxi-gold/frame-training-audit-v1/annotations.json'
-DEFAULT_REVIEWS = ROOT/'kangxi-gold/frame-training-audit-v1/reviews/pages'
+DEFAULT_SOURCE = ROOT/'datasets/kangxi-gold/frame-full-v1/annotations.json'
+DEFAULT_BATCH = ROOT/'datasets/kangxi-gold/frame-training-audit-v1/annotations.json'
+DEFAULT_REVIEWS = ROOT/'datasets/kangxi-gold/frame-training-audit-v1/reviews/pages'
 DEFAULT_SOURCE_DATA = ROOT/'var/datasets/kangxi-frame-full-v1'
-DEFAULT_ANNOTATIONS_OUT = ROOT/'kangxi-gold/frame-full-human30-v2/annotations.json'
+DEFAULT_ANNOTATIONS_OUT = ROOT/'datasets/kangxi-gold/frame-full-human30-v2/annotations.json'
 DEFAULT_DATA_OUT = ROOT/'var/datasets/kangxi-frame-full-human30-v2'
 
 

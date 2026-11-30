@@ -38,7 +38,7 @@ from kangxi_page_tool import ocr_cache_valid as cache_valid, page_ocr
 
 REPO = paths.REPO_ROOT
 CACHE_DIR = paths.OCR_CACHE_DIR
-MANIFEST = REPO / "kangxi-gold" / "manifest.json"
+MANIFEST = paths.GOLD_DIR / "manifest.json"
 
 
 def dataset_last_page() -> int:

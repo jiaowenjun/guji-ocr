@@ -137,8 +137,8 @@ def score(rows, predictions):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--annotations',type=Path,default=ROOT/'kangxi-gold/frame-geometry-eval-v1/annotations.json')
-    p.add_argument('--original',type=Path,default=ROOT/'kangxi-gold/frame-full-v1/annotations.json')
+    p.add_argument('--annotations',type=Path,default=ROOT/'datasets/kangxi-gold/frame-geometry-eval-v1/annotations.json')
+    p.add_argument('--original',type=Path,default=ROOT/'datasets/kangxi-gold/frame-full-v1/annotations.json')
     g=p.add_mutually_exclusive_group(required=True);g.add_argument('--predictions',type=Path);g.add_argument('--weights',type=Path)
     p.add_argument('--device',default='mps');p.add_argument('--imgsz',type=int,default=960)
     p.add_argument('--output',type=Path,required=True)
@@ -159,7 +159,7 @@ def main():
         torch.set_num_threads(4)
         model={'path':str(a.weights),'sha256':sha(a.weights),'imgsz':a.imgsz,'device':a.device,'nms':False,'rect':True}
         net=YOLO(str(a.weights));predictions=[]
-        manifest=ROOT/'kangxi-gold/manifest.json';images=(manifest.parent/json.loads(manifest.read_text())['images_dir']).resolve()
+        manifest=ROOT/'datasets/kangxi-gold/manifest.json';images=(manifest.parent/json.loads(manifest.read_text())['images_dir']).resolve()
         for r in dataset['pages']:
             path=images/r['image']
             if sha(path)!=r['image_sha256']:raise ValueError('Scan changed')

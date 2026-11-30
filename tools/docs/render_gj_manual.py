@@ -26,7 +26,7 @@ PAPER = '#fcf7ec'
 INK = '#252b2b'
 ACCENT = '#a34425'
 MUTED = '#526566'
-FONTS = ROOT / 'guji-preview-grid/public/fonts'
+FONTS = ROOT / 'apps/guji-preview-grid/public/fonts'
 LABEL_FONT = FONTS / 'guji-plane0.ttf'
 PAGE_NUMBERS = [312, 328, 336, 339, 340]
 DEMOS = ['甲乙\n丙丁', '甲乙\n\n丙丁', '#甲乙\n丙丁', '甲乙#丙\n丁戊', '#*甲\n乙*丙']
@@ -77,7 +77,7 @@ def note(im, x, y, title, detail):
 
 OUT.mkdir(parents=True, exist_ok=True)
 CACHE.mkdir(parents=True, exist_ok=True)
-manifest = json.loads((ROOT / 'kangxi-gold/manifest.json').read_text())
+manifest = json.loads((ROOT / 'datasets/kangxi-gold/manifest.json').read_text())
 records = {p['page']: p for p in manifest['pages']}
 for page in PAGE_NUMBERS:
     if records[page]['status'] not in ('first', 'final'):
@@ -87,9 +87,9 @@ js = """
 import {readFileSync} from 'node:fs';
 import {exportLayout} from './tools/dataset/export_ocr_layout.mjs';
 const req=JSON.parse(readFileSync(0,'utf8'));
-const config=JSON.parse(readFileSync('kangxi-gold/dataset-config.json','utf8'));
+const config=JSON.parse(readFileSync('datasets/kangxi-gold/dataset-config.json','utf8'));
 config.scan={margin:{left:20,top:20,right:20,bottom:20},background:req.paper};
-const pages=req.pages.map(n=>exportLayout(readFileSync(`kangxi-gold/annotations/${String(n).padStart(4,'0')}.gj`,'utf8'),n,config));
+const pages=req.pages.map(n=>exportLayout(readFileSync(`datasets/kangxi-gold/annotations/${String(n).padStart(4,'0')}.gj`,'utf8'),n,config));
 const demos=req.demos.map((s,i)=>exportLayout(`@${9000+i}\\n\\n${s}\\n`,9000+i,config));
 process.stdout.write(JSON.stringify([...pages,...demos]));
 """
@@ -109,7 +109,7 @@ evidence = {
     'note': 'Teaching crops of rendered transcription, not scans or browser pixel screenshots. Blue labels/rules are explanatory.',
     'style': {**ocr_render.STYLE, 'scan': next(iter(layouts.values()))['scan']},
     'pages': [{'page': p, 'status': records[p]['status'],
-               'path': f'kangxi-gold/annotations/{p:04}.gj',
+               'path': f'datasets/kangxi-gold/annotations/{p:04}.gj',
                'sha256': layouts[p]['source_sha256']} for p in PAGE_NUMBERS],
     'synthetic_examples': DEMOS,
     'figures': [],

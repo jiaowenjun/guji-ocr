@@ -1,6 +1,6 @@
 # 增量构建古籍版式与文字 OCR 数据集
 
-构建入口：`tools/dataset/build_ocr_dataset.py`。默认读取 `kangxi-gold/manifest.json`，
+构建入口：`tools/dataset/build_ocr_dataset.py`。默认读取 `datasets/kangxi-gold/manifest.json`，
 仅纳入 `first`、`final` 页面，以当前 `.gj` 为唯一转写源，在内存中调用生产 `gj2ir`、
 `layout3`、`planLayoutBand`、`projectBooks` 与 `irToText`，不要求先手动同步源库 JSON/TXT，
 也不覆盖源库的三件套。生成的 IR/TXT 随构建保存。
@@ -92,7 +92,7 @@ objects/0312/<fingerprint>/
 
 核对页支持页面、输入域、标注层及缩放切换；点击框显示文本／读序。
 可以编辑原图的大列框或文字片段框，下载 JSON 后导入；大列修订会在重建后作用于子框。
-修订保存到 `kangxi-gold/scan-reviews/NNNN.json`，属于需版本管理的人工标注。
+修订保存到 `datasets/kangxi-gold/scan-reviews/NNNN.json`，属于需版本管理的人工标注。
 更改 `.gj` 后 ID 可能移动，旧修订会报 stale；重新复核并显式归档旧修订后再导入，不应只替换哈希绕过检查。
 
 ## 增量与失败恢复

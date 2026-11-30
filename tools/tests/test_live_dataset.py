@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/dataset"))
-sys.path.insert(0, str(ROOT / "kangxi-gold/scripts"))
+sys.path.insert(0, str(ROOT / "datasets/kangxi-gold/scripts"))
 import kangxi_page_tool as kpt
 from annotation_source import derive_annotations
 from eval_cer import evaluate
@@ -26,7 +26,7 @@ class LiveDatasetTest(unittest.TestCase):
         self.data = {"images_dir": "images", "pages": [{"page": 367, "image": "0367.jpg",
                      "annotations": {"gj": "0367.gj"}, "status": "draft"}]}
         self.manifest.write_text(json.dumps(self.data))
-        shutil.copy(ROOT / "kangxi-gold/dataset-config.json", self.root)
+        shutil.copy(ROOT / "datasets/kangxi-gold/dataset-config.json", self.root)
         self.gj = self.root / "annotations/0367.gj"
         self.gj.write_text("@367\n\n#互\n天地\n")
 
@@ -62,7 +62,7 @@ class LiveDatasetTest(unittest.TestCase):
 
     def test_explicit_export_never_rewrites_source_or_manifest(self):
         before = self.gj.read_bytes(), self.manifest.read_bytes()
-        subprocess.run(["node", str(ROOT / "kangxi-gold/scripts/build_annotations.ts"), "--root", str(self.root)],
+        subprocess.run(["node", str(ROOT / "datasets/kangxi-gold/scripts/build_annotations.ts"), "--root", str(self.root)],
                        check=True, capture_output=True, text=True)
         self.assertEqual(before, (self.gj.read_bytes(), self.manifest.read_bytes()))
         row = derive_annotations(self.root)[367]

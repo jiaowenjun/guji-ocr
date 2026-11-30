@@ -4,7 +4,7 @@
 
 历史状态：**v3 已实现**（骨架/overlay 双层，破坏性替换 v2/v1 内部模型；
 TXT/评测口径在 18 页语料上逐字符一致）。本文含 v1/v2 沿革与 v3 决策。代码在
-`guji-preview-grid/src/ir/`（`types.ts`、`gj2ir.ts`、`ir2blocks.ts`、
+`apps/guji-preview-grid/src/ir/`（`types.ts`、`gj2ir.ts`、`ir2blocks.ts`、
 `text.ts`、`linkage.ts`）。本文含 v1 设计沿革与 v2 升级决策。
 
 ## 1. 动机（v1 沿革）
@@ -254,7 +254,7 @@ Python 侧（kangxi_page_tool.py）宿主识别正则 `#(?:圈)*頭` 与剥尾�
   大字也记录行内码点区间，书名框可覆盖大字格，且不反向影响字号。
 - **语义**：`semantics/kangxi.ts` 解释书名／集名／部名及宿主／古文变体；Python
   对应模块为 `tools/dataset/kangxi_semantics.py`，词表共用 `kangxi-rules.json`。
-  固定标题写法见 [语法文档](../../guji-preview-grid/README.md#康熙字典语义)。
+  固定标题写法见 [语法文档](../../apps/guji-preview-grid/README.md#康熙字典语义)。
   OCR 导出可派生 level 元数据，但不写回排版骨架。
 - **格式化与生成**：保留换行与大字作用域，同行重复 `#` 可删除；不推断古文小字，
   不自动合并或拆分大字行。数据集草稿生成器直接输出新写法，OCR 重折只作用于小字

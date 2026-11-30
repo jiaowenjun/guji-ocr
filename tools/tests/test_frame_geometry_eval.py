@@ -11,8 +11,8 @@ import unittest
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT/'kangxi-gold/frame-geometry-eval-v1'
-ORIGINAL = ROOT/'kangxi-gold/frame-full-v1/annotations.json'
+BASE = ROOT/'datasets/kangxi-gold/frame-geometry-eval-v1'
+ORIGINAL = ROOT/'datasets/kangxi-gold/frame-full-v1/annotations.json'
 sys.path.insert(0, str(ROOT/'tools/dataset'))
 sys.path.insert(0, str(ROOT/'tools/eval'))
 from finalize_frame_geometry import freeze, validate_decisions
@@ -71,13 +71,13 @@ class FrameGeometryEvaluationTests(unittest.TestCase):
         dataset = load_reviewed_dataset(BASE/'annotations.json', ORIGINAL)
         self.assertEqual(dataset['counts'], {'core':28, 'challenge':36, 'pending':8})
         self.assertEqual(len(dataset['evidence_files']), 32)
-        # Historical provenance is recorded for the exact measurement code used.
+        # Frozen source snapshots retain the exact measurement code, even when current tools move or evolve.
         primary = read(BASE/'evidence/blind/audit.json')
         assisted = read(BASE/'evidence/assisted/audit.json')
         for path, expected in (
-            (ROOT/'tools/dataset/audit_frame_geometry.py', primary['auditor_sha256']),
-            (ROOT/'tools/dataset/assist_frame_geometry.py', assisted['script_sha256']),
-            (ROOT/'tools/dataset/finalize_frame_geometry.py', dataset['provenance']['finalizer_sha256']),
+            (BASE/'evidence/source/audit_frame_geometry.py', primary['auditor_sha256']),
+            (BASE/'evidence/source/assist_frame_geometry.py', assisted['script_sha256']),
+            (BASE/'evidence/source/finalize_frame_geometry.py', dataset['provenance']['finalizer_sha256']),
         ):
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
 

@@ -3,7 +3,7 @@
 
 用法：python3 tools/eval/eval_ocr_fold.py [-v]
   -v 打印每个过分裂数的上下文（组文本、金标对齐位置）。
-数据源：kangxi-gold/annotations/*.gj（初校真值）+ var/ocr-cache/*.json。
+数据源：datasets/kangxi-gold/annotations/*.gj（初校真值）+ var/ocr-cache/*.json。
 口径与 tools/dataset/kangxi_page_tool.py 的 _norm/PUNCT_STRIP 一致。
 例外：后者的剔除集另含 〔〕（2026-11-24 起，站点对书名框的另一种写法，与【】同义）与 ─
 （2026-11-26 起，站点把破折号写作「──」，原刻该处无字；格式化后它仍留在源码里）；
@@ -19,7 +19,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import paths  # noqa: E402
 
-GJ = REPO / "kangxi-gold/annotations"
+GJ = REPO / "datasets/kangxi-gold/annotations"
 OCR_CACHE = paths.OCR_CACHE_DIR
 PUNCT_STRIP = "。，·\"：:、；《》【】*　 \t\n\r"
 

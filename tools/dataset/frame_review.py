@@ -18,8 +18,8 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DATA = ROOT/'kangxi-gold/frame-geometry-eval-v1'
-DEFAULT_REVIEWS = ROOT/'kangxi-gold/frame-geometry-human-v1'
+DEFAULT_DATA = ROOT/'datasets/kangxi-gold/frame-geometry-eval-v1'
+DEFAULT_REVIEWS = ROOT/'datasets/kangxi-gold/frame-geometry-human-v1'
 
 
 class Conflict(ValueError):
@@ -110,7 +110,7 @@ class ReviewService:
         self.dataset = json.loads((self.data/'annotations.json').read_text())
         self.rows = {r['page']: r for r in self.dataset['pages']}
         if self.dataset.get('review_context') == 'training_label_audit':
-            parent = ROOT/'kangxi-gold/frame-full-v1/annotations.json'
+            parent = ROOT/'datasets/kangxi-gold/frame-full-v1/annotations.json'
             if self.dataset.get('source_annotations_sha256') != sha(parent):
                 raise ValueError('训练抽查批次绑定的原始训练标注已经变化')
             source = {r['page']: r for r in json.loads(parent.read_text())['pages']}
@@ -131,7 +131,7 @@ class ReviewService:
             payload = json.loads(path.read_text()) if path.exists() else {'pages': []}
             self.audits[kind] = {r['page']: r.get('audit') for r in payload['pages']}
         if images is None:
-            manifest = ROOT/'kangxi-gold/manifest.json'
+            manifest = ROOT/'datasets/kangxi-gold/manifest.json'
             images = (manifest.parent/json.loads(manifest.read_text())['images_dir']).resolve()
         self.images = Path(images)
 
@@ -293,7 +293,7 @@ if __name__ == '__main__':
         if scope == 'geometry-eval-v1':
             service = ReviewService()
         elif scope == 'training-audit-v1':
-            data = ROOT/'kangxi-gold/frame-training-audit-v1'
+            data = ROOT/'datasets/kangxi-gold/frame-training-audit-v1'
             service = ReviewService(data, data/'reviews')
         else:
             raise ValueError('未知内容框复核范围')

@@ -11,11 +11,11 @@ registerHooks({ resolve(s, c, next) {
     throw error;
   }
 } });
-const { applyBookLayout } = await import('../../guji-preview-grid/src/ir/document-layout.ts');
-const { resolveDatasetConfig } = await import('../../guji-preview-grid/src/datasets/config.ts');
-const { resolveDatasetIndexConfig } = await import('../../guji-preview-grid/src/datasets/kangxi.ts');
-const { gj2ir } = await import('../../guji-preview-grid/src/ir/gj2ir.ts');
-const { irToText } = await import('../../guji-preview-grid/src/ir/text.ts');
+const { applyBookLayout } = await import('../../apps/guji-preview-grid/src/ir/document-layout.ts');
+const { resolveDatasetConfig } = await import('../../apps/guji-preview-grid/src/datasets/config.ts');
+const { resolveDatasetIndexConfig } = await import('../../apps/guji-preview-grid/src/datasets/kangxi.ts');
+const { gj2ir } = await import('../../apps/guji-preview-grid/src/ir/gj2ir.ts');
+const { irToText } = await import('../../apps/guji-preview-grid/src/ir/text.ts');
 
 export function compileAnnotation(source, page, config) {
   const ir = applyBookLayout(gj2ir(source), resolveDatasetConfig(config).layout);

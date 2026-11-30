@@ -147,7 +147,7 @@ HTTP 默认规则请求仍使用原 `python3`。神经模型请求优先使用�
 
 ```bash
 var/venvs/yolo-ocr/bin/python tools/eval/compare_frame_pipeline.py \
-  --annotations kangxi-gold/frame-full-v1/annotations.json \
+  --annotations datasets/kangxi-gold/frame-full-v1/annotations.json \
   --data var/datasets/kangxi-frame-full-v1 \
   --out var/frame-integration/comparison-new \
   --device mps --workers 4

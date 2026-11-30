@@ -250,7 +250,7 @@ def render(rows, images, output):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--annotations',type=Path,default=ROOT/'kangxi-gold/frame-full-v1/annotations.json')
+    p.add_argument('--annotations',type=Path,default=ROOT/'datasets/kangxi-gold/frame-full-v1/annotations.json')
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--scope',choices=('challenge','holdout'),required=True)
     args=p.parse_args()
@@ -258,7 +258,7 @@ def main():
     data=json.loads(args.annotations.read_text())
     rows=[r for r in data['pages'] if (r['page'] in CHALLENGE if args.scope=='challenge' else r['split'] in ('val','test'))]
     if args.scope=='challenge' and any(r['split']!='train' for r in rows):raise ValueError('Development must use training pages only')
-    manifest=ROOT/'kangxi-gold/manifest.json';images=(manifest.parent/json.loads(manifest.read_text())['images_dir']).resolve()
+    manifest=ROOT/'datasets/kangxi-gold/manifest.json';images=(manifest.parent/json.loads(manifest.read_text())['images_dir']).resolve()
     output=[]
     for r in rows:
         path=images/r['image']

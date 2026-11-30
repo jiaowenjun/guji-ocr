@@ -52,7 +52,7 @@ def stream(bands):
 
 
 def run(page: int):
-    gj = REPO / "kangxi-gold/annotations" / f"{page:04d}.gj"
+    gj = REPO / "datasets/kangxi-gold/annotations" / f"{page:04d}.gj"
     bands = [list(b) for b in gj_bands(gj)]
     in_desc = f"{len(bands)}带×{[len(b) for b in bands]}"
 

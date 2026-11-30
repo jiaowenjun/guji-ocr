@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "kangxi-gold" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "datasets/kangxi-gold" / "scripts"))
 from edit_history import main, replay, summarize
 
 

@@ -23,3 +23,6 @@ var/
 
 # 运行日志与加页耗时记录（项目根 logs/，不入库；不放 var/ 的理由见 docs/data-storage.md）
 logs/
+
+# 版框人工复核运行时锁，不属于金标
+datasets/kangxi-gold/frame-training-audit-v1/reviews/.lock

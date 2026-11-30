@@ -22,6 +22,43 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WD_ROOT = Path(os.environ.get("GUJI_WD_ROOT", "/Volumes/WD-2T/guji-ocr"))
 
+# ---- 仓库内按职责分层的代码与金标 ----
+APPS_DIR = REPO_ROOT / "apps"
+SERVICES_DIR = REPO_ROOT / "services"
+PREVIEW_DIR = APPS_DIR / "guji-preview-grid"
+IDS_DIR = APPS_DIR / "ids-font-tools"
+PADDLEOCR_DIR = SERVICES_DIR / "paddleocr-baseline"
+GOLD_DIR = REPO_ROOT / "datasets" / "kangxi-gold"
+FONT_TOOLS_DIR = REPO_ROOT / "tools" / "fonts"
+FONT_SOURCES_DIR = FONT_TOOLS_DIR / "sources"
+
+
+def repo_path(value: str | Path, root: Path = REPO_ROOT) -> Path:
+    """解析仓库路径，同时读取迁移前的冻结字体配方和历史记录。
+
+    只转换已迁移的目录前缀；不改写证据文件，因而保留其原始哈希。
+    仓库外绝对路径（例如外置盘或临时测试字体）保持原样。
+    """
+    root = Path(root)
+    path = Path(value)
+    if path.is_absolute():
+        try:
+            path = path.relative_to(root)
+        except ValueError:
+            return path
+    for old, new in (
+        ("tools/dataset/font-sources", "tools/fonts/sources"),
+        ("guji-preview-grid", "apps/guji-preview-grid"),
+        ("ids-font-tools", "apps/ids-font-tools"),
+        ("paddleocr-baseline", "services/paddleocr-baseline"),
+        ("kangxi-gold", "datasets/kangxi-gold"),
+    ):
+        try:
+            return root / new / path.relative_to(old)
+        except ValueError:
+            pass
+    return root / path
+
 # ---- 外置盘：自采原始数据（raw/，只增不改，按站点分组） ----
 RAW_KANGXI_PAGES = WD_ROOT / "raw" / "kangxizidian" / "pages"      # 整页扫描 NNNN.jpg
 RAW_KANGXI_ENTRIES = WD_ROOT / "raw" / "kangxizidian" / "entries"  # 字头详情 JSON（按码位命名）

@@ -12,7 +12,7 @@ from zipfile import ZipFile
 
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'dataset'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'fonts'))
 from ids_font_compose import Composer, FONT_NAMES, file_hash, json_write
 from ids_font_search import (atomic_json, export_job, prepare_queries, read_json, review_summary,
                              run_job, save_review, snapshot, verified_search)
@@ -25,11 +25,11 @@ class ShapeWorkflow(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.jobs = self.root/'var/font-authoring/search-jobs'
         self.jobs.mkdir(parents=True)
-        fonts = self.root/'guji-preview-grid/public/fonts'
+        fonts = self.root/'apps/guji-preview-grid/public/fonts'
         fonts.mkdir(parents=True)
         for name in FONT_NAMES:
             fixture_font(fonts/name, {ord(c): f'g{ord(c):X}' for c in '木火丁㐺'})
-        reg = self.root/'guji-preview-grid/src/pua-registry.json'
+        reg = self.root/'apps/guji-preview-grid/src/pua-registry.json'
         reg.parent.mkdir(parents=True)
         json_write(reg, {'glyphs': []})
         self.composer = Composer(self.root)
@@ -131,7 +131,7 @@ class ShapeWorkflow(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '已被改动'):
             export_job(job, self.root)
         image.write_bytes(original)
-        font = self.root/'guji-preview-grid/public/fonts'/FONT_NAMES[0]
+        font = self.root/'apps/guji-preview-grid/public/fonts'/FONT_NAMES[0]
         font.write_bytes(font.read_bytes()+b'changed')
         with self.assertRaisesRegex(ValueError, '已过期'):
             snapshot(job, self.root)

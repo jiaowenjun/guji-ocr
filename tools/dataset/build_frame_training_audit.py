@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SOURCE = ROOT / 'kangxi-gold/frame-full-v1/annotations.json'
-DEFAULT_OUTPUT = ROOT / 'kangxi-gold/frame-training-audit-v1'
+DEFAULT_SOURCE = ROOT / 'datasets/kangxi-gold/frame-full-v1/annotations.json'
+DEFAULT_OUTPUT = ROOT / 'datasets/kangxi-gold/frame-training-audit-v1'
 SEED = 'frame-training-audit-v1-seed-20261128'
 SAMPLE_SIZE = 30
 

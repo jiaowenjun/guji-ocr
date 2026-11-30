@@ -54,7 +54,7 @@ class FrameFinetuneTests(unittest.TestCase):
         self.assertFalse(eligible(candidate,self.baseline,.5))
 
     def test_test_and_training_pages_are_rejected_by_selection_scorer(self):
-        data = json.loads((ROOT/'kangxi-gold/frame-geometry-eval-v1/annotations.json').read_text())
+        data = json.loads((ROOT/'datasets/kangxi-gold/frame-geometry-eval-v1/annotations.json').read_text())
         rows = [r for r in data['pages'] if r['split']=='val']
         validate_validation(rows)
         for split in ('test','train'):
@@ -68,7 +68,7 @@ class FrameFinetuneTests(unittest.TestCase):
         self.assertGreater(result['summaries']['core']['selection_score_px'],1000)
 
     def test_all_confirmed_human_validation_pages_are_scored_including_old_pending(self):
-        source = ROOT/'kangxi-gold/frame-geometry-eval-v1/annotations.json'
+        source = ROOT/'datasets/kangxi-gold/frame-geometry-eval-v1/annotations.json'
         rows = [r for r in json.loads(source.read_text())['pages'] if r['split']=='val']
         confirmed = []
         for row in rows:

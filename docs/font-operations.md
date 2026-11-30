@@ -28,7 +28,7 @@
 6. git 提交哈希（仓库内字体文件变更必须伴随提交，二进制 blob 即历史回滚点）；
 7. 回滚点（git blob / 备份文件路径）。
 
-**文档同步范围**：正式补录除本登记簿与 Changelog 外，还要提供详报、机器证据，并更新[文档导航](README.md)、[证据索引](research/evidence/README.md)。改变工具适用范围或应用字体覆盖时，同步[补录流程](research/2026-11-13-kangxi-字体补录流程.md)及[应用字体说明](../guji-preview-grid/README.md#字體)。旧报告和 `current-fonts.json` 的统计／哈希保持当时快照，补充后续事件入口；标准 Unicode 字位不写入 PUA 专用注册表。
+**文档同步范围**：正式补录除本登记簿与 Changelog 外，还要提供详报、机器证据，并更新[文档导航](README.md)、[证据索引](research/evidence/README.md)。改变工具适用范围或应用字体覆盖时，同步[补录流程](research/2026-11-13-kangxi-字体补录流程.md)及[应用字体说明](../apps/guji-preview-grid/README.md#字體)。旧报告和 `current-fonts.json` 的统计／哈希保持当时快照，补充后续事件入口；标准 Unicode 字位不写入 PUA 专用注册表。
 
 ## 登记表
 
@@ -36,7 +36,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-11-13 19:41 | 补录 U+2BD6E 𫵮（K0000 0334-04，康熙刻形） | guji-large.ttf + 系统字体 | chamfer 0.029（闸 0.15）；cmap 49,407→49,408 双字体一致 | 0ca95d6 | [落地报告](research/2026-11-14-kangxi-guji-large补录U+2BD6E落地报告.md) |
 | 2 | 2026-11-14 | （本制度建立 + 首次全量哈希盘点，见下表；修复 PATCH_LOG 路径漂移，未动字体字节） | — | 四字体 + 系统 + 备份六份哈希与预期一致 | f3cfefd（11-15 提交） | 同上报告 §7 |
-| 3 | 2026-11-15 | 补录 PUA **U+E701**〈亻人人〉（@349 乑按语，尚未确认独立标准码位；scheme=scan-trace v1；系统字体有意不同步） | guji-plane0.ttf + guji-large.ttf | chamfer 0.366/0.405（闸 0.5）；cmap 30,706→30,707 / 49,408→49,409，双字体渲染 ✓ | ad09533 | [pua-registry.json](../guji-preview-grid/src/pua-registry.json) + jsonl；工具 tools/dataset/guji_pua_patch.py |
+| 3 | 2026-11-15 | 补录 PUA **U+E701**〈亻人人〉（@349 乑按语，尚未确认独立标准码位；scheme=scan-trace v1；系统字体有意不同步） | guji-plane0.ttf + guji-large.ttf | chamfer 0.366/0.405（闸 0.5）；cmap 30,706→30,707 / 49,408→49,409，双字体渲染 ✓ | ad09533 | [pua-registry.json](../apps/guji-preview-grid/src/pua-registry.json) + jsonl；工具 tools/fonts/guji_pua_patch.py |
 | 4 | 2026-11-15T14:24:28+08:00 | U+E701 小字升级为宋体部件构形（原试验 E702 v3）；大字保留刻形；小字缓存戳 `e701-2-songti` | guji-plane0.ttf | chamfer 0.440；cmap 30,707 不变；其余轮廓/度量不变；272 测试与构建通过 | 7ff192c | [转正报告](research/2026-11-15-U+E701小字宋体转正.md) |
 | 5 | 2026-11-15T14:37:18+08:00 | U+E701 仅限小字，撤销大字补录；缓存戳 `001015-2bd6e-no-e701` | guji-large.ttf | cmap 49,409→49,408；其余 glyf 字节/度量一致；U+2BD6E 保留；小字哈希不变 | 8fd8063 | [范围修订](research/2026-11-15-U+E701仅限小字.md) |
 | 6 | 2026-11-15T16:03:48+08:00 | U+E701 顶撇与中竖整体取自𠂹；四部件构形；缓存戳 `e701-4-joined` | guji-plane0.ttf；plane2 仅只读来源 | chamfer 0.558（本方案闸 0.6）；其余字形与度量不变；来源轮廓完整、浏览器及构建通过 | 859ad28 | [整体取件报告](research/2026-11-15-U+E701顶撇中竖整体取件.md) |
@@ -79,7 +79,7 @@
 
 ## 哈希基线（截至 2026-11-26 复核，SHA-256 全量）
 
-- `guji-preview-grid/public/fonts/guji-plane0.ttf`（17,262,200 B，E701 v4 + E704 v1 + E705 v1 + E706 v1 + E707 v3 + E708 v1 + E709 v1 + E710 v1 + E711 v1 + E712 v1 + E713 v1 + E714 v1 + E715 v1 + E716 v1 + E717 v1 + E718 v1 + E719 v2 + E71A v2 + E71B v1 + E71C v1 + E71D v2 + E71E v1 + E71F v1，操作 #40）
+- `apps/guji-preview-grid/public/fonts/guji-plane0.ttf`（17,262,200 B，E701 v4 + E704 v1 + E705 v1 + E706 v1 + E707 v3 + E708 v1 + E709 v1 + E710 v1 + E711 v1 + E712 v1 + E713 v1 + E714 v1 + E715 v1 + E716 v1 + E717 v1 + E718 v1 + E719 v2 + E71A v2 + E71B v1 + E71C v1 + E71D v2 + E71E v1 + E71F v1，操作 #40）
   `20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde`
   （E71F 补前：`05985d96a1ea452c77acc4e806b33aa3305309bda37ca1fa7fe57d4f4400a2bf`，17,261,712 B；按哈希备份与完整证据见 #40 详报）
   （E71E 补前：`b99a754ff485b22866fe1c03a568ae2c904a319ed2287641027be75b1a0bda24`，17,261,336 B；按哈希备份与完整证据见 #39 详报）
@@ -101,7 +101,7 @@
   （E710 补前：`936f79433f8624b0e69cd93ab13712b14c72bd59679026ea95b73112f48dcba8`，17,254,744 B；补前 blob `c4c7027380907d9f26094ca1227b55fc8fabe68c`；按哈希备份与完整证据见 #17 详报）
   （E709 补前：`740842c631185be99d889f5e1f2a535ddf5f1526ba3a17fa519aeb361f06a0e4`，17,254,352 B；补前 blob `947173ae9014f12f46d61e24b58df46cab29ef2a`；按哈希备份与完整证据见 #16 详报）
   （E707 补前：`25857b0b476193a79e4b280e42302f0e00977385d2bbc62e603cc8e3a00568ed`，17,253,152 B；E707 v1：`f4355c73a6ac620830395003bb323f37a3278d43ff586d2192ae52f6cc71bd7f`，17,253,552 B；E707 v2：`4dd33d63a37aa36cfd445cbc975e986cce9dbd35b01e26752321af8d9b8b073d`，17,253,564 B；三份自动备份及完整历史见 #11–#13 详报）
-- `guji-preview-grid/public/fonts/guji-large.ttf`（46,630,532 B，#42 新增 U+21D4F，保留 U+2BD6E、U+2E85、U+2023F、U+23C9D、U+201DD、U+20AA5、U+2C1CC、U+2174F）
+- `apps/guji-preview-grid/public/fonts/guji-large.ttf`（46,630,532 B，#42 新增 U+21D4F，保留 U+2BD6E、U+2E85、U+2023F、U+23C9D、U+201DD、U+20AA5、U+2C1CC、U+2174F）
   `fd0c14aaddc66fc93076e4bfcb21dbefc85e8db008aa80de3f708ff3f86bc88f`
   （#42 前：`e05a357141b0106ba34e5f4e117bcef0367dc15fd35eb26a4401e22e84d23e72`，46,629,888 B；补前 blob `06bfa12a23a19e9526d6073ca5592a00ad37b98d`；按哈希备份与完整证据见 #42 详报）
   （#41 前：`04a1e86e8f85c9c2726fb497641d425adaa0f384e1123f16a18b13c508a010e9`，46,628,976 B；补前 blob `cdce96b2a77785308a7b89dfa2ef19195e6a8dba`；按哈希备份与完整证据见 #41 详报；#42 前：`e05a357141b0106ba34e5f4e117bcef0367dc15fd35eb26a4401e22e84d23e72`，46,629,888 B）
@@ -110,10 +110,10 @@
   （#27 前：`974754d1bf9c20f01bed1807285893608930bf9181ca003a28de3c30b29cb6e3`，46,626,524 B；补前 blob `4fa626eb1f313fc0f0f5006b097a0f81054de1f3`；按哈希备份与完整证据见 #27 详报）
   （#26 前：`447a77da5078b9654499c954df651d821b7e1a284606022fa03eaa69d4f8f199`，46,625,740 B；补前 blob `ef2775a1cd7cacf4190d62d92e5c67d508607a5a`；按哈希备份与完整证据见 #26 详报）
   （#14 前：`3973ccbe8bbdb4b91af44269a12f9b9f58daeb0c225d78e3a934f676f1c4c231`，46,624,948 B；#8 前：`99be6a77b93afa746b2d29e37d6014cab9f9c21471f685a2392426760a17dabf`，46,623,752 B；#14 按哈希备份在 `font-backups/`，历史见 #8/#14 详报）
-- `guji-preview-grid/public/fonts/guji-plane2.ttf`（39,845,524 B，#21 新增标准码位 U+313BC；-2.87MB 为 fontTools 重编译清除原工具 glyf 死区，非数据丢失）
+- `apps/guji-preview-grid/public/fonts/guji-plane2.ttf`（39,845,524 B，#21 新增标准码位 U+313BC；-2.87MB 为 fontTools 重编译清除原工具 glyf 死区，非数据丢失）
   `4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09`
   （原始入库版：`80df094a2e63091b222706696a8b244c9dba45219af866226a097d0fbb2bf28d`，42,717,516 B；回滚点＝按哈希备份）
-- `guji-preview-grid/public/fonts/guji-planef.ttf`（原始入库，未动）
+- `apps/guji-preview-grid/public/fonts/guji-planef.ttf`（原始入库，未动）
   `cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b`
 - `~/Library/Fonts/KX_47043_14.ttf`（46,623,752 B，补录后 #1；与 #1 当时的仓库版仅有 3 字节头部校验和区差异；未同步 #8 的 U+2E85）
   `7d916ab6e4bcc935894cd372997ebc7536e315a1e8ae7270d39e53e2dbb9c4fa`

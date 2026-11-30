@@ -59,7 +59,7 @@ Changelog 只记录已经发生或已经核实的事实。调研建议、未执�
 
 ### 2.4 机器证据与源资产
 
-根据操作类型归档到 `docs/research/evidence/<事件>/` 和 `tools/dataset/font-sources/`：
+根据操作类型归档到 `docs/research/evidence/<事件>/` 和 `tools/fonts/sources/`：
 
 - `audit.json`：补录前身份、编码、字体覆盖和搜索范围；
 - `patch-verification.json`：每次写入／替换的前后哈希、度量、保护检查、闸值和备份；
@@ -73,9 +73,9 @@ Changelog 只记录已经发生或已经核实的事实。调研建议、未执�
 
 ### 2.5 注册表、应用说明与导航
 
-- PUA：更新 `guji-preview-grid/src/pua-registry.json` 的 `version`、`source`、`font_versions`、`sha256_after`、`history`、适用范围和关联标准字符；新增或替换必须保存旧历史。
-- 字体 URL 发生变化：更新 `guji-preview-grid/src/index.css` 的 `?v=` 缓存戳；注释中的版本也要同步。
-- 应用覆盖或使用边界变化：更新 `guji-preview-grid/README.md` 的字体表和回退说明。
+- PUA：更新 `apps/guji-preview-grid/src/pua-registry.json` 的 `version`、`source`、`font_versions`、`sha256_after`、`history`、适用范围和关联标准字符；新增或替换必须保存旧历史。
+- 字体 URL 发生变化：更新 `apps/guji-preview-grid/src/index.css` 的 `?v=` 缓存戳；注释中的版本也要同步。
+- 应用覆盖或使用边界变化：更新 `apps/guji-preview-grid/README.md` 的字体表和回退说明。
 - 入口变化：更新 `README.md`、`docs/README.md`、`docs/research/evidence/README.md`，保证从导航能找到详报、Changelog、登记簿和规范。
 - 正文或标注变化：只修改明确授权的页和字符，记录 `.gj`／JSON 前后哈希；不要把整批未审校草稿随字体提交。
 
@@ -97,22 +97,22 @@ Changelog 只记录已经发生或已经核实的事实。调研建议、未执�
 
 “同形”指部件和结构逐一对得上（同一 IDS）；比例、笔形上的差别属于字体差异，不算不同。字体里已有这个形，就不再合成第二个。
 
-工具是 `tools/dataset/guji_font_sweep.py`，尺子与写入闸同源（`guji_pua_patch` 的 `norm_ink`＋`chamfer`）。`guji_font_shape_search.py` 是 2026-11-18 @373 审计的 64 格历史工具，对稀疏目标会把实心符号排到最前，不用于本步。
+工具是 `tools/fonts/guji_font_sweep.py`，尺子与写入闸同源（`guji_pua_patch` 的 `norm_ink`＋`chamfer`）。`guji_font_shape_search.py` 是 2026-11-18 @373 审计的 64 格历史工具，对稀疏目标会把实心符号排到最前，不用于本步。
 
 ```bash
 # 检查点 A：只扫 planef；用户截图＋需求点名的每个供体字，各取前 5 名
-python3 tools/dataset/guji_font_sweep.py <截图>.png --donor <供体字> [--donor …] --top 5 \
-  --font guji-preview-grid/public/fonts/guji-planef.ttf \
+python3 tools/fonts/guji_font_sweep.py <截图>.png --donor <供体字> [--donor …] --top 5 \
+  --font apps/guji-preview-grid/public/fonts/guji-planef.ttf \
   --output docs/research/evidence/<事件>/shape-sweep-A.json \
   --sheet docs/research/figures/<事件>/sweep-A
 
 # 检查点 B：第一版粗组合，三份小字字体各取前 20 名
-python3 tools/dataset/guji_font_sweep.py <粗组合>.png --top 20 \
+python3 tools/fonts/guji_font_sweep.py <粗组合>.png --top 20 \
   --output docs/research/evidence/<事件>/shape-sweep-B.json \
   --sheet docs/research/figures/<事件>/sweep-B
 ```
 
-A 约 1 分半钟；B 默认扫三份小字字体（plane0 29,010、plane2 61,120、planef 42,520 个映射码位，并行约 2 分钟），补大字时加 `--font guji-preview-grid/public/fonts/guji-large.ttf`。`--sheet` 每页以查询打头、并排 4 个候选（长边 380 px），复核就对着这些图做。
+A 约 1 分半钟；B 默认扫三份小字字体（plane0 29,010、plane2 61,120、planef 42,520 个映射码位，并行约 2 分钟），补大字时加 `--font apps/guji-preview-grid/public/fonts/guji-large.ttf`。`--sheet` 每页以查询打头、并排 4 个候选（长边 380 px），复核就对着这些图做。
 
 | 检查点 | 时机 | 查询 | 复核 |
 | --- | --- | --- | --- |

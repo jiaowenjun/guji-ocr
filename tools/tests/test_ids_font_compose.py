@@ -14,7 +14,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'dataset'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'fonts'))
 from ids_font_compose import (Composer, FONT_NAMES, ROOT, SCRATCH_CP, file_hash,
                               json_write, recording, scratch_font, stage_package,
                               validate_ids, write_package)
@@ -56,11 +56,11 @@ class AuthoringContracts(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        self.fonts = self.root/'guji-preview-grid/public/fonts'
+        self.fonts = self.root/'apps/guji-preview-grid/public/fonts'
         self.fonts.mkdir(parents=True)
         for name in FONT_NAMES:
             fixture_font(self.fonts/name, {ord(c): f'g{ord(c):X}' for c in '木火丁㐺'} | {0xE701: 'existing'})
-        reg = self.root/'guji-preview-grid/src/pua-registry.json'
+        reg = self.root/'apps/guji-preview-grid/src/pua-registry.json'
         reg.parent.mkdir(parents=True)
         json_write(reg, {'glyphs': []})
         self.composer = Composer(self.root)
@@ -122,7 +122,7 @@ class AuthoringContracts(unittest.TestCase):
         reg = self.root/'registry.json'
         json_write(reg, {'glyphs': [{'cp': 'E720', 'version': 0, 'scheme': 'compose',
                     'source': 'package/recipe.json', 'verify_image': 'package/rough.png',
-                    'fonts': ['guji-preview-grid/public/fonts/guji-plane0.ttf']}]})
+                    'fonts': ['apps/guji-preview-grid/public/fonts/guji-plane0.ttf']}]})
         with patch.object(guji_pua_patch, 'REPO', str(self.root)), patch.object(guji_pua_patch, 'REGISTRY', str(reg)), \
                 patch.object(sys, 'argv', ['patch', '--cp', 'E720']):
             with self.assertRaisesRegex(SystemExit, '尚未审定'):
@@ -171,7 +171,7 @@ class AuthoringContracts(unittest.TestCase):
         self.assertFalse((self.root/'staged').exists())
 
 
-@unittest.skipUnless((ROOT/'guji-preview-grid/public/fonts/guji-plane0.ttf').exists(), 'local licensed fonts unavailable')
+@unittest.skipUnless((ROOT/'apps/guji-preview-grid/public/fonts/guji-plane0.ttf').exists(), 'local licensed fonts unavailable')
 class RealFontContracts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

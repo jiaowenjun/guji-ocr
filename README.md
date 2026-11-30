@@ -1,59 +1,69 @@
 # guji-ocr
 
-中文竖排古籍 OCR 调研、后续实验与古籍文本排版预览工作区。
+中文竖排古籍 OCR、康熙字典校对排版、版框识别与字体研究工作区。
 
-## 调研文档
+## 项目入口
 
-从 **[中文竖排古籍 OCR 综合调研报告](docs/research/README.md)** 开始：整合全部已调研资料，覆盖文字识别、物理／语义版式、阅读顺序、模型与数据、核查结果、选型、架构和评测方案。资料核查截至 2026-11-11。
-
-- [文档导航与目录结构](docs/README.md)
-- [数据文件存放规范](docs/data-storage.md)：哪些进 git、哪些留本地 `var/`、哪些上外置盘
-- [参考文献与来源：27 篇论文、15 篇文章及用户链接](docs/research/references.md)
-- [机器可读资源索引](docs/research/resources.json)
-- [文件核查证据与适用边界](docs/research/evidence/README.md)
-- [字体补录规范](docs/font-replenishment-spec.md)：补录前同形字搜索，补录后详报、Changelog、登记簿、证据、导航、验证与提交要求
-- [字体补录 Changelog](docs/font-changelog.md)：当前正式字位、全部补录／修改／撤销事件与详报入口
-- [字体操作留痕登记簿](docs/font-operations.md)：当前字体哈希、操作制度、缓存戳与回滚基线
-- [预览应用字体说明](guji-preview-grid/README.md#字體)：大字／小字覆盖范围及系统字体同步边界
-- [U+E708〈彳𢾕〉小字补录](docs/research/2026-11-19-U+E708彳𢾕补录报告.md)：@504 傲条；𢕟的双人旁＋完整𢾕，构形、验证与回滚记录
-
-索引另含 13 项数据资源、16 项代码／模型／评测工具，以及古籍酷服务、古籍云桌面软件。数据资源包含派生教学样本，不代表 13 个独立金标库。三份旧报告保留原文和原路径，作为[历史参考](docs/README.md#历史参考报告)。
-
-OCR 部分尚未安装、运行模型或复现性能；报告中的性能数字来自相应作者／文章，文件核查与待实施方案分别标明。
-
-## OCR 基线服务
-
-| 服务 | 用途 |
+| 项目 | 位置与用途 |
 | --- | --- |
-| [paddleocr-baseline](paddleocr-baseline/README.md) | 本地 PaddleOCR（PaddleOCR-VL-1.6）异步 job 服务与批量 CLI，为古籍 OCR 提供可对照的工程基线 |
+| [古籍预览与校对](apps/guji-preview-grid/README.md) | `apps/guji-preview-grid/`：`.gj` 编辑、字格排版、扫描图对照与版框复核 |
+| [IDS 合字工坊](apps/ids-font-tools/README.md) | `apps/ids-font-tools/`：IDS 检索、构字、字体补录候选与模型结果预览 |
+| [PaddleOCR 基线服务](services/paddleocr-baseline/README.md) | `services/paddleocr-baseline/`：异步 OCR job 服务与批量 CLI |
+| [康熙金标](datasets/kangxi-gold/README.md) | `datasets/kangxi-gold/`：转写、编辑历史、版框标注和评测集；当前页目以 manifest 为准 |
+| [命令行工具](tools/README.md) | `tools/`：采集、数据集构建、字体、评测、训练与下载 |
 
-## 自建金标数据集
+## 开发入口
 
-| 数据集 | 用途 |
-| --- | --- |
-| [kangxi-gold](kangxi-gold/README.md) | 康熙字典武英殿版 17 页（@312–@328）整页文本金标 v1：`.gj`/JSON/阅读序 TXT 三件套 + 严格 CER 评测脚本；图片存 WD-2T，清单带 sha256 |
+在仓库根执行 `make help` 查看常用命令。两个 Web 项目分别维护依赖和锁文件：
 
-## 古籍预览应用
+```sh
+pnpm --dir apps/guji-preview-grid install --frozen-lockfile
+npm --prefix apps/ids-font-tools/web ci
+make link-dataset  # 连接金标与扫描图，需要 manifest.images_dir 对应的外置盘
+make preview       # 古籍校对，默认 http://localhost:5173
+make ids           # IDS 工坊，http://127.0.0.1:5174（另开终端）
+```
 
-| 应用 | 用途 |
-| --- | --- |
-| [guji-preview-grid](guji-preview-grid/README.md) | 字格矩阵刻本渲染 + kangxi-gold 数据集对照校对，Guji IR v3 与 `.gj` 语法定义所在 |
-
-预览应用承接文本编辑与排版展示；OCR、源图定位和自动版式识别仍属于后续工作。
-
-学习转写与排版可从 **[.gj 语法学习手册](docs/gj-syntax-guide.md)** 开始：活字排版类比、真实初校案例与渲染配图。
+IDS 首次使用需要准备参考数据和字形索引，见[工坊说明](apps/ids-font-tools/README.md#快速开始)。
+OCR 的 Python 环境、token 和启动配置见[服务说明](services/paddleocr-baseline/README.md)。
+已配置环境可用 `make ocr` 启动；`make test` 运行各项目测试，`make build` 构建两个 Web 应用。
+Python 工具测试涉及字体、图像和训练依赖，可用 `make test-tools PYTHON=/path/to/python` 指定已有环境。
 
 ## 仓库布局
 
-```
+```text
 guji-ocr/
-├── docs/                # 调研与设计文档、数据存放规范
-├── guji-preview-grid/   # 字格矩阵预览 + 数据集对照校对（Web 应用）
-├── paddleocr-baseline/  # 本地 PaddleOCR 基线服务
-├── kangxi-gold/         # 自建金标数据集（标注随 git，扫描图在外置盘）
-├── tools/               # 爬取 / 数据集 / 评测 / 下载脚本（paths.py 为路径事实源）
-└── var/                 # 本地数据（gitignore）：爬取状态库、OCR 缓存、日志
+├── apps/                       # 面向用户的应用
+│   ├── guji-preview-grid/      # 古籍校对；public/fonts 为正式字体
+│   └── ids-font-tools/         # IDS 工坊；web/ 为前端与开发 API
+├── services/
+│   └── paddleocr-baseline/     # OCR 服务及独立 Python 环境
+├── datasets/
+│   └── kangxi-gold/            # 版本化金标、清单与编辑历史
+├── tools/                      # 按职责分组的 CLI；paths.py 统一仓库路径
+│   ├── crawl/                 # 采集
+│   ├── dataset/               # 数据集构建、扫描分析与校对接口
+│   ├── fonts/                 # 字体检索、构字、补录、验证及 sources/
+│   ├── eval/                  # 评测与 OCR worker
+│   ├── train/                 # 模型训练
+│   ├── download/              # 下载
+│   ├── docs/                  # 文档生成
+│   └── tests/                 # Python 工具测试与固定样本
+├── docs/                       # 使用规范、设计、开发说明与研究证据
+├── logs/                       # 本机运行日志与耗时记录，不入库
+├── var/                        # 本机缓存、工作状态、模型与实验产物，不入库
+└── Makefile                    # 从仓库根启动、测试和构建
 ```
 
-大文件与外置盘（WD-2T）布局、各类数据的归属判定，见
-**[数据文件存放规范](docs/data-storage.md)**。
+`datasets/` 存放版本化金标；可再生导出放 `var/datasets/`，扫描图和第三方原始数据放外置盘。
+完整归属规则见[数据文件存放规范](docs/data-storage.md)，旧路径对应关系见[目录结构与迁移说明](docs/development/repository-layout.md)。
+
+## 文档
+
+- [文档导航](docs/README.md) · [.gj 语法学习手册](docs/gj-syntax-guide.md)
+- [中文竖排古籍 OCR 综合调研](docs/research/README.md) · [参考文献](docs/research/references.md) · [资源索引](docs/research/resources.json)
+- [页面版框识别](docs/development/kangxi-page-frame-recognition.md) · [正文框提供器](docs/development/body-frame-providers.md)
+- [字体补录规范](docs/font-replenishment-spec.md) · [字体 Changelog](docs/font-changelog.md) · [字体操作登记簿](docs/font-operations.md)
+- [康熙字典网勘误](docs/research/康熙字典网勘误.md) · [核查证据说明](docs/research/evidence/README.md)
+
+研究报告中的日期、实验数据与适用边界以各报告为准；当前实现与使用方式见对应项目及开发文档。

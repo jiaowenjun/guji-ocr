@@ -8,18 +8,18 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { compileAnnotation } from '../dataset/annotation_source.mjs';
 import { exportLayout } from '../dataset/export_ocr_layout.mjs';
-const { scanInline } = await import('../../guji-preview-grid/src/parser/inline-tokens.ts');
-const { compileProfile } = await import('../../guji-preview-grid/src/ir/profile.ts');
-const { GUJI_PROFILE } = await import('../../guji-preview-grid/src/ir/types.ts');
-const { kangxiHeading } = await import('../../guji-preview-grid/src/semantics/kangxi.ts');
-const { compileBookLayout } = await import('../../guji-preview-grid/src/ir/layout-config.ts');
-const { layout3 } = await import('../../guji-preview-grid/src/ir/layout3.ts');
+const { scanInline } = await import('../../apps/guji-preview-grid/src/parser/inline-tokens.ts');
+const { compileProfile } = await import('../../apps/guji-preview-grid/src/ir/profile.ts');
+const { GUJI_PROFILE } = await import('../../apps/guji-preview-grid/src/ir/types.ts');
+const { kangxiHeading } = await import('../../apps/guji-preview-grid/src/semantics/kangxi.ts');
+const { compileBookLayout } = await import('../../apps/guji-preview-grid/src/ir/layout-config.ts');
+const { layout3 } = await import('../../apps/guji-preview-grid/src/ir/layout3.ts');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const output = resolve(process.argv[2] ?? resolve(root, 'var/kangxi-auto-flow'));
 mkdirSync(output, { recursive: true });
-const config = JSON.parse(readFileSync(resolve(root, 'kangxi-gold/dataset-config.json'), 'utf8'));
-const manifestRaw = readFileSync(resolve(root, 'kangxi-gold/manifest.json'), 'utf8');
+const config = JSON.parse(readFileSync(resolve(root, 'datasets/kangxi-gold/dataset-config.json'), 'utf8'));
+const manifestRaw = readFileSync(resolve(root, 'datasets/kangxi-gold/manifest.json'), 'utf8');
 const manifest = JSON.parse(manifestRaw);
 const layout = compileBookLayout(config.layout.default.spec);
 const clean = compileProfile(GUJI_PROFILE);
@@ -142,7 +142,7 @@ function compare(a, b) {
 const results = [];
 const inputs = new Map();
 for (const entry of manifest.pages) {
-  const path = resolve(root, 'kangxi-gold/annotations', entry.annotations.gj);
+  const path = resolve(root, 'datasets/kangxi-gold/annotations', entry.annotations.gj);
   const source = readFileSync(path, 'utf8'); inputs.set(path, source);
   const compact = compactSource(source);
   const baseline = exportLayout(source, entry.page, config);
@@ -190,7 +190,7 @@ for (const entry of manifest.pages) {
 for (const [path, source] of inputs) {
   if (readFileSync(path, 'utf8') !== source) throw Error(`Source changed during audit: ${path}`);
 }
-if (readFileSync(resolve(root, 'kangxi-gold/manifest.json'), 'utf8') !== manifestRaw)
+if (readFileSync(resolve(root, 'datasets/kangxi-gold/manifest.json'), 'utf8') !== manifestRaw)
   throw Error('Manifest changed during audit');
 const result = { schema: 'kangxi-auto-flow-feasibility/1', auditedAt: new Date().toISOString(),
   node: process.version, config: layout, manifestSha256: sha(manifestRaw), scriptSha256: sha(readFileSync(fileURLToPath(import.meta.url))),

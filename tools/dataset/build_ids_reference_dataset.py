@@ -10,8 +10,8 @@ import tempfile
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_INDEX = ROOT / 'ids-font-tools/web/public/ids-unicode-index.json'
-DEFAULT_PUA = ROOT / 'ids-font-tools/web/public/guji-pua-ids.json'
+DEFAULT_INDEX = ROOT / 'apps/ids-font-tools/web/public/ids-unicode-index.json'
+DEFAULT_PUA = ROOT / 'apps/ids-font-tools/web/public/guji-pua-ids.json'
 DEFAULT_OUTPUT = ROOT / 'var/datasets/ids-reference'
 
 IDC_ARITY = {

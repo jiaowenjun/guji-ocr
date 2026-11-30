@@ -4,12 +4,12 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { compileAnnotation, readAnnotations } from './annotation_source.mjs';
-const { resolveDatasetConfig, resolvePageScan } = await import('../../guji-preview-grid/src/datasets/config.ts');
-const { layout3, planLayoutBand } = await import('../../guji-preview-grid/src/ir/layout3.ts');
-const { getPageFrame } = await import('../../guji-preview-grid/src/ir/page-frame.ts');
-const { getItemBounds } = await import('../../guji-preview-grid/src/ir/layout-geometry.ts');
-const { projectBooks } = await import('../../guji-preview-grid/src/ir/projection.ts');
-const { kangxiBandHeading } = await import('../../guji-preview-grid/src/semantics/kangxi.ts');
+const { resolveDatasetConfig, resolvePageScan } = await import('../../apps/guji-preview-grid/src/datasets/config.ts');
+const { layout3, planLayoutBand } = await import('../../apps/guji-preview-grid/src/ir/layout3.ts');
+const { getPageFrame } = await import('../../apps/guji-preview-grid/src/ir/page-frame.ts');
+const { getItemBounds } = await import('../../apps/guji-preview-grid/src/ir/layout-geometry.ts');
+const { projectBooks } = await import('../../apps/guji-preview-grid/src/ir/projection.ts');
+const { kangxiBandHeading } = await import('../../apps/guji-preview-grid/src/semantics/kangxi.ts');
 const compact = s => s.replace(/\s/gu, '');
 
 export function exportLayout(source, pageNo, datasetConfig, compiled) {

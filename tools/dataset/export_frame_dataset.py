@@ -50,8 +50,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--source', type=Path, default=SOURCE)
     p.add_argument('--proposals', type=Path, default=OUT/'proposals.json')
-    p.add_argument('--decisions', type=Path, default=ROOT/'kangxi-gold/frame-full-v1/review-decisions.json')
-    p.add_argument('--annotations', type=Path, default=ROOT/'kangxi-gold/frame-full-v1/annotations.json')
+    p.add_argument('--decisions', type=Path, default=ROOT/'datasets/kangxi-gold/frame-full-v1/review-decisions.json')
+    p.add_argument('--annotations', type=Path, default=ROOT/'datasets/kangxi-gold/frame-full-v1/annotations.json')
     p.add_argument('--output', type=Path, default=OUT)
     a = p.parse_args()
     source = allowed_pages(a.source, 982)
@@ -91,7 +91,7 @@ def main():
     for part in ('images', 'labels'):
         if (a.output/part).exists():
             raise ValueError('Export already exists; use a fresh output directory.')
-    manifest = ROOT/'kangxi-gold/manifest.json'
+    manifest = ROOT/'datasets/kangxi-gold/manifest.json'
     images = (manifest.parent/json.loads(manifest.read_text())['images_dir']).resolve()
     for r in rows:
         origin = images/r['image']

@@ -21,11 +21,11 @@
 
 ```bash
 # 只给截图；输出目录须为全新目录
-python3 tools/dataset/ids_font_auto.py image path/to/character.png \
+python3 tools/fonts/ids_font_auto.py image path/to/character.png \
   --output var/font-authoring/auto-jobs/YOUR_NEW_DIRECTORY
 
 # 已有 IDS 时跳过本地结构猜测，其余步骤仍全自动
-python3 tools/dataset/ids_font_auto.py image path/to/character.png \
+python3 tools/fonts/ids_font_auto.py image path/to/character.png \
   --ids '⿰貝亨' --output var/font-authoring/auto-jobs/YOUR_OTHER_DIRECTORY
 ```
 
@@ -40,7 +40,7 @@ CLI 目录名可以自行命名；浏览器 API 只接受其创建的 UUID。结
 在 IDS 工坊启动本地服务：
 
 ```bash
-cd ids-font-tools/web
+cd apps/ids-font-tools/web
 npm run dev -- --host 127.0.0.1 --port 5174
 ```
 
@@ -72,9 +72,9 @@ B 可以在独立试验时单独运行，但会显示缺少 A，不能用来声�
 后端也可直接使用：在新的 UUID 目录写入 `request.json`，然后运行以下命令。`run` 的 A 请求字段为 `checkpoint: "A"`、`ids`、不含 data URL 前缀的 base64 `screenshot` 和可选 `donors`；B 请求字段为 `checkpoint: "B"`、`composition`、`expected_glyph`、`expected_fonts`、`candidate_generated_at` 和可选 `checkpoint_a`，分别取自构字结果的 request、编译轮廓摘要、源字体摘要、生成时间和 A 任务 ID。
 
 ```bash
-python3 tools/dataset/ids_font_search.py run var/font-authoring/search-jobs/<UUID>
-python3 tools/dataset/ids_font_search.py status var/font-authoring/search-jobs/<UUID>
-python3 tools/dataset/ids_font_search.py export var/font-authoring/search-jobs/<UUID>
+python3 tools/fonts/ids_font_search.py run var/font-authoring/search-jobs/<UUID>
+python3 tools/fonts/ids_font_search.py status var/font-authoring/search-jobs/<UUID>
+python3 tools/fonts/ids_font_search.py export var/font-authoring/search-jobs/<UUID>
 ```
 
 `export` 返回 JSON，`archive` 字段是 ZIP 的 base64。`review --review '<JSON>'` 需要 `revision`、`candidate`、`decision`、`reviewer`、`note` 五个字段；通常直接用页面完成逐候选操作更方便。
@@ -85,17 +85,17 @@ python3 tools/dataset/ids_font_search.py export var/font-authoring/search-jobs/<
 
 ```bash
 # 原样复用现行 E707 配方
-python3 tools/dataset/ids_font_compose.py build \
+python3 tools/fonts/ids_font_compose.py build \
   --ids '⿰貝司' --output var/font-authoring/beisi
 
 # 使用原生偏旁组合一个候选：左部来自䝭，右部来自悙
 # 这是合成功能样例，不代表已完成该字的身份或缺字判定。
-python3 tools/dataset/ids_font_compose.py build \
+python3 tools/fonts/ids_font_compose.py build \
   --ids '⿰貝亨' --recompose --gap 24 \
   --output var/font-authoring/beiheng
 
 # 将包中配方暂存写入完整字体副本，并核对所有非目标字形与度量
-python3 tools/dataset/ids_font_compose.py stage var/font-authoring/beiheng \
+python3 tools/fonts/ids_font_compose.py stage var/font-authoring/beiheng \
   --cp E720 --output var/font-authoring/beiheng-stage
 ```
 

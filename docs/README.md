@@ -2,6 +2,8 @@
 
 本仓库包含中文竖排古籍 OCR 调研、可增量构建的原图／合成图数据集工具，以及独立的古籍文本编辑／排版预览应用。版框定位的模型训练与实测记录见下列专题文档。
 
+仓库代码分层与迁移映射见[目录结构说明](development/repository-layout.md)，脚本入口见[工具导航](../tools/README.md)。
+
 ## 从哪里开始
 
 | 需求 | 文档 |
@@ -39,14 +41,14 @@
 | 检查 AncientDoc、Chronicles 和 11 页样本的具体核查依据 | [证据目录说明](research/evidence/README.md) |
 | 决定某类文件放 git / 本地 var/ / 外置盘 | [数据文件存放规范](data-storage.md) |
 | 查站点页号 ↔ 无水印原始扫描的对应规则与互查工具 | [康熙字典页号对应规则](kangxi-page-mapping.md) |
-| 使用字格矩阵预览与数据集对照校对 | [guji-preview-grid 使用与开发说明](../guji-preview-grid/README.md) |
+| 使用字格矩阵预览与数据集对照校对 | [guji-preview-grid 使用与开发说明](../apps/guji-preview-grid/README.md) |
 | 排查 Safari 拼音下 Option 快捷键残留、复查失败方案与原生验收 | [Option 快捷键与输入法修复报告](development/editor-ime-shortcuts.md) |
 | 核验康熙字典未编码字头（K0000）与字体缺字判定 | [未编码字头字体核验流程](research/2026-11-13-kangxi-未编码字头字体核验流程.md) |
 | 向项目大字／小字字体补录标准码位或 PUA 字形 | [字体补录流程（标准码位与 PUA 两条路径）](research/2026-11-13-kangxi-字体补录流程.md) |
 | 评估小字截图到 SVG／字体的端到端与分步自动化，了解 IDS、构字配方、现有工具和推荐实施顺序 | [小字字体补录自动化路线评估](research/2026-11-28-小字字体补录自动化路线评估.md) |
 | 截图自动提出 IDS、构字、查重和完整试用字体输出；手动 IDS 构字／逐项复核与证据包 | [IDS 构字工作区 v3](development/ids-font-authoring.md) |
 | 查字体补录前的同形字搜索（plane15 等字体是否已有同形字），以及补录后必须撰写哪些报告、更新哪些登记、证据、导航和提交记录 | [字体补录规范](font-replenishment-spec.md) |
-| 查预览应用当前大字／小字覆盖、缓存戳与系统字体同步边界 | [guji-preview-grid 字体说明](../guji-preview-grid/README.md#字體) |
+| 查预览应用当前大字／小字覆盖、缓存戳与系统字体同步边界 | [guji-preview-grid 字体说明](../apps/guji-preview-grid/README.md#字體) |
 | 查 U+2BD6E 丰条古文的出处、身份、候选排除、补录与精确复现 | [U+2BD6E 调研核验与补录全过程](research/2026-11-18-U+2BD6E𫵮调研核验与补录报告.md) |
 | 查 U+E701 乑条按语的出处、编码调查、候选检索与历次构形 | [U+E701 调研核验与补录全过程](research/2026-11-18-U+E701调研核验与补录报告.md) |
 | 追踪 @373〈二心支〉的出处、Unicode／字体查验、构形与 U+E704 补录 | [U+E704 调研核验与补录全过程](research/2026-11-18-U+E704二心支调研核验与补录报告.md) |
@@ -142,7 +144,7 @@ docs/
     ├── 2026-11-27-U+2174F𡝏补录报告.md         @1283 嬪字头古文的大字补录（同档两个成员时的取法）
     ├── 2026-11-28-U+21D4F𡵏补录报告.md         @1392 專字头古文的大字补录（转录分歧报请用户；零同档锚字→同行高度归一）
     └── 2026-11-19-445页使字古文异体取字核验.md     @445 𡷮／𠭆取字与不补字体决策
-guji-preview-grid/README.md             字格预览与数据集校对应用文档
+apps/guji-preview-grid/README.md             字格预览与数据集校对应用文档
 ```
 
 结构按“综合结论—来源索引—核查证据—历史参考”组织。旧报告保留原路径和原文，以免破坏已有引用；各应用的使用说明继续由应用自身维护。

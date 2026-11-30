@@ -3,7 +3,7 @@
 
 用法：python3 scripts/eval_ocr_trim.py [-v] [--page N]
   -v 逐页打印边界上下文（裁点/真值末尾各 12 字）。
-数据源：kangxi-gold/annotations/*.gj（初校真值）+ 生产代码路径
+数据源：datasets/kangxi-gold/annotations/*.gj（初校真值）+ 生产代码路径
 （continuation_from_prev → build_draft_gj → 提取页首续文，OCR 走
 持久缓存，服务不必运行）。
 

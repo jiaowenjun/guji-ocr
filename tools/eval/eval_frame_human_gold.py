@@ -131,9 +131,9 @@ def score_pages(rows, predictions):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--reviews', type=Path, default=ROOT / 'kangxi-gold/frame-geometry-human-v1/pages')
-    parser.add_argument('--source-annotations', type=Path, default=ROOT / 'kangxi-gold/frame-geometry-eval-v1/annotations.json')
-    parser.add_argument('--original-annotations', type=Path, default=ROOT / 'kangxi-gold/frame-full-v1/annotations.json')
+    parser.add_argument('--reviews', type=Path, default=ROOT / 'datasets/kangxi-gold/frame-geometry-human-v1/pages')
+    parser.add_argument('--source-annotations', type=Path, default=ROOT / 'datasets/kangxi-gold/frame-geometry-eval-v1/annotations.json')
+    parser.add_argument('--original-annotations', type=Path, default=ROOT / 'datasets/kangxi-gold/frame-full-v1/annotations.json')
     parser.add_argument('--data', type=Path, default=ROOT / 'var/datasets/kangxi-frame-full-v1')
     parser.add_argument('--baseline', type=Path, default=ROOT / 'var/models/frame-full/body-frame-full-v1.pt')
     parser.add_argument('--candidate', type=Path, default=ROOT / 'var/frame-finetune/ft60-lr1e4-960-v2/run/weights/last.pt')

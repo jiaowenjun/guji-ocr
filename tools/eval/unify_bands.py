@@ -61,7 +61,7 @@ ALL_LINES: dict[int, list[str]] = {}
 
 
 def unify(page, apply_changes):
-    path = REPO / "kangxi-gold/annotations" / f"{page:04d}.gj"
+    path = REPO / "datasets/kangxi-gold/annotations" / f"{page:04d}.gj"
     head, bands = parse_gj(path)
     ALL_LINES[page] = [l for b in bands for l in b]
     breaks, err = major_breaks(page, len(ALL_LINES[page]))
@@ -114,12 +114,12 @@ def main():
             for b in new:
                 parts.append("")
                 parts.extend(b)
-            (REPO / "kangxi-gold/annotations" / f"{p:04d}.gj").write_text(
+            (REPO / "datasets/kangxi-gold/annotations" / f"{p:04d}.gj").write_text(
                 "\n".join(parts).rstrip() + "\n", encoding="utf-8")
     print(f"\n共 {len(changed)} 页变更：{changed}")
     if args.apply and changed:
         subprocess.run(["npx", "-y", "tsx",
-                        str(REPO / "kangxi-gold/scripts/build_annotations.ts"),
+                        str(REPO / "datasets/kangxi-gold/scripts/build_annotations.ts"),
                         "--allow-drift"], check=True, cwd=REPO)
 
 

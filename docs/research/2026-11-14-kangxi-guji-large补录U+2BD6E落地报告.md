@@ -10,7 +10,7 @@
 
 ## 1. 摘要
 
-site 334 页第 4 字头（K0000 占位）经 kKangXi 槽位仲裁认定为 **U+2BD6E 𫵮**（Ext-C，classic 79 页槽 9，丰与丱之间）——首个也是迄今唯一一个康熙字典體（KX_47043_14）不覆盖的字头（Ext-C 零覆盖）。以站方字头缩略图 SVG 为字形源、同页邻字「丰 U+4E30」为校准锚，向仓库字体 `guji-preview-grid/public/fonts/guji-large.ttf` 与系统字体 `~/Library/Fonts/KX_47043_14.ttf` 各注入字形 `u2BD6E`（2 轮廓，bbox (88,−135,944,735)，advance 1024，校准 scale 0.8739），验证闸 chamfer 0.029（阈值 0.15，余量 5 倍），原子替换落盘，双字体 cmap 同步 49,407→49,408。提交 0ca95d6，缓存戳 `?v=001015-2bd6e`。2026-11-14 复核：哈希、cmap、渲染、备份全部完好；修复了一处补录日志路径漂移（§7）。
+site 334 页第 4 字头（K0000 占位）经 kKangXi 槽位仲裁认定为 **U+2BD6E 𫵮**（Ext-C，classic 79 页槽 9，丰与丱之间）——首个也是迄今唯一一个康熙字典體（KX_47043_14）不覆盖的字头（Ext-C 零覆盖）。以站方字头缩略图 SVG 为字形源、同页邻字「丰 U+4E30」为校准锚，向仓库字体 `apps/guji-preview-grid/public/fonts/guji-large.ttf` 与系统字体 `~/Library/Fonts/KX_47043_14.ttf` 各注入字形 `u2BD6E`（2 轮廓，bbox (88,−135,944,735)，advance 1024，校准 scale 0.8739），验证闸 chamfer 0.029（阈值 0.15，余量 5 倍），原子替换落盘，双字体 cmap 同步 49,407→49,408。提交 0ca95d6，缓存戳 `?v=001015-2bd6e`。2026-11-14 复核：哈希、cmap、渲染、备份全部完好；修复了一处补录日志路径漂移（§7）。
 
 ## 2. 时间线
 
@@ -22,7 +22,7 @@ site 334 页第 4 字头（K0000 占位）经 kKangXi 槽位仲裁认定为 **U+
 | 11-13 19:40 | 系统字体备份至 `~/.kx-font-backup/KX_47043_14-v001014-orig.ttf`（目录在 Fonts 外，防 fontd 注册） |
 | 11-13 19:41:39 | 正式脚本双字体补录，jsonl 流水落盘 |
 | 11-13 21:16:40 | 提交 0ca95d6：字体 Bin 46,698,456→46,623,752 B + index.css 缓存戳 + `scripts/kangxi_font_patch.py`（206 行） |
-| 11-14 16:39 | bcaed54 仓库重构：脚本迁至 `tools/dataset/kangxi_font_patch.py`，产物目录 `datasets/kangxi-unencoded/` → `var/unencoded/kangxi-unencoded/` |
+| 11-14 16:39 | bcaed54 仓库重构：脚本迁至 `tools/fonts/kangxi_font_patch.py`，产物目录 `datasets/kangxi-unencoded/` → `var/unencoded/kangxi-unencoded/` |
 | 11-14 | 本报告撰写 + 全量复核 + 路径漂移修复 + 登记簿制度建立 |
 
 ## 3. 实际执行记录
@@ -30,8 +30,8 @@ site 334 页第 4 字头（K0000 占位）经 kKangXi 槽位仲裁认定为 **U+
 命令（按重构后路径）：
 
 ```bash
-python3 tools/dataset/kangxi_font_patch.py \
-  --font guji-preview-grid/public/fonts/guji-large.ttf \
+python3 tools/fonts/kangxi_font_patch.py \
+  --font apps/guji-preview-grid/public/fonts/guji-large.ttf \
   --font ~/Library/Fonts/KX_47043_14.ttf \
   --svg        var/unencoded/kangxi-unencoded/svg/0334-04-K0000.svg  --cp 2BD6E \
   --anchor-svg var/unencoded/kangxi-unencoded/svg/0334-03-00054-4E30.svg --anchor-cp 4E30
@@ -43,7 +43,7 @@ python3 tools/dataset/kangxi_font_patch.py \
 {"at": "2026-11-13T19:41:39",
  "svg": "…/datasets/kangxi-unencoded/svg/0334-04-K0000.svg",
  "results": [
-  {"font": "guji-preview-grid/public/fonts/guji-large.ttf", "cp": "U+2BD6E", "glyph": "u2BD6E",
+  {"font": "apps/guji-preview-grid/public/fonts/guji-large.ttf", "cp": "U+2BD6E", "glyph": "u2BD6E",
    "scale": 0.8739, "bbox": [88, -135, 944, 735], "advance": 1024, "chamfer": 0.029,
    "bytes_before": 46698456, "bytes_after": 46623752},
   {"font": "/Users/jwj/Library/Fonts/KX_47043_14.ttf", "cp": "U+2BD6E", "glyph": "u2BD6E",
@@ -74,7 +74,7 @@ python3 tools/dataset/kangxi_font_patch.py \
 
 ## 6. 回滚手册
 
-- **仓库字体**：`git checkout 80cea9a -- guji-preview-grid/public/fonts/guji-large.ttf`（或任意补录前 blob），同时把 index.css 缓存戳再递增一次强制刷新。
+- **仓库字体**：`git checkout 80cea9a -- apps/guji-preview-grid/public/fonts/guji-large.ttf`（或任意补录前 blob），同时把 index.css 缓存戳再递增一次强制刷新。
 - **系统字体**：`cp -p ~/.kx-font-backup/KX_47043_14-v001014-orig.ttf ~/Library/Fonts/KX_47043_14.ttf`，重启相关应用。
 - 两路回滚后 cmap 回到 49,407，字头 0334-04 的显示退回 plane2/系统兜底（不缺字，只是风格不统一）。
 

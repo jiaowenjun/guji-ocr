@@ -27,7 +27,7 @@ from ocr_scan import locate_scan, validate_box
 
 SCHEMA = 'guji-ocr-build/1'
 DEFAULT_OUTPUT = paths.VAR_DIR / 'datasets' / 'kangxi-ocr'
-DEFAULT_REVIEWS = paths.REPO_ROOT / 'kangxi-gold' / 'scan-reviews'
+DEFAULT_REVIEWS = paths.GOLD_DIR / 'scan-reviews'
 
 
 def digest(path):
@@ -53,15 +53,15 @@ def atomic_json(path, value):
 
 def implementation_fingerprint():
     root = paths.REPO_ROOT
-    files = sorted((root/'guji-preview-grid/src/ir').glob('*.ts'))
-    files += sorted((root/'guji-preview-grid/src/parser').glob('*.ts'))
-    files += sorted((root/'guji-preview-grid/src/semantics').glob('*'))
-    files += sorted((root/'guji-preview-grid/src/datasets').glob('*.ts'))
-    files += [root/'kangxi-gold/dataset-config.json']
+    files = sorted((root/'apps/guji-preview-grid/src/ir').glob('*.ts'))
+    files += sorted((root/'apps/guji-preview-grid/src/parser').glob('*.ts'))
+    files += sorted((root/'apps/guji-preview-grid/src/semantics').glob('*'))
+    files += sorted((root/'apps/guji-preview-grid/src/datasets').glob('*.ts'))
+    files += [root/'datasets/kangxi-gold/dataset-config.json']
     files += [HERE/'kangxi_semantics.py']
     files += [HERE/name for name in ('build_ocr_dataset.py', 'export_ocr_layout.mjs', 'annotation_source.mjs', 'ocr_render.py', 'ocr_scan.py')]
-    files += [root/'tools/eval/kangxi_column_seg.py', root/'guji-preview-grid/src/pua-registry.json']
-    files += [root/'guji-preview-grid/public/fonts'/name for name in FONT_NAMES]
+    files += [root/'tools/eval/kangxi_column_seg.py', root/'apps/guji-preview-grid/src/pua-registry.json']
+    files += [root/'apps/guji-preview-grid/public/fonts'/name for name in FONT_NAMES]
     versions = {'python': sys.version.split()[0], 'pillow': PIL.__version__, 'numpy': np.__version__,
                 'freetype': features.version('freetype2'),
                 'fonttools': fontTools.__version__,
@@ -194,7 +194,7 @@ def export_indexes(output, records):
         temp = output/(name+'.tmp')
         temp.write_text(''.join(json.dumps(r, ensure_ascii=False)+'\n' for r in rows), encoding='utf-8')
         os.replace(temp, output/name)
-    registry = read_json(paths.REPO_ROOT/'guji-preview-grid/src/pua-registry.json')
+    registry = read_json(paths.REPO_ROOT/'apps/guji-preview-grid/src/pua-registry.json')
     for cp, entry in pua.items():
         entry['registration'] = next((g for g in registry['glyphs'] if 'U+'+g['cp'] == cp), None)
         if entry['registration'] is None: entry['identity_status'] = 'font-specific PUA; semantic identity not adjudicated'
@@ -264,7 +264,7 @@ def build(args):
         if pending:
             request = {'manifest': str(manifest_path), 'pages': [e['page'] for e, *_ in pending]}
             # Parse pages independently so one malformed page does not block all valid pages.
-            fonts = Fonts(paths.REPO_ROOT/'guji-preview-grid/public/fonts')
+            fonts = Fonts(paths.REPO_ROOT/'apps/guji-preview-grid/public/fonts')
             for entry, inputs, fingerprint, image in pending:
                 try:
                     result = subprocess.run(['node', str(HERE/'export_ocr_layout.mjs')],
@@ -309,7 +309,7 @@ def build(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--manifest', type=Path, default=paths.REPO_ROOT/'kangxi-gold/manifest.json')
+    parser.add_argument('--manifest', type=Path, default=paths.REPO_ROOT/'datasets/kangxi-gold/manifest.json')
     parser.add_argument('--output', type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument('--images-dir', type=Path)
     parser.add_argument('--review-dir', type=Path, default=DEFAULT_REVIEWS)

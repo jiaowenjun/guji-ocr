@@ -13,8 +13,8 @@ import sqlite3
 import statistics
 import sys
 
-GOLD_DIR = '/Users/jwj/workspace/guji-ocr/kangxi-gold/annotations/'
-DB = '/Users/jwj/workspace/guji-ocr/paddleocr-baseline/data/ocr/ocr.sqlite3'
+GOLD_DIR = '/Users/jwj/workspace/guji-ocr/datasets/kangxi-gold/annotations/'
+DB = '/Users/jwj/workspace/guji-ocr/services/paddleocr-baseline/data/ocr/ocr.sqlite3'
 PAGES = [312, 318, 328, 342, 349, 358]
 
 

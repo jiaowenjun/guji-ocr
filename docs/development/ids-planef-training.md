@@ -16,7 +16,7 @@
 
 ## 数据构建
 
-来源为 `guji-preview-grid/public/fonts/guji-plane{0,2,f}.ttf` 的项目字体源，而不是可能过期的网页净化副本。构建时重新计算 cmap 和所有源文件 SHA-256；不依赖 IDS 索引内旧的字体覆盖标记。渲染由指定字体直接完成，无系统字体回退或整形。
+来源为 `apps/guji-preview-grid/public/fonts/guji-plane{0,2,f}.ttf` 的项目字体源，而不是可能过期的网页净化副本。构建时重新计算 cmap 和所有源文件 SHA-256；不依赖 IDS 索引内旧的字体覆盖标记。渲染由指定字体直接完成，无系统字体回退或整形。
 
 执行：
 

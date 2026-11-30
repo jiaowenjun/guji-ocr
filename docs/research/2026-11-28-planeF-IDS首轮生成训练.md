@@ -83,6 +83,6 @@ bash /home/tantra/workspace/ids-font-generation/scripts/run_ids_generation_126.s
 
 新的[字体预测页](http://127.0.0.1:5174/planef-preview.html)已经可用。当前版本 `validation-20261128-v1` 展示 ResNet34 第 12 轮、DenseNet121 第 9 轮各 4,364 个验证字形，页面明确标记“训练快照”。支持切换模型、按字符／码位／候选 IDS 搜索、筛选命中／未命中／未知构件、低生成分数排序和分页；源图来自本轮冻结字体数据，IDS 拼合图仅作结构示意。页面显示快照指标，可能落后于服务器当前最佳结果。
 
-导出器按 manifest、字图哈希和逐样本命中重新核对记录，再分成 256 条一片的 JSON；页面每页展示 12 字，仅加载所需分片。所有文件写入独立版本目录，完成后才原子替换入口 manifest，失败保留上一版页面。最终同步完成后刷新同一网址，即可查看测试集及 plane F 全量候选。派生字图／预测数据位于 Git 忽略的 `ids-font-tools/web/public/planef-preview-data/`，不修改字体和 PUA 映射。
+导出器按 manifest、字图哈希和逐样本命中重新核对记录，再分成 256 条一片的 JSON；页面每页展示 12 字，仅加载所需分片。所有文件写入独立版本目录，完成后才原子替换入口 manifest，失败保留上一版页面。最终同步完成后刷新同一网址，即可查看测试集及 plane F 全量候选。派生字图／预测数据位于 Git 忽略的 `apps/ids-font-tools/web/public/planef-preview-data/`，不修改字体和 PUA 映射。
 
 新增 5 项交付测试已通过，包括“先选模再测试”的模拟全流程、预测清单完整性、指标与图像哈希一致性、发布失败保留旧 manifest，以及无标签结果不计算准确率。TypeScript 检查、Vite 构建通过；浏览器已核对原图／结构图显示、码位搜索、模型切换、未命中筛选和分页，无页面控制台错误。真实最终 test 和 plane F 推理在本快照时仍排队等待训练结束，模拟测试不代表这些任务已经完成。

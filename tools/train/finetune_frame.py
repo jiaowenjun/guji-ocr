@@ -324,7 +324,7 @@ def main():
                    help='Optional separate training label snapshot; source validation identities stay bound to --original.')
     p.add_argument('--human-pages-dir', type=Path,
                    help='Use manually confirmed held-out pages for geometry selection instead of silver coordinates.')
-    p.add_argument('--reviewed', type=Path, default=ROOT/'kangxi-gold/frame-geometry-eval-v1/annotations.json')
+    p.add_argument('--reviewed', type=Path, default=ROOT/'datasets/kangxi-gold/frame-geometry-eval-v1/annotations.json')
     p.add_argument('--device', default='0,1')
     args = p.parse_args()
     (prepare if args.action=='prepare' else train)(args)

@@ -1,6 +1,6 @@
 # 内容框四角人工复核
 
-入口：校对应用工具栏的 **内容框复核**，或开发服务的 [`/frame-review`](http://localhost:5173/frame-review)。可用 `?page=483` 直接打开一页。默认范围是 `frame-geometry-eval-v1` 的 72 页留出评测数据；训练标注抽查使用独立范围 `?scope=training-audit-v1`，对应[训练集抽查批次 v1](../../kangxi-gold/frame-training-audit-v1/README.md)。
+入口：校对应用工具栏的 **内容框复核**，或开发服务的 [`/frame-review`](http://localhost:5173/frame-review)。可用 `?page=483` 直接打开一页。默认范围是 `frame-geometry-eval-v1` 的 72 页留出评测数据；训练标注抽查使用独立范围 `?scope=training-audit-v1`，对应[训练集抽查批次 v1](../../datasets/kangxi-gold/frame-training-audit-v1/README.md)。
 
 ## 操作流程
 
@@ -37,7 +37,7 @@
 
 ## 保存与隔离
 
-留出评测集人工记录保存到 `kangxi-gold/frame-geometry-human-v1/pages/NNNN.json`；训练抽查记录另存到 `kangxi-gold/frame-training-audit-v1/reviews/pages/NNNN.json`。每页保存完整修订历史：四角、鱼尾侧、逐角确认、复核人、备注、状态、时间、递增修订号，以及源图／源清单哈希和原划分。两种记录都不覆盖原内容框标签。
+留出评测集人工记录保存到 `datasets/kangxi-gold/frame-geometry-human-v1/pages/NNNN.json`；训练抽查记录另存到 `datasets/kangxi-gold/frame-training-audit-v1/reviews/pages/NNNN.json`。每页保存完整修订历史：四角、鱼尾侧、逐角确认、复核人、备注、状态、时间、递增修订号，以及源图／源清单哈希和原划分。两种记录都不覆盖原内容框标签。
 
 原银标评测包、训练标签及 `.gj` 转写不会被这个页面覆盖。复核记录是独立层，始终为 `training_allowed=false`；训练抽查中的确认坐标也不会自动加入训练。后续要修正训练标签时，需人工检查修订并另行生成新训练快照；留出集则继续禁止训练。后续生成新人工确认版本时，应校验本层的哈希、原图、复核人及最终确认状态。
 
@@ -47,14 +47,14 @@
 
 ## 实现与运行
 
-- 界面：`guji-preview-grid/src/components/frame-review/FrameReview.tsx`。
+- 界面：`apps/guji-preview-grid/src/components/frame-review/FrameReview.tsx`。
 - 吸附几何：同目录 `geometry.ts`；区分线段投影、延长线、近似平行线和交点，吸附半径按实际视图缩放转换。
-- HTTP：`guji-preview-grid/scripts/frame-review-plugin.ts`，`POST /dataset/frame-review`，支持 `index / page / aids / save`。接口为本地 Vite 开发服务能力，静态 `dist` 单独部署不提供保存服务。
+- HTTP：`apps/guji-preview-grid/scripts/frame-review-plugin.ts`，`POST /dataset/frame-review`，支持 `index / page / aids / save`。接口为本地 Vite 开发服务能力，静态 `dist` 单独部署不提供保存服务。
 - Python：`tools/dataset/frame_review.py`；局部 Canny＋Hough 候选检测，读取冻结审计，逐页保存。独立于生产规则／YOLO 推理，不更改生产模型策略。
-- 运行时：`var/venvs/yolo-ocr/bin/python`，需要 numpy、Pillow、OpenCV。原图目录从 `kangxi-gold/manifest.json` 读取；需连接原图所在磁盘。
+- 运行时：`var/venvs/yolo-ocr/bin/python`，需要 numpy、Pillow、OpenCV。原图目录从 `datasets/kangxi-gold/manifest.json` 读取；需连接原图所在磁盘。
 
 ```bash
-cd guji-preview-grid
+cd apps/guji-preview-grid
 npm run dev
 # 打开终端显示的服务地址 /frame-review
 ```
@@ -65,7 +65,7 @@ npm run dev
 var/venvs/yolo-ocr/bin/python -m unittest \
   tools.tests.test_frame_review tools.tests.test_frame_geometry_audit tools.tests.test_frame_geometry_eval
 
-cd guji-preview-grid
+cd apps/guji-preview-grid
 npm test -- --run test/frame-review-geometry.spec.ts test/frame-review-ui.spec.ts
 npm run build
 ```

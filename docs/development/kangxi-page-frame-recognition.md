@@ -62,10 +62,10 @@ flowchart TD
 | 原图检测器 | [`ocr_scan.py`](../../tools/dataset/ocr_scan.py) | 正文框选择、纵向拟合、保护行、空格、圈注、导出候选定位 |
 | 原图检测入口 | [`scan_grid.py`](../../tools/dataset/scan_grid.py) | 页码与图像解析、8 列框组装、按需圈注检测、磁盘缓存 |
 | 标签模板构建 | [`build_ring_labels.py`](../../tools/dataset/build_ring_labels.py)、[`ring-labels.json`](../../tools/dataset/ring-labels.json) | 从初校页采样圈内标签，生成模板并进行留一页验证 |
-| 开发服务接口 | [`scan-grid-plugin.ts`](../../guji-preview-grid/scripts/scan-grid-plugin.ts) | `POST /dataset/scan-grid`，启动 Python 子进程 |
-| 前端取数／坐标 | [`use-scan-grid.ts`](../../guji-preview-grid/src/components/dataset/use-scan-grid.ts)、[`scan-grid.ts`](../../guji-preview-grid/src/components/dataset/scan-grid.ts) | 会话缓存、版式检查、空格对照、像素与格位转换 |
-| 提示推导 | [`missing-stars.ts`](../../guji-preview-grid/src/components/dataset/missing-stars.ts)、[`circled-labels.ts`](../../guji-preview-grid/src/components/dataset/circled-labels.ts)、[`ring-strokes.ts`](../../guji-preview-grid/src/components/dataset/ring-strokes.ts) | 缺空位、缺圈注的阅读序对齐，以及余画融合 |
-| 交互与预览 | [`DatasetWorkspace.tsx`](../../guji-preview-grid/src/components/dataset/DatasetWorkspace.tsx)、[`ScanGridOverlay.tsx`](../../guji-preview-grid/src/components/dataset/ScanGridOverlay.tsx)、[`preview-confirm.ts`](../../guji-preview-grid/src/components/dataset/preview-confirm.ts) | 叠图、跨视图联动、预览确认与写入编辑缓冲 |
+| 开发服务接口 | [`scan-grid-plugin.ts`](../../apps/guji-preview-grid/scripts/scan-grid-plugin.ts) | `POST /dataset/scan-grid`，启动 Python 子进程 |
+| 前端取数／坐标 | [`use-scan-grid.ts`](../../apps/guji-preview-grid/src/components/dataset/use-scan-grid.ts)、[`scan-grid.ts`](../../apps/guji-preview-grid/src/components/dataset/scan-grid.ts) | 会话缓存、版式检查、空格对照、像素与格位转换 |
+| 提示推导 | [`missing-stars.ts`](../../apps/guji-preview-grid/src/components/dataset/missing-stars.ts)、[`circled-labels.ts`](../../apps/guji-preview-grid/src/components/dataset/circled-labels.ts)、[`ring-strokes.ts`](../../apps/guji-preview-grid/src/components/dataset/ring-strokes.ts) | 缺空位、缺圈注的阅读序对齐，以及余画融合 |
+| 交互与预览 | [`DatasetWorkspace.tsx`](../../apps/guji-preview-grid/src/components/dataset/DatasetWorkspace.tsx)、[`ScanGridOverlay.tsx`](../../apps/guji-preview-grid/src/components/dataset/ScanGridOverlay.tsx)、[`preview-confirm.ts`](../../apps/guji-preview-grid/src/components/dataset/preview-confirm.ts) | 叠图、跨视图联动、预览确认与写入编辑缓冲 |
 
 需要区分两条复用基础算法的链路：
 
@@ -288,7 +288,7 @@ score = mean_ink_at_centres - 0.55*mean_ink_at_edges
 
 ### 7.3 前端余画融合
 
-圈的图像检测不依赖字头文字；但是模板读不出的圈可以在前端结合转写字头推定。`ring-strokes.ts` 通过 [`crawl-entries.ts`](../../guji-preview-grid/src/components/dataset/crawl-entries.ts) 的 `crawl-strokes` 查询本地爬取库 `extra_strokes`：
+圈的图像检测不依赖字头文字；但是模板读不出的圈可以在前端结合转写字头推定。`ring-strokes.ts` 通过 [`crawl-entries.ts`](../../apps/guji-preview-grid/src/components/dataset/crawl-entries.ts) 的 `crawl-strokes` 查询本地爬取库 `extra_strokes`：
 
 - 数字圈通常标记下一字头的部首外笔画数；落点候选中恰有一个字头余画匹配时，可据此选定；
 - 叠圈按阅读序区分上面的数字和下面的“增”；页内单圈结合当前余画组是否改变判断；
@@ -308,7 +308,7 @@ score = mean_ink_at_centres - 0.55*mean_ink_at_edges
 
 `scanCellAt()` 将原图点击点转为格号，`cellCharAt()` 再查当前排版字符；`activeCellRect()` 做反向占格映射。版心和纸边不命中大列时返回 `null`。原图检测结果不随 `.gj` 编辑变化，变化的是渲染侧占格、对齐提示和字符映射。
 
-另一个消费方是 [`tail-hint.ts`](../../guji-preview-grid/src/components/dataset/tail-hint.ts)：当页末最后一个字之后有渲染为空、原图未判空的红格，且草稿“页尾待核”注释仍有库文邻文时，将邻文首字放到该处预览；点击可补到页尾并更新邻文。它没有从图像读出这个字，原图框线等干扰也可能产生候选，因此不能据此断言正文确实缺字。
+另一个消费方是 [`tail-hint.ts`](../../apps/guji-preview-grid/src/components/dataset/tail-hint.ts)：当页末最后一个字之后有渲染为空、原图未判空的红格，且草稿“页尾待核”注释仍有库文邻文时，将邻文首字放到该处预览；点击可补到页尾并更新邻文。它没有从图像读出这个字，原图框线等干扰也可能产生候选，因此不能据此断言正文确实缺字。
 
 ### 8.2 缺 `*` 提示：以结构为锚点对齐
 
@@ -344,7 +344,7 @@ score = mean_ink_at_centres - 0.55*mean_ink_at_edges
 {"page":427,"rings":true}
 ```
 
-`page` 必须是整数且在 1～7738 范围内；常规接口要求页已列入 `kangxi-gold/manifest.json`，图像路径必须位于清单配置的 `images_dir` 内。库函数额外的 `image=` 参数供下一页尚未入清单时预热，HTTP 请求没有开放任意图像路径入口。
+`page` 必须是整数且在 1～7738 范围内；常规接口要求页已列入 `datasets/kangxi-gold/manifest.json`，图像路径必须位于清单配置的 `images_dir` 内。库函数额外的 `image=` 参数供下一页尚未入清单时预热，HTTP 请求没有开放任意图像路径入口。
 
 | 响应字段 | 含义 |
 | --- | --- |
@@ -423,7 +423,7 @@ python3 docs/development/evidence/2026-11-27-kangxi-page-frame/generate.py
 
 ```sh
 python3 -m unittest discover -s tools/tests -p 'test_scan*.py' -v
-cd guji-preview-grid
+cd apps/guji-preview-grid
 npm test -- test/scan-grid.spec.ts test/missing-stars.spec.ts \
   test/circled-labels.spec.ts test/ring-strokes.spec.ts \
   test/ring-previews.spec.ts test/preview-confirm.spec.ts \
@@ -451,4 +451,4 @@ npm test -- test/scan-grid.spec.ts test/missing-stars.spec.ts \
 
 维护时宜围绕真实失效模式加最小反例：框线修订同时覆盖稀疏页、裁切页和密字负例；判空修订比较空格坐标的增删集合，并检查细笔与字头相邻空位；圈注修订分别验证几何检出、模板识读和转写落点。改动共享 `detect_grid()`／`fit_vertical()` 还应检查导出链路，避免只验证校对叠图。
 
-延伸说明：[数据集构建与原图候选定位](ocr-dataset.md)、[校对应用使用说明](../../guji-preview-grid/README.md#数据集对照模式)、[427 页空格识别修复过程](../research/2026-11-19-427页原图空格识别修复报告.md)、[数据存放规范](../data-storage.md)。
+延伸说明：[数据集构建与原图候选定位](ocr-dataset.md)、[校对应用使用说明](../../apps/guji-preview-grid/README.md#数据集对照模式)、[427 页空格识别修复过程](../research/2026-11-19-427页原图空格识别修复报告.md)、[数据存放规范](../data-storage.md)。
