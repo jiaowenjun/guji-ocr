@@ -1,0 +1,64 @@
+{
+  "page": 6357,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/6357.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/6357.jpg",
+  "source_size": [
+    1130,
+    1731
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 32,
+  "n_blanks": 14,
+  "lines_evidence": "9/17",
+  "geometry_eval": {
+    "excluded": "no human text gold for this page"
+  },
+  "scan_seconds": 0.4526999997906387,
+  "prediction": "切音松燕云長也正字通俗髮字豉集韻翹移切音祇長國名其人髮長於身長字彙以長切音養舉也又徒亂切音段出釋典跃廣韻集韻太烏浩切音媼博雅ư長也左思吳都賦爾乃地勢块北卉木蔓註長也又廣韻鳥到切音奧義同增縣漢隸分韻與髦同五鼎字彙都到切音倒長貌坳集韻伊鳥切音杳肆長而不勁正字通髦字之譌铁集韻徒結切音經爾雅釋魚蠻註蝮屬大眼最有毒今淮南人呼堊子佐集韻咨邪切音善與蹉同通作嗟山名在東海山海經蹉丘註或作監○按集韻古文嗟字作蹉玉篇又以字作古文蹉字疑誤又集韻子我切音左丘名跋正字通字之譌六跋字彙與髮同郭忠恕答英公書鶴半生猿心久死铬字彙同路k集韻乃了切音裏肆長而不勁又字彙補淮南子水行用舟沙行用呂氏春秋作鳩楊愼曰按長字蓋从省似有毛毳之物恐如今之山東皮幫",
+  "recognition_seconds": 8.473736792104319,
+  "n_chunks": 81,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        942.0,
+        538.3,
+        1001.5,
+        596.5999999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        699.7999999999992,
+        537.0999999999999,
+        760.8999999999996,
+        595.6999999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 3,
+      "kind": "text-c0",
+      "bbox": [
+        582.0,
+        652.1999999999999,
+        640.8999999999996,
+        711.0999999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.8680100527442531
+}

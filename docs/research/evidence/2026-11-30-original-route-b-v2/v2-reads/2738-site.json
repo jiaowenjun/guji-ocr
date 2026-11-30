@@ -1,0 +1,40 @@
+{
+  "page": 2738,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/2738.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/2738.jpg",
+  "source_size": [
+    1130,
+    1688
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 24,
+  "n_blanks": 10,
+  "lines_evidence": "13/17",
+  "geometry_eval": {
+    "excluded": "no human text gold for this page"
+  },
+  "scan_seconds": 0.8382662918884307,
+  "prediction": "部十八畫隻集韻子肖切與釂同增字彙補古文最字註詳曰部八畫三歛玉篇集韻太呼濫切蚶去聲博雅欲也予也廣韻與財通戲乞物也又玉篇集韻呼甘切廣韻呼談切於音蚶又集韻呼含切音又丘凡切音A義同與斂别歔集韻虛宜切音犧相笑也或作歔通作巇歔集韻同歟玉篇集韻太與同歆玉篇唐韻所力切集韻殺測切太音色說文悲意一曰小怖貌又集韻迄力切音施義同本作省作歆數唐韻許壁切集韻馨激切太音鬩說文且唾聲一日小笑又廣韻集韻太他計切音替又集韻天黎切音梯義太同款集韻渠飲切噤上聲人名漢有劉款又集韻巨禁切擒去聲義同歜廣韻一尺玉切集韻韻會樞玉切放音觸說文盛氣怒也又人名左傳有甘歜邴歜戰國策有顏歜又廣韻集韻韻會正韻太徂感切蠶上聲左傳僖三十年王使周公閱來聘享有昌歜杜註昌歜昌蒲葅正義曰周禮醢人朝事之豆其實有昌本鄭康成云昌本昌蒲根",
+  "recognition_seconds": 16.07373516703956,
+  "n_chunks": 85,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        895.0,
+        1212.1999999999998,
+        952.0,
+        1269.0999999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.9030953533509198
+}

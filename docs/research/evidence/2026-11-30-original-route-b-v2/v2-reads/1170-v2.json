@@ -1,0 +1,412 @@
+{
+  "page": 1170,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/02.丑集/02_0193_L.jpg",
+  "source_size": [
+    1897,
+    3273
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        82.83501848736297,
+        696.4729619851104
+      ],
+      [
+        1598.7414106685567,
+        679.6901883472207
+      ],
+      [
+        1594.2766723827242,
+        2901.5902641441567
+      ],
+      [
+        85.05591938835296,
+        2906.9068420122067
+      ]
+    ],
+    "score": 3.9365327218702606,
+    "candidates": 2,
+    "aspect": 1.4628863222939237,
+    "horizontal_support": [
+      0.9476082004555809,
+      0.9521640091116174
+    ],
+    "vertical_support": [
+      0.9643916913946587,
+      0.9940652818991098
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "scaled4",
+  "ink_coverage": 0.46265697290152014,
+  "baseline_delta_cells": [
+    0.12856920492499574,
+    0.24041162308761363
+  ],
+  "repair_axes": "",
+  "accepted": true,
+  "geometry_eval": {
+    "large_tp": 18,
+    "large_fp": 0,
+    "large_fn": 2,
+    "blank_on_annotated_ink": 0
+  },
+  "final_delta_cells": [
+    0.12856920492499574,
+    0.24041162308761363
+  ],
+  "scan_seconds": 2.4571108750533313,
+  "prediction": "太音刁大也多也夥廣韻胡火切集韻戶果切韻會合果切正韻胡果切太音禍多也張衡西京賦炙魚夥或作踝揚子方言凡物盛而多齊宋之郊謂之夥今吳音謂多曰夥問幾何曰幾夥又俗謂同本合謀曰夥計又集韻韻會正韻於戶買切音曩史記陳涉世家夥頤涉之爲王沈沈者楚人謂多爲夥故天下傳之註沈沈宮室深邃貌增踝說文同夥十鍋俗夥字四數字彙刀口切音簍多也金增貴廣多韻口猥切音傀繢繢多貌",
+  "recognition_seconds": 8.688366082962602,
+  "n_chunks": 41,
+  "skipped_chunks": [
+    {
+      "band": 4,
+      "kind": "text-c1",
+      "bbox": [
+        739.8097345132735,
+        1240.1999999999998,
+        837.0,
+        1802.3999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c1",
+      "bbox": [
+        739.8097345132735,
+        1802.3999999999996,
+        837.0,
+        2364.5999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c1",
+      "bbox": [
+        739.8097345132735,
+        2364.5999999999995,
+        837.0,
+        2926.7999999999993
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 6
+    },
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        642.6194690265471,
+        1240.1999999999998,
+        739.8097345132735,
+        1802.3999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        642.6194690265471,
+        1802.3999999999996,
+        739.8097345132735,
+        2364.5999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        642.6194690265471,
+        2364.5999999999995,
+        739.8097345132735,
+        2926.7999999999993
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 2
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        545.3097345132735,
+        672.0,
+        642.619469026547,
+        1234.1999999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        545.3097345132735,
+        1234.1999999999998,
+        642.619469026547,
+        1796.3999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        545.3097345132735,
+        1796.3999999999996,
+        642.619469026547,
+        2358.5999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        545.3097345132735,
+        2358.5999999999995,
+        642.619469026547,
+        2920.7999999999993
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        448.0,
+        672.0,
+        545.3097345132735,
+        1234.1999999999998
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 1
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        448.0,
+        1234.1999999999998,
+        545.3097345132735,
+        1796.3999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        448.0,
+        1796.3999999999996,
+        545.3097345132735,
+        2358.5999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        448.0,
+        2358.5999999999995,
+        545.3097345132735,
+        2920.7999999999993
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        355.03362831858294,
+        1237.1999999999998,
+        448.0,
+        1799.3999999999996
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 10
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        355.03362831858294,
+        1799.3999999999996,
+        448.0,
+        2361.5999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        355.03362831858294,
+        2361.5999999999995,
+        448.0,
+        2923.7999999999993
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        262.0672566371659,
+        675.0,
+        355.03362831858294,
+        1237.1999999999998
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 2
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        262.0672566371659,
+        1237.1999999999998,
+        355.03362831858294,
+        1799.3999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        262.0672566371659,
+        1799.3999999999996,
+        355.03362831858294,
+        2361.5999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        262.0672566371659,
+        2361.5999999999995,
+        355.03362831858294,
+        2923.7999999999993
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        166.9292035398206,
+        678.0,
+        262.0672566371659,
+        1240.1999999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        166.9292035398206,
+        1240.1999999999998,
+        262.0672566371659,
+        1802.3999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        166.9292035398206,
+        1802.3999999999996,
+        262.0672566371659,
+        2364.5999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        166.9292035398206,
+        2364.5999999999995,
+        262.0672566371659,
+        2926.7999999999993
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 14
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        71.79115044247533,
+        678.0,
+        166.9292035398206,
+        1240.1999999999998
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 75
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        71.79115044247533,
+        1240.1999999999998,
+        166.9292035398206,
+        1802.3999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        71.79115044247533,
+        1802.3999999999996,
+        166.9292035398206,
+        2364.5999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.8542449303516527,
+  "gold": "𠀤音刁大也多也夥廣韻胡火切集韻戸果切韻會合果切正韻胡果切𠀤音禍多也張衡西京賦炙炰夥或作㚌揚子方言凡物盛而多齊宋之郊謂之夥今吳音謂多曰夥問幾何曰幾夥又俗謂同本合謀曰夥計又集韻韻會正韻𠀤戸買切音𡾨史記𨻰涉世家夥頤涉之爲王沈沈者楚人謂多爲夥故天下傳之註沈沈宮室深邃貌增㚌說文同夥十二𡖿俗夥字十四𡗆字彙刀口切音簍多也十五增㚍廣韻口猥切音傀㚍㚍多貌",
+  "edit_distance": 20,
+  "gold_chars": 169,
+  "cer": 0.11834319526627218,
+  "layout_error": null
+}

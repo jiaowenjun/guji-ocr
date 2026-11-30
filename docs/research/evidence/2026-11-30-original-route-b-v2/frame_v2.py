@@ -1,0 +1,122 @@
+"""Isolated original-only body frame detector. No page IDs, site geometry or gold.
+Normalized width 1130; long narrow ink ridges, local contrast then absolute fallback.
+"""
+import cv2,numpy as np
+class Reject(ValueError):pass
+ACTIVE_MODE="contrast"
+LAST_TRACE={}
+
+def groups(values,gap):
+ out=[]
+ for v in sorted(values):
+  if not out or v-out[-1][-1]>gap:out.append([])
+  out[-1].append(v)
+ return out
+
+def sample(mask,a,b,coords,vertical,off=0):
+ pos=np.rint(a*coords+b+off).astype(int)
+ if vertical:valid=(pos>=0)&(pos<mask.shape[1]); vals=mask[coords[valid],pos[valid]]
+ else:valid=(pos>=0)&(pos<mask.shape[0]);vals=mask[pos[valid],coords[valid]]
+ return float(vals.mean()) if valid.mean()>.95 else 1.0
+
+def ink_mask(gray):
+ if ACTIVE_MODE=='absolute':return (gray<160).astype(np.uint8)
+ background=cv2.GaussianBlur(gray.astype(np.float32),(0,0),15)
+ return ((gray.astype(np.float32)<background-18)&(gray<200)).astype(np.uint8)
+
+def ridge_lines(mask,lo,hi,vertical):
+ """Enumerate long narrow ink strokes by vectorized slope search, including broken/faint lines."""
+ n=mask.shape[1 if vertical else 0];coords=np.arange(round(lo),round(hi),3);center=float(coords.mean());pos=np.arange(n)
+ best=np.full(n,-10.);aa=np.zeros(n);cores=np.zeros(n);f1=np.ones(n);f2=np.ones(n)
+ coremask=cv2.dilate(mask,np.ones((1,3) if vertical else (3,1),np.uint8))
+ slope_max=.035 if vertical else .08
+ for a in np.arange(-slope_max,slope_max+.0001,.0015):
+  p=pos[None,:]+np.rint((coords-center)*a).astype(int)[:,None];p=np.clip(p,0,n-1)
+  sampled=mask[coords[:,None],p] if vertical else mask[p,coords[:,None]]
+  prof=sampled.mean(axis=0);raw_prof=prof.copy();fl1=np.minimum.reduce([np.roll(prof,k) for k in (20,24,28)]);fl2=np.minimum.reduce([np.roll(prof,-k) for k in (20,24,28)])
+  core_sample=coremask[coords[:,None],p] if vertical else coremask[p,coords[:,None]]
+  prof=core_sample.mean(axis=0)
+  good=(prof>=.65)&(np.minimum(fl1,fl2)<.45)&(np.maximum(fl1,fl2)<.7)
+  good[:20]=False;good[-20:]=False
+  if vertical:good[round(n*.24):round(n*.75)]=False
+  else:good[:round(n*.06)]=False;good[round(n*.945):]=False;good[round(n*.45):round(n*.65)]=False
+  score=prof+.2*raw_prof-.6*(fl1+fl2)
+  update=good&(score>best);best[update]=score[update];aa[update]=a;cores[update]=prof[update];f1[update]=fl1[update];f2[update]=fl2[update]
+ idx=np.flatnonzero(best>-.5);out=[]
+ for group in groups(idx,3):
+  j=max(group,key=lambda x:best[x])
+  path=np.clip(j+np.rint((coords-center)*aa[j]).astype(int),0,n-1)
+  trace=(coremask[coords,path] if vertical else coremask[path,coords])>0
+  changes=np.flatnonzero(np.diff(np.r_[False,trace,False].astype(int)));longest=max(changes[1::2]-changes[::2],default=0)*3
+  if vertical and (longest<(hi-lo)/12 or min(part.mean() for part in np.array_split(trace,4))<.45):continue
+  out.append({'a':float(aa[j]),'b':float(j-aa[j]*center),'support':float(cores[j]),'flanks':[float(f1[j]),float(f2[j])],'score':float(best[j]),'extent':len(group)})
+ return out
+
+def _find_frame(gray,hint=None):
+ global LAST_TRACE
+ LAST_TRACE={}
+ H,W=gray.shape;mask=ink_mask(gray);hs=[];vs=[]
+ hlines=ridge_lines(mask,W*.18,W*.86,False)
+ if not hlines:raise Reject('no narrow horizontal frame strokes')
+ # A double frame is one bundle; its innermost sustained rule bounds text.
+ bundles=[]
+ for l in sorted(hlines,key=lambda l:l['a']*W/2+l['b']):
+  y=l['a']*W/2+l['b']
+  if not bundles or y-bundles[-1][-1]['y']>24:bundles.append([])
+  bundles[-1].append({**l,'y':y})
+ tops=[max(g,key=lambda l:l['y']) for g in bundles if .06*H<np.mean([l['y'] for l in g])<.45*H]
+ bottoms=[min(g,key=lambda l:l['y']) for g in bundles if .65*H<np.mean([l['y'] for l in g])<.945*H]
+ LAST_TRACE.update(hlines=hlines,tops=tops,bottoms=bottoms,vs=vs,pairs=[])
+ candidates=[]
+ for top in tops:
+  for bottom in bottoms:
+   height=bottom['y']-top['y']
+   if not .50*H<height<.82*H:continue
+   vlines=[{**v,'x':v['a']*(top['y']+bottom['y'])/2+v['b']} for v in ridge_lines(mask,top['y']+height*.12,bottom['y']-height*.12,True)]
+   # Remove near duplicate line samples, favour measured inner member of double rules below.
+   LAST_TRACE['pairs'].append({'top':top,'bottom':bottom,'vlines':vlines})
+   lefts=[l for l in vlines if 4<l['x']<W*.24];rights=[l for l in vlines if W*.75<l['x']<W-4]
+   for left in lefts:
+    for right in rights:
+     width=right['x']-left['x'];aspect=height/width
+     if not .72*W<width<.93*W or not 1.33<aspect<1.59:continue
+     # Horizontal stroke must continue across the proposed body at both edges.
+     xcoords=np.arange(round(left['x']+15),round(right['x']-15),2)
+     support_mask=cv2.dilate(mask,np.ones((5,1),np.uint8))
+     sup=[sample(support_mask,l['a'],l['b'],xcoords,False) for l in [top,bottom]]
+     if min(sup)<.66:continue
+     # Top/bottom must remain narrow over the full candidate, not just Hough's fragment.
+     flank=[max(min(sample(mask,l['a'],l['b'],xcoords,False,-d) for d in (20,24,28)),min(sample(mask,l['a'],l['b'],xcoords,False,d) for d in (20,24,28))) for l in [top,bottom]]
+     if max(flank)>.70:continue
+     score=sum(sup)+left['score']+right['score']-.4*abs(aspect-1.48)-.1*sum(flank)
+     # favour the inner rule of tightly spaced double frames without preferring omitted columns.
+     candidates.append({'top':top,'bottom':bottom,'left':left,'right':right,'aspect':aspect,'score':score,'horizontal_support':sup,'height':height,'width':width})
+ if not candidates:raise Reject('no four-sided narrow-rule frame with plausible body aspect')
+ candidates.sort(key=lambda c:c['score'],reverse=True);best=candidates[0]
+ # Nearby parallel rules (< half a small slot) are the same frame; prefer the innermost.
+ close=[c for c in candidates if abs(c['left']['x']-best['left']['x'])<best['width']/40 and abs(c['right']['x']-best['right']['x'])<best['width']/40 and abs(c['top']['y']-best['top']['y'])<15 and abs(c['bottom']['y']-best['bottom']['y'])<15 and c['score']>=best['score']-.35]
+ best=min(close,key=lambda c:c['width'])
+ alternatives=[c for c in candidates if max(abs(c['left']['x']-best['left']['x']),abs(c['right']['x']-best['right']['x']))>best['width']/32 and c['score']>best['score']-.15]
+ if alternatives:
+  if hint is None:raise Reject('competing frames disagree by more than half a small column')
+  def distance(c):
+   return max(abs(c['left']['x']-hint[0]),abs(c['right']['x']-hint[2]))/(c['width']/16)+max(abs(c['top']['y']-hint[1]),abs(c['bottom']['y']-hint[3]))/(c['height']/24)
+  anchored=sorted([c for c in candidates if c['score']>=candidates[0]['score']-.35 and distance(c)<1.0],key=distance)
+  if not anchored:raise Reject('ambiguous independent frames disagree with the original-only grid')
+  best=anchored[0]
+ def intersect(v,h):
+  x=(v['a']*h['b']+v['b'])/(1-v['a']*h['a']);return [x,h['a']*x+h['b']]
+ q=[intersect(best['left'],best['top']),intersect(best['right'],best['top']),intersect(best['right'],best['bottom']),intersect(best['left'],best['bottom'])]
+ # Move to the paper side of the thin measured rule by ~3 normalized px.
+ q[0][0]+=3;q[3][0]+=3;q[1][0]-=3;q[2][0]-=3;q[0][1]+=3;q[1][1]+=3;q[2][1]-=3;q[3][1]-=3
+ return {'quad':q,'score':best['score'],'candidates':len(candidates),'aspect':best['aspect'],'horizontal_support':best['horizontal_support'],'vertical_support':[best['left']['support'],best['right']['support']]}
+
+def find_frame(gray,hint=None):
+ global ACTIVE_MODE
+ errors=[]
+ for mode in ["contrast","absolute"]:
+  ACTIVE_MODE=mode
+  try:
+   r=_find_frame(gray,hint);r["mask_mode"]=mode;return r
+  except Reject as e:errors.append(f"{mode}: {e}")
+ raise Reject("; ".join(errors))

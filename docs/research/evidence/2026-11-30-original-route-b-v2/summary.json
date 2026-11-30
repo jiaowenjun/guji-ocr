@@ -1,0 +1,5248 @@
+{
+  "development": {
+    "sample_n": 48,
+    "grids_done": 48,
+    "accepted_n": 48,
+    "rejected": [],
+    "repairs": [
+      {
+        "page": 578,
+        "axes": "x",
+        "before_delta_cells": [
+          4.817282772420067,
+          0.2478136217451749
+        ]
+      },
+      {
+        "page": 715,
+        "axes": "x",
+        "before_delta_cells": [
+          5.302714639152413,
+          0.14782581295569744
+        ]
+      },
+      {
+        "page": 807,
+        "axes": "y",
+        "before_delta_cells": [
+          0.3258866472012308,
+          2.0842454355317446
+        ]
+      },
+      {
+        "page": 1061,
+        "axes": "y",
+        "before_delta_cells": [
+          0.10913185100001169,
+          2.029390759991068
+        ]
+      }
+    ],
+    "ocr_done": {
+      "v2": 48,
+      "site": 48
+    },
+    "excluded_layout": [
+      {
+        "page": 1204,
+        "reason": "Layout 1204: 大列数 10，超出版面 8; 页宽 20 格，版框 16 格，左侧 4 小列已隐藏"
+      }
+    ],
+    "paired_metrics": {
+      "site": {
+        "n": 47,
+        "gold_chars": 14627,
+        "errors": 1209,
+        "pooled_cer": 0.08265536336911192,
+        "mean_cer": 0.08346049701079551,
+        "median_cer": 0.08908045977011494
+      },
+      "v2": {
+        "n": 47,
+        "gold_chars": 14627,
+        "errors": 1201,
+        "pooled_cer": 0.08210842961646271,
+        "mean_cer": 0.08571879382306913,
+        "median_cer": 0.08430232558139535
+      }
+    },
+    "prior_common_subset": {
+      "site_prior": {
+        "n": 47,
+        "gold_chars": 14627,
+        "errors": 1216,
+        "pooled_cer": 0.08313393040267998,
+        "mean_cer": 0.08740950464426497,
+        "median_cer": 0.08928571428571429
+      },
+      "v1": {
+        "n": 47,
+        "gold_chars": 14627,
+        "errors": 1322,
+        "pooled_cer": 0.09038080262528202,
+        "mean_cer": 0.12568413344432988,
+        "median_cer": 0.09202453987730061
+      },
+      "v2": {
+        "n": 47,
+        "gold_chars": 14627,
+        "errors": 1201,
+        "pooled_cer": 0.08210842961646271,
+        "mean_cer": 0.08571879382306913,
+        "median_cer": 0.08430232558139535
+      }
+    },
+    "worse_than_site_2pp": [
+      {
+        "page": 383,
+        "site": 0.0,
+        "v2": 0.043478260869565216
+      },
+      {
+        "page": 715,
+        "site": 0.10714285714285714,
+        "v2": 0.17857142857142858
+      },
+      {
+        "page": 950,
+        "site": 0.11731843575418995,
+        "v2": 0.1787709497206704
+      }
+    ],
+    "within_site_2pp": 44,
+    "per_page": [
+      {
+        "page": 312,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.0211864406779661,
+          "edit_distance": 5,
+          "gold_chars": 236,
+          "layout_error": null,
+          "n_chunks": 46,
+          "recognition_seconds": 11.720931290881708
+        },
+        "v2": {
+          "cer": 0.03389830508474576,
+          "edit_distance": 8,
+          "gold_chars": 236,
+          "layout_error": null,
+          "n_chunks": 49,
+          "recognition_seconds": 2.808350582839921
+        },
+        "v1": {
+          "cer": 0.03389830508474576,
+          "edit_distance": 8,
+          "gold_chars": 236,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 5.142976582981646
+        },
+        "site_prior": {
+          "cer": 0.0211864406779661,
+          "edit_distance": 5,
+          "gold_chars": 236,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 4.793897083029151
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 22,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 21,
+            "no glyph-sized ink after rule removal": 1
+          }
+        }
+      },
+      {
+        "page": 318,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.04143646408839779,
+          "edit_distance": 15,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 25.60679112491198
+        },
+        "v2": {
+          "cer": 0.04419889502762431,
+          "edit_distance": 16,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 4.404110375093296
+        },
+        "v1": {
+          "cer": 0.04419889502762431,
+          "edit_distance": 16,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 4.738063832977787
+        },
+        "site_prior": {
+          "cer": 0.04143646408839779,
+          "edit_distance": 15,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 4.929271125001833
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 328,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.08928571428571429,
+          "edit_distance": 25,
+          "gold_chars": 280,
+          "layout_error": null,
+          "n_chunks": 60,
+          "recognition_seconds": 18.905111625092104
+        },
+        "v2": {
+          "cer": 0.09285714285714286,
+          "edit_distance": 26,
+          "gold_chars": 280,
+          "layout_error": null,
+          "n_chunks": 60,
+          "recognition_seconds": 3.175275041954592
+        },
+        "v1": {
+          "cer": 0.09285714285714286,
+          "edit_distance": 26,
+          "gold_chars": 280,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 4.110548915807158
+        },
+        "site_prior": {
+          "cer": 0.08928571428571429,
+          "edit_distance": 25,
+          "gold_chars": 280,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 3.9169341661036015
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 10,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 7,
+            "no glyph-sized ink after rule removal": 3
+          }
+        }
+      },
+      {
+        "page": 351,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.07196969696969698,
+          "edit_distance": 19,
+          "gold_chars": 264,
+          "layout_error": null,
+          "n_chunks": 51,
+          "recognition_seconds": 14.402396792080253
+        },
+        "v2": {
+          "cer": 0.07954545454545454,
+          "edit_distance": 21,
+          "gold_chars": 264,
+          "layout_error": null,
+          "n_chunks": 51,
+          "recognition_seconds": 4.6812729998491704
+        },
+        "v1": {
+          "cer": 0.07954545454545454,
+          "edit_distance": 21,
+          "gold_chars": 264,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 4.006046500056982
+        },
+        "site_prior": {
+          "cer": 0.07196969696969698,
+          "edit_distance": 19,
+          "gold_chars": 264,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 3.5380475828424096
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 14,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 14,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 358,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.08139534883720931,
+          "edit_distance": 28,
+          "gold_chars": 344,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 18.34281708393246
+        },
+        "v2": {
+          "cer": 0.08430232558139535,
+          "edit_distance": 29,
+          "gold_chars": 344,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 11.885630500037223
+        },
+        "v1": {
+          "cer": 0.08430232558139535,
+          "edit_distance": 29,
+          "gold_chars": 344,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 5.424289250047877
+        },
+        "site_prior": {
+          "cer": 0.08139534883720931,
+          "edit_distance": 28,
+          "gold_chars": 344,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 4.740801458945498
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 383,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.0,
+          "edit_distance": 0,
+          "gold_chars": 23,
+          "layout_error": null,
+          "n_chunks": 5,
+          "recognition_seconds": 1.1568984580226243
+        },
+        "v2": {
+          "cer": 0.043478260869565216,
+          "edit_distance": 1,
+          "gold_chars": 23,
+          "layout_error": null,
+          "n_chunks": 12,
+          "recognition_seconds": 0.8234436670318246
+        },
+        "v1": {
+          "cer": 0.21739130434782608,
+          "edit_distance": 5,
+          "gold_chars": 23,
+          "layout_error": null,
+          "n_chunks": 64,
+          "recognition_seconds": 4.31493041687645
+        },
+        "site_prior": {
+          "cer": 0.08695652173913043,
+          "edit_distance": 2,
+          "gold_chars": 23,
+          "layout_error": null,
+          "n_chunks": 64,
+          "recognition_seconds": 4.3744849159847945
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 45,
+            "no glyph-sized ink after rule removal": 14
+          },
+          "v2": {
+            "all cells detected blank": 34,
+            "no glyph-sized ink after rule removal": 18
+          }
+        }
+      },
+      {
+        "page": 405,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.051771117166212535,
+          "edit_distance": 19,
+          "gold_chars": 367,
+          "layout_error": null,
+          "n_chunks": 66,
+          "recognition_seconds": 35.04131112503819
+        },
+        "v2": {
+          "cer": 0.051771117166212535,
+          "edit_distance": 19,
+          "gold_chars": 367,
+          "layout_error": null,
+          "n_chunks": 66,
+          "recognition_seconds": 11.179410540964454
+        },
+        "v1": {
+          "cer": 0.051771117166212535,
+          "edit_distance": 19,
+          "gold_chars": 367,
+          "layout_error": null,
+          "n_chunks": 66,
+          "recognition_seconds": 11.29354237485677
+        },
+        "site_prior": {
+          "cer": 0.051771117166212535,
+          "edit_distance": 19,
+          "gold_chars": 367,
+          "layout_error": null,
+          "n_chunks": 66,
+          "recognition_seconds": 9.965362667106092
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 419,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.047619047619047616,
+          "edit_distance": 17,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 21.41433749999851
+        },
+        "v2": {
+          "cer": 0.04481792717086835,
+          "edit_distance": 16,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 11.045595957897604
+        },
+        "v1": {
+          "cer": 0.04481792717086835,
+          "edit_distance": 16,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 4.548051459016278
+        },
+        "site_prior": {
+          "cer": 0.047619047619047616,
+          "edit_distance": 17,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 4.568351374939084
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 423,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.024657534246575342,
+          "edit_distance": 9,
+          "gold_chars": 365,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 19.57679208321497
+        },
+        "v2": {
+          "cer": 0.021917808219178082,
+          "edit_distance": 8,
+          "gold_chars": 365,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 8.79979837499559
+        },
+        "v1": {
+          "cer": 0.021917808219178082,
+          "edit_distance": 8,
+          "gold_chars": 365,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 3.503653250169009
+        },
+        "site_prior": {
+          "cer": 0.024657534246575342,
+          "edit_distance": 9,
+          "gold_chars": 365,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 3.4866740407887846
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 487,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.11560693641618497,
+          "edit_distance": 40,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 79,
+          "recognition_seconds": 31.19007037486881
+        },
+        "v2": {
+          "cer": 0.11560693641618497,
+          "edit_distance": 40,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 79,
+          "recognition_seconds": 11.936708334134892
+        },
+        "v1": {
+          "cer": 0.11560693641618497,
+          "edit_distance": 40,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 80,
+          "recognition_seconds": 4.341401499928907
+        },
+        "site_prior": {
+          "cer": 0.11560693641618497,
+          "edit_distance": 40,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 80,
+          "recognition_seconds": 4.375236707972363
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 519,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.11078717201166181,
+          "edit_distance": 38,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 82,
+          "recognition_seconds": 26.730290042003617
+        },
+        "v2": {
+          "cer": 0.09329446064139942,
+          "edit_distance": 32,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 82,
+          "recognition_seconds": 10.5910200830549
+        },
+        "v1": {
+          "cer": 0.09329446064139942,
+          "edit_distance": 32,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 83,
+          "recognition_seconds": 7.196844166843221
+        },
+        "site_prior": {
+          "cer": 0.11078717201166181,
+          "edit_distance": 38,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 83,
+          "recognition_seconds": 7.407660000026226
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 524,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.03125,
+          "edit_distance": 11,
+          "gold_chars": 352,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 23.43890295899473
+        },
+        "v2": {
+          "cer": 0.03125,
+          "edit_distance": 11,
+          "gold_chars": 352,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 11.978469332912937
+        },
+        "v1": {
+          "cer": 0.03125,
+          "edit_distance": 11,
+          "gold_chars": 352,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 4.277632707962766
+        },
+        "site_prior": {
+          "cer": 0.03125,
+          "edit_distance": 11,
+          "gold_chars": 352,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 3.951760249910876
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 563,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.03814713896457766,
+          "edit_distance": 14,
+          "gold_chars": 367,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 22.45929795783013
+        },
+        "v2": {
+          "cer": 0.04087193460490463,
+          "edit_distance": 15,
+          "gold_chars": 367,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 10.043917708098888
+        },
+        "v1": {
+          "cer": 0.04087193460490463,
+          "edit_distance": 15,
+          "gold_chars": 367,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 3.7134720410685986
+        },
+        "site_prior": {
+          "cer": 0.03814713896457766,
+          "edit_distance": 14,
+          "gold_chars": 367,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 3.564564666012302
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 567,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.036211699164345405,
+          "edit_distance": 13,
+          "gold_chars": 359,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 13.135736166965216
+        },
+        "v2": {
+          "cer": 0.036211699164345405,
+          "edit_distance": 13,
+          "gold_chars": 359,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 4.110296458937228
+        },
+        "v1": {
+          "cer": 0.036211699164345405,
+          "edit_distance": 13,
+          "gold_chars": 359,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 4.303770374972373
+        },
+        "site_prior": {
+          "cer": 0.036211699164345405,
+          "edit_distance": 13,
+          "gold_chars": 359,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 5.0060021670069546
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 578,
+        "accepted": true,
+        "repair_axes": "x",
+        "error": null,
+        "site": {
+          "cer": 0.08,
+          "edit_distance": 4,
+          "gold_chars": 50,
+          "layout_error": null,
+          "n_chunks": 13,
+          "recognition_seconds": 2.684238374931738
+        },
+        "v2": {
+          "cer": 0.1,
+          "edit_distance": 5,
+          "gold_chars": 50,
+          "layout_error": null,
+          "n_chunks": 15,
+          "recognition_seconds": 0.9502423331141472
+        },
+        "v1": {
+          "cer": 0.8,
+          "edit_distance": 40,
+          "gold_chars": 50,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 4.0063882081303746
+        },
+        "site_prior": {
+          "cer": 0.14,
+          "edit_distance": 7,
+          "gold_chars": 50,
+          "layout_error": null,
+          "n_chunks": 65,
+          "recognition_seconds": 3.503016874892637
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 47,
+            "no glyph-sized ink after rule removal": 5
+          },
+          "v2": {
+            "all cells detected blank": 47,
+            "no glyph-sized ink after rule removal": 3
+          }
+        }
+      },
+      {
+        "page": 604,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.11724137931034483,
+          "edit_distance": 34,
+          "gold_chars": 290,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 13.684642166132107
+        },
+        "v2": {
+          "cer": 0.09655172413793103,
+          "edit_distance": 28,
+          "gold_chars": 290,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 10.153270791983232
+        },
+        "v1": {
+          "cer": 0.09655172413793103,
+          "edit_distance": 28,
+          "gold_chars": 290,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 11.793409666977823
+        },
+        "site_prior": {
+          "cer": 0.11724137931034483,
+          "edit_distance": 34,
+          "gold_chars": 290,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 5.5833553748670965
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 6,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 5,
+            "no glyph-sized ink after rule removal": 1
+          }
+        }
+      },
+      {
+        "page": 618,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.11363636363636363,
+          "edit_distance": 35,
+          "gold_chars": 308,
+          "layout_error": null,
+          "n_chunks": 81,
+          "recognition_seconds": 18.19098316691816
+        },
+        "v2": {
+          "cer": 0.11363636363636363,
+          "edit_distance": 35,
+          "gold_chars": 308,
+          "layout_error": null,
+          "n_chunks": 81,
+          "recognition_seconds": 12.997437917161733
+        },
+        "v1": {
+          "cer": 0.11363636363636363,
+          "edit_distance": 35,
+          "gold_chars": 308,
+          "layout_error": null,
+          "n_chunks": 85,
+          "recognition_seconds": 12.632302833953872
+        },
+        "site_prior": {
+          "cer": 0.11363636363636363,
+          "edit_distance": 35,
+          "gold_chars": 308,
+          "layout_error": null,
+          "n_chunks": 85,
+          "recognition_seconds": 12.641119207954034
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 4,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 4,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 673,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.14444444444444443,
+          "edit_distance": 39,
+          "gold_chars": 270,
+          "layout_error": null,
+          "n_chunks": 60,
+          "recognition_seconds": 13.362260875059292
+        },
+        "v2": {
+          "cer": 0.15555555555555556,
+          "edit_distance": 42,
+          "gold_chars": 270,
+          "layout_error": null,
+          "n_chunks": 62,
+          "recognition_seconds": 4.313642666907981
+        },
+        "v1": {
+          "cer": 0.15925925925925927,
+          "edit_distance": 43,
+          "gold_chars": 270,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 3.9711318749468774
+        },
+        "site_prior": {
+          "cer": 0.14444444444444443,
+          "edit_distance": 39,
+          "gold_chars": 270,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 3.9271216669585556
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 12,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 10,
+            "no glyph-sized ink after rule removal": 1
+          }
+        }
+      },
+      {
+        "page": 690,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.13125,
+          "edit_distance": 42,
+          "gold_chars": 320,
+          "layout_error": null,
+          "n_chunks": 83,
+          "recognition_seconds": 10.289020499913022
+        },
+        "v2": {
+          "cer": 0.13125,
+          "edit_distance": 42,
+          "gold_chars": 320,
+          "layout_error": null,
+          "n_chunks": 82,
+          "recognition_seconds": 12.796397750033066
+        },
+        "v1": {
+          "cer": 0.134375,
+          "edit_distance": 43,
+          "gold_chars": 320,
+          "layout_error": null,
+          "n_chunks": 84,
+          "recognition_seconds": 10.96877491590567
+        },
+        "site_prior": {
+          "cer": 0.13125,
+          "edit_distance": 42,
+          "gold_chars": 320,
+          "layout_error": null,
+          "n_chunks": 84,
+          "recognition_seconds": 12.245316416025162
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 1
+          }
+        }
+      },
+      {
+        "page": 700,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.054285714285714284,
+          "edit_distance": 19,
+          "gold_chars": 350,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 7.652159499935806
+        },
+        "v2": {
+          "cer": 0.05142857142857143,
+          "edit_distance": 18,
+          "gold_chars": 350,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 11.290731749963015
+        },
+        "v1": {
+          "cer": 0.05142857142857143,
+          "edit_distance": 18,
+          "gold_chars": 350,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 6.016686792019755
+        },
+        "site_prior": {
+          "cer": 0.054285714285714284,
+          "edit_distance": 19,
+          "gold_chars": 350,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 6.39220262481831
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 715,
+        "accepted": true,
+        "repair_axes": "x",
+        "error": null,
+        "site": {
+          "cer": 0.10714285714285714,
+          "edit_distance": 3,
+          "gold_chars": 28,
+          "layout_error": null,
+          "n_chunks": 8,
+          "recognition_seconds": 1.6392095000483096
+        },
+        "v2": {
+          "cer": 0.17857142857142858,
+          "edit_distance": 5,
+          "gold_chars": 28,
+          "layout_error": null,
+          "n_chunks": 12,
+          "recognition_seconds": 0.8311707498505712
+        },
+        "v1": {
+          "cer": 1.0,
+          "edit_distance": 28,
+          "gold_chars": 28,
+          "layout_error": null,
+          "n_chunks": 64,
+          "recognition_seconds": 3.6080539589747787
+        },
+        "site_prior": {
+          "cer": 0.14285714285714285,
+          "edit_distance": 4,
+          "gold_chars": 28,
+          "layout_error": null,
+          "n_chunks": 64,
+          "recognition_seconds": 3.430950833018869
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 49,
+            "no glyph-sized ink after rule removal": 7
+          },
+          "v2": {
+            "all cells detected blank": 26,
+            "no glyph-sized ink after rule removal": 26
+          }
+        }
+      },
+      {
+        "page": 719,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.05653710247349823,
+          "edit_distance": 16,
+          "gold_chars": 283,
+          "layout_error": null,
+          "n_chunks": 55,
+          "recognition_seconds": 11.645996209001169
+        },
+        "v2": {
+          "cer": 0.06007067137809187,
+          "edit_distance": 17,
+          "gold_chars": 283,
+          "layout_error": null,
+          "n_chunks": 56,
+          "recognition_seconds": 9.126329957973212
+        },
+        "v1": {
+          "cer": 0.06007067137809187,
+          "edit_distance": 17,
+          "gold_chars": 283,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 9.571484750136733
+        },
+        "site_prior": {
+          "cer": 0.05653710247349823,
+          "edit_distance": 16,
+          "gold_chars": 283,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 9.93470991589129
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 12,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 11,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 725,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.05,
+          "edit_distance": 17,
+          "gold_chars": 340,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 15.966338083148003
+        },
+        "v2": {
+          "cer": 0.052941176470588235,
+          "edit_distance": 18,
+          "gold_chars": 340,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 11.92039612494409
+        },
+        "v1": {
+          "cer": 0.052941176470588235,
+          "edit_distance": 18,
+          "gold_chars": 340,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 4.016885834047571
+        },
+        "site_prior": {
+          "cer": 0.05,
+          "edit_distance": 17,
+          "gold_chars": 340,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 3.9503455420490354
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 750,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.10122699386503067,
+          "edit_distance": 33,
+          "gold_chars": 326,
+          "layout_error": null,
+          "n_chunks": 79,
+          "recognition_seconds": 8.847188583109528
+        },
+        "v2": {
+          "cer": 0.09202453987730061,
+          "edit_distance": 30,
+          "gold_chars": 326,
+          "layout_error": null,
+          "n_chunks": 79,
+          "recognition_seconds": 13.617335290880874
+        },
+        "v1": {
+          "cer": 0.09202453987730061,
+          "edit_distance": 30,
+          "gold_chars": 326,
+          "layout_error": null,
+          "n_chunks": 80,
+          "recognition_seconds": 4.437652084045112
+        },
+        "site_prior": {
+          "cer": 0.10122699386503067,
+          "edit_distance": 33,
+          "gold_chars": 326,
+          "layout_error": null,
+          "n_chunks": 80,
+          "recognition_seconds": 4.415657499805093
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 797,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.032171581769437,
+          "edit_distance": 12,
+          "gold_chars": 373,
+          "layout_error": null,
+          "n_chunks": 64,
+          "recognition_seconds": 11.477465917123482
+        },
+        "v2": {
+          "cer": 0.032171581769437,
+          "edit_distance": 12,
+          "gold_chars": 373,
+          "layout_error": null,
+          "n_chunks": 64,
+          "recognition_seconds": 10.605965042021126
+        },
+        "v1": {
+          "cer": 0.032171581769437,
+          "edit_distance": 12,
+          "gold_chars": 373,
+          "layout_error": null,
+          "n_chunks": 64,
+          "recognition_seconds": 3.6532799168489873
+        },
+        "site_prior": {
+          "cer": 0.032171581769437,
+          "edit_distance": 12,
+          "gold_chars": 373,
+          "layout_error": null,
+          "n_chunks": 64,
+          "recognition_seconds": 3.708214833168313
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 802,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.01084010840108401,
+          "edit_distance": 4,
+          "gold_chars": 369,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 11.307789833052084
+        },
+        "v2": {
+          "cer": 0.013550135501355014,
+          "edit_distance": 5,
+          "gold_chars": 369,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 9.178111624903977
+        },
+        "v1": {
+          "cer": 0.013550135501355014,
+          "edit_distance": 5,
+          "gold_chars": 369,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 6.075307375052944
+        },
+        "site_prior": {
+          "cer": 0.01084010840108401,
+          "edit_distance": 4,
+          "gold_chars": 369,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 5.8359619169496
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 807,
+        "accepted": true,
+        "repair_axes": "y",
+        "error": null,
+        "site": {
+          "cer": 0.09392265193370165,
+          "edit_distance": 34,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 16.814969958039
+        },
+        "v2": {
+          "cer": 0.04143646408839779,
+          "edit_distance": 15,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 11.952035499969497
+        },
+        "v1": {
+          "cer": 0.1132596685082873,
+          "edit_distance": 41,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 81,
+          "recognition_seconds": 4.274696042062715
+        },
+        "site_prior": {
+          "cer": 0.09392265193370165,
+          "edit_distance": 34,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 4.138370624976233
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 940,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.09428571428571429,
+          "edit_distance": 33,
+          "gold_chars": 350,
+          "layout_error": null,
+          "n_chunks": 75,
+          "recognition_seconds": 20.828128250082955
+        },
+        "v2": {
+          "cer": 0.08285714285714285,
+          "edit_distance": 29,
+          "gold_chars": 350,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 8.329185582930222
+        },
+        "v1": {
+          "cer": 0.08285714285714285,
+          "edit_distance": 29,
+          "gold_chars": 350,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 4.506424834020436
+        },
+        "site_prior": {
+          "cer": 0.09428571428571429,
+          "edit_distance": 33,
+          "gold_chars": 350,
+          "layout_error": null,
+          "n_chunks": 75,
+          "recognition_seconds": 4.313769582891837
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 950,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.11731843575418995,
+          "edit_distance": 42,
+          "gold_chars": 358,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 24.685242665931582
+        },
+        "v2": {
+          "cer": 0.1787709497206704,
+          "edit_distance": 64,
+          "gold_chars": 358,
+          "layout_error": null,
+          "n_chunks": 69,
+          "recognition_seconds": 10.940069166012108
+        },
+        "v1": {
+          "cer": 0.1787709497206704,
+          "edit_distance": 64,
+          "gold_chars": 358,
+          "layout_error": null,
+          "n_chunks": 69,
+          "recognition_seconds": 5.871398540912196
+        },
+        "site_prior": {
+          "cer": 0.11731843575418995,
+          "edit_distance": 42,
+          "gold_chars": 358,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 6.125821375055239
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 968,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.11614730878186968,
+          "edit_distance": 41,
+          "gold_chars": 353,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 13.846731041790918
+        },
+        "v2": {
+          "cer": 0.11614730878186968,
+          "edit_distance": 41,
+          "gold_chars": 353,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 8.34715058398433
+        },
+        "v1": {
+          "cer": 0.11614730878186968,
+          "edit_distance": 41,
+          "gold_chars": 353,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 4.602506374940276
+        },
+        "site_prior": {
+          "cer": 0.11614730878186968,
+          "edit_distance": 41,
+          "gold_chars": 353,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 4.459469374967739
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1005,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.08035714285714286,
+          "edit_distance": 27,
+          "gold_chars": 336,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 13.250776375178248
+        },
+        "v2": {
+          "cer": 0.08035714285714286,
+          "edit_distance": 27,
+          "gold_chars": 336,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 4.631443958031014
+        },
+        "v1": {
+          "cer": 0.08035714285714286,
+          "edit_distance": 27,
+          "gold_chars": 336,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 4.233546416973695
+        },
+        "site_prior": {
+          "cer": 0.08035714285714286,
+          "edit_distance": 27,
+          "gold_chars": 336,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 4.342290875036269
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1061,
+        "accepted": true,
+        "repair_axes": "y",
+        "error": null,
+        "site": {
+          "cer": 0.0650887573964497,
+          "edit_distance": 22,
+          "gold_chars": 338,
+          "layout_error": null,
+          "n_chunks": 81,
+          "recognition_seconds": 13.310837416211143
+        },
+        "v2": {
+          "cer": 0.08284023668639054,
+          "edit_distance": 28,
+          "gold_chars": 338,
+          "layout_error": null,
+          "n_chunks": 80,
+          "recognition_seconds": 4.8888397079426795
+        },
+        "v1": {
+          "cer": 0.15384615384615385,
+          "edit_distance": 52,
+          "gold_chars": 338,
+          "layout_error": null,
+          "n_chunks": 83,
+          "recognition_seconds": 5.018690667115152
+        },
+        "site_prior": {
+          "cer": 0.0650887573964497,
+          "edit_distance": 22,
+          "gold_chars": 338,
+          "layout_error": null,
+          "n_chunks": 81,
+          "recognition_seconds": 4.854977957904339
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1066,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.13803680981595093,
+          "edit_distance": 45,
+          "gold_chars": 326,
+          "layout_error": null,
+          "n_chunks": 81,
+          "recognition_seconds": 14.668097584042698
+        },
+        "v2": {
+          "cer": 0.13803680981595093,
+          "edit_distance": 45,
+          "gold_chars": 326,
+          "layout_error": null,
+          "n_chunks": 81,
+          "recognition_seconds": 15.938739042030647
+        },
+        "v1": {
+          "cer": 0.13803680981595093,
+          "edit_distance": 45,
+          "gold_chars": 326,
+          "layout_error": null,
+          "n_chunks": 83,
+          "recognition_seconds": 5.021752582862973
+        },
+        "site_prior": {
+          "cer": 0.13803680981595093,
+          "edit_distance": 45,
+          "gold_chars": 326,
+          "layout_error": null,
+          "n_chunks": 83,
+          "recognition_seconds": 4.855582624906674
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 2,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 2,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1088,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.08683473389355742,
+          "edit_distance": 31,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 12.681631749961525
+        },
+        "v2": {
+          "cer": 0.0896358543417367,
+          "edit_distance": 32,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 17.680600040825084
+        },
+        "v1": {
+          "cer": 0.0896358543417367,
+          "edit_distance": 32,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 75,
+          "recognition_seconds": 4.684232665924355
+        },
+        "site_prior": {
+          "cer": 0.08683473389355742,
+          "edit_distance": 31,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 75,
+          "recognition_seconds": 4.539861249970272
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1103,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.08908045977011494,
+          "edit_distance": 31,
+          "gold_chars": 348,
+          "layout_error": null,
+          "n_chunks": 75,
+          "recognition_seconds": 13.462907249806449
+        },
+        "v2": {
+          "cer": 0.08908045977011494,
+          "edit_distance": 31,
+          "gold_chars": 348,
+          "layout_error": null,
+          "n_chunks": 75,
+          "recognition_seconds": 16.89438308402896
+        },
+        "v1": {
+          "cer": 0.08908045977011494,
+          "edit_distance": 31,
+          "gold_chars": 348,
+          "layout_error": null,
+          "n_chunks": 76,
+          "recognition_seconds": 8.012657540850341
+        },
+        "site_prior": {
+          "cer": 0.08908045977011494,
+          "edit_distance": 31,
+          "gold_chars": 348,
+          "layout_error": null,
+          "n_chunks": 76,
+          "recognition_seconds": 6.6155647919513285
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1156,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.16279069767441862,
+          "edit_distance": 35,
+          "gold_chars": 215,
+          "layout_error": null,
+          "n_chunks": 54,
+          "recognition_seconds": 13.429305499885231
+        },
+        "v2": {
+          "cer": 0.16279069767441862,
+          "edit_distance": 35,
+          "gold_chars": 215,
+          "layout_error": null,
+          "n_chunks": 52,
+          "recognition_seconds": 7.505694166989997
+        },
+        "v1": {
+          "cer": 0.1813953488372093,
+          "edit_distance": 39,
+          "gold_chars": 215,
+          "layout_error": null,
+          "n_chunks": 75,
+          "recognition_seconds": 4.7441485829185694
+        },
+        "site_prior": {
+          "cer": 0.16279069767441862,
+          "edit_distance": 35,
+          "gold_chars": 215,
+          "layout_error": null,
+          "n_chunks": 75,
+          "recognition_seconds": 4.4964422499760985
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 21,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 20,
+            "no glyph-sized ink after rule removal": 3
+          }
+        }
+      },
+      {
+        "page": 1170,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.1242603550295858,
+          "edit_distance": 21,
+          "gold_chars": 169,
+          "layout_error": null,
+          "n_chunks": 39,
+          "recognition_seconds": 5.655014415970072
+        },
+        "v2": {
+          "cer": 0.11834319526627218,
+          "edit_distance": 20,
+          "gold_chars": 169,
+          "layout_error": null,
+          "n_chunks": 41,
+          "recognition_seconds": 8.688366082962602
+        },
+        "v1": {
+          "cer": 0.1301775147928994,
+          "edit_distance": 22,
+          "gold_chars": 169,
+          "layout_error": null,
+          "n_chunks": 69,
+          "recognition_seconds": 3.974499583011493
+        },
+        "site_prior": {
+          "cer": 0.1242603550295858,
+          "edit_distance": 21,
+          "gold_chars": 169,
+          "layout_error": null,
+          "n_chunks": 69,
+          "recognition_seconds": 3.8448487499263138
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 30,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 21,
+            "no glyph-sized ink after rule removal": 7
+          }
+        }
+      },
+      {
+        "page": 1188,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.09041095890410959,
+          "edit_distance": 33,
+          "gold_chars": 365,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 12.348669374827296
+        },
+        "v2": {
+          "cer": 0.043835616438356165,
+          "edit_distance": 16,
+          "gold_chars": 365,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 17.97992829186842
+        },
+        "v1": {
+          "cer": 0.043835616438356165,
+          "edit_distance": 16,
+          "gold_chars": 365,
+          "layout_error": null,
+          "n_chunks": 68,
+          "recognition_seconds": 3.984258458018303
+        },
+        "site_prior": {
+          "cer": 0.09041095890410959,
+          "edit_distance": 33,
+          "gold_chars": 365,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 4.006465750047937
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1204,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.18181818181818182,
+          "edit_distance": 74,
+          "gold_chars": 407,
+          "layout_error": "Layout 1204: 大列数 10，超出版面 8; 页宽 20 格，版框 16 格，左侧 4 小列已隐藏",
+          "n_chunks": 71,
+          "recognition_seconds": 12.661336040822789
+        },
+        "v2": {
+          "cer": 0.18673218673218672,
+          "edit_distance": 76,
+          "gold_chars": 407,
+          "layout_error": "Layout 1204: 大列数 10，超出版面 8; 页宽 20 格，版框 16 格，左侧 4 小列已隐藏",
+          "n_chunks": 71,
+          "recognition_seconds": 24.59830458299257
+        },
+        "v1": {
+          "cer": 0.18673218673218672,
+          "edit_distance": 76,
+          "gold_chars": 407,
+          "layout_error": "Layout 1204: 大列数 10，超出版面 8; 页宽 20 格，版框 16 格，左侧 4 小列已隐藏",
+          "n_chunks": 71,
+          "recognition_seconds": 5.135159415891394
+        },
+        "site_prior": {
+          "cer": 0.18181818181818182,
+          "edit_distance": 74,
+          "gold_chars": 407,
+          "layout_error": "Layout 1204: 大列数 10，超出版面 8; 页宽 20 格，版框 16 格，左侧 4 小列已隐藏",
+          "n_chunks": 71,
+          "recognition_seconds": 4.812587040942162
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1211,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.09970674486803519,
+          "edit_distance": 34,
+          "gold_chars": 341,
+          "layout_error": null,
+          "n_chunks": 82,
+          "recognition_seconds": 17.775475332979113
+        },
+        "v2": {
+          "cer": 0.093841642228739,
+          "edit_distance": 32,
+          "gold_chars": 341,
+          "layout_error": null,
+          "n_chunks": 81,
+          "recognition_seconds": 25.51392808300443
+        },
+        "v1": {
+          "cer": 0.0967741935483871,
+          "edit_distance": 33,
+          "gold_chars": 341,
+          "layout_error": null,
+          "n_chunks": 83,
+          "recognition_seconds": 4.818340457975864
+        },
+        "site_prior": {
+          "cer": 0.10263929618768329,
+          "edit_distance": 35,
+          "gold_chars": 341,
+          "layout_error": null,
+          "n_chunks": 83,
+          "recognition_seconds": 4.723412292078137
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 1
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 2
+          }
+        }
+      },
+      {
+        "page": 1242,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.0700280112044818,
+          "edit_distance": 25,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 16.431815749965608
+        },
+        "v2": {
+          "cer": 0.07282913165266107,
+          "edit_distance": 26,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 20.03322674985975
+        },
+        "v1": {
+          "cer": 0.07282913165266107,
+          "edit_distance": 26,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 4.084614916937426
+        },
+        "site_prior": {
+          "cer": 0.0700280112044818,
+          "edit_distance": 25,
+          "gold_chars": 357,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 4.063245249912143
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1266,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.11363636363636363,
+          "edit_distance": 40,
+          "gold_chars": 352,
+          "layout_error": null,
+          "n_chunks": 76,
+          "recognition_seconds": 11.928720583906397
+        },
+        "v2": {
+          "cer": 0.11931818181818182,
+          "edit_distance": 42,
+          "gold_chars": 352,
+          "layout_error": null,
+          "n_chunks": 76,
+          "recognition_seconds": 38.594472833909094
+        },
+        "v1": {
+          "cer": 0.11931818181818182,
+          "edit_distance": 42,
+          "gold_chars": 352,
+          "layout_error": null,
+          "n_chunks": 76,
+          "recognition_seconds": 4.403972791973501
+        },
+        "site_prior": {
+          "cer": 0.11363636363636363,
+          "edit_distance": 40,
+          "gold_chars": 352,
+          "layout_error": null,
+          "n_chunks": 76,
+          "recognition_seconds": 4.4084746250882745
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1278,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.06388888888888888,
+          "edit_distance": 23,
+          "gold_chars": 360,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 11.790723458165303
+        },
+        "v2": {
+          "cer": 0.06111111111111111,
+          "edit_distance": 22,
+          "gold_chars": 360,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 22.246281625004485
+        },
+        "v1": {
+          "cer": 0.06111111111111111,
+          "edit_distance": 22,
+          "gold_chars": 360,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 4.227731708204374
+        },
+        "site_prior": {
+          "cer": 0.06388888888888888,
+          "edit_distance": 23,
+          "gold_chars": 360,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 4.047958499984816
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1366,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.04046242774566474,
+          "edit_distance": 14,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 15.529406500048935
+        },
+        "v2": {
+          "cer": 0.04046242774566474,
+          "edit_distance": 14,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 30.47604333399795
+        },
+        "v1": {
+          "cer": 0.04046242774566474,
+          "edit_distance": 14,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 5.109765458153561
+        },
+        "site_prior": {
+          "cer": 0.04046242774566474,
+          "edit_distance": 14,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 5.000057291006669
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1414,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.19863013698630136,
+          "edit_distance": 58,
+          "gold_chars": 292,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 12.247312790947035
+        },
+        "v2": {
+          "cer": 0.19863013698630136,
+          "edit_distance": 58,
+          "gold_chars": 292,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 25.358155749971047
+        },
+        "v1": {
+          "cer": 0.19863013698630136,
+          "edit_distance": 58,
+          "gold_chars": 292,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 4.737525000004098
+        },
+        "site_prior": {
+          "cer": 0.19863013698630136,
+          "edit_distance": 58,
+          "gold_chars": 292,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 4.721047250088304
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 5,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 2,
+            "no glyph-sized ink after rule removal": 3
+          }
+        }
+      },
+      {
+        "page": 1430,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.09944751381215469,
+          "edit_distance": 36,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 11.7130519580096
+        },
+        "v2": {
+          "cer": 0.09944751381215469,
+          "edit_distance": 36,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 24.496090833097696
+        },
+        "v1": {
+          "cer": 0.09944751381215469,
+          "edit_distance": 36,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 4.246601167134941
+        },
+        "site_prior": {
+          "cer": 0.09944751381215469,
+          "edit_distance": 36,
+          "gold_chars": 362,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 4.18207558314316
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1435,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.12094395280235988,
+          "edit_distance": 41,
+          "gold_chars": 339,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 11.813167166896164
+        },
+        "v2": {
+          "cer": 0.12389380530973451,
+          "edit_distance": 42,
+          "gold_chars": 339,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 4.616968875052407
+        },
+        "v1": {
+          "cer": 0.12389380530973451,
+          "edit_distance": 42,
+          "gold_chars": 339,
+          "layout_error": null,
+          "n_chunks": 79,
+          "recognition_seconds": 5.249864916084334
+        },
+        "site_prior": {
+          "cer": 0.12094395280235988,
+          "edit_distance": 41,
+          "gold_chars": 339,
+          "layout_error": null,
+          "n_chunks": 79,
+          "recognition_seconds": 5.252772207837552
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1441,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.0972644376899696,
+          "edit_distance": 32,
+          "gold_chars": 329,
+          "layout_error": null,
+          "n_chunks": 76,
+          "recognition_seconds": 12.158561832970008
+        },
+        "v2": {
+          "cer": 0.1033434650455927,
+          "edit_distance": 34,
+          "gold_chars": 329,
+          "layout_error": null,
+          "n_chunks": 76,
+          "recognition_seconds": 23.762612082995474
+        },
+        "v1": {
+          "cer": 0.1033434650455927,
+          "edit_distance": 34,
+          "gold_chars": 329,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 5.422111249994487
+        },
+        "site_prior": {
+          "cer": 0.0972644376899696,
+          "edit_distance": 32,
+          "gold_chars": 329,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 5.183030625106767
+        },
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      }
+    ]
+  },
+  "new_gold_dense": {
+    "sample_n": 18,
+    "grids_done": 18,
+    "accepted_n": 18,
+    "rejected": [],
+    "repairs": [
+      {
+        "page": 671,
+        "axes": "y",
+        "before_delta_cells": [
+          0.025319057449811066,
+          2.7180432532923233
+        ]
+      },
+      {
+        "page": 915,
+        "axes": "y",
+        "before_delta_cells": [
+          0.028241938615562696,
+          2.412361603469767
+        ]
+      }
+    ],
+    "ocr_done": {
+      "v2": 18,
+      "site": 18
+    },
+    "excluded_layout": [
+      {
+        "page": 1352,
+        "reason": "Layout 1352: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏"
+      },
+      {
+        "page": 1355,
+        "reason": "Layout 1355: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏"
+      }
+    ],
+    "paired_metrics": {
+      "site": {
+        "n": 16,
+        "gold_chars": 5528,
+        "errors": 427,
+        "pooled_cer": 0.07724312590448625,
+        "mean_cer": 0.07826456213205374,
+        "median_cer": 0.07060992625074747
+      },
+      "v2": {
+        "n": 16,
+        "gold_chars": 5528,
+        "errors": 406,
+        "pooled_cer": 0.07344428364688857,
+        "mean_cer": 0.07434558323761316,
+        "median_cer": 0.07112522961290213
+      }
+    },
+    "prior_common_subset": {
+      "site_prior": {
+        "n": 0
+      },
+      "v1": {
+        "n": 0
+      },
+      "v2": {
+        "n": 0
+      }
+    },
+    "worse_than_site_2pp": [
+      {
+        "page": 915,
+        "site": 0.08169014084507042,
+        "v2": 0.10704225352112676
+      }
+    ],
+    "within_site_2pp": 15,
+    "per_page": [
+      {
+        "page": 356,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.029069767441860465,
+          "edit_distance": 10,
+          "gold_chars": 344,
+          "layout_error": null,
+          "n_chunks": 69,
+          "recognition_seconds": 11.624741124920547
+        },
+        "v2": {
+          "cer": 0.0377906976744186,
+          "edit_distance": 13,
+          "gold_chars": 344,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 11.758853541919962
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 437,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.025,
+          "edit_distance": 9,
+          "gold_chars": 360,
+          "layout_error": null,
+          "n_chunks": 66,
+          "recognition_seconds": 9.195364041952416
+        },
+        "v2": {
+          "cer": 0.022222222222222223,
+          "edit_distance": 8,
+          "gold_chars": 360,
+          "layout_error": null,
+          "n_chunks": 66,
+          "recognition_seconds": 10.945869083050638
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 467,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.03380281690140845,
+          "edit_distance": 12,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 9.755682459101081
+        },
+        "v2": {
+          "cer": 0.03380281690140845,
+          "edit_distance": 12,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 11.039087207987905
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 569,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.05509641873278237,
+          "edit_distance": 20,
+          "gold_chars": 363,
+          "layout_error": null,
+          "n_chunks": 69,
+          "recognition_seconds": 10.459169707959518
+        },
+        "v2": {
+          "cer": 0.0440771349862259,
+          "edit_distance": 16,
+          "gold_chars": 363,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 12.05236979201436
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 667,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.07225433526011561,
+          "edit_distance": 25,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 12.477533707860857
+        },
+        "v2": {
+          "cer": 0.06936416184971098,
+          "edit_distance": 24,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 10.482616750057787
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 671,
+        "accepted": true,
+        "repair_axes": "y",
+        "error": null,
+        "site": {
+          "cer": 0.14331210191082802,
+          "edit_distance": 45,
+          "gold_chars": 314,
+          "layout_error": null,
+          "n_chunks": 87,
+          "recognition_seconds": 14.403550249990076
+        },
+        "v2": {
+          "cer": 0.1337579617834395,
+          "edit_distance": 42,
+          "gold_chars": 314,
+          "layout_error": null,
+          "n_chunks": 89,
+          "recognition_seconds": 11.743968124967068
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 741,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.1174785100286533,
+          "edit_distance": 41,
+          "gold_chars": 349,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 12.87860258296132
+        },
+        "v2": {
+          "cer": 0.09169054441260745,
+          "edit_distance": 32,
+          "gold_chars": 349,
+          "layout_error": null,
+          "n_chunks": 76,
+          "recognition_seconds": 10.998069166904315
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 745,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.11538461538461539,
+          "edit_distance": 36,
+          "gold_chars": 312,
+          "layout_error": null,
+          "n_chunks": 80,
+          "recognition_seconds": 11.69405720802024
+        },
+        "v2": {
+          "cer": 0.10576923076923077,
+          "edit_distance": 33,
+          "gold_chars": 312,
+          "layout_error": null,
+          "n_chunks": 80,
+          "recognition_seconds": 13.678731791907921
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 763,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.1,
+          "edit_distance": 33,
+          "gold_chars": 330,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 12.37020174995996
+        },
+        "v2": {
+          "cer": 0.10303030303030303,
+          "edit_distance": 34,
+          "gold_chars": 330,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 9.184862999944016
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 2,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 2,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 915,
+        "accepted": true,
+        "repair_axes": "y",
+        "error": null,
+        "site": {
+          "cer": 0.08169014084507042,
+          "edit_distance": 29,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 9.48679945897311
+        },
+        "v2": {
+          "cer": 0.10704225352112676,
+          "edit_distance": 38,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 9.97049062489532
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 985,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.16326530612244897,
+          "edit_distance": 56,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 13.84770549996756
+        },
+        "v2": {
+          "cer": 0.10495626822157435,
+          "edit_distance": 36,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 11.113054665969685
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1064,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.06424581005586592,
+          "edit_distance": 23,
+          "gold_chars": 358,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 14.488548457855359
+        },
+        "v2": {
+          "cer": 0.0670391061452514,
+          "edit_distance": 24,
+          "gold_chars": 358,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 15.139536208007485
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1075,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.07365439093484419,
+          "edit_distance": 26,
+          "gold_chars": 353,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 19.255018166964874
+        },
+        "v2": {
+          "cer": 0.0764872521246459,
+          "edit_distance": 27,
+          "gold_chars": 353,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 14.859221375081688
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1104,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.05070422535211268,
+          "edit_distance": 18,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 22.358610541094095
+        },
+        "v2": {
+          "cer": 0.05352112676056338,
+          "edit_distance": 19,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 26.24654550012201
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1168,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.05830903790087463,
+          "edit_distance": 20,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 22.459877332905307
+        },
+        "v2": {
+          "cer": 0.0728862973760933,
+          "edit_distance": 25,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 33.781360915862024
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1348,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.06896551724137931,
+          "edit_distance": 24,
+          "gold_chars": 348,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 30.83636858407408
+        },
+        "v2": {
+          "cer": 0.06609195402298851,
+          "edit_distance": 23,
+          "gold_chars": 348,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 26.883375375065953
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1352,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.08785529715762273,
+          "edit_distance": 34,
+          "gold_chars": 387,
+          "layout_error": "Layout 1352: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏",
+          "n_chunks": 68,
+          "recognition_seconds": 24.559021374909207
+        },
+        "v2": {
+          "cer": 0.08785529715762273,
+          "edit_distance": 34,
+          "gold_chars": 387,
+          "layout_error": "Layout 1352: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏",
+          "n_chunks": 68,
+          "recognition_seconds": 23.959123499924317
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1355,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.14432989690721648,
+          "edit_distance": 56,
+          "gold_chars": 388,
+          "layout_error": "Layout 1355: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏",
+          "n_chunks": 70,
+          "recognition_seconds": 17.626167542068288
+        },
+        "v2": {
+          "cer": 0.14690721649484537,
+          "edit_distance": 57,
+          "gold_chars": 388,
+          "layout_error": "Layout 1355: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏",
+          "n_chunks": 72,
+          "recognition_seconds": 13.97040329221636
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      }
+    ]
+  },
+  "new_gold_sparse": {
+    "sample_n": 6,
+    "grids_done": 6,
+    "accepted_n": 5,
+    "rejected": [
+      {
+        "page": 556,
+        "reason": "grid does not cover independently measured frame (0.44, 0.81 cells)"
+      }
+    ],
+    "repairs": [
+      {
+        "page": 556,
+        "axes": "y",
+        "before_delta_cells": [
+          0.43837967243248,
+          0.8413893154128821
+        ]
+      },
+      {
+        "page": 572,
+        "axes": "xy",
+        "before_delta_cells": [
+          null,
+          null
+        ]
+      },
+      {
+        "page": 728,
+        "axes": "x",
+        "before_delta_cells": [
+          0.8288029334712291,
+          0.1965317221921715
+        ]
+      },
+      {
+        "page": 764,
+        "axes": "x",
+        "before_delta_cells": [
+          2.4629232646778574,
+          0.1505395448984301
+        ]
+      },
+      {
+        "page": 1398,
+        "axes": "x",
+        "before_delta_cells": [
+          0.7092194065864469,
+          0.38555926789392886
+        ]
+      }
+    ],
+    "ocr_done": {
+      "v2": 5,
+      "site": 6
+    },
+    "excluded_layout": [],
+    "paired_metrics": {
+      "site": {
+        "n": 5,
+        "gold_chars": 277,
+        "errors": 116,
+        "pooled_cer": 0.4187725631768953,
+        "mean_cer": 0.5498916578125503,
+        "median_cer": 0.19607843137254902
+      },
+      "v2": {
+        "n": 5,
+        "gold_chars": 277,
+        "errors": 94,
+        "pooled_cer": 0.33935018050541516,
+        "mean_cer": 0.3552091181300106,
+        "median_cer": 0.19607843137254902
+      }
+    },
+    "prior_common_subset": {
+      "site_prior": {
+        "n": 0
+      },
+      "v1": {
+        "n": 0
+      },
+      "v2": {
+        "n": 0
+      }
+    },
+    "worse_than_site_2pp": [],
+    "within_site_2pp": 5,
+    "per_page": [
+      {
+        "page": 556,
+        "accepted": false,
+        "repair_axes": "y",
+        "error": "grid does not cover independently measured frame (0.44, 0.81 cells)",
+        "site": {
+          "cer": 0.9047619047619048,
+          "edit_distance": 19,
+          "gold_chars": 21,
+          "layout_error": null,
+          "n_chunks": 35,
+          "recognition_seconds": 9.266245958162472
+        },
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 23,
+            "no glyph-sized ink after rule removal": 15
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 572,
+        "accepted": true,
+        "repair_axes": "xy",
+        "error": null,
+        "site": {
+          "cer": 1.2,
+          "edit_distance": 24,
+          "gold_chars": 20,
+          "layout_error": null,
+          "n_chunks": 11,
+          "recognition_seconds": 2.0546354588586837
+        },
+        "v2": {
+          "cer": 0.3,
+          "edit_distance": 6,
+          "gold_chars": 20,
+          "layout_error": null,
+          "n_chunks": 7,
+          "recognition_seconds": 1.491495749913156
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 45,
+            "no glyph-sized ink after rule removal": 9
+          },
+          "v2": {
+            "all cells detected blank": 52,
+            "no glyph-sized ink after rule removal": 6
+          }
+        }
+      },
+      {
+        "page": 728,
+        "accepted": true,
+        "repair_axes": "x",
+        "error": null,
+        "site": {
+          "cer": 0.19607843137254902,
+          "edit_distance": 10,
+          "gold_chars": 51,
+          "layout_error": null,
+          "n_chunks": 14,
+          "recognition_seconds": 5.157678958028555
+        },
+        "v2": {
+          "cer": 0.19607843137254902,
+          "edit_distance": 10,
+          "gold_chars": 51,
+          "layout_error": null,
+          "n_chunks": 14,
+          "recognition_seconds": 3.12019162485376
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 52,
+            "no glyph-sized ink after rule removal": 1
+          },
+          "v2": {
+            "all cells detected blank": 51,
+            "no glyph-sized ink after rule removal": 2
+          }
+        }
+      },
+      {
+        "page": 764,
+        "accepted": true,
+        "repair_axes": "x",
+        "error": null,
+        "site": {
+          "cer": 0.1746031746031746,
+          "edit_distance": 11,
+          "gold_chars": 63,
+          "layout_error": null,
+          "n_chunks": 18,
+          "recognition_seconds": 5.603964166948572
+        },
+        "v2": {
+          "cer": 0.19047619047619047,
+          "edit_distance": 12,
+          "gold_chars": 63,
+          "layout_error": null,
+          "n_chunks": 19,
+          "recognition_seconds": 6.978375541977584
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 51,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 47,
+            "no glyph-sized ink after rule removal": 3
+          }
+        }
+      },
+      {
+        "page": 1139,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 1.0178571428571428,
+          "edit_distance": 57,
+          "gold_chars": 56,
+          "layout_error": null,
+          "n_chunks": 28,
+          "recognition_seconds": 6.926908542169258
+        },
+        "v2": {
+          "cer": 0.9285714285714286,
+          "edit_distance": 52,
+          "gold_chars": 56,
+          "layout_error": null,
+          "n_chunks": 33,
+          "recognition_seconds": 5.942113999975845
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 34,
+            "no glyph-sized ink after rule removal": 5
+          },
+          "v2": {
+            "all cells detected blank": 34,
+            "no glyph-sized ink after rule removal": 3
+          }
+        }
+      },
+      {
+        "page": 1398,
+        "accepted": true,
+        "repair_axes": "x",
+        "error": null,
+        "site": {
+          "cer": 0.16091954022988506,
+          "edit_distance": 14,
+          "gold_chars": 87,
+          "layout_error": null,
+          "n_chunks": 22,
+          "recognition_seconds": 6.019281750079244
+        },
+        "v2": {
+          "cer": 0.16091954022988506,
+          "edit_distance": 14,
+          "gold_chars": 87,
+          "layout_error": null,
+          "n_chunks": 23,
+          "recognition_seconds": 5.107504500076175
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 44,
+            "no glyph-sized ink after rule removal": 1
+          },
+          "v2": {
+            "all cells detected blank": 29,
+            "no glyph-sized ink after rule removal": 15
+          }
+        }
+      }
+    ]
+  },
+  "later_volumes": {
+    "sample_n": 20,
+    "grids_done": 20,
+    "accepted_n": 19,
+    "rejected": [
+      {
+        "page": 7212,
+        "reason": "contrast: no narrow horizontal frame strokes; absolute: no four-sided narrow-rule frame with plausible body aspect"
+      }
+    ],
+    "repairs": [],
+    "ocr_done": {
+      "v2": 19,
+      "site": 19
+    },
+    "excluded_layout": [],
+    "paired_metrics": {
+      "site": {
+        "n": 0
+      },
+      "v2": {
+        "n": 0
+      }
+    },
+    "prior_common_subset": {
+      "site_prior": {
+        "n": 0
+      },
+      "v1": {
+        "n": 0
+      },
+      "v2": {
+        "n": 0
+      }
+    },
+    "worse_than_site_2pp": [],
+    "within_site_2pp": 0,
+    "per_page": [
+      {
+        "page": 1975,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 78,
+          "recognition_seconds": 23.861577375093475
+        },
+        "v2": {
+          "n_chunks": 78,
+          "recognition_seconds": 21.71150245796889
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 5,
+          "site_chars": 320,
+          "v2_chars": 320,
+          "denominator": 320,
+          "normalized_edit_disagreement": 0.015625
+        }
+      },
+      {
+        "page": 2236,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 63,
+          "recognition_seconds": 11.404715749900788
+        },
+        "v2": {
+          "n_chunks": 65,
+          "recognition_seconds": 16.53129345807247
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 8,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 4,
+            "no glyph-sized ink after rule removal": 2
+          }
+        },
+        "disagreement": {
+          "edit_distance": 5,
+          "site_chars": 311,
+          "v2_chars": 312,
+          "denominator": 312,
+          "normalized_edit_disagreement": 0.016025641025641024
+        }
+      },
+      {
+        "page": 2603,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 72,
+          "recognition_seconds": 14.392357500037178
+        },
+        "v2": {
+          "n_chunks": 74,
+          "recognition_seconds": 13.410149625036865
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 24,
+          "site_chars": 365,
+          "v2_chars": 364,
+          "denominator": 365,
+          "normalized_edit_disagreement": 0.06575342465753424
+        }
+      },
+      {
+        "page": 2738,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 85,
+          "recognition_seconds": 16.07373516703956
+        },
+        "v2": {
+          "n_chunks": 82,
+          "recognition_seconds": 14.884689040947706
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 20,
+          "site_chars": 333,
+          "v2_chars": 334,
+          "denominator": 334,
+          "normalized_edit_disagreement": 0.059880239520958084
+        }
+      },
+      {
+        "page": 2947,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 72,
+          "recognition_seconds": 12.64726254181005
+        },
+        "v2": {
+          "n_chunks": 73,
+          "recognition_seconds": 14.968784375116229
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 17,
+          "site_chars": 356,
+          "v2_chars": 354,
+          "denominator": 356,
+          "normalized_edit_disagreement": 0.047752808988764044
+        }
+      },
+      {
+        "page": 2994,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 92,
+          "recognition_seconds": 21.03912637499161
+        },
+        "v2": {
+          "n_chunks": 92,
+          "recognition_seconds": 16.210465790936723
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 11,
+          "site_chars": 304,
+          "v2_chars": 307,
+          "denominator": 307,
+          "normalized_edit_disagreement": 0.035830618892508145
+        }
+      },
+      {
+        "page": 3829,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 71,
+          "recognition_seconds": 11.483908291906118
+        },
+        "v2": {
+          "n_chunks": 70,
+          "recognition_seconds": 15.387973041972145
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 14,
+          "site_chars": 345,
+          "v2_chars": 344,
+          "denominator": 345,
+          "normalized_edit_disagreement": 0.04057971014492753
+        }
+      },
+      {
+        "page": 3626,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 83,
+          "recognition_seconds": 14.216623208019882
+        },
+        "v2": {
+          "n_chunks": 83,
+          "recognition_seconds": 18.35589541704394
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 8,
+          "site_chars": 319,
+          "v2_chars": 320,
+          "denominator": 320,
+          "normalized_edit_disagreement": 0.025
+        }
+      },
+      {
+        "page": 4329,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 75,
+          "recognition_seconds": 12.159057582961395
+        },
+        "v2": {
+          "n_chunks": 75,
+          "recognition_seconds": 13.420035916846246
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 6,
+          "site_chars": 347,
+          "v2_chars": 345,
+          "denominator": 347,
+          "normalized_edit_disagreement": 0.01729106628242075
+        }
+      },
+      {
+        "page": 4704,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 74,
+          "recognition_seconds": 4.706429083831608
+        },
+        "v2": {
+          "n_chunks": 74,
+          "recognition_seconds": 9.889121250016615
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 7,
+          "site_chars": 358,
+          "v2_chars": 356,
+          "denominator": 358,
+          "normalized_edit_disagreement": 0.019553072625698324
+        }
+      },
+      {
+        "page": 5165,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 78,
+          "recognition_seconds": 4.9651822918094695
+        },
+        "v2": {
+          "n_chunks": 77,
+          "recognition_seconds": 4.513751208083704
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 11,
+          "site_chars": 353,
+          "v2_chars": 356,
+          "denominator": 356,
+          "normalized_edit_disagreement": 0.03089887640449438
+        }
+      },
+      {
+        "page": 5272,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 78,
+          "recognition_seconds": 5.9580017500557005
+        },
+        "v2": {
+          "n_chunks": 78,
+          "recognition_seconds": 5.6182559579610825
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 15,
+          "site_chars": 340,
+          "v2_chars": 343,
+          "denominator": 343,
+          "normalized_edit_disagreement": 0.043731778425655975
+        }
+      },
+      {
+        "page": 5521,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 70,
+          "recognition_seconds": 4.1227576660458
+        },
+        "v2": {
+          "n_chunks": 67,
+          "recognition_seconds": 4.271341708023101
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 23,
+          "site_chars": 370,
+          "v2_chars": 371,
+          "denominator": 371,
+          "normalized_edit_disagreement": 0.06199460916442048
+        }
+      },
+      {
+        "page": 5524,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 74,
+          "recognition_seconds": 4.659593124873936
+        },
+        "v2": {
+          "n_chunks": 73,
+          "recognition_seconds": 4.914817292010412
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 15,
+          "site_chars": 353,
+          "v2_chars": 355,
+          "denominator": 355,
+          "normalized_edit_disagreement": 0.04225352112676056
+        }
+      },
+      {
+        "page": 6357,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 81,
+          "recognition_seconds": 8.473736792104319
+        },
+        "v2": {
+          "n_chunks": 82,
+          "recognition_seconds": 5.377856875071302
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 3,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 4,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 10,
+          "site_chars": 309,
+          "v2_chars": 313,
+          "denominator": 313,
+          "normalized_edit_disagreement": 0.03194888178913738
+        }
+      },
+      {
+        "page": 6362,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 58,
+          "recognition_seconds": 3.6846725000068545
+        },
+        "v2": {
+          "n_chunks": 58,
+          "recognition_seconds": 3.473179917084053
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 8,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 7,
+            "no glyph-sized ink after rule removal": 1
+          }
+        },
+        "disagreement": {
+          "edit_distance": 0,
+          "site_chars": 331,
+          "v2_chars": 331,
+          "denominator": 331,
+          "normalized_edit_disagreement": 0.0
+        }
+      },
+      {
+        "page": 6921,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 78,
+          "recognition_seconds": 6.944498375058174
+        },
+        "v2": {
+          "n_chunks": 77,
+          "recognition_seconds": 4.708733415929601
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 27,
+          "site_chars": 341,
+          "v2_chars": 344,
+          "denominator": 344,
+          "normalized_edit_disagreement": 0.07848837209302326
+        }
+      },
+      {
+        "page": 7212,
+        "accepted": false,
+        "repair_axes": null,
+        "error": "contrast: no narrow horizontal frame strokes; absolute: no four-sided narrow-rule frame with plausible body aspect",
+        "site": {
+          "error": "FrameUnavailable: No scan frame/grid evidence; provide a reviewed page with supported layout"
+        },
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 7465,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 28,
+          "recognition_seconds": 1.9873604997992516
+        },
+        "v2": {
+          "n_chunks": 34,
+          "recognition_seconds": 2.1702182500157505
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 44,
+            "no glyph-sized ink after rule removal": 2
+          },
+          "v2": {
+            "all cells detected blank": 19,
+            "no glyph-sized ink after rule removal": 21
+          }
+        },
+        "disagreement": {
+          "edit_distance": 8,
+          "site_chars": 95,
+          "v2_chars": 96,
+          "denominator": 96,
+          "normalized_edit_disagreement": 0.08333333333333333
+        }
+      },
+      {
+        "page": 7650,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "n_chunks": 120,
+          "recognition_seconds": 7.936157375108451
+        },
+        "v2": {
+          "n_chunks": 119,
+          "recognition_seconds": 6.706893458031118
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        },
+        "disagreement": {
+          "edit_distance": 23,
+          "site_chars": 256,
+          "v2_chars": 257,
+          "denominator": 257,
+          "normalized_edit_disagreement": 0.08949416342412451
+        }
+      }
+    ],
+    "disagreement": {
+      "n": 19,
+      "pooled": 0.04061990212071778,
+      "median": 0.04057971014492753,
+      "max": 0.08949416342412451
+    }
+  },
+  "negative_controls": {
+    "sample_n": 8,
+    "grids_done": 8,
+    "accepted_n": 3,
+    "rejected": [
+      {
+        "page": 389,
+        "reason": "contrast: no narrow horizontal frame strokes; absolute: no narrow horizontal frame strokes"
+      },
+      {
+        "page": 390,
+        "reason": "contrast: no narrow horizontal frame strokes; absolute: no narrow horizontal frame strokes"
+      },
+      {
+        "page": 547,
+        "reason": "contrast: no narrow horizontal frame strokes; absolute: no narrow horizontal frame strokes"
+      },
+      {
+        "page": 548,
+        "reason": "contrast: no narrow horizontal frame strokes; absolute: no narrow horizontal frame strokes"
+      },
+      {
+        "page": 1,
+        "reason": "contrast: no narrow horizontal frame strokes; absolute: no narrow horizontal frame strokes"
+      }
+    ],
+    "repairs": [
+      {
+        "page": 45,
+        "axes": "xy",
+        "before_delta_cells": [
+          null,
+          null
+        ]
+      }
+    ],
+    "ocr_done": {
+      "v2": 0,
+      "site": 0
+    },
+    "excluded_layout": [],
+    "paired_metrics": {
+      "site": {
+        "n": 0
+      },
+      "v2": {
+        "n": 0
+      }
+    },
+    "prior_common_subset": {
+      "site_prior": {
+        "n": 0
+      },
+      "v1": {
+        "n": 0
+      },
+      "v2": {
+        "n": 0
+      }
+    },
+    "worse_than_site_2pp": [],
+    "within_site_2pp": 0,
+    "per_page": [
+      {
+        "page": 389,
+        "accepted": false,
+        "repair_axes": null,
+        "error": "contrast: no narrow horizontal frame strokes; absolute: no narrow horizontal frame strokes",
+        "site": {},
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 390,
+        "accepted": false,
+        "repair_axes": null,
+        "error": "contrast: no narrow horizontal frame strokes; absolute: no narrow horizontal frame strokes",
+        "site": {},
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 547,
+        "accepted": false,
+        "repair_axes": null,
+        "error": "contrast: no narrow horizontal frame strokes; absolute: no narrow horizontal frame strokes",
+        "site": {},
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 548,
+        "accepted": false,
+        "repair_axes": null,
+        "error": "contrast: no narrow horizontal frame strokes; absolute: no narrow horizontal frame strokes",
+        "site": {},
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1,
+        "accepted": false,
+        "repair_axes": null,
+        "error": "contrast: no narrow horizontal frame strokes; absolute: no narrow horizontal frame strokes",
+        "site": {},
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 5,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {},
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 45,
+        "accepted": true,
+        "repair_axes": "xy",
+        "error": null,
+        "site": {},
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 100,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {},
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      }
+    ]
+  },
+  "new_gold_all": {
+    "sample_n": 24,
+    "grids_done": 24,
+    "accepted_n": 23,
+    "rejected": [
+      {
+        "page": 556,
+        "reason": "grid does not cover independently measured frame (0.44, 0.81 cells)"
+      }
+    ],
+    "repairs": [
+      {
+        "page": 671,
+        "axes": "y",
+        "before_delta_cells": [
+          0.025319057449811066,
+          2.7180432532923233
+        ]
+      },
+      {
+        "page": 915,
+        "axes": "y",
+        "before_delta_cells": [
+          0.028241938615562696,
+          2.412361603469767
+        ]
+      },
+      {
+        "page": 556,
+        "axes": "y",
+        "before_delta_cells": [
+          0.43837967243248,
+          0.8413893154128821
+        ]
+      },
+      {
+        "page": 572,
+        "axes": "xy",
+        "before_delta_cells": [
+          null,
+          null
+        ]
+      },
+      {
+        "page": 728,
+        "axes": "x",
+        "before_delta_cells": [
+          0.8288029334712291,
+          0.1965317221921715
+        ]
+      },
+      {
+        "page": 764,
+        "axes": "x",
+        "before_delta_cells": [
+          2.4629232646778574,
+          0.1505395448984301
+        ]
+      },
+      {
+        "page": 1398,
+        "axes": "x",
+        "before_delta_cells": [
+          0.7092194065864469,
+          0.38555926789392886
+        ]
+      }
+    ],
+    "ocr_done": {
+      "v2": 23,
+      "site": 24
+    },
+    "excluded_layout": [
+      {
+        "page": 1352,
+        "reason": "Layout 1352: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏"
+      },
+      {
+        "page": 1355,
+        "reason": "Layout 1355: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏"
+      }
+    ],
+    "paired_metrics": {
+      "site": {
+        "n": 21,
+        "gold_chars": 5805,
+        "errors": 543,
+        "pooled_cer": 0.09354005167958657,
+        "mean_cer": 0.1905567277702672,
+        "median_cer": 0.08169014084507042
+      },
+      "v2": {
+        "n": 21,
+        "gold_chars": 5805,
+        "errors": 500,
+        "pooled_cer": 0.08613264427217916,
+        "mean_cer": 0.14121785345008875,
+        "median_cer": 0.09169054441260745
+      }
+    },
+    "prior_common_subset": {
+      "site_prior": {
+        "n": 0
+      },
+      "v1": {
+        "n": 0
+      },
+      "v2": {
+        "n": 0
+      }
+    },
+    "worse_than_site_2pp": [
+      {
+        "page": 915,
+        "site": 0.08169014084507042,
+        "v2": 0.10704225352112676
+      }
+    ],
+    "within_site_2pp": 20,
+    "per_page": [
+      {
+        "page": 356,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.029069767441860465,
+          "edit_distance": 10,
+          "gold_chars": 344,
+          "layout_error": null,
+          "n_chunks": 69,
+          "recognition_seconds": 11.624741124920547
+        },
+        "v2": {
+          "cer": 0.0377906976744186,
+          "edit_distance": 13,
+          "gold_chars": 344,
+          "layout_error": null,
+          "n_chunks": 71,
+          "recognition_seconds": 11.758853541919962
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 437,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.025,
+          "edit_distance": 9,
+          "gold_chars": 360,
+          "layout_error": null,
+          "n_chunks": 66,
+          "recognition_seconds": 9.195364041952416
+        },
+        "v2": {
+          "cer": 0.022222222222222223,
+          "edit_distance": 8,
+          "gold_chars": 360,
+          "layout_error": null,
+          "n_chunks": 66,
+          "recognition_seconds": 10.945869083050638
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 467,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.03380281690140845,
+          "edit_distance": 12,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 9.755682459101081
+        },
+        "v2": {
+          "cer": 0.03380281690140845,
+          "edit_distance": 12,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 67,
+          "recognition_seconds": 11.039087207987905
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 569,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.05509641873278237,
+          "edit_distance": 20,
+          "gold_chars": 363,
+          "layout_error": null,
+          "n_chunks": 69,
+          "recognition_seconds": 10.459169707959518
+        },
+        "v2": {
+          "cer": 0.0440771349862259,
+          "edit_distance": 16,
+          "gold_chars": 363,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 12.05236979201436
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 667,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.07225433526011561,
+          "edit_distance": 25,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 12.477533707860857
+        },
+        "v2": {
+          "cer": 0.06936416184971098,
+          "edit_distance": 24,
+          "gold_chars": 346,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 10.482616750057787
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 671,
+        "accepted": true,
+        "repair_axes": "y",
+        "error": null,
+        "site": {
+          "cer": 0.14331210191082802,
+          "edit_distance": 45,
+          "gold_chars": 314,
+          "layout_error": null,
+          "n_chunks": 87,
+          "recognition_seconds": 14.403550249990076
+        },
+        "v2": {
+          "cer": 0.1337579617834395,
+          "edit_distance": 42,
+          "gold_chars": 314,
+          "layout_error": null,
+          "n_chunks": 89,
+          "recognition_seconds": 11.743968124967068
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 741,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.1174785100286533,
+          "edit_distance": 41,
+          "gold_chars": 349,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 12.87860258296132
+        },
+        "v2": {
+          "cer": 0.09169054441260745,
+          "edit_distance": 32,
+          "gold_chars": 349,
+          "layout_error": null,
+          "n_chunks": 76,
+          "recognition_seconds": 10.998069166904315
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 745,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.11538461538461539,
+          "edit_distance": 36,
+          "gold_chars": 312,
+          "layout_error": null,
+          "n_chunks": 80,
+          "recognition_seconds": 11.69405720802024
+        },
+        "v2": {
+          "cer": 0.10576923076923077,
+          "edit_distance": 33,
+          "gold_chars": 312,
+          "layout_error": null,
+          "n_chunks": 80,
+          "recognition_seconds": 13.678731791907921
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 763,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.1,
+          "edit_distance": 33,
+          "gold_chars": 330,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 12.37020174995996
+        },
+        "v2": {
+          "cer": 0.10303030303030303,
+          "edit_distance": 34,
+          "gold_chars": 330,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 9.184862999944016
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 2,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 2,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 915,
+        "accepted": true,
+        "repair_axes": "y",
+        "error": null,
+        "site": {
+          "cer": 0.08169014084507042,
+          "edit_distance": 29,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 9.48679945897311
+        },
+        "v2": {
+          "cer": 0.10704225352112676,
+          "edit_distance": 38,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 73,
+          "recognition_seconds": 9.97049062489532
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 985,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.16326530612244897,
+          "edit_distance": 56,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 13.84770549996756
+        },
+        "v2": {
+          "cer": 0.10495626822157435,
+          "edit_distance": 36,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 11.113054665969685
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1064,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.06424581005586592,
+          "edit_distance": 23,
+          "gold_chars": 358,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 14.488548457855359
+        },
+        "v2": {
+          "cer": 0.0670391061452514,
+          "edit_distance": 24,
+          "gold_chars": 358,
+          "layout_error": null,
+          "n_chunks": 72,
+          "recognition_seconds": 15.139536208007485
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1075,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.07365439093484419,
+          "edit_distance": 26,
+          "gold_chars": 353,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 19.255018166964874
+        },
+        "v2": {
+          "cer": 0.0764872521246459,
+          "edit_distance": 27,
+          "gold_chars": 353,
+          "layout_error": null,
+          "n_chunks": 78,
+          "recognition_seconds": 14.859221375081688
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1104,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.05070422535211268,
+          "edit_distance": 18,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 22.358610541094095
+        },
+        "v2": {
+          "cer": 0.05352112676056338,
+          "edit_distance": 19,
+          "gold_chars": 355,
+          "layout_error": null,
+          "n_chunks": 77,
+          "recognition_seconds": 26.24654550012201
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1168,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.05830903790087463,
+          "edit_distance": 20,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 22.459877332905307
+        },
+        "v2": {
+          "cer": 0.0728862973760933,
+          "edit_distance": 25,
+          "gold_chars": 343,
+          "layout_error": null,
+          "n_chunks": 70,
+          "recognition_seconds": 33.781360915862024
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1348,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.06896551724137931,
+          "edit_distance": 24,
+          "gold_chars": 348,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 30.83636858407408
+        },
+        "v2": {
+          "cer": 0.06609195402298851,
+          "edit_distance": 23,
+          "gold_chars": 348,
+          "layout_error": null,
+          "n_chunks": 74,
+          "recognition_seconds": 26.883375375065953
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 1,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1352,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.08785529715762273,
+          "edit_distance": 34,
+          "gold_chars": 387,
+          "layout_error": "Layout 1352: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏",
+          "n_chunks": 68,
+          "recognition_seconds": 24.559021374909207
+        },
+        "v2": {
+          "cer": 0.08785529715762273,
+          "edit_distance": 34,
+          "gold_chars": 387,
+          "layout_error": "Layout 1352: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏",
+          "n_chunks": 68,
+          "recognition_seconds": 23.959123499924317
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 1355,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 0.14432989690721648,
+          "edit_distance": 56,
+          "gold_chars": 388,
+          "layout_error": "Layout 1355: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏",
+          "n_chunks": 70,
+          "recognition_seconds": 17.626167542068288
+        },
+        "v2": {
+          "cer": 0.14690721649484537,
+          "edit_distance": 57,
+          "gold_chars": 388,
+          "layout_error": "Layout 1355: 大列数 9，超出版面 8; 页宽 18 格，版框 16 格，左侧 2 小列已隐藏",
+          "n_chunks": 72,
+          "recognition_seconds": 13.97040329221636
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 556,
+        "accepted": false,
+        "repair_axes": "y",
+        "error": "grid does not cover independently measured frame (0.44, 0.81 cells)",
+        "site": {
+          "cer": 0.9047619047619048,
+          "edit_distance": 19,
+          "gold_chars": 21,
+          "layout_error": null,
+          "n_chunks": 35,
+          "recognition_seconds": 9.266245958162472
+        },
+        "v2": {},
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 23,
+            "no glyph-sized ink after rule removal": 15
+          },
+          "v2": {
+            "all cells detected blank": 0,
+            "no glyph-sized ink after rule removal": 0
+          }
+        }
+      },
+      {
+        "page": 572,
+        "accepted": true,
+        "repair_axes": "xy",
+        "error": null,
+        "site": {
+          "cer": 1.2,
+          "edit_distance": 24,
+          "gold_chars": 20,
+          "layout_error": null,
+          "n_chunks": 11,
+          "recognition_seconds": 2.0546354588586837
+        },
+        "v2": {
+          "cer": 0.3,
+          "edit_distance": 6,
+          "gold_chars": 20,
+          "layout_error": null,
+          "n_chunks": 7,
+          "recognition_seconds": 1.491495749913156
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 45,
+            "no glyph-sized ink after rule removal": 9
+          },
+          "v2": {
+            "all cells detected blank": 52,
+            "no glyph-sized ink after rule removal": 6
+          }
+        }
+      },
+      {
+        "page": 728,
+        "accepted": true,
+        "repair_axes": "x",
+        "error": null,
+        "site": {
+          "cer": 0.19607843137254902,
+          "edit_distance": 10,
+          "gold_chars": 51,
+          "layout_error": null,
+          "n_chunks": 14,
+          "recognition_seconds": 5.157678958028555
+        },
+        "v2": {
+          "cer": 0.19607843137254902,
+          "edit_distance": 10,
+          "gold_chars": 51,
+          "layout_error": null,
+          "n_chunks": 14,
+          "recognition_seconds": 3.12019162485376
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 52,
+            "no glyph-sized ink after rule removal": 1
+          },
+          "v2": {
+            "all cells detected blank": 51,
+            "no glyph-sized ink after rule removal": 2
+          }
+        }
+      },
+      {
+        "page": 764,
+        "accepted": true,
+        "repair_axes": "x",
+        "error": null,
+        "site": {
+          "cer": 0.1746031746031746,
+          "edit_distance": 11,
+          "gold_chars": 63,
+          "layout_error": null,
+          "n_chunks": 18,
+          "recognition_seconds": 5.603964166948572
+        },
+        "v2": {
+          "cer": 0.19047619047619047,
+          "edit_distance": 12,
+          "gold_chars": 63,
+          "layout_error": null,
+          "n_chunks": 19,
+          "recognition_seconds": 6.978375541977584
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 51,
+            "no glyph-sized ink after rule removal": 0
+          },
+          "v2": {
+            "all cells detected blank": 47,
+            "no glyph-sized ink after rule removal": 3
+          }
+        }
+      },
+      {
+        "page": 1139,
+        "accepted": true,
+        "repair_axes": "",
+        "error": null,
+        "site": {
+          "cer": 1.0178571428571428,
+          "edit_distance": 57,
+          "gold_chars": 56,
+          "layout_error": null,
+          "n_chunks": 28,
+          "recognition_seconds": 6.926908542169258
+        },
+        "v2": {
+          "cer": 0.9285714285714286,
+          "edit_distance": 52,
+          "gold_chars": 56,
+          "layout_error": null,
+          "n_chunks": 33,
+          "recognition_seconds": 5.942113999975845
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 34,
+            "no glyph-sized ink after rule removal": 5
+          },
+          "v2": {
+            "all cells detected blank": 34,
+            "no glyph-sized ink after rule removal": 3
+          }
+        }
+      },
+      {
+        "page": 1398,
+        "accepted": true,
+        "repair_axes": "x",
+        "error": null,
+        "site": {
+          "cer": 0.16091954022988506,
+          "edit_distance": 14,
+          "gold_chars": 87,
+          "layout_error": null,
+          "n_chunks": 22,
+          "recognition_seconds": 6.019281750079244
+        },
+        "v2": {
+          "cer": 0.16091954022988506,
+          "edit_distance": 14,
+          "gold_chars": 87,
+          "layout_error": null,
+          "n_chunks": 23,
+          "recognition_seconds": 5.107504500076175
+        },
+        "v1": {},
+        "site_prior": {},
+        "crop_skips": {
+          "site": {
+            "all cells detected blank": 44,
+            "no glyph-sized ink after rule removal": 1
+          },
+          "v2": {
+            "all cells detected blank": 29,
+            "no glyph-sized ink after rule removal": 15
+          }
+        }
+      }
+    ]
+  }
+}

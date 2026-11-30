@@ -1,0 +1,196 @@
+{
+  "page": 328,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/01.子集/01_0014_L.jpg",
+  "source_size": [
+    1870,
+    3279
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        99.9374035505798,
+        654.886398913672
+      ],
+      [
+        1627.5102037276386,
+        647.1972287364105
+      ],
+      [
+        1612.6841513422314,
+        2918.6895963596066
+      ],
+      [
+        92.02658581526673,
+        2905.676799246532
+      ]
+    ],
+    "score": 3.9518996043580654,
+    "candidates": 2,
+    "aspect": 1.480806117999188,
+    "horizontal_support": [
+      0.9755011135857461,
+      0.9888641425389755
+    ],
+    "vertical_support": [
+      0.9885057471264368,
+      0.8850574712643678
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "scaled4",
+  "ink_coverage": 0.6896325459317585,
+  "baseline_delta_cells": [
+    0.15644825412397625,
+    0.17887187396853563
+  ],
+  "repair_axes": "",
+  "accepted": true,
+  "geometry_eval": {
+    "large_tp": 25,
+    "large_fp": 0,
+    "large_fn": 1,
+    "blank_on_annotated_ink": 0
+  },
+  "final_delta_cells": [
+    0.15644825412397625,
+    0.17887187396853563
+  ],
+  "scan_seconds": 0.7104578751605004,
+  "prediction": "可爲酎酒象古文酉之形古文酉从所卯爲春門萬物已出酉爲秋門萬物已入一閉門象也六書正譌後人以此字類卵故加酉字別之酉乃古酒字象器中半水以酉字爲頭復加水旁作酒字凡畱桺等字皆从頭醴醪等字會意者皆从酉二字不可溷用先玉篇古文天字註詳大部一畫推正乙海篇音資定也七並集韻竝隷作並酉集韻丙古作肉說文讀若三年導服之導一曰竹上皮讀若沾一曰讀若誓弼字从此正字通按說文音讀舛誤訓辭支離當別詳定增秀玉篇古文平字註詳干部二畫奁字彙補籀文箕字十里廣韻集韻太徒口切音鉅禮器也轉注古音石經毛詩酌以大盟以祈黃耇今文作星斗之斗非周禮作豆蓋此字之譌正譌斲字从此隸作銀五靈正字通俗壺字○按正字通收士部今改入",
+  "recognition_seconds": 3.175275041954592,
+  "n_chunks": 60,
+  "skipped_chunks": [
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        380.0,
+        2539.5999999999995,
+        475.0,
+        2917.919999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        285.0,
+        2539.5999999999995,
+        380.0,
+        2917.919999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        184.45309734513114,
+        639.0,
+        285.0,
+        1210.08
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        184.45309734513114,
+        1210.08,
+        285.0,
+        1781.1599999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        184.45309734513114,
+        1781.1599999999996,
+        285.0,
+        2352.2399999999993
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        184.45309734513114,
+        2352.2399999999993,
+        285.0,
+        2923.3199999999993
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 27
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        83.90619469026228,
+        639.0,
+        184.45309734513114,
+        1210.08
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        83.90619469026228,
+        1210.08,
+        184.45309734513114,
+        1781.1599999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        83.90619469026228,
+        1781.1599999999996,
+        184.45309734513114,
+        2352.2399999999993
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 12
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        83.90619469026228,
+        2352.2399999999993,
+        184.45309734513114,
+        2923.3199999999993
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 28
+    }
+  ],
+  "mean_confidence": 0.911100668211778,
+  "gold": "可爲酎酒象古文酉之形古文酉从丣丣爲春門萬物已出酉爲秋門萬物已入一閉門象也六書正譌後人以此字類丣故加酉字別之酉乃古酒字象器中半水旣以酉字爲丣復加水旁作酒字凡畱柳等字皆从丣醴醪等字會意者皆从酉二字不可溷用𠀡玉篇古文天字註詳大部一畫增𠀢海篇音資定也七並集韻竝隷作並𠀬集韻㐁古作𠀬說文讀若三年導服之導一曰竹上皮讀若沾一曰讀若誓弻字从此正字通按說文音讀舛誤訓辭支離當別詳定增𠀭玉篇古文平字註詳干部二畫𠀮字彙補籀文箕字十𠁁廣韻集韻𠀤徒口切音鋀禮器也轉註古音石經毛詩酌以大𠁁以祈黃考今文作星斗之斗非周禮作豆蓋此字之譌正譌斲字从此隸作鋀十五𠁕正字通俗壺字○按正字通收士部今改入",
+  "edit_distance": 26,
+  "gold_chars": 280,
+  "cer": 0.09285714285714286,
+  "layout_error": null
+}

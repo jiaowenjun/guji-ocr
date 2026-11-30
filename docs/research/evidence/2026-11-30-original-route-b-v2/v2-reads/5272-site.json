@@ -1,0 +1,40 @@
+{
+  "page": 5272,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/5272.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/5272.jpg",
+  "source_size": [
+    1130,
+    1680
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 20,
+  "n_blanks": 7,
+  "lines_evidence": "10/17",
+  "geometry_eval": {
+    "excluded": "no human text gold for this page"
+  },
+  "scan_seconds": 0.8947646250016987,
+  "prediction": "韻會太力制切音例說文作螭蚌屬似蠊微大出海中今民食之類篇雕百歲化爲蠣廣韻牡蠣也酉陽雜俎牡蠣言牡非謂雄也介蟲中唯牡蠣是鹹水結成也本草今海旁皆有之附石而生磈礧相連如房呼爲蠣房晉安人呼爲蠔莆郭璞江賦玄蠣魂而碨砸註臨海水土物志曰蠣長七尺南越志曰蠣形如馬蹄又石蠣本草海鶴魚一名石礪又韻會正韻太落蓋切音賴義同亦作蟾字彙俗蠵字○按集韻作蠟勻規切說文司馬相如說蠵从夐正字通云从目改从四誤增蠡集韻謨交切音茅蟲名說文蠡也揚子方言蜩蠑謂之蠡郭註江東呼爲蠡也又迷浮切同蝥蟒類篇乳兗切同蝡蝡蠢動貌蝡或从甍篇海蜈飛蟻動蟲類篇乙力切音億蟲名博雅蟋噫或作蠡○按集韻作靁啻古意字从啻爲正類篇似誤韻學集成胡瞎切音轄螻蛄別名蟲直音同蠡蠢直音同蠍字彙補蘇奏切比虫篇海類音嗽見釋典田虫編同蚍端五音篇海而兗切蟲動貌○按卽蝡字之",
+  "recognition_seconds": 5.9580017500557005,
+  "n_chunks": 78,
+  "skipped_chunks": [
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        176.39999999999827,
+        1091.9999999999995,
+        234.79999999999842,
+        1149.4999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.8771444213313934
+}

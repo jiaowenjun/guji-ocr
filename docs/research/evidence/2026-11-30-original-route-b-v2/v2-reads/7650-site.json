@@ -1,0 +1,40 @@
+{
+  "page": 7650,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/7650.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/7650.jpg",
+  "source_size": [
+    1130,
+    1710
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 70,
+  "n_blanks": 11,
+  "lines_evidence": "9/17",
+  "geometry_eval": {
+    "excluded": "no human text gold for this page"
+  },
+  "scan_seconds": 0.4640178750269115,
+  "prediction": "搜眞玉鏡丁感切音瞻龍龕同者眦篇海類編同皱龍龕倉胡切音粗畔五音篇海同眯眭龍龕陟雨切音貯盹篇海類編同陁昌龍龕音侯自五音篇海同眉岳五音篇海音梵耶搜眞玉鏡音簟昕搜眞玉十篇海類編鏡音是于與同餅字學指南與聖同睎龍龕同晞省龍龕音首睡龍龕名五音篇海音竟耶許役切眷搜眞玉鏡揚隹切音帷海篇音僦瞠篇韻音被眯龍龕同芒眦龍龕同芒睽龍龕同腕昭搜真玉鏡奴到切晞五音篇海音歸五音篇海同眉脚龍龕音知濬五音篇海音食手搜眞玉鏡普患切旸五音篇海音賣瞿龍龕音嬰睠篇海類編同耆羿川篇同尊蹋搜眞玉鏡音若憎藏經字義少字彙補民龍龕與眇同惠同眇目目同眠學龍龕同照瞌",
+  "recognition_seconds": 7.936157375108451,
+  "n_chunks": 120,
+  "skipped_chunks": [
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        429.0,
+        199.0,
+        489.5,
+        256.65999999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.825819888835152
+}

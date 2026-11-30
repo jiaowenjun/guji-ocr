@@ -1,0 +1,114 @@
+{
+  "page": 6357,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/11.戌集/11_0082_R.jpg",
+  "source_size": [
+    1843,
+    3269
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        228.9287313297947,
+        691.4422872483941
+      ],
+      [
+        1748.988338739722,
+        695.2675201182378
+      ],
+      [
+        1744.5503416193683,
+        2904.837936891081
+      ],
+      [
+        224.4815551275729,
+        2905.6029880553333
+      ]
+    ],
+    "score": 3.876228565673363,
+    "candidates": 2,
+    "aspect": 1.4520959488272924,
+    "horizontal_support": [
+      0.9581497797356828,
+      0.9669603524229075
+    ],
+    "vertical_support": [
+      0.9595375722543352,
+      0.9566473988439307
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "scaled4",
+  "ink_coverage": 0.8769736842105263,
+  "baseline_delta_cells": [
+    0.018623846893773728,
+    0.1797324224788422
+  ],
+  "repair_axes": "",
+  "accepted": true,
+  "geometry_eval": null,
+  "final_delta_cells": [
+    0.018623846893773728,
+    0.1797324224788422
+  ],
+  "scan_seconds": 8.410347125027329,
+  "prediction": "切音松燕云長也正字通俗髮字豉集韻翹移切音祇長國名其人髮長於身長字彙以長切音養舉也又徒亂切音段出釋典跃廣韻集韻太烏浩切音媼博雅ư長也左思吳都賦爾乃地勢块北卉木蔓註長也又廣韻烏到切音奧義同增毛漢隸分韻與髦同五出字彙都到切去音倒長貌坳集韻伊鳥切音香黝肆長而不勁正字通髦字之譌铁集韻徒結切音經爾雅釋魚蠻註蝮屬大眼最有毒今淮南人呼堊子佐集韻咨邪切音善與蹉同通作嗟山名在東海山海經蹉丘註或作監○按集韻古文嗟字作蹉玉篇又以監字作古文蹉字疑誤又集韻子我切音左丘名跋正字通字之譌六跋字彙與髮同郭忠恕答英公書鶴半生猿心久死路字彙同路k集韻乃了切音裏肆長而不勁又字彙補淮南子水行用舟沙行用呂氏春秋作鳩楊慎曰按長字蓋从影省似有毛毳之物恐如今之山東皮幫",
+  "recognition_seconds": 5.377856875071302,
+  "n_chunks": 82,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1553.0,
+        1243.3799999999997,
+        1649.0,
+        1335.8599999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        1174.1079646017688,
+        1238.58,
+        1268.0539823008844,
+        1330.76
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        1174.1079646017688,
+        2805.64,
+        1268.0539823008844,
+        2897.8199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 3,
+      "kind": "text-c0",
+      "bbox": [
+        990.0,
+        1423.8399999999997,
+        1082.0539823008844,
+        1516.3199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.8743899249267287
+}

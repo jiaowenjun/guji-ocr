@@ -1,0 +1,396 @@
+{
+  "page": 1170,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/1170.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/1170.jpg",
+  "source_size": [
+    1130,
+    1657
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 18,
+  "n_blanks": 188,
+  "lines_evidence": "4/17",
+  "geometry_eval": {
+    "large_tp": 18,
+    "large_fp": 0,
+    "large_fn": 2,
+    "blank_on_annotated_ink": 0
+  },
+  "scan_seconds": 0.6768077909946442,
+  "prediction": "太音刁大也多也夥廣韻胡火切集韻戶果切韻會合果切正韻胡果切於音禍多也張衡西京賦炙鳥夥或作Ω揚子方言凡物盛而多齊宋之郊謂之夥今吳音謂多曰夥問幾何曰幾夥又俗謂同本合謀曰夥計又集韻韻會正韻於戶買切音曩史記陳涉世家夥頤涉之爲王沈沈者楚人謂多爲夥故天下傳之註沈沈宮室深邃貌增踝說文同夥芻俗夥字四數字彙刀口切音簍多也金增貴廣多韻口猥切音傀繢多貌",
+  "recognition_seconds": 5.655014415970072,
+  "n_chunks": 39,
+  "skipped_chunks": [
+    {
+      "band": 4,
+      "kind": "text-c1",
+      "bbox": [
+        460.5,
+        503.4199999999999,
+        519.0,
+        847.3399999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c1",
+      "bbox": [
+        460.5,
+        847.3399999999998,
+        519.0,
+        1191.2599999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c1",
+      "bbox": [
+        460.5,
+        1191.2599999999998,
+        519.0,
+        1535.1799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        402.0,
+        503.4199999999999,
+        460.5,
+        847.3399999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        402.0,
+        847.3399999999998,
+        460.5,
+        1191.2599999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        402.0,
+        1191.2599999999998,
+        460.5,
+        1535.1799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        346.0999999999993,
+        156.5,
+        402.0,
+        502.2199999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        346.0999999999993,
+        502.2199999999999,
+        402.0,
+        847.9399999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        346.0999999999993,
+        847.9399999999998,
+        402.0,
+        1193.6599999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        346.0999999999993,
+        1193.6599999999996,
+        402.0,
+        1539.3799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        290.19999999999857,
+        156.5,
+        346.0999999999993,
+        502.2199999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        290.19999999999857,
+        502.2199999999999,
+        346.0999999999993,
+        847.9399999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        290.19999999999857,
+        847.9399999999998,
+        346.0999999999993,
+        1193.6599999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        290.19999999999857,
+        1193.6599999999996,
+        346.0999999999993,
+        1539.3799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        231.79999999999842,
+        158.0,
+        290.19999999999857,
+        503.7199999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        231.79999999999842,
+        503.7199999999999,
+        290.19999999999857,
+        849.4399999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        231.79999999999842,
+        849.4399999999998,
+        290.19999999999857,
+        1195.1599999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        231.79999999999842,
+        1195.1599999999996,
+        290.19999999999857,
+        1540.8799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        173.39999999999827,
+        158.0,
+        231.79999999999842,
+        503.7199999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        173.39999999999827,
+        503.7199999999999,
+        231.79999999999842,
+        849.4399999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        173.39999999999827,
+        849.4399999999998,
+        231.79999999999842,
+        1195.1599999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        173.39999999999827,
+        1195.1599999999996,
+        231.79999999999842,
+        1540.8799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        114.99999999999818,
+        161.0,
+        173.39999999999827,
+        504.9199999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        114.99999999999818,
+        504.9199999999999,
+        173.39999999999827,
+        848.8399999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        114.99999999999818,
+        848.8399999999998,
+        173.39999999999827,
+        1192.7599999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        114.99999999999818,
+        1192.7599999999998,
+        173.39999999999827,
+        1536.6799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        56.59999999999809,
+        161.0,
+        114.99999999999818,
+        504.9199999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        56.59999999999809,
+        504.9199999999999,
+        114.99999999999818,
+        848.8399999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        56.59999999999809,
+        848.8399999999998,
+        114.99999999999818,
+        1192.7599999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        56.59999999999809,
+        1192.7599999999998,
+        114.99999999999818,
+        1536.6799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.9093166391054789,
+  "gold": "𠀤音刁大也多也夥廣韻胡火切集韻戸果切韻會合果切正韻胡果切𠀤音禍多也張衡西京賦炙炰夥或作㚌揚子方言凡物盛而多齊宋之郊謂之夥今吳音謂多曰夥問幾何曰幾夥又俗謂同本合謀曰夥計又集韻韻會正韻𠀤戸買切音𡾨史記𨻰涉世家夥頤涉之爲王沈沈者楚人謂多爲夥故天下傳之註沈沈宮室深邃貌增㚌說文同夥十二𡖿俗夥字十四𡗆字彙刀口切音簍多也十五增㚍廣韻口猥切音傀㚍㚍多貌",
+  "edit_distance": 21,
+  "gold_chars": 169,
+  "cer": 0.1242603550295858,
+  "layout_error": null
+}

@@ -1,0 +1,108 @@
+{
+  "page": 604,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0604.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0604.jpg",
+  "source_size": [
+    1130,
+    1756
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 26,
+  "n_blanks": 47,
+  "lines_evidence": "9/17",
+  "geometry_eval": {
+    "large_tp": 24,
+    "large_fp": 2,
+    "large_fn": 6,
+    "blank_on_annotated_ink": 2
+  },
+  "scan_seconds": 0.8253319170325994,
+  "prediction": "C部7唐韻筆陵切集韻韻會悲陵切太逼平聲說文凍也玉篇冬寒水結也韻會本作欠今文作冰欠字今偏旁書作汀玉篇他丁切音汀字彙冰貌三冬古文古文自十各晏真暴唐韻集韻韻會太都宗切篤平聲說文四時盡也禮月令天氣上騰地氣下降天地不通閉塞而成冬樂記冬藏也前漢律歷志冬終也白虎通冰霜冬之候也鶡冠子環流篇斗柄北指天下皆冬又姓韻會前燕有司馬冬壽太集韻他蓋切音汰玉篇今作泰說文大也通也或省作太亦作大泰易泰卦天地交泰又說文泰滑也又六書故太他達切音獺冰凍滑太也俗作汰灌左傳伯棼射王汰輈註汰過也箭過車轅上也四水古文沙百外唐韻筆陵切集韻韻會悲陵切太逼平聲說文本作欠徐曰今文作冰韓傳冰者窮谷氣所聚不洩則結爲伏禮月令孟冬水始水外",
+  "recognition_seconds": 13.684642166132107,
+  "n_chunks": 68,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        990.5,
+        647.56,
+        1051.0,
+        1009.4799999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        990.5,
+        1009.4799999999998,
+        1051.0,
+        1371.3999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        990.5,
+        1371.3999999999996,
+        1051.0,
+        1612.6799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        930.0,
+        647.56,
+        990.5,
+        1009.4799999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        930.0,
+        1009.4799999999998,
+        990.5,
+        1371.3999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        930.0,
+        1371.3999999999996,
+        990.5,
+        1612.6799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.9209607217241736,
+  "gold": "冫部冫唐韻筆陵切集韻韻會悲陵切𠀤逼平聲說文凍也玉篇冬寒水結也韻會本作仌今文作冰仌字今偏旁書作冫㓅玉篇他丁切音汀字彙冰貌三冬古文𣆼𣅈𠘀𠔙𠘗唐韻集韻韻會𠀤都宗切篤平聲說文四時盡也禮月令天氣上騰地氣下降天地不通閉塞而成冬樂記冬藏也前漢律歷志冬終也白虎通冰霜冬之𠋫也鶡冠子環流篇斗柄北指天下皆冬又姓韻會前燕有司馬冬壽冭集韻他蓋切音汰玉篇今作泰說文大也通也或省作太亦作大泰易泰卦天地交泰又說文泰滑也又六書故冭他達切音獺冰凍滑冭也俗作汰澾左傳伯棼射王汰輈註汰過也箭過車轅上也四冰古文𣲝唐韻筆陵切集韻韻會悲陵切𠀤逼平聲說文本作仌徐曰今文作冰韓詩說冰者窮谷隂氣所聚不洩則結而爲伏隂禮月令孟冬水始冰",
+  "edit_distance": 34,
+  "gold_chars": 290,
+  "cer": 0.11724137931034483,
+  "layout_error": null
+}

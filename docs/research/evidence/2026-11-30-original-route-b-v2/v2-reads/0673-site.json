@@ -1,0 +1,180 @@
+{
+  "page": 673,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0673.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0673.jpg",
+  "source_size": [
+    1130,
+    1689
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 22,
+  "n_blanks": 87,
+  "lines_evidence": "3/17",
+  "geometry_eval": {
+    "large_tp": 22,
+    "large_fp": 0,
+    "large_fn": 0,
+    "blank_on_annotated_ink": 0
+  },
+  "scan_seconds": 0.7148661250248551,
+  "prediction": "南子云越人贊髮贊與翦同又讀書通通作攢韓非子用人篇隨繩而斲因攢而縫又通作鑽左思魏都賦鏤膚鑽髮麗唐韻集韻太郎計切音麗方言解也廣韻同集韻或作劇唐韻莫婆切集韻韻會正韻眉波切太音磨玉篇削也集韻分也又增韻凱也切也前漢賈山傳贊自下靡上註孟康曰靡謂切之也又集韻韻會正韻太忙皮切音靡義同十集韻楚限切音鏟劑也劃唐韻呂支切集韻韻會鄰知切太音离玉篇分割也廣韻分破也韻會直破也博雅解也集韻或作剩亦作又唐韻集韻韻會郎計切正韻力霽切太音麗義同又集韻韻會於里弟切麗上聲刀刺也剧正字通同勵主集韻達協切音疊刺也四集韻闊鑊切音郭解也玉篇籀文廣霊篇海同",
+  "recognition_seconds": 13.362260875059292,
+  "n_chunks": 60,
+  "skipped_chunks": [
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        295.4999999999991,
+        1043.3999999999996,
+        352.0,
+        1391.1599999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        295.4999999999991,
+        1391.1599999999994,
+        352.0,
+        1565.0399999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        238.99999999999818,
+        1043.3999999999996,
+        295.4999999999991,
+        1391.1599999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        238.99999999999818,
+        1391.1599999999994,
+        295.4999999999991,
+        1565.0399999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        179.99999999999807,
+        162.0,
+        238.99999999999818,
+        513.3599999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        179.99999999999807,
+        513.3599999999999,
+        238.99999999999818,
+        864.7199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        179.99999999999807,
+        864.7199999999997,
+        238.99999999999818,
+        1216.0799999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        179.99999999999807,
+        1216.0799999999995,
+        238.99999999999818,
+        1567.4399999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        120.99999999999795,
+        162.0,
+        179.99999999999807,
+        513.3599999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        120.99999999999795,
+        513.3599999999999,
+        179.99999999999807,
+        864.7199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        120.99999999999795,
+        864.7199999999997,
+        179.99999999999807,
+        1216.0799999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        120.99999999999795,
+        1216.0799999999995,
+        179.99999999999807,
+        1567.4399999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.8901296077917019,
+  "gold": "南子云越人劗髮劗與翦同又讀書通通作攅韓非子用人篇隨繩而𣂪因攅而縫又通作鑽左思魏都賦鏤膚鑽髮𠠫唐韻集韻𠀤郞計切音麗方言解也廣韻同劙集韻或作㓯劘唐韻莫婆切集韻韻會正韻眉波切𠀤音磨玉篇削也集韻分也又增韻剴也切也前漢賈山傳贊自下劘上註孟康曰劘謂剴切之也又集韻韻會正韻𠀤忙皮切音靡義同二十一𠠮集韻楚限切音鏟劑也劙唐韻呂支切集韻韻會鄰知切𠀤音离玉篇分割也廣韻分破也韻會直破也博雅解也集韻或作𠠍亦作剺又唐韻集韻韻會郞計切正韻力霽切𠀤音麗義同又集韻韻會𠀤里弟切麗上聲刀刺也劚正字通同斸二十二𠠯集韻達協切音疊刺也二十四𠠰集韻闊鑊切音郭解也玉篇籀文𠠎𠠱篇海同刢",
+  "edit_distance": 39,
+  "gold_chars": 270,
+  "cer": 0.14444444444444443,
+  "layout_error": null
+}

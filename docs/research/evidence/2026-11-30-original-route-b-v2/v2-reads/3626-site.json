@@ -1,0 +1,40 @@
+{
+  "page": 3626,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/3626.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/3626.jpg",
+  "source_size": [
+    1130,
+    1705
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 29,
+  "n_blanks": 13,
+  "lines_evidence": "11/17",
+  "geometry_eval": {
+    "excluded": "no human text gold for this page"
+  },
+  "scan_seconds": 1.0565445420797914,
+  "prediction": "管子而問曰北郭者盡屨縷之甿也又五音集韻武登切音瞢義同又集韻莫郎切音茫曠野或書作畜又母亙切音博雅癡也一曰田民甲正字通干唐韻呼朗切集韻許朗俗卑字田切太壑上聲鹵地名旱玉篇恥力切音尺田器畀专文古畀集韻必至切正韻浦至切太音比爾雅釋詁畀賜也書洪範不畀洪範九疇傳畀與也詩衞風彼姝者子何以畀之傳畀予也又人名楚昭王妹季芊字畀我見左傳定四年正韻从田从万或从开誤韻畀古作註詳上玖玉篇古文垸字註詳土部七畫畅字彙補思文切令也增亩集韻乙博雅甿竟也釋文沽浪同毗田反按卽甿字之譌巴集韻畏古作冑註詳四畫四當玉篇側飢切與菑同甿唐韻古郎切集韻韻會正韻居郎切太音岡說文境也一曰陌也趙魏謂陌爲甿又廣韻各朗切集韻韻會舉朗切正韻舉盎切太音齕廣韻同酰鹽澤也又集韻居浪切鋼去聲亦境也畝玉篇",
+  "recognition_seconds": 14.216623208019882,
+  "n_chunks": 83,
+  "skipped_chunks": [
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        304.0,
+        984.8399999999997,
+        364.0,
+        1042.3999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.8919032912656485
+}

@@ -1,0 +1,148 @@
+{
+  "page": 604,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/01.子集/01_0152_L.jpg",
+  "source_size": [
+    1812,
+    3296
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        93.32894696950264,
+        680.7830871355982
+      ],
+      [
+        1650.6084430827498,
+        670.5959895157981
+      ],
+      [
+        1649.4758040714007,
+        2926.749499228982
+      ],
+      [
+        102.32441127907607,
+        2920.5210374129974
+      ]
+    ],
+    "score": 3.9771890610593488,
+    "candidates": 1,
+    "aspect": 1.4453549106363122,
+    "horizontal_support": [
+      0.9915254237288136,
+      0.9957627118644068
+    ],
+    "vertical_support": [
+      0.8991596638655462,
+      1.0
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "scaled4",
+  "ink_coverage": 0.8144329896907216,
+  "baseline_delta_cells": [
+    0.16759052451876313,
+    0.13777929519148444
+  ],
+  "repair_axes": "",
+  "accepted": true,
+  "geometry_eval": {
+    "large_tp": 26,
+    "large_fp": 2,
+    "large_fn": 4,
+    "blank_on_annotated_ink": 2
+  },
+  "final_delta_cells": [
+    0.16759052451876313,
+    0.13777929519148444
+  ],
+  "scan_seconds": 0.7626855000853539,
+  "prediction": "1部7唐韻筆陵切集韻韻會悲陵切太逼平聲說文凍也玉篇冬寒水結也韻會本作欠今文作冰欠字今偏旁書作汀玉篇他丁切音汀字彙冰貌三冬古文各真曩唐韻集韻韻會太都宗切篤平聲說文四時盡也禮月令天氣上騰地氣下降天地不通閉塞而成冬樂記冬藏也前漢律歷志冬終也白虎通冰霜冬之候也鶡冠子環流篇斗柄北指天下皆冬又姓韻會前燕有司馬冬壽太集韻他蓋切音汰玉篇今作泰說文大也通也或省作太亦作大泰易泰卦天地交泰又說文泰滑也又六書故太他達切音獺冰凍滑太也俗作汰達左傳伯棼射王汰輈註汰過也箭過車轅上也四水古文沙冰唐韻筆陵切集韻韻會悲陵切太逼平聲說文本作欠徐曰今文作冰韓傳冰者窮谷氣所聚不洩則結爲伏陰禮月令孟冬水始冰",
+  "recognition_seconds": 10.153270791983232,
+  "n_chunks": 68,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1547.5,
+        1415.3399999999997,
+        1646.0,
+        1982.2199999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1547.5,
+        1982.2199999999996,
+        1646.0,
+        2549.0999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1547.5,
+        2549.0999999999995,
+        1646.0,
+        2927.0199999999995
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 19
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1449.0,
+        1415.3399999999997,
+        1547.5,
+        1982.2199999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1449.0,
+        1982.2199999999996,
+        1547.5,
+        2549.0999999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1449.0,
+        2549.0999999999995,
+        1547.5,
+        2927.0199999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.894978232900886,
+  "gold": "冫部冫唐韻筆陵切集韻韻會悲陵切𠀤逼平聲說文凍也玉篇冬寒水結也韻會本作仌今文作冰仌字今偏旁書作冫㓅玉篇他丁切音汀字彙冰貌三冬古文𣆼𣅈𠘀𠔙𠘗唐韻集韻韻會𠀤都宗切篤平聲說文四時盡也禮月令天氣上騰地氣下降天地不通閉塞而成冬樂記冬藏也前漢律歷志冬終也白虎通冰霜冬之𠋫也鶡冠子環流篇斗柄北指天下皆冬又姓韻會前燕有司馬冬壽冭集韻他蓋切音汰玉篇今作泰說文大也通也或省作太亦作大泰易泰卦天地交泰又說文泰滑也又六書故冭他達切音獺冰凍滑冭也俗作汰澾左傳伯棼射王汰輈註汰過也箭過車轅上也四冰古文𣲝唐韻筆陵切集韻韻會悲陵切𠀤逼平聲說文本作仌徐曰今文作冰韓詩說冰者窮谷隂氣所聚不洩則結而爲伏隂禮月令孟冬水始冰",
+  "edit_distance": 28,
+  "gold_chars": 290,
+  "cer": 0.09655172413793103,
+  "layout_error": null
+}

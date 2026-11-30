@@ -1,0 +1,138 @@
+{
+  "page": 2236,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/04.卯集/04_0225_L.jpg",
+  "source_size": [
+    1903,
+    3271
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        88.04481077682563,
+        697.8275140375403
+      ],
+      [
+        1612.1912414032254,
+        685.5515011741733
+      ],
+      [
+        1607.7489548481462,
+        2896.9517182795134
+      ],
+      [
+        80.32722168327048,
+        2893.1072746651057
+      ]
+    ],
+    "score": 3.8459312371285717,
+    "candidates": 2,
+    "aspect": 1.4416289753365967,
+    "horizontal_support": [
+      0.9705215419501134,
+      0.9863945578231292
+    ],
+    "vertical_support": [
+      0.8408408408408409,
+      1.0
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "scaled4",
+  "ink_coverage": 0.8551769331585846,
+  "baseline_delta_cells": [
+    0.02771195143060098,
+    0.15634815585242626
+  ],
+  "repair_axes": "",
+  "accepted": true,
+  "geometry_eval": null,
+  "final_delta_cells": [
+    0.02771195143060098,
+    0.15634815585242626
+  ],
+  "scan_seconds": 5.544169582892209,
+  "prediction": "上P部支唐韻集韻太普木切音撲說文小擊也又廣韻集韻太匹角切音璞本作皱楚也五經文字石經作文集韻或作撲扑文廣韻凡从支者作文同正字通九經字樣作支今依石經作文與文別郭忠恕佩觿集用文代支將无混无若斯之流便成兩失二收上文5抖唐韻式周切集韻戶周切太音莜說文捕也五經文字作收訛詩大雅此宜無罪女反收之傳收拘收也又詩周頌我其收之傳收聚也又禮玉藻有事則收之疏當有事之時則收斂之又左傳襄二十七年何以恤我我其收之註收取也又戰國策秦可以少割而收害也註收猶息也又博雅收振也中庸振河海而不洩朱傳振收也又車軫也詩秦風小戎儀收傳收軫也又夏冠名儀禮士冠禮周弁殷冔夏收註收言所以收斂髮也又神名禮月令其神蓐收又廣韻集韻韻會正韻太舒救切音狩穫多也禮月令農事備收釋文收如字",
+  "recognition_seconds": 16.53129345807247,
+  "n_chunks": 65,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1512.596460176991,
+        1417.2799999999997,
+        1608.0,
+        1976.2399999999996
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 15
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1512.596460176991,
+        1976.2399999999996,
+        1608.0,
+        2535.1999999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1512.596460176991,
+        2535.1999999999994,
+        1608.0,
+        2907.8399999999992
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1417.192920353982,
+        1417.2799999999997,
+        1512.596460176991,
+        1976.2399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1417.192920353982,
+        1976.2399999999996,
+        1512.596460176991,
+        2535.1999999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1417.192920353982,
+        2535.1999999999994,
+        1512.596460176991,
+        2907.8399999999992
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 5
+    }
+  ],
+  "mean_confidence": 0.9136588357962094
+}

@@ -1,0 +1,162 @@
+{
+  "page": 6362,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/11.戌集/11_0084_L.jpg",
+  "source_size": [
+    1847,
+    3270
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        98.68353980637359,
+        731.1120910495812
+      ],
+      [
+        1610.3673055271272,
+        698.4066495937074
+      ],
+      [
+        1629.1086723228455,
+        2893.0225890795396
+      ],
+      [
+        110.68502451258608,
+        2902.954081061392
+      ]
+    ],
+    "score": 4.045944459346164,
+    "candidates": 2,
+    "aspect": 1.4390829078656695,
+    "horizontal_support": [
+      0.9292035398230089,
+      0.9911504424778761
+    ],
+    "vertical_support": [
+      0.9764705882352941,
+      1.0
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "scaled4",
+  "ink_coverage": 0.8666666666666667,
+  "baseline_delta_cells": [
+    0.16997313356364877,
+    0.25549828987526124
+  ],
+  "repair_axes": "",
+  "accepted": true,
+  "geometry_eval": null,
+  "final_delta_cells": [
+    0.16997313356364877,
+    0.25549828987526124
+  ],
+  "scan_seconds": 6.1089077920187265,
+  "prediction": "門部門唐韻莫奔切集韻正韻謨奔切韻會謨昆切太音捫說文聞也从二戶象形玉篇人所出入也在堂房曰戶在區域曰門博雅門守也釋名捫也言在外爲人所捫摸也易同人同人于門註心無係吝通夫大同出門皆同故曰同人於門也書舜典賔于四門四門穆穆傳四門四方之門禮月令孟秋之月其祀門周禮天官掌舍爲帷宮設旌門註王行止食息張帷爲宮樹旌以表門又設車宮轅門註王止宿險阻之處車以爲藩則仰車以其轅表門今幕府亦稱轅門牙門楚辭九辯君之門以九重註天子九門關門遠郊門近郊門城門臯門雉門應門路門寢門亦曰庫門又譙門城上爲高樓以望者前漢陳勝傳獨守丞與戰譙門中又橋門國學門也後漢儒林傳圜橋門而觀聽者蓋億萬計又師門後漢桓榮傳上則通達經旨下則去家慕鄉求謝師門又通鑑唐狄人傑嘗薦姚元崇等數十人或謂曰天下桃李悉在公門又正字通世族盛著曰門",
+  "recognition_seconds": 3.473179917084053,
+  "n_chunks": 58,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1536.4743362831855,
+        689.5,
+        1633.0,
+        1059.4999999999998
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 7
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1439.9486725663712,
+        689.5,
+        1536.4743362831855,
+        1059.4999999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1536.4743362831855,
+        1429.4999999999995,
+        1633.0,
+        1984.4999999999993
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1536.4743362831855,
+        1984.4999999999993,
+        1633.0,
+        2539.499999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1536.4743362831855,
+        2539.499999999999,
+        1633.0,
+        2909.499999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1439.9486725663712,
+        1429.4999999999995,
+        1536.4743362831855,
+        1984.4999999999993
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1439.9486725663712,
+        1984.4999999999993,
+        1536.4743362831855,
+        2539.499999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1439.9486725663712,
+        2539.499999999999,
+        1536.4743362831855,
+        2909.499999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.9956872627652925
+}

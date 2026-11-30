@@ -1,0 +1,208 @@
+{
+  "page": 719,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/01.子集/01_0210_R.jpg",
+  "source_size": [
+    1903,
+    3294
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        239.7227388327002,
+        698.6311164372863
+      ],
+      [
+        1772.3577165342344,
+        716.3723907826728
+      ],
+      [
+        1787.7626635704664,
+        2906.946436852072
+      ],
+      [
+        252.0814877418082,
+        2935.5431016941575
+      ]
+    ],
+    "score": 4.055828281131159,
+    "candidates": 2,
+    "aspect": 1.4412830868537163,
+    "horizontal_support": [
+      0.9572072072072072,
+      0.990990990990991
+    ],
+    "vertical_support": [
+      1.0,
+      0.9641791044776119
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "scaled4",
+  "ink_coverage": 0.7138200782268579,
+  "baseline_delta_cells": [
+    0.3869002786567588,
+    0.17860055152421694
+  ],
+  "repair_axes": "",
+  "accepted": true,
+  "geometry_eval": {
+    "large_tp": 16,
+    "large_fp": 0,
+    "large_fn": 0,
+    "blank_on_annotated_ink": 0
+  },
+  "final_delta_cells": [
+    0.3869002786567588,
+    0.17860055152421694
+  ],
+  "scan_seconds": 0.8194838750641793,
+  "prediction": "楚元王傳豈爲區區之禮哉註師古曰區區謂小也禮樂志河閒區區小國又集韻韻會太袪尤切音丘域也增韻分也阜也韻會曲禮不嫌諱名謂宇與禹丘與區禹宇二字其音不別丘之與區今讀則異然尋古語其聲亦同陸士衡詩普厥丘宇又晉閣名所載若干區者別爲丘字則知丘之與區其音不別又集韻韻會正韻太烏侯切音甌量名四豆爲區左傳昭三年豆區釜鍾又匿也左傳昭七年楚文王作僕區之法註僕隱也區匿也又姓韻會古歐冶子之後王莽傳中郎區博又集韻居侯切音鉤同句曲也韻會句或作區禮記區萌達註屈生曰區疏鉤曲而生十唐韻土雞切集韻天黎切太音梯玉篇匾廬薄也方言物之薄者曰匾遞大增集韻天黎切音梯臥也一曰虎臥息與男二千增區字彙補音義與軀同阿",
+  "recognition_seconds": 9.126329957973212,
+  "n_chunks": 56,
+  "skipped_chunks": [
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        559.9539823008832,
+        2001.02,
+        652.9575221238922,
+        2557.1
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        559.9539823008832,
+        2557.1,
+        652.9575221238922,
+        2927.8199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        466.9504424778743,
+        2001.02,
+        559.9539823008832,
+        2557.1
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        466.9504424778743,
+        2557.1,
+        559.9539823008832,
+        2927.8199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        374.97522123893714,
+        1248.1799999999998,
+        466.9504424778743,
+        1807.8599999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        374.97522123893714,
+        1807.8599999999997,
+        466.9504424778743,
+        2367.5399999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        374.97522123893714,
+        2367.5399999999995,
+        466.9504424778743,
+        2927.2199999999993
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        283.0,
+        688.5,
+        374.97522123893714,
+        1248.1799999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        283.0,
+        1248.1799999999998,
+        374.97522123893714,
+        1807.8599999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        283.0,
+        1807.8599999999997,
+        374.97522123893714,
+        2367.5399999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        283.0,
+        2367.5399999999995,
+        374.97522123893714,
+        2927.2199999999993
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.94157764049513,
+  "gold": "楚元王傳豈爲區區之禮哉註師古曰區區謂小也禮樂志河閒區區小國又集韻韻會𠀤祛尤切音丘域也增韻分也阜也韻會曲禮不嫌諱名謂宇與禹丘與區禹宇二字其音不別丘之與區今讀則異然尋古語其聲亦同陸士衡詩普厥丘宇又晉閣名所載若干區者別爲丘字則知丘之與區其音不別又集韻韻會正韻𠀤烏侯切音甌量名四豆爲區左傳昭三年豆區釜鍾又匿也左傳昭七年楚文王作僕區之法註僕隱也區匿也又姓韻會古歐冶子之後王莽傳中郞區博又集韻居侯切音鉤同句曲也韻會句或作區禮記區萌達註屈生曰區疏鉤曲而生十㔸唐韻土雞切集韻天黎切𠀤音梯玉篇匾㔸薄也方言物之薄者曰匾㔸十八增𠥸集韻天黎切音梯臥也一曰虎臥息與䖙同二十增𠥺字彙補音義與鏂同",
+  "edit_distance": 17,
+  "gold_chars": 283,
+  "cer": 0.06007067137809187,
+  "layout_error": null
+}

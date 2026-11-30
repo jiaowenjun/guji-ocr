@@ -1,0 +1,708 @@
+{
+  "page": 715,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0715.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0715.jpg",
+  "source_size": [
+    1130,
+    1698
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 0,
+  "n_blanks": 324,
+  "lines_evidence": "0/17",
+  "geometry_eval": {
+    "large_tp": 0,
+    "large_fp": 0,
+    "large_fn": 0,
+    "blank_on_annotated_ink": 0
+  },
+  "scan_seconds": 0.33199037495069206,
+  "prediction": "唐韻集韻韻會正韻太古送切音貢說文小杯也从贛聲集韻或作y",
+  "recognition_seconds": 1.6392095000483096,
+  "n_chunks": 8,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        999.3125,
+        1211.6799999999996,
+        1059.0,
+        1561.2399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        939.625,
+        1211.6799999999996,
+        999.3125,
+        1561.2399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        879.9375,
+        151.0,
+        939.625,
+        505.95999999999987
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        879.9375,
+        505.95999999999987,
+        939.625,
+        860.9199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        879.9375,
+        860.9199999999997,
+        939.625,
+        1215.8799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        879.9375,
+        1215.8799999999997,
+        939.625,
+        1570.8399999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        820.25,
+        505.95999999999987,
+        879.9375,
+        860.9199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        820.25,
+        860.9199999999997,
+        879.9375,
+        1215.8799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        820.25,
+        1215.8799999999997,
+        879.9375,
+        1570.8399999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        760.5625,
+        151.0,
+        820.25,
+        505.95999999999987
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        760.5625,
+        505.95999999999987,
+        820.25,
+        860.9199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        760.5625,
+        860.9199999999997,
+        820.25,
+        1215.8799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        760.5625,
+        1215.8799999999997,
+        820.25,
+        1570.8399999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        700.875,
+        151.0,
+        760.5625,
+        505.95999999999987
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 31
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        700.875,
+        505.95999999999987,
+        760.5625,
+        860.9199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        700.875,
+        860.9199999999997,
+        760.5625,
+        1215.8799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        700.875,
+        1215.8799999999997,
+        760.5625,
+        1570.8399999999995
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 2
+    },
+    {
+      "band": 3,
+      "kind": "text-c1",
+      "bbox": [
+        641.1875,
+        151.0,
+        700.875,
+        505.95999999999987
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 35
+    },
+    {
+      "band": 3,
+      "kind": "text-c1",
+      "bbox": [
+        641.1875,
+        505.95999999999987,
+        700.875,
+        860.9199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 3,
+      "kind": "text-c1",
+      "bbox": [
+        641.1875,
+        860.9199999999997,
+        700.875,
+        1215.8799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 3,
+      "kind": "text-c1",
+      "bbox": [
+        641.1875,
+        1215.8799999999997,
+        700.875,
+        1570.8399999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 3,
+      "kind": "text-c0",
+      "bbox": [
+        581.5,
+        151.0,
+        641.1875,
+        505.95999999999987
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 3,
+      "kind": "text-c0",
+      "bbox": [
+        581.5,
+        505.95999999999987,
+        641.1875,
+        860.9199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 3,
+      "kind": "text-c0",
+      "bbox": [
+        581.5,
+        860.9199999999997,
+        641.1875,
+        1215.8799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 3,
+      "kind": "text-c0",
+      "bbox": [
+        581.5,
+        1215.8799999999997,
+        641.1875,
+        1570.8399999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c1",
+      "bbox": [
+        521.8125,
+        152.5,
+        581.5,
+        503.8599999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c1",
+      "bbox": [
+        521.8125,
+        503.8599999999999,
+        581.5,
+        855.2199999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c1",
+      "bbox": [
+        521.8125,
+        855.2199999999998,
+        581.5,
+        1206.5799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c1",
+      "bbox": [
+        521.8125,
+        1206.5799999999997,
+        581.5,
+        1557.9399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        462.125,
+        152.5,
+        521.8125,
+        503.8599999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        462.125,
+        503.8599999999999,
+        521.8125,
+        855.2199999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        462.125,
+        855.2199999999998,
+        521.8125,
+        1206.5799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 4,
+      "kind": "text-c0",
+      "bbox": [
+        462.125,
+        1206.5799999999997,
+        521.8125,
+        1557.9399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        402.4375,
+        503.5599999999999,
+        462.125,
+        853.1199999999998
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 3
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        402.4375,
+        853.1199999999998,
+        462.125,
+        1202.6799999999996
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 5
+    },
+    {
+      "band": 5,
+      "kind": "text-c1",
+      "bbox": [
+        402.4375,
+        1202.6799999999996,
+        462.125,
+        1552.2399999999996
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 3
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        342.75,
+        154.0,
+        402.4375,
+        503.5599999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        342.75,
+        503.5599999999999,
+        402.4375,
+        853.1199999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        342.75,
+        853.1199999999998,
+        402.4375,
+        1202.6799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 5,
+      "kind": "text-c0",
+      "bbox": [
+        342.75,
+        1202.6799999999996,
+        402.4375,
+        1552.2399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        283.0625,
+        155.5,
+        342.75,
+        508.65999999999985
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        283.0625,
+        508.65999999999985,
+        342.75,
+        861.8199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        283.0625,
+        861.8199999999997,
+        342.75,
+        1214.9799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        283.0625,
+        1214.9799999999996,
+        342.75,
+        1568.1399999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        223.375,
+        155.5,
+        283.0625,
+        508.65999999999985
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        223.375,
+        508.65999999999985,
+        283.0625,
+        861.8199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        223.375,
+        861.8199999999997,
+        283.0625,
+        1214.9799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        223.375,
+        1214.9799999999996,
+        283.0625,
+        1568.1399999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        163.6875,
+        154.0,
+        223.375,
+        507.15999999999985
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        163.6875,
+        507.15999999999985,
+        223.375,
+        860.3199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        163.6875,
+        860.3199999999997,
+        223.375,
+        1213.4799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        163.6875,
+        1213.4799999999996,
+        223.375,
+        1566.6399999999994
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 19
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        104.0,
+        154.0,
+        163.6875,
+        507.15999999999985
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        104.0,
+        507.15999999999985,
+        163.6875,
+        860.3199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        104.0,
+        860.3199999999997,
+        163.6875,
+        1213.4799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        104.0,
+        1213.4799999999996,
+        163.6875,
+        1566.6399999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.8069721683859825,
+  "gold": "唐韻集韻韻會正韻𠀤古送切音貢說文小杯也从匚贛聲集韻或作㯯",
+  "edit_distance": 3,
+  "gold_chars": 28,
+  "cer": 0.10714285714285714,
+  "layout_error": null
+}

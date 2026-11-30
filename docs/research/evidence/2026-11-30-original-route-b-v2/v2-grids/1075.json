@@ -1,0 +1,248 @@
+{
+  "page": 1075,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/02.丑集/02_0146_R.jpg",
+  "source_size": [
+    1899,
+    3277
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        276.1726775869167,
+        659.4027475305666
+      ],
+      [
+        1802.0882734859,
+        672.4585961457742
+      ],
+      [
+        1800.965784801183,
+        2907.3286386201776
+      ],
+      [
+        275.042124900532,
+        2910.400619128055
+      ]
+    ],
+    "score": 3.9575059278988483,
+    "candidates": 2,
+    "aspect": 1.467429978118162,
+    "horizontal_support": [
+      0.9932126696832579,
+      0.918552036199095
+    ],
+    "vertical_support": [
+      0.9852941176470589,
+      0.9882352941176471
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "scaled4",
+  "ink_coverage": 0.9056356487549148,
+  "baseline_delta_cells": [
+    0.047468074315521226,
+    0.13888063196304143
+  ],
+  "repair_axes": "",
+  "grid": {
+    "ok": true,
+    "width": 1899,
+    "height": 3277,
+    "bands": [
+      [
+        1614.0,
+        664.5,
+        1797.0,
+        2920.499999999999
+      ],
+      [
+        1414.0,
+        669.0,
+        1614.0,
+        2917.7999999999993
+      ],
+      [
+        1232.0,
+        669.0,
+        1414.0,
+        2917.7999999999993
+      ],
+      [
+        1034.0,
+        669.0,
+        1232.0,
+        2917.7999999999993
+      ],
+      [
+        852.0,
+        663.0,
+        1034.0,
+        2918.999999999999
+      ],
+      [
+        658.0,
+        664.5,
+        852.0,
+        2920.499999999999
+      ],
+      [
+        466.0,
+        663.0,
+        658.0,
+        2918.999999999999
+      ],
+      [
+        279.0,
+        660.0,
+        466.0,
+        2908.7999999999993
+      ]
+    ],
+    "blank_cells": [
+      {
+        "band": 2,
+        "col": 0,
+        "row": 13
+      },
+      {
+        "band": 2,
+        "col": 1,
+        "row": 5
+      },
+      {
+        "band": 3,
+        "col": 1,
+        "row": 11
+      },
+      {
+        "band": 4,
+        "col": 0,
+        "row": 9
+      },
+      {
+        "band": 4,
+        "col": 1,
+        "row": 10
+      },
+      {
+        "band": 5,
+        "col": 1,
+        "row": 1
+      },
+      {
+        "band": 6,
+        "col": 0,
+        "row": 0
+      },
+      {
+        "band": 6,
+        "col": 0,
+        "row": 4
+      },
+      {
+        "band": 6,
+        "col": 0,
+        "row": 20
+      },
+      {
+        "band": 7,
+        "col": 0,
+        "row": 13
+      }
+    ],
+    "large_rows": [
+      [
+        9,
+        10
+      ],
+      [],
+      [
+        21,
+        22
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        16,
+        17
+      ],
+      [],
+      [
+        1,
+        2,
+        21,
+        22
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "centered_rows": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "frame": {
+      "quad": [
+        [
+          246.0,
+          649.0
+        ],
+        [
+          1805.0,
+          649.0
+        ],
+        [
+          1805.0,
+          2924.0
+        ],
+        [
+          246.0,
+          2924.0
+        ]
+      ],
+      "point_order": [
+        "TL",
+        "TR",
+        "BR",
+        "BL"
+      ],
+      "provider": "rules",
+      "boundary_policy": "legacy_body_grid_bounds",
+      "confidence": null,
+      "diagnostics": {
+        "lines_evidence": "14/17",
+        "note": "Legacy bounds are not independently measured coarse inner-edge gold."
+      },
+      "requested": {
+        "type": "rules"
+      }
+    }
+  },
+  "accepted": true,
+  "geometry_eval": {
+    "large_tp": 14,
+    "large_fp": 0,
+    "large_fn": 0,
+    "blank_on_annotated_ink": 0
+  },
+  "final_delta_cells": [
+    0.047468074315521226,
+    0.13888063196304143
+  ],
+  "scan_seconds": 5.058796209050342
+}

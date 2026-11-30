@@ -1,0 +1,124 @@
+{
+  "page": 6362,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/6362.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/6362.jpg",
+  "source_size": [
+    1130,
+    1727
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 6,
+  "n_blanks": 44,
+  "lines_evidence": "13/17",
+  "geometry_eval": {
+    "excluded": "no human text gold for this page"
+  },
+  "scan_seconds": 0.4095960829872638,
+  "prediction": "門部門唐韻莫奔切集韻正韻謨奔切韻會謨昆切太音捫說文聞也从二戶象形玉篇人所出入也在堂房曰戶在區域曰門博雅門守也釋名捫也言在外爲人所捫摸也易同人同人于門註心無係吝通夫大同出門皆同故曰同人於門也書舜典賔于四門四門穆穆傳四門四方之門禮月令孟秋之月其祀門周禮天官掌舍爲帷宮設旌門註王行止食息張帷爲宮樹旌以表門又設車宮轅門註王止宿險阻之處車以爲藩則仰車以其轅表門今幕府亦稱轅門牙門楚辭九辯君之門以九重註天子九門關門遠郊門近郊門城門臯門雉門應門路門寢門亦曰庫門又譙門城上爲高樓以望者前漢陳勝傳獨守丞與戰譙門中又橋門國學門也後漢儒林傳圜橋門而觀聽者蓋億萬計又師門後漢桓榮傳上則通達經旨下則去家慕鄉求謝師門又通鑑唐狄人傑嘗薦姚元崇等數十人或謂曰天下桃李悉在公門又正字通世族盛著曰門",
+  "recognition_seconds": 3.6846725000068545,
+  "n_chunks": 58,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        976.9999999999998,
+        199.5,
+        1038.0,
+        431.9799999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        915.9999999999997,
+        199.5,
+        976.9999999999998,
+        431.9799999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        976.9999999999998,
+        664.4599999999998,
+        1038.0,
+        1013.1799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        976.9999999999998,
+        1013.1799999999996,
+        1038.0,
+        1361.8999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        976.9999999999998,
+        1361.8999999999996,
+        1038.0,
+        1594.3799999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        915.9999999999997,
+        664.4599999999998,
+        976.9999999999998,
+        1013.1799999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        915.9999999999997,
+        1013.1799999999996,
+        976.9999999999998,
+        1361.8999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        915.9999999999997,
+        1361.8999999999996,
+        976.9999999999998,
+        1594.3799999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.9960746610986775
+}

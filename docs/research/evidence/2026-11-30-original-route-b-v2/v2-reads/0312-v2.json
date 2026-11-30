@@ -1,0 +1,340 @@
+{
+  "page": 312,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/01.子集/01_0006_L.jpg",
+  "source_size": [
+    1891,
+    3284
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        82.55137800453849,
+        708.8792770201733
+      ],
+      [
+        1602.0584855679542,
+        698.9351314140497
+      ],
+      [
+        1600.9287048020879,
+        2948.9276695267695
+      ],
+      [
+        84.80176055929672,
+        2949.690913368101
+      ]
+    ],
+    "score": 4.078628283775997,
+    "candidates": 2,
+    "aspect": 1.4763080807717897,
+    "horizontal_support": [
+      0.9366515837104072,
+      1.0
+    ],
+    "vertical_support": [
+      0.9883040935672515,
+      0.9941520467836257
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "scaled4",
+  "ink_coverage": 0.7369808833223468,
+  "baseline_delta_cells": [
+    0.02780447111933915,
+    0.39600561208912427
+  ],
+  "repair_axes": "",
+  "accepted": true,
+  "geometry_eval": {
+    "large_tp": 20,
+    "large_fp": 0,
+    "large_fn": 2,
+    "blank_on_annotated_ink": 0
+  },
+  "final_delta_cells": [
+    0.02780447111933915,
+    0.39600561208912427
+  ],
+  "scan_seconds": 0.6998816670384258,
+  "prediction": "康熙字典子美食上一部一古文2戈唐韻韻會於悉切集韻正韻益悉切太漪入聲說文惟初大始道立於一造分天地化成萬物廣韻數之始也物之極也易繫辭天一地二老子道德經道生一一生二又廣韻同也禮樂記禮樂刑政其極一也史記儒林傳韓生推詩之意而爲內外傳數萬言其語頗與齊魯閒殊然其歸一也又少也顏延之庭誥文選書務一不尙煩密何承天答顏永嘉書竊願吾子舍兼而遵一也又增韻純也易繫辭天下之動貞夫一老子道德經天得一以清地得一以寧神得一以靈谷得一以盈萬物得一以生侯王得一以爲天下正又均也唐書薛平傳兵鎧完礪徭賦均一又誠也中庸",
+  "recognition_seconds": 2.808350582839921,
+  "n_chunks": 49,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1506.0,
+        1442.2999999999997,
+        1599.0,
+        1997.8999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1506.0,
+        1997.8999999999996,
+        1599.0,
+        2553.499999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1506.0,
+        2553.499999999999,
+        1599.0,
+        2923.899999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1413.0,
+        1442.2999999999997,
+        1506.0,
+        1997.8999999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1413.0,
+        1997.8999999999996,
+        1506.0,
+        2553.499999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1413.0,
+        2553.499999999999,
+        1506.0,
+        2923.899999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        1317.0,
+        688.0,
+        1413.0,
+        876.1999999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        1221.0,
+        688.0,
+        1317.0,
+        876.1999999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        1317.0,
+        1440.7999999999997,
+        1413.0,
+        2005.3999999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        1317.0,
+        2005.3999999999994,
+        1413.0,
+        2569.999999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        1317.0,
+        2569.999999999999,
+        1413.0,
+        2946.3999999999987
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        1221.0,
+        1440.7999999999997,
+        1317.0,
+        2005.3999999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        1221.0,
+        2005.3999999999994,
+        1317.0,
+        2569.999999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        1221.0,
+        2569.999999999999,
+        1317.0,
+        2946.3999999999987
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 14
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        1125.3823008849554,
+        686.5,
+        1221.0,
+        1061.6999999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        1029.7646017699105,
+        686.5,
+        1125.3823008849554,
+        1061.6999999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        1125.3823008849554,
+        1436.8999999999996,
+        1221.0,
+        1999.6999999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        1125.3823008849554,
+        1999.6999999999994,
+        1221.0,
+        2562.499999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        1125.3823008849554,
+        2562.499999999999,
+        1221.0,
+        2937.699999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        1029.7646017699105,
+        1436.8999999999996,
+        1125.3823008849554,
+        1999.6999999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        1029.7646017699105,
+        1999.6999999999994,
+        1125.3823008849554,
+        2562.499999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        1029.7646017699105,
+        2562.499999999999,
+        1125.3823008849554,
+        2937.699999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.9508882289638325,
+  "gold": "康熙字典子集上一部一古文弌唐韻韻會於悉切集韻正韻益悉切𠀤漪入聲說文惟初大始道立於一造分天地化成萬物廣韻數之始也物之極也易繫辭天一地二老子道德經道生一一生二又廣韻同也禮樂記禮樂𠛬政其極一也史記儒林傳韓生推詩之意而爲內外傳數萬言其語頗與齊魯閒殊然其歸一也又少也顏延之庭誥文選書務一不尚煩密何承天答顏永嘉書竊願吾子舍兼而遵一也又增韻純也易繫辭天下之動貞夫一老子道德經天得一以淸地得一以寧神得一以靈谷得一以盈萬物得一以生侯王得一以爲天下正又均也唐書薛平傳兵鎧完礪徭賦均一又誠也中庸",
+  "edit_distance": 8,
+  "gold_chars": 236,
+  "cer": 0.03389830508474576,
+  "layout_error": null
+}

@@ -1,0 +1,56 @@
+{
+  "page": 556,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/01.子集/01_0128_L.jpg",
+  "source_size": [
+    1919,
+    3304
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        82.04201062574123,
+        670.8954553959088
+      ],
+      [
+        1613.6344449837882,
+        656.2518777053824
+      ],
+      [
+        1640.0998997082402,
+        2946.8824307159766
+      ],
+      [
+        94.6487899953059,
+        2952.325927294245
+      ]
+    ],
+    "score": 4.193294357036037,
+    "candidates": 2,
+    "aspect": 1.4834016195576225,
+    "horizontal_support": [
+      0.9319727891156463,
+      1.0
+    ],
+    "vertical_support": [
+      0.9883381924198251,
+      1.0
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "norm",
+  "ink_coverage": 0.4964262508122157,
+  "baseline_delta_cells": [
+    0.43837967243248,
+    0.8413893154128821
+  ],
+  "repair_axes": "y",
+  "accepted": false,
+  "error": "grid does not cover independently measured frame (0.44, 0.81 cells)",
+  "scan_seconds": 7.500966750085354
+}

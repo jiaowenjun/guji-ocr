@@ -1,0 +1,156 @@
+{
+  "page": 328,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0328.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0328.jpg",
+  "source_size": [
+    1130,
+    1706
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 25,
+  "n_blanks": 66,
+  "lines_evidence": "10/17",
+  "geometry_eval": {
+    "large_tp": 25,
+    "large_fp": 0,
+    "large_fn": 1,
+    "blank_on_annotated_ink": 0
+  },
+  "scan_seconds": 0.8540680420119315,
+  "prediction": "可爲酎酒象古文酉之形古文酉从卯弔爲春門萬物已出酉爲秋門萬物已入一閈門象也六書正譌後人以此字類弔故加酉字別之酉乃古酒字象器中半水以酉字爲亜復加水旁作酒字凡畱柳等字皆从卵醴醪等字會意者皆从酉二字不可溷用先玉篇古文天字註詳大部一畫增正海篇音資定也七並集韻竝隷作並酉集韻丙古作肉說文讀若三年導服之導一曰竹上皮讀若沾一曰讀若誓弼字从此正字通按說文音讀舛誤訓辭支離當別詳定增悉玉篇古文平字註詳干部二畫奁字彙補籀文箕字十里廣韻集韻太徒口切音鉅禮器也轉注古音石經毛詩酌以大盟以祈黃耇今文作星斗之斗非周禮作豆蓋此字之譌正譌斲字从此隸作鉅王盡正字通俗壺字○按正字通收士部今改入",
+  "recognition_seconds": 18.905111625092104,
+  "n_chunks": 60,
+  "skipped_chunks": [
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        240.599999999999,
+        1330.5999999999997,
+        300.0,
+        1566.1199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        181.199999999998,
+        1330.5999999999997,
+        240.599999999999,
+        1566.1199999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        120.99999999999784,
+        144.0,
+        181.199999999998,
+        502.6799999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        120.99999999999784,
+        502.6799999999999,
+        181.199999999998,
+        861.3599999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        120.99999999999784,
+        861.3599999999998,
+        181.199999999998,
+        1220.0399999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        120.99999999999784,
+        1220.0399999999997,
+        181.199999999998,
+        1578.7199999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        60.79999999999768,
+        144.0,
+        120.99999999999784,
+        502.6799999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        60.79999999999768,
+        502.6799999999999,
+        120.99999999999784,
+        861.3599999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        60.79999999999768,
+        861.3599999999998,
+        120.99999999999784,
+        1220.0399999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        60.79999999999768,
+        1220.0399999999997,
+        120.99999999999784,
+        1578.7199999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.9205462006231149,
+  "gold": "可爲酎酒象古文酉之形古文酉从丣丣爲春門萬物已出酉爲秋門萬物已入一閉門象也六書正譌後人以此字類丣故加酉字別之酉乃古酒字象器中半水旣以酉字爲丣復加水旁作酒字凡畱柳等字皆从丣醴醪等字會意者皆从酉二字不可溷用𠀡玉篇古文天字註詳大部一畫增𠀢海篇音資定也七並集韻竝隷作並𠀬集韻㐁古作𠀬說文讀若三年導服之導一曰竹上皮讀若沾一曰讀若誓弻字从此正字通按說文音讀舛誤訓辭支離當別詳定增𠀭玉篇古文平字註詳干部二畫𠀮字彙補籀文箕字十𠁁廣韻集韻𠀤徒口切音鋀禮器也轉註古音石經毛詩酌以大𠁁以祈黃考今文作星斗之斗非周禮作豆蓋此字之譌正譌斲字从此隸作鋀十五𠁕正字通俗壺字○按正字通收士部今改入",
+  "edit_distance": 25,
+  "gold_chars": 280,
+  "cer": 0.08928571428571429,
+  "layout_error": null
+}

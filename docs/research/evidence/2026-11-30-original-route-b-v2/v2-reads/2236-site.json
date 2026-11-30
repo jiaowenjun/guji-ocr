@@ -1,0 +1,124 @@
+{
+  "page": 2236,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/2236.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/2236.jpg",
+  "source_size": [
+    1130,
+    1657
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 14,
+  "n_blanks": 51,
+  "lines_evidence": "12/17",
+  "geometry_eval": {
+    "excluded": "no human text gold for this page"
+  },
+  "scan_seconds": 0.5958140839356929,
+  "prediction": "支部支唐韻集韻太普木切音撲說文小擊也又廣韻集韻太匹角切音璞本作彼楚也五經文字石經作文集韻或作撲扑文廣韻凡从支者作文同正字通九經字樣作支今依石經作文與文別郭忠恕佩觿集用文代支將无混无若斯之流便成兩失二收上文5抖唐韻式周切集韻戶周切太音故說文捕也五經文字作收訛詩大雅此宜無罪女反收之傳收拘收也又詩周頌我其收之傳收聚也又禮玉藻有事則收之疏當有事之時則收斂之又左傳襄二十七年何以恤我我其收之註收取也又戰國策秦可以少割而收害也註收猶息也又博雅收振也中庸振河海而不洩朱傳振收也又車軫也詩秦風小戎儀收傳收軫也又夏冠名儀禮士冠禮周弁殷昇夏收註收言所以收斂髮也又神名禮月令其神蓐收又廣韻集韻韻會正韻太舒救切音狩穫多也禮月令農事備收釋文收如字",
+  "recognition_seconds": 11.404715749900788,
+  "n_chunks": 63,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        941.0,
+        169.5,
+        998.0,
+        396.8599999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        884.0,
+        169.5,
+        941.0,
+        396.8599999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        941.0,
+        624.2199999999998,
+        998.0,
+        965.2599999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        941.0,
+        965.2599999999998,
+        998.0,
+        1306.2999999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        941.0,
+        1306.2999999999997,
+        998.0,
+        1533.6599999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        884.0,
+        624.2199999999998,
+        941.0,
+        965.2599999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        884.0,
+        965.2599999999998,
+        941.0,
+        1306.2999999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        884.0,
+        1306.2999999999997,
+        941.0,
+        1533.6599999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.9358498800605063
+}

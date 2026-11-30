@@ -1,0 +1,352 @@
+{
+  "page": 1156,
+  "arm": "v2",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/02.丑集/02_0186_L.jpg",
+  "source_size": [
+    1912,
+    3275
+  ],
+  "normalization": [
+    1,
+    1
+  ],
+  "frame_evidence": {
+    "quad": [
+      [
+        85.2154680819516,
+        693.7033183506603
+      ],
+      [
+        1611.474120411224,
+        690.6312287925372
+      ],
+      [
+        1623.7063885228174,
+        2904.0002515753486
+      ],
+      [
+        90.78140982195613,
+        2909.3997348849384
+      ]
+    ],
+    "score": 4.076185024971432,
+    "candidates": 2,
+    "aspect": 1.4450837745497904,
+    "horizontal_support": [
+      1.0,
+      0.9795454545454545
+    ],
+    "vertical_support": [
+      0.984984984984985,
+      1.0
+    ],
+    "mask_mode": "contrast"
+  },
+  "previous_error": null,
+  "previous_arm": "scaled4",
+  "ink_coverage": 0.7450980392156863,
+  "baseline_delta_cells": [
+    0.17392098851343518,
+    0.238879532861787
+  ],
+  "repair_axes": "",
+  "accepted": true,
+  "geometry_eval": {
+    "large_tp": 36,
+    "large_fp": 0,
+    "large_fn": 2,
+    "blank_on_annotated_ink": 0
+  },
+  "final_delta_cells": [
+    0.17392098851343518,
+    0.238879532861787
+  ],
+  "scan_seconds": 2.1801234579179436,
+  "prediction": "康电熙字典丑集下又部久唐韻息遺切集韻山垂切林音衰行遲貌說文久象人兩脛有所躔也精薀安行也又廣韻楚危切集韻初危切太音吹義同又玉篇古文綏字註詳糸部七畫三增友集韻古作註詳尸部五畫四夋廣韻集韻太七倫切音逡說文行後矣也又子峻切音俊綱目冠編帝借一名後委字彙音僕爰行貌○按說文尸部行也讀若僕譌作非廣韻作愛亦疑誤五陵玉篇古文陵字註詳阜部八畫說文越也从从光高也一曰凌偓也徐曰凌偓漸卑池也史記泰山之高跛牂牧其上夌偓故也夏廣韻明忝切集韻美",
+  "recognition_seconds": 7.505694166989997,
+  "n_chunks": 52,
+  "skipped_chunks": [
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1535.3982300884954,
+        1434.7799999999997,
+        1633.0,
+        1993.7399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1535.3982300884954,
+        1993.7399999999996,
+        1633.0,
+        2552.6999999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c1",
+      "bbox": [
+        1535.3982300884954,
+        2552.6999999999994,
+        1633.0,
+        2925.3399999999992
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 84
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1437.7964601769909,
+        1434.7799999999997,
+        1535.3982300884954,
+        1993.7399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1437.7964601769909,
+        1993.7399999999996,
+        1535.3982300884954,
+        2552.6999999999994
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 0,
+      "kind": "text-c0",
+      "bbox": [
+        1437.7964601769909,
+        2552.6999999999994,
+        1535.3982300884954,
+        2925.3399999999992
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 47
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        1336.8982300884954,
+        674.5,
+        1437.7964601769909,
+        862.0199999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        1236.0,
+        674.5,
+        1336.8982300884954,
+        862.0199999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        1336.8982300884954,
+        1424.5799999999995,
+        1437.7964601769909,
+        1987.1399999999992
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        1336.8982300884954,
+        1987.1399999999992,
+        1437.7964601769909,
+        2549.699999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c1",
+      "bbox": [
+        1336.8982300884954,
+        2549.699999999999,
+        1437.7964601769909,
+        2924.739999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        1236.0,
+        1424.5799999999995,
+        1336.8982300884954,
+        1987.1399999999992
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        1236.0,
+        1987.1399999999992,
+        1336.8982300884954,
+        2549.699999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 1,
+      "kind": "text-c0",
+      "bbox": [
+        1236.0,
+        2549.699999999999,
+        1336.8982300884954,
+        2924.739999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        1141.6946902654863,
+        677.5,
+        1236.0,
+        1052.5399999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        1047.3893805309724,
+        677.5,
+        1141.6946902654863,
+        1052.5399999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        1141.6946902654863,
+        1427.5799999999995,
+        1236.0,
+        1990.1399999999992
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        1141.6946902654863,
+        1990.1399999999992,
+        1236.0,
+        2552.699999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c1",
+      "bbox": [
+        1141.6946902654863,
+        2552.699999999999,
+        1236.0,
+        2927.739999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        1047.3893805309724,
+        1427.5799999999995,
+        1141.6946902654863,
+        1990.1399999999992
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        1047.3893805309724,
+        1990.1399999999992,
+        1141.6946902654863,
+        2552.699999999999
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 2,
+      "kind": "text-c0",
+      "bbox": [
+        1047.3893805309724,
+        2552.699999999999,
+        1141.6946902654863,
+        2927.739999999999
+      ],
+      "reason": "no glyph-sized ink after rule removal",
+      "largest_component_area": 52
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        272.0,
+        1793.6199999999997,
+        366.8893805309724,
+        1885.8799999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.8927045195148542,
+  "gold": "康熙字典丑集下夊部夊唐韻息遺切集韻山垂切𠀤音衰行遲貌說文夊夊象人兩脛有所躧也精薀安行也又廣韻楚危切集韻初危切𠀤音吹義同又玉篇古文綏字註詳糸部七畫三增𡕞集韻𡰿古作𡕞註詳尸部五畫四夋廣韻集韻𠀤七倫切音逡說文行夋夋也又子峻切音俊綱目冠編帝俈一名夋𡕠字彙音僕𡕠𡕠行貌○按說文尸部𡰿行𡰿𡰿也讀若僕譌作𡕠非廣韻作𡕡亦疑誤五夌玉篇古文陵字註詳阜部八畫說文越也从夊从𡵉高也一曰夌𢕌也徐曰夌𢕌漸𤰞迆也史記泰山之高跛牂牧其上夌𢕌故也𡕢廣韻明忝切集韻美",
+  "edit_distance": 35,
+  "gold_chars": 215,
+  "cer": 0.16279069767441862,
+  "layout_error": null
+}

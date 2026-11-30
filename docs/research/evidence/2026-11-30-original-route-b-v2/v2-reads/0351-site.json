@@ -1,0 +1,204 @@
+{
+  "page": 351,
+  "arm": "site",
+  "source_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0351.jpg",
+  "detect_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/0351.jpg",
+  "source_size": [
+    1130,
+    1667
+  ],
+  "threshold": 140,
+  "normalization": [
+    1.0,
+    1.0
+  ],
+  "n_large": 12,
+  "n_blanks": 102,
+  "lines_evidence": "9/17",
+  "geometry_eval": {
+    "large_tp": 12,
+    "large_fp": 0,
+    "large_fn": 0,
+    "blank_on_annotated_ink": 0
+  },
+  "scan_seconds": 0.9307221248745918,
+  "prediction": "揚子方言雙鴈曰乘又物四數皆曰乘禮少儀乘壺酒孟子發乘矢又乘丘地名爾雅釋地註乘丘形似車乘也又草名爾雅釋草望乘車註可爲索長丈餘又韻會乘者載也取載事爲名孟子晉之乘○按韻瑞引晉乘入平聲誤今宗譜曰家乘義與史乘通又傳燈錄禪有淺深階級一小乘一大乘頓悟自心無漏智此心卽佛曰最上乘宋沙門契嵩原敎篇五乘皆統之於三藏一人乘二天乘三聲聞乘四緣覺乘五菩薩乘後三乘導其徒出世也前二乘以欲不可輒去就其情而制之也皆去聲又集韻諸應切音證姓也說文本作糜聚玉篇古文垂字註詳土部五畫艸木華葉爾也象手下俗用巫乃邊巫也增集韻思古作粵註詳心部五畫十增傘玉篇古文手字註詳部首",
+  "recognition_seconds": 14.402396792080253,
+  "n_chunks": 51,
+  "skipped_chunks": [
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        312.0999999999993,
+        496.4799999999999,
+        370.19999999999857,
+        844.9599999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        312.0999999999993,
+        844.9599999999998,
+        370.19999999999857,
+        1193.4399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c1",
+      "bbox": [
+        312.0999999999993,
+        1193.4399999999996,
+        370.19999999999857,
+        1541.9199999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        254.0,
+        496.4799999999999,
+        312.0999999999993,
+        844.9599999999998
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        254.0,
+        844.9599999999998,
+        312.0999999999993,
+        1193.4399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 6,
+      "kind": "text-c0",
+      "bbox": [
+        254.0,
+        1193.4399999999996,
+        312.0999999999993,
+        1541.9199999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        195.29999999999905,
+        145.0,
+        254.0,
+        497.07999999999987
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        195.29999999999905,
+        497.07999999999987,
+        254.0,
+        849.1599999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        195.29999999999905,
+        849.1599999999997,
+        254.0,
+        1201.2399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c1",
+      "bbox": [
+        195.29999999999905,
+        1201.2399999999996,
+        254.0,
+        1553.3199999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        136.5999999999981,
+        145.0,
+        195.29999999999905,
+        497.07999999999987
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        136.5999999999981,
+        497.07999999999987,
+        195.29999999999905,
+        849.1599999999997
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        136.5999999999981,
+        849.1599999999997,
+        195.29999999999905,
+        1201.2399999999996
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    },
+    {
+      "band": 7,
+      "kind": "text-c0",
+      "bbox": [
+        136.5999999999981,
+        1201.2399999999996,
+        195.29999999999905,
+        1553.3199999999995
+      ],
+      "reason": "all cells detected blank",
+      "largest_component_area": 0
+    }
+  ],
+  "mean_confidence": 0.9761384141211417,
+  "gold": "揚子方言雙鴈曰乘又物四數皆曰乘禮少儀乘壺酒孟子發乗矢又乗丘地名爾雅釋地註乗丘形似車乘也又草名爾雅釋草望乘車註可爲索長丈餘又韻會乘者載也取載事爲名孟子晋之乗○按韻瑞引晋乘入平聲誤今宗譜曰家乘義與史乘通又傳燈錄禪有淺深階級一小乘一大乘頓悟自心無漏智此心卽佛曰最上乘宋沙門契嵩原敎篇五乘皆統之於三藏一人乗二天乗三聲聞乗四緣覺乘五菩薩乘後三乘導其徒出世也前二乗以欲不可輒去就其情而制之也皆去聲又集韻諸應切音證姓也說文本作椉𠂹玉篇古文垂字註詳土部五畫艸木華葉𠂹也象手下𠂹俗用𡍮乃邊𡍮也增𠂺集韻思古作𠂺註詳心部五畫十增𠂿玉篇古文手字註詳部首",
+  "edit_distance": 19,
+  "gold_chars": 264,
+  "cer": 0.07196969696969698,
+  "layout_error": null
+}
