@@ -12,6 +12,11 @@ import re
 import shutil
 import tempfile
 
+try:
+    from tools.eval.ids_equivalence import equivalence_hit, load_fallback
+except ImportError:  # run as a script: tools/eval is on sys.path instead of the repo root
+    from ids_equivalence import equivalence_hit, load_fallback
+
 
 def read(path):
     return json.loads(Path(path).read_text())
@@ -35,7 +40,7 @@ def write(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n')
 
 
-def verified_records(predictions, references, metrics, data):
+def verified_records(predictions, references, metrics, data, fallback=None):
     expected = {row['sample_id']: row for row in references}
     seen, output = set(), []
     for row in predictions:
@@ -54,6 +59,9 @@ def verified_records(predictions, references, metrics, data):
         target = source['target_ids']
         top1 = bool(candidates and candidates[0]['ids'] in target) if target else None
         top5 = any(c['ids'] in target for c in candidates) if target else None
+        # Equivalence is a parallel metric: strict hits above are never re-judged or replaced.
+        equiv = (equivalence_hit([c['ids'] for c in candidates], target, fallback)
+                 if target and fallback is not None else None)
         if target:
             if row['references'] != target or row['metrics']['top1'] != top1 or row['metrics']['top5'] != top5:
                 raise ValueError('Prediction metrics/references mismatch')
@@ -65,6 +73,9 @@ def verified_records(predictions, references, metrics, data):
         output.append({'sample_id': sid, 'codepoint': row['codepoint'],
                        'image': f'images/{sid}.png', 'references': target,
                        'candidates': candidates, 'hit_top1': top1, 'hit_top5': top5,
+                       'hit_top1_equiv': equiv['top1_equiv'] if equiv else None,
+                       'hit_top5_equiv': equiv['top5_equiv'] if equiv else None,
+                       'equiv_rank': equiv['equiv_rank'] if equiv else None,
                        'status': 'proposed_unverified' if not target else 'heldout_reference',
                        'known_leaves': row.get('metrics', {}).get('known'),
                        'source_image': str(image)})
@@ -81,9 +92,22 @@ def verified_records(predictions, references, metrics, data):
     return sorted(output, key=lambda r: int(r['codepoint'][2:], 16))
 
 
-def publish(data, runs, comparison, public, version):
+def equivalence_summary(records):
+    scored = [r for r in records if r['hit_top1_equiv'] is not None]
+    if not scored:
+        return None
+    count = len(scored)
+    return {'samples': count, 'top1': sum(r['hit_top1_equiv'] for r in scored) / count,
+            'top5': sum(r['hit_top5_equiv'] for r in scored) / count}
+
+
+def publish(data, runs, comparison, public, version, fallback_path=None):
     if not re.fullmatch(r'[a-zA-Z0-9_-]+', version):
         raise ValueError('Invalid version')
+    fallback = load_fallback(fallback_path) if fallback_path else None
+    equivalence_info = None if fallback is None else {
+        'matcher': 'node-aligned', 'flatten_axes': False, 'fallback_entries': len(fallback),
+        'fallback_sha256': digest(fallback_path)}
     manifest_hash = digest(data / 'manifest.json')
     manifest = read(data / 'manifest.json')
     reference_sets = {}
@@ -133,7 +157,7 @@ def publish(data, runs, comparison, public, version):
         datasets, image_ids = [], set()
         for job in jobs:
             records = verified_records(rows(job['file']), reference(job['split']),
-                                       job['metrics']['all'] if job['metrics'] else None, data)
+                                       job['metrics']['all'] if job['metrics'] else None, data, fallback)
             index = []
             for i, row in enumerate(records):
                 source = Path(row.pop('source_image'))
@@ -144,12 +168,13 @@ def publish(data, runs, comparison, public, version):
                 index.append({'sample_id': row['sample_id'], 'codepoint': row['codepoint'],
                               'search': ' '.join([row['codepoint'], chr(int(row['codepoint'][2:], 16)),
                                                   *row['references'], *[c['ids'] for c in row['candidates']]]),
-                              'hit': row['hit_top1'], 'known': row['known_leaves'],
+                              'hit': row['hit_top1'], 'hit_equiv': row['hit_top1_equiv'],
+                              'hit5_equiv': row['hit_top5_equiv'], 'known': row['known_leaves'],
                               'shard': i // 256, 'score': row['candidates'][0]['rank_score'] if row['candidates'] else None})
             for start in range(0, len(records), 256):
                 write(temporary / job['key'] / f'{start // 256}.json', records[start:start + 256])
             write(temporary / job['key'] / 'index.json', index)
-            datasets.append({k: v for k, v in job.items() if k != 'file'} | {'samples': len(records)})
+            datasets.append({k: v for k, v in job.items() if k != 'file'} | {'samples': len(records), 'equivalence': equivalence_summary(records)})
         exported = {'schema': 'guji-font-ids-preview/1', 'version': version,
                     'asset_base': f'versions/{version}/',
                     'exported_at': datetime.now(timezone.utc).isoformat(),
@@ -157,6 +182,7 @@ def publish(data, runs, comparison, public, version):
                     'stage': 'completed' if summary else 'training_snapshot',
                     'selected_run': summary['selection']['selected_run'] if summary else None,
                     'planef_target_count': manifest['summary']['prediction_samples'],
+                    'equivalence': equivalence_info,
                     'notes': 'Plane F 无整套真值；生成分数不是准确率，IDS 拼合图仅作结构示意。'}
         write(temporary / 'manifest.json', exported)
         temporary.rename(destination)
@@ -175,8 +201,10 @@ def main():
     parser.add_argument('--comparison', type=Path)
     parser.add_argument('--public', type=Path, required=True)
     parser.add_argument('--version', required=True)
+    parser.add_argument('--fallback', type=Path,
+                        help='chise-fallback.json; enables the parallel equivalence hit fields')
     args = parser.parse_args()
-    result = publish(args.data, args.runs, args.comparison, args.public, args.version)
+    result = publish(args.data, args.runs, args.comparison, args.public, args.version, args.fallback)
     print(json.dumps({'stage': result['stage'], 'version': args.version,
                       'datasets': [(d['key'], d['samples']) for d in result['datasets']]}))
 

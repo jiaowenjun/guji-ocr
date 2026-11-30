@@ -88,6 +88,63 @@ class GenerationDeliveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Image hash'):
                 verified_records([prediction], [source], metrics, root)
 
+    def test_equivalence_fields_are_parallel_to_strict_hits(self):
+        from tools.eval.export_ids_generation_preview import equivalence_summary
+        fallback = {'𠈇': '⿰亻㐁'}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'glyph.png').write_bytes(b'fixture')
+            source = {'sample_id': 'font0-U375B', 'codepoint': 'U+375B', 'image': 'glyph.png',
+                      'image_sha256': digest(root / 'glyph.png'), 'target_ids': ['⿱宀𠈇']}
+            ids = ['⿱日西', '⿱宀陋', '⿱宀因', '⿱宀⿰亻㐁', '⿱宀低']
+            prediction = {**source, 'references': ['⿱宀𠈇'],
+                          'candidates': [{'ids': x, 'rank_score': -.1 * i, 'log_probability': -.2 * i}
+                                         for i, x in enumerate(ids, 1)],
+                          'metrics': {'top1': False, 'top5': False, 'known': True}}
+            metrics = {'samples': 1, 'top1': 0, 'top5': 0}
+            result = verified_records([prediction], [source], metrics, root, fallback)[0]
+            # Strict fields keep their meaning and still agree with the training metrics.
+            self.assertIs(result['hit_top1'], False)
+            self.assertIs(result['hit_top5'], False)
+            self.assertIs(result['hit_top1_equiv'], False)
+            self.assertIs(result['hit_top5_equiv'], True)
+            self.assertEqual(result['equiv_rank'], 4)
+            summary = equivalence_summary([result])
+            self.assertEqual((summary['samples'], summary['top1'], summary['top5']), (1, 0.0, 1.0))
+            # Without a fallback map the equivalence fields stay empty rather than guessing.
+            plain = verified_records([prediction], [source], metrics, root)[0]
+            self.assertIsNone(plain['hit_top1_equiv'])
+            self.assertIsNone(plain['hit_top5_equiv'])
+            self.assertIsNone(plain['equiv_rank'])
+            self.assertIsNone(equivalence_summary([plain]))
+
+    def test_equivalence_never_loses_a_strict_hit_in_export(self):
+        fallback = {'𠈇': '⿰亻㐁'}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'glyph.png').write_bytes(b'fixture')
+            source = {'sample_id': 'font0-U4E00', 'codepoint': 'U+4E00', 'image': 'glyph.png',
+                      'image_sha256': digest(root / 'glyph.png'), 'target_ids': ['⿰木日']}
+            prediction = {**source, 'references': ['⿰木日'],
+                          'candidates': [{'ids': '⿰木日', 'rank_score': -.1, 'log_probability': -.2}],
+                          'metrics': {'top1': True, 'top5': True, 'known': True}}
+            result = verified_records([prediction], [source], {'samples': 1, 'top1': 1, 'top5': 1},
+                                      root, fallback)[0]
+            self.assertTrue(result['hit_top1'] and result['hit_top1_equiv'])
+            self.assertEqual(result['equiv_rank'], 1)
+
+    def test_planef_equivalence_fields_stay_empty(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'glyph.png').write_bytes(b'fixture')
+            source = {'sample_id': 'fontf-UF0001', 'codepoint': 'U+F0001', 'image': 'glyph.png',
+                      'image_sha256': digest(root / 'glyph.png'), 'font_sha256': 'font', 'target_ids': []}
+            prediction = {**source, 'candidates': [{'ids': '⿰木日', 'rank_score': -.1, 'log_probability': -.2}]}
+            result = verified_records([prediction], [source], None, root, {'日': '⿱一口'})[0]
+            self.assertIsNone(result['hit_top1_equiv'])
+            self.assertIsNone(result['hit_top5_equiv'])
+            self.assertIsNone(result['equiv_rank'])
+
     def test_failed_publish_keeps_existing_manifest(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

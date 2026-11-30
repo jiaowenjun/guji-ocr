@@ -7,16 +7,17 @@ import './index.css'
 import './planef-preview.css'
 
 interface Metrics { samples: number; top1: number; top5: number; token_edit: number; raw_valid: number }
-interface Dataset { key: string; label: string; split: string; backbone: string; epoch: number; samples: number; metrics: Record<string, Metrics> | null }
+interface Dataset { key: string; label: string; split: string; backbone: string; epoch: number; samples: number; metrics: Record<string, Metrics> | null; equivalence?: { samples: number; top1: number; top5: number } | null }
 interface Manifest {
   schema: string; version: string; asset_base: string; stage: string; exported_at: string
   selected_run: string | null; planef_target_count: number; datasets: Dataset[]
   models: { run_name: string; backbone: string; epoch: number; validation: Record<string, Metrics>; training_state: { state: string; epoch: number } }[]
 }
-interface IndexRow { sample_id: string; codepoint: string; search: string; hit: boolean | null; known: boolean | null; shard: number; score: number | null }
+interface IndexRow { sample_id: string; codepoint: string; search: string; hit: boolean | null; hit_equiv?: boolean | null; hit5_equiv?: boolean | null; known: boolean | null; shard: number; score: number | null }
 interface PredictionRow {
   sample_id: string; codepoint: string; image: string; references: string[]
   hit_top1: boolean | null; hit_top5: boolean | null; known_leaves: boolean | null
+  hit_top1_equiv?: boolean | null; hit_top5_equiv?: boolean | null; equiv_rank?: number | null
   candidates: { ids: string; rank_score: number; log_probability: number }[]
 }
 const DATA_ROOT = `${import.meta.env.BASE_URL}planef-preview-data/`
@@ -26,6 +27,16 @@ async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(url, { signal })
   if (!response.ok) throw new Error(`数据暂不可用（${response.status}），请稍后刷新。`)
   return response.json() as Promise<T>
+}
+
+const EQUIV_TITLE = '候选与参考只差某个构件按兜底拆解式展开（如 𠈇 = ⿰亻㐁），单独统计，不计入严格命中'
+function hitStatus(row: PredictionRow): { className: string; text: string; title?: string } {
+  if (row.hit_top1 === null) return { className: 'pf-pending', text: '待确认' }
+  if (row.hit_top1) return { className: 'pf-hit', text: 'Top-1 命中参考' }
+  if (row.hit_top1_equiv) return { className: 'pf-equiv', text: 'Top-1 等价命中', title: EQUIV_TITLE }
+  if (row.hit_top5) return { className: 'pf-miss', text: 'Top-5 命中参考' }
+  if (row.hit_top5_equiv) return { className: 'pf-equiv', text: `Top-5 等价命中（第 ${row.equiv_rank ?? '?'} 候选）`, title: EQUIV_TITLE }
+  return { className: 'pf-miss', text: '未命中参考' }
 }
 
 function Preview() {
@@ -72,7 +83,9 @@ function Preview() {
     const result = index.filter((item) =>
       (!normalized || item.search.toLowerCase().includes(normalized))
       && (filter === 'all' || (filter === 'hit' && item.hit === true)
-        || (filter === 'miss' && item.hit === false) || (filter === 'unknown' && item.known === false)))
+        || (filter === 'miss' && item.hit === false) || (filter === 'unknown' && item.known === false)
+        || (filter === 'equiv' && item.hit === false && item.hit_equiv === true)
+        || (filter === 'equiv5' && item.hit === false && item.hit_equiv === false && item.hit5_equiv === true)))
     if (sort === 'score') result.sort((a, b) => (a.score ?? -Infinity) - (b.score ?? -Infinity))
     return result
   }, [index, query, filter, sort])
@@ -136,7 +149,7 @@ function Preview() {
       {dataset ? <>
         <div className="pf-context">
           <span>{dataset.backbone} · 第 {dataset.epoch} 轮 · {dataset.samples.toLocaleString()} 个字形</span>
-          <span>{metrics ? `Top-1 ${percentage(metrics.all.top1)} / Top-5 ${percentage(metrics.all.top5)}` : '自动生成候选 · 尚未确认'}</span>
+          <span>{metrics ? `Top-1 ${percentage(metrics.all.top1)} / Top-5 ${percentage(metrics.all.top5)}${dataset.equivalence ? ` · 等价口径 Top-1 ${percentage(dataset.equivalence.top1)} / Top-5 ${percentage(dataset.equivalence.top5)}` : ''}` : '自动生成候选 · 尚未确认'}</span>
         </div>
         <section className="pf-controls" aria-label="筛选字形">
           <label className="pf-search">字符、码位或候选 IDS
@@ -144,13 +157,14 @@ function Preview() {
               onChange={(event) => { setQuery(event.target.value); setPage(0) }} /></label>
           {!isPlaneF ? <label>参考命中<select value={filter} onChange={(event) => { setFilter(event.target.value); setPage(0) }}>
             <option value="all">全部</option><option value="hit">Top-1 命中</option><option value="miss">Top-1 未命中</option>
-            <option value="unknown">含未见构件</option></select></label> : null}
+            <option value="unknown">含未见构件</option>
+            {dataset?.equivalence ? <><option value="equiv">Top-1 等价命中（严格未中）</option><option value="equiv5">Top-1 未中 · Top-5 内等价命中</option></> : null}</select></label> : null}
           <label>排序<select value={sort} onChange={(event) => { setSort(event.target.value); setPage(0) }}>
             <option value="codepoint">按码位</option><option value="score">生成分数从低到高</option></select></label>
           <span className="pf-count">{matches.length.toLocaleString()} 条结果</span>
         </section>
         <p className="pf-note">{isPlaneF ? '字形来自冻结字体渲染；每个字保留最多 5 个候选，不自动写入 PUA 映射。' : '参考 IDS 来自字典，允许多种拆法；命中不等同于人工确认字体构形。'}
-          {' '}生成分数用于候选排序，不是正确概率。拼合图仅作结构示意。</p>
+          {' '}生成分数用于候选排序，不是正确概率。拼合图仅作结构示意。{dataset.equivalence ? ' 「等价命中」指候选与参考只差某个构件按兜底拆解式展开（如 𠈇 = ⿰亻㐁），单独统计，不改变严格命中指标。' : ''}</p>
         {glyphError ? <p className="pf-note">构件图形库未加载，仍可查看源字形与完整 IDS 文本。</p> : null}
         <div className="pf-list-header"><span>字体原图</span><span>生成 Top-5 · 结构示意</span><span>{isPlaneF ? '结果状态' : '参考 IDS'}</span></div>
         <section aria-label="字体预测结果" aria-busy={loading} className="pf-list">
@@ -158,12 +172,13 @@ function Preview() {
             <article className="pf-row" key={`${datasetKey}-${row.sample_id}`}>
               <div className="pf-source"><img src={assetBase + row.image} width="104" height="104" alt={`${row.codepoint} 字体原图`} loading="lazy" />
                 <div><strong>{row.codepoint}</strong><small>{isPlaneF ? 'Plane F' : '已知平面留出字形'}</small>
-                  <span className={row.hit_top1 === true ? 'pf-hit' : row.hit_top1 === false ? 'pf-miss' : 'pf-pending'}>
-                    {row.hit_top1 === true ? 'Top-1 命中参考' : row.hit_top1 === false ? (row.hit_top5 ? 'Top-5 命中参考' : '未命中参考') : '待确认'}</span></div></div>
+                  <span className={hitStatus(row).className} title={hitStatus(row).title}>
+                    {hitStatus(row).text}</span></div></div>
               <ol className="pf-candidates">{row.candidates.map((candidate, rank) => <li key={candidate.ids}>
                 <span className="pf-rank">{rank + 1}</span>
                 {db ? <IDSRenderer ids={candidate.ids} db={db} size={40} /> : <span className="pf-placeholder" />}
-                <button className="pf-ids" onClick={() => void copy(candidate.ids)} title="复制 IDS">{candidate.ids}</button>
+                <span className="pf-ids-cell"><button className="pf-ids" onClick={() => void copy(candidate.ids)} title="复制 IDS">{candidate.ids}</button>
+                  {row.equiv_rank === rank + 1 && !row.references.includes(candidate.ids) ? <span className="pf-equiv-tag" title={EQUIV_TITLE}>等价</span> : null}</span>
                 <span className="pf-score" title="长度归一化生成分数，不是概率">{candidate.rank_score.toFixed(3)}</span>
               </li>)}</ol>
               <div className="pf-references">{row.references.length ? row.references.map((reference) => <div key={reference}>
