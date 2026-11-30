@@ -48,6 +48,7 @@
 | 评估小字截图到 SVG／字体的端到端与分步自动化，了解 IDS、构字配方、现有工具和推荐实施顺序 | [小字字体补录自动化路线评估](research/2026-11-28-小字字体补录自动化路线评估.md) |
 | 截图自动提出 IDS、构字、查重和完整试用字体输出；手动 IDS 构字／逐项复核与证据包 | [IDS 构字工作区 v3](development/ids-font-authoring.md) |
 | 查字体补录前的同形字搜索（plane15 等字体是否已有同形字），以及补录后必须撰写哪些报告、更新哪些登记、证据、导航和提交记录 | [字体补录规范](font-replenishment-spec.md) |
+| 了解开源造字 Skill cjk-ai-font-design：源码留档位置、与本仓库补录体系的逐环节对照、它的结构审计在本仓库字形上的实测，以及可借鉴与不应照搬的部分 | [cjk-ai-font-design 造字 Skill 调研](research/2026-11-30-cjk-ai-font-design造字Skill调研.md) |
 | 查预览应用当前大字／小字覆盖、缓存戳与系统字体同步边界 | [guji-preview-grid 字体说明](../apps/guji-preview-grid/README.md#字體) |
 | 查 U+2BD6E 丰条古文的出处、身份、候选排除、补录与精确复现 | [U+2BD6E 调研核验与补录全过程](research/2026-11-18-U+2BD6E𫵮调研核验与补录报告.md) |
 | 查 U+E701 乑条按语的出处、编码调查、候选检索与历次构形 | [U+E701 调研核验与补录全过程](research/2026-11-18-U+E701调研核验与补录报告.md) |

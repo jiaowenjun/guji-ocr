@@ -1,0 +1,1524 @@
+{
+  "checked_at": "2026-11-30T11:36:22+08:00",
+  "report": "../2026-11-30-cjk-ai-font-design造字Skill调研.md",
+  "scope": "cjk-ai-font-design 造字 Skill 的来源核查、源码通读，以及其结构审计信号在本仓库字体上的只读探针",
+  "article": {
+    "url": "https://mp.weixin.qq.com/s/YYkFDxOW7e-k0iIS6u1bNQ",
+    "title": "用AI基于《永乐大典》打造永乐字体并开源SKILL",
+    "account": "AI至简（页面元数据 author／og:site_name）",
+    "publish_date": null,
+    "publish_date_note": "页面元数据未给出发布日期",
+    "retrieved_at": "2026-11-30",
+    "article_state": "文章描述的是字体 v1.0.5 时点：3,500 个一级字＋132 个配套字符",
+    "author_reported_not_reproduced": [
+      "250 多个批次",
+      "817 个旧轮廓字重跑",
+      "主笔宽中位数 50.8／58.6／62.4／55.6 与粗笔宽 74.2→66.0",
+      "11 个隐形错字（禀搀孵兜匆粱姊凿赣壁鬓）",
+      "两批 11 个顽固错字一次过关",
+      "英文主干比汉字粗 55%–60%",
+      "3,632 码位 TTF 与 WOFF2 逐码位一致、24／48／96 px 非空"
+    ]
+  },
+  "upstream": {
+    "repo": "https://github.com/manibookmark/Yongle",
+    "commit": "5f3aa3561e725c1b9ffad981a2906150dafc546c",
+    "author": "manibookmark",
+    "authored_at": "2026-11-29T07:37:51Z",
+    "message": "docs: add permanent Quark Pan download link (continuously updated)",
+    "parent_commit": "7e23d43bb0eb1a68f99b02c6f46ea4f051347e04",
+    "parent_is_tag": "v1.2.4",
+    "tags": [
+      "v1.0.0",
+      "v1.0.1",
+      "v1.0.2",
+      "v1.0.3",
+      "v1.0.4",
+      "v1.0.5",
+      "v1.0.6",
+      "v1.1.0",
+      "v1.1.1",
+      "v1.2.0",
+      "v1.2.2",
+      "v1.2.4"
+    ],
+    "article_era_tag": "v1.0.5 (dd6f9b2293b1cd6f945eda8b2cfdfe50b5654cda)",
+    "skill_path": "skills/cjk-ai-font-design/",
+    "repo_contents_at_commit": "根目录 OFL.txt、README.md；docs/ 为 GitHub Pages 试排页（含 Yongle-SCCommon.woff2 5,197,588 字节）；skills/。没有批次数据、字表或 approved_batches.json 样例。",
+    "root_readme_sha256": "9fb87f7afc8b15a899003951cfd16e0d98419f67f6b8bae1dec7433b8c38f934",
+    "root_readme_git_blob": "51de0f24156579e7c397c977d0f4c6d479a7c977",
+    "ofl_sha256": "ddbba0219ede0d040f52464ba6194a2c2c4b9a8d3fa4fa98ef0e2712d0a10613",
+    "readme_state_at_commit": "v1.2.4：8,128 汉字＋164 个配套字符＝8,292 码位；估算笔宽中位数 46.9"
+  },
+  "local_snapshot": {
+    "dir": "docs/research/evidence/2026-11-30-cjk-ai-font-design/",
+    "method": "GitHub git/trees API 取该提交的递归文件树；逐文件自 raw.githubusercontent.com 按 commit 下载；本地重算 git blob SHA-1（sha1('blob <len>\\0'+内容)）与树条目比对；全部一致后原样复制，权限位与上游 mode 一致",
+    "file_count": 11,
+    "total_bytes": 59555,
+    "all_match_upstream_blobs": true,
+    "files_unchanged_since_v1.0.5": [
+      "LICENSE",
+      "README.md",
+      "SKILL.md",
+      "references/prompt-templates.md",
+      "references/qa-checklist.md",
+      "scripts/setup_env.py",
+      "templates/specimen.html"
+    ],
+    "files_changed_since_v1.0.5": [
+      "scripts/audit_glyphs.py",
+      "scripts/merge_release.py",
+      "scripts/plan_batches.py",
+      "scripts/trace_batch.py"
+    ],
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 1081,
+        "lines": 21,
+        "mode": "100644",
+        "sha256": "f273ef62132f058ce26423cb64d6e3f4c81b397b57462ee2fb83af4b2af5a975",
+        "git_blob_sha1": "0331e54c88ef2f685e09760b511e71d96bbbc9ec",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": false
+      },
+      {
+        "path": "README.md",
+        "bytes": 3896,
+        "lines": 56,
+        "mode": "100644",
+        "sha256": "fc0c7eef7cc5187ee344b8f3ae5b4d8790d8eee37b5f14d9e562483ec57f9e46",
+        "git_blob_sha1": "00e2f888358de6ba9262b06c219020163333f7ee",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": false
+      },
+      {
+        "path": "SKILL.md",
+        "bytes": 10317,
+        "lines": 135,
+        "mode": "100644",
+        "sha256": "f588dd6332e28e8e380a6f455dd14d9d04267da686eb979cdf6326780193f08d",
+        "git_blob_sha1": "ba73d6e49bd36c2e63932797ce674678ce6c70cb",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": false
+      },
+      {
+        "path": "references/prompt-templates.md",
+        "bytes": 5045,
+        "lines": 76,
+        "mode": "100644",
+        "sha256": "74b86f115b960bab3d2ff659ffa4059129bbf718c877302fd9ee336b22f04271",
+        "git_blob_sha1": "67f9d080d9916a8c94c9028776676be798305cc5",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": false
+      },
+      {
+        "path": "references/qa-checklist.md",
+        "bytes": 2970,
+        "lines": 33,
+        "mode": "100644",
+        "sha256": "4cb851104bc1e6e595ee649a65519180e760e893ac051571b68b4cdc208ade73",
+        "git_blob_sha1": "cac9e48686ce41f47c9d54c667a96676144a227f",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": false
+      },
+      {
+        "path": "scripts/audit_glyphs.py",
+        "bytes": 8486,
+        "lines": 182,
+        "mode": "100644",
+        "sha256": "979300a3112c892443a96d462c3c1b3187e873faaed0c38caedc6f80ab791f32",
+        "git_blob_sha1": "c990251eb51158aecf5335486af4781a498c8777",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": true
+      },
+      {
+        "path": "scripts/merge_release.py",
+        "bytes": 6807,
+        "lines": 150,
+        "mode": "100644",
+        "sha256": "6f7b3be44958905cb1444e2d78329f273ace7c445b2f7aa6a4c5afe4f981884d",
+        "git_blob_sha1": "b533bbee85f0687708990f56d55729cfd63ce459",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": true
+      },
+      {
+        "path": "scripts/plan_batches.py",
+        "bytes": 4719,
+        "lines": 121,
+        "mode": "100644",
+        "sha256": "1125ae2632751210e8db7c6062de928fe09e4bbb3265e33be4e60050520340f0",
+        "git_blob_sha1": "9455d4661c9bd5b2481119eb0966b28158e6afee",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": true
+      },
+      {
+        "path": "scripts/setup_env.py",
+        "bytes": 1532,
+        "lines": 54,
+        "mode": "100644",
+        "sha256": "61b558777e53f791fc4105a9cf6610cc5cb6a18c50bb48ca4938efd2bbf19ace",
+        "git_blob_sha1": "861ba6f37abd73bbd16986dfa7eddfd5b712f5eb",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": false
+      },
+      {
+        "path": "scripts/trace_batch.py",
+        "bytes": 11588,
+        "lines": 260,
+        "mode": "100644",
+        "sha256": "81b5917f11c35ec3aac6059253b8a28c92bc141e210df74daf089da07037af95",
+        "git_blob_sha1": "6e780555f4d8110c1fe790ce46fde4d6db225c35",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": true
+      },
+      {
+        "path": "templates/specimen.html",
+        "bytes": 3114,
+        "lines": 49,
+        "mode": "100644",
+        "sha256": "a1e942b3b4352a9a4568ebc9b3d79d79717cdf3ff02b8cc2d6ceb6897b27f89e",
+        "git_blob_sha1": "1e7ec71afbe7cdb89e536516fba93fbb46d57bff",
+        "matches_upstream": true,
+        "changed_since_v1.0.5": false
+      }
+    ]
+  },
+  "license": {
+    "skill": "MIT License，Copyright (c) 2026 Yongle Font Contributors；LICENSE 文件原样保留在快照内",
+    "font": "SIL Open Font License 1.1（根目录 OFL.txt，Copyright (c) 2026, The Yongle Project Authors）；本次未下载字体文件",
+    "note": "代码许可证不覆盖字体、模型输出或参考影像；按数据存放规范分对象记录"
+  },
+  "executed": [
+    "通读快照内 11 个文件，逐条把 SKILL.md 与 qa-checklist.md 的声明对到脚本行号",
+    "取 v1.0.5 标签的文件树，与 HEAD 逐文件比对 blob 哈希",
+    "读取上游根 README.md 与 OFL.txt（哈希见 upstream）",
+    "只读探针（见 probe）：渲染本仓库字体与历史备份，没有写入任何字体"
+  ],
+  "not_executed": [
+    "未安装依赖、未运行 scripts/setup_env.py 或任何 skill 脚本、未调用图像生成",
+    "未把 skill 装进任何 Agent 的 skills 目录",
+    "未下载上游字体文件、未查看上游样张、未试排",
+    "未复现文章与上游 README 的任何数字（批次数、笔宽、错字数、码位数）",
+    "未核对《永乐大典》底本的公版依据与作者的使用方式",
+    "未改动本仓库任何字体、注册表、缓存戳或正文"
+  ],
+  "probe": {
+    "dir": "docs/research/evidence/2026-11-30-cjk-ai-font-design-probe/",
+    "method": "probe_audit.py 的 analyze_glyph／pair_score 按上游 audit_glyphs.py 第 47–75、128–132 行逐行重写（不导入、不执行第三方脚本）；唯一偏离是笔宽代理按字体真实 unitsPerEm 换算（原脚本写死 1000）",
+    "inputs_sha256": {
+      "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607.ttf": "8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607",
+      "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.0c0f70094e1fff5b087d7cf43ed3c9d1eaa3ec08d53357851ec9dbf14cdda9d5.ttf": "0c0f70094e1fff5b087d7cf43ed3c9d1eaa3ec08d53357851ec9dbf14cdda9d5",
+      "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.3dcd649d957dc70f9faec567c29dbbdd0d260185b0c5f89770c31e9da2d2cf20.ttf": "3dcd649d957dc70f9faec567c29dbbdd0d260185b0c5f89770c31e9da2d2cf20",
+      "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.42b3af01bd0f523dd5d643adef296b1e2c7671aecd1865e191a1662ee210730f.ttf": "42b3af01bd0f523dd5d643adef296b1e2c7671aecd1865e191a1662ee210730f",
+      "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.6e57b2eeca1dbee8e3f4bc4c7b2b5b999606a3d658c3262d2189db8c2f66cb19.ttf": "6e57b2eeca1dbee8e3f4bc4c7b2b5b999606a3d658c3262d2189db8c2f66cb19",
+      "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.b99a754ff485b22866fe1c03a568ae2c904a319ed2287641027be75b1a0bda24.ttf": "b99a754ff485b22866fe1c03a568ae2c904a319ed2287641027be75b1a0bda24",
+      "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.f4355c73a6ac620830395003bb323f37a3278d43ff586d2192ae52f6cc71bd7f.ttf": "f4355c73a6ac620830395003bb323f37a3278d43ff586d2192ae52f6cc71bd7f",
+      "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.3409fd6cdebe85c58d60148d26acba80ec578831015b221e3101f3b794e752ab.ttf": "3409fd6cdebe85c58d60148d26acba80ec578831015b221e3101f3b794e752ab",
+      "/System/Library/Fonts/Supplemental/Songti.ttc": "dd2f0628d302f322a2e9c3cf3253d5e73f418275e1f1421c84a7c65ce5a87777",
+      "/System/Library/Fonts/STHeiti Medium.ttc": "2d37f927fb4c24a2ba4d318b903a607f6b7ad4e5f365c26aba6aaccb84038beb",
+      "/System/Library/Fonts/Hiragino Sans GB.ttc": "ca1e9bf621f13ddc4800bfb74d0124571dfc25a1678a28d6e7dbcf39fad2504a",
+      "/Users/jwj/Library/Fonts/HanaMinA.ttf": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7",
+      "/Users/jwj/Library/Fonts/HanaMinB.ttf": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+      "apps/guji-preview-grid/public/fonts/guji-plane0.ttf": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+      "apps/guji-preview-grid/public/fonts/guji-large.ttf": "fd0c14aaddc66fc93076e4bfcb21dbefc85e8db008aa80de3f708ff3f86bc88f",
+      "apps/guji-preview-grid/public/fonts/guji-plane2.ttf": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "apps/guji-preview-grid/public/fonts/guji-planef.ttf": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "docs/research/evidence/2026-11-30-cjk-ai-font-design-probe/historical-pairs.png": "aac7e77114642fb4bb202dc551cb394b228167fb32e3c825db7d4f7c66702d30",
+      "docs/research/evidence/2026-11-30-cjk-ai-font-design-probe/noise-floor.json": "1164e6b5a362b32646d216c964988d886f7b37995a7504aafa1aa71494645111",
+      "docs/research/evidence/2026-11-30-cjk-ai-font-design-probe/probe_audit.py": "13de2f8c9752c62995737d2253d3e8bcc549821b4dfce15579d1ae07ac2e4d7b",
+      "docs/research/evidence/2026-11-30-cjk-ai-font-design-probe/probe_noise.py": "db4745a44fa76868040a0167cd93768cc8fe1a3c4335bceae78335c2e03b8024",
+      "docs/research/evidence/2026-11-30-cjk-ai-font-design-probe/u21d4f-three-fonts.png": "2d3de108726fb072bc0b444b4c4d56bcb68bd32347c5b4b268c6771bb84c2206"
+    },
+    "historical_pairs": [
+      {
+        "glyph": "E719",
+        "codepoint": "U+E719",
+        "kind": "结构错误修正：v1 漏了文的点",
+        "earlier_font": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.8bbc734f4f7e842281379b229ac5831eea540081d19d8ef90fc646afe50f0607.ttf",
+        "later_font": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.0c0f70094e1fff5b087d7cf43ed3c9d1eaa3ec08d53357851ec9dbf14cdda9d5.ttf",
+        "earlier": {
+          "holes": 0,
+          "components": 2,
+          "stroke_w_upm": 32.0
+        },
+        "later": {
+          "holes": 0,
+          "components": 3,
+          "stroke_w_upm": 32.0
+        },
+        "later_equals_current_glyph": true,
+        "hole_count_changed": false,
+        "earlier_as_candidate_vs_later": {
+          "miss": 0.027,
+          "extra": 0.0,
+          "score": 0.053
+        },
+        "later_as_candidate_vs_earlier": {
+          "miss": 0.0,
+          "extra": 0.027,
+          "score": 0.053
+        },
+        "holes_components_by_raster_px": {
+          "128": {
+            "earlier": {
+              "holes": 0,
+              "components": 2,
+              "stroke_w_upm": 32.0
+            },
+            "later": {
+              "holes": 0,
+              "components": 3,
+              "stroke_w_upm": 32.0
+            }
+          },
+          "256": {
+            "earlier": {
+              "holes": 0,
+              "components": 2,
+              "stroke_w_upm": 32.0
+            },
+            "later": {
+              "holes": 0,
+              "components": 3,
+              "stroke_w_upm": 32.0
+            }
+          },
+          "512": {
+            "earlier": {
+              "holes": 0,
+              "components": 2,
+              "stroke_w_upm": 30.5
+            },
+            "later": {
+              "holes": 0,
+              "components": 3,
+              "stroke_w_upm": 30.5
+            }
+          }
+        }
+      },
+      {
+        "glyph": "E71A",
+        "codepoint": "U+E71A",
+        "kind": "设计修订：上抬高",
+        "earlier_font": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.3dcd649d957dc70f9faec567c29dbbdd0d260185b0c5f89770c31e9da2d2cf20.ttf",
+        "later_font": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.42b3af01bd0f523dd5d643adef296b1e2c7671aecd1865e191a1662ee210730f.ttf",
+        "earlier": {
+          "holes": 2,
+          "components": 2,
+          "stroke_w_upm": 32.0
+        },
+        "later": {
+          "holes": 2,
+          "components": 2,
+          "stroke_w_upm": 32.0
+        },
+        "later_equals_current_glyph": true,
+        "hole_count_changed": false,
+        "earlier_as_candidate_vs_later": {
+          "miss": 0.328,
+          "extra": 0.265,
+          "score": 1.186
+        },
+        "later_as_candidate_vs_earlier": {
+          "miss": 0.265,
+          "extra": 0.328,
+          "score": 1.186
+        },
+        "holes_components_by_raster_px": {
+          "128": {
+            "earlier": {
+              "holes": 2,
+              "components": 2,
+              "stroke_w_upm": 32.0
+            },
+            "later": {
+              "holes": 2,
+              "components": 2,
+              "stroke_w_upm": 32.0
+            }
+          },
+          "256": {
+            "earlier": {
+              "holes": 2,
+              "components": 2,
+              "stroke_w_upm": 24.0
+            },
+            "later": {
+              "holes": 2,
+              "components": 2,
+              "stroke_w_upm": 24.0
+            }
+          },
+          "512": {
+            "earlier": {
+              "holes": 2,
+              "components": 2,
+              "stroke_w_upm": 24.0
+            },
+            "later": {
+              "holes": 2,
+              "components": 2,
+              "stroke_w_upm": 24.0
+            }
+          }
+        }
+      },
+      {
+        "glyph": "E71D",
+        "codepoint": "U+E71D",
+        "kind": "设计修订：厶缩为 0.8",
+        "earlier_font": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.6e57b2eeca1dbee8e3f4bc4c7b2b5b999606a3d658c3262d2189db8c2f66cb19.ttf",
+        "later_font": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.b99a754ff485b22866fe1c03a568ae2c904a319ed2287641027be75b1a0bda24.ttf",
+        "earlier": {
+          "holes": 1,
+          "components": 2,
+          "stroke_w_upm": 32.0
+        },
+        "later": {
+          "holes": 0,
+          "components": 7,
+          "stroke_w_upm": 32.0
+        },
+        "later_equals_current_glyph": true,
+        "hole_count_changed": true,
+        "earlier_as_candidate_vs_later": {
+          "miss": 0.046,
+          "extra": 0.105,
+          "score": 1.132
+        },
+        "later_as_candidate_vs_earlier": {
+          "miss": 0.105,
+          "extra": 0.046,
+          "score": 1.132
+        },
+        "holes_components_by_raster_px": {
+          "128": {
+            "earlier": {
+              "holes": 1,
+              "components": 2,
+              "stroke_w_upm": 32.0
+            },
+            "later": {
+              "holes": 0,
+              "components": 7,
+              "stroke_w_upm": 32.0
+            }
+          },
+          "256": {
+            "earlier": {
+              "holes": 1,
+              "components": 2,
+              "stroke_w_upm": 28.8
+            },
+            "later": {
+              "holes": 0,
+              "components": 6,
+              "stroke_w_upm": 32.0
+            }
+          },
+          "512": {
+            "earlier": {
+              "holes": 1,
+              "components": 2,
+              "stroke_w_upm": 25.3
+            },
+            "later": {
+              "holes": 0,
+              "components": 7,
+              "stroke_w_upm": 28.0
+            }
+          }
+        }
+      },
+      {
+        "glyph": "E707",
+        "codepoint": "U+E707",
+        "kind": "设计修订：改用原生偏旁供体",
+        "earlier_font": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.f4355c73a6ac620830395003bb323f37a3278d43ff586d2192ae52f6cc71bd7f.ttf",
+        "later_font": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.3409fd6cdebe85c58d60148d26acba80ec578831015b221e3101f3b794e752ab.ttf",
+        "earlier": {
+          "holes": 4,
+          "components": 6,
+          "stroke_w_upm": 22.6
+        },
+        "later": {
+          "holes": 4,
+          "components": 6,
+          "stroke_w_upm": 32.0
+        },
+        "later_equals_current_glyph": true,
+        "hole_count_changed": false,
+        "earlier_as_candidate_vs_later": {
+          "miss": 0.184,
+          "extra": 0.029,
+          "score": 0.427
+        },
+        "later_as_candidate_vs_earlier": {
+          "miss": 0.029,
+          "extra": 0.184,
+          "score": 0.427
+        },
+        "holes_components_by_raster_px": {
+          "128": {
+            "earlier": {
+              "holes": 4,
+              "components": 6,
+              "stroke_w_upm": 22.6
+            },
+            "later": {
+              "holes": 4,
+              "components": 6,
+              "stroke_w_upm": 32.0
+            }
+          },
+          "256": {
+            "earlier": {
+              "holes": 4,
+              "components": 6,
+              "stroke_w_upm": 22.6
+            },
+            "later": {
+              "holes": 4,
+              "components": 6,
+              "stroke_w_upm": 32.0
+            }
+          },
+          "512": {
+            "earlier": {
+              "holes": 4,
+              "components": 6,
+              "stroke_w_upm": 20.0
+            },
+            "later": {
+              "holes": 4,
+              "components": 6,
+              "stroke_w_upm": 32.0
+            }
+          }
+        }
+      }
+    ],
+    "noise_floor": {
+      "faces": {
+        "Songti": {
+          "index": 4,
+          "family": "STSong",
+          "subfamily": "Regular",
+          "upm": 1000,
+          "cmap_size": 32965
+        },
+        "STHeiti": {
+          "index": 0,
+          "family": "Heiti TC",
+          "subfamily": "Medium",
+          "upm": 1000,
+          "cmap_size": 37274
+        },
+        "HiraginoSansGB": {
+          "index": 0,
+          "family": "Hiragino Sans GB W3",
+          "subfamily": "Regular",
+          "upm": 1000,
+          "cmap_size": 29318
+        }
+      },
+      "conditions": [
+        {
+          "candidate": "STSong Regular",
+          "reference": "guji-plane0.ttf",
+          "mapped_in_both": 73,
+          "empty_renders_excluded": 0,
+          "n": 73,
+          "score_median": 0.337,
+          "score_p90": 0.717,
+          "score_min": 0.0,
+          "score_max": 0.95,
+          "hole_count_mismatch": 2,
+          "component_count_diff_ge2": 5,
+          "share_of_scores_above_0_053": 0.918,
+          "top5": [
+            {
+              "char": "以",
+              "score": 0.95,
+              "holes_cand": 0,
+              "holes_ref": 0
+            },
+            {
+              "char": "清",
+              "score": 0.891,
+              "holes_cand": 2,
+              "holes_ref": 2
+            },
+            {
+              "char": "至",
+              "score": 0.838,
+              "holes_cand": 0,
+              "holes_ref": 0
+            },
+            {
+              "char": "癸",
+              "score": 0.801,
+              "holes_cand": 0,
+              "holes_ref": 0
+            },
+            {
+              "char": "和",
+              "score": 0.763,
+              "holes_cand": 1,
+              "holes_ref": 1
+            }
+          ]
+        },
+        {
+          "candidate": "Heiti TC Medium",
+          "reference": "guji-plane0.ttf",
+          "mapped_in_both": 73,
+          "empty_renders_excluded": 0,
+          "n": 73,
+          "score_median": 0.554,
+          "score_p90": 0.813,
+          "score_min": 0.196,
+          "score_max": 1.299,
+          "hole_count_mismatch": 5,
+          "component_count_diff_ge2": 11,
+          "share_of_scores_above_0_053": 1.0,
+          "top5": [
+            {
+              "char": "會",
+              "score": 1.299,
+              "holes_cand": 6,
+              "holes_ref": 4
+            },
+            {
+              "char": "畢",
+              "score": 1.165,
+              "holes_cand": 8,
+              "holes_ref": 6
+            },
+            {
+              "char": "少",
+              "score": 1.071,
+              "holes_cand": 0,
+              "holes_ref": 0
+            },
+            {
+              "char": "蘭",
+              "score": 0.996,
+              "holes_cand": 8,
+              "holes_ref": 6
+            },
+            {
+              "char": "雖",
+              "score": 0.907,
+              "holes_cand": 6,
+              "holes_ref": 6
+            }
+          ]
+        },
+        {
+          "candidate": "Hiragino Sans GB W3 Regular",
+          "reference": "guji-plane0.ttf",
+          "mapped_in_both": 73,
+          "empty_renders_excluded": 0,
+          "n": 73,
+          "score_median": 0.475,
+          "score_p90": 0.841,
+          "score_min": 0.15,
+          "score_max": 1.542,
+          "hole_count_mismatch": 2,
+          "component_count_diff_ge2": 9,
+          "share_of_scores_above_0_053": 1.0,
+          "top5": [
+            {
+              "char": "以",
+              "score": 1.542,
+              "holes_cand": 0,
+              "holes_ref": 0
+            },
+            {
+              "char": "流",
+              "score": 1.313,
+              "holes_cand": 0,
+              "holes_ref": 0
+            },
+            {
+              "char": "左",
+              "score": 1.28,
+              "holes_cand": 0,
+              "holes_ref": 0
+            },
+            {
+              "char": "歲",
+              "score": 1.156,
+              "holes_cand": 1,
+              "holes_ref": 0
+            },
+            {
+              "char": "至",
+              "score": 1.098,
+              "holes_cand": 0,
+              "holes_ref": 0
+            }
+          ]
+        }
+      ],
+      "our_standard_codepoints": [
+        {
+          "codepoint": "U+2BD6E",
+          "our_font": "guji-large.ttf",
+          "ours": {
+            "holes": 0,
+            "components": 2,
+            "stroke_w_upm": 48.0,
+            "empty_render": false
+          },
+          "references": [
+            {
+              "font": "guji-plane2.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 0,
+              "components": 2,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.189,
+                "extra": 0.389,
+                "score": 1.156
+              }
+            },
+            {
+              "font": "HanaMinA.ttf",
+              "covered": false
+            },
+            {
+              "font": "HanaMinB.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 0,
+              "components": 2,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.335,
+                "extra": 0.389,
+                "score": 1.448
+              }
+            }
+          ]
+        },
+        {
+          "codepoint": "U+2E85",
+          "our_font": "guji-large.ttf",
+          "ours": {
+            "holes": 0,
+            "components": 1,
+            "stroke_w_upm": 64.0,
+            "empty_render": false
+          },
+          "references": [
+            {
+              "font": "guji-plane2.ttf",
+              "covered": false
+            },
+            {
+              "font": "HanaMinA.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 0,
+              "components": 1,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.76,
+                "extra": 0.837,
+                "score": 3.193
+              }
+            },
+            {
+              "font": "HanaMinB.ttf",
+              "covered": false
+            }
+          ]
+        },
+        {
+          "codepoint": "U+2023F",
+          "our_font": "guji-large.ttf",
+          "ours": {
+            "holes": 2,
+            "components": 2,
+            "stroke_w_upm": 57.7,
+            "empty_render": false
+          },
+          "references": [
+            {
+              "font": "guji-plane2.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 2,
+              "components": 3,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.508,
+                "extra": 0.529,
+                "score": 2.075
+              }
+            },
+            {
+              "font": "HanaMinA.ttf",
+              "covered": false
+            },
+            {
+              "font": "HanaMinB.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 2,
+              "components": 3,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.616,
+                "extra": 0.568,
+                "score": 2.368
+              }
+            }
+          ]
+        },
+        {
+          "codepoint": "U+23C9D",
+          "our_font": "guji-large.ttf",
+          "ours": {
+            "holes": 0,
+            "components": 5,
+            "stroke_w_upm": 48.0,
+            "empty_render": false
+          },
+          "references": [
+            {
+              "font": "guji-plane2.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 0,
+              "components": 4,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.354,
+                "extra": 0.474,
+                "score": 1.657
+              }
+            },
+            {
+              "font": "HanaMinA.ttf",
+              "covered": false
+            },
+            {
+              "font": "HanaMinB.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 0,
+              "components": 2,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.461,
+                "extra": 0.467,
+                "score": 2.096
+              }
+            }
+          ]
+        },
+        {
+          "codepoint": "U+201DD",
+          "our_font": "guji-large.ttf",
+          "ours": {
+            "holes": 1,
+            "components": 4,
+            "stroke_w_upm": 64.0,
+            "empty_render": false
+          },
+          "references": [
+            {
+              "font": "guji-plane2.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 1,
+              "components": 4,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.536,
+                "extra": 0.571,
+                "score": 2.214
+              }
+            },
+            {
+              "font": "HanaMinA.ttf",
+              "covered": false
+            },
+            {
+              "font": "HanaMinB.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 1,
+              "components": 4,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.573,
+                "extra": 0.606,
+                "score": 2.357
+              }
+            }
+          ]
+        },
+        {
+          "codepoint": "U+20AA5",
+          "our_font": "guji-large.ttf",
+          "ours": {
+            "holes": 2,
+            "components": 3,
+            "stroke_w_upm": 48.0,
+            "empty_render": false
+          },
+          "references": [
+            {
+              "font": "guji-plane2.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 2,
+              "components": 5,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.332,
+                "extra": 0.331,
+                "score": 1.445
+              }
+            },
+            {
+              "font": "HanaMinA.ttf",
+              "covered": false
+            },
+            {
+              "font": "HanaMinB.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 2,
+              "components": 6,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.369,
+                "extra": 0.294,
+                "score": 1.567
+              }
+            }
+          ]
+        },
+        {
+          "codepoint": "U+2C1CC",
+          "our_font": "guji-large.ttf",
+          "ours": {
+            "holes": 2,
+            "components": 3,
+            "stroke_w_upm": 48.0,
+            "empty_render": false
+          },
+          "references": [
+            {
+              "font": "guji-plane2.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 2,
+              "components": 3,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.27,
+                "extra": 0.249,
+                "score": 1.038
+              }
+            },
+            {
+              "font": "HanaMinA.ttf",
+              "covered": false
+            },
+            {
+              "font": "HanaMinB.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 2,
+              "components": 3,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.435,
+                "extra": 0.291,
+                "score": 1.452
+              }
+            }
+          ]
+        },
+        {
+          "codepoint": "U+2174F",
+          "our_font": "guji-large.ttf",
+          "ours": {
+            "holes": 2,
+            "components": 3,
+            "stroke_w_upm": 50.6,
+            "empty_render": false
+          },
+          "references": [
+            {
+              "font": "guji-plane2.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 2,
+              "components": 4,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.318,
+                "extra": 0.409,
+                "score": 1.453
+              }
+            },
+            {
+              "font": "HanaMinA.ttf",
+              "covered": false
+            },
+            {
+              "font": "HanaMinB.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 2,
+              "components": 2,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.305,
+                "extra": 0.362,
+                "score": 1.334
+              }
+            }
+          ]
+        },
+        {
+          "codepoint": "U+21D4F",
+          "our_font": "guji-large.ttf",
+          "ours": {
+            "holes": 1,
+            "components": 1,
+            "stroke_w_upm": 71.6,
+            "empty_render": false
+          },
+          "references": [
+            {
+              "font": "guji-plane2.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 0,
+              "components": 2,
+              "hole_count_mismatch": true,
+              "score_ours_vs_ref": {
+                "miss": 0.082,
+                "extra": 0.295,
+                "score": 1.103
+              }
+            },
+            {
+              "font": "HanaMinA.ttf",
+              "covered": false
+            },
+            {
+              "font": "HanaMinB.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 0,
+              "components": 3,
+              "hole_count_mismatch": true,
+              "score_ours_vs_ref": {
+                "miss": 0.116,
+                "extra": 0.327,
+                "score": 1.356
+              }
+            }
+          ]
+        },
+        {
+          "codepoint": "U+313BC",
+          "our_font": "guji-plane2.ttf",
+          "ours": {
+            "holes": 3,
+            "components": 2,
+            "stroke_w_upm": 32.0,
+            "empty_render": false
+          },
+          "references": [
+            {
+              "font": "guji-plane2.ttf",
+              "covered": true,
+              "empty_render": false,
+              "holes": 3,
+              "components": 2,
+              "hole_count_mismatch": false,
+              "score_ours_vs_ref": {
+                "miss": 0.0,
+                "extra": 0.0,
+                "score": 0.0
+              }
+            },
+            {
+              "font": "HanaMinA.ttf",
+              "covered": false
+            },
+            {
+              "font": "HanaMinB.ttf",
+              "covered": false
+            }
+          ]
+        }
+      ]
+    },
+    "standard_codepoint_coverage": [
+      {
+        "codepoint": "U+2BD6E",
+        "our_font": "guji-large",
+        "ours": {
+          "holes": 0,
+          "components": 2
+        },
+        "coverage": {
+          "guji-large": true,
+          "guji-plane0": false,
+          "guji-plane2": true,
+          "guji-planef": false,
+          "Songti.ttc(face 4 STSong Regular)": false,
+          "HanaMinA.ttf": false,
+          "HanaMinB.ttf": true
+        },
+        "references": {
+          "guji-plane2": {
+            "holes": 0,
+            "components": 2,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.189,
+              "extra": 0.389,
+              "score": 1.156
+            }
+          },
+          "HanaMinB.ttf": {
+            "holes": 0,
+            "components": 2,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.335,
+              "extra": 0.389,
+              "score": 1.448
+            }
+          }
+        }
+      },
+      {
+        "codepoint": "U+2E85",
+        "our_font": "guji-large",
+        "ours": {
+          "holes": 0,
+          "components": 1
+        },
+        "coverage": {
+          "guji-large": true,
+          "guji-plane0": true,
+          "guji-plane2": false,
+          "guji-planef": false,
+          "Songti.ttc(face 4 STSong Regular)": false,
+          "HanaMinA.ttf": true,
+          "HanaMinB.ttf": false
+        },
+        "references": {
+          "HanaMinA.ttf": {
+            "holes": 0,
+            "components": 1,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.76,
+              "extra": 0.837,
+              "score": 3.193
+            }
+          }
+        }
+      },
+      {
+        "codepoint": "U+2023F",
+        "our_font": "guji-large",
+        "ours": {
+          "holes": 2,
+          "components": 2
+        },
+        "coverage": {
+          "guji-large": true,
+          "guji-plane0": false,
+          "guji-plane2": true,
+          "guji-planef": false,
+          "Songti.ttc(face 4 STSong Regular)": false,
+          "HanaMinA.ttf": false,
+          "HanaMinB.ttf": true
+        },
+        "references": {
+          "guji-plane2": {
+            "holes": 2,
+            "components": 3,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.508,
+              "extra": 0.529,
+              "score": 2.075
+            }
+          },
+          "HanaMinB.ttf": {
+            "holes": 2,
+            "components": 3,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.616,
+              "extra": 0.568,
+              "score": 2.368
+            }
+          }
+        }
+      },
+      {
+        "codepoint": "U+23C9D",
+        "our_font": "guji-large",
+        "ours": {
+          "holes": 0,
+          "components": 5
+        },
+        "coverage": {
+          "guji-large": true,
+          "guji-plane0": false,
+          "guji-plane2": true,
+          "guji-planef": false,
+          "Songti.ttc(face 4 STSong Regular)": false,
+          "HanaMinA.ttf": false,
+          "HanaMinB.ttf": true
+        },
+        "references": {
+          "guji-plane2": {
+            "holes": 0,
+            "components": 4,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.354,
+              "extra": 0.474,
+              "score": 1.657
+            }
+          },
+          "HanaMinB.ttf": {
+            "holes": 0,
+            "components": 2,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.461,
+              "extra": 0.467,
+              "score": 2.096
+            }
+          }
+        }
+      },
+      {
+        "codepoint": "U+201DD",
+        "our_font": "guji-large",
+        "ours": {
+          "holes": 1,
+          "components": 4
+        },
+        "coverage": {
+          "guji-large": true,
+          "guji-plane0": false,
+          "guji-plane2": true,
+          "guji-planef": false,
+          "Songti.ttc(face 4 STSong Regular)": false,
+          "HanaMinA.ttf": false,
+          "HanaMinB.ttf": true
+        },
+        "references": {
+          "guji-plane2": {
+            "holes": 1,
+            "components": 4,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.536,
+              "extra": 0.571,
+              "score": 2.214
+            }
+          },
+          "HanaMinB.ttf": {
+            "holes": 1,
+            "components": 4,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.573,
+              "extra": 0.606,
+              "score": 2.357
+            }
+          }
+        }
+      },
+      {
+        "codepoint": "U+20AA5",
+        "our_font": "guji-large",
+        "ours": {
+          "holes": 2,
+          "components": 3
+        },
+        "coverage": {
+          "guji-large": true,
+          "guji-plane0": false,
+          "guji-plane2": true,
+          "guji-planef": false,
+          "Songti.ttc(face 4 STSong Regular)": false,
+          "HanaMinA.ttf": false,
+          "HanaMinB.ttf": true
+        },
+        "references": {
+          "guji-plane2": {
+            "holes": 2,
+            "components": 5,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.332,
+              "extra": 0.331,
+              "score": 1.445
+            }
+          },
+          "HanaMinB.ttf": {
+            "holes": 2,
+            "components": 6,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.369,
+              "extra": 0.294,
+              "score": 1.567
+            }
+          }
+        }
+      },
+      {
+        "codepoint": "U+2C1CC",
+        "our_font": "guji-large",
+        "ours": {
+          "holes": 2,
+          "components": 3
+        },
+        "coverage": {
+          "guji-large": true,
+          "guji-plane0": false,
+          "guji-plane2": true,
+          "guji-planef": false,
+          "Songti.ttc(face 4 STSong Regular)": false,
+          "HanaMinA.ttf": false,
+          "HanaMinB.ttf": true
+        },
+        "references": {
+          "guji-plane2": {
+            "holes": 2,
+            "components": 3,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.27,
+              "extra": 0.249,
+              "score": 1.038
+            }
+          },
+          "HanaMinB.ttf": {
+            "holes": 2,
+            "components": 3,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.435,
+              "extra": 0.291,
+              "score": 1.452
+            }
+          }
+        }
+      },
+      {
+        "codepoint": "U+2174F",
+        "our_font": "guji-large",
+        "ours": {
+          "holes": 2,
+          "components": 3
+        },
+        "coverage": {
+          "guji-large": true,
+          "guji-plane0": false,
+          "guji-plane2": true,
+          "guji-planef": false,
+          "Songti.ttc(face 4 STSong Regular)": false,
+          "HanaMinA.ttf": false,
+          "HanaMinB.ttf": true
+        },
+        "references": {
+          "guji-plane2": {
+            "holes": 2,
+            "components": 4,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.318,
+              "extra": 0.409,
+              "score": 1.453
+            }
+          },
+          "HanaMinB.ttf": {
+            "holes": 2,
+            "components": 2,
+            "hole_count_equal": true,
+            "score_ours_vs_ref": {
+              "miss": 0.305,
+              "extra": 0.362,
+              "score": 1.334
+            }
+          }
+        }
+      },
+      {
+        "codepoint": "U+21D4F",
+        "our_font": "guji-large",
+        "ours": {
+          "holes": 1,
+          "components": 1
+        },
+        "coverage": {
+          "guji-large": true,
+          "guji-plane0": false,
+          "guji-plane2": true,
+          "guji-planef": false,
+          "Songti.ttc(face 4 STSong Regular)": false,
+          "HanaMinA.ttf": false,
+          "HanaMinB.ttf": true
+        },
+        "references": {
+          "guji-plane2": {
+            "holes": 0,
+            "components": 2,
+            "hole_count_equal": false,
+            "score_ours_vs_ref": {
+              "miss": 0.082,
+              "extra": 0.295,
+              "score": 1.103
+            }
+          },
+          "HanaMinB.ttf": {
+            "holes": 0,
+            "components": 3,
+            "hole_count_equal": false,
+            "score_ours_vs_ref": {
+              "miss": 0.116,
+              "extra": 0.327,
+              "score": 1.356
+            }
+          }
+        }
+      },
+      {
+        "codepoint": "U+313BC",
+        "our_font": "guji-plane2",
+        "ours": {
+          "holes": 3,
+          "components": 2
+        },
+        "coverage": {
+          "guji-large": false,
+          "guji-plane0": false,
+          "guji-plane2": true,
+          "guji-planef": false,
+          "Songti.ttc(face 4 STSong Regular)": false,
+          "HanaMinA.ttf": false,
+          "HanaMinB.ttf": false
+        },
+        "references": {}
+      }
+    ],
+    "sanity_hole_counts": {
+      "口": 1,
+      "日": 2,
+      "目": 3,
+      "回": 2,
+      "文": 1
+    },
+    "discarded_runs": "探针过程中有两轮结果作废：一轮把 Songti.ttc 第 0 字面（Songti SC Black，经 Pillow 渲染为空）当成宋体 Regular，另一轮把字面序号误作码位传给 HanaMin 比较。本文件只记录修正后的重跑结果。",
+    "limitations": [
+      "历史字形对只有 4 组，其中只有 E719 v1 是结构错误，其余 3 组是设计修订；只能看方向，不是基准测试",
+      "噪声底的参考字体是 macOS 的 STSong Regular、Heiti TC Medium、Hiragino Sans GB W3，不是 skill 使用的国标楷体；它的真实噪声底没有测",
+      "孔洞与连通块计数在 128 px 渲染后归一化到 88 px 栅格上做，遵循原脚本的固定分辨率；笔宽代理在该分辨率下取值量化（常见恰为 32.0）",
+      "参考字体只查了本仓库四份字体、Songti.ttc 第 4 字面与 HanaMinA／B 的 cmap；未查 GSUB、format-14 或未映射字形"
+    ],
+    "skill_cjk_filter": {
+      "rule": "audit_glyphs.py:23-24 等处的 is_cjk_ideograph：0x3400–0x9FFF、0xF900–0xFAFF、0x20000–0x323AF",
+      "effect": "范围外的码位在 load_chars／load_repertoire 处被直接过滤，不报错；PUA 与 plane 15／16 私用码全部落在外面",
+      "our_fonts": {
+        "guji-large.ttf": {
+          "cmap": 49416,
+          "admitted_by_is_cjk_ideograph": 49317,
+          "silently_excluded": 99
+        },
+        "guji-plane0.ttf": {
+          "cmap": 30729,
+          "admitted_by_is_cjk_ideograph": 27659,
+          "silently_excluded": 3070
+        },
+        "guji-plane2.ttf": {
+          "cmap": 61229,
+          "admitted_by_is_cjk_ideograph": 60926,
+          "silently_excluded": 303
+        },
+        "guji-planef.ttf": {
+          "cmap": 42620,
+          "admitted_by_is_cjk_ideograph": 0,
+          "silently_excluded": 42620
+        }
+      }
+    }
+  },
+  "repo_font_tables": {
+    "checked_at": "2026-11-30T11:36:22+08:00",
+    "method": "fontTools 4.68.0 只读打开；哈希见 probe.inputs_sha256",
+    "fonts": {
+      "guji-large.ttf": {
+        "upm": 1024,
+        "cmap": 49416,
+        "smp": 24557,
+        "pua_plane0": 0,
+        "pua_plane15_16": 0,
+        "has_vmtx": false,
+        "has_vhea": false,
+        "has_gpos": true,
+        "has_gsub": true
+      },
+      "guji-plane0.ttf": {
+        "upm": 1024,
+        "cmap": 30729,
+        "smp": 0,
+        "pua_plane0": 146,
+        "pua_plane15_16": 0,
+        "has_vmtx": true,
+        "has_vhea": true,
+        "has_gpos": false,
+        "has_gsub": true
+      },
+      "guji-plane2.ttf": {
+        "upm": 1024,
+        "cmap": 61229,
+        "smp": 61056,
+        "pua_plane0": 0,
+        "pua_plane15_16": 0,
+        "has_vmtx": false,
+        "has_vhea": false,
+        "has_gpos": false,
+        "has_gsub": false
+      },
+      "guji-planef.ttf": {
+        "upm": 1024,
+        "cmap": 42620,
+        "smp": 42525,
+        "pua_plane0": 0,
+        "pua_plane15_16": 42525,
+        "has_vmtx": false,
+        "has_vhea": false,
+        "has_gpos": false,
+        "has_gsub": false
+      }
+    }
+  }
+}

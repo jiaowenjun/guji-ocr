@@ -1,0 +1,569 @@
+{
+  "faces": {
+    "Songti": {
+      "index": 4,
+      "family": "STSong",
+      "subfamily": "Regular",
+      "upm": 1000,
+      "cmap_size": 32965
+    },
+    "STHeiti": {
+      "index": 0,
+      "family": "Heiti TC",
+      "subfamily": "Medium",
+      "upm": 1000,
+      "cmap_size": 37274
+    },
+    "HiraginoSansGB": {
+      "index": 0,
+      "family": "Hiragino Sans GB W3",
+      "subfamily": "Regular",
+      "upm": 1000,
+      "cmap_size": 29318
+    }
+  },
+  "conditions": [
+    {
+      "candidate": "STSong Regular",
+      "reference": "guji-plane0.ttf",
+      "mapped_in_both": 73,
+      "empty_renders_excluded": 0,
+      "n": 73,
+      "score_median": 0.337,
+      "score_p90": 0.717,
+      "score_min": 0.0,
+      "score_max": 0.95,
+      "hole_count_mismatch": 2,
+      "component_count_diff_ge2": 5,
+      "share_of_scores_above_0_053": 0.918,
+      "top5": [
+        {
+          "char": "以",
+          "score": 0.95,
+          "holes_cand": 0,
+          "holes_ref": 0
+        },
+        {
+          "char": "清",
+          "score": 0.891,
+          "holes_cand": 2,
+          "holes_ref": 2
+        },
+        {
+          "char": "至",
+          "score": 0.838,
+          "holes_cand": 0,
+          "holes_ref": 0
+        },
+        {
+          "char": "癸",
+          "score": 0.801,
+          "holes_cand": 0,
+          "holes_ref": 0
+        },
+        {
+          "char": "和",
+          "score": 0.763,
+          "holes_cand": 1,
+          "holes_ref": 1
+        }
+      ]
+    },
+    {
+      "candidate": "Heiti TC Medium",
+      "reference": "guji-plane0.ttf",
+      "mapped_in_both": 73,
+      "empty_renders_excluded": 0,
+      "n": 73,
+      "score_median": 0.554,
+      "score_p90": 0.813,
+      "score_min": 0.196,
+      "score_max": 1.299,
+      "hole_count_mismatch": 5,
+      "component_count_diff_ge2": 11,
+      "share_of_scores_above_0_053": 1.0,
+      "top5": [
+        {
+          "char": "會",
+          "score": 1.299,
+          "holes_cand": 6,
+          "holes_ref": 4
+        },
+        {
+          "char": "畢",
+          "score": 1.165,
+          "holes_cand": 8,
+          "holes_ref": 6
+        },
+        {
+          "char": "少",
+          "score": 1.071,
+          "holes_cand": 0,
+          "holes_ref": 0
+        },
+        {
+          "char": "蘭",
+          "score": 0.996,
+          "holes_cand": 8,
+          "holes_ref": 6
+        },
+        {
+          "char": "雖",
+          "score": 0.907,
+          "holes_cand": 6,
+          "holes_ref": 6
+        }
+      ]
+    },
+    {
+      "candidate": "Hiragino Sans GB W3 Regular",
+      "reference": "guji-plane0.ttf",
+      "mapped_in_both": 73,
+      "empty_renders_excluded": 0,
+      "n": 73,
+      "score_median": 0.475,
+      "score_p90": 0.841,
+      "score_min": 0.15,
+      "score_max": 1.542,
+      "hole_count_mismatch": 2,
+      "component_count_diff_ge2": 9,
+      "share_of_scores_above_0_053": 1.0,
+      "top5": [
+        {
+          "char": "以",
+          "score": 1.542,
+          "holes_cand": 0,
+          "holes_ref": 0
+        },
+        {
+          "char": "流",
+          "score": 1.313,
+          "holes_cand": 0,
+          "holes_ref": 0
+        },
+        {
+          "char": "左",
+          "score": 1.28,
+          "holes_cand": 0,
+          "holes_ref": 0
+        },
+        {
+          "char": "歲",
+          "score": 1.156,
+          "holes_cand": 1,
+          "holes_ref": 0
+        },
+        {
+          "char": "至",
+          "score": 1.098,
+          "holes_cand": 0,
+          "holes_ref": 0
+        }
+      ]
+    }
+  ],
+  "our_standard_codepoints": [
+    {
+      "codepoint": "U+2BD6E",
+      "our_font": "guji-large.ttf",
+      "ours": {
+        "holes": 0,
+        "components": 2,
+        "stroke_w_upm": 48.0,
+        "empty_render": false
+      },
+      "references": [
+        {
+          "font": "guji-plane2.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 0,
+          "components": 2,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.189,
+            "extra": 0.389,
+            "score": 1.156
+          }
+        },
+        {
+          "font": "HanaMinA.ttf",
+          "covered": false
+        },
+        {
+          "font": "HanaMinB.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 0,
+          "components": 2,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.335,
+            "extra": 0.389,
+            "score": 1.448
+          }
+        }
+      ]
+    },
+    {
+      "codepoint": "U+2E85",
+      "our_font": "guji-large.ttf",
+      "ours": {
+        "holes": 0,
+        "components": 1,
+        "stroke_w_upm": 64.0,
+        "empty_render": false
+      },
+      "references": [
+        {
+          "font": "guji-plane2.ttf",
+          "covered": false
+        },
+        {
+          "font": "HanaMinA.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 0,
+          "components": 1,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.76,
+            "extra": 0.837,
+            "score": 3.193
+          }
+        },
+        {
+          "font": "HanaMinB.ttf",
+          "covered": false
+        }
+      ]
+    },
+    {
+      "codepoint": "U+2023F",
+      "our_font": "guji-large.ttf",
+      "ours": {
+        "holes": 2,
+        "components": 2,
+        "stroke_w_upm": 57.7,
+        "empty_render": false
+      },
+      "references": [
+        {
+          "font": "guji-plane2.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 2,
+          "components": 3,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.508,
+            "extra": 0.529,
+            "score": 2.075
+          }
+        },
+        {
+          "font": "HanaMinA.ttf",
+          "covered": false
+        },
+        {
+          "font": "HanaMinB.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 2,
+          "components": 3,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.616,
+            "extra": 0.568,
+            "score": 2.368
+          }
+        }
+      ]
+    },
+    {
+      "codepoint": "U+23C9D",
+      "our_font": "guji-large.ttf",
+      "ours": {
+        "holes": 0,
+        "components": 5,
+        "stroke_w_upm": 48.0,
+        "empty_render": false
+      },
+      "references": [
+        {
+          "font": "guji-plane2.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 0,
+          "components": 4,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.354,
+            "extra": 0.474,
+            "score": 1.657
+          }
+        },
+        {
+          "font": "HanaMinA.ttf",
+          "covered": false
+        },
+        {
+          "font": "HanaMinB.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 0,
+          "components": 2,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.461,
+            "extra": 0.467,
+            "score": 2.096
+          }
+        }
+      ]
+    },
+    {
+      "codepoint": "U+201DD",
+      "our_font": "guji-large.ttf",
+      "ours": {
+        "holes": 1,
+        "components": 4,
+        "stroke_w_upm": 64.0,
+        "empty_render": false
+      },
+      "references": [
+        {
+          "font": "guji-plane2.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 1,
+          "components": 4,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.536,
+            "extra": 0.571,
+            "score": 2.214
+          }
+        },
+        {
+          "font": "HanaMinA.ttf",
+          "covered": false
+        },
+        {
+          "font": "HanaMinB.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 1,
+          "components": 4,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.573,
+            "extra": 0.606,
+            "score": 2.357
+          }
+        }
+      ]
+    },
+    {
+      "codepoint": "U+20AA5",
+      "our_font": "guji-large.ttf",
+      "ours": {
+        "holes": 2,
+        "components": 3,
+        "stroke_w_upm": 48.0,
+        "empty_render": false
+      },
+      "references": [
+        {
+          "font": "guji-plane2.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 2,
+          "components": 5,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.332,
+            "extra": 0.331,
+            "score": 1.445
+          }
+        },
+        {
+          "font": "HanaMinA.ttf",
+          "covered": false
+        },
+        {
+          "font": "HanaMinB.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 2,
+          "components": 6,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.369,
+            "extra": 0.294,
+            "score": 1.567
+          }
+        }
+      ]
+    },
+    {
+      "codepoint": "U+2C1CC",
+      "our_font": "guji-large.ttf",
+      "ours": {
+        "holes": 2,
+        "components": 3,
+        "stroke_w_upm": 48.0,
+        "empty_render": false
+      },
+      "references": [
+        {
+          "font": "guji-plane2.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 2,
+          "components": 3,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.27,
+            "extra": 0.249,
+            "score": 1.038
+          }
+        },
+        {
+          "font": "HanaMinA.ttf",
+          "covered": false
+        },
+        {
+          "font": "HanaMinB.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 2,
+          "components": 3,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.435,
+            "extra": 0.291,
+            "score": 1.452
+          }
+        }
+      ]
+    },
+    {
+      "codepoint": "U+2174F",
+      "our_font": "guji-large.ttf",
+      "ours": {
+        "holes": 2,
+        "components": 3,
+        "stroke_w_upm": 50.6,
+        "empty_render": false
+      },
+      "references": [
+        {
+          "font": "guji-plane2.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 2,
+          "components": 4,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.318,
+            "extra": 0.409,
+            "score": 1.453
+          }
+        },
+        {
+          "font": "HanaMinA.ttf",
+          "covered": false
+        },
+        {
+          "font": "HanaMinB.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 2,
+          "components": 2,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.305,
+            "extra": 0.362,
+            "score": 1.334
+          }
+        }
+      ]
+    },
+    {
+      "codepoint": "U+21D4F",
+      "our_font": "guji-large.ttf",
+      "ours": {
+        "holes": 1,
+        "components": 1,
+        "stroke_w_upm": 71.6,
+        "empty_render": false
+      },
+      "references": [
+        {
+          "font": "guji-plane2.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 0,
+          "components": 2,
+          "hole_count_mismatch": true,
+          "score_ours_vs_ref": {
+            "miss": 0.082,
+            "extra": 0.295,
+            "score": 1.103
+          }
+        },
+        {
+          "font": "HanaMinA.ttf",
+          "covered": false
+        },
+        {
+          "font": "HanaMinB.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 0,
+          "components": 3,
+          "hole_count_mismatch": true,
+          "score_ours_vs_ref": {
+            "miss": 0.116,
+            "extra": 0.327,
+            "score": 1.356
+          }
+        }
+      ]
+    },
+    {
+      "codepoint": "U+313BC",
+      "our_font": "guji-plane2.ttf",
+      "ours": {
+        "holes": 3,
+        "components": 2,
+        "stroke_w_upm": 32.0,
+        "empty_render": false
+      },
+      "references": [
+        {
+          "font": "guji-plane2.ttf",
+          "covered": true,
+          "empty_render": false,
+          "holes": 3,
+          "components": 2,
+          "hole_count_mismatch": false,
+          "score_ours_vs_ref": {
+            "miss": 0.0,
+            "extra": 0.0,
+            "score": 0.0
+          }
+        },
+        {
+          "font": "HanaMinA.ttf",
+          "covered": false
+        },
+        {
+          "font": "HanaMinB.ttf",
+          "covered": false
+        }
+      ]
+    }
+  ]
+}
