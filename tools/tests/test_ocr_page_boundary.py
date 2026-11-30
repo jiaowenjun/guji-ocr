@@ -68,7 +68,7 @@ class PageBoundaryTest(unittest.TestCase):
     def test_real_420_contract_keeps_open_bracket_with_verified_first_character(self):
         with (
             mock.patch.object(k, "_ocr_cache_read", side_effect=self.page_ocr),
-            mock.patch.object(k, "_page_sha", return_value=self.data["scan_sha256"]),
+            mock.patch.object(k, "_site_page_sha", return_value=self.data["scan_sha256"]),
             mock.patch.object(k, "_page_boundary_reviews", return_value={"420": self.data["review"]}),
         ):
             bands, note = k._trim_bands_to_page(420, [[self.data["text"]]], object())
@@ -79,7 +79,7 @@ class PageBoundaryTest(unittest.TestCase):
     def test_unverified_420_gap_persists_review_comment_without_guessing(self):
         with (
             mock.patch.object(k, "_ocr_cache_read", side_effect=self.page_ocr),
-            mock.patch.object(k, "_page_sha", return_value=self.data["scan_sha256"]),
+            mock.patch.object(k, "_site_page_sha", return_value=self.data["scan_sha256"]),
             mock.patch.object(k, "_page_boundary_reviews", return_value={}),
         ):
             bands, note = k._trim_bands_to_page(420, [[self.data["text"]]], object())

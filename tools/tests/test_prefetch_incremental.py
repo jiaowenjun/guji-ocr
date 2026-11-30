@@ -55,7 +55,7 @@ class PrefetchOnlyWhatIsMissingTest(unittest.TestCase):
                  mock.patch.object(kangxi_svg_cache, "cache_page_svgs",
                                    return_value={"hit": 0, "adopt": 0, "fetch": 0, "error": 0}), \
                  mock.patch.object(kangxi_svg_cache, "pick_svg_dir", return_value=Path(td)), \
-                 mock.patch.object(scan_grid, "scan_grid", grid) as warm, \
+                 mock.patch.object(kpt, "_original_call", grid) as warm, \
                  mock.patch.object(kpt, "page_columns", return_value={"majors": [{}] * 8},
                                    **({"side_effect": columns_error} if columns_error else {})) as columns:
                 sub.run.return_value.returncode = fetch_rc
@@ -80,9 +80,7 @@ class PrefetchOnlyWhatIsMissingTest(unittest.TestCase):
         """预热走校对页同一份磁盘缓存；下一页还没进清单，所以直接把原图交给它。"""
         _, _, _, _, warm, _ = self.run_pipeline()
         warm.assert_called_once()
-        self.assertEqual(warm.call_args.args[0], {"page": 1070, "rings": True})
-        self.assertEqual(warm.call_args.kwargs["cache"], kpt.paths.SCAN_GRID_CACHE_DIR)
-        self.assertEqual(warm.call_args.kwargs["image"].name, "1070.jpg")
+        self.assertEqual(warm.call_args.args, ("grid", 1070))
 
     def test_page_not_in_the_store_is_crawled_then_reopened(self):
         steps, sub, opened, _, _, _ = self.run_pipeline(page_missing=True)
@@ -158,7 +156,7 @@ class ColumnSegmentationCacheTest(unittest.TestCase):
             "block": [123, 178, 1081, 1557], "pitch": 59.0, "majors": [{"x1": 958, "x2": 1074, "minors": [{"chars_est": 23}]}]}
         with mock.patch.object(kpt, "page_image", return_value=kpt.PageImage(self.img, "登记值不用")), \
              mock.patch.object(kpt, "_column_seg", return_value=seg):
-            return seg, kpt.page_columns(1070)
+            return seg, kpt.page_columns(1070, source="site")
 
     def test_first_measures_and_stores_then_hits_the_store(self):
         seg, first = self.measure()

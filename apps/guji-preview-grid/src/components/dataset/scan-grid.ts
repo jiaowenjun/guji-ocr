@@ -27,6 +27,7 @@ export interface ScanRing {
   conflict?: { label: string; extra: number };
 }
 export interface ScanGrid {
+  source?: { requested: "site" | "original"; kind: "site" | "original"; fallback_reason: string | null };
   frame?: {
     quad: Array<[number, number]>;
     provider: string;

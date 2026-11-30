@@ -8,6 +8,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dataset"))
 import kangxi_page_tool as kpt
+import original_ocr as original
+
+SOURCE = {"requested": "original", "kind": "original", "fallback_reason": None}
 
 
 class ShortPageContinuationTest(unittest.TestCase):
@@ -33,15 +36,25 @@ class ShortPageContinuationTest(unittest.TestCase):
         db = root / "crawl.sqlite3"
         kpt.kangxi_store.KangxiStore(db).save_entry("些", {"text_paragraphs": self.paragraphs})
         self.store = kpt.kangxi_store.KangxiStore(db, readonly=True)
+        self.image = root / "0371.jpg"
+        self.image.write_bytes(b"scan")
         for p in (patch.object(kpt, "ANNOTATIONS", self.annotations),
                   patch.object(kpt.paths, "OCR_CACHE_DIR", self.cache),
                   patch.object(kpt, "_page_sha", return_value="scan-sha"),
+                  patch.object(original, "image_for", return_value=(self.image, SOURCE)),
+                  patch.object(original, "signature", return_value="algorithm"),
+                  patch.object(kpt, "_original_call", side_effect=AssertionError("must not start inference")),
                   patch.object(kpt, "ocr_submit_markdown", side_effect=AssertionError("must not submit OCR"))):
             p.start()
             self.addCleanup(p.stop)
 
-    def write_ocr(self, markdown, sha="scan-sha"):
-        (self.cache / "0371.json").write_text(json.dumps({"sha256": sha, "markdown": markdown}))
+    def write_ocr(self, markdown, sha=None):
+        result = {"ok": True, "page": 371, "source": SOURCE,
+                  "sha256": sha or original.digest(self.image), "algorithm": original.signature(),
+                  "model": original.MODEL_ID, "fetched_at": "2026-11-30",
+                  "markdown": markdown, "columns": {"majors": []}}
+        original.cache_path(371).parent.mkdir(parents=True, exist_ok=True)
+        kpt._atomic_json(original.cache_path(371), result)
 
     def test_page371_recovers_entire_remainder_before_new_headword(self):
         expected = [self.paragraphs[0].removeprefix("【廣韻】"), *self.paragraphs[1:]]

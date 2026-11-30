@@ -741,7 +741,7 @@ def _scan_for(page: int, store: kangxi_store.KangxiStore) -> tuple[Path | None, 
     return None, ""
 
 
-def _page_sha(page: int, store: kangxi_store.KangxiStore) -> str:
+def _site_page_sha(page: int, store: kangxi_store.KangxiStore) -> str:
     """当前图 sha 的两级登记值查找（store 优先，回退 manifest），不查文件存在。
 
     与 _scan_for 的分工：_scan_for 找「实际可用文件」（img 与 sha 同源返回，
@@ -756,6 +756,27 @@ def _page_sha(page: int, store: kangxi_store.KangxiStore) -> str:
     return ""
 
 
+def _page_sha(page: int, store: kangxi_store.KangxiStore) -> str:
+    found = page_image(page, store)
+    return found.sha256 if found else ""
+
+
+def _original_call(action: str, page: int, *, force=False) -> dict:
+    """Run numerical dependencies in the same environment as proofreading."""
+    python = os.environ.get("GUJI_SCAN_PYTHON") or str(REPO / "var/venvs/scan-grid/bin/python")
+    args = [python, str(HERE / "original_ocr.py"), action, "--page", str(page)]
+    if force:
+        args.append("--force")
+    try:
+        completed = subprocess.run(args, capture_output=True, text=True, timeout=180)
+        result = json.loads(completed.stdout)
+        if not isinstance(result, dict):
+            raise ValueError("结果必须为对象")
+        return result
+    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+        return {"ok": False, "error": f"原图识别不可用：{error}"}
+
+
 # ---- 按页码只读查询 API（供消费者 import；定位/数据口径与 add/OCR 链路一致）----
 # store 可选注入共享实例（add 链路逐函数传同一 store）；缺省现开——
 # 缺省只读连接，不初始化数据库；循环调用可注入共享 store。
@@ -766,12 +787,21 @@ class PageImage(NamedTuple):
     sha256: str
 
 
-def page_image(page: int, store: kangxi_store.KangxiStore | None = None) -> PageImage | None:
+def page_image(page: int, store: kangxi_store.KangxiStore | None = None, *, source="original") -> PageImage | None:
     """给定页码 → 该页扫描图 (path, sha256)；未收录（未爬且不在数据集清单）返回 None。
 
     定位两级回退同 _scan_for：crawl store 的 scan_file 优先，未登记页
     （如直接下载入库的 312–328）回退 manifest 的 images_dir；sha256 供缓存键。
     """
+    if source == "original":
+        from original_ocr import image_for, digest
+        try:
+            img, _ = image_for(page, MANIFEST)
+            return PageImage(img, digest(img))
+        except (OSError, ValueError):
+            return None
+    if source != "site":
+        raise ValueError("扫描图来源无效")
     img, sha = _scan_for(page, store or kangxi_store.KangxiStore(readonly=True))
     return PageImage(img, sha) if img else None
 
@@ -825,7 +855,7 @@ OCR_RETRY_BACKOFF = (900, 1800, 3600, 7200, 14400, 28800, 57600, 86400)
 
 def _attempt_file(page: int, kind: str) -> Path:
     # 放在 OCR 缓存目录下：换了缓存目录（测试、别的库）记账也跟着走
-    return paths.OCR_CACHE_DIR / "attempts" / f"{kind}-{page:04d}.json"
+    return paths.OCR_CACHE_DIR / "original" / "attempts" / f"{kind}-{page:04d}.json"
 
 
 def ocr_attempt_failed(page: int, sha: str, kind: str) -> int:
@@ -864,19 +894,20 @@ def ocr_backoff_wait(store: kangxi_store.KangxiStore, kind: str) -> float:
     with store._conn() as c:
         rows = [(r[0], r[1]) for r in c.execute(
             "SELECT page, scan_sha256 FROM pages WHERE scan_sha256 IS NOT NULL")]
-    return min((delay for page, sha in rows if (delay := ocr_retry_delay(page, sha, kind)) > 0), default=0.0)
+    return min((delay for page, _ in rows if (delay := ocr_retry_delay(page, _page_sha(page, store), kind)) > 0), default=0.0)
 
 
 def page_ocr(page: int, model: str = "paddle",
              store: kangxi_store.KangxiStore | None = None, *, force: bool = False) -> str | None:
     """给定页码 → 该页扫描图的 OCR 文本（markdown）；不可得返回 None。
 
-    model 预留换 OCR 引擎，当前仅 "paddle"（本地 paddleocr-baseline 服务，
-    http://127.0.0.1:8010），其他值抛 NotImplementedError。
+    model 参数保留旧接口，当前仅 "paddle"，实际识别用原始扫描图的本地 ONNX
+    PP-OCRv6（original_ocr.py，经 var/venvs/scan-grid 环境调用），其他值
+    抛 NotImplementedError。
     读取顺序与 add/折行链路一致（_ocr_markdown）：持久缓存
-    （sha256 校验，prefetch_ocr.py 预填）→ 服务在线时提交新 job 现算并
-    回写缓存；无图 / 服务未运行 / 超时 → None。
-    持久缓存同时校验图片指纹、模型和正文完整性。
+    （var/ocr-cache/original，prefetch_ocr.py 预填）→ 未命中则本地现算并
+    回写缓存；无图 / 环境或模型不可用 / 超时 → None。
+    持久缓存同时校验原图指纹、识别算法签名、来源和模型。
     """
     if model != "paddle":
         raise NotImplementedError(f"OCR 模型 {model} 暂不可用（当前仅 paddle）")
@@ -893,7 +924,7 @@ def _column_seg():
     return kangxi_column_seg
 
 
-def page_columns(page: int, store: kangxi_store.KangxiStore | None = None) -> dict:
+def page_columns(page: int, store: kangxi_store.KangxiStore | None = None, *, source="original") -> dict:
     """给定页码 → 列分割坐标（像素绝对坐标，右→左阅读序）。
 
     直接透传 kangxi_column_seg.segment（单页默认参数，与该脚本 CLI 单页
@@ -908,7 +939,13 @@ def page_columns(page: int, store: kangxi_store.KangxiStore | None = None) -> di
     惰性导入。结果存 var/ocr-cache/column-seg（加页的后台预取会给下一页先算好）：
     它只取决于图像字节、列分割源码和版面分析给的正文框，任一变了就重算。
     """
-    img = page_image(page, store)
+    if source == "original":
+        from original_ocr import read_cached
+        cached = read_cached(page, MANIFEST)
+        return cached["columns"] if cached else _original_call("columns", page)
+    if source != "site":
+        raise ValueError("扫描图来源无效")
+    img = page_image(page, store, source="site")
     if img is None:
         return {"page": page, "error": "扫描图不存在（store 与 manifest 均未定位到）"}
     seg = _column_seg()
@@ -994,24 +1031,15 @@ def ocr_text_valid(markdown: str) -> bool:
 
 def ocr_cache_snapshot(page: int, cur_sha: str) -> dict:
     """所有读侧、状态页、预取共用的有效性判定；旧缓存缺 model 按 paddle 解释。"""
-    f = paths.OCR_CACHE_DIR / f"{page:04d}.json"
-    entry = _read_cache(f)
-    state = "none"
-    reason = "尚无 OCR 缓存"
-    md = entry.get("markdown") if entry else None
-    if f.exists() and entry is None:
-        state, reason = "invalid", "OCR 缓存损坏"
-    elif entry is not None:
-        if not cur_sha or entry.get("sha256") != cur_sha or entry.get("model", "paddle") != "paddle":
-            state, reason = "stale", "图片或模型已变化"
-        elif not isinstance(md, str) or not ocr_text_valid(md):
-            state, reason = "invalid", "OCR 正文不足或结果残缺，需重新预取"
-        else:
-            state, reason = "valid", "缓存有效"
+    from original_ocr import read_cached, cache_path
+    entry = read_cached(page, MANIFEST)
+    state = "valid" if entry is not None else "stale" if cache_path(page).exists() else "none"
+    reason = {"valid": "原图 ONNX 缓存有效", "stale": "原图或识别代码已变化，需重新预取",
+              "none": "尚无原图 ONNX 缓存"}[state]
     return {"state": state, "reason": reason,
             "fetched_at": entry.get("fetched_at") if entry else None,
-            "chars": len(md) if isinstance(md, str) else 0,
-            "markdown": md if state == "valid" else None}
+            "chars": len(entry["markdown"]) if entry else 0,
+            "markdown": entry["markdown"] if entry else None}
 
 
 def _ocr_cache_meta(page: int, cur_sha: str) -> dict:
@@ -1028,13 +1056,21 @@ def ocr_cache_valid(page: int, store: kangxi_store.KangxiStore | None = None) ->
 
 
 def ocr_cache_write(page: int, store: kangxi_store.KangxiStore, markdown: str, *, sha: str | None = None) -> bool:
-    sha = sha or _page_sha(page, store)
+    # Legacy import helper. Site markdown cannot populate the original ONNX cache.
+    sha = sha or _site_page_sha(page, store)
     if not sha or not ocr_text_valid(markdown):
         return False
     _atomic_json(paths.OCR_CACHE_DIR / f"{page:04d}.json",
                  {"page": page, "sha256": sha, "model": "paddle", "markdown": markdown,
                   "fetched_at": date.today().isoformat()})
     return True
+
+
+def original_ocr_ready() -> bool:
+    """Local runtime/model readiness; no HTTP request or model download."""
+    from original_ocr import MODEL
+    python = os.environ.get("GUJI_SCAN_PYTHON") or str(REPO / "var/venvs/scan-grid/bin/python")
+    return Path(python).is_file() and MODEL.is_file()
 
 
 def ocr_service_up() -> bool:
@@ -1121,18 +1157,12 @@ def _ocr_markdown(page: int, store: kangxi_store.KangxiStore, *, force: bool = F
                 step["hit"] = cached is not None
         if cached is not None:
             return cached
-    with run_timing.stage("ocr.image_read", page=page):
-        img, sha = _scan_for(page, store)
-        data = img.read_bytes() if img is not None else None
-    if img is None:
+    result = _original_call("ocr", page, force=force)
+    if result.get("ok") is not True:
+        ocr_attempt_failed(page, _page_sha(page, store), "page")
         return None
-    md = ocr_submit_markdown(data, img.name)
-    with run_timing.stage("ocr.cache_write", page=page, written=bool(md)):
-        if not md or not ocr_cache_write(page, store, md, sha=sha):
-            ocr_attempt_failed(page, sha, "page")
-            return None
     ocr_attempt_succeeded(page, "page")
-    return md
+    return result["markdown"]
 
 
 _SIDE_STRIP_RE = re.compile(r"康熙字典|[子丑寅卯辰巳午未申酉戌亥]集[上中下]?")
@@ -1398,7 +1428,7 @@ def ocr_page_cut(
     if end is None:
         return None, len(cand_n), why
     if full_page:
-        scan_sha = _page_sha(page, store)
+        scan_sha = _site_page_sha(page, store)
         end, verified = _verified_boundary_cut(
             cand_n, end, scan_sha, _page_boundary_reviews().get(str(page))
         )
@@ -1972,8 +2002,8 @@ def cmd_ocr_pages() -> dict:
     ds_status = {p["page"]: p.get("status", "first") for p in manifest.get("pages", [])}
     ds_sha = {p["page"]: p.get("sha256") or "" for p in manifest.get("pages", [])}
     cached_pages: set[int] = set()
-    if paths.OCR_CACHE_DIR.is_dir():
-        for f in paths.OCR_CACHE_DIR.glob("*.json"):
+    if (paths.OCR_CACHE_DIR / "original").is_dir():
+        for f in (paths.OCR_CACHE_DIR / "original").glob("*.json"):
             if f.stem.isdigit():
                 cached_pages.add(int(f.stem))
     pages = []
@@ -2292,10 +2322,7 @@ def _prefetch_pipeline(nxt: int) -> list[dict]:
                 if found is None:
                     done("scan-grid", False, "原图不在，未预热")
                 else:
-                    import scan_grid
-
-                    grid = scan_grid.scan_grid({"page": nxt, "rings": True},
-                                               cache=paths.SCAN_GRID_CACHE_DIR, image=found.path)
+                    grid = _original_call("grid", nxt)
                     done("scan-grid", grid.get("ok") is True,
                          f"大列 {len(grid.get('bands', []))}，圈注 {len(grid.get('rings', []))}，"
                          f"空白格 {len(grid.get('blank_cells', []))}")

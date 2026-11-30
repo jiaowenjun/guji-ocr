@@ -30,7 +30,7 @@ import { useScanGrid } from "./use-scan-grid";
 import { useCrawlStrokes } from "./crawl-entries";
 import { planHeadingInsertion } from "./insert-heading";
 import { COMMENT_MARK, planComment } from "./comment-out";
-import { activeCellRect, compareBlankCells, type FrameStrategy } from "./scan-grid";
+import { activeCellRect, compareBlankCells } from "./scan-grid";
 import { cellKey, findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 import { resolveRings, type RingHint } from "./circled-labels";
 import { ringHintsFor, ringStrokeHeads } from "./ring-strokes";
@@ -136,8 +136,9 @@ export function DatasetWorkspace({
   const laidPages = useMemo(() => config ? layout3(irDoc) : [], [irDoc, config]);
   // 空格高亮常开、与格线无关；网格识别常开——光标字格描边需要大列锚点，
   // 与字格开关解耦，识别结果按页缓存。
-  const [frameStrategy, setFrameStrategy] = useState<FrameStrategy>("rules");
-  const scanGrid = useScanGrid(entry, laidPages[0], true, frameStrategy);
+  const scanGrid = useScanGrid(entry, laidPages[0], true, undefined, "original");
+  const [loadedScan, setLoadedScan] = useState<{ page: number; width: number; height: number }>();
+  const scanSize = loadedScan?.page === page ? loadedScan : scanGrid.grid ?? entry;
   // 右键删除的提示：同一原图格在继续编辑后不再出现，换页即清
   const [dismissed, setDismissed] = useState<Dismissed>({ page: undefined, cells: NO_CELLS });
   const dismissedCells = dismissed.page === page ? dismissed.cells : NO_CELLS;
@@ -354,13 +355,25 @@ export function DatasetWorkspace({
   const { ref: scanRef, width: scanWidth, height: scanHeight } = useContentSize<HTMLDivElement>();
   // 始终按原图高度适配视口
   const displayWidth =
-    entry && scanHeight > 0
-      ? Math.floor((scanHeight * entry.width) / entry.height) // 向下取整，避免 1px 溢出触发滚动条
+    scanSize && scanHeight > 0
+      ? Math.floor((scanHeight * scanSize.width) / scanSize.height) // 向下取整，避免 1px 溢出触发滚动条
       : Math.max(200, scanWidth);
   // 等比纸边：渲染列包一层与扫描同尺寸的"纸"，内容区对齐版框
   const scan = config ? resolvePageScan(config, page ?? 0) : null;
-  const scanMargin = scan?.margin ?? { left: 0, right: 0, top: 0, bottom: 0 };
-  const scanScale = entry ? displayWidth / entry.width : 0;
+  const legacyMargin = scan?.margin ?? { left: 0, right: 0, top: 0, bottom: 0 };
+  const measured = scanGrid.grid;
+  const scanMargin = measured ? {
+    left: Math.max(0, measured.bands[7][0]),
+    right: Math.max(0, measured.width - measured.bands[0][2]),
+    top: measured.bands.reduce((sum, band) => sum + band[1], 0) / 8,
+    bottom: measured.height - measured.bands.reduce((sum, band) => sum + band[3], 0) / 8,
+  } : {
+    left: legacyMargin.left * (scanSize?.width ?? 0) / (entry?.width || 1),
+    right: legacyMargin.right * (scanSize?.width ?? 0) / (entry?.width || 1),
+    top: legacyMargin.top * (scanSize?.height ?? 0) / (entry?.height || 1),
+    bottom: legacyMargin.bottom * (scanSize?.height ?? 0) / (entry?.height || 1),
+  };
+  const scanScale = scanSize ? displayWidth / scanSize.width : 0;
   const paperPad = {
     left: scanMargin.left * scanScale,
     right: scanMargin.right * scanScale,
@@ -375,8 +388,8 @@ export function DatasetWorkspace({
   // 行高单独放大到 版框内容高 ÷ 行数（--guji-unit-v），文字填满版框、底部无空白；
   // 列宽不变，左右版框对齐不受影响
   const { ref: scrollVPRef, height: scrollVPH } = useContentSize<HTMLDivElement>();
-  const frameContentH = entry
-    ? (entry.height - scanMargin.top - scanMargin.bottom) * scanScale
+  const frameContentH = scanSize
+    ? (scanSize.height - scanMargin.top - scanMargin.bottom) * scanScale
     : 0;
   const unit = cols > 0 ? (frameWidth - 2) / cols : 25;
   const matrixRows = frame?.rows ?? 0;
@@ -388,24 +401,11 @@ export function DatasetWorkspace({
       {/* 原图侧的版框定位/重新识别上移壳层标题栏：portal 追加在宿主工具栏之后（靠右端），省掉原图栏头下的一窄行 */}
       {toolbarSlot && createPortal(
         <>
-          <label className="flex items-center gap-1 text-xs text-muted-foreground"
-            title="正文版框（版心大列边界）的识别方式，决定本页网格检测（字格/空格/圈注）的定位来源；切换后清掉已删的提示并按新方式重新检测">
-            版框定位
-            <select aria-label="正文版框识别方式" value={frameStrategy}
-              onChange={(event) => {
-                setFrameStrategy(event.target.value as FrameStrategy);
-                setDismissed({ page, cells: NO_CELLS });
-              }} className="h-7 rounded-[min(var(--radius-md),12px)] border border-border bg-background px-1.5 text-xs outline-none dark:border-input dark:bg-input/30">
-              <option value="rules">规则</option>
-              <option value="yolo">YOLO（实验）</option>
-              <option value="yolo-rules">YOLO → 规则兜底（实验）</option>
-            </select>
-          </label>
           <Button size="sm" variant="outline" onClick={scanGrid.retry}
             title="丢弃缓存的本页网格（字格/空格/圈注）检测结果，重新识别">
             重新识别
           </Button>
-          {scanGrid.grid?.frame?.diagnostics.fallback_used ? <span className="text-xs text-muted-foreground">本页已使用规则兜底</span> : null}
+          {scanGrid.grid?.source?.fallback_reason === "plain-spread" ? <span className="text-xs text-muted-foreground">本页保留站点扫描图</span> : null}
         </>,
         toolbarSlot,
       )}
@@ -414,13 +414,14 @@ export function DatasetWorkspace({
       <ResizablePanel defaultSize={28.5} minSize={20}>
         <div className="flex h-full flex-col">
           <ColumnHeader>
-            原图 · {entry?.image} · {entry ? `${entry.width}×${entry.height}` : ""} · 显示宽 {displayWidth}px
+            原图 · {entry?.image} · {scanSize ? `${scanSize.width}×${scanSize.height}` : ""} · 显示宽 {displayWidth}px
           </ColumnHeader>
           <div ref={scanRef} className="min-h-0 flex-1 overflow-auto bg-neutral-100 p-2 dark:bg-neutral-900">
             {entry ? (
               <ScanImage
                 width={displayWidth}
-                image={entry.image}
+                src={`/dataset/scan-image/${entry.page}.jpg`}
+                onSize={(width, height) => setLoadedScan({ page: entry.page, width, height })}
                 alt={`康熙字典 第 ${page} 页扫描图`}
                 grid={scanGrid.grid}
                 page={shownPage?.no === page ? shownPage : undefined}

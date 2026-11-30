@@ -1,0 +1,8 @@
+# Original-image proofreading, OCR and add-page pipeline.
+numpy>=1.24
+Pillow>=10.0
+opencv-python-headless>=4.8
+fonttools>=4.0
+ultralytics>=8.4.0
+onnxruntime>=1.26.0
+onnx>=1.12.0

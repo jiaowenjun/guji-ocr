@@ -151,6 +151,8 @@ def scan_grid(request, manifest_path=MANIFEST, cache=None, image=None, *, frame_
     """``image`` is a trusted local override for prewarming/batch evaluation.
     ``frame_result`` reuses a measured frame in batch runs, never HTTP or cached.
     """
+    if isinstance(request, dict) and request.get('source', 'site') != 'site':
+        return original_scan_grid(request, manifest_path, cache, image, frame_result=frame_result)
     page, image_path = resolve_image(request, manifest_path, image)
     spec = body_frame.normalize_spec(request.get('frame'))
     explicit_frame = 'frame' in request or frame_result is not None
@@ -164,7 +166,7 @@ def scan_grid(request, manifest_path=MANIFEST, cache=None, image=None, *, frame_
             strategy = body_frame.fingerprint(spec)
             cache = Path(cache)/'frames'/strategy
             algorithm = hashlib.sha256((algorithm+strategy).encode()).hexdigest()
-        stored = _stored(cache, page, sha, algorithm)
+        stored = None if request.get('refresh') else _stored(cache, page, sha, algorithm)
         if stored is not None and (not rings or 'rings' in stored):
             return {key: value for key, value in stored.items() if rings or key != 'rings'}
     with Image.open(image_path) as image:
@@ -190,6 +192,43 @@ def scan_grid(request, manifest_path=MANIFEST, cache=None, image=None, *, frame_
         result['rings'] = detect_rings(gray, boxes, load_ring_labels())
     # A transient model failure must not pin the fallback result in cache.
     if cache is not None and not result.get('frame', {}).get('diagnostics', {}).get('fallback_used'):
+        _store(cache, page, sha, algorithm, result)
+    return result
+
+
+def original_scan_grid(request, manifest_path=MANIFEST, cache=None, image=None, *, frame_result=None, allow_unlisted=False):
+    """Original display and geometry share one resolver and an isolated cache."""
+    import cv2
+    import original_grid
+    import original_frame
+    import original_layout
+    import scan_source
+
+    if request.get('source') != 'original':
+        raise ValueError('扫描图来源无效')
+    if image is not None or frame_result is not None:
+        raise ValueError('原始图请求不接受覆盖路径或实验版框')
+    if body_frame.normalize_spec(request.get('frame')) != {'type': 'rules'}:
+        raise ValueError('原始扫描图使用原图规则定位；站点模型仅用于站点图复核')
+    page = request.get('page')
+    image_path, source = scan_source.resolve_source(page, manifest_path, 'original', allow_unlisted=allow_unlisted)
+    rings = bool(request.get('rings'))
+    if cache is not None:
+        cache = Path(cache) / 'original'
+        dependencies = [original_grid, original_frame, original_layout, scan_source]
+        algorithm = hashlib.sha256((algorithm_digest() + cv2.__version__ +
+            ''.join(_file_digest(Path(module.__file__)) for module in dependencies)).encode()).hexdigest()
+        sha = _file_digest(image_path)
+        stored = None if request.get('refresh') else _stored(cache, page, sha, algorithm)
+        if stored is not None and stored.get('source') == source and (not rings or 'rings' in stored):
+            return {k: v for k, v in stored.items() if rings or k != 'rings'}
+    if source['kind'] == 'site':
+        result = scan_grid({'page': page, 'rings': rings}, manifest_path, image=image_path)
+    else:
+        with Image.open(image_path) as im:
+            result = original_grid.scan_original(im, rings=rings)
+    result['source'] = source
+    if cache is not None:
         _store(cache, page, sha, algorithm, result)
     return result
 

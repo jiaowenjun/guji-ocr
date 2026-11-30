@@ -62,6 +62,10 @@ class PollBeforeWaitingTest(unittest.TestCase):
 
 class BackoffLedgerTest(unittest.TestCase):
     def setUp(self):
+        for module in (kpt, kangxi_ocr_worker):
+            patcher = mock.patch.object(module, "_page_sha", side_effect=lambda page, store: f"sha-{page}" if page in (1, 2, 3) else "sha")
+            patcher.start()
+            self.addCleanup(patcher.stop)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
@@ -93,7 +97,7 @@ class BackoffLedgerTest(unittest.TestCase):
         self.assertEqual(kpt.ocr_retry_delay(7, "sha", "page"), 0.0)
         kpt.ocr_attempt_failed(7, "sha", "page")
         self.assertEqual(kpt.ocr_attempt_failed(7, "sha", "page"), 2)  # 同一张图累计
-        (kpt.paths.OCR_CACHE_DIR / "attempts" / "page-0007.json").write_text("坏文件", encoding="utf-8")
+        (kpt.paths.OCR_CACHE_DIR / "original" / "attempts" / "page-0007.json").write_text("坏文件", encoding="utf-8")
         self.assertEqual(kpt.ocr_retry_delay(7, "sha", "page"), 0.0)
 
     def test_whole_page_ocr_records_failures_and_forgets_them_on_success(self):
@@ -101,13 +105,13 @@ class BackoffLedgerTest(unittest.TestCase):
         img.read_bytes.return_value = b"jpeg"
         with mock.patch.object(kpt, "_ocr_cache_read", return_value=None), \
              mock.patch.object(kpt, "_scan_for", return_value=(img, "sha")):
-            with mock.patch.object(kpt, "ocr_submit_markdown", return_value=""):
+            with mock.patch.object(kpt, "_original_call", return_value={"ok": False}):
                 self.assertIsNone(kpt._ocr_markdown(1070, mock.Mock()))
             self.assertGreater(kpt.ocr_retry_delay(1070, "sha", "page"), 0.0)
-            with mock.patch.object(kpt, "ocr_submit_markdown", return_value=None):  # 任务出错也记
+            with mock.patch.object(kpt, "_original_call", return_value={"ok": False}):  # 任务出错也记
                 self.assertIsNone(kpt._ocr_markdown(1070, mock.Mock()))
             self.assertEqual(kpt.ocr_attempt_failed(1070, "sha", "page"), 3)
-            with mock.patch.object(kpt, "ocr_submit_markdown", return_value=TEXT):
+            with mock.patch.object(kpt, "_original_call", return_value={"ok": True, "markdown": TEXT}):
                 self.assertEqual(kpt._ocr_markdown(1070, mock.Mock()), TEXT)
             self.assertEqual(kpt.ocr_retry_delay(1070, "sha", "page"), 0.0)
 
@@ -130,6 +134,10 @@ class WorkerTodoTest(unittest.TestCase):
     """worker 的待办跳过正在退避里的页；页缓存与记账都落在临时目录。"""
 
     def setUp(self):
+        for module in (kpt, kangxi_ocr_worker):
+            patcher = mock.patch.object(module, "_page_sha", side_effect=lambda page, store: f"sha-{page}" if page in (1, 2, 3) else "sha")
+            patcher.start()
+            self.addCleanup(patcher.stop)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)

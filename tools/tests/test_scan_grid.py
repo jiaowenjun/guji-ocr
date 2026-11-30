@@ -81,6 +81,32 @@ class ScanGridTests(unittest.TestCase):
                 else:
                     self.assertEqual(candidates, [])
 
+    def test_p1211_recovers_body_rule_less_than_half_a_slot_beyond_text(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-1211.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        # Dense text at x=1030 used to block the thin body rule at x=1055:
+        # their 25 px gap is below half a slot, despite much stronger valleys.
+        with patch('ocr_scan.slanted_body_candidates', return_value=[]):
+            unrecovered = detect_grid(dark)
+        self.assertEqual(unrecovered['block'][2], 1030)
+        detected = detect_grid(dark)
+        self.assertEqual(detected['block'][2], 1055)
+        self.assertEqual(detected['lines_evidence'], '15/17')
+        self.assertAlmostEqual(detected['pitch'], 58.6, delta=1)
+        self.assertEqual(detected['majors'][-1]['x1'], unrecovered['majors'][-1]['x1'])
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 1211, 'image': fixture.name}]}))
+            result = scan_grid({'page': 1211}, manifest)
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][0][2], 1048, delta=3)
+        self.assertAlmostEqual(result['bands'][0][0], 934, delta=3)
+        self.assertAlmostEqual(result['bands'][-1][0], 115, delta=3)
+        for left, _, right, _ in result['bands']:
+            self.assertTrue(105 < right - left < 130)
+
     def test_sparse_spine_crop_exclusion_requires_two_nearby_complete_rules(self):
         for variant in ('complete', 'dense', 'missing-left', 'missing-right', 'partial',
                         'clipped-left', 'clipped-right', 'narrow', 'distant-left', 'distant-right'):

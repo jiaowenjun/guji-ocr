@@ -9,7 +9,7 @@ page_ocr 均零等待命中。
 有效持久缓存（图片指纹、模型、正文完整性）→ 未命中则提交 job 并回写；
 本脚本只做跟随编排：
 - 待办 = 已爬有图且缓存缺失/失效的页，按页码升序（断点续跑天然成立）；
-- 每页间隔 1.2s（对本地服务礼貌，与 prefetch_ocr 同口径）；
+- 本地 ONNX 推理，页间无需限速；
 - 无待办时休眠 --idle-seconds 后重扫（新页由爬虫持续供给）；
 - 连续失败达 --breaker 判定服务故障退出（附重启指引）；--once 处理完
   当前待办即退出（试运行）；--max-pages 限制本次处理页数；
@@ -18,7 +18,7 @@ page_ocr 均零等待命中。
 用法：
   nohup python3 tools/eval/kangxi_ocr_worker.py > logs/ocr-worker.log 2>&1 &
   python3 tools/eval/kangxi_ocr_worker.py --once --max-pages 3   # 试运行
-仅依赖标准库；OCR 经本地 paddleocr-baseline 服务（127.0.0.1:8010）。
+本脚本仅依赖标准库；识别由 var/venvs/scan-grid 环境里的原图 ONNX PP-OCRv6 完成（tools/dataset/original_ocr.py）。
 """
 from __future__ import annotations
 
@@ -36,14 +36,12 @@ import kangxi_log  # noqa: E402
 import kangxi_store  # noqa: E402
 import paths  # noqa: E402
 from kangxi_page_tool import ocr_backoff_wait, ocr_retry_delay  # noqa: E402
-from kangxi_page_tool import ocr_service_up, page_ocr  # noqa: E402
+from kangxi_page_tool import original_ocr_ready as ocr_service_up, page_ocr, _page_sha  # noqa: E402
 from kangxi_page_tool import ocr_cache_valid as cache_valid  # noqa: E402
 
 RESTART_HINT = (
-    "paddleocr-baseline 服务未运行（127.0.0.1:8010/health）。重启法见 "
-    "memory/paddleocr-baseline-service：TOKEN 从 reflog 150cf35 取入临时 env，"
-    "cd services/paddleocr-baseline && OCR_TOKEN=$TOKEN nohup .venv/bin/python "
-    "-m paddleocr_baseline >> data/service.log 2>&1 &"
+    "原图 ONNX 环境或模型不可用。安装 tools/dataset/requirements-scan.txt 到 "
+    "var/venvs/scan-grid，并检查 GUJI_ORIGINAL_OCR_MODEL。"
 )
 
 
@@ -57,7 +55,7 @@ def pending_pages(store: kangxi_store.KangxiStore) -> list[int]:
         crawled = [(r[0], r[1]) for r in c.execute(
             "SELECT page, scan_sha256 FROM pages WHERE scan_sha256 IS NOT NULL ORDER BY page")]
     # 正在重试退避里的页这一轮不试：同一张图反复得不到结果，间隔会越拉越长（见 ocr_retry_delay）
-    return [p for p, sha in crawled if not cache_valid(p, store) and not ocr_retry_delay(p, sha, 'page')]
+    return [p for p, sha in crawled if not cache_valid(p, store) and not ocr_retry_delay(p, _page_sha(p, store), 'page')]
 
 
 def main() -> int:
@@ -96,6 +94,7 @@ def main() -> int:
                 if args.once:
                     print(f"[{stamp()}] ✓ 当前待办为空，--once 退出。", flush=True)
                     return 0
+                wait = max(args.idle_seconds, min(ocr_backoff_wait(store, 'page'), 3600))
                 idle_rounds += 1
                 if idle_rounds % 30 == 1:  # 约半小时报一次平安
                     kangxi_log.emit("worker_idle", idle_rounds=idle_rounds, done=done)
@@ -140,7 +139,7 @@ def main() -> int:
                         kangxi_log.emit("worker_exit", reason="max_pages", done=done)
                         print(f"[{stamp()}] 达到 --max-pages {args.max_pages}，退出。", flush=True)
                         return 0
-                time.sleep(1.2)  # 与 prefetch_ocr 同口径的页间限速
+                # 本地 ONNX 推理，无需上游请求间隔。
             # 整遍零成功 = 上游故障（本地 health 正常但 aistudio 报错/残缺）；
             # 连续两遍即退出，避免上游残缺结果导致无限热空转
             if len(todo) > 20 and pass_done == 0:

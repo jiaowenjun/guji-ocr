@@ -15,7 +15,7 @@ import { formatDocument } from "../src/components/dataset/format-document";
 import { KANGXI_DATASET, parseKangxiDocument } from "../src/datasets/kangxi";
 import { layout3 } from "../src/ir/layout3";
 import { planHistory, replayHistory, textHash } from "../scripts/dataset-save-plugin";
-import { gridFor } from "./helpers/scan-grid-fixture";
+import { loadScanImages, gridFor } from "./helpers/scan-grid-fixture";
 
 vi.mock("sonner", () => {
   const toast = Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), warning: vi.fn(), loading: vi.fn(), dismiss: vi.fn() });
@@ -53,7 +53,7 @@ const button = (label: string) => [...document.querySelectorAll<HTMLButtonElemen
 const pageButton = (label: string) => document.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
 let opened = 0;
 /** 等原图字格识别的防抖请求（切页后同样要等） */
-const settle = () => act(async () => { await vi.advanceTimersByTimeAsync(250); });
+const settle = async () => { await act(async () => { await vi.advanceTimersByTimeAsync(250); }); await loadScanImages(container); };
 /** 打开若干页：source 是数据集里的 .gj，原图字格检测与 reference（缺省即 source）一致 */
 async function openPages(list: Array<{ source: string; reference?: string }>) {
   // 每页换一个图片名：识别结果按图片名缓存在模块里，同一页会沿用上一条用例的结果。

@@ -364,14 +364,24 @@ def detect_grid(dark):
         for candidate in recovered_candidates:
             if tail is not None and candidate[2] >= tail-12:
                 continue
-            # Supplement an existing body only when the recovered rule adds
-            # at least half a slot. A nearby estimate of an already measured
-            # rule must not perturb its established grid (@445).
-            if (body_seed is not None and box not in candidates
-                    and candidate[2] - body_seed[0][2] < body_seed[1]['pitch'] * .5):
+            # A nearby estimate of an already measured rule must not perturb
+            # its established grid (@445). A text stroke can sit just under
+            # half a slot inside the real rule (@1211): only reconsider such
+            # a weak fit when the rules differ by more than a double frame.
+            nearby_body = (body_seed is not None and box not in candidates
+                           and candidate[2] - body_seed[0][2] < body_seed[1]['pitch'] * .5)
+            if nearby_body and (candidate[2] - body_seed[0][2] <= body_seed[1]['pitch'] / 3
+                                or body_seed[1]['n_ev'] >= segmentation.N_SLOTS / 2):
                 continue
             recovered = segmentation._fit_for_block(dark, candidate, segmentation.PITCH_RANGE)
             if recovered and 0 <= recovered['lines'][-1] <= recovered['pitch'] * .5:
+                # Demand broad valley agreement without moving the left edge;
+                # a merely wider or shifted grid is not a better body frame.
+                if nearby_body and (recovered['n_ev'] < segmentation.N_SLOTS * .75
+                                    or abs(recovered['bx0'] + recovered['lines'][-1]
+                                           - body_seed[1]['bx0'] - body_seed[1]['lines'][-1])
+                                    > body_seed[1]['pitch'] / 3):
+                    continue
                 fits.append((candidate, recovered))
     if not fits:
         # A heavily faded body rule (@1435) can miss every corridor threshold.

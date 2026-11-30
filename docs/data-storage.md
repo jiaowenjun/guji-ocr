@@ -56,10 +56,12 @@ guji-ocr/
 │   └── *.log                #   常驻进程的输出：crawl.log、ocr-worker.log、demo.log
 └── var/                     # gitignore 整目录；结构见下
     ├── crawl/               #   kangxi-crawl.sqlite3（状态库）+ *-events.jsonl + kangxi-demo-cache/
-    ├── ocr-cache/           #   共享 OCR markdown 缓存 NNNN.json（prefetch_ocr 产，5 处消费）
-    │   ├── scan-grid/       #   原图字格／空格／圈注识别结果 NNNN.json（scan_grid.py 命令行产；图像或检测源码变了自动作废）
-    │   ├── column-seg/      #   列分割结果 NNNN.json（kangxi_page_tool.page_columns 产；图像字节、列分割源码或版面框变了自动作废）
-    │   └── attempts/        #   识别重试退避记账 page-NNNN.json（同一张图连续没得到可用结果就拉长重试间隔）
+    ├── ocr-cache/           #   OCR 缓存。现行结果在 original/；根目录下的 NNNN.json 是迁移前的站点图 OCR 缓存，只作历史资料，不再被读取
+    │   ├── original/        #   原始扫描图 ONNX PP-OCRv6 结果 NNNN.json（markdown＋列信息；original_ocr.py／prefetch_ocr 产，原图字节、识别代码或模型变了自动作废）
+    │   │   └── attempts/    #   识别重试退避记账 page-NNNN.json（同一张图连续没得到可用结果就拉长重试间隔）
+    │   ├── scan-grid/       #   站点图字格结果 NNNN.json（历史站点坐标含义，复核／训练资料沿用）
+    │   │   └── original/    #   原始扫描图字格／空格／圈注结果 NNNN.json（scan_grid.original_scan_grid 产；图像或检测源码变了自动作废）
+    │   └── column-seg/      #   站点图列分割结果 NNNN.json（kangxi_page_tool.page_columns(source="site") 产；原图列信息随 original/ 的 OCR 结果保存）
     ├── datasets/            #   自建可再生 OCR 导出：原图副本、合成图、标签、裁剪、核对页
     ├── unencoded/           #   未编码字头分析产物：svg/ png/ report + font-patches.jsonl
 ```

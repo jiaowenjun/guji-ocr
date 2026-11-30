@@ -73,7 +73,7 @@ class TailReviewIntegrationTest(unittest.TestCase):
         d = self.data
         with (
             mock.patch.object(k, "_ocr_cache_read", return_value=d["ocr"]),
-            mock.patch.object(k, "_page_sha", return_value="current-image"),
+            mock.patch.object(k, "_site_page_sha", return_value="current-image"),
             mock.patch.object(k, "ocr_submit_markdown", side_effect=AssertionError("must not submit OCR")),
         ):
             end, total, note = k.ocr_page_cut(412, d["text"], object(), full_page=True)
@@ -96,7 +96,7 @@ class TailReviewIntegrationTest(unittest.TestCase):
             with (
                 mock.patch.object(k.paths, "OCR_CACHE_DIR", Path(td)),
                 mock.patch.object(k, "_ocr_cache_read", return_value=d["ocr"]),
-                mock.patch.object(k, "_page_sha", return_value="current"),
+                mock.patch.object(k, "_site_page_sha", return_value="current"),
                 mock.patch.object(k, "page_heads", return_value=[]),
                 mock.patch.object(k, "ocr_regroup_bands", side_effect=lambda p, b: (b, "略")),
                 mock.patch.object(k, "ocr_submit_markdown", side_effect=AssertionError("must not submit OCR")),
@@ -110,7 +110,7 @@ class TailReviewIntegrationTest(unittest.TestCase):
     def test_complete_candidate_does_not_hide_unmatched_ocr_warning(self):
         with (
             mock.patch.object(k, "_ocr_cache_read", return_value=ANCHOR + "增"),
-            mock.patch.object(k, "_page_sha", return_value="sha"),
+            mock.patch.object(k, "_site_page_sha", return_value="sha"),
         ):
             bands, note = k._trim_bands_to_page(376, [[ANCHOR]], object())
         self.assertEqual(bands[0], [ANCHOR])

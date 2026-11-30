@@ -1,3 +1,4 @@
+import { loadScanImages } from "./helpers/scan-grid-fixture";
 // @vitest-environment jsdom
 import { act, createElement, useImperativeHandle, type ComponentProps, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -58,6 +59,7 @@ beforeEach(async () => {
   document.body.append(toolbar, container);
   root = createRoot(container);
   await act(async () => root.render(createElement(DatasetView)));
+  await loadScanImages(container);
 });
 
 afterEach(async () => {
@@ -192,9 +194,10 @@ describe("数据集预览使用当前文档快照", () => {
     expect(container.textContent).toContain("正在识别原图空格");
     expect(container.querySelector("[data-render-blank]")).toBeNull();
     await act(async () => { await vi.advanceTimersByTimeAsync(250); });
+    await loadScanImages(container);
     const respond = (index: number, ok = true) => act(async () => pending[index].resolve({
       ok, json: async () => ok ? {
-        ok: true, width: 1130, height: 1679,
+        ok: true, source: { requested: "original", kind: "original", fallback_reason: null }, width: 1130, height: 1679,
         bands: Array.from({ length: 8 }, (_, i) => [880 - i * 120, 168, 1000 - i * 120, 1564]),
         blank_cells: [{ band: 0, col: 1, row: 22 }],
       } : { ok: false, error: "定位失败" },
@@ -223,6 +226,7 @@ describe("数据集预览使用当前文档快照", () => {
     expect(match("15:22")).toBe("yes");
     expect(container.querySelectorAll("[data-scan-blank]")).toHaveLength(1);
     await act(async () => { await vi.advanceTimersByTimeAsync(250); });
+    await loadScanImages(container);
     expect(pending).toHaveLength(1);
     await act(async () => editor.onChange(`@1\n${"甲".repeat(23)}*\n${"乙".repeat(22)}*乙`));
     expect(match("15:22")).toBe("no"); // 原图为空，但此处已改为文字。
@@ -230,16 +234,19 @@ describe("数据集预览使用当前文档快照", () => {
     expect(match("15:23")).toBe("no");
     expect(match("14:22")).toBe("no");
     await act(async () => { await vi.advanceTimersByTimeAsync(250); });
+    await loadScanImages(container);
     expect(pending).toHaveLength(1);
 
     await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="下一页"]')!.click());
     expect(container.querySelector("[data-render-blank]")).toBeNull();
     await act(async () => { await vi.advanceTimersByTimeAsync(250); });
+    await loadScanImages(container);
     await respond(1, false);
     expect(container.textContent).toContain("空格对照：定位失败");
     expect(container.querySelector("[data-render-blank]")).toBeNull();
     await act(async () => button("重试").click());
     await act(async () => { await vi.advanceTimersByTimeAsync(250); });
+    await loadScanImages(container);
     expect(pending).toHaveLength(3);
     // 识别与字格开关解耦：开关格线不中止在途识别（光标描边锚点需要网格常驻）
     await act(async () => button("字格关").click());

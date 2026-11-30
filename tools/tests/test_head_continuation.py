@@ -11,6 +11,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dataset"))
 import kangxi_page_tool as kpt
+import original_ocr as original
+
+SOURCE = {"requested": "original", "kind": "original", "fallback_reason": None}
 
 P1 = "【廣韻】寫耶切【正韻】思遮切，𠀤瀉平聲。"
 P2 = "【廣韻】少也。"
@@ -31,9 +34,14 @@ class HeadContinuationTest(unittest.TestCase):
         self.cache.mkdir()
         self.store = mock.Mock()
         self.detail = {"text_paragraphs": [P1, P2, P3]}
+        self.image = root / "0371.jpg"
+        self.image.write_bytes(b"scan")
         for p in (patch.object(kpt, "ANNOTATIONS", self.annotations),
                   patch.object(kpt.paths, "OCR_CACHE_DIR", self.cache),
                   patch.object(kpt, "_page_sha", return_value="scan-sha"),
+                  patch.object(original, "image_for", return_value=(self.image, SOURCE)),
+                  patch.object(original, "signature", return_value="algorithm"),
+                  patch.object(kpt, "_original_call", side_effect=AssertionError("must not start inference")),
                   patch.object(kpt, "entry_detail", side_effect=lambda *_a, **_k: self.detail),
                   patch.object(kpt, "ocr_submit_markdown",
                                side_effect=AssertionError("must not submit OCR"))):
@@ -47,8 +55,12 @@ class HeadContinuationTest(unittest.TestCase):
         (self.annotations / "0371.gj").write_text(text, encoding="utf-8")
 
     def ocr(self, markdown):
-        (self.cache / "0371.json").write_text(
-            json.dumps({"sha256": "scan-sha", "markdown": markdown}), encoding="utf-8")
+        result = {"ok": True, "page": 371, "source": SOURCE,
+                  "sha256": original.digest(self.image), "algorithm": original.signature(),
+                  "model": original.MODEL_ID, "fetched_at": "2026-11-30",
+                  "markdown": markdown, "columns": {"majors": []}}
+        original.cache_path(371).parent.mkdir(parents=True, exist_ok=True)
+        kpt._atomic_json(original.cache_path(371), result)
 
     def check(self, text=None):
         return kpt.page_head_continuation(371, text, self.store)

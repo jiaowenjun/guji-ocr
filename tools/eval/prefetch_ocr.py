@@ -11,15 +11,16 @@
 入库的 312–328 页也可预取（原版只认 store scan 行，一律「无扫描图」跳过，
 这些页的缓存永远补不上）。
 
-缓存位置：var/ocr-cache/<page:04d>.json
-  {page, sha256, fetched_at, markdown}（sha256 与扫描图绑定，图变则失效重跑）
-  空值和残缺结果视为失败，不写成功缓存，后续可以重试。
+缓存位置：var/ocr-cache/original/<page:04d>.json
+  {page, source, sha256, algorithm, model, fetched_at, markdown, columns}
+  （sha256 与原始扫描图绑定，图或识别代码变则失效重跑）
+  检测或推理出错视为失败，不写成功缓存，后续可以重试；空白页结果合法。
 
 用法：
   python3 tools/eval/prefetch_ocr.py [--pages 335-360] [--limit N] [--force]
   python3 scripts/prefetch_ocr.py --all          # 全部已爬页（581 页，量大慎用）
 默认：数据集中已有页的「下一页起」未缓存页（即近期将要添加的页）。
-仅依赖标准库；OCR 经本地 paddleocr-baseline 服务（127.0.0.1:8010）。
+本脚本仅依赖标准库；识别由 var/venvs/scan-grid 环境里的原图 ONNX PP-OCRv6 完成（tools/dataset/original_ocr.py）。
 """
 from __future__ import annotations
 
@@ -37,7 +38,7 @@ import kangxi_store  # noqa: E402
 from kangxi_page_tool import ocr_cache_valid as cache_valid, page_ocr
 
 REPO = paths.REPO_ROOT
-CACHE_DIR = paths.OCR_CACHE_DIR
+CACHE_DIR = paths.OCR_CACHE_DIR / "original"
 MANIFEST = paths.GOLD_DIR / "manifest.json"
 
 
@@ -91,7 +92,6 @@ def main() -> int:
     print(f"待预识别 {len(todo)} 页：@{todo[0]}–@{todo[-1]}" if len(todo) > 1 else f"待预识别 1 页：@{todo[0]}")
     ok = fail = 0
     for n, page in enumerate(todo, 1):
-        time.sleep(1.2)  # 对上游礼貌限速
         try:
             md = page_ocr(page, store=store, force=args.force)
         except Exception as e:  # noqa: BLE001 —— 单页失败不终止批次

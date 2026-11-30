@@ -6,19 +6,19 @@ import { assertScanGridLayout, type ScanGrid, type FrameStrategy } from "./scan-
 // 缓存本次会话里最近的原图；草稿重排只更新渲染侧对照，不改变原图检测。
 const cache = new Map<string, ScanGrid>();
 
-export function useScanGrid(entry: PageEntry | undefined, layout: L3Page | undefined, enabled: boolean, frame?: FrameStrategy) {
+export function useScanGrid(entry: PageEntry | undefined, layout: L3Page | undefined, enabled: boolean, frame?: FrameStrategy, source: "site" | "original" = "site") {
   let request = "";
   let layoutError = "";
   try {
     if (enabled && entry && layout?.no === entry.page) {
       assertScanGridLayout(layout);
-      request = JSON.stringify({ page: entry.page, rings: true, ...(frame ? { frame } : {}) });
+      request = JSON.stringify({ page: entry.page, rings: true, ...(source === "original" ? { source } : {}), ...(frame ? { frame } : {}) });
     }
   } catch (error) {
     layoutError = error instanceof Error ? error.message : String(error);
   }
   // 随定位／空格／圈注检测算法修订失效，避免热更新后继续显示旧结果。
-  const key = `body-grid-v30-frame-provider:${entry?.image}:${entry?.width}:${entry?.height}:${request}`;
+  const key = `body-grid-v31-original:${entry?.image}:${entry?.width}:${entry?.height}:${request}`;
   // Neural weights may be replaced while the application is running. Re-entry
   // goes to the backend, whose cache fingerprints the actual weight contents.
   const cacheable = !frame || frame === "rules";
@@ -37,11 +37,12 @@ export function useScanGrid(entry: PageEntry | undefined, layout: L3Page | undef
         const response = await fetch("/dataset/scan-grid", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: request,
+          body: retry ? JSON.stringify({ ...JSON.parse(request), refresh: true }) : request,
           signal: controller.signal,
         });
         const data = await response.json() as ScanGrid & { ok?: boolean; error?: string };
         if (!response.ok || data.ok !== true) throw new Error(data.error ?? `HTTP ${response.status}`);
+        if (source === "original" && data.source?.requested !== source) throw new Error("扫描图与字格来源不一致，请重新识别");
         if (controller.signal.aborted) return;
         if (cacheable) cache.set(key, data);
         if (cache.size > 24) cache.delete(cache.keys().next().value!);
@@ -54,7 +55,7 @@ export function useScanGrid(entry: PageEntry | undefined, layout: L3Page | undef
       clearTimeout(timer);
       controller.abort();
     };
-  }, [request, key, retry, cacheable]);
+  }, [request, key, retry, cacheable, source]);
 
   return {
     grid, error, canRetry: Boolean(error && !layoutError),
