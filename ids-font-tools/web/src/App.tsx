@@ -24,6 +24,8 @@ import {
 } from './core/patternSearch'
 import { searchSimilar, suggestPatterns } from './core/similarSearch'
 import { CASES } from './cases'
+import { FontComposer } from './components/FontComposer'
+import { FontAutomation } from './components/FontAutomation'
 
 export default function App() {
   const [ids, setIds] = useState('⿰𠦝一')
@@ -84,6 +86,8 @@ export default function App() {
         </p>
       </header>
 
+      <FontAutomation db={db} onIds={(s) => { setIds(s); setSelCp(null) }} />
+
       <Composer
         ids={ids}
         setIds={(s) => {
@@ -140,6 +144,8 @@ export default function App() {
         size={size}
         setSize={setSize}
       />
+
+      <FontComposer ids={ids} />
 
       <PatternSearch
         db={db}

@@ -43,6 +43,8 @@
 | 排查 Safari 拼音下 Option 快捷键残留、复查失败方案与原生验收 | [Option 快捷键与输入法修复报告](development/editor-ime-shortcuts.md) |
 | 核验康熙字典未编码字头（K0000）与字体缺字判定 | [未编码字头字体核验流程](research/2026-11-13-kangxi-未编码字头字体核验流程.md) |
 | 向项目大字／小字字体补录标准码位或 PUA 字形 | [字体补录流程（标准码位与 PUA 两条路径）](research/2026-11-13-kangxi-字体补录流程.md) |
+| 评估小字截图到 SVG／字体的端到端与分步自动化，了解 IDS、构字配方、现有工具和推荐实施顺序 | [小字字体补录自动化路线评估](research/2026-11-28-小字字体补录自动化路线评估.md) |
+| 截图自动提出 IDS、构字、查重和完整试用字体输出；手动 IDS 构字／逐项复核与证据包 | [IDS 构字工作区 v3](development/ids-font-authoring.md) |
 | 查字体补录前的同形字搜索（plane15 等字体是否已有同形字），以及补录后必须撰写哪些报告、更新哪些登记、证据、导航和提交记录 | [字体补录规范](font-replenishment-spec.md) |
 | 查预览应用当前大字／小字覆盖、缓存戳与系统字体同步边界 | [guji-preview-grid 字体说明](../guji-preview-grid/README.md#字體) |
 | 查 U+2BD6E 丰条古文的出处、身份、候选排除、补录与精确复现 | [U+2BD6E 调研核验与补录全过程](research/2026-11-18-U+2BD6E𫵮调研核验与补录报告.md) |

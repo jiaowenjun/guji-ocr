@@ -74,6 +74,54 @@ header p { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
 
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
 
+.font-authoring { margin-top: 24px; }
+.font-automation { margin-bottom: 24px; }
+.font-automation h3 { margin: 0; font-size: 17px; }
+.font-automation summary { cursor: pointer; font-size: 13px; margin: 12px 0; }
+.font-automation input { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 7px; max-width: 100%; }
+.font-automation button:disabled { opacity: .5; cursor: not-allowed; }
+.auto-result { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; font-size: 14px; }
+.auto-glyph { width: 160px; height: 188px; display: block; background: white; margin: 12px 0; }
+.font-authoring-heading { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.font-authoring-heading h3 { margin: 0; font-size: 16px; }
+.authoring-controls, .authoring-result-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0; }
+.authoring-controls label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.authoring-controls input[type='number'] { width: 64px; }
+.authoring-controls input[type='number'], .authoring-parts select { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 5px; }
+.authoring-error { color: var(--bad-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.authoring-result { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; }
+.authoring-glyph { display: flex; flex-direction: column; align-items: center; }
+.authoring-glyph svg { width: 180px; height: 211px; border: 1px solid var(--line); background: var(--surface); }
+.authoring-glyph > .hint { overflow-wrap: anywhere; max-width: 100%; }
+.authoring-parts { display: flex; flex-direction: column; gap: 8px; }
+.authoring-parts label { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.authoring-parts select { min-width: 0; max-width: 100%; flex: 1; }
+.authoring-sizes { display: flex; flex-wrap: wrap; gap: 24px; margin: 16px 0; }
+.authoring-sizes > div { display: flex; align-items: start; flex-direction: column; gap: 8px; }
+.authoring-sample { line-height: 1.2; }
+.authoring-sample.vertical { writing-mode: vertical-rl; }
+.font-authoring button:disabled { opacity: .5; cursor: not-allowed; }
+.shape-search { margin: 18px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.shape-search h4 { margin: 0 0 8px; font-size: 14px; }
+.shape-inputs, .shape-summary, .shape-navigation { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.shape-inputs label, .shape-review label { display: flex; gap: 8px; flex-direction: column; font-size: 13px; }
+.shape-summary { font-size: 13px; }
+.shape-navigation select { min-width: 0; max-width: 100%; flex: 1; }
+.shape-search input, .shape-search select, .shape-search textarea { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 7px; font: inherit; }
+.shape-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.shape-comparison figure { margin: 0; background: white; border: 1px solid var(--line); text-align: center; }
+.shape-comparison img { display: block; width: 100%; height: 380px; object-fit: contain; }
+.shape-comparison figcaption { padding: 10px 4px; color: #333; font-size: 12px; overflow-wrap: anywhere; }
+.shape-review { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.shape-review textarea { width: 100%; min-height: 72px; resize: vertical; }
+.shape-review input { max-width: 220px; }
+@media (max-width: 640px) {
+  .authoring-result { grid-template-columns: 1fr; }
+  .authoring-controls { align-items: start; flex-direction: column; }
+  .authoring-parts label { flex-wrap: wrap; }
+  .shape-comparison { grid-template-columns: 1fr; }
+}
+
 .grid-2 { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
 
 .render-box { display: flex; flex-direction: column; align-items: center; gap: 10px; }

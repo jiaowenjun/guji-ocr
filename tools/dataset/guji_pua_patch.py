@@ -297,6 +297,8 @@ def main():
             verify_path = override.get('verify_image', entry['verify_image'])
             with open(os.path.join(REPO, source)) as f:
                 data = json.load(f)
+            if data.get('review_status') == 'proposed' and not args.dry_run:
+                raise SystemExit('IDS 构字候选尚未审定；先完成同形字搜索、字形与编码核验，再按补录规范登记正式配方')
             gate = args.gate if args.gate is not None else data.get('verification', {}).get('max_chamfer', 0.5)
             if scheme == 'compose' and data['font'] != basename:
                 raise SystemExit('compose 字形源不适用于目标字体')
