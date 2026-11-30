@@ -16,6 +16,7 @@ export default defineConfig({
       input: {
         index: resolve(root, 'index.html'),
         modelPreview: resolve(root, 'model-preview.html'),
+        planefPreview: resolve(root, 'planef-preview.html'),
       },
     },
   },

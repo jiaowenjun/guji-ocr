@@ -80,7 +80,7 @@ function ModelPreview() {
     fetch(`${import.meta.env.BASE_URL}chise-fallback.json`)
       .then((response) => (response.ok ? response.json() as Promise<Record<string, string>> : null))
       .then((map) => {
-        if (map) setFallback(() => (char) => map[char.codePointAt(0)!.toString(16).toUpperCase()] ?? null)
+        if (map) setFallback(() => (char: string) => map[char.codePointAt(0)!.toString(16).toUpperCase()] ?? null)
       })
       .catch(() => undefined)
   }, [])

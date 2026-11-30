@@ -1,0 +1,74 @@
+.pf-page { max-width: 1400px; margin: 0 auto; padding: 32px 28px 48px; }
+.pf-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 24px; }
+.pf-header a { font-size: 13px; color: var(--muted); text-decoration: none; }
+.pf-header h1 { margin: 9px 0 7px; font-size: 28px; font-weight: 650; letter-spacing: -.5px; }
+.pf-header p { margin: 0; color: var(--muted); font-size: 13px; }
+.pf-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.pf-model { display: grid; gap: 5px; padding: 18px 22px; }
+.pf-model:first-child { padding-left: 0; }
+.pf-model + .pf-model { border-left: 1px solid var(--line); }
+.pf-model-name { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 14px; font-weight: 600; }
+.pf-model-name span { font-size: 11px; color: var(--muted); font-weight: 400; }
+.pf-model > strong { margin-top: 5px; font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pf-model > span { font-size: 12px; }
+.pf-model small { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.pf-target > strong { color: var(--accent); }
+.pf-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 12px 0 22px; font-size: 11px; color: var(--muted); }
+.pf-tabs { display: flex; flex-wrap: wrap; gap: 6px 20px; border-bottom: 1px solid var(--line); }
+.pf-tabs button { font: inherit; font-size: 13px; color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 11px 0; cursor: pointer; }
+.pf-tabs button.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.pf-context { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; color: var(--muted); font-size: 12px; padding: 13px 0; }
+.pf-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 14px; padding: 8px 0; }
+.pf-controls label { display: grid; gap: 5px; color: var(--muted); font-size: 11px; }
+.pf-search { flex: 1; max-width: 420px; min-width: 200px; }
+.pf-controls input, .pf-controls select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; font: inherit; font-size: 13px; background: var(--surface); color: var(--ink); min-height: 36px; }
+.pf-count { margin-left: auto; font-size: 12px; color: var(--muted); padding-bottom: 10px; }
+.pf-note { color: var(--muted); font-size: 11px; line-height: 1.7; margin: 10px 0 15px; }
+.pf-list-header, .pf-row { display: grid; grid-template-columns: minmax(230px, .9fr) minmax(360px, 1.4fr) minmax(210px, .8fr); gap: 24px; }
+.pf-list-header { background: var(--panel); color: var(--muted); padding: 9px 12px; border-block: 1px solid var(--line); font-size: 11px; }
+.pf-row { padding: 16px 12px; border-bottom: 1px solid var(--line); align-items: start; }
+.pf-source { display: flex; gap: 12px; align-items: center; }
+.pf-source img { width: 104px; height: 104px; background: white; border: 1px solid var(--line); object-fit: contain; }
+.pf-source > div { display: grid; gap: 6px; }
+.pf-source strong { font: 13px ui-monospace, monospace; }
+.pf-source small { color: var(--muted); font-size: 10px; }
+.pf-source span { font-size: 11px; }
+.pf-hit { color: var(--ok-ink); }.pf-miss { color: var(--bad-ink); }.pf-pending { color: var(--accent); }
+.pf-candidates { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pf-candidates li { display: grid; grid-template-columns: 14px 42px minmax(0, 1fr) 48px; align-items: center; gap: 8px; min-height: 44px; }
+.pf-rank, .pf-score { color: var(--muted); font: 10px ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.pf-score { text-align: right; }
+.pf-ids { background: transparent; border: 0; text-align: left; padding: 5px 0; color: var(--ink); font: 14px 'Guji-Web', 'PingFang SC', sans-serif; overflow-wrap: anywhere; cursor: copy; }
+.pf-candidates li:first-child .pf-ids { font-weight: 650; }
+.pf-ids:hover { color: var(--accent); }
+.pf-placeholder { width: 40px; height: 40px; }
+.pf-references { display: grid; gap: 8px; font-size: 12px; }
+.pf-references > div { display: flex; align-items: center; gap: 10px; }
+.pf-references code { font: 13px 'Guji-Web', 'PingFang SC', sans-serif; overflow-wrap: anywhere; }
+.pf-references small { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.pf-pagination { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; color: var(--muted); font-size: 12px; }
+.pf-pagination > div { display: flex; gap: 6px; }
+.pf-pagination button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.pf-pagination button:disabled { opacity: .45; cursor: default; }
+.pf-copy-status { position: fixed; right: 16px; bottom: 16px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 12px; }
+.pf-copy-status:empty { display: none; }
+.pf-error { color: var(--bad-ink); font-size: 13px; }.pf-empty { color: var(--muted); text-align: center; padding: 40px; }
+.pf-page button:focus-visible, .pf-page a:focus-visible, .pf-page input:focus-visible, .pf-page select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 1000px) {
+  .pf-list-header { display: none; }
+  .pf-row { grid-template-columns: minmax(190px, .7fr) minmax(300px, 1.3fr); gap: 16px; }
+  .pf-references { grid-column: 2; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .pf-model-name { display: grid; gap: 4px; }
+}
+@media (max-width: 640px) {
+  .pf-page { padding: 20px 14px 36px; }
+  .pf-header { align-items: start; }.pf-header h1 { font-size: 23px; }
+  .pf-secondary-link { max-width: 90px; line-height: 1.6; }
+  .pf-overview { grid-template-columns: 1fr 1fr; }
+  .pf-model { padding: 14px 12px; }.pf-model > strong { font-size: 27px; }
+  .pf-model.pf-target { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+  .pf-meta { line-height: 1.6; }.pf-tabs { gap: 2px 14px; }.pf-tabs button { font-size: 12px; }
+  .pf-search { flex-basis: 100%; max-width: none; }.pf-controls { gap: 10px; }
+  .pf-row { grid-template-columns: minmax(0, 1fr); padding: 16px 0; }.pf-references { grid-column: 1; }
+  .pf-source img { width: 88px; height: 88px; }.pf-candidates li { gap: 7px; }
+}

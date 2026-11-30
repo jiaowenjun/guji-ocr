@@ -1,0 +1,240 @@
+{
+  "schema": "guji-planef-model-assessment/1",
+  "date": "2026-11-28",
+  "task": "small-font plane F glyph to IDS generation",
+  "dataset": "ids-font-planef-v1",
+  "dataset_manifest_sha256": "2a3ced3569f4b5f45f7552399f18119cbe317dd13e0aa05835daeef283f08839",
+  "training_distribution": {
+    "train_glyphs": 78346,
+    "multi_reference_glyphs": 10855,
+    "leaf_vocabulary": 9843,
+    "leaf_glyph_frequency_le1": 4114,
+    "leaf_glyph_frequency_le5": 7009,
+    "leaf_glyph_frequency_le10": 7856,
+    "leaf_glyph_frequency_percentiles": {
+      "50": 2,
+      "90": 30,
+      "95": 60,
+      "99": 299,
+      "100": 3216
+    },
+    "ids_sequence_length_percentiles": {
+      "50": 3,
+      "90": 5,
+      "95": 6,
+      "99": 8,
+      "100": 20
+    },
+    "tree_depth_percentiles": {
+      "50": 2,
+      "90": 3,
+      "95": 3,
+      "99": 4,
+      "100": 7
+    },
+    "top_level_idc_reference_counts": {
+      "⿱": 19616,
+      "⿰": 58282,
+      "⿺": 3013,
+      "⿳": 1833,
+      "⿻": 257,
+      "⿵": 942,
+      "⿶": 124,
+      "⿹": 494,
+      "⿸": 3055,
+      "⿷": 185,
+      "⿴": 704,
+      "⿲": 696
+    },
+    "self_leaf_glyphs": 0
+  },
+  "training_distribution_notes": {
+    "leaf_frequency": "Distinct training glyphs whose accepted references contain the leaf; union within each glyph.",
+    "ids_length": "Accepted IDS sequence tokens, excluding BOS and EOS.",
+    "selection_scope": "Training labels only; test labels not used for architecture selection."
+  },
+  "hardware_probe": {
+    "torch": "2.5.1+cu124",
+    "gpu": "NVIDIA TITAN Xp",
+    "scope": "FP32 random-weight feature-extractor probe; excludes decoder, loss projection, optimizer and data IO; not an accuracy benchmark",
+    "results": [
+      {
+        "model": "densenet121",
+        "whole_model_params": 7978856,
+        "feature_params": 6953856,
+        "outputs": {
+          "s8": [
+            8,
+            512,
+            16,
+            16
+          ],
+          "s16": [
+            8,
+            1024,
+            8,
+            8
+          ],
+          "s32": [
+            8,
+            1024,
+            4,
+            4
+          ]
+        },
+        "batch8_128_forward_backward_ms": 58.93,
+        "cuda_peak_allocated_MiB": 375.0
+      },
+      {
+        "model": "resnet34",
+        "whole_model_params": 21797672,
+        "feature_params": 21284672,
+        "outputs": {
+          "s8": [
+            8,
+            128,
+            16,
+            16
+          ],
+          "s16": [
+            8,
+            256,
+            8,
+            8
+          ],
+          "s32": [
+            8,
+            512,
+            4,
+            4
+          ]
+        },
+        "batch8_128_forward_backward_ms": 22.63,
+        "cuda_peak_allocated_MiB": 239.6
+      },
+      {
+        "model": "convnext_tiny",
+        "whole_model_params": 28589128,
+        "feature_params": 27818592,
+        "outputs": {
+          "s8": [
+            8,
+            192,
+            16,
+            16
+          ],
+          "s16": [
+            8,
+            384,
+            8,
+            8
+          ],
+          "s32": [
+            8,
+            768,
+            4,
+            4
+          ]
+        },
+        "batch8_128_forward_backward_ms": 132.95,
+        "cuda_peak_allocated_MiB": 455.9
+      },
+      {
+        "model": "swin_t",
+        "whole_model_params": 28288354,
+        "feature_params": 27517818,
+        "outputs": {
+          "s8": [
+            8,
+            16,
+            16,
+            192
+          ],
+          "s16": [
+            8,
+            8,
+            8,
+            384
+          ],
+          "s32": [
+            8,
+            4,
+            4,
+            768
+          ]
+        },
+        "batch8_128_forward_backward_ms": 44.82,
+        "cuda_peak_allocated_MiB": 541.2
+      }
+    ]
+  },
+  "hardware_probe_method": {
+    "device": "126 / GPU 0",
+    "server_gpus": 2,
+    "gpu_memory_mib_each": 12288,
+    "compute_capability": "6.1",
+    "dtype": "float32",
+    "batch_size": 8,
+    "image_hw": [
+      128,
+      128
+    ],
+    "initialization": "random weights",
+    "warmup_iterations": 2,
+    "measured_iterations": 5,
+    "loss": "sum of feature-output squared means",
+    "feature_scales": [
+      8,
+      16,
+      32
+    ],
+    "limitations": [
+      "Short single-device probe, not a stable throughput benchmark.",
+      "No pretrained accuracy measurement.",
+      "Excludes decoder, projection heads, optimizer states and data IO; peak memory is not full-training memory."
+    ]
+  },
+  "external_vocabulary_check": {
+    "source": "BNU-ERC-ITEA/DTRNet",
+    "nonempty_unique_tokens_in_downloaded_ids_dictionary": 334,
+    "exact_overlap_with_training_leaves": 247,
+    "interpretation": "Exact token overlap only. DTRNet uses a different decomposition vocabulary; this is not an accuracy or semantic-coverage estimate."
+  },
+  "reviewed_sources": [
+    {
+      "name": "CCR-CLIP",
+      "url": "https://github.com/FudanVI/FudanOCR/tree/main/image-ids-CTR",
+      "commit": "dce719068c7a7378c1b112438dd656b57d9fc777",
+      "weights": "README Baidu link found; not downloaded or load-validated"
+    },
+    {
+      "name": "DTRNet",
+      "url": "https://github.com/BNU-ERC-ITEA/DTRNet",
+      "commit": "25a4ded359ec96c2ae405d154342222e6bf49602",
+      "weights": "README Baidu link found; not downloaded or load-validated"
+    },
+    {
+      "name": "STG-CLIP-RVM",
+      "url": "https://github.com/ra890927/STG-CLIP-RVM",
+      "commit": "ede68946ecb3fc600d037ee27d6be17b6c5f5eeb",
+      "weights": "GitHub release v1.0 assets verified via API; not downloaded or load-validated"
+    },
+    {
+      "name": "Swin Transformer",
+      "url": "https://github.com/microsoft/Swin-Transformer"
+    },
+    {
+      "name": "ConvNeXt",
+      "url": "https://github.com/facebookresearch/ConvNeXt"
+    },
+    {
+      "name": "DINOv2",
+      "url": "https://github.com/facebookresearch/dinov2"
+    },
+    {
+      "name": "TrOCR-small-printed",
+      "url": "https://huggingface.co/microsoft/trocr-small-printed"
+    }
+  ],
+  "status": "Architecture/source/hardware assessment only; no font-generation accuracy comparison or full training started."
+}

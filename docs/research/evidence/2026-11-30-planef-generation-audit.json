@@ -1,0 +1,466 @@
+{
+  "checked_at": "2026-11-30T10:09:14.627286+08:00",
+  "selected_run": "planef-densenet121-20261128-v1",
+  "selected_checkpoint_sha256": "2769b44a121b236412b53c84bca380ba872d461c2d66aebc9cfb4517698fb485",
+  "local_checkpoint_hash_matches": true,
+  "planef": {
+    "rows": 42519,
+    "unique_samples": 42519,
+    "inventory_matches": true,
+    "all_candidates_valid": true,
+    "candidate_count_distribution": {
+      "5": 42519
+    },
+    "atomic_top1_count": 0,
+    "top1_not_in_train_ids": 35791,
+    "prediction_sha256_matches": true,
+    "status": "proposed_unverified",
+    "accuracy": null
+  },
+  "test_metrics_recomputed": true,
+  "test_groups": {
+    "resnet34": {
+      "all": {
+        "samples": 4407,
+        "top1": 0.7776265032902201,
+        "top5": 0.8620376673474018,
+        "valid": 1.0,
+        "raw_valid": 0.9959155888359428,
+        "token_edit": 0.1063274184033024,
+        "operator_edit": 0.06604265940549127,
+        "leaf_edit": 0.12637308610759954,
+        "tree_edit": 0.061931113304003665
+      },
+      "depth:2": {
+        "samples": 3801,
+        "top1": 0.8458300447250724,
+        "top5": 0.911076032622994,
+        "valid": 1.0,
+        "raw_valid": 0.9989476453564852,
+        "token_edit": 0.07215801606093648,
+        "operator_edit": 0.0380382355520477,
+        "leaf_edit": 0.08943009984841091,
+        "tree_edit": 0.040377788483550135
+      },
+      "depth:3": {
+        "samples": 486,
+        "top1": 0.3868312757201646,
+        "top5": 0.6152263374485597,
+        "valid": 1.0,
+        "raw_valid": 0.98559670781893,
+        "token_edit": 0.28593474426807725,
+        "operator_edit": 0.20593278463648831,
+        "leaf_edit": 0.3232510288065844,
+        "tree_edit": 0.17147314847932132
+      },
+      "depth:4": {
+        "samples": 99,
+        "top1": 0.21212121212121213,
+        "top5": 0.3333333333333333,
+        "valid": 1.0,
+        "raw_valid": 0.9494949494949495,
+        "token_edit": 0.4469088431209643,
+        "operator_edit": 0.3732323232323232,
+        "leaf_edit": 0.48412698412698413,
+        "tree_edit": 0.2888944971680219
+      },
+      "depth:5": {
+        "samples": 18,
+        "top1": 0.16666666666666666,
+        "top5": 0.2222222222222222,
+        "valid": 1.0,
+        "raw_valid": 0.8888888888888888,
+        "token_edit": 0.5158817141273281,
+        "operator_edit": 0.43518518518518523,
+        "leaf_edit": 0.5633597883597885,
+        "tree_edit": 0.347156508614842
+      },
+      "depth:6": {
+        "samples": 2,
+        "top1": 0.0,
+        "top5": 0.0,
+        "valid": 1.0,
+        "raw_valid": 1.0,
+        "token_edit": 0.5757575757575758,
+        "operator_edit": 0.5,
+        "leaf_edit": 0.6309523809523809,
+        "tree_edit": 0.41233766233766234
+      },
+      "depth:7": {
+        "samples": 1,
+        "top1": 0.0,
+        "top5": 0.0,
+        "valid": 1.0,
+        "raw_valid": 1.0,
+        "token_edit": 0.6666666666666666,
+        "operator_edit": 0.6,
+        "leaf_edit": 0.5714285714285714,
+        "tree_edit": 0.4444444444444444
+      },
+      "known_leaves": {
+        "samples": 4234,
+        "top1": 0.8094000944733113,
+        "top5": 0.8972602739726028,
+        "valid": 1.0,
+        "raw_valid": 0.9964572508266415,
+        "token_edit": 0.09153575260093919,
+        "operator_edit": 0.060671547787749976,
+        "leaf_edit": 0.10676496389769914,
+        "tree_edit": 0.05363071628874131
+      },
+      "leaf_frequency:1-5": {
+        "samples": 442,
+        "top1": 0.5135746606334841,
+        "top5": 0.7194570135746606,
+        "valid": 1.0,
+        "raw_valid": 0.9909502262443439,
+        "token_edit": 0.2237894458482689,
+        "operator_edit": 0.1071266968325792,
+        "leaf_edit": 0.28363499245852214,
+        "tree_edit": 0.12763323591943487
+      },
+      "leaf_frequency:6+": {
+        "samples": 3779,
+        "top1": 0.8462556231807357,
+        "top5": 0.9203492987562847,
+        "valid": 1.0,
+        "raw_valid": 0.9970891770309606,
+        "token_edit": 0.0747384829747888,
+        "operator_edit": 0.05434418276439976,
+        "leaf_edit": 0.08483095805138681,
+        "tree_edit": 0.0442103944238315
+      },
+      "plane:0": {
+        "samples": 1375,
+        "top1": 0.9207272727272727,
+        "top5": 0.96,
+        "valid": 1.0,
+        "raw_valid": 0.9992727272727273,
+        "token_edit": 0.0379676767676768,
+        "operator_edit": 0.023939393939393944,
+        "leaf_edit": 0.04504761904761904,
+        "tree_edit": 0.021720162665617226
+      },
+      "plane:2": {
+        "samples": 3032,
+        "top1": 0.712730870712401,
+        "top5": 0.8176121372031663,
+        "valid": 1.0,
+        "raw_valid": 0.9943931398416886,
+        "token_edit": 0.13732829068199148,
+        "operator_edit": 0.08513632365875111,
+        "leaf_edit": 0.1632538635506978,
+        "tree_edit": 0.08016662027226927
+      },
+      "unseen_leaves": {
+        "samples": 173,
+        "top1": 0.0,
+        "top5": 0.0,
+        "valid": 1.0,
+        "raw_valid": 0.9826589595375722,
+        "token_edit": 0.4683384762484243,
+        "operator_edit": 0.19749518304431601,
+        "leaf_edit": 0.6062620423892103,
+        "tree_edit": 0.26507493389718795
+      }
+    },
+    "densenet121": {
+      "all": {
+        "samples": 4407,
+        "top1": 0.8025867937372362,
+        "top5": 0.8790560471976401,
+        "valid": 1.0,
+        "raw_valid": 0.9970501474926253,
+        "token_edit": 0.09474946176784164,
+        "operator_edit": 0.06086529006882983,
+        "leaf_edit": 0.11132721752190809,
+        "tree_edit": 0.05521043833271014
+      },
+      "depth:2": {
+        "samples": 3801,
+        "top1": 0.8652986056300973,
+        "top5": 0.9192317811102342,
+        "valid": 1.0,
+        "raw_valid": 0.9989476453564852,
+        "token_edit": 0.06341741730455243,
+        "operator_edit": 0.03464000701569763,
+        "leaf_edit": 0.07799889753323061,
+        "tree_edit": 0.035365275637572496
+      },
+      "depth:3": {
+        "samples": 486,
+        "top1": 0.4588477366255144,
+        "top5": 0.6934156378600823,
+        "valid": 1.0,
+        "raw_valid": 0.9897119341563786,
+        "token_edit": 0.25515056502710803,
+        "operator_edit": 0.18810013717421123,
+        "leaf_edit": 0.28449931412894386,
+        "tree_edit": 0.15205795576165954
+      },
+      "depth:4": {
+        "samples": 99,
+        "top1": 0.2222222222222222,
+        "top5": 0.3838383838383838,
+        "valid": 1.0,
+        "raw_valid": 0.9797979797979798,
+        "token_edit": 0.41946995204570975,
+        "operator_edit": 0.36127946127946137,
+        "leaf_edit": 0.44482924482924485,
+        "tree_edit": 0.27444484280491416
+      },
+      "depth:5": {
+        "samples": 18,
+        "top1": 0.16666666666666666,
+        "top5": 0.2777777777777778,
+        "valid": 1.0,
+        "raw_valid": 0.8888888888888888,
+        "token_edit": 0.5136514719848053,
+        "operator_edit": 0.4324074074074074,
+        "leaf_edit": 0.555952380952381,
+        "tree_edit": 0.36494300452633793
+      },
+      "depth:6": {
+        "samples": 2,
+        "top1": 0.0,
+        "top5": 0.0,
+        "valid": 1.0,
+        "raw_valid": 1.0,
+        "token_edit": 0.5340909090909092,
+        "operator_edit": 0.5,
+        "leaf_edit": 0.5595238095238095,
+        "tree_edit": 0.38961038961038963
+      },
+      "depth:7": {
+        "samples": 1,
+        "top1": 0.0,
+        "top5": 0.0,
+        "valid": 1.0,
+        "raw_valid": 1.0,
+        "token_edit": 0.6666666666666666,
+        "operator_edit": 0.6,
+        "leaf_edit": 0.7142857142857143,
+        "tree_edit": 0.47058823529411764
+      },
+      "known_leaves": {
+        "samples": 4234,
+        "top1": 0.8353802550779404,
+        "top5": 0.9149740198393954,
+        "valid": 1.0,
+        "raw_valid": 0.997401983939537,
+        "token_edit": 0.07992166994292652,
+        "operator_edit": 0.054550464493780496,
+        "leaf_edit": 0.09206086780484526,
+        "tree_edit": 0.04685831743456979
+      },
+      "leaf_frequency:1-5": {
+        "samples": 442,
+        "top1": 0.5633484162895928,
+        "top5": 0.7692307692307693,
+        "valid": 1.0,
+        "raw_valid": 0.9909502262443439,
+        "token_edit": 0.19664420546773478,
+        "operator_edit": 0.0937028657616893,
+        "leaf_edit": 0.24898190045248883,
+        "tree_edit": 0.11124308697838102
+      },
+      "leaf_frequency:6+": {
+        "samples": 3779,
+        "top1": 0.8695422069330511,
+        "top5": 0.9346387933315692,
+        "valid": 1.0,
+        "raw_valid": 0.9981476581106112,
+        "token_edit": 0.06501031825191653,
+        "operator_edit": 0.049276704595572006,
+        "leaf_edit": 0.07239191522070589,
+        "tree_edit": 0.03861574173689891
+      },
+      "plane:0": {
+        "samples": 1375,
+        "top1": 0.9403636363636364,
+        "top5": 0.9687272727272728,
+        "valid": 1.0,
+        "raw_valid": 0.9985454545454545,
+        "token_edit": 0.02837402597402598,
+        "operator_edit": 0.0183030303030303,
+        "leaf_edit": 0.03347186147186146,
+        "tree_edit": 0.015901165501165503
+      },
+      "plane:2": {
+        "samples": 3032,
+        "top1": 0.7401055408970977,
+        "top5": 0.8383905013192612,
+        "valid": 1.0,
+        "raw_valid": 0.9963720316622692,
+        "token_edit": 0.12485045920072314,
+        "operator_edit": 0.08016710642040456,
+        "leaf_edit": 0.14663431335594962,
+        "tree_edit": 0.07303703798421876
+      },
+      "unseen_leaves": {
+        "samples": 173,
+        "top1": 0.0,
+        "top5": 0.0,
+        "valid": 1.0,
+        "raw_valid": 0.9884393063583815,
+        "token_edit": 0.45764466747125687,
+        "operator_edit": 0.2154142581888247,
+        "leaf_edit": 0.582851637764933,
+        "tree_edit": 0.2596201486374895
+      }
+    }
+  },
+  "paired_test_top1": {
+    "both_correct": 3322,
+    "densenet_only": 215,
+    "resnet_only": 105,
+    "both_wrong": 765
+  },
+  "current_source_font_hashes": {
+    "plane0": {
+      "snapshot_sha256": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+      "current_sha256": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde"
+    },
+    "plane2": {
+      "snapshot_sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+      "current_sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09"
+    },
+    "planef": {
+      "snapshot_sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "current_sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b"
+    }
+  },
+  "selection_before_test": true,
+  "completed_at": "2026-11-28T15:34:04.774722+00:00",
+  "remote_training": {
+    "runs": [
+      {
+        "run_name": "planef-resnet34-20261128-v1",
+        "status": {
+          "state": "completed",
+          "epoch": 20,
+          "best_selection": [
+            0.8037944284341979,
+            -0.09461099259370141
+          ],
+          "elapsed_seconds": 3548.1081962250173,
+          "test_evaluated": false
+        },
+        "exit_code": 0,
+        "best_epoch": 15,
+        "last_six_evaluations": [
+          {
+            "epoch": 15,
+            "train_loss": 0.06799284019399887,
+            "known_leaf_validation_top1": 0.8037944284341979,
+            "stale": 0
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.0624381852619217,
+            "known_leaf_validation_top1": 0.797550432276657,
+            "stale": 1
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.05794005424885115,
+            "known_leaf_validation_top1": 0.803073967339097,
+            "stale": 2
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.054657647158099724,
+            "known_leaf_validation_top1": 0.8004322766570605,
+            "stale": 3
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.050816327783075634,
+            "known_leaf_validation_top1": 0.8011527377521613,
+            "stale": 4
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.04779670941454765,
+            "known_leaf_validation_top1": 0.8001921229586936,
+            "stale": 5
+          }
+        ]
+      },
+      {
+        "run_name": "planef-densenet121-20261128-v1",
+        "status": {
+          "state": "completed",
+          "epoch": 26,
+          "best_selection": [
+            0.8330931796349664,
+            -0.08185146719008396
+          ],
+          "elapsed_seconds": 6405.209618594497,
+          "test_evaluated": false
+        },
+        "exit_code": 0,
+        "best_epoch": 21,
+        "last_six_evaluations": [
+          {
+            "epoch": 21,
+            "train_loss": 0.049793688697412394,
+            "known_leaf_validation_top1": 0.8330931796349664,
+            "stale": 0
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.04737015461330294,
+            "known_leaf_validation_top1": 0.8316522574447647,
+            "stale": 1
+          },
+          {
+            "epoch": 23,
+            "train_loss": 0.04503615759203743,
+            "known_leaf_validation_top1": 0.8249279538904899,
+            "stale": 2
+          },
+          {
+            "epoch": 24,
+            "train_loss": 0.043754445386012655,
+            "known_leaf_validation_top1": 0.8278097982708934,
+            "stale": 3
+          },
+          {
+            "epoch": 25,
+            "train_loss": 0.04173130954776512,
+            "known_leaf_validation_top1": 0.8282901056676273,
+            "stale": 4
+          },
+          {
+            "epoch": 26,
+            "train_loss": 0.040171388639588156,
+            "known_leaf_validation_top1": 0.8280499519692603,
+            "stale": 5
+          }
+        ]
+      }
+    ],
+    "comparison_status": {
+      "state": "completed",
+      "selected_run": "planef-densenet121-20261128-v1",
+      "planef_samples": 42519
+    },
+    "gpu_snapshot": [
+      "0, NVIDIA TITAN Xp, 7 MiB, 0 %",
+      "1, NVIDIA TITAN Xp, 7 MiB, 0 %"
+    ]
+  },
+  "preview": {
+    "url": "http://127.0.0.1:5174/planef-preview.html",
+    "stage": "completed",
+    "version": "comparison-20261128-v1",
+    "all_indexes_shards_and_image_paths_verified": true,
+    "browser_verified": [
+      "final selection",
+      "4407 test results and Top1/Top5",
+      "42519 planeF candidates"
+    ],
+    "local_server_restarted": true
+  }
+}

@@ -69,3 +69,5 @@ docs/acceptance.md       验收文档（实现过程 · 问题与解决 · 评�
 ## 许可注意
 
 guji 小字字体为中华书局宋体（版权为方正电子）的项目衍生副本：plane0/2 含补录字形，planef 与原 15 平面字体字节相同。字体 web 副本与衍生产物（`glyphs.json`、`chise-fallback.json` 等）均已 gitignore，仅限本地研究使用；再分发须获版权方授权。`parse-ids` 为 MIT（源码内保留版权注记）。
+
+字体 IDS 生成模型展示入口为 `web/planef-preview.html`，当前本机地址为 [字体预测结果](http://127.0.0.1:5174/planef-preview.html)。支持验证／测试结果及 plane F 候选的字形对照、搜索、筛选与分页；训练未完成时显示有时间戳的验证快照。数据由 `tools/eval/export_ids_generation_preview.py` 导出到忽略目录 `web/public/planef-preview-data/`，详细运行及同步方式见[首轮生成训练记录](../docs/research/2026-11-28-planeF-IDS首轮生成训练.md)。

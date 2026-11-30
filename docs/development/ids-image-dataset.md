@@ -1,5 +1,18 @@
 # 单字图像到 IDS 数据集
 
+## 当前目标：小字字体 plane F
+
+2026-11-28 按用户目标调整：用 plane 0／2 的已知 IDS 字体字形监督，预测 plane F 无 IDS 字形的结构；暂不处理康熙扫描原图。主路线为可生成新组合的约束 IDS decoder，检索作为对照。完整计划与数据口径见 [plane F 训练方案](ids-planef-training.md)。人工复核不作为本轮构建或训练的前置条件。
+
+```bash
+python3 tools/dataset/build_ids_font_pairs.py --output var/datasets/ids-font-planef-v1
+python3 -m unittest tools.tests.test_ids_font_pairs
+```
+
+输出包括字体渲染图、`train.jsonl`／`validation.jsonl`／`test.jsonl`、`targets-planef.jsonl`、独立人工参考核对表及 manifest。新训练器应直接读取冻结划分，不使用旧的扫描按页划分函数。
+
+## 公用 IDS 参考表
+
 首阶段先冻结 IDS 参考标签，不把图像—IDS 模型训练结果回写为真值。当前导出保留 CHISE/cjkvi 合并反查索引与项目人工 PUA 表的原始描述、来源、同一描述关联的全部码位、字体覆盖位及源文件 SHA-256。
 
 在仓库根目录运行：
@@ -12,7 +25,9 @@ python3 tools/dataset/build_ids_reference_dataset.py
 
 `chise-fallback.json` 不作为独立参考来源，因为它为缺字渲染选出每个码位的一条递归拆解，无法代表完整多参考标签。Unicopedia Sinica 原始地区来源表目前不在这份导出中；接入前需保留地区标签并确认本地版本和授权。项目 PUA 标签与 Unicode 反查分别标注，不能据此推断其它私用区字形的结构。
 
-从已有的 45 页开发导出生成真实扫描弱配对：
+## 历史扫描基线（非当前训练路线）
+
+下列管线与实验保留复现记录，不用于 plane F 字体任务的训练或验收。从已有的 45 页开发导出生成真实扫描弱配对：
 
 ```bash
 python3 tools/dataset/build_ids_scan_pairs.py

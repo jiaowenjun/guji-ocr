@@ -1,0 +1,115 @@
+{
+  "dataset_schema": "guji-image-ids-font-pairs/1",
+  "manifest_sha256": "2a3ced3569f4b5f45f7552399f18119cbe317dd13e0aa05835daeef283f08839",
+  "summary": {
+    "group_count": 86354,
+    "groups_with_multiple_codepoints": 719,
+    "labeled_samples": 87117,
+    "largest_group": 4,
+    "plane_f_reference_checks": 1,
+    "plane_f_with_identical_source_image": 0,
+    "prediction_samples": 42519,
+    "rejected_reasons": {
+      "not_single_tree": 551,
+      "unresolved_leaf": 1170,
+      "unsupported_operator": 75
+    },
+    "rejected_references": 1796,
+    "splits": {
+      "test": {
+        "component_coverage": {
+          "all_references_known": 4191,
+          "some_references_known": 43,
+          "unseen_leaf": 173
+        },
+        "samples": 4407,
+        "unique_ids": 5001
+      },
+      "train": {
+        "component_coverage": {
+          "all_references_known": 78346
+        },
+        "samples": 78346,
+        "unique_ids": 88811
+      },
+      "validation": {
+        "component_coverage": {
+          "all_references_known": 4118,
+          "some_references_known": 46,
+          "unseen_leaf": 200
+        },
+        "samples": 4364,
+        "unique_ids": 4947
+      }
+    },
+    "training_leaf_count": 9843,
+    "unmatched_samples": 1345
+  },
+  "inventory": {
+    "0": {
+      "cmap_entries": 30729,
+      "empty_glyphs": 0,
+      "labeled_glyphs": 27210,
+      "selected_glyphs": 27595,
+      "unlabeled_glyphs": 385
+    },
+    "2": {
+      "cmap_entries": 61229,
+      "empty_glyphs": 0,
+      "labeled_glyphs": 59907,
+      "selected_glyphs": 60862,
+      "unlabeled_glyphs": 955
+    },
+    "f": {
+      "cmap_entries": 42620,
+      "empty_glyphs": 5,
+      "labeled_glyphs": 1,
+      "selected_glyphs": 42525,
+      "unlabeled_glyphs": 42519
+    }
+  },
+  "source_sha256": {
+    "index": "9cb460f52a6e9d44f1112c0a44505fbd290ccda1a30ed0de043e3eacb036ffa3",
+    "plane0": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+    "plane2": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+    "planef": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "pua": "c30a44c1ecef524d4d29aad157c9eee033baba4ee2a96027ec1f14e574844af5"
+  },
+  "builder_sha256": "fc98fa9b5f95101b072099789af803ec913638821a1981c30f636add61703a3e",
+  "audit": {
+    "all_table_and_source_hashes_match": true,
+    "all_image_hashes_and_dimensions_match": true,
+    "images_checked": 130977,
+    "pairwise_disjoint": [
+      "sample_id",
+      "codepoint",
+      "raster_sha256",
+      "split_group",
+      "target_ids"
+    ],
+    "plane_f_excluded_from_supervision": true,
+    "unlabeled_plane_f_has_no_targets": true,
+    "empty_glyphs": [
+      {
+        "codepoint": "U+FC8E6",
+        "plane": "f"
+      },
+      {
+        "codepoint": "U+FC9AB",
+        "plane": "f"
+      },
+      {
+        "codepoint": "U+FC9E2",
+        "plane": "f"
+      },
+      {
+        "codepoint": "U+FCC92",
+        "plane": "f"
+      },
+      {
+        "codepoint": "U+FCE6E",
+        "plane": "f"
+      }
+    ]
+  }
+}
