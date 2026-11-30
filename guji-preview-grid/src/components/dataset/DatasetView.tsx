@@ -666,6 +666,7 @@ export function DatasetView({
         onFormat={formatText}
         onAdvance={formatAndAdvance}
         busy={addBusy}
+        toolbarSlot={toolbarSlot}
       />
           {ocrView !== null ? (
         <div

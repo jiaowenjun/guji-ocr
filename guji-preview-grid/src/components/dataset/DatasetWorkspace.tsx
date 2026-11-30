@@ -1,5 +1,7 @@
 // 单页校对区：光标与尺寸状态留在三栏内部，数据集工具栏只响应文本和业务操作。
+// 原图侧的版框定位/重新识别经标题栏插槽上移到壳层工具栏（状态仍留在这里）。
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { CheckCheck, Heading, MessageSquareText, SquareTerminal, Wand2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -94,6 +96,7 @@ function ColumnHeader({ children }: { children: ReactNode }) {
 export function DatasetWorkspace({
   entry, config, text, originalLoaded, dirty, saveStatus, cells,
   editorTheme, onChange, onDocChange, onReset, onFormat, onAdvance, busy,
+  toolbarSlot,
 }: {
   entry?: PageEntry;
   config: DatasetConfig | null;
@@ -117,6 +120,9 @@ export function DatasetWorkspace({
   /** 宿主里加页相关的一串步骤在跑（「格式化并初校」的三步，或单独的「添加新页」）。期间格式化的两个入口（按钮、
    *  Ctrl-⌥-F）都停用：加页读的是盘上的本页，格式化会重写它 */
   busy: boolean;
+  /** 壳层标题栏插槽（useToolbarSlot）：版框定位/重新识别经 portal 上移显示；插槽元素由宿主传入，
+   *  本组件不另设 hook 取它——hook 一变，热更新会重挂校对区 */
+  toolbarSlot?: HTMLElement | null;
 }) {
   const page = entry?.page;
   // vim 模式开关只属于编辑器：状态留在三栏内部，不经 DatasetView 透传
@@ -378,29 +384,38 @@ export function DatasetWorkspace({
   const unitV = matrixRows > 0 ? frameContentH / matrixRows : unit;
 
   return (
-    <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1">
+    <>
+      {/* 原图侧的版框定位/重新识别上移壳层标题栏：portal 追加在宿主工具栏之后（靠右端），省掉原图栏头下的一窄行 */}
+      {toolbarSlot && createPortal(
+        <>
+          <label className="flex items-center gap-1 text-xs text-muted-foreground"
+            title="正文版框（版心大列边界）的识别方式，决定本页网格检测（字格/空格/圈注）的定位来源；切换后清掉已删的提示并按新方式重新检测">
+            版框定位
+            <select aria-label="正文版框识别方式" value={frameStrategy}
+              onChange={(event) => {
+                setFrameStrategy(event.target.value as FrameStrategy);
+                setDismissed({ page, cells: NO_CELLS });
+              }} className="h-7 rounded-[min(var(--radius-md),12px)] border border-border bg-background px-1.5 text-xs outline-none dark:border-input dark:bg-input/30">
+              <option value="rules">规则</option>
+              <option value="yolo">YOLO（实验）</option>
+              <option value="yolo-rules">YOLO → 规则兜底（实验）</option>
+            </select>
+          </label>
+          <Button size="sm" variant="outline" onClick={scanGrid.retry}
+            title="丢弃缓存的本页网格（字格/空格/圈注）检测结果，重新识别">
+            重新识别
+          </Button>
+          {scanGrid.grid?.frame?.diagnostics.fallback_used ? <span className="text-xs text-muted-foreground">本页已使用规则兜底</span> : null}
+        </>,
+        toolbarSlot,
+      )}
+      <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1">
       {/* 三栏默认宽度 2:2:3（原图:渲染:编辑器），可拖动调整 */}
       <ResizablePanel defaultSize={28.5} minSize={20}>
         <div className="flex h-full flex-col">
           <ColumnHeader>
             原图 · {entry?.image} · {entry ? `${entry.width}×${entry.height}` : ""} · 显示宽 {displayWidth}px
           </ColumnHeader>
-          <div className="flex flex-wrap items-center gap-2 border-b px-3 py-1 text-xs">
-            <label>
-              版框定位：
-              <select aria-label="正文版框识别方式" value={frameStrategy}
-                onChange={(event) => {
-                  setFrameStrategy(event.target.value as FrameStrategy);
-                  setDismissed({ page, cells: NO_CELLS });
-                }} className="rounded border bg-background px-1 py-0.5">
-                <option value="rules">规则</option>
-                <option value="yolo">YOLO（实验）</option>
-                <option value="yolo-rules">YOLO → 规则兜底（实验）</option>
-              </select>
-            </label>
-            <button type="button" onClick={scanGrid.retry} className="underline">重新识别</button>
-            {scanGrid.grid?.frame?.diagnostics.fallback_used ? <span>本页已使用规则兜底</span> : null}
-          </div>
           <div ref={scanRef} className="min-h-0 flex-1 overflow-auto bg-neutral-100 p-2 dark:bg-neutral-900">
             {entry ? (
               <ScanImage
@@ -584,6 +599,7 @@ export function DatasetWorkspace({
           </div>
         </div>
       </ResizablePanel>
-    </ResizablePanelGroup>
+      </ResizablePanelGroup>
+    </>
   );
 }
