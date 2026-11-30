@@ -115,7 +115,33 @@ def exclude_sparse_spine_crops(dark, fits):
                 for full, pitch in complete)]
 
 
-def slanted_body_candidates(dark, box, fit):
+def _faint_rule_center(band, centers, pitch):
+    """Locate a faded rule on one narrow path, not a corridor of glyph strokes.
+
+    Require support in every quarter and an unbroken stroke longer than one
+    text row. Repeated disconnected glyph strokes must not qualify even when
+    their total ink coverage exceeds that of a faded rule (@1435).
+    """
+    ys = np.arange(len(band))
+    best = None
+    for center in centers:
+        for drift in range(-12, 13):
+            xs = center + np.rint(np.linspace(-drift / 2, drift / 2, len(band))).astype(int)
+            if xs.min() < 1 or xs.max() >= band.shape[1] - 1:
+                continue
+            sampled = band[ys, xs - 1] | band[ys, xs] | band[ys, xs + 1]
+            support = float(sampled.mean())
+            if support <= .7 or any(part.mean() <= .5 for part in np.array_split(sampled, 4)):
+                continue
+            gaps = np.flatnonzero(np.r_[True, ~sampled, True])
+            if np.max(np.diff(gaps) - 1) < pitch * 1.2:
+                continue
+            if best is None or support > best[0]:
+                best = (support, int(center))
+    return None if best is None else best[1]
+
+
+def slanted_body_candidates(dark, box, fit, *, faint=False):
     """Recover a thin/slightly broken rule missed by the column projection.
 
     Only retry when a measured left frame loses over half a small column. A
@@ -125,6 +151,8 @@ def slanted_body_candidates(dark, box, fit):
     half-band window, so repeated disconnected glyph strokes do not qualify.
     Search one small column inside the selected right frame; do not reinterpret
     cropped left edges or distant rules in sparse pages as a body boundary.
+    The faint retry is reserved for otherwise failed pages and additionally
+    verifies a narrow straight path through the remaining ink.
     """
     left, top, right, bottom = box
     pitch = fit['pitch']
@@ -144,9 +172,10 @@ def slanted_body_candidates(dark, box, fit):
         nearby[start:start + half].mean(axis=0)
         for start in (0, len(nearby) // 4, len(nearby) - half)
     ])
-    xs = np.flatnonzero((support > .9)
+    xs = np.flatnonzero(((support > .7) & (sustained > .8)) if faint else
+                       ((support > .9)
                         | ((support > .75) & (sustained > .9))
-                        | ((support > .8) & (sustained > .85)))
+                        | ((support > .8) & (sustained > .85))))
     groups = []
     for x in xs:
         if not groups or x > groups[-1][-1] + 3:
@@ -154,6 +183,13 @@ def slanted_body_candidates(dark, box, fit):
         groups[-1].append(int(x))
     candidates = []
     for group in groups:
+        if faint:
+            centers = [x for x in group if .5 * pitch <= right - x <= 1.5 * pitch
+                       and x - left >= segmentation.N_SLOTS * segmentation.PITCH_RANGE[0]]
+            inner = _faint_rule_center(band, centers, pitch)
+            if inner is not None:
+                candidates.append((left, top, inner, bottom))
+            continue
         # Keep the original center when the rule met an earlier threshold;
         # accepting its fainter fringe must not move a previously stable grid.
         strong = [x for x in group if support[x] > .9]
@@ -337,6 +373,18 @@ def detect_grid(dark):
             recovered = segmentation._fit_for_block(dark, candidate, segmentation.PITCH_RANGE)
             if recovered and 0 <= recovered['lines'][-1] <= recovered['pitch'] * .5:
                 fits.append((candidate, recovered))
+    if not fits:
+        # A heavily faded body rule (@1435) can miss every corridor threshold.
+        # Retry only failed pages, using a narrow sustained stroke plus broad
+        # valley agreement. Successful grids keep their established geometry.
+        for box, fit in recovery_seeds:
+            for candidate in slanted_body_candidates(dark, box, fit, faint=True):
+                if tail is not None and candidate[2] >= tail - 12:
+                    continue
+                recovered = segmentation._fit_for_block(dark, candidate, segmentation.PITCH_RANGE)
+                if (recovered and recovered['n_ev'] >= segmentation.N_SLOTS / 2
+                        and 0 <= recovered['lines'][-1] <= recovered['pitch'] * .5):
+                    fits.append((candidate, recovered))
     if not fits: raise ValueError('No scan frame/grid evidence; provide a reviewed page with supported layout')
     box, fit = select_body_grid(fits)
     right_body = slanted_right_body_boundary(dark, box, fit)

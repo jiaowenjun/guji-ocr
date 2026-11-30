@@ -17,6 +17,70 @@ from ocr_scan import (_scan_centered_rows, detect_blank_cells, detect_grid, excl
 
 
 class ScanGridTests(unittest.TestCase):
+    def test_p1435_recovers_faded_body_rule_after_all_ordinary_fits_fail(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-1435.jpg'
+        with Image.open(fixture) as image:
+            dark = (np.asarray(image.convert('L')) < segmentation.DARK_THR).astype(float)
+        # The thin rule near x=1055 has less than 80% corridor support. Both
+        # measured right frames are outside the fishtail and cannot be used.
+        with patch('ocr_scan._faint_rule_center', return_value=None):
+            with self.assertRaisesRegex(ValueError, 'No scan frame/grid evidence'):
+                detect_grid(dark)
+        detected = detect_grid(dark)
+        self.assertEqual(detected['block'][0], 96)
+        self.assertAlmostEqual(detected['block'][2], 1055, delta=2)
+        self.assertLess(detected['block'][2], detected['fishtail_x'] - 12)
+        self.assertEqual(detected['lines_evidence'], '11/17')
+        self.assertAlmostEqual(detected['pitch'], 58.8, delta=.3)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'manifest.json'
+            manifest.write_text(json.dumps({'images_dir': str(fixture.parent.resolve()),
+                                            'pages': [{'page': 1435, 'image': fixture.name}]}))
+            result = scan_grid({'page': 1435, 'frame': 'rules'}, manifest)
+        self.assertTrue(result['ok'])
+        self.assertEqual(result['frame']['provider'], 'rules')
+        self.assertEqual(len(result['bands']), 8)
+        self.assertAlmostEqual(result['bands'][0][2], 1048, delta=2)
+        self.assertAlmostEqual(result['bands'][-1][0], 108, delta=2)
+        for left, _, right, _ in result['bands']:
+            self.assertTrue(110 < right - left < 125)
+        blanks = {(c['band'], c['col'], c['row']) for c in result['blank_cells']}
+        self.assertIn((1, 1, 9), blanks)
+        self.assertIn((7, 0, 11), blanks)
+        self.assertNotIn((0, 0, 0), blanks)
+
+    def test_faint_rule_recovery_requires_a_sustained_narrow_path(self):
+        box = (96, 130, 1116, 1540)
+        fit = {'lines': [61], 'pitch': 59}
+        for variant in ('faded', 'disconnected', 'alternating', 'missing-quarter', 'distant'):
+            with self.subTest(variant=variant):
+                dark = np.zeros((1660, 1130))
+                for y in range(332, 1328):
+                    # Uneven fading leaves an 87 px intact section, unlike
+                    # dense text strokes repeated on every 59 px text row.
+                    keep = (y - 332) % 100 < (87 if y < 830 else 65)
+                    if variant == 'disconnected':
+                        keep = (y - 332) % 59 < 48
+                    if not keep or (variant == 'missing-quarter' and y >= 1079):
+                        continue
+                    x = round(1056 - 3 * (y - 332) / 995)
+                    if variant == 'alternating':
+                        x = 1050 + (y // 8 % 2) * 10
+                    if variant == 'distant':
+                        x -= 150
+                    dark[y, x] = 1
+                candidates = slanted_body_candidates(dark, box, fit, faint=True)
+                if variant == 'faded':
+                    self.assertEqual(len(candidates), 1)
+                    self.assertAlmostEqual(candidates[0][2], 1055, delta=2)
+                    self.assertEqual(slanted_body_candidates(dark, box, fit), [])
+                    self.assertEqual(slanted_body_candidates(
+                        dark, (1, 130, 1116, 1540), fit, faint=True), [])
+                    self.assertEqual(slanted_body_candidates(
+                        dark, box, {'lines': [15], 'pitch': 59}, faint=True), [])
+                else:
+                    self.assertEqual(candidates, [])
+
     def test_sparse_spine_crop_exclusion_requires_two_nearby_complete_rules(self):
         for variant in ('complete', 'dense', 'missing-left', 'missing-right', 'partial',
                         'clipped-left', 'clipped-right', 'narrow', 'distant-left', 'distant-right'):
