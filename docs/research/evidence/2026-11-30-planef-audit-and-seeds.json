@@ -1,0 +1,41 @@
+{
+  "schema": "guji-planef-audit-and-seeds/1",
+  "recorded_on": "2026-11-30",
+  "human_audit": {
+    "audit_id": "planef-audit-20261130-v1",
+    "verdicts_file": "var/experiments/ids-font-planef-v1/planef-audit-20261130-v1/planef-audit-verdicts.json",
+    "sampling": "blind review, fixed seed 20261130, 60 per Top-1 score band, shuffled, scores hidden",
+    "rules": "any option chosen = Song-style glyph; skipped = non-Song-style and excluded from every denominator; 'none' counts as a miss; 'unsure' would be excluded (0 occurred)",
+    "reviewers": 1,
+    "interval": "Wilson 95%",
+    "bands": {
+      "A": {"top1_score": ">= -0.056", "population": 11831, "sampled": 60, "song": 60, "skipped": 0, "top1_hits": 57, "top5_hits": 58, "none": 2, "top1_ci": [0.863, 0.983], "top5_ci": [0.886, 0.991]},
+      "B": {"top1_score": "[-0.21, -0.056)", "population": 3921, "sampled": 60, "song": 59, "skipped": 1, "top1_hits": 43, "top5_hits": 51, "none": 8, "top1_ci": [0.604, 0.826], "top5_ci": [0.755, 0.930]},
+      "C": {"top1_score": "[-0.75, -0.21)", "population": 8149, "sampled": 60, "song": 54, "skipped": 6, "top1_hits": 31, "top5_hits": 46, "none": 8, "top1_ci": [0.442, 0.697], "top5_ci": [0.734, 0.923]},
+      "D": {"top1_score": "[-1.5, -0.75)", "population": 6233, "sampled": 60, "song": 42, "skipped": 18, "top1_hits": 8, "top5_hits": 19, "none": 23, "top1_ci": [0.100, 0.333], "top5_ci": [0.312, 0.601]},
+      "E": {"top1_score": "< -1.5", "population": 12385, "sampled": 60, "song": 3, "skipped": 57, "top1_hits": 1, "top5_hits": 1, "none": 2, "note": "only 3 Song-style samples; no rate is estimated"}
+    },
+    "overall": {"sampled": 300, "song": 218, "skipped": 82, "unsure": 0, "top1_hits": 140, "top5_hits": 175},
+    "caveats": [
+      "single reviewer, no second opinion",
+      "skipped is assumed to mean non-Song-style; skipping for unclear glyphs cannot be told apart",
+      "about 60 samples per band, so intervals are wide and thresholds are not frozen",
+      "results estimate per-band error only and are never written back to labels, the PUA map or training data"
+    ]
+  },
+  "seed_replicates": {
+    "config": "same frozen dataset and hyperparameters as the original DenseNet121 run; batch 64, max 30 epochs, patience 5, FP32",
+    "selection_metric": "validation known-leaf top1",
+    "runs": [
+      {"run": "planef-densenet121-20261128-v1", "seed": 20261128, "best_epoch": 21, "epochs_run": 26, "stopped_early": true, "known_leaf_top1": 0.8331},
+      {"run": "planef-densenet121-20261130-seed20261130", "seed": 20261130, "best_epoch": 25, "epochs_run": 30, "stopped_early": false, "known_leaf_top1": 0.8316522574447647, "full_validation_top1_at_epoch_30": 0.7914757103574702, "elapsed_seconds": 7351.45},
+      {"run": "planef-densenet121-20261130-seed20261201", "seed": 20261201, "best_epoch": 26, "epochs_run": 30, "stopped_early": false, "known_leaf_top1": 0.8326128722382324, "full_validation_top1_at_epoch_30": 0.7901008249312558, "elapsed_seconds": 7455.55}
+    ],
+    "known_leaf_top1_range": [0.8317, 0.8331],
+    "caveats": [
+      "three seeds only; the range is a rough noise estimate",
+      "the two new runs reached the 30-epoch cap with best epochs 25 and 26, so they may not have converged",
+      "test was not evaluated and the new checkpoints were not pulled from the 126 server"
+    ]
+  }
+}

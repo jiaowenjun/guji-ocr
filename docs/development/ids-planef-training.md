@@ -84,6 +84,6 @@ python3 tools/dataset/build_ids_font_pairs.py \
 
 ## 本次交付与旧实验关系
 
-本次交付新的字体数据构建器、可执行测试、全量字体数据及本计划。2026-11-28 已进一步实现 `tools/train/ids_generation.py` 并在 126 的 GPU 0／1 分别启动 ResNet34／DenseNet121 生成对照：每卡独立 batch 64、相同 4 层 decoder，完整骨干的 stride 32 特征融合至 stride 8／16 空间输出。启动前通过全量监督图像哈希审计、两组 32 字过拟合及 checkpoint 重载检查。详见[首轮执行记录](../research/2026-11-28-planeF-IDS首轮生成训练.md)。训练仍在进行，尚未执行最终 test 或 plane F 批量预测。
+本次交付新的字体数据构建器、可执行测试、全量字体数据及本计划。2026-11-28 已进一步实现 `tools/train/ids_generation.py` 并在 126 的 GPU 0／1 分别启动 ResNet34／DenseNet121 生成对照：每卡独立 batch 64、相同 4 层 decoder，完整骨干的 stride 32 特征融合至 stride 8／16 空间输出。启动前通过全量监督图像哈希审计、两组 32 字过拟合及 checkpoint 重载检查。详见[首轮执行记录](../research/2026-11-28-planeF-IDS首轮生成训练.md)。该段为 2026-11-28 启动时的快照：训练、最终 test 和 plane F 批量预测均已完成，结果见[训练结果核验](../research/2026-11-30-planeF-IDS训练结果核验.md)；plane F 人工核验与种子复核见[核验与复核记录](../research/2026-11-30-planeF-人工核验与种子复核.md)。
 
 旧 `weak45-dualencoder-20261128-v1`、45 页弱配对和原预测网页保留为历史扫描实验。它们的 91.26%／7.16% Top-1 描述扫描验证集，不能用于证明 plane F 字体 IDS 预测效果。当前网页仍是扫描样例，下一次展示应接入字体模型对 plane F 的真实输出，而不是更换标签后沿用旧预测。
