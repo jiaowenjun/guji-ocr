@@ -7,6 +7,7 @@ import { foldedDocument as gj2ir } from "./helpers/folded-document";
 import { layout3 } from "../src/ir/layout3";
 import { getPageFrame } from "../src/ir/page-frame";
 import { KANGXI_LAYOUT } from "../src/datasets/kangxi";
+import { thickFrame } from "../src/components/dataset/thick-frame";
 import type { IRLayoutConfig } from "../src/ir/layout-config";
 
 function render(source: string, cells = true, config?: IRLayoutConfig) {
@@ -42,7 +43,52 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
       expect(paper.style.paddingTop).toBe("50px");
       expect(paper.style.getPropertyValue("--guji-unit")).toBe("20px");
       expect(paper.querySelector(".m-lines .page-title")).toBeNull();
+      // 没给 frame 就不画粗框；内容框外面只有定位用的那一层
+      expect(paper.querySelector(".page-frame")).toBeNull();
+      expect(paper.querySelector(":scope > .page-body > .m-lines")).not.toBeNull();
     }
+  });
+
+  it("版框粗线三条边：竖线在书脑对侧，横线伸到书脑一侧的页面边缘", () => {
+    const doc = gj2ir("@540\n\n#甲\n\n@541\n\n#乙\n");
+    const padding = { top: 50, left: 40, right: 30 };
+    const frame = (page: number) => ({ thickness: 3.5, gap: 4.2, side: page % 2 ? ("left" as const) : ("right" as const) });
+    // 两页同一份 layout：竖线在哪侧由 layout.frame 给，这里分别渲染
+    const renderPaper = (page: number, lines?: ReturnType<typeof frame>) => {
+      const root = document.createElement("div");
+      const pages = layout3(doc);
+      root.innerHTML = renderToStaticMarkup(createElement(MatrixPages, {
+        pages: pages.filter((p) => p.no === page), overlays: doc.overlays,
+        paper: { width: 400, minHeight: 600, padding, background: "#dcb68a", unit: 20, unitV: 22, frame: lines },
+      }));
+      return root;
+    };
+    // 偶数页（左半叶）：书脑在左，竖线在右；横线向左伸到页面边缘＝左纸边宽
+    const even = renderPaper(540, frame(540)).querySelector<HTMLElement>(".page-frame")!;
+    expect(even.closest(".page-body")?.querySelector(".m-lines")).not.toBeNull();
+    expect(even.getAttribute("data-frame-side")).toBe("right");
+    expect(even.getAttribute("aria-hidden")).toBe("true");
+    expect(even.style.getPropertyValue("--guji-frame-line")).toBe("3.5px");
+    expect(even.style.getPropertyValue("--guji-frame-gap")).toBe("4.2px");
+    expect(even.style.getPropertyValue("--guji-frame-edge")).toBe(`${padding.left}px`);
+    // 奇数页（右半叶）：书脑在右，竖线在左；横线向右伸到页面边缘＝右纸边宽
+    const odd = renderPaper(541, frame(541)).querySelector<HTMLElement>(".page-frame")!;
+    expect(odd.getAttribute("data-frame-side")).toBe("left");
+    expect(odd.style.getPropertyValue("--guji-frame-edge")).toBe(`${padding.right}px`);
+    // 粗框只是画在内容框外的空盒子：不包着内容框
+    expect(even.children).toHaveLength(0);
+  });
+
+  it("粗框尺寸跟纸宽走、竖线按页码奇偶定侧；纸宽还没有就不画", () => {
+    // 奇数页＝右半叶，书脑在右、竖线在左；偶数页反之（与 scan_source.py 的开表映射同一条规则）
+    expect(thickFrame(541, 478)).toEqual({ thickness: (17 / 1904) * 478, gap: (20 / 1904) * 478, side: "left" });
+    expect(thickFrame(540, 478)).toEqual({ thickness: (17 / 1904) * 478, gap: (20 / 1904) * 478, side: "right" });
+    expect(thickFrame(1, 478)?.side).toBe("left");
+    expect(thickFrame(2, 478)?.side).toBe("right");
+    // 面板很窄时线宽有下限，粗过内容框的 1px 边线；留白照常按比例
+    expect(thickFrame(540, 100)).toEqual({ thickness: 2, gap: (20 / 1904) * 100, side: "right" });
+    expect(thickFrame(540, 0)).toBeUndefined();
+    expect(thickFrame(540, Number.NaN)).toBeUndefined();
   });
 
   it.each(["@1\n", "@1\n\n\n", "@1\n\n// 空页\n"])("空页也保留 8×12 大字格：%j", (source) => {

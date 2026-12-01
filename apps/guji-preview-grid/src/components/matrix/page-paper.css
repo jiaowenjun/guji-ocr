@@ -20,3 +20,32 @@
 }
 
 .m-layout-warning { color: #a16207; }
+
+/* 内容框外的一层：版框粗线按内容框的边缘定位，而纸张有最小高度、会被撑高，粗框底边不能按纸张底边算 */
+.page-body {
+  position: relative;
+}
+
+/* 版框粗线（原图边栏的外框，四周双线里粗的那一道；线宽、留白、竖线在哪侧由 PagePaper 注入）：
+   三条边——上、下两条横线一直画到页面边缘（--guji-frame-edge 是书脑那一侧的纸边宽），
+   竖线在书脑对侧；书脑（鱼尾栏）那一侧就是页面边缘，不画。绝对定位的空盒子用 border 画线：
+   不占纸张的布局，也不接鼠标；颜色同内容框的边线和墨字。 */
+.page-frame {
+  position: absolute;
+  pointer-events: none;
+  border: 0 solid currentColor;
+  top: calc(-1 * (var(--guji-frame-gap) + var(--guji-frame-line)));
+  bottom: calc(-1 * (var(--guji-frame-gap) + var(--guji-frame-line)));
+  border-top-width: var(--guji-frame-line);
+  border-bottom-width: var(--guji-frame-line);
+}
+.page-frame[data-frame-side="right"] {
+  right: calc(-1 * (var(--guji-frame-gap) + var(--guji-frame-line)));
+  left: calc(-1 * var(--guji-frame-edge));
+  border-right-width: var(--guji-frame-line);
+}
+.page-frame[data-frame-side="left"] {
+  left: calc(-1 * (var(--guji-frame-gap) + var(--guji-frame-line)));
+  right: calc(-1 * var(--guji-frame-edge));
+  border-left-width: var(--guji-frame-line);
+}
