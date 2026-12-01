@@ -49,3 +49,43 @@
   right: calc(-1 * var(--guji-frame-edge));
   border-left-width: var(--guji-frame-line);
 }
+
+/* 书脑（鱼尾栏）：页面边缘到细竖线之间的那一条，在粗框竖线的对侧。细竖线离内容框 --guji-register-gap，
+   上、下两条细横线与内容框的边线接上（原图内细框的书脑一段），一起通到页面边缘；两条粗横线在它们外侧。
+   栏宽、位置由 PagePaper 注入。绝对定位，不占纸张的布局，也不接鼠标 */
+.page-register {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--guji-register-width);
+  pointer-events: none;
+  border: 0 solid currentColor;
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+}
+.page-register[data-register-side="left"] {
+  right: calc(100% + var(--guji-register-gap));
+  border-right-width: 1px;
+}
+.page-register[data-register-side="right"] {
+  left: calc(100% + var(--guji-register-gap));
+  border-left-width: 1px;
+}
+
+/* 鱼尾（书脑靠上处）：上横线、黑鱼尾、与斜底边平行的斜线。viewBox 与元素同大、单位就是像素，
+   线宽固定 1px。画的是书脑在左的样子（黑鱼尾贴细竖线一侧高），书脑在右时整幅左右翻转 */
+.page-fishtail {
+  position: absolute;
+  left: 0;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.page-fishtail polygon {
+  fill: currentColor;
+  stroke: none;
+}
+.page-register[data-register-side="right"] .page-fishtail {
+  transform: scaleX(-1);
+}

@@ -396,9 +396,10 @@ export function DatasetWorkspace({
   const matrixRows = frame?.rows ?? 0;
   // 固定整页行轨：短列不会被拉高；超高列仍裁剪并挂 m-over-mark 红条警示。
   const unitV = matrixRows > 0 ? frameContentH / matrixRows : unit;
-  // 内容框外的版框粗线：与原图边栏同一比例，竖线在书脑对侧（thick-frame.ts）。
+  // 内容框外的版框粗线、书脑里的线框和鱼尾：与原图同一比例，竖线在书脑对侧（thick-frame.ts），
+  // 书脑栏宽取书脑那一侧的纸边。
   // 保留站点图的 plain 开（书衣、衬纸）是整开、没有半叶边栏，不画
-  const frameLines = measured?.source?.fallback_reason === "plain-spread" ? undefined : thickFrame(page ?? 0, displayWidth);
+  const frameLines = measured?.source?.fallback_reason === "plain-spread" ? undefined : thickFrame(page ?? 0, displayWidth, paperPad);
 
   return (
     <>

@@ -2,8 +2,26 @@ import type { CSSProperties, ReactNode } from "react";
 import type { LayoutDiagnostic } from "@/ir/layout-diagnostics";
 import "./page-paper.css";
 
+/** 书脑（鱼尾栏）：页面边缘到细竖线之间的那一条。细竖线和上、下两条细横线把栏框出来，栏里靠上画鱼尾
+ *  （上横线、黑鱼尾、斜线）；栏里的文字（书名、卷名、部首、页码）暂不画。尺寸都是显示像素 */
+export interface PageRegister {
+  /** 栏宽：细竖线到页面边缘 */
+  width: number;
+  /** 细竖线到内容框 */
+  gap: number;
+  /** 鱼尾上横线在栏高的哪一处（0 是顶、1 是底） */
+  at: number;
+  /** 上横线到黑鱼尾顶边 */
+  lead: number;
+  /** 黑鱼尾贴细竖线一侧的高、贴页面边缘一侧的高（底边是斜的） */
+  tall: number;
+  short: number;
+  /** 斜线在黑鱼尾斜底边下方多远（与斜底边平行） */
+  tail: number;
+}
+
 /** 版框粗线：原图边栏的外框（四周双线里粗的那一道），三条边——上、下两条横线通到页面边缘，
- *  竖线在书脑对侧；书脑（鱼尾栏）那一侧就是页面边缘，不画、留白占位。尺寸都是显示像素 */
+ *  竖线在书脑对侧；书脑（鱼尾栏）那一侧就是页面边缘，不画粗线。尺寸都是显示像素 */
 export interface PagePaperFrame {
   /** 线宽 */
   thickness: number;
@@ -11,6 +29,8 @@ export interface PagePaperFrame {
   gap: number;
   /** 竖线在哪一侧（书脑在另一侧） */
   side: "left" | "right";
+  /** 书脑里的线框和鱼尾；缺省书脑只留白 */
+  register?: PageRegister;
 }
 
 export interface PagePaperLayout {
@@ -33,6 +53,7 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
 }) {
   const warnings = diagnostics.filter((d) => d.severity !== "info");
   const frame = layout?.frame;
+  const register = frame?.register;
   return (
     <div
       data-paper
@@ -54,6 +75,30 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
       {/* 粗框按内容框的边缘定位，所以内容框外再套一层：纸张有最小高度、会被撑高，底边不能按纸张底边算 */}
       <div className="page-body">
         {children}
+        {register && frame ? (
+          <div
+            className="page-register"
+            data-register-side={frame.side === "right" ? "left" : "right"}
+            aria-hidden="true"
+            style={{
+              "--guji-register-width": `${register.width}px`,
+              "--guji-register-gap": `${register.gap}px`,
+            } as CSSProperties}
+          >
+            {/* 鱼尾：坐标用显示像素当单位（viewBox 与元素同大）。黑鱼尾贴细竖线一侧高（tall）、贴页面边缘
+                一侧矮（short），斜线与斜底边平行；画的是书脑在左的样子，书脑在右时整幅左右翻转（css） */}
+            <svg
+              className="page-fishtail"
+              viewBox={`0 0 ${register.width} ${register.lead + register.tall + register.tail + 1}`}
+              style={{ top: `${register.at * 100}%` }}
+              focusable="false"
+            >
+              <line x1={0} y1={0.5} x2={register.width} y2={0.5} />
+              <polygon points={`0,${register.lead} ${register.width},${register.lead} ${register.width},${register.lead + register.tall} 0,${register.lead + register.short}`} />
+              <line x1={0} y1={register.lead + register.short + register.tail + 0.5} x2={register.width} y2={register.lead + register.tall + register.tail + 0.5} />
+            </svg>
+          </div>
+        ) : null}
         {frame && layout ? (
           <div
             className="page-frame"
