@@ -1,7 +1,8 @@
 """Resolve proofreading images without changing historical site-pixel datasets.
 
-Shared by the image HTTP endpoint and scan_grid. Only plain spreads retain site
-images: their one original file cannot represent both facing page numbers.
+Shared by the image HTTP endpoint and scan_grid. A plain spread keeps the site image
+only for the face its one original file does not hold (kangxi_page_map.PLAIN_HALF);
+that file is never served in place of the other face.
 """
 
 from functools import lru_cache
@@ -11,7 +12,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import paths
-from crawl.kangxi_page_map import build_spreads, ORIGINAL_DIR, SITE_TOTAL
+from crawl.kangxi_page_map import build_spreads, ORIGINAL_DIR, SITE_TOTAL, plain_half
 
 MANIFEST = paths.GOLD_DIR / "manifest.json"
 
@@ -44,10 +45,14 @@ def resolve_source(page, manifest_path=MANIFEST, source="original", *, allow_unl
     actual, reason = source, None
     if source == "original":
         spread = original_spreads()[(page - 1) // 2]
+        half = "R" if page % 2 else "L"
         if spread["kind"] == "plain":
-            actual, reason = "site", "plain-spread"
+            if plain_half(spread["vol"], spread["page"]) == half:
+                image = spread["plain"]
+            else:  # 本地单图不是这一面（或哪一面没核过）：保留站点图，不拿对面顶替
+                actual, reason = "site", "plain-spread"
         else:
-            image = spread["R" if page % 2 else "L"]
+            image = spread[half]
             if image is None:
                 raise ValueError(f"原始扫描图缺少第 {page} 页对应的半页")
     if not image.is_file():

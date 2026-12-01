@@ -134,7 +134,8 @@ def db_info(sample: int = 0):
 def crop_register(page: int) -> Image.Image | None:
     """偶数页原书左缘的书脑，从鱼尾以下到粗下线。找不到线就按整条书脑给。"""
     path, source = scan_source.resolve_source(page, allow_unlisted=True)
-    if source['kind'] != 'original':
+    # 书衣／扉页（plain 开）没有书脑；本地存的那一面现在也走原图，按开表挡掉
+    if source['kind'] != 'original' or scan_source.original_spreads()[(page - 1) // 2]['kind'] == 'plain':
         return None
     im = Image.open(path).convert('L')
     g = np.asarray(im).astype(float)

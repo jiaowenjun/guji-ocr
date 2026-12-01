@@ -11,7 +11,8 @@ export function scanGridPlugin(repo: string): Plugin {
     apply: 'serve',
     configureServer(server) {
       // One resolver owns both this image and its grid. A plain spread is served
-      // from the corresponding site image, never the other facing page.
+      // from its original only for the face that file holds; the other face keeps
+      // the site image and is never given the facing page's scan.
       server.middlewares.use('/dataset/scan-image', (req, res, next) => {
         if (req.method !== 'GET' && req.method !== 'HEAD') return next()
         const match = /^\/(\d{1,4})\.jpg$/.exec((req.url ?? '').split('?')[0])

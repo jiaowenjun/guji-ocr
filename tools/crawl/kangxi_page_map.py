@@ -11,8 +11,10 @@
 2. 开序按目录卷序累加：00.总目→01.子集→…→12.亥集→13.补遗；卷内按文件名
    第二段页号升序；无后缀（plain，书衣/分隔/卷末叶）与 _L/_R 成对页各算一开。
    全书 3869 开 × 2 = 7738，与站点导航总数分毫不差。
-3. plain 叶占两个站点页号，但本地只存一面（另一面站点另拍，如 01_0001 书衣
-   对应站点 302，站点 301 为同开御製扉页）——plain 的两个站点页都映射到该文件。
+3. plain 叶占两个站点页号，但本地只存一面，存的是哪一面逐开核过（PLAIN_HALF）：
+   卷首书衣是左面（偶数页，如 01_0001 书衣＝站点 302），卷末与分卷处前一开的
+   封面底是右面（奇数页）；另一面是御製扉页，只有站点有。本文件的开表查询仍把
+   两个站点页都落到该文件；取图（scan_source）只对本地那一面给原始文件。
 4. 原始集与站点图为同版同源扫描（内容逐字头一致）；站点图缩放过且带页脚水印。
    「同文書局本」页号（词条 tongwen_edition，石印本 ~1631 页）是另一套版本
    页码，与两套图片均不对应，勿混用。
@@ -41,6 +43,32 @@ ORIGINAL_DIR = paths.RAW_KANGXI_PAGES.parent / "pages_original"
 SITE_TOTAL = 7738  # 站点导航「最後頁」
 # 卷目录名仅取前缀数字即可稳定排序（中文名随系统locale不稳）
 _NAME_RE = re.compile(r"^(?P<vol>\d{2})_(?P<page>\d{4})(?P<half>_L|_R)?$")
+
+# plain 开的本地单图是哪一面：卷目录前缀两位 → {卷内开号: 'L' 偶数页 | 'R' 奇数页}。
+# 2026-12-01 全书 80 开逐个图像匹配核过（站点图 ↔ 原始单图，SIFT 内点数；证据与规则见
+# docs/kangxi-page-mapping.md §三）：每个单图恰是两个页号里的一个，全是书衣面；
+# 站点另一面是御製扉页，原始集没有。卷内按开号交替：卷首 L、随后 R、L、…、卷末 R。
+PLAIN_HALF = {
+    "00": {1: "L", 91: "R", 92: "L", 150: "R"},
+    "01": {1: "L", 45: "R", 46: "L", 124: "R", 125: "L", 242: "R"},
+    "02": {1: "L", 123: "R", 124: "L", 181: "R", 182: "L", 258: "R"},
+    "03": {1: "L", 76: "R", 77: "L", 157: "R", 158: "L", 243: "R"},
+    "04": {1: "L", 86: "R", 87: "L", 217: "R", 218: "L", 269: "R"},
+    "05": {1: "L", 51: "R", 52: "L", 185: "R", 186: "L", 275: "R"},
+    "06": {1: "L", 147: "R", 148: "L", 226: "R", 227: "L", 291: "R"},
+    "07": {1: "L", 109: "R", 110: "L", 248: "R", 249: "L", 363: "R"},
+    "08": {1: "L", 93: "R", 94: "L", 234: "R", 235: "L", 340: "R"},
+    "09": {1: "L", 134: "R", 135: "L", 216: "R", 217: "L", 276: "R"},
+    "10": {1: "L", 134: "R", 135: "L", 257: "R", 258: "L", 390: "R"},
+    "11": {1: "L", 118: "R", 119: "L", 249: "R", 250: "L", 328: "R"},
+    "12": {1: "L", 79: "R", 80: "L", 179: "R", 180: "L", 266: "R"},
+    "13": {1: "L", 73: "R", 74: "L", 178: "R"},
+}
+
+
+def plain_half(vol: str, page: int) -> str | None:
+    """plain 开的本地单图对应哪一面（'L' 偶数页 / 'R' 奇数页）；表里没有的开返回 None。"""
+    return PLAIN_HALF.get(vol, {}).get(page)
 
 
 def build_spreads(original_dir: Path = ORIGINAL_DIR) -> list[dict]:
@@ -84,7 +112,7 @@ def site_to_spread(n: int) -> tuple[int, str]:
 
 
 def site_to_original(n: int, spreads: list[dict]) -> Path:
-    """站点页号 → 原始图路径。plain 开：L/R 都返回该单图。"""
+    """站点页号 → 该开所在的原始图路径。plain 开：L/R 都返回该单图（本地存的是哪一面见 plain_half）。"""
     k, half = site_to_spread(n)
     s = spreads[k - 1]
     if s["kind"] == "plain":
@@ -123,6 +151,14 @@ def verify(spreads: list[dict]) -> int:
         files = plains + 2 * (n_spread - plains)  # 盘上文件：plain 1 张，对页 2 张
         print(f"✓ {plains} plain（盘上 1 张、占 2 页号）+ {n_spread - plains} 对 L/R，"
               f"文件 {files} 张、页号 {SITE_TOTAL} 个，映射满射无空洞")
+    plain_leaves = {(s["vol"], s["page"]) for s in spreads if s["kind"] == "plain"}
+    listed = {(vol, page) for vol, pages in PLAIN_HALF.items() for page in pages}
+    if plain_leaves != listed:
+        print(f"✗ plain 半页表与盘上不一致：表多 {sorted(listed - plain_leaves)[:3]}、"
+              f"表缺 {sorted(plain_leaves - listed)[:3]}")
+        err += 1
+    else:
+        print(f"✓ plain 半页表与盘上 {len(listed)} 个 plain 开一一对应（本地单图各是一面）")
     images = sorted(p for p in paths.RAW_KANGXI_PAGES.glob("*.jpg")
                     if not p.name.startswith("._"))
     miss = [p for p in images if not site_to_original(int(p.stem), spreads).exists()]
@@ -183,9 +219,15 @@ def main() -> int:
         n = args.site_page
         k, h = site_to_spread(n)
         s = spreads[k - 1]
+        if s["kind"] == "plain":
+            local = plain_half(s["vol"], s["page"])
+            face = {"L": "左面（偶数页）", "R": "右面（奇数页）"}.get(local, "未核")
+            note = "，本页即这一面" if local == h else "，本页不是这一面：取图保留站点图"
+            kind = f"plain 单图，本地存的是{face}{note}"
+        else:
+            kind = h + " 半页"
         print(f"站点 {n}（第 {k} 开{'右半(先读)' if h == 'R' else '左半(后读)'}）→ "
-              f"{s['vol_dir']} 第 {s['page']:04d} 开"
-              f"（{'plain 单图' if s['kind'] == 'plain' else h + ' 半页'}）")
+              f"{s['vol_dir']} 第 {s['page']:04d} 开（{kind}）")
         print(site_to_original(n, spreads))
         return 0
     ap.print_help()
