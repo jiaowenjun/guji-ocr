@@ -6,11 +6,18 @@
 //   （列不变，随本行下移）。
 // Ctrl-U 删光标到行首；已在行首时删前一换行（对称语义，同 CM deleteToLineStart；
 //   macOS 文本系统无 ^U 原生绑定——那是 readline 键位——故须自实现）。
-// Ctrl-K/A/E/F/B/N/P/D/H/T/V/W 等 emacs 键位经 WKWebView 原生生效，无需绑定。
+// ←/→ 按字格移动：跳过不占格的源字符（清洗标点、【】〔〕、#、注释、换行），
+//   光标总停在一个占格单位之后；Shift 扩选区仍逐字符。见 moveByCell。
+// Ctrl-K/A/E/F/B/N/P/D/H/T/V/W 等 emacs 键位经 WKWebView 原生生效，无需绑定——
+//   Ctrl-B/F 有意保持原生逐字符，用于在标点间精细定位光标。
 // Alt/Option-Z 插入 #(增)，Alt/Option-X 插入 □，Alt/Option-数字插入 #(数字)
 //   （如 Alt-1 → #(1)）；原生布局字符（≈/Ω/¡…）经 beforeinput 兜底吞掉。
-import { Prec } from "@codemirror/state";
+import { EditorSelection, Prec, type Text } from "@codemirror/state";
 import { EditorView, ViewPlugin, keymap, type Command } from "@codemirror/view";
+import { gjSourceLines } from "@/ir/gj2ir";
+import { compileProfile } from "@/ir/profile";
+import { GUJI_PROFILE } from "@/ir/types";
+import { scanInline } from "@/parser/inline-tokens";
 
 const joinNextLine: Command = (view) => {
   const { state } = view;
@@ -163,6 +170,78 @@ const killToLineStart: Command = (view) => {
   return true;
 };
 
+// ---- 按字格移动 ----
+
+/** 占格单位的源码区间（UTF-16 半开，升序）。口径与 gj2ir 一致：scanInline 的 text/circle
+ *  记号、且经 profile 清洗后仍有字（空位 *、全角空格、○、PUA 补字都算；圈注/合字 #(…) 整体一格）。
+ *  与 gj2ir 的差别：首个 @页声明之前的正文也算单位——无页声明的片段仍能按字移动。 */
+export interface CellUnits {
+  starts: number[];
+  ends: number[];
+}
+
+const PAGE_MARKER = /^@\d+\s*(?:\/\/.*)?$/;
+const cleanText = compileProfile(GUJI_PROFILE);
+const unitCache = new WeakMap<Text, CellUnits>();
+
+export function cellUnits(doc: Text): CellUnits {
+  const cached = unitCache.get(doc);
+  if (cached) return cached;
+  const units: CellUnits = { starts: [], ends: [] };
+  for (const line of gjSourceLines(doc.toString())) {
+    if (PAGE_MARKER.test(line.text)) continue;
+    for (const t of scanInline(line.text).tokens) {
+      if (t.kind !== "circle" && !(t.kind === "text" && cleanText(t.text).cells.length)) continue;
+      units.starts.push(line.from + t.from);
+      units.ends.push(line.from + t.to);
+    }
+  }
+  unitCache.set(doc, units);
+  return units;
+}
+
+/** 升序数组中首个 >= x 的下标（无则 length） */
+function lowerBound(xs: number[], x: number): number {
+  let lo = 0, hi = xs.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (xs[mid] < x) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/** 向后：落到「起点不早于光标」的首个单位之后——光标在合字/空格串内部时视为已在该格，
+ *  不原地空按。向前：落到「终点早于光标」的末个单位之后。中间的标点、书名号、空行一并越过。
+ *  选区非空时收拢到对应一端（同 CM 默认）；前后已无单位时交还 CM 逐字符移动。 */
+function moveByCell(forward: boolean): Command {
+  return (view) => {
+    const { state } = view;
+    const { starts, ends } = cellUnits(state.doc);
+    let moved = false;
+    const ranges = state.selection.ranges.map((range) => {
+      if (!range.empty) {
+        moved = true;
+        return EditorSelection.cursor(forward ? range.to : range.from);
+      }
+      const i = forward ? lowerBound(starts, range.head) : lowerBound(ends, range.head) - 1;
+      if (i < 0 || i >= ends.length) return range;
+      moved = true;
+      return EditorSelection.cursor(ends[i]);
+    });
+    if (!moved) return false;
+    view.dispatch({
+      selection: EditorSelection.create(ranges, state.selection.mainIndex),
+      scrollIntoView: true,
+      userEvent: "select",
+    });
+    return true;
+  };
+}
+
+export const cursorCellLeft = moveByCell(false);
+export const cursorCellRight = moveByCell(true);
+
 export const gujiKeymap = [
   Prec.highest(optionInputGuard),
   Prec.highest(
@@ -171,6 +250,9 @@ export const gujiKeymap = [
       { key: "Ctrl-o", run: openLineBelow },
       { key: "Ctrl-Alt-o", run: insertLineAboveKeepCursor },
       { key: "Ctrl-u", run: killToLineStart },
+      // 不设 shift：Shift-←/→ 落回 CM 默认逐字符扩选，避免选区连带标点、输入即删书名号
+      { key: "ArrowLeft", run: cursorCellLeft },
+      { key: "ArrowRight", run: cursorCellRight },
     ]),
   ),
   altInsertHandler,
