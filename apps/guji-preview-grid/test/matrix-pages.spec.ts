@@ -117,8 +117,8 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
     const title = even.querySelector<HTMLElement>(".page-register-title")!;
     expect([...title.children].map((c) => c.textContent)).toEqual(["康", "熙", "字", "典"]);
     expect(title.style.getPropertyValue("--guji-register-width")).toBe("36px");
-    // 栏里只有鱼尾和书名（卷名、页码这些文字暂不画）
-    expect(even.children).toHaveLength(2);
+    // 栏里只有鱼尾、书名和页码线（没有下半格文字时，如奇数页）
+    expect([...even.children].map((c) => c.getAttribute("class"))).toEqual(["page-fishtail", "page-register-title", "page-register-rule"]);
   });
   it("粗框尺寸跟纸宽走、竖线按页码奇偶定侧；纸宽还没有就不画", () => {
     // 奇数页＝右半叶，书脑在右、竖线在左；偶数页反之（与 scan_source.py 的开表映射同一条规则）
@@ -145,8 +145,11 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
       }));
       return root;
     };
-    // 没给下半格就不画（奇数页原书不印）
-    expect(render().querySelector(".page-register-lower")).toBeNull();
+    // 没给下半格文字：不画文字，但页码线照画（奇数页原书下半格只有线、格内留白）
+    const bare = render();
+    expect(bare.querySelector(".page-register-lower")).toBeNull();
+    expect(bare.querySelectorAll(".page-register-rule")).toHaveLength(1);
+    expect(bare.querySelector<HTMLElement>(".page-register-rule")!.style.top).toBe("calc(74.7% + 23.1px)");
     const page = render({ juan: "子集中", radical: "人部", strokes: "十九畫至二十四畫", leaf: "七十一" }).querySelector<HTMLElement>(".page-register-lower")!;
     const rows = [...page.querySelectorAll<HTMLElement>(".page-register-line")].map((l) => [l.dataset.kind, l.dataset.size, l.textContent]);
     expect(rows).toEqual([
@@ -166,7 +169,8 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
     expect([squashOf("一"), squashOf("十一"), squashOf("一百零一")]).toEqual(["1", "0.8", "0.6"]);
     // 高度固定为栏高的 53.7%（原书页码线的位置），四行 space-between；页码线紧贴这段的底边
     expect(page.style.height).toBe("53.7%");
-    // （鱼尾块高 2.8 + 16.3 + 3 + 1 = 23.1px；React 会把 calc 合并成 74.7% + 23.1px）
+    // 页码线只有一条，紧贴下半格底边（鱼尾块高 2.8 + 16.3 + 3 + 1 = 23.1px；React 会把 calc 合并成 74.7% + 23.1px）
+    expect(page.parentElement!.querySelectorAll(".page-register-rule")).toHaveLength(1);
     expect(page.parentElement!.querySelector<HTMLElement>(".page-register-rule")!.style.top).toBe("calc(74.7% + 23.1px)");
     expect(page.getAttribute("data-mulu")).toBeNull();
     // 两组并列的余画：空格是两组之间的留白（两个 segment），字号与卷名相同

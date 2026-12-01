@@ -23,7 +23,7 @@ export interface PageRegister {
   /** 下半格占栏高的多少（从鱼尾斜线之下到页码线）。原书页码线在细顶线到细底线之间 78.7% 处，鱼尾斜线
    *  底约在 25% 处，所以是 0.537 */
   lowerHeight: number;
-  /** 下半格；缺省不画（奇数页原书就不印） */
+  /** 下半格的文字；缺省只画页码线、格内留白（奇数页原书就不印文字） */
   lower?: PageRegisterLower;
 }
 
@@ -125,6 +125,13 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
             <div className="page-register-title" style={{ "--guji-register-width": `${register.width}px` } as CSSProperties}>
               {[...register.title].map((ch, i) => <span key={i}>{ch}</span>)}
             </div>
+            {/* 页码线：下半格的底边，奇偶页都画——原书奇数页下半格没有文字，线还在 */}
+            {register.lower ? null : (
+              <div
+                className="page-register-rule"
+                style={{ top: `calc(${register.at * 100}% + ${register.lead + register.tall + register.tail + 1}px + ${register.lowerHeight * 100}%)` }}
+              />
+            )}
             {register.lower ? (
               <>
               <div
