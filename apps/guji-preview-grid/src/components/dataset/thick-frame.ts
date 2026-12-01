@@ -13,9 +13,8 @@ const LINE_FIX = 1;
 const GAP_FIX = -1;
 
 /** 书脑（鱼尾栏）在同批原图上的量值（2026-12-01，@540/541/350/361/798 奇偶各半，原图像素）：
- *  细竖线离正文块 10（6–13）；鱼尾上横线在栏高 21% 处（0.208–0.214）；上横线到黑鱼尾顶 11；
+ *  鱼尾上横线在栏高 21% 处（0.208–0.214）；上横线到黑鱼尾顶 11；
  *  黑鱼尾贴细竖线一侧高 65（62–66）、贴页面边缘一侧高 35（33–37）；斜线在斜底边下 12（10–15） */
-const REGISTER_GAP = 10 / 1904;
 const FISHTAIL_AT = 0.21;
 const FISHTAIL_LEAD = 11 / 1904;
 const FISHTAIL_TALL = 65 / 1904;
@@ -32,15 +31,14 @@ const REGISTER_MIN = 20 / 1904;
 export function thickFrame(page: number, width: number, padding: { left: number; right: number } = { left: 0, right: 0 }): PagePaperFrame | undefined {
   if (!(width > 0)) return undefined;
   const side = page % 2 ? "left" : "right";
-  const gap = REGISTER_GAP * width;
-  const registerWidth = (side === "right" ? padding.left : padding.right) - gap;
+  // 栏与内容框之间不留空，共用内容框书脑一侧的边线（用户定）
+  const registerWidth = side === "right" ? padding.left : padding.right;
   return {
     thickness: Math.max(MIN_LINE, LINE * width + LINE_FIX),
     gap: Math.max(0, GAP * width + GAP_FIX),
     side,
     register: registerWidth >= REGISTER_MIN * width ? {
       width: registerWidth,
-      gap,
       at: FISHTAIL_AT,
       lead: FISHTAIL_LEAD * width,
       tall: FISHTAIL_TALL * width,

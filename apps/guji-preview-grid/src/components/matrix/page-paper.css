@@ -50,9 +50,9 @@
   border-left-width: var(--guji-frame-line);
 }
 
-/* 书脑（鱼尾栏）：页面边缘到细竖线之间的那一条，在粗框竖线的对侧。细竖线离内容框 --guji-register-gap，
-   上、下两条细横线与内容框的边线接上（原图内细框的书脑一段），一起通到页面边缘；两条粗横线在它们外侧。
-   栏宽、位置由 PagePaper 注入。绝对定位，不占纸张的布局，也不接鼠标 */
+/* 书脑（鱼尾栏）：页面边缘到内容框之间的那一条，在粗框竖线的对侧，贴着内容框、与内容框共用竖边线
+   （内容框自己的 border），这里不再画内侧竖线。上、下两条细横线与内容框的边线接上（原图内细框的书脑一段），
+   一起通到页面边缘；两条粗横线在它们外侧。栏宽由 PagePaper 注入。绝对定位，不占纸张的布局，也不接鼠标 */
 .page-register {
   position: absolute;
   top: 0;
@@ -64,12 +64,10 @@
   border-bottom-width: 1px;
 }
 .page-register[data-register-side="left"] {
-  right: calc(100% + var(--guji-register-gap));
-  border-right-width: 1px;
+  right: 100%;
 }
 .page-register[data-register-side="right"] {
-  left: calc(100% + var(--guji-register-gap));
-  border-left-width: 1px;
+  left: 100%;
 }
 
 /* 鱼尾（书脑靠上处）：上横线、黑鱼尾、与斜底边平行的斜线。viewBox 与元素同大、单位就是像素，

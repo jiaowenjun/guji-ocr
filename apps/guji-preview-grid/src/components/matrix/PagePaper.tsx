@@ -2,13 +2,12 @@ import type { CSSProperties, ReactNode } from "react";
 import type { LayoutDiagnostic } from "@/ir/layout-diagnostics";
 import "./page-paper.css";
 
-/** 书脑（鱼尾栏）：页面边缘到细竖线之间的那一条。细竖线和上、下两条细横线把栏框出来，栏里靠上画鱼尾
- *  （上横线、黑鱼尾、斜线）；栏里的文字（书名、卷名、部首、页码）暂不画。尺寸都是显示像素 */
+/** 书脑（鱼尾栏）：页面边缘到内容框之间的那一条，与内容框之间不留空、共用内容框的竖边线。
+ *  上、下两条细横线把栏框出来，栏里靠上画鱼尾（上横线、黑鱼尾、斜线）；栏里的文字（书名、卷名、部首、
+ *  页码）暂不画。尺寸都是显示像素 */
 export interface PageRegister {
-  /** 栏宽：细竖线到页面边缘 */
+  /** 栏宽：内容框书脑一侧的边线到页面边缘 */
   width: number;
-  /** 细竖线到内容框 */
-  gap: number;
   /** 鱼尾上横线在栏高的哪一处（0 是顶、1 是底） */
   at: number;
   /** 上横线到黑鱼尾顶边 */
@@ -82,7 +81,6 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
             aria-hidden="true"
             style={{
               "--guji-register-width": `${register.width}px`,
-              "--guji-register-gap": `${register.gap}px`,
             } as CSSProperties}
           >
             {/* 鱼尾：坐标用显示像素当单位（viewBox 与元素同大）。黑鱼尾贴细竖线一侧高（tall）、贴页面边缘
