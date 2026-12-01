@@ -84,7 +84,7 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
   it("书脑栏：贴着内容框在粗框竖线的对侧，栏宽固定；鱼尾贴细竖线一侧高、贴页面边缘一侧矮", () => {
     const doc = gj2ir("@540\n\n#甲\n\n@541\n\n#乙\n");
     const padding = { top: 50, left: 40, right: 30 };
-    const register = { width: 36, at: 0.21, lead: 2.8, tall: 16.3, short: 8.8, tail: 3 };
+    const register = { width: 36, title: "康熙字典", at: 0.21, lead: 2.8, tall: 16.3, short: 8.8, tail: 3 };
     const renderPaper = (page: number) => {
       const root = document.createElement("div");
       const side = page % 2 ? ("left" as const) : ("right" as const);
@@ -113,14 +113,17 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
     expect(tail.querySelectorAll("line")).toHaveLength(2);
     expect(tail.querySelector("polygon")?.getAttribute("points"))
       .toBe(`0,${register.lead} 36,${register.lead} 36,${register.lead + register.tall} 0,${register.lead + register.short}`);
-    // 栏里除了鱼尾没有别的（书名、卷名、页码这些文字暂不画）
-    expect(even.children).toHaveLength(1);
-    expect(even.textContent).toBe("");
+    // 书名：每字一格、从栏顶排起，字格宽 = 栏宽、一半探出页面边缘（靠 css 定位），只露出朝内容框的半边
+    const title = even.querySelector<HTMLElement>(".page-register-title")!;
+    expect([...title.children].map((c) => c.textContent)).toEqual(["康", "熙", "字", "典"]);
+    expect(title.style.getPropertyValue("--guji-register-width")).toBe("36px");
+    // 栏里只有鱼尾和书名（卷名、页码这些文字暂不画）
+    expect(even.children).toHaveLength(2);
   });
   it("书脑栏宽固定为小列列宽，与纸边无关；不给列宽就不画书脑", () => {
     // 原图像素 → 显示像素（与实现同一个算式，免得浮点末位对不上）
     const px = (n: number) => (n / 1904) * 478;
-    expect(thickFrame(540, 478, 23.6)?.register).toEqual({ width: 23.6, at: 0.21, lead: px(11), tall: px(65), short: px(35), tail: px(12) });
+    expect(thickFrame(540, 478, 23.6)?.register).toEqual({ width: 23.6, title: "康熙字典", at: 0.21, lead: px(11), tall: px(65), short: px(35), tail: px(12) });
     expect(thickFrame(541, 478, 30)?.register?.width).toBe(30);
     // 不给列宽（没有原图可比对的场合）：只画粗框
     expect(thickFrame(540, 478)?.register).toBeUndefined();

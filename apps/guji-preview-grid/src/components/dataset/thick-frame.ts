@@ -20,6 +20,8 @@ const FISHTAIL_LEAD = 11 / 1904;
 const FISHTAIL_TALL = 65 / 1904;
 const FISHTAIL_SHORT = 35 / 1904;
 const FISHTAIL_TAIL = 12 / 1904;
+/** 书名：竖排在书脑上半格、细顶线下面，每字约一个小列宽；字心正对页面边缘（折叠线），只露出朝内容框的半边 */
+const REGISTER_TITLE = "康熙字典";
 /** 栏比这还窄（纸边不够）就不画线框和鱼尾，只留白 */
 
 /** 页码 → 粗框的三条边（上、下两条横线和书脑对侧的竖线）和书脑里的线框、鱼尾。
@@ -35,6 +37,7 @@ export function thickFrame(page: number, width: number, column = 0): PagePaperFr
     side: page % 2 ? "left" : "right",
     register: column > 0 ? {
       width: column,
+      title: REGISTER_TITLE,
       at: FISHTAIL_AT,
       lead: FISHTAIL_LEAD * width,
       tall: FISHTAIL_TALL * width,

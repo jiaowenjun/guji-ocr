@@ -3,12 +3,14 @@ import type { LayoutDiagnostic } from "@/ir/layout-diagnostics";
 import "./page-paper.css";
 
 /** 书脑（鱼尾栏）：页面边缘到内容框之间的那一条，与内容框之间不留空、共用内容框的竖边线。
- *  上、下两条细横线把栏框出来，栏里靠上画鱼尾（上横线、黑鱼尾、斜线）；栏里的文字（书名、卷名、部首、
+ *  上、下两条细横线把栏框出来，栏里靠上写书名、中部画鱼尾（上横线、黑鱼尾、斜线）；其余文字（卷名、部首、
  *  页码）暂不画。尺寸都是显示像素 */
 export interface PageRegister {
   /** 栏宽（固定为一个小列列宽）。书脑那一侧的纸边比它窄时，伸出页面边缘的部分裁掉（原图的书脑也是被
    *  页面边缘切掉的），鱼尾仍按整个栏宽画 */
   width: number;
+  /** 书名：竖排、每字一格，字心正对页面边缘，朝内容框的半边露出、另半边在页面之外被裁掉 */
+  title: string;
   /** 鱼尾上横线在栏高的哪一处（0 是顶、1 是底） */
   at: number;
   /** 上横线到黑鱼尾顶边 */
@@ -101,6 +103,10 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
               <polygon points={`0,${register.lead} ${register.width},${register.lead} ${register.width},${register.lead + register.tall} 0,${register.lead + register.short}`} />
               <line x1={0} y1={register.lead + register.short + register.tail + 0.5} x2={register.width} y2={register.lead + register.tall + register.tail + 0.5} />
             </svg>
+            {/* 书名：每字一格、从细顶线下面排起。字格有整个列宽，一半在页面边缘之外，由栏裁掉 */}
+            <div className="page-register-title" style={{ "--guji-register-width": `${register.width}px` } as CSSProperties}>
+              {[...register.title].map((ch, i) => <span key={i}>{ch}</span>)}
+            </div>
           </div>
         ) : null}
         {frame && layout ? (
