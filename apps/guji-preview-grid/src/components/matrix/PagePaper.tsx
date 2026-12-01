@@ -6,7 +6,8 @@ import "./page-paper.css";
  *  上、下两条细横线把栏框出来，栏里靠上画鱼尾（上横线、黑鱼尾、斜线）；栏里的文字（书名、卷名、部首、
  *  页码）暂不画。尺寸都是显示像素 */
 export interface PageRegister {
-  /** 栏宽：内容框书脑一侧的边线到页面边缘 */
+  /** 栏宽（固定为一个小列列宽）。书脑那一侧的纸边比它窄时，伸出页面边缘的部分裁掉（原图的书脑也是被
+   *  页面边缘切掉的），鱼尾仍按整个栏宽画 */
   width: number;
   /** 鱼尾上横线在栏高的哪一处（0 是顶、1 是底） */
   at: number;
@@ -53,6 +54,8 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
   const warnings = diagnostics.filter((d) => d.severity !== "info");
   const frame = layout?.frame;
   const register = frame?.register;
+  // 书脑那一侧的纸边：栏比它宽时，多出的部分在页面边缘之外
+  const registerEdge = layout && frame ? (frame.side === "right" ? layout.padding.left : layout.padding.right) : 0;
   return (
     <div
       data-paper
@@ -80,15 +83,18 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
             data-register-side={frame.side === "right" ? "left" : "right"}
             aria-hidden="true"
             style={{
-              "--guji-register-width": `${register.width}px`,
+              "--guji-register-width": `${Math.min(register.width, registerEdge)}px`,
             } as CSSProperties}
           >
-            {/* 鱼尾：坐标用显示像素当单位（viewBox 与元素同大）。黑鱼尾贴细竖线一侧高（tall）、贴页面边缘
-                一侧矮（short），斜线与斜底边平行；画的是书脑在左的样子，书脑在右时整幅左右翻转（css） */}
+            {/* 鱼尾：坐标用显示像素当单位（元素与 viewBox 同大），锚在贴内容框的一侧、按整个栏宽画。
+                黑鱼尾贴细竖线一侧高（tall）、贴页面边缘一侧矮（short），斜线与斜底边平行；
+                画的是书脑在左的样子，书脑在右时整幅左右翻转（css） */}
             <svg
               className="page-fishtail"
               viewBox={`0 0 ${register.width} ${register.lead + register.tall + register.tail + 1}`}
-              style={{ top: `${register.at * 100}%` }}
+              width={register.width}
+              height={register.lead + register.tall + register.tail + 1}
+              style={{ top: `${register.at * 100}%`, "--guji-register-width": `${register.width}px` } as CSSProperties}
               focusable="false"
             >
               <line x1={0} y1={0.5} x2={register.width} y2={0.5} />

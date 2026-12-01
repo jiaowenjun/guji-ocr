@@ -21,24 +21,20 @@ const FISHTAIL_TALL = 65 / 1904;
 const FISHTAIL_SHORT = 35 / 1904;
 const FISHTAIL_TAIL = 12 / 1904;
 /** 栏比这还窄（纸边不够）就不画线框和鱼尾，只留白 */
-const REGISTER_MIN = 20 / 1904;
 
 /** 页码 → 粗框的三条边（上、下两条横线和书脑对侧的竖线）和书脑里的线框、鱼尾。
  *  奇数页是右半叶、书脑在右（竖线在左），偶数页是左半叶、书脑在左（竖线在右）——与
  *  tools/dataset/scan_source.py 的开表映射（奇数页取 R 半、偶数页取 L 半）同一条规则。
- *  width 是纸面的显示宽（与原图同宽），padding 是纸边（书脑那一侧的纸边有多宽，栏就有多宽；不给就不画书脑）；
- *  还没有宽度时不画 */
-export function thickFrame(page: number, width: number, padding: { left: number; right: number } = { left: 0, right: 0 }): PagePaperFrame | undefined {
+ *  width 是纸面的显示宽（与原图同宽），column 是小列列宽：栏宽固定为一个小列列宽（用户定），贴着内容框、
+ *  与内容框共用书脑一侧的竖边线；不给列宽就不画书脑。还没有宽度时不画 */
+export function thickFrame(page: number, width: number, column = 0): PagePaperFrame | undefined {
   if (!(width > 0)) return undefined;
-  const side = page % 2 ? "left" : "right";
-  // 栏与内容框之间不留空，共用内容框书脑一侧的边线（用户定）
-  const registerWidth = side === "right" ? padding.left : padding.right;
   return {
     thickness: Math.max(MIN_LINE, LINE * width + LINE_FIX),
     gap: Math.max(0, GAP * width + GAP_FIX),
-    side,
-    register: registerWidth >= REGISTER_MIN * width ? {
-      width: registerWidth,
+    side: page % 2 ? "left" : "right",
+    register: column > 0 ? {
+      width: column,
       at: FISHTAIL_AT,
       lead: FISHTAIL_LEAD * width,
       tall: FISHTAIL_TALL * width,

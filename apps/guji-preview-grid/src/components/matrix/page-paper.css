@@ -52,12 +52,14 @@
 
 /* 书脑（鱼尾栏）：页面边缘到内容框之间的那一条，在粗框竖线的对侧，贴着内容框、与内容框共用竖边线
    （内容框自己的 border），这里不再画内侧竖线。上、下两条细横线与内容框的边线接上（原图内细框的书脑一段），
-   一起通到页面边缘；两条粗横线在它们外侧。栏宽由 PagePaper 注入。绝对定位，不占纸张的布局，也不接鼠标 */
+   一起通到页面边缘；两条粗横线在它们外侧。栏宽固定（小列列宽），伸出页面边缘的部分裁掉：盒子的宽是
+   栏宽与纸边里较小的那个，鱼尾按整个栏宽画、锚在贴内容框的一侧。绝对定位，不占纸张的布局，也不接鼠标 */
 .page-register {
   position: absolute;
   top: 0;
   bottom: 0;
   width: var(--guji-register-width);
+  overflow: hidden;
   pointer-events: none;
   border: 0 solid currentColor;
   border-top-width: 1px;
@@ -71,10 +73,11 @@
 }
 
 /* 鱼尾（书脑靠上处）：上横线、黑鱼尾、与斜底边平行的斜线。viewBox 与元素同大、单位就是像素，
-   线宽固定 1px。画的是书脑在左的样子（黑鱼尾贴细竖线一侧高），书脑在右时整幅左右翻转 */
+   线宽固定 1px。画的是书脑在左的样子（黑鱼尾贴细竖线一侧高），书脑在右时整幅左右翻转。
+   锚在贴内容框的一侧（书脑在左靠右、书脑在右靠左），页面边缘那一侧多出的部分由栏裁掉 */
 .page-fishtail {
   position: absolute;
-  left: 0;
+  right: 0;
   display: block;
   fill: none;
   stroke: currentColor;
@@ -85,5 +88,7 @@
   stroke: none;
 }
 .page-register[data-register-side="right"] .page-fishtail {
+  right: auto;
+  left: 0;
   transform: scaleX(-1);
 }

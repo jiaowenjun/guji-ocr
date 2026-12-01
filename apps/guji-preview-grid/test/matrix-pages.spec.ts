@@ -81,10 +81,10 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
     expect(even.closest(".page-body")?.querySelector(".page-register")).toBeNull();
   });
 
-  it("书脑栏：细竖线和上下细横线在粗框竖线的对侧，鱼尾贴细竖线一侧高、贴页面边缘一侧矮", () => {
+  it("书脑栏：贴着内容框在粗框竖线的对侧，栏宽固定；鱼尾贴细竖线一侧高、贴页面边缘一侧矮", () => {
     const doc = gj2ir("@540\n\n#甲\n\n@541\n\n#乙\n");
     const padding = { top: 50, left: 40, right: 30 };
-    const register = { width: 22, at: 0.21, lead: 2.8, tall: 16.3, short: 8.8, tail: 3 };
+    const register = { width: 36, at: 0.21, lead: 2.8, tall: 16.3, short: 8.8, tail: 3 };
     const renderPaper = (page: number) => {
       const root = document.createElement("div");
       const side = page % 2 ? ("left" as const) : ("right" as const);
@@ -94,54 +94,38 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
       }));
       return root;
     };
-    // 偶数页：粗框竖线在右，书脑栏在左，贴着内容框（竖边线共用内容框的）
+    // 偶数页：粗框竖线在右，书脑栏在左，贴着内容框（竖边线共用内容框的）；纸边（40）比栏宽，盒子就是整个栏宽
     const even = renderPaper(540).querySelector<HTMLElement>(".page-register")!;
     expect(even.closest(".page-body")?.querySelector(".m-lines")).not.toBeNull();
     expect(even.getAttribute("data-register-side")).toBe("left");
     expect(even.getAttribute("aria-hidden")).toBe("true");
-    expect(even.style.getPropertyValue("--guji-register-width")).toBe("22px");
-    // 奇数页：粗框竖线在左，书脑栏在右，贴着内容框
-    expect(renderPaper(541).querySelector(".page-register")?.getAttribute("data-register-side")).toBe("right");
+    expect(even.style.getPropertyValue("--guji-register-width")).toBe("36px");
+    // 奇数页：粗框竖线在左，书脑栏在右；纸边只有 30，盒子收到 30，鱼尾仍按 36 画、多出的部分在页面边缘之外被裁掉
+    const odd = renderPaper(541).querySelector<HTMLElement>(".page-register")!;
+    expect(odd.getAttribute("data-register-side")).toBe("right");
+    expect(odd.style.getPropertyValue("--guji-register-width")).toBe("30px");
+    expect(odd.querySelector<SVGSVGElement>(".page-fishtail")?.getAttribute("width")).toBe("36");
     // 鱼尾：在栏高 21% 处；黑鱼尾四个角——页面边缘一侧从 lead 到 lead+short，细竖线一侧从 lead 到 lead+tall
     const tail = even.querySelector<SVGSVGElement>(".page-fishtail")!;
-    expect(tail.getAttribute("viewBox")).toBe(`0 0 22 ${register.lead + register.tall + register.tail + 1}`);
+    expect(tail.getAttribute("viewBox")).toBe(`0 0 36 ${register.lead + register.tall + register.tail + 1}`);
+    expect(tail.getAttribute("width")).toBe("36");
     expect(tail.style.top).toBe("21%");
     expect(tail.querySelectorAll("line")).toHaveLength(2);
     expect(tail.querySelector("polygon")?.getAttribute("points"))
-      .toBe(`0,${register.lead} 22,${register.lead} 22,${register.lead + register.tall} 0,${register.lead + register.short}`);
+      .toBe(`0,${register.lead} 36,${register.lead} 36,${register.lead + register.tall} 0,${register.lead + register.short}`);
     // 栏里除了鱼尾没有别的（书名、卷名、页码这些文字暂不画）
     expect(even.children).toHaveLength(1);
     expect(even.textContent).toBe("");
   });
-
-  it("粗框尺寸跟纸宽走、竖线按页码奇偶定侧；纸宽还没有就不画", () => {
-    // 奇数页＝右半叶，书脑在右、竖线在左；偶数页反之（与 scan_source.py 的开表映射同一条规则）
-    expect(thickFrame(541, 478)).toEqual({ thickness: (17 / 1904) * 478 + 1, gap: (20 / 1904) * 478 - 1, side: "left" });
-    expect(thickFrame(540, 478)).toEqual({ thickness: (17 / 1904) * 478 + 1, gap: (20 / 1904) * 478 - 1, side: "right" });
-    expect(thickFrame(1, 478)?.side).toBe("left");
-    expect(thickFrame(2, 478)?.side).toBe("right");
-    // 比例之外线再加粗 1px、留白再收窄 1px；面板很窄时线宽有下限，粗过内容框的 1px 边线
-    // 窄到留白扣掉 1px 会成负数时按 0 算（粗线贴着内容框），不出负值
-    expect(thickFrame(540, 50)).toEqual({ thickness: 2, gap: 0, side: "right" });
-    expect(thickFrame(540, 100)).toEqual({ thickness: 2, gap: (20 / 1904) * 100 - 1, side: "right" });
-    expect(thickFrame(540, 0)).toBeUndefined();
-    expect(thickFrame(540, Number.NaN)).toBeUndefined();
-  });
-
-  it("书脑栏宽就是书脑那一侧的纸边（与内容框之间不留空）；纸边不够就只留白", () => {
+  it("书脑栏宽固定为小列列宽，与纸边无关；不给列宽就不画书脑", () => {
     // 原图像素 → 显示像素（与实现同一个算式，免得浮点末位对不上）
     const px = (n: number) => (n / 1904) * 478;
-    const padding = { left: 24.6, right: 64.8 };
-    // 偶数页书脑在左→看左纸边；奇数页书脑在右→看右纸边
-    expect(thickFrame(540, 478, padding)?.register).toEqual({ width: 24.6, at: 0.21, lead: px(11), tall: px(65), short: px(35), tail: px(12) });
-    expect(thickFrame(541, 478, padding)?.register?.width).toBe(64.8);
-    // 纸边比最窄栏宽还窄：不画书脑，粗框照画
-    expect(thickFrame(540, 478, { left: 2, right: 64.8 })?.register).toBeUndefined();
-    expect(thickFrame(540, 478, { left: 5, right: 64.8 })?.side).toBe("right");
-    // 不给纸边（没有原图可比对的场合）：同样只画粗框
+    expect(thickFrame(540, 478, 23.6)?.register).toEqual({ width: 23.6, at: 0.21, lead: px(11), tall: px(65), short: px(35), tail: px(12) });
+    expect(thickFrame(541, 478, 30)?.register?.width).toBe(30);
+    // 不给列宽（没有原图可比对的场合）：只画粗框
     expect(thickFrame(540, 478)?.register).toBeUndefined();
+    expect(thickFrame(540, 478)?.side).toBe("right");
   });
-
   it.each(["@1\n", "@1\n\n\n", "@1\n\n// 空页\n"])("空页也保留 8×12 大字格：%j", (source) => {
     const root = render(source);
     expectFullPage(root);
