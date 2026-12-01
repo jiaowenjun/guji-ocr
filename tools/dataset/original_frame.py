@@ -83,9 +83,10 @@ def ridge_lines(mask, lo, hi, vertical):
         trace = (coremask[coords, path] if vertical else coremask[path, coords]) > 0
         changes = np.flatnonzero(np.diff(np.r_[False, trace, False].astype(int)))
         longest = max(changes[1::2] - changes[::2], default=0) * 3
-        if vertical and (
-            longest < (hi - lo) / 12 or min((part.mean() for part in np.array_split(trace, 4))) < 0.45
-        ):
+        # Every quarter must carry the rule, but one quarter may be faint (worn lower
+        # stretch of a dashed inner rule): three quarters >= 0.45, the weakest >= 0.3.
+        quarters = sorted(part.mean() for part in np.array_split(trace, 4))
+        if vertical and (longest < (hi - lo) / 12 or quarters[1] < 0.45 or quarters[0] < 0.3):
             continue
         out.append(
             {
@@ -112,15 +113,39 @@ def _find_frame(gray, hint, mode):
         if not bundles or y - bundles[-1][-1]["y"] > 24:
             bundles.append([])
         bundles[-1].append({**l, "y": y})
+    # Each bundle is a double rule ordered inner line first; the inner line is the frame.
     tops = [
-        max(g, key=lambda l: l["y"]) for g in bundles if 0.06 * H < np.mean([l["y"] for l in g]) < 0.45 * H
+        sorted(g, key=lambda l: -l["y"]) for g in bundles if 0.06 * H < np.mean([l["y"] for l in g]) < 0.45 * H
     ]
     bottoms = [
-        min(g, key=lambda l: l["y"]) for g in bundles if 0.65 * H < np.mean([l["y"] for l in g]) < 0.945 * H
+        sorted(g, key=lambda l: l["y"]) for g in bundles if 0.65 * H < np.mean([l["y"] for l in g]) < 0.945 * H
     ]
+    support_mask = cv2.dilate(mask, np.ones((5, 1), np.uint8))
+
+    def horizontal_evidence(bundle, xcoords):
+        """Inner line's own support and flank, and how the bundle passes.
+
+        Returns "inner" when the inner line passes by itself, "partner" when only a
+        solid outer partner does (a thin inner rule broken under a large glyph), else
+        None. Geometry and score always stay on the inner line.
+        """
+        measured = []
+        for l in bundle:
+            sup = sample(support_mask, l["a"], l["b"], xcoords, False)
+            flank = max(
+                min((sample(mask, l["a"], l["b"], xcoords, False, -d) for d in (20, 24, 28))),
+                min((sample(mask, l["a"], l["b"], xcoords, False, d) for d in (20, 24, 28))),
+            )
+            measured.append((sup, flank))
+            if sup >= 0.66 and flank <= 0.7:
+                return (*measured[0], "inner" if len(measured) == 1 else "partner")
+        return (*measured[0], None)
+
     candidates = []
-    for top in tops:
-        for bottom in bottoms:
+    for top_bundle in tops:
+        top = top_bundle[0]
+        for bottom_bundle in bottoms:
+            bottom = bottom_bundle[0]
             height = bottom["y"] - top["y"]
             if not 0.5 * H < height < 0.82 * H:
                 continue
@@ -137,18 +162,9 @@ def _find_frame(gray, hint, mode):
                     if not 0.72 * W < width < 0.93 * W or not 1.33 < aspect < 1.59:
                         continue
                     xcoords = np.arange(round(left["x"] + 15), round(right["x"] - 15), 2)
-                    support_mask = cv2.dilate(mask, np.ones((5, 1), np.uint8))
-                    sup = [sample(support_mask, l["a"], l["b"], xcoords, False) for l in [top, bottom]]
-                    if min(sup) < 0.66:
-                        continue
-                    flank = [
-                        max(
-                            min((sample(mask, l["a"], l["b"], xcoords, False, -d) for d in (20, 24, 28))),
-                            min((sample(mask, l["a"], l["b"], xcoords, False, d) for d in (20, 24, 28))),
-                        )
-                        for l in [top, bottom]
-                    ]
-                    if max(flank) > 0.7:
+                    sup, flank, passed = zip(*(horizontal_evidence(b, xcoords) for b in [top_bundle, bottom_bundle]))
+                    sup, flank = list(sup), list(flank)
+                    if None in passed:
                         continue
                     score = (
                         sum(sup)
@@ -166,10 +182,15 @@ def _find_frame(gray, hint, mode):
                             "aspect": aspect,
                             "score": score,
                             "horizontal_support": sup,
+                            "partner": "partner" in passed,
                             "height": height,
                             "width": width,
                         }
                     )
+    # Partner-vouched candidates only when no inner rule pair passes by itself: a thick
+    # outer rule scores higher than the thin inner one, so admitting it alongside strict
+    # candidates would let it displace the inner frame.
+    candidates = [c for c in candidates if not c["partner"]] or candidates
     if not candidates:
         raise Reject("no four-sided narrow-rule frame with plausible body aspect")
     candidates.sort(key=lambda c: c["score"], reverse=True)

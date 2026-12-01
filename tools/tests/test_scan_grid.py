@@ -444,6 +444,30 @@ class ScanGridTests(unittest.TestCase):
         for left, _, right, _ in result['bands']:
             self.assertAlmostEqual(right - left, 2 * detected['pitch'], delta=1)
 
+    def _original_frame(self, page):
+        import original_frame
+        fixture = Path(__file__).parent / 'fixtures' / f'kangxi-original-{page}-frame.jpg'
+        with Image.open(fixture) as image:  # pages_original resized to the detector's width 1130
+            frame = original_frame.find_frame(np.asarray(image.convert('L')))
+        return frame['mask_mode'], np.asarray(frame['quad'])
+
+    def test_original_1519_broken_inner_bottom_rule_is_vouched_by_its_outer_partner(self):
+        # The thin inner bottom rule (y≈1797) breaks under 嶙; the thick outer rule 18px
+        # below is solid. The frame must stay on the inner rule, in contrast mode, not
+        # fall to an absolute-mode frame that crosses the text.
+        mode, quad = self._original_frame(1519)
+        self.assertEqual(mode, 'contrast')
+        self.assertAlmostEqual(quad[2:, 1].mean(), 1794, delta=4)
+        self.assertAlmostEqual(quad[1:3, 0].mean(), 1052, delta=4)
+
+    def test_original_1531_right_rule_faint_in_one_quarter_still_counts(self):
+        # The right inner rule beside the 版心 fades into dashes over its lowest quarter.
+        mode, quad = self._original_frame(1531)
+        self.assertEqual(mode, 'contrast')
+        self.assertAlmostEqual(quad[1:3, 0].mean(), 1066, delta=4)
+        self.assertAlmostEqual(quad[[0, 3], 0].mean(), 129, delta=4)
+        self.assertAlmostEqual(quad[2:, 1].mean(), 1783, delta=6)
+
     def test_p578_sparse_text_keeps_the_full_page_width(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'
         with tempfile.TemporaryDirectory() as temp:
