@@ -1,22 +1,16 @@
-// 左侧 .gj 编辑器：CodeMirror 6 + Guji 语法高亮（可选 vim 双模态）
+// 左侧 .gj 编辑器：CodeMirror 6 + Guji 语法高亮
 import { useImperativeHandle, useRef, type Ref } from "react";
 import CodeMirror, { type ReactCodeMirrorRef } from "@uiw/react-codemirror";
 import { EditorView, keymap } from "@codemirror/view";
 import { Transaction } from "@codemirror/state";
 import { syntaxHighlighting } from "@codemirror/language";
-import { vim } from "@replit/codemirror-vim";
 import { changesOf, type DocChange } from "./changes";
 import { gujiHighlight, gujiLanguage } from "./guji-language";
 import { gujiKeymap } from "./keymap";
 import { gujiInlineHints, inlineHintsOf, type InlineHint } from "./inline-hints";
 import { gujiLargeCharDecoration } from "./large-char-decoration";
-import { vimInputGuard } from "./vim-input";
 
 const BASIC_SETUP = { highlightActiveLine: true, foldGutter: false } as const;
-// 模块级常量：vim() 的返回各段（插件 spec/主题/面板）皆为包内模块级常量，
-// 调用只是组装——@uiw 每渲染对 extensions 整树 reconfigure 时，CM6 按 spec
-// 身份 diff 保活 ViewPlugin 实例，vim 模态/寄存器等状态不会被打回 normal。
-const VIM = [vim({ status: true }), vimInputGuard];
 
 export interface GujiEditorHandle {
   /** 每次调用都定位、滚入视口并聚焦；重复位置也作为一次新命令执行。 */
@@ -40,7 +34,6 @@ export function GujiEditor({
   theme = "light",
   onCursor,
   onFormat,
-  vimMode = false,
   hints,
   onDismissHint,
 }: {
@@ -56,8 +49,6 @@ export function GujiEditor({
   onCursor?: (pos: number) => void;
   /** Ctrl-Alt-F 格式化（父级实现：归一 + 保存） */
   onFormat?: () => void;
-  /** vim 模式（normal/insert 双模态，normal 为初始模态）；默认关 */
-  vimMode?: boolean;
   /** 行内提示（偏移相对当前 value）；左键点标记可插入文本或定位 */
   hints?: readonly InlineHint[];
   /** 右键点提示时调用，由外部决定如何删除；缺省时右键照常弹系统菜单 */
@@ -119,9 +110,6 @@ export function GujiEditor({
       onChange={onChange}
       theme={theme}
       extensions={[
-        // vim 置于其余 keymap 之前（README 建议）；emacs/Alt 键位在 normal 模态
-        // 让位（见 keymap.ts），insert 模态照常生效
-        ...(vimMode ? [VIM] : []),
         gujiKeymap,
         // Ctrl-Alt-F 格式化（每渲染重建闭包取最新 onFormat，与 extensions 现状一致）
         keymap.of([

@@ -2,6 +2,8 @@
 
 日期：2026-11-18。项目：`guji-preview-grid`。
 
+**2026-12-01 现状：** 编辑器的 Vim 模式已移除（`@replit/codemirror-vim` 依赖、`vim-input.ts`、`use-vim-mode.ts`、`test/vim-input.spec.ts`、`test/vim-mode.spec.ts` 已删除，非 Vim 的 Ctrl-J 用例移到 `test/keymap.spec.ts`）。本文保留为当时的排查记录：正文里启用 Vim 的步骤、指向这些文件的链接和测试命令不再对应现状。Option/IME 修复本身未变，仍在 `keymap.ts` 的 `optionInputGuard`，回归在 `test/alt-input.spec.ts`（已去掉 Vim 参数）。
+
 **结果：已修复并完成原生键盘验收。** 在 Safari + macOS 自带拼音中，Vim insert 和普通编辑器均可正常执行 `Option+4 → Cmd+S`，不再出现 `4 s` 组合文本，随后中文输入也正常。有效处理是在**单独按下 Option 时**暂时关闭原生文本输入，让随后的数字直接进入应用快捷键路径；松键或离开该路径时恢复。
 
 此前同步切换焦点、异步恢复焦点、重新挂载输入区域三种方案均未解决问题，已从最终实现中移除。本报告保留这些试验及证据边界，供以后升级编辑器、调整快捷键和排查输入法问题时参考。

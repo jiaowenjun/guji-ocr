@@ -112,7 +112,7 @@ describe("工具栏「插入标题行」", () => {
   ])("%s时不显示按钮，工具栏其余按钮照旧", async (_name, text) => {
     await open(694, text);
     expect(button("插入标题行")).toBeUndefined();
-    for (const label of ["格式化", "重置", "Vim 模式"]) expect(button(label), label).toBeDefined();
+    for (const label of ["格式化", "重置"]) expect(button(label), label).toBeDefined();
   });
 
   it("页面还没加载时不显示按钮", async () => {

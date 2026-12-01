@@ -2,9 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EditorView } from "@codemirror/view";
 import { StateEffect } from "@codemirror/state";
-import { getCM, vim } from "@replit/codemirror-vim";
 import { gujiKeymap } from "@/components/editor/keymap";
-import { vimInputGuard } from "@/components/editor/vim-input";
 
 Object.defineProperties(Range.prototype, {
   getClientRects: { configurable: true, value: () => [] },
@@ -12,13 +10,10 @@ Object.defineProperties(Range.prototype, {
 });
 
 const views: EditorView[] = [];
-const extensions = (enabled: boolean) => enabled ? [vim(), vimInputGuard, gujiKeymap] : [gujiKeymap];
-async function makeView(enabled = true) {
-  const view = new EditorView({ doc: "甲乙丙", parent: document.body, extensions: extensions(enabled) });
+function makeView() {
+  const view = new EditorView({ doc: "甲乙丙", parent: document.body, extensions: [gujiKeymap] });
   views.push(view);
   view.focus();
-  if (enabled) key(view, "i");
-  await Promise.resolve();
   return view;
 }
 
@@ -41,8 +36,8 @@ afterEach(() => {
 });
 
 describe("Safari Option 快捷键与拼音", () => {
-  it.each([true, false])("在数字到达前关闭原生输入，保留选区/焦点和保存（Vim=%s）", async (enabled) => {
-    const view = await makeView(enabled);
+  it("在数字到达前关闭原生输入，保留选区/焦点和保存", () => {
+    const view = makeView();
     view.dispatch({ selection: { anchor: 1, head: 2 } });
     const blur = vi.fn();
     view.contentDOM.addEventListener("blur", blur);
@@ -52,8 +47,6 @@ describe("Safari Option 快捷键与拼音", () => {
     expect(editable(view)).toBe("false");
     expect(view.state.facet(EditorView.editable)).toBe(true);
     expect(view.hasFocus).toBe(true);
-    await Promise.resolve(); // Vim 守卫不能把暂停状态恢复或陷入 reconfigure 循环
-    expect(editable(view)).toBe("false");
     expect(key(view, "4", { code: "Digit4", keyCode: 52, altKey: true }).defaultPrevented).toBe(true);
     expect(view.state.doc.toString()).toBe("甲#(4)丙");
     expect(view.state.selection.main.anchor).toBe(5);
@@ -63,7 +56,6 @@ describe("Safari Option 快捷键与拼音", () => {
     expect(editable(view)).toBe("true");
     expect(view.hasFocus).toBe(true);
     expect(blur).not.toHaveBeenCalled();
-    if (enabled) expect(getCM(view)?.state.vim?.insertMode).toBe(true);
 
     let saves = 0;
     const save = (event: KeyboardEvent) => {
@@ -80,7 +72,7 @@ describe("Safari Option 快捷键与拼音", () => {
   });
 
   it("按住 Option 连续插入数字/增/缺字符号，松开后接收正常拼音", async () => {
-    const view = await makeView();
+    const view = makeView();
     optionDown(view);
     for (const n of [1, 4, 9]) key(view, String(n), { code: `Digit${n}`, altKey: true });
     key(view, "Ω", { code: "KeyZ", altKey: true });
@@ -103,7 +95,7 @@ describe("Safari Option 快捷键与拼音", () => {
   });
 
   it("未绑定的 Option 组合在 keydown 中恢复原生输入，不被吞掉", async () => {
-    const view = await makeView();
+    const view = makeView();
     optionDown(view);
     expect(editable(view)).toBe("false");
     expect(key(view, "å", { code: "KeyA", altKey: true }).defaultPrevented).toBe(false);
@@ -116,16 +108,16 @@ describe("Safari Option 快捷键与拼音", () => {
     await vi.waitFor(() => expect(view.state.doc.toString()).toBe("å甲乙丙"));
   });
 
-  it("增加其他修饰键时恢复输入，保留 Ctrl-Alt 等组合键", async () => {
-    const view = await makeView();
+  it("增加其他修饰键时恢复输入，保留 Ctrl-Alt 等组合键", () => {
+    const view = makeView();
     optionDown(view);
     key(view, "Control", { code: "ControlLeft", altKey: true, ctrlKey: true });
     expect(editable(view)).toBe("true");
     expect(view.state.doc.toString()).toBe("甲乙丙");
   });
 
-  it("松开 Option 的事件丢失时，失焦或下一个普通键会恢复输入", async () => {
-    const view = await makeView();
+  it("松开 Option 的事件丢失时，失焦或下一个普通键会恢复输入", () => {
+    const view = makeView();
     optionDown(view);
     view.contentDOM.blur();
     expect(editable(view)).toBe("true");
@@ -135,29 +127,9 @@ describe("Safari Option 快捷键与拼音", () => {
     expect(editable(view)).toBe("true");
   });
 
-  it("Vim normal 和等待字面字符时不暂停输入，Esc 后保持 normal 不可编辑", async () => {
-    const view = await makeView();
-    optionDown(view);
-    key(view, "Escape", { altKey: true });
-    // 带 Alt 的 Escape 让位于 Vim；再按普通 Escape 回 normal。
-    key(view, "Escape");
-    await Promise.resolve();
-    expect(getCM(view)?.state.vim?.insertMode).toBe(false);
-    optionUp(view);
-    optionDown(view);
-    optionUp(view);
-    expect(editable(view)).toBe("false");
-    key(view, "f");
-    await Promise.resolve();
-    expect(editable(view)).toBe("true");
-    optionDown(view);
-    expect(editable(view)).toBe("true");
-    optionUp(view);
-  });
-
   it.each([[true, false], [false, true], [true, true]])(
-    "已有组合输入不暂停、不抢占 Option 数字（event=%s，view=%s）", async (eventComposing, viewComposing) => {
-      const view = await makeView();
+    "已有组合输入不暂停、不抢占 Option 数字（event=%s，view=%s）", (eventComposing, viewComposing) => {
+      const view = makeView();
       if (viewComposing) view.contentDOM.dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true }));
       key(view, "Alt", { altKey: true, isComposing: eventComposing });
       expect(editable(view)).toBe("true");
@@ -167,13 +139,12 @@ describe("Safari Option 快捷键与拼音", () => {
     },
   );
 
-  it("React 扩展 reconfigure 保留暂停，卸载快捷键扩展后恢复输入", async () => {
-    const view = await makeView();
+  it("React 扩展 reconfigure 保留暂停，卸载快捷键扩展后恢复输入", () => {
+    const view = makeView();
     optionDown(view);
-    view.dispatch({ effects: StateEffect.reconfigure.of(extensions(true)) });
+    view.dispatch({ effects: StateEffect.reconfigure.of([gujiKeymap]) });
     expect(editable(view)).toBe("false");
-    expect(getCM(view)?.state.vim?.insertMode).toBe(true);
-    view.dispatch({ effects: StateEffect.reconfigure.of([vim(), vimInputGuard]) });
+    view.dispatch({ effects: StateEffect.reconfigure.of([]) });
     expect(editable(view)).toBe("true");
   });
 
@@ -181,10 +152,10 @@ describe("Safari Option 快捷键与拼音", () => {
     ["MacIntel", "Mozilla/5.0 AppleWebKit/537.36 Chrome/156 Safari/537.36"],
     ["MacIntel", "Mozilla/5.0 Gecko/20100101 Firefox/140"],
     ["Linux x86_64", "Mozilla/5.0 AppleWebKit/605.1.15"],
-  ])("不改动其他浏览器的原生入口（%s，%s）", async (platform, ua) => {
+  ])("不改动其他浏览器的原生入口（%s，%s）", (platform, ua) => {
     vi.spyOn(navigator, "platform", "get").mockReturnValue(platform);
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
-    const view = await makeView();
+    const view = makeView();
     optionDown(view);
     expect(editable(view)).toBe("true");
     expect(key(view, "4", { code: "Digit4", altKey: true }).defaultPrevented).toBe(true);

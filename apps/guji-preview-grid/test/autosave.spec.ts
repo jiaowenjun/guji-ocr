@@ -300,7 +300,7 @@ describe("Autosave：多页与卸载", () => {
 
 describe("createDraftStore", () => {
   it("存储可用时留在存储里，别的键不碰", () => {
-    const data = new Map<string, string>([["guji-vim", "on"]]);
+    const data = new Map<string, string>([["other-setting", "on"]]);
     const storage = {
       get length() { return data.size; },
       key: (i: number) => [...data.keys()][i] ?? null,
@@ -315,7 +315,7 @@ describe("createDraftStore", () => {
     expect(createDraftStore(storage).load()).toEqual({ 655: "a", 656: "b" });
     store.clear(655);
     expect(store.load()).toEqual({ 656: "b" });
-    expect(data.get("guji-vim")).toBe("on");
+    expect(data.get("other-setting")).toBe("on");
   });
 
   it("存储写不进去或读不了时，缓冲还在内存里", () => {

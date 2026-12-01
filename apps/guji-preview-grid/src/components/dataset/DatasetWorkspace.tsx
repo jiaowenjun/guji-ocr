@@ -2,7 +2,7 @@
 // 原图侧的版框定位/重新识别经标题栏插槽上移到壳层工具栏（状态仍留在这里）。
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { CheckCheck, Heading, MessageSquareText, SquareTerminal, Wand2 } from "lucide-react";
+import { CheckCheck, Heading, MessageSquareText, Wand2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
@@ -10,7 +10,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { GujiEditor, type GujiEditorHandle } from "@/components/editor/GujiEditor";
 import type { DocChange } from "@/components/editor/changes";
 import type { SaveStatus } from "@/components/dataset/autosave";
-import { useVimMode } from "@/hooks/use-vim-mode";
 import type { InlineHint } from "@/components/editor/inline-hints";
 import { getPageFrame } from "@/ir/page-frame";
 import { gj2ir } from "@/ir/gj2ir";
@@ -127,8 +126,6 @@ export function DatasetWorkspace({
   toolbarSlot?: HTMLElement | null;
 }) {
   const page = entry?.page;
-  // vim 模式开关只属于编辑器：状态留在三栏内部，不经 DatasetView 透传
-  const vimMode = useVimMode();
   // 每次文本更新只解析一次；布局、overlay 与联动共享同一份 IR。
   // ID 按结构位置生成，不能把新文本的高亮套到延迟更新的旧布局上。
   const irDoc = useMemo(() => {
@@ -581,18 +578,6 @@ export function DatasetWorkspace({
               title="丢弃还没写到磁盘的改动，回到已保存的内容">
               重置
             </Button>
-            {/* vim 模式开关靠右，与上面的文本操作分开 */}
-            <Button
-              size="sm"
-              variant={vimMode.enabled ? "secondary" : "outline"}
-              aria-pressed={vimMode.enabled}
-              className="ml-auto"
-              onClick={() => vimMode.update(!vimMode.enabled)}
-              title="vim 模式（默认关）：normal/insert 双模态，i/a/A/o/O/c/C 进入 insert，Esc 返回 normal；insert 模态保留 emacs/Alt 快捷键"
-            >
-              <SquareTerminal data-icon="inline-start" />
-              Vim 模式
-            </Button>
           </div>
           {/* 页首续文：本页开头缺上一页末字头的续文时提示；补入走编辑器事务（自动保存、记入历史） */}
           <HeadContinuationBar
@@ -618,7 +603,6 @@ export function DatasetWorkspace({
                 onCursor={setCursor}
                 ref={editorRef}
                 onFormat={format}
-                vimMode={vimMode.enabled}
                 hints={inlineHints}
                 onDismissHint={dismissInlineHint}
               />

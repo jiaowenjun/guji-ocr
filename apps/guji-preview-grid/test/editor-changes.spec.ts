@@ -66,7 +66,7 @@ describe("编辑器上报逐处改动", () => {
     expect(reported()).toHaveLength(1);
   });
 
-  it("没有事件名的改动（自定义键位、vim 的一部分）记 null；一个事务里的多处改动合成一条，位置按顺序施行", async () => {
+  it("没有事件名的改动（自定义键位）记 null；一个事务里的多处改动合成一条，位置按顺序施行", async () => {
     const view = EditorView.findFromDOM(container.querySelector(".cm-content")!)!;
     await act(async () => view.dispatch({
       changes: [{ from: at("甲"), insert: "*" }, { from: at("乙"), to: at("乙") + 1, insert: "丙" }],
