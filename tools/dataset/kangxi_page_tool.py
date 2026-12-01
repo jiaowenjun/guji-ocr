@@ -28,7 +28,6 @@
                         只读查询单个码位的词条详情；entry=null 表示未收录
   head-continuation --page N
   register-info --page N    本页书脑下半格（卷名、部首、余画、页码；stdin 可带本页文本）
-  register-info --page N    本页书脑下半格（卷名、部首、余画、页码；stdin 可带本页文本）
                         本页页首续文检查（只读）：以前页 .gj 现状算出上一页末字头
                         的站点全文余段，对照本页开头——none／ok／partial／missing／
                         unknown，缺的给出补入原文和原图证据；stdin 有内容时作为
@@ -661,31 +660,6 @@ def page_gj(page: int) -> str | None:
     数据集页的语义真值以本文件为准（page_heads 是站点爬取的原始索引）。"""
     gj = ANNOTATIONS / f"{page:04d}.gj"
     return gj.read_text(encoding="utf-8") if gj.exists() else None
-
-
-def cmd_register_info(page: int, text: str | None = None, store: kangxi_store.KangxiStore | None = None) -> dict:
-    """本页书脑（鱼尾栏）下半格：卷名、部首、余画、页码（register_info.py 的口径；校对页渲染图的数据源，
-    只读）。stdin 给了文本就用它作本页文本（编辑缓冲），否则读盘上的 .gj；前面各页都读盘上的——卷名、
-    部首、余画组从前面的页延续。部首开头没有圈的那一组按字头余画定，查爬取库。"""
-    import register_info  # noqa: E402 —— 延迟导入：只有这个子命令用
-    if text is None or not text.strip():      # stdin 给了空白（只有换行）也算没给
-        text = page_gj(page)
-        if text is None:
-            raise ValueError(f"页码不在数据集内：{page}")
-    pages = {int(f.stem): f.read_text(encoding="utf-8") for f in sorted(ANNOTATIONS.glob("*.gj"))}
-    pages[page] = text
-    store = store or kangxi_store.KangxiStore(kangxi_store.DEFAULT_DB, readonly=True)
-    cache: dict[str, int | None] = {}
-
-    def strokes(char: str) -> int | None:
-        if char not in cache:
-            row = store.get_entry(ord(char[0]))
-            record = json.loads(row["record_json"]) if row else None
-            cache[char] = record.get("extra_strokes") if record else None
-        return cache[char]
-
-    info = register_info.register_info(pages, strokes=strokes)[page]
-    return {"ok": True, "page": page, **{k: v for k, v in info.items() if k not in ("seq", "hosts")}}
 
 
 def cmd_register_info(page: int, text: str | None = None, store: kangxi_store.KangxiStore | None = None) -> dict:
@@ -2743,8 +2717,6 @@ def main() -> int:
     hc.add_argument("--page", type=int, required=True)
     ri = sub.add_parser("register-info", help="本页书脑下半格：卷名、部首、余画、页码（只读；stdin 可带本页文本）")
     ri.add_argument("--page", type=int, required=True)
-    ri = sub.add_parser("register-info", help="本页书脑下半格：卷名、部首、余画、页码（只读；stdin 可带本页文本）")
-    ri.add_argument("--page", type=int, required=True)
     sub.add_parser("ocr-pages")
     ps = sub.add_parser("prefetch-status")
     ps.add_argument("--page", type=int, required=True)
@@ -2790,8 +2762,6 @@ def main() -> int:
             result = cmd_ocr_view(args.page)
         elif args.cmd == "head-continuation":
             result = cmd_head_continuation(args.page)
-        elif args.cmd == "register-info":
-            result = cmd_register_info(args.page, None if sys.stdin.isatty() else (sys.stdin.read() or None))
         elif args.cmd == "register-info":
             result = cmd_register_info(args.page, None if sys.stdin.isatty() else (sys.stdin.read() or None))
         elif args.cmd == "ocr-pages":
