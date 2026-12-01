@@ -400,6 +400,11 @@ export function DatasetWorkspace({
   // 书脑栏宽固定为一个小列列宽。
   // 保留站点图的 plain 开（书衣、衬纸）是整开、没有半叶边栏，不画
   const frameLines = measured?.source?.fallback_reason === "plain-spread" ? undefined : thickFrame(page ?? 0, displayWidth, unit);
+  // 书脑栏宽固定为一个小列列宽，量出来的纸边却时宽时窄：把书脑那一侧的纸边改成列宽、纸宽随之微调，
+  // 栏正好贴到页面边缘（内容框不动，另一侧纸边不动）
+  const registerSide = frameLines?.register ? (frameLines.side === "right" ? "left" : "right") : null;
+  const paperPadding = registerSide ? { ...paperPad, [registerSide]: unit } : paperPad;
+  const paperWidth = displayWidth - paperPad.left - paperPad.right + paperPadding.left + paperPadding.right;
 
   return (
     <>
@@ -478,9 +483,9 @@ export function DatasetWorkspace({
                   onBandClick={onBandClick}
                   onCharDoubleClick={onCharDoubleClick}
                   paper={{
-                    width: displayWidth,
+                    width: paperWidth,
                     minHeight: Math.max(0, scrollVPH - 16),
-                    padding: paperPad,
+                    padding: paperPadding,
                     background: scan?.background,
                     unit,
                     unitV,
