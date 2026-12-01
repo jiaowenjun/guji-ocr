@@ -158,5 +158,42 @@ class RegisterInfoTest(unittest.TestCase):
         self.assertEqual(info[540]['strokes'], '十九畫')
 
 
+class PageToolCommandTest(unittest.TestCase):
+    """kangxi_page_tool.py register-info：前面各页读盘上的 .gj，本页用 stdin 给的文本；字头余画查爬取库（打桩）。"""
+
+    def test_cmd_register_info(self):
+        import json
+        import tempfile
+        from unittest.mock import patch
+        import kangxi_page_tool as kpt
+
+        class Store:
+            def __init__(self):
+                self.asked = []
+
+            def get_entry(self, cp):
+                self.asked.append(chr(cp))
+                # 冫部开头没有圈的 㓅 是二畫
+                return {"record_json": json.dumps({"extra_strokes": 2})} if chr(cp) == "㓅" else None
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "0604.gj").write_text(page(604, "#*子集下$\n\n#**冫部$\n\n#冫\n文\n\n#㓅\n文\n\n#(三)冬\n文\n\n#(四)冰\n文"), encoding="utf-8")
+            (root / "0606.gj").write_text(page(606, "#(六)凌\n文"), encoding="utf-8")
+            store = Store()
+            with patch.object(kpt, "ANNOTATIONS", root):
+                # 盘上：606 起头六畫，a 面 605 不在数据集里
+                out = kpt.cmd_register_info(606, None, store=store)
+                self.assertEqual((out["ok"], out["juan"], out["radical"], out["leaf"], out["strokes"]), (True, "子集下", "冫部", 2, "六畫"))
+                # 本页文本换成编辑缓冲：加了 (七) 组
+                edited = kpt.cmd_register_info(606, page(606, "#(六)凌\n文\n\n#(七)冽\n文"), store=store)
+                self.assertEqual(edited["strokes"], "六畫 七畫")
+                self.assertIn('缺上一页', edited["flags"])
+                self.assertNotIn("seq", edited)
+                # 空白 stdin 等于没给
+                self.assertEqual(kpt.cmd_register_info(606, "\n", store=store)["strokes"], "六畫")
+            self.assertIn("㓅", store.asked)
+
+
 if __name__ == '__main__':
     unittest.main()

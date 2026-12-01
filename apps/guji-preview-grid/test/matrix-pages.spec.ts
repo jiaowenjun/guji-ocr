@@ -120,6 +120,55 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
     // 栏里只有鱼尾和书名（卷名、页码这些文字暂不画）
     expect(even.children).toHaveLength(2);
   });
+  it("粗框尺寸跟纸宽走、竖线按页码奇偶定侧；纸宽还没有就不画", () => {
+    // 奇数页＝右半叶，书脑在右、竖线在左；偶数页反之（与 scan_source.py 的开表映射同一条规则）
+    expect(thickFrame(541, 478)).toEqual({ thickness: (17 / 1904) * 478 + 1, gap: (20 / 1904) * 478 - 1, side: "left" });
+    expect(thickFrame(540, 478)).toEqual({ thickness: (17 / 1904) * 478 + 1, gap: (20 / 1904) * 478 - 1, side: "right" });
+    expect(thickFrame(1, 478)?.side).toBe("left");
+    expect(thickFrame(2, 478)?.side).toBe("right");
+    // 比例之外线再加粗 1px、留白再收窄 1px；面板很窄时线宽有下限，粗过内容框的 1px 边线
+    // 窄到留白扣掉 1px 会成负数时按 0 算（粗线贴着内容框），不出负值
+    expect(thickFrame(540, 50)).toEqual({ thickness: 2, gap: 0, side: "right" });
+    expect(thickFrame(540, 100)).toEqual({ thickness: 2, gap: (20 / 1904) * 100 - 1, side: "right" });
+    expect(thickFrame(540, 0)).toBeUndefined();
+    expect(thickFrame(540, Number.NaN)).toBeUndefined();
+  });
+
+  it("书脑下半格：卷名、部首、余画、页码依次竖排，区间余画用小字，页码下有细横线；总目页只有卷名和页码", () => {
+    const doc = gj2ir("@540\n\n#甲\n");
+    const base = { thickness: 5, gap: 4, width: 36, title: "康熙字典", at: 0.21, lead: 2.8, tall: 16.3, short: 8.8, tail: 3 };
+    const render = (lower?: { juan: string; radical: string | null; strokes: string | null; leaf: string | null }) => {
+      const root = document.createElement("div");
+      root.innerHTML = renderToStaticMarkup(createElement(MatrixPages, {
+        pages: layout3(doc), overlays: doc.overlays,
+        paper: { width: 400, minHeight: 600, padding: { top: 50, left: 40, right: 30 }, unit: 20, unitV: 22, frame: { thickness: 5, gap: 4, side: "right", register: { ...base, lower } } },
+      }));
+      return root;
+    };
+    // 没给下半格就不画（奇数页原书不印）
+    expect(render().querySelector(".page-register-lower")).toBeNull();
+    const page = render({ juan: "子集中", radical: "人部", strokes: "十九畫至二十四畫", leaf: "七十一" }).querySelector<HTMLElement>(".page-register-lower")!;
+    const rows = [...page.querySelectorAll<HTMLElement>(".page-register-line")].map((l) => [l.dataset.kind, l.dataset.size, l.textContent]);
+    expect(rows).toEqual([
+      ["juan", "large", "子集中"],
+      ["radical", "large", "人部"],
+      ["strokes", "small", "十九畫至二十四畫"],
+      ["leaf", "number", "七十一"],
+    ]);
+    expect(page.querySelector(".page-register-rule")).not.toBeNull();
+    expect(page.getAttribute("data-mulu")).toBeNull();
+    // 两组并列的余画用大字，空格是两组之间的留白（两个 segment）
+    const two = render({ juan: "子集下", radical: "厶部", strokes: "一畫 二畫", leaf: "一百零一" });
+    expect(two.querySelector('.page-register-line[data-kind="strokes"]')?.getAttribute("data-size")).toBe("large");
+    expect(two.querySelectorAll('.page-register-line[data-kind="strokes"] .page-register-segment')).toHaveLength(2);
+    // 总目页：只有卷名和页码，带 data-mulu
+    const mulu = render({ juan: "丑集上", radical: null, strokes: null, leaf: "一" }).querySelector<HTMLElement>(".page-register-lower")!;
+    expect([...mulu.querySelectorAll(".page-register-line")].map((l) => l.dataset.kind)).toEqual(["juan", "leaf"]);
+    expect(mulu.getAttribute("data-mulu")).toBe("");
+    // 只有部首自身的叶：没有余画，页码照画
+    expect([...render({ juan: "子集上", radical: "一部", strokes: null, leaf: "一" }).querySelectorAll(".page-register-line")].map((l) => l.dataset.kind)).toEqual(["juan", "radical", "leaf"]);
+  });
+
   it("书脑栏宽固定为小列列宽，与纸边无关；不给列宽就不画书脑", () => {
     // 原图像素 → 显示像素（与实现同一个算式，免得浮点末位对不上）
     const px = (n: number) => (n / 1904) * 478;

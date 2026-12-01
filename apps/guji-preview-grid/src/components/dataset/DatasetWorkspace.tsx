@@ -32,6 +32,7 @@ import { planHeadingInsertion } from "./insert-heading";
 import { COMMENT_MARK, planComment } from "./comment-out";
 import { activeCellRect, compareBlankCells } from "./scan-grid";
 import { thickFrame } from "./thick-frame";
+import { leafNumber, useRegisterInfo } from "./register-info";
 import { cellKey, findMissingStars, hintTitle, type MissingStarHint } from "./missing-stars";
 import { resolveRings, type RingHint } from "./circled-labels";
 import { ringHintsFor, ringStrokeHeads } from "./ring-strokes";
@@ -138,6 +139,8 @@ export function DatasetWorkspace({
   // 空格高亮常开、与格线无关；网格识别常开——光标字格描边需要大列锚点，
   // 与字格开关解耦，识别结果按页缓存。
   const scanGrid = useScanGrid(entry, laidPages[0], true, undefined, "original");
+  // 书脑下半格（卷名、部首、余画、页码）：原书只在偶数页印，奇数页不查
+  const registerInfo = useRegisterInfo(page, text, originalLoaded);
   const [loadedScan, setLoadedScan] = useState<{ page: number; width: number; height: number }>();
   const scanSize = loadedScan?.page === page ? loadedScan : scanGrid.grid ?? entry;
   // 右键删除的提示：同一原图格在继续编辑后不再出现，换页即清
@@ -405,6 +408,22 @@ export function DatasetWorkspace({
   const registerSide = frameLines?.register ? (frameLines.side === "right" ? "left" : "right") : null;
   const paperPadding = registerSide ? { ...paperPad, [registerSide]: unit } : paperPad;
   const paperWidth = displayWidth - paperPad.left - paperPad.right + paperPadding.left + paperPadding.right;
+  // 下半格四项（卷名、部首、余画、页码）来自 register-info（本页文本 + 前面各页）；奇数页 registerInfo
+  // 为 null，下半格不画（原书奇数页不印）
+  const frameWithRegister: typeof frameLines = frameLines && registerInfo
+    ? {
+      ...frameLines,
+      register: frameLines.register && {
+        ...frameLines.register,
+        lower: {
+          juan: registerInfo.juan ?? "",
+          radical: registerInfo.radical,
+          strokes: registerInfo.strokes,
+          leaf: registerInfo.leaf === null ? null : leafNumber(registerInfo.leaf),
+        },
+      },
+    }
+    : frameLines;
 
   return (
     <>
@@ -489,7 +508,7 @@ export function DatasetWorkspace({
                     background: scan?.background,
                     unit,
                     unitV,
-                    frame: frameLines,
+                    frame: frameWithRegister,
                   }}
                 />
               ) : (

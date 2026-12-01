@@ -3,8 +3,8 @@ import type { LayoutDiagnostic } from "@/ir/layout-diagnostics";
 import "./page-paper.css";
 
 /** 书脑（鱼尾栏）：页面边缘到内容框之间的那一条，与内容框之间不留空、共用内容框的竖边线。
- *  上、下两条细横线把栏框出来，栏里靠上写书名、中部画鱼尾（上横线、黑鱼尾、斜线）；其余文字（卷名、部首、
- *  页码）暂不画。尺寸都是显示像素 */
+ *  上、下两条细横线把栏框出来，栏里靠上写书名、中部画鱼尾（上横线、黑鱼尾、斜线）、鱼尾以下是下半格
+ *  （卷名、部首、余画、页码，原书只在偶数页印）。尺寸都是显示像素 */
 export interface PageRegister {
   /** 栏宽（固定为一个小列列宽）。书脑那一侧的纸边比它窄时，伸出页面边缘的部分裁掉（原图的书脑也是被
    *  页面边缘切掉的），鱼尾仍按整个栏宽画 */
@@ -20,6 +20,21 @@ export interface PageRegister {
   short: number;
   /** 斜线在黑鱼尾斜底边下方多远（与斜底边平行） */
   tail: number;
+  /** 下半格；缺省不画（奇数页原书就不印） */
+  lower?: PageRegisterLower;
+}
+
+/** 书脑下半格：鱼尾以下自上而下是卷名、部首、余画、页码，页码下面一条细横线。卷首总目页只有卷名和
+ *  页码；只有部首自身的叶没有余画。文字竖排，每字一格 */
+export interface PageRegisterLower {
+  /** 卷名，如「子集中」 */
+  juan: string;
+  /** 部名，文本写法（如「𡯁部」）；总目页没有 */
+  radical: string | null;
+  /** 余画写法：「八畫」「一畫 二畫」用大字，「十九畫至二十四畫」用小字 */
+  strokes: string | null;
+  /** 页码（卷内叶号）的普通数字写法，如「七十一」 */
+  leaf: string | null;
 }
 
 /** 版框粗线：原图边栏的外框（四周双线里粗的那一道），三条边——上、下两条横线通到页面边缘，
@@ -107,6 +122,22 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
             <div className="page-register-title" style={{ "--guji-register-width": `${register.width}px` } as CSSProperties}>
               {[...register.title].map((ch, i) => <span key={i}>{ch}</span>)}
             </div>
+            {register.lower ? (
+              <div
+                className="page-register-lower"
+                data-mulu={register.lower.radical === null ? "" : undefined}
+                // 紧接鱼尾斜线之下
+                style={{ top: `calc(${register.at * 100}% + ${register.lead + register.tall + register.tail + 1}px)` }}
+              >
+                <RegisterLine kind="juan" size="large" text={register.lower.juan} />
+                {register.lower.radical !== null ? <RegisterLine kind="radical" size="large" text={register.lower.radical} /> : null}
+                {register.lower.strokes !== null ? (
+                  <RegisterLine kind="strokes" size={register.lower.strokes.includes("至") ? "small" : "large"} text={register.lower.strokes} />
+                ) : null}
+                {register.lower.leaf !== null ? <RegisterLine kind="leaf" size="number" text={register.lower.leaf} /> : null}
+                {register.lower.leaf !== null ? <div className="page-register-rule" /> : null}
+              </div>
+            ) : null}
           </div>
         ) : null}
         {frame && layout ? (
@@ -123,6 +154,20 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
           />
         ) : null}
       </div>
+    </div>
+  );
+}
+
+/** 下半格的一行竖排文字。每字一格；写法里的空格（「一畫 二畫」）是两组之间的留白。
+ *  大字的字心正对页面边缘（同书名，半边在页面之外裁掉）；小字、页码整个露在栏里。 */
+function RegisterLine({ kind, size, text }: { kind: "juan" | "radical" | "strokes" | "leaf"; size: "large" | "small" | "number"; text: string }) {
+  return (
+    <div className="page-register-line" data-kind={kind} data-size={size}>
+      {text.split(" ").map((part, i) => (
+        <div key={i} className="page-register-segment">
+          {[...part].map((ch, j) => <span key={j}>{ch}</span>)}
+        </div>
+      ))}
     </div>
   );
 }

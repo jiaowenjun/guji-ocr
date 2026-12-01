@@ -135,6 +135,10 @@ function datasetPageTool(): Plugin {
           args = ['head-continuation', '--page', String(page)]
           // 给了本页文本就用它（编辑缓冲）；缺省或超长时子进程读盘上的 .gj
           if (typeof text === 'string' && text.length <= PAGE_TEXT_LIMIT) input = text
+        } else if (action === 'register-info' && pageOk) {
+          // 书脑下半格（卷名、部首、余画、页码）：本页文本随请求带上，圈注一改余画就跟着变
+          args = ['register-info', '--page', String(page)]
+          if (typeof text === 'string' && text.length <= PAGE_TEXT_LIMIT) input = text
         }
         meta = { action: String(action), page: pageOk ? Number(page) : undefined }
       } catch {
