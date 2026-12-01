@@ -159,7 +159,7 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
 }
 
 /** 下半格的一行竖排文字。每字一格；写法里的空格（「一畫 二畫」）是两组之间的留白。
- *  大字的字心正对页面边缘（同书名，半边在页面之外裁掉）；小字、页码整个露在栏里。 */
+ *  整行在栏里水平居中、整个露出（不学书名切半）。 */
 function RegisterLine({ kind, size, text }: { kind: "juan" | "radical" | "strokes" | "leaf"; size: "large" | "small" | "number"; text: string }) {
   return (
     <div className="page-register-line" data-kind={kind} data-size={size}>
