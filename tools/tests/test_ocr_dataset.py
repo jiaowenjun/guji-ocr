@@ -65,7 +65,8 @@ class LayoutContracts(unittest.TestCase):
         self.assertGreater((left[3] - left[1]) - (right[3] - right[1]), 10)
 
     def test_short_page_aligns_text_and_book_frames_to_the_right(self):
-        out = layout('@1\n\n#甲\n【乙丙】\n丁戊\n\n#己\n', 1)
+        # Blank lines no longer end a large column (gj-syntax-guide); `$` does.
+        out = layout('@1\n\n#甲\n【乙丙】\n丁戊$\n\n#己\n', 1)
         self.assertEqual((out['cols'], out['rows']), (16, 24))
         self.assertEqual([b['grid_bbox'] for b in out['bands']], [[14, 0, 16, 24], [12, 0, 14, 24]])
         self.assertEqual(out['glyphs'][0]['grid_bbox'], [14, 0, 16, 2])
@@ -159,7 +160,7 @@ class IncrementalContracts(unittest.TestCase):
         path = self.root/'review.json'
         builder.write_json(path, {'schema':'guji-ocr-review/1','pages':{'312':first}})
         builder.import_reviews(path,self.manifest,self.root/'images',self.reviews)
-        second = {**base,'region_bboxes':{'p0312-b0-e0':[900,200,1000,300]}}
+        second = {**base,'region_bboxes':{'p0312-b0-l0-e0':[900,200,1000,300]}}
         builder.write_json(path, {'schema':'guji-ocr-review/1','pages':{'312':second}})
         builder.import_reviews(path,self.manifest,self.root/'images',self.reviews)
         before = (self.reviews/'0312.json').read_bytes()

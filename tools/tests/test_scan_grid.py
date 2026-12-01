@@ -429,7 +429,10 @@ class ScanGridTests(unittest.TestCase):
             width, height = image.size
         dark = (gray < segmentation.DARK_THR).astype(float)
         detected = detect_grid(dark)
-        self.assertAlmostEqual(detected['block'][2], 1064, delta=4)
+        # The measured right edge sits on the slanted thin rule (ink at x 1070–1074), far from
+        # the spine near 1127. Its exact pixel follows last-bit float ties in valley detection
+        # (numpy 1: 1064, numpy 2: 1072); the final grid below is pinned tightly either way.
+        self.assertTrue(1062 <= detected['block'][2] <= 1076, detected['block'])
         self.assertAlmostEqual(detected['pitch'], 59.4, delta=1)
         self.assertEqual(len(detected['majors']), 8)
 

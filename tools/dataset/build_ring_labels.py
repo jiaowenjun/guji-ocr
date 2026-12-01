@@ -71,7 +71,7 @@ def gather(jobs, out, templates):
         found = dict(pool.map(collect, [(job[0], job[1], job[2], templates) for job in jobs], chunksize=4))
     used = {page: items for page, items in found.items() if items}
     rows = [(label, page, vector) for page, items in used.items() for label, vector in items]
-    encoded = [[label, ''.join(f'{int(round(v * 15 / 255)):x}' for v in vector.ravel())] for label, _, vector in rows]
+    encoded = [[label, ''.join(f'{round(int(v) * 15 / 255):x}' for v in vector.ravel())] for label, _, vector in rows]
     Path(out).write_text(json.dumps({'labels': encoded}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     return rows, sorted(page for page, items in found.items() if not items)
 

@@ -97,7 +97,7 @@ class RingTests(unittest.TestCase):
         self.assertEqual(detect_rings(gray, [BAND], load_ring_labels()), [])   # this glyph is no known label
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / 'ring-labels.json'
-            encoded = ''.join(f'{int(round(v * 15 / 255)):x}' for v in
+            encoded = ''.join(f'{round(int(v) * 15 / 255):x}' for v in
                               ring_label_vector(gray, {'x': 130, 'y': 150, 'r': 44}).ravel())
             path.write_text(json.dumps({'labels': [['增', encoded]]}, ensure_ascii=False), encoding='utf-8')
             found = detect_rings(gray, [BAND], load_ring_labels(path))
@@ -170,7 +170,7 @@ class RingTests(unittest.TestCase):
         gray = np.asarray(image)
         ring = detect_rings(gray, [BAND])[0]
         with tempfile.TemporaryDirectory() as temp:
-            encoded = ''.join(f'{int(round(v * 15 / 255)):x}' for v in ring_label_vector(gray, ring).ravel())
+            encoded = ''.join(f'{round(int(v) * 15 / 255):x}' for v in ring_label_vector(gray, ring).ravel())
             path = Path(temp) / 'ring-labels.json'
             path.write_text(json.dumps({'labels': [['增', encoded]]}, ensure_ascii=False), encoding='utf-8')
             self.assertEqual(ring_label(gray, ring, load_ring_labels(path)), '增')
