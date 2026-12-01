@@ -8,6 +8,9 @@ const LINE = 17 / 1904;
 const GAP = 20 / 1904;
 /** 线宽下限（显示像素）：面板窄时也粗过内容框的 1px 边线 */
 const MIN_LINE = 2;
+/** 按比例算出来之后的显示像素修正（用户定）：线比原图再粗 1px、留白比原图再窄 1px */
+const LINE_FIX = 1;
+const GAP_FIX = -1;
 
 /** 页码 → 粗框的三条边：上、下两条横线和书脑对侧的竖线，书脑（鱼尾栏）那一侧是页面边缘、留白。
  *  奇数页是右半叶、书脑在右（竖线在左），偶数页是左半叶、书脑在左（竖线在右）——与
@@ -16,8 +19,8 @@ const MIN_LINE = 2;
 export function thickFrame(page: number, width: number): PagePaperFrame | undefined {
   if (!(width > 0)) return undefined;
   return {
-    thickness: Math.max(MIN_LINE, LINE * width),
-    gap: GAP * width,
+    thickness: Math.max(MIN_LINE, LINE * width + LINE_FIX),
+    gap: Math.max(0, GAP * width + GAP_FIX),
     side: page % 2 ? "left" : "right",
   };
 }

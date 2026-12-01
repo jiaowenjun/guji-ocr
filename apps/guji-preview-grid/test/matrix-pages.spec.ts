@@ -81,12 +81,14 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
 
   it("粗框尺寸跟纸宽走、竖线按页码奇偶定侧；纸宽还没有就不画", () => {
     // 奇数页＝右半叶，书脑在右、竖线在左；偶数页反之（与 scan_source.py 的开表映射同一条规则）
-    expect(thickFrame(541, 478)).toEqual({ thickness: (17 / 1904) * 478, gap: (20 / 1904) * 478, side: "left" });
-    expect(thickFrame(540, 478)).toEqual({ thickness: (17 / 1904) * 478, gap: (20 / 1904) * 478, side: "right" });
+    expect(thickFrame(541, 478)).toEqual({ thickness: (17 / 1904) * 478 + 1, gap: (20 / 1904) * 478 - 1, side: "left" });
+    expect(thickFrame(540, 478)).toEqual({ thickness: (17 / 1904) * 478 + 1, gap: (20 / 1904) * 478 - 1, side: "right" });
     expect(thickFrame(1, 478)?.side).toBe("left");
     expect(thickFrame(2, 478)?.side).toBe("right");
-    // 面板很窄时线宽有下限，粗过内容框的 1px 边线；留白照常按比例
-    expect(thickFrame(540, 100)).toEqual({ thickness: 2, gap: (20 / 1904) * 100, side: "right" });
+    // 比例之外线再加粗 1px、留白再收窄 1px；面板很窄时线宽有下限，粗过内容框的 1px 边线
+    // 窄到留白扣掉 1px 会成负数时按 0 算（粗线贴着内容框），不出负值
+    expect(thickFrame(540, 50)).toEqual({ thickness: 2, gap: 0, side: "right" });
+    expect(thickFrame(540, 100)).toEqual({ thickness: 2, gap: (20 / 1904) * 100 - 1, side: "right" });
     expect(thickFrame(540, 0)).toBeUndefined();
     expect(thickFrame(540, Number.NaN)).toBeUndefined();
   });
