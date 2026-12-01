@@ -155,10 +155,15 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
       ["strokes", "text", "十九畫至二十四畫"],
       ["leaf", "number", "七十一"],
     ]);
-    // 页码各字叠排压紧：三个字，压缩后每字 0.42 个列宽
+    // 页码各字叠排压紧：三个字压到 0.6，每字 0.42 个列宽
     const stack = page.querySelector<HTMLElement>(".page-register-stack")!;
     expect(stack.style.getPropertyValue("--guji-stack-n")).toBe("3");
+    expect(stack.style.getPropertyValue("--guji-stack-squash")).toBe("0.6");
     expect(stack.querySelectorAll("span")).toHaveLength(3);
+    // 一个字不压、两个字压到 0.8、四个字仍压到 0.6
+    const squashOf = (leaf: string) => render({ juan: "子集上", radical: "一部", strokes: null, leaf })
+      .querySelector<HTMLElement>(".page-register-stack")!.style.getPropertyValue("--guji-stack-squash");
+    expect([squashOf("一"), squashOf("十一"), squashOf("一百零一")]).toEqual(["1", "0.8", "0.6"]);
     // 高度固定为栏高的 53.7%（原书页码线的位置），四行 space-between；页码线紧贴这段的底边
     expect(page.style.height).toBe("53.7%");
     // （鱼尾块高 2.8 + 16.3 + 3 + 1 = 23.1px；React 会把 calc 合并成 74.7% + 23.1px）

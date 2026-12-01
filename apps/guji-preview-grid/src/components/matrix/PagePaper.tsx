@@ -166,15 +166,20 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
   );
 }
 
+/** 页码几个字就压多扁：一个字不压，两个字略扁，三个字以上像带圈的合字那样压紧 */
+function leafSquash(count: number): number {
+  return count <= 1 ? 1 : count === 2 ? 0.8 : 0.6;
+}
+
 /** 下半格的一行竖排文字，字号统一（略小于正文小字）。每字一格；写法里的空格（「一畫 二畫」）是两组之间的
- *  留白。整行在栏里水平居中、整个露出（不学书名切半）。number 是页码：各字像带圈的合字那样纵向压扁、
- *  紧挨着排（见 .page-register-stack），占的高度按压缩后的算。 */
+ *  留白。整行在栏里水平居中、整个露出（不学书名切半）。number 是页码：各字纵向压扁、紧挨着排
+ *  （见 .page-register-stack，压多少看字数），占的高度按压缩后的算。 */
 function RegisterLine({ kind, text, number = false }: { kind: "juan" | "radical" | "strokes" | "leaf"; text: string; number?: boolean }) {
   const chars = [...text];
   return (
     <div className="page-register-line" data-kind={kind} data-size={number ? "number" : "text"}>
       {number ? (
-        <div className="page-register-stack" style={{ "--guji-stack-n": chars.length } as CSSProperties}>
+        <div className="page-register-stack" style={{ "--guji-stack-n": chars.length, "--guji-stack-squash": leafSquash(chars.length) } as CSSProperties}>
           <div className="page-register-stack-inner">
             {chars.map((ch, j) => <span key={j}>{ch}</span>)}
           </div>

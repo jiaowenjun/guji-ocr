@@ -121,8 +121,8 @@
    之间 78.7% 处），卷名、部首、余画、页码四行在这段高度里 space-between 分布——卷名贴顶、页码贴底、中间两行
    均分空隙；缺哪行就少一项。页码线是紧贴这段底边的一条细横线。
    每行竖排、在栏里水平居中、整个露出（不学书名切半）。四行字号统一，略小于正文小字（0.7 个列宽，正文小字是
-   0.8），每字的格高 0.8 个列宽、排得紧凑。页码另行压紧：各字纵向压扁到 0.6、首尾相接地排（同带圈合字的叠排），
-   每字只占 0.42 个列宽。超出的部分裁掉。 */
+   0.8），每字的格高 0.8 个列宽、排得紧凑。页码另行压紧：各字纵向压扁、首尾相接地排（同带圈合字的叠排），
+   一个字不压、两个字压到 0.8、三个字以上压到 0.6，每字占 0.7 × 压缩比 个列宽。超出的部分裁掉。 */
 .page-register-lower {
   position: absolute;
   left: 0;
@@ -154,11 +154,12 @@
 .page-register-segment + .page-register-segment {
   margin-top: calc(var(--guji-register-width) * 0.35);
 }
-/* 页码：内层每字一行（行高一个字号）、整体纵向压扁 0.6；外层的高度按压缩后的算，压扁不占布局 */
+/* 页码：内层每字一行（行高一个字号）、整体纵向压扁 --guji-stack-squash（按字数，PagePaper 注入）；
+   外层的高度按压缩后的算，压扁不占布局 */
 .page-register-stack {
   position: relative;
   width: 100%;
-  height: calc(var(--guji-register-width) * 0.7 * 0.6 * var(--guji-stack-n));
+  height: calc(var(--guji-register-width) * 0.7 * var(--guji-stack-squash) * var(--guji-stack-n));
 }
 .page-register-stack-inner {
   position: absolute;
@@ -166,7 +167,7 @@
   top: 0;
   width: 100%;
   line-height: 1;
-  transform: scale(1, 0.6);
+  transform: scale(1, var(--guji-stack-squash));
   transform-origin: 0 0;
 }
 .page-register-stack-inner > span {
