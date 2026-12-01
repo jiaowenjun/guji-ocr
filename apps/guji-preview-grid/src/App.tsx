@@ -11,35 +11,24 @@ import { FrameReview } from "@/components/frame-review/FrameReview";
 export default function App() {
   const { resolved } = useTheme();
 
-  if (window.location.pathname === "/frame-review") return (
-    <>
-      <FrameReview />
-      <Toaster
-        theme={resolved}
-        position="bottom-right"
-        richColors
-        closeButton
-        duration={6000}
-        containerAriaLabel="通知"
-        toastOptions={{ closeButtonAriaLabel: "关闭通知" }}
-      />
-    </>
-  );
-
   return (
     <>
-      <div className="bg-background text-foreground flex h-svh flex-col">
-        <header className="flex flex-wrap items-center gap-2 border-b px-3 py-1.5">
-          {/* 工具栏插槽：校对视图的工具栏经 portal 注入（见 use-toolbar-slot） */}
-          <div
-            id={TOOLBAR_SLOT_ID}
-            className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
-          />
-          <a href="/frame-review" target="_blank" rel="noreferrer" className="text-muted-foreground text-xs hover:underline">内容框复核</a>
-        </header>
+      {window.location.pathname === "/frame-review" ? (
+        <FrameReview />
+      ) : (
+        <div className="bg-background text-foreground flex h-svh flex-col">
+          <header className="flex flex-wrap items-center gap-2 border-b px-3 py-1.5">
+            {/* 工具栏插槽：校对视图的工具栏经 portal 注入（见 use-toolbar-slot） */}
+            <div
+              id={TOOLBAR_SLOT_ID}
+              className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
+            />
+            <a href="/frame-review" target="_blank" rel="noreferrer" className="text-muted-foreground text-xs hover:underline">内容框复核</a>
+          </header>
 
-        <DatasetView editorTheme={resolved} />
-      </div>
+          <DatasetView editorTheme={resolved} />
+        </div>
+      )}
       <Toaster
         theme={resolved}
         position="bottom-right"

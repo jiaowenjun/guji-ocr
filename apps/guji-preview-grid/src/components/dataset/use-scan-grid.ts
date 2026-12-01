@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { L3Page } from "@/ir/layout3";
-import type { PageEntry } from "./DatasetView";
+import type { PageEntry } from "./page-entry";
 import { assertScanGridLayout, type ScanGrid, type FrameStrategy } from "./scan-grid";
 
 // 缓存本次会话里最近的原图；草稿重排只更新渲染侧对照，不改变原图检测。
