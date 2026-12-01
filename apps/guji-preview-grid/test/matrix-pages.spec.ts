@@ -134,7 +134,7 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
     expect(thickFrame(540, Number.NaN)).toBeUndefined();
   });
 
-  it("书脑下半格：卷名、部首、余画、页码依次竖排，区间余画用小字，页码下有细横线；总目页只有卷名和页码", () => {
+  it("书脑下半格：卷名、部首、余画、页码依次竖排，页码压紧叠排，页码下有细横线；总目页只有卷名和页码", () => {
     const doc = gj2ir("@540\n\n#甲\n");
     const base = { thickness: 5, gap: 4, width: 36, title: "康熙字典", at: 0.21, lead: 2.8, tall: 16.3, short: 8.8, tail: 3 };
     const render = (lower?: { juan: string; radical: string | null; strokes: string | null; leaf: string | null }) => {
@@ -150,17 +150,22 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
     const page = render({ juan: "子集中", radical: "人部", strokes: "十九畫至二十四畫", leaf: "七十一" }).querySelector<HTMLElement>(".page-register-lower")!;
     const rows = [...page.querySelectorAll<HTMLElement>(".page-register-line")].map((l) => [l.dataset.kind, l.dataset.size, l.textContent]);
     expect(rows).toEqual([
-      ["juan", "large", "子集中"],
-      ["radical", "large", "人部"],
-      ["strokes", "small", "十九畫至二十四畫"],
+      ["juan", "text", "子集中"],
+      ["radical", "text", "人部"],
+      ["strokes", "text", "十九畫至二十四畫"],
       ["leaf", "number", "七十一"],
     ]);
+    // 页码各字叠排压紧：三个字，压缩后每字 0.42 个列宽
+    const stack = page.querySelector<HTMLElement>(".page-register-stack")!;
+    expect(stack.style.getPropertyValue("--guji-stack-n")).toBe("3");
+    expect(stack.querySelectorAll("span")).toHaveLength(3);
     expect(page.querySelector(".page-register-rule")).not.toBeNull();
     expect(page.getAttribute("data-mulu")).toBeNull();
-    // 两组并列的余画用大字，空格是两组之间的留白（两个 segment）
+    // 两组并列的余画：空格是两组之间的留白（两个 segment），字号与卷名相同
     const two = render({ juan: "子集下", radical: "厶部", strokes: "一畫 二畫", leaf: "一百零一" });
-    expect(two.querySelector('.page-register-line[data-kind="strokes"]')?.getAttribute("data-size")).toBe("large");
+    expect(two.querySelector('.page-register-line[data-kind="strokes"]')?.getAttribute("data-size")).toBe("text");
     expect(two.querySelectorAll('.page-register-line[data-kind="strokes"] .page-register-segment')).toHaveLength(2);
+    expect(two.querySelector<HTMLElement>(".page-register-stack")?.style.getPropertyValue("--guji-stack-n")).toBe("4");
     // 总目页：只有卷名和页码，带 data-mulu
     const mulu = render({ juan: "丑集上", radical: null, strokes: null, leaf: "一" }).querySelector<HTMLElement>(".page-register-lower")!;
     expect([...mulu.querySelectorAll(".page-register-line")].map((l) => l.dataset.kind)).toEqual(["juan", "leaf"]);

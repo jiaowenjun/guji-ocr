@@ -129,12 +129,10 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
                 // 紧接鱼尾斜线之下
                 style={{ top: `calc(${register.at * 100}% + ${register.lead + register.tall + register.tail + 1}px)` }}
               >
-                <RegisterLine kind="juan" size="large" text={register.lower.juan} />
-                {register.lower.radical !== null ? <RegisterLine kind="radical" size="large" text={register.lower.radical} /> : null}
-                {register.lower.strokes !== null ? (
-                  <RegisterLine kind="strokes" size={register.lower.strokes.includes("至") ? "small" : "large"} text={register.lower.strokes} />
-                ) : null}
-                {register.lower.leaf !== null ? <RegisterLine kind="leaf" size="number" text={register.lower.leaf} /> : null}
+                <RegisterLine kind="juan" text={register.lower.juan} />
+                {register.lower.radical !== null ? <RegisterLine kind="radical" text={register.lower.radical} /> : null}
+                {register.lower.strokes !== null ? <RegisterLine kind="strokes" text={register.lower.strokes} /> : null}
+                {register.lower.leaf !== null ? <RegisterLine kind="leaf" number text={register.lower.leaf} /> : null}
                 {register.lower.leaf !== null ? <div className="page-register-rule" /> : null}
               </div>
             ) : null}
@@ -158,12 +156,20 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
   );
 }
 
-/** 下半格的一行竖排文字。每字一格；写法里的空格（「一畫 二畫」）是两组之间的留白。
- *  整行在栏里水平居中、整个露出（不学书名切半）。 */
-function RegisterLine({ kind, size, text }: { kind: "juan" | "radical" | "strokes" | "leaf"; size: "large" | "small" | "number"; text: string }) {
+/** 下半格的一行竖排文字，字号统一（略小于正文小字）。每字一格；写法里的空格（「一畫 二畫」）是两组之间的
+ *  留白。整行在栏里水平居中、整个露出（不学书名切半）。number 是页码：各字像带圈的合字那样纵向压扁、
+ *  紧挨着排（见 .page-register-stack），占的高度按压缩后的算。 */
+function RegisterLine({ kind, text, number = false }: { kind: "juan" | "radical" | "strokes" | "leaf"; text: string; number?: boolean }) {
+  const chars = [...text];
   return (
-    <div className="page-register-line" data-kind={kind} data-size={size}>
-      {text.split(" ").map((part, i) => (
+    <div className="page-register-line" data-kind={kind} data-size={number ? "number" : "text"}>
+      {number ? (
+        <div className="page-register-stack" style={{ "--guji-stack-n": chars.length } as CSSProperties}>
+          <div className="page-register-stack-inner">
+            {chars.map((ch, j) => <span key={j}>{ch}</span>)}
+          </div>
+        </div>
+      ) : text.split(" ").map((part, i) => (
         <div key={i} className="page-register-segment">
           {[...part].map((ch, j) => <span key={j}>{ch}</span>)}
         </div>
