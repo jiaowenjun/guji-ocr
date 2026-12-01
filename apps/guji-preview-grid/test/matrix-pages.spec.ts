@@ -173,6 +173,11 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
     expect(page.parentElement!.querySelectorAll(".page-register-rule")).toHaveLength(1);
     expect(page.parentElement!.querySelector<HTMLElement>(".page-register-rule")!.style.top).toBe("calc(74.7% + 23.1px)");
     expect(page.getAttribute("data-mulu")).toBeNull();
+    // 余画靠的是待确定的圈注预览：余画那一行带 data-pending（待确定样式），别的不带；确认后不带
+    const pendingLine = render({ juan: "子集中", radical: "人部", strokes: "八畫", leaf: "六十", strokesPending: true })
+      .querySelector<HTMLElement>('.page-register-line[data-kind="strokes"]')!;
+    expect(pendingLine.getAttribute("data-pending")).toBe("");
+    expect(render({ juan: "子集中", radical: "人部", strokes: "八畫", leaf: "六十" }).querySelector('[data-pending]')).toBeNull();
     // 两组并列的余画：空格是两组之间的留白（两个 segment），字号与卷名相同
     const two = render({ juan: "子集下", radical: "厶部", strokes: "一畫 二畫", leaf: "一百零一" });
     expect(two.querySelector('.page-register-line[data-kind="strokes"]')?.getAttribute("data-size")).toBe("text");

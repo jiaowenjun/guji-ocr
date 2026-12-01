@@ -173,6 +173,13 @@
 .page-register-stack-inner > span {
   display: block;
 }
+/* 余画待确定：靠的是页上待确定的圈注预览（还没写进文本）。与圈注预览同一套颜色——琥珀字、虚线框；
+   圈注确认进文本后这个样式自行消失 */
+.page-register-line[data-pending] {
+  color: #92400e;
+  outline: 1px dashed rgb(180 83 9 / 85%);
+  outline-offset: 1px;
+}
 /* 页码线：下半格底边上的细横线，从页面边缘到栏的另一头（位置由 PagePaper 注入） */
 .page-register-rule {
   position: absolute;

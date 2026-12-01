@@ -34,8 +34,10 @@ export interface PageRegisterLower {
   juan: string;
   /** 部名，文本写法（如「𡯁部」）；总目页没有 */
   radical: string | null;
-  /** 余画写法：「八畫」「一畫 二畫」用大字，「十九畫至二十四畫」用小字 */
+  /** 余画写法（如「十九畫至二十四畫」） */
   strokes: string | null;
+  /** 余画靠的是页上待确定的圈注预览：画成待确定样式，确认后回到正常 */
+  strokesPending?: boolean;
   /** 页码（卷内叶号）的普通数字写法，如「七十一」 */
   leaf: string | null;
 }
@@ -142,7 +144,9 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
               >
                 <RegisterLine kind="juan" text={register.lower.juan} />
                 {register.lower.radical !== null ? <RegisterLine kind="radical" text={register.lower.radical} /> : null}
-                {register.lower.strokes !== null ? <RegisterLine kind="strokes" text={register.lower.strokes} /> : null}
+                {register.lower.strokes !== null ? (
+                  <RegisterLine kind="strokes" text={register.lower.strokes} pending={register.lower.strokesPending === true} />
+                ) : null}
                 {register.lower.leaf !== null ? <RegisterLine kind="leaf" number text={register.lower.leaf} /> : null}
               </div>
               {register.lower.leaf !== null ? (
@@ -181,10 +185,10 @@ function leafSquash(count: number): number {
 /** 下半格的一行竖排文字，字号统一（略小于正文小字）。每字一格；写法里的空格（「一畫 二畫」）是两组之间的
  *  留白。整行在栏里水平居中、整个露出（不学书名切半）。number 是页码：各字纵向压扁、紧挨着排
  *  （见 .page-register-stack，压多少看字数），占的高度按压缩后的算。 */
-function RegisterLine({ kind, text, number = false }: { kind: "juan" | "radical" | "strokes" | "leaf"; text: string; number?: boolean }) {
+function RegisterLine({ kind, text, number = false, pending = false }: { kind: "juan" | "radical" | "strokes" | "leaf"; text: string; number?: boolean; pending?: boolean }) {
   const chars = [...text];
   return (
-    <div className="page-register-line" data-kind={kind} data-size={number ? "number" : "text"}>
+    <div className="page-register-line" data-kind={kind} data-size={number ? "number" : "text"} data-pending={pending ? "" : undefined}>
       {number ? (
         <div className="page-register-stack" style={{ "--guji-stack-n": chars.length, "--guji-stack-squash": leafSquash(chars.length) } as CSSProperties}>
           <div className="page-register-stack-inner">

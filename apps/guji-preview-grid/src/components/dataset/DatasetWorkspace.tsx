@@ -136,8 +136,6 @@ export function DatasetWorkspace({
   // 空格高亮常开、与格线无关；网格识别常开——光标字格描边需要大列锚点，
   // 与字格开关解耦，识别结果按页缓存。
   const scanGrid = useScanGrid(entry, laidPages[0], true, undefined, "original");
-  // 书脑下半格（卷名、部首、余画、页码）：原书只在偶数页印，奇数页不查
-  const registerInfo = useRegisterInfo(page, text, originalLoaded);
   const [loadedScan, setLoadedScan] = useState<{ page: number; width: number; height: number }>();
   const scanSize = loadedScan?.page === page ? loadedScan : scanGrid.grid ?? entry;
   // 右键删除的提示：同一原图格在继续编辑后不再出现，换页即清
@@ -201,6 +199,9 @@ export function DatasetWorkspace({
     };
   }, [found, dismissedCells, first]);
   // 渲染图排的页面：再补上 *。rings 是圈注预览在最外层文本里的位置；map 是最外层文本与真实文本的换算
+  // 书脑下半格（卷名、部首、余画、页码）：原书只在偶数页印，奇数页不查。页上有待确定的圈注预览时，把
+  // 补上预览之后的文本（first.text）也带去：余画先按它显示、标成待确定，预览确认后回到正常
+  const registerInfo = useRegisterInfo(page, text, first.rings ? first.text : text, originalLoaded);
   const shown = useMemo(() => {
     const second = stars.preview;
     if (!second || !config) return { doc: first.doc, pages: first.pages, text: first.text, rings: first.rings, stars: null, map: through(first.rings, null) };
@@ -416,6 +417,7 @@ export function DatasetWorkspace({
           juan: registerInfo.juan ?? "",
           radical: registerInfo.radical,
           strokes: registerInfo.strokes,
+          strokesPending: registerInfo.strokesPending,
           leaf: registerInfo.leaf === null ? null : leafNumber(registerInfo.leaf),
         },
       },

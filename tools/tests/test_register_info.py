@@ -193,6 +193,16 @@ class PageToolCommandTest(unittest.TestCase):
                 # 空白 stdin 等于没给
                 self.assertEqual(kpt.cmd_register_info(606, "\n", store=store)["strokes"], "六畫")
             self.assertIn("㓅", store.asked)
+            # preview 是「补上待确定圈注之后」的文本：余画按它显示，并标明靠的是待确定的圈注；
+            # 圈注写进文本后（text 与 preview 相同）就不再是待确定
+            with patch.object(kpt, "ANNOTATIONS", root):
+                shown = kpt.cmd_register_info(606, page(606, "#凌\n文"), store=store, preview=page(606, "#(六)凌\n文"))
+                self.assertEqual((shown["strokes"], shown["strokesPending"]), ("六畫", True))
+                same = kpt.cmd_register_info(606, page(606, "#(六)凌\n文"), store=store, preview=page(606, "#(六)凌\n文"))
+                self.assertEqual((same["strokes"], same["strokesPending"]), ("六畫", False))
+                # 预览里的圈不改变余画时不算待确定
+                mid = kpt.cmd_register_info(606, page(606, "#(六)凌\n文"), store=store, preview=page(606, "#(六)凌\n文\n\n#(六)凍\n文"))
+                self.assertEqual((mid["strokes"], mid["strokesPending"]), ("六畫", False))
 
 
 if __name__ == '__main__':

@@ -662,17 +662,19 @@ def page_gj(page: int) -> str | None:
     return gj.read_text(encoding="utf-8") if gj.exists() else None
 
 
-def cmd_register_info(page: int, text: str | None = None, store: kangxi_store.KangxiStore | None = None) -> dict:
+def cmd_register_info(page: int, text: str | None = None, store: kangxi_store.KangxiStore | None = None,
+                      preview: str | None = None) -> dict:
     """本页书脑（鱼尾栏）下半格：卷名、部首、余画、页码（register_info.py 的口径；校对页渲染图的数据源，
     只读）。stdin 给了文本就用它作本页文本（编辑缓冲），否则读盘上的 .gj；前面各页都读盘上的——卷名、
-    部首、余画组从前面的页延续。部首开头没有圈的那一组按字头余画定，查爬取库。"""
+    部首、余画组从前面的页延续。部首开头没有圈的那一组按字头余画定，查爬取库。
+    preview 给了就是「把待确定的圈注预览都补上之后」的本页文本：余画按它算（待确定的圈注先用着），
+    strokesPending 说明这样算出的余画与只按已确定的文本算的不一样——那些圈注确认后它自然变成 false。"""
     import register_info  # noqa: E402 —— 延迟导入：只有这个子命令用
     if text is None or not text.strip():      # stdin 给了空白（只有换行）也算没给
         text = page_gj(page)
         if text is None:
             raise ValueError(f"页码不在数据集内：{page}")
     pages = {int(f.stem): f.read_text(encoding="utf-8") for f in sorted(ANNOTATIONS.glob("*.gj"))}
-    pages[page] = text
     store = store or kangxi_store.KangxiStore(kangxi_store.DEFAULT_DB, readonly=True)
     cache: dict[str, int | None] = {}
 
@@ -683,8 +685,14 @@ def cmd_register_info(page: int, text: str | None = None, store: kangxi_store.Ka
             cache[char] = record.get("extra_strokes") if record else None
         return cache[char]
 
-    info = register_info.register_info(pages, strokes=strokes)[page]
-    return {"ok": True, "page": page, **{k: v for k, v in info.items() if k not in ("seq", "hosts")}}
+    info = register_info.register_info({**pages, page: text}, strokes=strokes)[page]
+    pending = False
+    if preview is not None and preview.strip() and preview != text:
+        shown = register_info.register_info({**pages, page: preview}, strokes=strokes)[page]
+        pending = (shown["strokes"], shown["groups"]) != (info["strokes"], info["groups"])
+        info = {**info, "strokes": shown["strokes"], "groups": shown["groups"], "lo": shown["lo"], "hi": shown["hi"]}
+    return {"ok": True, "page": page, "strokesPending": pending,
+            **{k: v for k, v in info.items() if k not in ("seq", "hosts")}}
 
 
 def parse_gj_bands(raw: str) -> tuple[list[str], list[list[str]]]:
@@ -2763,7 +2771,18 @@ def main() -> int:
         elif args.cmd == "head-continuation":
             result = cmd_head_continuation(args.page)
         elif args.cmd == "register-info":
-            result = cmd_register_info(args.page, None if sys.stdin.isatty() else (sys.stdin.read() or None))
+            payload = None if sys.stdin.isatty() else (sys.stdin.read() or None)
+            # stdin 可以是 JSON：{"text": 本页文本, "preview": 补上待确定圈注之后的文本}；否则就是本页文本
+            if payload and payload.lstrip().startswith("{"):
+                try:
+                    data = json.loads(payload)
+                    payload = (data["text"], data.get("preview"))
+                except (ValueError, KeyError, TypeError):
+                    payload = None
+            if isinstance(payload, tuple):
+                result = cmd_register_info(args.page, payload[0], preview=payload[1])
+            else:
+                result = cmd_register_info(args.page, payload)
         elif args.cmd == "ocr-pages":
             result = cmd_ocr_pages()
         elif args.cmd == "prefetch-status":
