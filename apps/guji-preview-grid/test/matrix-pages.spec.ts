@@ -84,7 +84,7 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
   it("书脑栏：贴着内容框在粗框竖线的对侧，栏宽固定；鱼尾贴细竖线一侧高、贴页面边缘一侧矮", () => {
     const doc = gj2ir("@540\n\n#甲\n\n@541\n\n#乙\n");
     const padding = { top: 50, left: 40, right: 30 };
-    const register = { width: 36, title: "康熙字典", at: 0.21, lead: 2.8, tall: 16.3, short: 8.8, tail: 3 };
+    const register = { width: 36, title: "康熙字典", at: 0.21, lead: 2.8, tall: 16.3, short: 8.8, tail: 3, lowerHeight: 0.537 };
     const renderPaper = (page: number) => {
       const root = document.createElement("div");
       const side = page % 2 ? ("left" as const) : ("right" as const);
@@ -136,7 +136,7 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
 
   it("书脑下半格：卷名、部首、余画、页码依次竖排，页码压紧叠排，页码下有细横线；总目页只有卷名和页码", () => {
     const doc = gj2ir("@540\n\n#甲\n");
-    const base = { thickness: 5, gap: 4, width: 36, title: "康熙字典", at: 0.21, lead: 2.8, tall: 16.3, short: 8.8, tail: 3 };
+    const base = { thickness: 5, gap: 4, width: 36, title: "康熙字典", at: 0.21, lead: 2.8, tall: 16.3, short: 8.8, tail: 3, lowerHeight: 0.537 };
     const render = (lower?: { juan: string; radical: string | null; strokes: string | null; leaf: string | null }) => {
       const root = document.createElement("div");
       root.innerHTML = renderToStaticMarkup(createElement(MatrixPages, {
@@ -159,7 +159,10 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
     const stack = page.querySelector<HTMLElement>(".page-register-stack")!;
     expect(stack.style.getPropertyValue("--guji-stack-n")).toBe("3");
     expect(stack.querySelectorAll("span")).toHaveLength(3);
-    expect(page.querySelector(".page-register-rule")).not.toBeNull();
+    // 高度固定为栏高的 53.7%（原书页码线的位置），四行 space-between；页码线紧贴这段的底边
+    expect(page.style.height).toBe("53.7%");
+    // （鱼尾块高 2.8 + 16.3 + 3 + 1 = 23.1px；React 会把 calc 合并成 74.7% + 23.1px）
+    expect(page.parentElement!.querySelector<HTMLElement>(".page-register-rule")!.style.top).toBe("calc(74.7% + 23.1px)");
     expect(page.getAttribute("data-mulu")).toBeNull();
     // 两组并列的余画：空格是两组之间的留白（两个 segment），字号与卷名相同
     const two = render({ juan: "子集下", radical: "厶部", strokes: "一畫 二畫", leaf: "一百零一" });
@@ -177,7 +180,7 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
   it("书脑栏宽固定为小列列宽，与纸边无关；不给列宽就不画书脑", () => {
     // 原图像素 → 显示像素（与实现同一个算式，免得浮点末位对不上）
     const px = (n: number) => (n / 1904) * 478;
-    expect(thickFrame(540, 478, 23.6)?.register).toEqual({ width: 23.6, title: "康熙字典", at: 0.21, lead: px(11), tall: px(65), short: px(35), tail: px(12) });
+    expect(thickFrame(540, 478, 23.6)?.register).toEqual({ width: 23.6, title: "康熙字典", at: 0.21, lead: px(11), tall: px(65), short: px(35), tail: px(12), lowerHeight: 0.537 });
     expect(thickFrame(541, 478, 30)?.register?.width).toBe(30);
     // 不给列宽（没有原图可比对的场合）：只画粗框
     expect(thickFrame(540, 478)?.register).toBeUndefined();

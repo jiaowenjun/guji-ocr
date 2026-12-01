@@ -117,16 +117,20 @@
   right: calc(-0.5 * var(--guji-register-width));
 }
 
-/* 书脑下半格（原书只在偶数页印）：从鱼尾斜线之下起到栏底，自上而下 卷名、部首、余画、页码，页码下一条细横线。
-   每行竖排、在栏里水平居中、整个露出（不学书名切半）。行距按原书量的：卷名后 0.74 格、部首后 0.84 格、页码前
-   0.3 格。四行字号统一，略小于正文小字（0.7 个列宽，正文小字是 0.8），每字的格高 0.8 个列宽、排得紧凑。
-   页码另行压紧：各字纵向压扁到 0.6、首尾相接地排（同带圈合字的叠排），每字只占 0.42 个列宽。
-   超出一栏高的部分裁掉。 */
+/* 书脑下半格（原书只在偶数页印）：从鱼尾斜线之下起、高度固定为栏高的 53.7%（原书页码线的位置：细顶线到细底线
+   之间 78.7% 处），卷名、部首、余画、页码四行在这段高度里 space-between 分布——卷名贴顶、页码贴底、中间两行
+   均分空隙；缺哪行就少一项。页码线是紧贴这段底边的一条细横线。
+   每行竖排、在栏里水平居中、整个露出（不学书名切半）。四行字号统一，略小于正文小字（0.7 个列宽，正文小字是
+   0.8），每字的格高 0.8 个列宽、排得紧凑。页码另行压紧：各字纵向压扁到 0.6、首尾相接地排（同带圈合字的叠排），
+   每字只占 0.42 个列宽。超出的部分裁掉。 */
 .page-register-lower {
   position: absolute;
   left: 0;
-  bottom: 0;
   width: var(--guji-register-width);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
   overflow: hidden;
   pointer-events: none;
 }
@@ -168,23 +172,12 @@
 .page-register-stack-inner > span {
   display: block;
 }
-.page-register-line[data-kind="radical"] {
-  margin-top: calc(var(--guji-register-width) * 0.74);
-}
-.page-register-line[data-kind="strokes"] {
-  margin-top: calc(var(--guji-register-width) * 0.84);
-}
-.page-register-line[data-kind="leaf"] {
-  margin-top: calc(var(--guji-register-width) * 0.3);
-}
-/* 总目页没有部首和余画：卷名之后隔一行距直接是页码 */
-.page-register-lower[data-mulu] .page-register-line[data-kind="leaf"] {
-  margin-top: calc(var(--guji-register-width) * 0.74);
-}
-/* 页码下的细横线：从页面边缘到栏的另一头 */
+/* 页码线：下半格底边上的细横线，从页面边缘到栏的另一头（位置由 PagePaper 注入） */
 .page-register-rule {
-  margin-top: calc(var(--guji-register-width) * 0.12);
-  height: 1px;
+  position: absolute;
+  left: 0;
   width: 100%;
+  height: 1px;
   background: currentColor;
+  pointer-events: none;
 }

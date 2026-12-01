@@ -22,6 +22,9 @@ const FISHTAIL_SHORT = 35 / 1904;
 const FISHTAIL_TAIL = 12 / 1904;
 /** 书名：竖排在书脑上半格、细顶线下面，每字约一个小列宽；字心正对页面边缘（折叠线），只露出朝内容框的半边 */
 const REGISTER_TITLE = "康熙字典";
+/** 下半格占栏高的多少：原书页码线在细顶线到细底线之间 78.7% 处（@470/540/760/1000/1532 量的，78.6–78.8%），
+ *  鱼尾斜线底约在 25% 处 */
+const REGISTER_LOWER = 0.537;
 /** 栏比这还窄（纸边不够）就不画线框和鱼尾，只留白 */
 
 /** 页码 → 粗框的三条边（上、下两条横线和书脑对侧的竖线）和书脑里的线框、鱼尾。
@@ -43,6 +46,7 @@ export function thickFrame(page: number, width: number, column = 0): PagePaperFr
       tall: FISHTAIL_TALL * width,
       short: FISHTAIL_SHORT * width,
       tail: FISHTAIL_TAIL * width,
+      lowerHeight: REGISTER_LOWER,
     } : undefined,
   };
 }

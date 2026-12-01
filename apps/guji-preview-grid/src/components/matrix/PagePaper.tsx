@@ -20,6 +20,9 @@ export interface PageRegister {
   short: number;
   /** 斜线在黑鱼尾斜底边下方多远（与斜底边平行） */
   tail: number;
+  /** 下半格占栏高的多少（从鱼尾斜线之下到页码线）。原书页码线在细顶线到细底线之间 78.7% 处，鱼尾斜线
+   *  底约在 25% 处，所以是 0.537 */
+  lowerHeight: number;
   /** 下半格；缺省不画（奇数页原书就不印） */
   lower?: PageRegisterLower;
 }
@@ -123,18 +126,25 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
               {[...register.title].map((ch, i) => <span key={i}>{ch}</span>)}
             </div>
             {register.lower ? (
+              <>
               <div
                 className="page-register-lower"
                 data-mulu={register.lower.radical === null ? "" : undefined}
-                // 紧接鱼尾斜线之下
-                style={{ top: `calc(${register.at * 100}% + ${register.lead + register.tall + register.tail + 1}px)` }}
+                // 从鱼尾斜线之下起，高度固定为栏高的 53.7%（原书页码线的位置），四行 space-between 分布
+                style={{ top: `calc(${register.at * 100}% + ${register.lead + register.tall + register.tail + 1}px)`, height: `${register.lowerHeight * 100}%` }}
               >
                 <RegisterLine kind="juan" text={register.lower.juan} />
                 {register.lower.radical !== null ? <RegisterLine kind="radical" text={register.lower.radical} /> : null}
                 {register.lower.strokes !== null ? <RegisterLine kind="strokes" text={register.lower.strokes} /> : null}
                 {register.lower.leaf !== null ? <RegisterLine kind="leaf" number text={register.lower.leaf} /> : null}
-                {register.lower.leaf !== null ? <div className="page-register-rule" /> : null}
               </div>
+              {register.lower.leaf !== null ? (
+                <div
+                  className="page-register-rule"
+                  style={{ top: `calc(${register.at * 100}% + ${register.lead + register.tall + register.tail + 1}px + ${register.lowerHeight * 100}%)` }}
+                />
+              ) : null}
+              </>
             ) : null}
           </div>
         ) : null}
