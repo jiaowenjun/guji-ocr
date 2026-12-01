@@ -93,7 +93,8 @@
   transform: scaleX(-1);
 }
 
-/* 书名：书脑上半格，细顶线下面起每字一格（一格一个小列列宽见方），字体字号同正文小字的字族、按整格算。
+/* 书名：书脑上半格，细顶线下面起每字一格（一格一个小列列宽见方），字体、字号都同正文小字（0.8 个列宽，
+   见 matrix.css 的 .m-run），在格子里居中——字心仍正对页面边缘。
    字格宽 = 栏宽，一半探出页面边缘（书脑在左时向左、在右时向右），由栏的 overflow 裁掉——只露出朝内容框的半边 */
 .page-register-title {
   position: absolute;
@@ -103,7 +104,7 @@
   grid-auto-rows: var(--guji-register-width);
   font-family: "GujiPlane0", "GujiPlane2", "GujiPlaneF", "中华书局宋体00平面",
     "中华书局宋体02平面", "中华书局宋体15平面", "HanaMinA", serif;
-  font-size: var(--guji-register-width);
+  font-size: calc(var(--guji-register-width) * 0.8);
   line-height: var(--guji-register-width);
   text-align: center;
   color: inherit;
