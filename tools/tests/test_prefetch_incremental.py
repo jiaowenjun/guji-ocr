@@ -72,9 +72,26 @@ class PrefetchOnlyWhatIsMissingTest(unittest.TestCase):
         sub.run.assert_not_called()
         self.assertGreaterEqual(len(opened), 1)
         self.assertTrue(all(opened), opened)  # 这条链路不写库，一律只读连接
-        ocr.assert_called_once_with(1070, store=ocr.call_args.kwargs["store"])
+        # 不等页锁：这一页正被加页识别时交给它
+        ocr.assert_called_once_with(1070, store=ocr.call_args.kwargs["store"], wait=False)
         columns.assert_called_once()  # 列分割预热用的是同一个只读 store
         self.assertIs(columns.call_args.args[1], ocr.call_args.kwargs["store"])
+
+    def test_page_being_recognized_elsewhere_is_left_to_that_process(self):
+        """加页正在识别这一页：预取不等、不重算，本页余下各步也交给加页与校对页。"""
+        store = mock.Mock()
+        store.page_missing.return_value = set()
+        store.coded_chars_missing_entries.return_value = []
+        with tempfile.TemporaryDirectory() as td, \
+             mock.patch.object(kpt.kangxi_store, "KangxiStore", return_value=store), \
+             mock.patch.object(kpt.paths, "LOGS_DIR", Path(td)), \
+             mock.patch.object(kpt, "page_ocr", side_effect=kpt.OcrBusy("@1070")), \
+             mock.patch.object(kpt, "page_columns") as columns, \
+             mock.patch.object(kpt, "_original_call") as warm:
+            steps = kpt._prefetch_pipeline(1070)
+        self.assertEqual(steps_of(steps), [("fetch", True), ("entries", True), ("ocr", True)])
+        columns.assert_not_called()
+        warm.assert_not_called()
 
     def test_ready_page_warms_the_scan_grid_from_the_stored_scan(self):
         """预热走校对页同一份磁盘缓存；下一页还没进清单，所以直接把原图交给它。"""

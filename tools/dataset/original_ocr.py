@@ -4,14 +4,17 @@ Import/cache reads use only the standard library. Recognition is lazy, in the
 scan-grid environment. No annotations or historical site-coordinate data change.
 """
 
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
 from datetime import date
+import fcntl
 from functools import lru_cache
 import hashlib
 import json
 import os
 from pathlib import Path
 import sys
+import tempfile
+import time
 
 import scan_source
 from scan_source import paths
@@ -20,11 +23,88 @@ MODEL = Path(
     os.environ.get("GUJI_ORIGINAL_OCR_MODEL", paths.REPO_ROOT / "var/scratch/PP-OCRv6_medium_rec.onnx")
 )
 MODEL_ID = "paddle-onnx-original"
+# 大于此值的文件（识别模型 76MB）把摘要记在磁盘上：每个加页进程都要算签名，不必每次重读模型
+_DIGEST_MEMO_MIN = 1 << 20
+
+
+def _digest_memo_path():
+    return paths.OCR_CACHE_DIR / "original" / "digests.json"
 
 
 @lru_cache(maxsize=8192)
 def _digest_file(path, mtime, size):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    if size < _DIGEST_MEMO_MIN:
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    key = f"{path}|{mtime}|{size}"
+    memo_path = _digest_memo_path()
+    try:
+        memo = json.loads(memo_path.read_text(encoding="utf-8"))
+        if isinstance(memo, dict) and isinstance(memo.get(key), str):
+            return memo[key]
+    except (OSError, ValueError):
+        memo = {}
+    value = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    try:
+        # 只留同一路径的最新一条：模型换了旧条目随之丢掉
+        memo = {k: v for k, v in memo.items() if not k.startswith(f"{path}|")} if isinstance(memo, dict) else {}
+        memo[key] = value
+        _write_json(memo_path, memo)
+    except OSError:
+        pass
+    return value
+
+
+def _write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent,
+                                     prefix=f".{path.name}.", delete=False) as f:
+        tmp = Path(f.name)
+    try:
+        tmp.write_text(json.dumps(value, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def lock_path(name):
+    return paths.OCR_CACHE_DIR / "original" / "locks" / f"{name}.lock"
+
+
+@contextmanager
+def exclusive(path, wait=True):
+    """文件锁（进程退出自动释放）。wait=False 拿不到时产出 False，不等。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+            got = True
+        except BlockingIOError:
+            got = False
+        try:
+            yield got
+        finally:
+            if got:
+                fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def held(path):
+    """锁现在是否被别的进程拿着（只探一下，不等）。"""
+    if not path.exists():
+        return False
+    try:
+        with exclusive(path, wait=False) as got:
+            return not got
+    except OSError:
+        return False
+
+
+def page_lock_path(page):
+    """同一页同一时刻只让一个进程识别：加页、后台预取、批量重建都经 recognize_page 取这把锁。"""
+    return lock_path(f"{page:04d}")
+
+
+def page_busy(page):
+    return held(page_lock_path(page))
 
 
 def digest(path):
@@ -34,10 +114,10 @@ def digest(path):
 
 def signature():
     root = Path(__file__).parent
+    # 本文件只算决定结果的几个函数（见 _shaping_source）；缓存读写、锁、计时的改动不让全库作废
     files = [
         root / name
         for name in (
-            "original_ocr.py",
             "original_crops.py",
             "original_grid.py",
             "original_frame.py",
@@ -52,8 +132,21 @@ def signature():
     ]
     files += [root.parent / "eval/kangxi_column_seg.py", MODEL]
     return hashlib.sha256(
-        "".join(digest(p) if p.is_file() else "missing" for p in files).encode()
+        ("".join(digest(p) if p.is_file() else "missing" for p in files) + _shaping_source()).encode()
     ).hexdigest()
+
+
+# 整页结果的结构或含义变了、而改动又不在 _shaping_source 列出的函数里（如增删结果字段、
+# 换了切片到行段的归属规则），就把它加一，让旧缓存作废。
+CACHE_REVISION = "1"
+
+
+@lru_cache(maxsize=1)
+def _shaping_source():
+    import inspect
+
+    funcs = (columns, _RECOGNIZER_CODE, assemble_markdown)
+    return CACHE_REVISION + "".join(inspect.getsource(f) for f in funcs)
 
 
 def cache_path(page):
@@ -85,6 +178,12 @@ def read_cached(page, manifest_path=scan_source.MANIFEST):
     return None
 
 
+def ocr_threads():
+    """推理线程数。不影响识别结果，故放在 recognizer 之外（它的源码进缓存签名）。
+    2026-12-01 空载实测每片耗时：2 线程 0.071 秒、4 线程 0.041 秒、6 线程 0.057 秒。"""
+    return max(1, int(os.environ.get("GUJI_OCR_THREADS", "4")))
+
+
 @lru_cache(maxsize=1)
 def recognizer(model_digest):
     if not MODEL.is_file():
@@ -104,7 +203,7 @@ def recognizer(model_digest):
 
         def __init__(self):
             options = onnxruntime.SessionOptions()
-            options.intra_op_num_threads = max(1, int(os.environ.get("GUJI_OCR_THREADS", "2")))
+            options.intra_op_num_threads = ocr_threads()
             options.inter_op_num_threads = 1
             self.backend = ONNXBackend(str(MODEL), torch.device("cpu"), session_options=options)
             self.session, self.lock = self.backend.session, nullcontext()
@@ -112,6 +211,19 @@ def recognizer(model_digest):
             self.characters = ["", *self.backend.metadata["character"].split("\n"), " "]
 
     return LocalRecognizer()
+
+
+_RECOGNIZER_CODE = recognizer.__wrapped__  # 源码进签名与逐片结果的复用键（测试替换 recognizer 也不受影响）
+
+
+def assemble_markdown(owners, reads):
+    """逐片识别结果按所属行段拼回正文：段间空行，段内各片直接相连。"""
+    grouped = {}
+    for owner, (text, confidence) in zip(owners, reads):
+        grouped.setdefault(owner, []).append(text)
+    # Chunk boundaries are an inference detail, not a physical line break.
+    groups = ["".join(grouped[i]).strip() for i in sorted(grouped)]
+    return "\n\n".join(s for s in groups if s)
 
 
 def columns(grid, image):
@@ -170,25 +282,93 @@ def page_grid(page, manifest_path=scan_source.MANIFEST):
     )
 
 
-def recognize_page(page, *, force=False, manifest_path=scan_source.MANIFEST):
+def _library_versions():
+    from importlib import metadata
+
+    out = []
+    for lib in ("ultralytics", "onnxruntime"):
+        try:
+            out.append(f"{lib}={metadata.version(lib)}")
+        except metadata.PackageNotFoundError:
+            out.append(f"{lib}=?")
+    return ",".join(out)
+
+
+def inputs_key(crops):
+    """逐片识别结果只取决于送进模型的切片像素、模型和识别库：这几样都没变，旧结果就能直接用。"""
+    import inspect
+
+    code = inspect.getsource(_RECOGNIZER_CODE)  # 预处理、解码改了，旧的逐片结果不再复用
+    h = hashlib.sha256(f"{digest(MODEL)}|{_library_versions()}|{code}".encode())
+    for crop in crops:
+        h.update(f"{crop.dtype}{crop.shape}".encode())
+        h.update(crop.tobytes())
+    return h.hexdigest()
+
+
+def _previous_reads(page, key, count):
+    """上次存下的逐片结果（签名变了、整页缓存已失效也照样看）；切片完全相同才复用。"""
+    try:
+        old = json.loads(cache_path(page).read_text(encoding="utf-8"))
+        reads = old.get("reads")
+        if old.get("inputs") == key and isinstance(reads, list) and len(reads) == count:
+            return [(str(text), float(conf)) for text, conf in reads]
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
+    return None
+
+
+def recognize_page(page, *, force=False, manifest_path=scan_source.MANIFEST, wait=True):
+    """整页识别并写缓存。返回值多带一个 timing（各段秒数，不进缓存）。
+
+    同一页同时只有一个进程在算：wait=True 时等别人算完再读它的结果；
+    wait=False（后台预取）拿不到锁就返回 {"ok": False, "busy": True}，交给正在算的那个。
+    """
+    started = time.monotonic()
     if not force:
         cached = read_cached(page, manifest_path)
         if cached is not None:
             return cached
+    with exclusive(page_lock_path(page), wait) as got:
+        if not got:
+            return {"ok": False, "busy": True, "page": page, "error": "另一进程正在识别本页"}
+        timing = {"lock_wait": round(time.monotonic() - started, 3)}
+        if not force:  # 等锁期间别人可能刚算完
+            cached = read_cached(page, manifest_path)
+            if cached is not None:
+                timing["total"] = round(time.monotonic() - started, 3)
+                return {**cached, "timing": timing}
+        result = _recognize(page, manifest_path, force, timing)
+    timing["total"] = round(time.monotonic() - started, 3)
+    return {**result, "timing": timing}
+
+
+def _recognize(page, manifest_path, force, timing):
+    def lap(name, since):
+        now = time.monotonic()
+        timing[name] = round(now - since, 3)
+        return now
+
     from original_crops import recognition_inputs
     import kangxi_page_tool as page_tool
 
+    t = time.monotonic()
     image, source = image_for(page, manifest_path)
     sha, algorithm = digest(image), signature()
+    t = lap("signature", t)
     grid = page_grid(page, manifest_path)
+    t = lap("grid", t)
     rgb, segments, crops, owners, skipped = recognition_inputs(image, grid)
-    with redirect_stdout(sys.stderr):
-        reads = recognizer(digest(MODEL))(crops) if crops else []
-    grouped = {}
-    for owner, (text, confidence) in zip(owners, reads):
-        grouped.setdefault(owner, []).append(text)
-    # Chunk boundaries are an inference detail, not a physical line break.
-    groups = ["".join(grouped[i]).strip() for i in sorted(grouped)]
+    key = inputs_key(crops)
+    t = lap("crops", t)
+    reads = None if force else _previous_reads(page, key, len(crops))
+    timing["reused"] = reads is not None
+    if reads is None:
+        with redirect_stdout(sys.stderr):
+            model = recognizer(digest(MODEL)) if crops else None
+            t = lap("model_load", t)
+            reads = model(crops) if crops else []
+        t = lap("infer", t)
     result = {
         "ok": True,
         "page": page,
@@ -198,13 +378,16 @@ def recognize_page(page, *, force=False, manifest_path=scan_source.MANIFEST):
         "image_stat": [image.stat().st_size, image.stat().st_mtime_ns],
         "model": MODEL_ID,
         "fetched_at": date.today().isoformat(),
-        "markdown": "\n\n".join(s for s in groups if s),
+        "markdown": assemble_markdown(owners, reads),
         "columns": {"page": page, **columns(grid, rgb)},
         "chunks": len(crops),
         "skipped_chunks": skipped,
+        "inputs": key,
+        "reads": [[str(text), float(conf)] for text, conf in reads],
     }
     # A blank result is legitimate; only a detector/inference error prevents storage.
     page_tool._atomic_json(cache_path(page), result)
+    lap("finish", t)  # 拼正文、列坐标、写盘
     return result
 
 
@@ -215,10 +398,12 @@ def main():
     parser.add_argument("action", choices=["ocr", "grid", "columns"])
     parser.add_argument("--page", type=int, required=True)
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--no-wait", action="store_true",
+                        help="本页正被别的进程识别时不等，直接返回 busy（后台预取用）")
     args = parser.parse_args()
     try:
         if args.action == "ocr":
-            result = recognize_page(args.page, force=args.force)
+            result = recognize_page(args.page, force=args.force, wait=not args.no_wait)
         else:
             cached = read_cached(args.page)
             if args.action == "columns" and cached:

@@ -13,7 +13,8 @@
                         字形只留注释；OCR 标尺把溢出到下页的尾段裁掉，下页添加
                         时自动续入）→ 回补本页未编码字形 svg 缓存 →
                         manifest.json 追加该页（status=draft）
-                        → 后台预取 N+1（独立进程 prefetch-run，不阻塞 add 退出）
+                        （本页数据齐了即起后台预取 N+1…N+3：独立进程 prefetch-run
+                        --background，不阻塞 add；本页正被预取识别时等它的结果，不重算）
                         → 响应带回最新清单（index）
      [--set-status PAGE TO]
                         先改那一页的标签并落盘，成了再加页（校对页「格式化并初校」用）
@@ -26,6 +27,7 @@
   crawl-entry --codepoint N
                         只读查询单个码位的词条详情；entry=null 表示未收录
   head-continuation --page N
+  register-info --page N    本页书脑下半格（卷名、部首、余画、页码；stdin 可带本页文本）
                         本页页首续文检查（只读）：以前页 .gj 现状算出上一页末字头
                         的站点全文余段，对照本页开头——none／ok／partial／missing／
                         unknown，缺的给出补入原文和原图证据；stdin 有内容时作为
@@ -36,8 +38,8 @@
   prefetch-status --page N
                         单页预取四步深查（只读现状，不抓取）：爬取/字头详情/
                         OCR/svg 存在性
-  prefetch-run --page N
-                        手动执行单页预取链路（同 add 后台预取，同步等待）：只补缺的
+  prefetch-run --page N [--until M] [--background]
+                        手动执行预取链路（同 add 后台预取，逐页同步等待）：只补缺的
                         那一步——页数据、字头详情在库里就不联网；整页 OCR 缓存有效
                         就不识别；最后预热该页的字格检测缓存——独立验证
                         prefetch_next_page 行为
@@ -67,6 +69,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import difflib
 import hashlib
 import json
@@ -659,6 +662,31 @@ def page_gj(page: int) -> str | None:
     return gj.read_text(encoding="utf-8") if gj.exists() else None
 
 
+def cmd_register_info(page: int, text: str | None = None, store: kangxi_store.KangxiStore | None = None) -> dict:
+    """本页书脑（鱼尾栏）下半格：卷名、部首、余画、页码（register_info.py 的口径；校对页渲染图的数据源，
+    只读）。stdin 给了文本就用它作本页文本（编辑缓冲），否则读盘上的 .gj；前面各页都读盘上的——卷名、
+    部首、余画组从前面的页延续。部首开头没有圈的那一组按字头余画定，查爬取库。"""
+    import register_info  # noqa: E402 —— 延迟导入：只有这个子命令用
+    if text is None or not text.strip():      # stdin 给了空白（只有换行）也算没给
+        text = page_gj(page)
+        if text is None:
+            raise ValueError(f"页码不在数据集内：{page}")
+    pages = {int(f.stem): f.read_text(encoding="utf-8") for f in sorted(ANNOTATIONS.glob("*.gj"))}
+    pages[page] = text
+    store = store or kangxi_store.KangxiStore(kangxi_store.DEFAULT_DB, readonly=True)
+    cache: dict[str, int | None] = {}
+
+    def strokes(char: str) -> int | None:
+        if char not in cache:
+            row = store.get_entry(ord(char[0]))
+            record = json.loads(row["record_json"]) if row else None
+            cache[char] = record.get("extra_strokes") if record else None
+        return cache[char]
+
+    info = register_info.register_info(pages, strokes=strokes)[page]
+    return {"ok": True, "page": page, **{k: v for k, v in info.items() if k not in ("seq", "hosts")}}
+
+
 def parse_gj_bands(raw: str) -> tuple[list[str], list[list[str]]]:
     """ .gj 原文 → (头部行（注释 + @页码 行）, 大列带列表)（纯函数）。
 
@@ -694,7 +722,7 @@ def page_prefetch_state(page: int, store: kangxi_store.KangxiStore | None = None
     missing = s.page_missing(page, ("reading", "scan"))
     chars = page_heads(page, s)
     miss_entries = s.coded_chars_missing_entries(page)
-    snapshot = ocr_cache_snapshot(page, _page_sha(page, s))
+    snapshot = ocr_cache_snapshot(page)
     ocr = {k: v for k, v in snapshot.items() if k != "markdown"}
     wanted = [c["svg"] for c in chars if c["codepoint"] is None and c.get("svg")]
     have = sum(1 for rel in wanted if (paths.RAW_KANGXI_SVG / rel).is_file())
@@ -761,12 +789,14 @@ def _page_sha(page: int, store: kangxi_store.KangxiStore) -> str:
     return found.sha256 if found else ""
 
 
-def _original_call(action: str, page: int, *, force=False) -> dict:
+def _original_call(action: str, page: int, *, force=False, wait=True) -> dict:
     """Run numerical dependencies in the same environment as proofreading."""
     python = os.environ.get("GUJI_SCAN_PYTHON") or str(REPO / "var/venvs/scan-grid/bin/python")
     args = [python, str(HERE / "original_ocr.py"), action, "--page", str(page)]
     if force:
         args.append("--force")
+    if not wait:
+        args.append("--no-wait")
     try:
         completed = subprocess.run(args, capture_output=True, text=True, timeout=180)
         result = json.loads(completed.stdout)
@@ -898,7 +928,8 @@ def ocr_backoff_wait(store: kangxi_store.KangxiStore, kind: str) -> float:
 
 
 def page_ocr(page: int, model: str = "paddle",
-             store: kangxi_store.KangxiStore | None = None, *, force: bool = False) -> str | None:
+             store: kangxi_store.KangxiStore | None = None, *, force: bool = False,
+             wait: bool = True) -> str | None:
     """给定页码 → 该页扫描图的 OCR 文本（markdown）；不可得返回 None。
 
     model 参数保留旧接口，当前仅 "paddle"，实际识别用原始扫描图的本地 ONNX
@@ -911,7 +942,7 @@ def page_ocr(page: int, model: str = "paddle",
     """
     if model != "paddle":
         raise NotImplementedError(f"OCR 模型 {model} 暂不可用（当前仅 paddle）")
-    return _ocr_markdown(page, store or kangxi_store.KangxiStore(readonly=True), force=force)
+    return _ocr_markdown(page, store or kangxi_store.KangxiStore(readonly=True), force=force, wait=wait)
 
 
 def _column_seg():
@@ -1029,8 +1060,11 @@ def ocr_text_valid(markdown: str) -> bool:
     return len(_norm("".join(_ocr_groups(markdown)))) >= _MIN_OCR_CHARS
 
 
-def ocr_cache_snapshot(page: int, cur_sha: str) -> dict:
-    """所有读侧、状态页、预取共用的有效性判定；旧缓存缺 model 按 paddle 解释。"""
+def ocr_cache_snapshot(page: int, cur_sha: str = "") -> dict:
+    """所有读侧、状态页、预取共用的有效性判定；旧缓存缺 model 按 paddle 解释。
+
+    cur_sha 不再使用（原图指纹由 read_cached 自己比对），留着兼容旧调用；
+    调用方不必为它先摘要一遍原图（外置盘冷读约 0.1 秒）。"""
     from original_ocr import read_cached, cache_path
     entry = read_cached(page, MANIFEST)
     state = "valid" if entry is not None else "stale" if cache_path(page).exists() else "none"
@@ -1047,12 +1081,11 @@ def _ocr_cache_meta(page: int, cur_sha: str) -> dict:
 
 
 def _ocr_cache_read(page: int, store: kangxi_store.KangxiStore) -> str | None:
-    return ocr_cache_snapshot(page, _page_sha(page, store))["markdown"]
+    return ocr_cache_snapshot(page)["markdown"]
 
 
 def ocr_cache_valid(page: int, store: kangxi_store.KangxiStore | None = None) -> bool:
-    store = store or kangxi_store.KangxiStore(readonly=True)
-    return ocr_cache_snapshot(page, _page_sha(page, store))["state"] == "valid"
+    return ocr_cache_snapshot(page)["state"] == "valid"
 
 
 def ocr_cache_write(page: int, store: kangxi_store.KangxiStore, markdown: str, *, sha: str | None = None) -> bool:
@@ -1148,8 +1181,16 @@ def ocr_submit_markdown(payload: bytes, filename: str) -> str | None:
     return md_text
 
 
-def _ocr_markdown(page: int, store: kangxi_store.KangxiStore, *, force: bool = False) -> str | None:
-    """执行路径：先读有效持久缓存，未命中才识别。失败不缓存，下次调用可重试。"""
+class OcrBusy(RuntimeError):
+    """后台预取不等：这一页正被别的进程（多半是加页本身）识别。"""
+
+
+def _ocr_markdown(page: int, store: kangxi_store.KangxiStore, *, force: bool = False,
+                  wait: bool = True) -> str | None:
+    """执行路径：先读有效持久缓存，未命中才识别。失败不缓存，下次调用可重试。
+
+    同一页同时只有一个进程在识别（original_ocr 的页锁）：wait=True 等正在算的那个算完、
+    直接用它的结果；wait=False 时抛 OcrBusy。"""
     if not force:
         with run_timing.stage("ocr.cache_read", page=page) as step:
             cached = _ocr_cache_read(page, store)
@@ -1157,12 +1198,29 @@ def _ocr_markdown(page: int, store: kangxi_store.KangxiStore, *, force: bool = F
                 step["hit"] = cached is not None
         if cached is not None:
             return cached
-    result = _original_call("ocr", page, force=force)
+    started = time.monotonic()
+    result = _original_call("ocr", page, force=force, wait=wait)
+    _record_ocr_timing(page, result, time.monotonic() - started)
+    if result.get("busy"):
+        raise OcrBusy(f"@{page} 正被别的进程识别")
     if result.get("ok") is not True:
         ocr_attempt_failed(page, _page_sha(page, store), "page")
         return None
     ocr_attempt_succeeded(page, "page")
     return result["markdown"]
+
+
+def _record_ocr_timing(page: int, result: dict, wall: float) -> None:
+    """识别子进程报回来的分段（等锁、版框字格、切片、建模型、推理…）记进本次耗时；
+    子进程内总数之外的部分（解释器启动、导入、结果回传）记作 startup。"""
+    timing = result.get("timing") if isinstance(result, dict) else None
+    if not isinstance(timing, dict):
+        return
+    inner = timing.get("total")
+    detail = {k: v for k, v in timing.items() if k != "total"}
+    if isinstance(inner, (int, float)):
+        detail["startup"] = round(max(0.0, wall - inner), 3)
+    run_timing.add("ocr.detail", wall, page=page, **detail)
 
 
 _SIDE_STRIP_RE = re.compile(r"康熙字典|[子丑寅卯辰巳午未申酉戌亥]集[上中下]?")
@@ -2030,16 +2088,56 @@ def cmd_prefetch_status(page: int) -> dict:
     return {"ok": True, **page_prefetch_state(page, include_markdown=True)}
 
 
-def cmd_prefetch_run(page: int) -> dict:
-    """手动执行单页预取链路（同 add 后台预取的四步，同步等待完成）。
+def cmd_prefetch_run(page: int, until: int | None = None, *, background: bool = False,
+                     record: bool = False) -> dict:
+    """执行 page…until 各页的预取链路（同 add 后台预取，逐页同步完成）。
 
-    调试用：不依赖真实 add 即可验证 prefetch_next_page 行为。未爬页会
-    联网爬取（fetch 自带限速），OCR 需本地服务在线。
+    手动调用（调试）：不依赖真实 add 即可验证预取行为。未爬页会联网爬取（fetch 自带限速）。
+    background（加页起的后台预取）：降低优先级；排队等前一个后台预取做完再开始
+    （同一时刻只一个，内存只容得下加页与预取两个识别进程）；已进清单的页跳过。
+    record：每页各记一行耗时（logs/add-timing.jsonl，kind=prefetch）。
     """
-    if not 1 <= page <= 7738:
-        raise RuntimeError(f"页码 {page} 超出站点范围 1-7738")
-    steps = _prefetch_pipeline(page)
-    return {"ok": True, "completed": all(s["ok"] for s in steps), "page": page, "steps": steps}
+    until = page if until is None else until
+    if not 1 <= page <= until <= 7738:
+        raise RuntimeError(f"页码 {page}–{until} 超出站点范围 1-7738")
+    if background:
+        try:
+            os.nice(10)
+        except OSError:
+            pass
+    from original_ocr import exclusive, lock_path
+
+    queued_at = time.monotonic()
+    pages = []
+    with (exclusive(lock_path("prefetch")) if background else contextlib.nullcontext()):
+        queued = round(time.monotonic() - queued_at, 3)
+        for p in range(page, until + 1):
+            if background and _in_manifest(p):
+                pages.append({"page": p, "skipped": "已在数据集中"})
+                continue
+            if record:
+                run_timing.start_run("prefetch", p)
+                run_timing.note(range=[page, until], queued=queued if p == page else 0.0)
+            try:
+                steps = _prefetch_pipeline(p)
+            except Exception as e:
+                if record:
+                    run_timing.finish_run(ok=False, error=f"{type(e).__name__}: {e}")
+                raise
+            if record:
+                run_timing.finish_run()
+            pages.append({"page": p, "completed": all(s["ok"] for s in steps), "steps": steps})
+    first = next((item for item in pages if "steps" in item), {"completed": True, "steps": []})
+    return {"ok": True, "page": page, "until": until, "completed": first["completed"],
+            "steps": first["steps"], "pages": pages}
+
+
+def _in_manifest(page: int) -> bool:
+    """这一页已经加进数据集（加页赶在了预取前头）；清单正被改写读不出来时按没有算。"""
+    try:
+        return any(p.get("page") == page for p in load_manifest().get("pages", []))
+    except (OSError, ValueError):
+        return False
 
 
 def cmd_prefetch_log(tail_n: int = 50) -> dict:
@@ -2284,11 +2382,15 @@ def _prefetch_pipeline(nxt: int) -> list[dict]:
                 done("entries", not rest, f"补抓 {len(missing)} 个字头详情，余缺 {len(rest)}")
         else:
             done("entries", True, "字头详情齐全（或该页无字头）")
-        # ③ 直接复用识别入口，不再启动批量 CLI 子进程。
+        # ③ 直接复用识别入口，不再启动批量 CLI 子进程。不等页锁：这一页正被加页识别时
+        #    交给它，后面几步（svg、列分割、字格预热）加页和校对页自己会做，本页到此为止。
         try:
-            markdown = page_ocr(nxt, store=store)
+            markdown = page_ocr(nxt, store=store, wait=False)
             done("ocr", markdown is not None,
                  f"正文 {len(markdown)} 字符" if markdown is not None else "识别失败或正文残缺，可重试")
+        except OcrBusy:
+            done("ocr", True, "本页正被别的进程识别，交给它，跳过本页余下各步")
+            return steps
         except Exception as e:
             done("ocr", False, f"异常 {type(e).__name__}: {e}")
         # ④ 字头 svg 回补（未编码字形图；缓存命中则零网络，失败仅记日志）
@@ -2335,35 +2437,41 @@ def _prefetch_pipeline(nxt: int) -> list[dict]:
     return steps
 
 
-def prefetch_next_page(page: int) -> None:
-    """后台预取 page+1：以独立进程运行 prefetch-run（只补缺的：页数据→字头→OCR→svg→字格检测预热）。
+# 加页时往后预取几页。连加时两页间隔只有几秒，而一页识别要十来秒：只预取下一页、且等加完才开始，
+# 一旦没命中就页页不命中（2026-12-01 实测连续 15 页）。提前开始、多备几页，停顿时能攒下余量。
+PREFETCH_DEPTH = max(1, int(os.environ.get("GUJI_PREFETCH_DEPTH", "3")))
 
-    添加第 n 页后自动调用，用户校对完第 n 页再添加 n+1 时 OCR 已就绪。
-    独立进程（start_new_session 脱离进程组）：add 子进程 print 结果后立即
-    退出，HTTP 响应不被 N+1 预取拖延（曾实测被 OCR 现算拖 16s+）；预取
-    链路自身失败只写 prefetch.log，不影响 add 结果。
+
+def prefetch_next_page(page: int) -> None:
+    """后台预取 page+1 … page+PREFETCH_DEPTH：以独立进程运行 prefetch-run --background
+    （每页只补缺的：页数据→字头→OCR→svg→字格检测预热）。
+
+    加页一开始就调用（不等本页做完），用户校对完第 n 页再添加 n+1 时 OCR 已就绪。
+    独立进程（start_new_session 脱离进程组），add 退出不等它；预取链路自身失败只写
+    prefetch.log，不影响 add 结果。同一时刻只有一个预取进程在干活（后来的排队），
+    本机 8GB 内存只容得下加页与预取两个识别进程并行；预取降低优先级，不抢加页的 CPU。
     """
-    nxt = page + 1
-    if not 1 <= nxt <= 7738:
+    first, last = page + 1, min(7738, page + PREFETCH_DEPTH)
+    if not 1 <= first <= last:
         return
     subprocess.Popen(
-        [sys.executable, str(Path(__file__).resolve()), "prefetch-run", "--page", str(nxt)],
+        [sys.executable, str(Path(__file__).resolve()), "prefetch-run", "--page", str(first),
+         "--until", str(last), "--background"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         start_new_session=True, cwd=str(REPO),
     )
-    _log_ts(f"预取 @{nxt} 已移交独立进程（prefetch-run）")
+    _log_ts(f"预取 @{first}–{last} 已移交独立进程（prefetch-run）")
 
 
 def _prefetch_inflight(page: int) -> bool:
-    """本页的后台预取（上一次 add 交给独立进程的 prefetch-run）是否还在跑。
-    它联网抓取期间占着库的写锁，此刻 add 会等它、等不到就 database is locked——
-    耗时记录里带上这个标记，快慢才有解释。查不到进程表按没有算。"""
+    """此刻是否有别的进程（多半是后台预取）正在识别本页：加页会等它算完、直接用它的结果。
+    耗时记录里带上这个标记，快慢才有解释。探不到按没有算。"""
     try:
-        out = subprocess.run(["ps", "-axo", "command="], capture_output=True,
-                             text=True, timeout=5).stdout
-    except (OSError, subprocess.SubprocessError):
+        from original_ocr import page_busy
+
+        return page_busy(page)
+    except (ImportError, OSError):
         return False
-    return f"prefetch-run --page {page}" in out
 
 
 def cmd_add(page: int, set_status: tuple[int, str] | None = None) -> dict:
@@ -2397,6 +2505,8 @@ def cmd_add(page: int, set_status: tuple[int, str] | None = None) -> dict:
             store = kangxi_store.KangxiStore(readonly=True)
         else:
             summaries.append("页数据：库中已有，未联网")
+    # 本页数据齐了就开始预取后面几页，不等本页识别完（页数据缺时先抓完再起，免得两个抓取同时写库）
+    prefetch_next_page(page)
     with run_timing.stage("add.heads", page=page) as step:
         chars = page_heads(page, store)
         if step is not None:
@@ -2503,9 +2613,6 @@ def cmd_add(page: int, set_status: tuple[int, str] | None = None) -> dict:
         MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     _log_ts(f"草稿+manifest 写盘完成（{gj_path.name}）")
 
-    # 后台预取 n+1：独立进程，不阻塞本进程退出（HTTP 响应 ~1s 内返回）
-    prefetch_next_page(page)
-
     # 最新的清单随响应回去：校对页不必再读一遍。读不到就不带（加页已经做完了，不能因此报失败），
     # 前端照旧重读清单
     try:
@@ -2608,11 +2715,16 @@ def main() -> int:
     v.add_argument("--page", type=int, required=True)
     hc = sub.add_parser("head-continuation")
     hc.add_argument("--page", type=int, required=True)
+    ri = sub.add_parser("register-info", help="本页书脑下半格：卷名、部首、余画、页码（只读；stdin 可带本页文本）")
+    ri.add_argument("--page", type=int, required=True)
     sub.add_parser("ocr-pages")
     ps = sub.add_parser("prefetch-status")
     ps.add_argument("--page", type=int, required=True)
     pr = sub.add_parser("prefetch-run")
     pr.add_argument("--page", type=int, required=True)
+    pr.add_argument("--until", type=int, help="连同后面各页一并预取，直到此页（含）")
+    pr.add_argument("--background", action="store_true",
+                    help="加页起的后台预取：降优先级、排队、跳过已进清单的页")
     pl = sub.add_parser("prefetch-log")
     pl.add_argument("--tail", type=int, default=50)
     at = sub.add_parser("add-timing", help="加页／预取各步耗时汇总（读 logs/add-timing.jsonl）")
@@ -2625,15 +2737,17 @@ def main() -> int:
     try:
         if args.cmd == "dataset-index":
             result = cmd_dataset_index()
-        elif args.cmd in ("add", "prefetch-run"):
-            run_timing.start_run("add" if args.cmd == "add" else "prefetch", args.page)
+        elif args.cmd == "add":
+            run_timing.start_run("add", args.page)
             try:
                 result = (cmd_add(args.page, (int(args.set_status[0]), args.set_status[1])) if args.set_status
-                          else cmd_add(args.page)) if args.cmd == "add" else cmd_prefetch_run(args.page)
+                          else cmd_add(args.page))
             except Exception as e:
                 run_timing.finish_run(ok=False, error=f"{type(e).__name__}: {e}")
                 raise
             run_timing.finish_run()
+        elif args.cmd == "prefetch-run":  # 每页各记一行耗时，在 cmd_prefetch_run 里
+            result = cmd_prefetch_run(args.page, args.until, background=args.background, record=True)
         elif args.cmd == "crawl-heads":
             result = cmd_crawl_heads(args.page)
         elif args.cmd == "crawl-entry":
@@ -2648,6 +2762,8 @@ def main() -> int:
             result = cmd_ocr_view(args.page)
         elif args.cmd == "head-continuation":
             result = cmd_head_continuation(args.page)
+        elif args.cmd == "register-info":
+            result = cmd_register_info(args.page, None if sys.stdin.isatty() else (sys.stdin.read() or None))
         elif args.cmd == "ocr-pages":
             result = cmd_ocr_pages()
         elif args.cmd == "prefetch-status":
