@@ -158,15 +158,19 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
       ["strokes", "text", "十九畫至二十四畫"],
       ["leaf", "number", "七十一"],
     ]);
-    // 页码各字叠排压紧：三个字压到 0.6，每字 0.42 个列宽
-    const stack = page.querySelector<HTMLElement>(".page-register-stack")!;
-    expect(stack.style.getPropertyValue("--guji-stack-n")).toBe("3");
-    expect(stack.style.getPropertyValue("--guji-stack-squash")).toBe("0.6");
-    expect(stack.querySelectorAll("span")).toHaveLength(3);
+    // 页码各字叠排压紧：三个字压到 0.6，每字 0.42 个列宽（36 × 0.7 × 0.6 = 15.12px）
+    const leafSeg = page.querySelector<HTMLElement>('.page-register-line[data-kind="leaf"] .page-register-segment')!;
+    expect(leafSeg.style.getPropertyValue("--guji-stack-n")).toBe("3");
+    expect(leafSeg.style.getPropertyValue("--guji-squash")).toBe("0.6");
+    expect(leafSeg.style.getPropertyValue("--guji-pitch")).toBe("15.12px");
+    expect(leafSeg.querySelectorAll("span")).toHaveLength(3);
     // 一个字不压、两个字压到 0.8、四个字仍压到 0.6
     const squashOf = (leaf: string) => render({ juan: "子集上", radical: "一部", strokes: null, leaf })
-      .querySelector<HTMLElement>(".page-register-stack")!.style.getPropertyValue("--guji-stack-squash");
+      .querySelector<HTMLElement>('.page-register-line[data-kind="leaf"] .page-register-segment')!.style.getPropertyValue("--guji-squash");
     expect([squashOf("一"), squashOf("十一"), squashOf("一百零一")]).toEqual(["1", "0.8", "0.6"]);
+    // 普通行每字格高 0.8 个列宽、不压
+    expect(page.querySelector<HTMLElement>('.page-register-line[data-kind="juan"] .page-register-segment')!.style.getPropertyValue("--guji-pitch")).toBe("28.8px");
+    expect(page.querySelector<HTMLElement>('.page-register-line[data-kind="radical"] .page-register-segment')!.style.getPropertyValue("--guji-squash")).toBe("1");
     // 高度固定为栏高的 53.7%（原书页码线的位置），四行 space-between；页码线紧贴这段的底边
     expect(page.style.height).toBe("53.7%");
     // 页码线只有一条，紧贴下半格底边（鱼尾块高 2.8 + 16.3 + 3 + 1 = 23.1px；React 会把 calc 合并成 74.7% + 23.1px）
@@ -178,11 +182,24 @@ describe("整页字格版框（含历史显式骨架的异常布局）", () => {
       .querySelector<HTMLElement>('.page-register-line[data-kind="strokes"]')!;
     expect(pendingLine.getAttribute("data-pending")).toBe("");
     expect(render({ juan: "子集中", radical: "人部", strokes: "八畫", leaf: "六十" }).querySelector('[data-pending]')).toBeNull();
-    // 两组并列的余画：空格是两组之间的留白（两个 segment），字号与卷名相同
+    // 两组并列的余画：空格是两组之间的留白（两个 segment），字号与卷名相同；4 个字不算长，格高照常 0.8
     const two = render({ juan: "子集下", radical: "厶部", strokes: "一畫 二畫", leaf: "一百零一" });
     expect(two.querySelector('.page-register-line[data-kind="strokes"]')?.getAttribute("data-size")).toBe("text");
     expect(two.querySelectorAll('.page-register-line[data-kind="strokes"] .page-register-segment')).toHaveLength(2);
-    expect(two.querySelector<HTMLElement>(".page-register-stack")?.style.getPropertyValue("--guji-stack-n")).toBe("4");
+    expect(two.querySelector<HTMLElement>('.page-register-line[data-kind="leaf"] .page-register-segment')!.style.getPropertyValue("--guji-stack-n")).toBe("4");
+    expect(two.querySelector<HTMLElement>('.page-register-line[data-kind="strokes"] .page-register-segment')!.style.getPropertyValue("--guji-pitch")).toBe("28.8px");
+    // 余画超过 7 个字排紧凑：先只缩字距、不压字形——8 个字以整行 5.2 格为目标，格高 0.65 格；
+    // 7 个字不算长
+    const pitchOf = (strokes: string) => render({ juan: "寅集中", radical: "巾部", strokes, leaf: "二十一" })
+      .querySelector<HTMLElement>('.page-register-line[data-kind="strokes"] .page-register-segment')!.style;
+    expect([pitchOf("九畫至二十四畫").getPropertyValue("--guji-pitch"), pitchOf("九畫至二十四畫").getPropertyValue("--guji-squash")]).toEqual(["28.8px", "1"]);
+    const long = pitchOf("十六畫至二十一畫");
+    expect([long.getPropertyValue("--guji-pitch"), long.getPropertyValue("--guji-squash"), long.getPropertyValue("--guji-line-height")]).toEqual(["23.4px", "1", "23.4px"]);
+    // 字数多到最小格高（0.62）才放得下整行目标时：格高停在 0.62，仍不压；再多（11 个字以上）才略压到 0.8
+    const nine = pitchOf("二十一畫至二十九畫");
+    expect([nine.getPropertyValue("--guji-pitch"), nine.getPropertyValue("--guji-squash")]).toEqual(["22.32px", "1"]);
+    const eleven = pitchOf("二十一畫至二十九畫增字");
+    expect([eleven.getPropertyValue("--guji-pitch"), eleven.getPropertyValue("--guji-squash"), eleven.getPropertyValue("--guji-line-height")]).toEqual(["17.856px", "0.8", "22.32px"]);
     // 总目页：只有卷名和页码，带 data-mulu
     const mulu = render({ juan: "丑集上", radical: null, strokes: null, leaf: "一" }).querySelector<HTMLElement>(".page-register-lower")!;
     expect([...mulu.querySelectorAll(".page-register-line")].map((l) => l.dataset.kind)).toEqual(["juan", "leaf"]);

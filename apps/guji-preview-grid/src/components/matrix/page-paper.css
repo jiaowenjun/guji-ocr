@@ -117,12 +117,13 @@
   right: calc(-0.5 * var(--guji-register-width));
 }
 
-/* 书脑下半格：从鱼尾斜线之下起、高度固定为栏高的 53.7%（原书页码线的位置：细顶线到细底线
-   之间 78.7% 处），卷名、部首、余画、页码四行在这段高度里 space-between 分布——卷名贴顶、页码贴底、中间两行
-   均分空隙；缺哪行就少一项。页码线是紧贴这段底边的一条细横线，奇偶页都画；文字原书只在偶数页印，奇数页只有线、格内留白。
+/* 书脑下半格：从鱼尾斜线之下起、高度固定为栏高的 53.7%（原书页码线的位置），卷名、部首、余画、页码四行在这段
+   高度里 space-between 分布——卷名贴顶、页码贴底、中间两行均分空隙；缺哪行就少一项。页码线是紧贴这段底边的一条
+   细横线，奇偶页都画；文字原书只在偶数页印，奇数页只有线、格内留白。
    每行竖排、在栏里水平居中、整个露出（不学书名切半）。四行字号统一，略小于正文小字（0.7 个列宽，正文小字是
-   0.8），每字的格高 0.8 个列宽、排得紧凑。页码另行压紧：各字纵向压扁、首尾相接地排（同带圈合字的叠排），
-   一个字不压、两个字压到 0.8、三个字以上压到 0.6，每字占 0.7 × 压缩比 个列宽。超出的部分裁掉。 */
+   0.8）。普通行每字格高 0.8 个列宽。页码压紧：一个字不压、两个字压到 0.8、三个字以上压到 0.6（同带圈合字的
+   叠排），格高跟着压。余画超过 7 个字（如「十六畫至二十一畫」）排紧凑：先只缩字距（格高压到不低于 0.62 个列宽，
+   字形不压扁），字数再多才略压（见 PagePaper 的 lineMetrics）。超出的部分裁掉。 */
 .page-register-lower {
   position: absolute;
   left: 0;
@@ -146,32 +147,27 @@
   color: inherit;
 }
 .page-register-segment {
-  display: grid;
-  grid-auto-rows: calc(var(--guji-register-width) * 0.8);
-  line-height: calc(var(--guji-register-width) * 0.8);
-}
-/* 「一畫 二畫」两组之间的留白 */
-.page-register-segment + .page-register-segment {
-  margin-top: calc(var(--guji-register-width) * 0.35);
-}
-/* 页码：内层每字一行（行高一个字号）、整体纵向压扁 --guji-stack-squash（按字数，PagePaper 注入）；
-   外层的高度按压缩后的算，压扁不占布局 */
-.page-register-stack {
   position: relative;
   width: 100%;
-  height: calc(var(--guji-register-width) * 0.7 * var(--guji-stack-squash) * var(--guji-stack-n));
+  /* 外层高度 = 字数 × 格高（压缩后的） */
+  height: calc(var(--guji-pitch) * var(--guji-stack-n));
 }
-.page-register-stack-inner {
+/* 内层每字一行（行高 = 格高 ÷ 压扁比，PagePaper 注入），整体纵向压扁；压扁不占布局 */
+.page-register-segment-inner {
   position: absolute;
   left: 0;
   top: 0;
   width: 100%;
-  line-height: 1;
-  transform: scale(1, var(--guji-stack-squash));
+  line-height: var(--guji-line-height);
+  transform: scale(1, var(--guji-squash));
   transform-origin: 0 0;
 }
-.page-register-stack-inner > span {
+.page-register-segment-inner > span {
   display: block;
+}
+/* 「一畫 二畫」两组之间的留白 */
+.page-register-segment + .page-register-segment {
+  margin-top: calc(var(--guji-register-width) * 0.35);
 }
 /* 余画待确定：靠的是页上待确定的圈注预览（还没写进文本）。与圈注预览同一套颜色——琥珀字、虚线框；
    圈注确认进文本后这个样式自行消失 */

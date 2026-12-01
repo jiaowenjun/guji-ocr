@@ -142,12 +142,12 @@ export function PagePaper({ pageNo, diagnostics, layout, children }: {
                 // 从鱼尾斜线之下起，高度固定为栏高的 53.7%（原书页码线的位置），四行 space-between 分布
                 style={{ top: `calc(${register.at * 100}% + ${register.lead + register.tall + register.tail + 1}px)`, height: `${register.lowerHeight * 100}%` }}
               >
-                <RegisterLine kind="juan" text={register.lower.juan} />
-                {register.lower.radical !== null ? <RegisterLine kind="radical" text={register.lower.radical} /> : null}
+                <RegisterLine kind="juan" width={register.width} text={register.lower.juan} />
+                {register.lower.radical !== null ? <RegisterLine kind="radical" width={register.width} text={register.lower.radical} /> : null}
                 {register.lower.strokes !== null ? (
-                  <RegisterLine kind="strokes" text={register.lower.strokes} pending={register.lower.strokesPending === true} />
+                  <RegisterLine kind="strokes" width={register.width} text={register.lower.strokes} pending={register.lower.strokesPending === true} />
                 ) : null}
-                {register.lower.leaf !== null ? <RegisterLine kind="leaf" number text={register.lower.leaf} /> : null}
+                {register.lower.leaf !== null ? <RegisterLine kind="leaf" width={register.width} text={register.lower.leaf} /> : null}
               </div>
               {register.lower.leaf !== null ? (
                 <div
@@ -182,22 +182,48 @@ function leafSquash(count: number): number {
   return count <= 1 ? 1 : count === 2 ? 0.8 : 0.6;
 }
 
-/** 下半格的一行竖排文字，字号统一（略小于正文小字）。每字一格；写法里的空格（「一畫 二畫」）是两组之间的
- *  留白。整行在栏里水平居中、整个露出（不学书名切半）。number 是页码：各字纵向压扁、紧挨着排
- *  （见 .page-register-stack，压多少看字数），占的高度按压缩后的算。 */
-function RegisterLine({ kind, text, number = false, pending = false }: { kind: "juan" | "radical" | "strokes" | "leaf"; text: string; number?: boolean; pending?: boolean }) {
+/** 余画超过这么多字（如「十六畫至二十一畫」）就排紧凑些 */
+const COMPACT_STROKES_CHARS = 7;
+/** 紧凑排时每字的格高：先只缩字距、不压扁字形，最小到 0.62 个列宽（字形本身约 0.63）；
+ *  整行以 5.2 个列宽为目标，字数再多也不到这个数就压到最小格高 */
+const COMPACT_PITCH_MIN = 0.62;
+const COMPACT_LINE_TARGET = 5.2;
+
+/** 一行里每个字的格高与压扁比（都以栏宽为单位）：普通行格高 0.8、不压；页码按字数压扁、格高跟着压；
+ *  长余画先缩字距（0.8 → 不低于 0.62），字数多到最小格高还放不下整行目标时再略压 */
+function lineMetrics(kind: string, count: number): { pitch: number; squash: number } {
+  if (kind === "leaf") {
+    const squash = leafSquash(count);
+    return { pitch: 0.7 * squash, squash };
+  }
+  if (kind === "strokes" && count > COMPACT_STROKES_CHARS) {
+    const squash = count * COMPACT_PITCH_MIN > 6.4 ? 0.8 : 1;
+    return { pitch: Math.max(COMPACT_PITCH_MIN, Math.min(0.8, COMPACT_LINE_TARGET / count)) * squash, squash };
+  }
+  return { pitch: 0.8, squash: 1 };
+}
+
+/** 下半格的一行竖排文字，字号统一（略小于正文小字）。每字一格，格高与压扁比见 lineMetrics；写法里的空格
+ *  （「一畫 二畫」）是两组之间的留白。整行在栏里水平居中、整个露出（不学书名切半）。
+ *  格子是一个纵向的叠排：内层每字一行（行高 = 格高 ÷ 压扁比）、整体纵向压扁，外层高度按压缩后的算。 */
+function RegisterLine({ kind, text, width, pending = false }: { kind: "juan" | "radical" | "strokes" | "leaf"; text: string; width: number; pending?: boolean }) {
   const chars = [...text];
+  const { pitch, squash } = lineMetrics(kind, chars.length);
+  // 像素值取到千分位：免得 0.65 × 36 这类乘法带着浮点末位进样式
+  const px = (value: number) => `${Math.round(value * 1000) / 1000}px`;
+  const segment = (part: string) => ({
+    "--guji-pitch": px(pitch * width),
+    "--guji-squash": squash,
+    "--guji-line-height": px((pitch / squash) * width),
+    "--guji-stack-n": [...part].length,
+  } as CSSProperties);
   return (
-    <div className="page-register-line" data-kind={kind} data-size={number ? "number" : "text"} data-pending={pending ? "" : undefined}>
-      {number ? (
-        <div className="page-register-stack" style={{ "--guji-stack-n": chars.length, "--guji-stack-squash": leafSquash(chars.length) } as CSSProperties}>
-          <div className="page-register-stack-inner">
-            {chars.map((ch, j) => <span key={j}>{ch}</span>)}
+    <div className="page-register-line" data-kind={kind} data-size={kind === "leaf" ? "number" : "text"} data-pending={pending ? "" : undefined}>
+      {text.split(" ").map((part, i) => (
+        <div key={i} className="page-register-segment" style={segment(part)}>
+          <div className="page-register-segment-inner">
+            {[...part].map((ch, j) => <span key={j}>{ch}</span>)}
           </div>
-        </div>
-      ) : text.split(" ").map((part, i) => (
-        <div key={i} className="page-register-segment">
-          {[...part].map((ch, j) => <span key={j}>{ch}</span>)}
         </div>
       ))}
     </div>
