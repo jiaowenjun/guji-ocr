@@ -29,11 +29,11 @@ def recognition_inputs(image_path, grid, chunk_rows=6):
         coords = (int(np.floor(x1)), int(np.floor(y1)), int(np.ceil(x2)), int(np.ceil(y2)))
         box = rgb.crop(coords)
         ib = inkim.crop(coords)
-        dr = ImageDraw.Draw(box)
+        # Blank masks only feed the skip gate below; the crop stays untouched so
+        # recognition sees the raw scan pixels.
         di = ImageDraw.Draw(ib)
         for m in masks:
             xy = [m[0] - x1, m[1] - y1, m[2] - x1, m[3] - y1]
-            dr.rectangle(xy, fill="white")
             di.rectangle(xy, fill=0)
         ch = (y2 - y1) / n
         cw = x2 - x1

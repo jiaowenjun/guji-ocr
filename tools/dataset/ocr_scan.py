@@ -764,7 +764,45 @@ def protected_rows(gray, band_boxes):
     return result
 
 
-def detect_blank_cells(gray, band_boxes, protected=None):
+# 原图（约 1900px 宽）保留纸纹斑点：只把面积不小于核心区 0.2% 的连通块计作墨迹，其占比低于 2% 才算稀疏。
+# 已初校页上空格漏检的 85% 是零散斑点把原始占比推过 1.5%；去斑点后正文格最淡的 1% 仍有 0.10。
+# 见 docs/research/2026-12-01-原图空格识别评测.md。
+SPECKLE_MIN_AREA, SPECKLE_INK_MAX = .002, .02
+
+
+def _glyph_ink_fraction(ink):
+    """Share of the core covered by components large enough to be strokes, not paper flecks."""
+    minimum = max(4, ink.size * SPECKLE_MIN_AREA)
+    return sum(area for *_, area in _ink_components(ink) if area >= minimum) / ink.size
+
+
+def _long_rule_mask(gray, cell, core_box, threshold, band_x):
+    """Thin straight rules running far past the cell: band dividers and frame lines.
+
+    Empty bands on sparse pages are extrapolated, so a rule can cross a cell core
+    anywhere, not only at its edge with a corner return (_book_rule_mask). A vertical
+    rule stays dark for 1.5 cells above and below the cell; a horizontal one across the
+    whole band and beyond. Glyph strokes do neither; at most a quarter of the core is masked.
+    """
+    x1, y1, x2, y2 = cell
+    a, b, c, d = core_box
+    left, right = band_x
+    cw, ch = x2 - x1, y2 - y1
+    height, width = gray.shape
+    result = np.zeros((d - b, c - a), dtype=bool)
+    widen = np.ones(5)
+    top, bottom = max(0, int(y1 - 1.5 * ch)), min(height, int(y2 + 1.5 * ch))
+    columns = np.convolve((gray[top:bottom, a:c] < threshold).mean(axis=0) > .9, widen, 'same') > 0
+    if columns.mean() <= .25:
+        result[:, columns] = True
+    start, end = max(0, int(left - .3 * cw)), min(width, int(right + .3 * cw))
+    rows = np.convolve((gray[b:d, start:end] < threshold).mean(axis=1) > .9, widen, 'same') > 0
+    if rows.mean() <= .25:
+        result[rows, :] = True
+    return result
+
+
+def detect_blank_cells(gray, band_boxes, protected=None, *, speckle=False, long_rules=False):
     """Image-derived empty small cells, not transcribed gaps.
 
     Large/centred-glyph protection and book-rule removal require scan evidence, never
@@ -772,6 +810,10 @@ def detect_blank_cells(gray, band_boxes, protected=None):
     local paper tone limits the dark threshold. Sparse compact marks need a
     darker coherent core; extended fine strokes retain the softer threshold.
     ``protected`` is a caller's protected_rows() result for the same boxes.
+
+    Native original scans pass ``speckle`` (ink share counts only stroke-sized
+    components) and ``long_rules`` (mask rules crossing the core). Both only add
+    blanks; the site-scale defaults are unchanged.
     """
     height, width = gray.shape
     blanks = []
@@ -799,12 +841,14 @@ def detect_blank_cells(gray, band_boxes, protected=None):
                 threshold = np.clip(np.percentile(core, 80) - 35, 70, segmentation.DARK_THR)
                 ink = core < threshold
                 rule = _book_rule_mask(gray, (x1, y1, x2, y2), core_box, threshold) if ink.any() else np.zeros(core.shape, dtype=bool)
+                if long_rules and ink.any():
+                    rule |= _long_rule_mask(gray, (x1, y1, x2, y2), core_box, threshold, (left, right))
                 ink = ink & ~rule
                 # A fleck's gray fringe can just reach the component-size cutoff
                 # (@415, before 又). Keep dense/faint glyphs at the original
                 # threshold, and preserve even pale thin strokes spanning 1/4
                 # of the core; compact dots must also have a coherent dark core.
-                if (ink.mean() < .015
+                if ((ink.mean() < .015 or (speckle and _glyph_ink_fraction(ink) < SPECKLE_INK_MAX))
                         and not _has_ink_stroke((core < threshold - 20) & ~rule)
                         and not _has_ink_stroke(ink, minimum_span=np.ceil(min(core.shape) * .25))):
                     blanks.append({'band': band, 'col': col, 'row': row})

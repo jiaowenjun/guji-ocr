@@ -1,0 +1,53 @@
+{
+ "all": {
+  "n": 7649,
+  "old": {
+   "exact": 5986,
+   "range": 80,
+   "miss": 1583,
+   "exact_rate": 0.7826,
+   "found_rate": 0.793
+  },
+  "new": {
+   "exact": 7430,
+   "range": 7,
+   "miss": 212,
+   "exact_rate": 0.9714,
+   "found_rate": 0.9723
+  }
+ },
+ "dev": {
+  "n": 3704,
+  "old": {
+   "exact": 2862,
+   "range": 37,
+   "miss": 805,
+   "exact_rate": 0.7727,
+   "found_rate": 0.7827
+  },
+  "new": {
+   "exact": 3584,
+   "range": 3,
+   "miss": 117,
+   "exact_rate": 0.9676,
+   "found_rate": 0.9684
+  }
+ },
+ "test": {
+  "n": 3945,
+  "old": {
+   "exact": 3124,
+   "range": 43,
+   "miss": 778,
+   "exact_rate": 0.7919,
+   "found_rate": 0.8028
+  },
+  "new": {
+   "exact": 3846,
+   "range": 4,
+   "miss": 95,
+   "exact_rate": 0.9749,
+   "found_rate": 0.9759
+  }
+ }
+}

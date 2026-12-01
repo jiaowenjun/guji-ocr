@@ -887,6 +887,38 @@ class ScanGridTests(unittest.TestCase):
         cells = detect_blank_cells(gray, [[0, .5, 118, 1405.46]])
         self.assertEqual(cells, [{'band': 0, 'col': 1, 'row': 0}])
 
+    # Original-scan scale: 96px cells. No protected rows, so only the per-cell tests decide.
+    NATIVE_BOX, NO_ROWS = [[0, 0, 192, 2304]], [{'large': [], 'centered': []}]
+
+    def test_native_paper_flecks_are_blank_only_with_speckle_filter(self):
+        gray = np.full((2304, 192), 200, dtype=np.uint8)
+        gray[16:80:6, 16:80:6] = 110      # Isolated dark specks: ~3% of the core, none stroke-sized.
+        gray[96 + 30:96 + 34, 20:76] = 60  # A real glyph: crossing strokes in row 1.
+        gray[96 + 20:96 + 76, 46:50] = 60
+        gray[192 + 40:192 + 46, 40:46] = 60  # A compact dark 丶 in row 2.
+        plain = {(c['col'], c['row']) for c in detect_blank_cells(gray, self.NATIVE_BOX, self.NO_ROWS)}
+        found = {(c['col'], c['row']) for c in detect_blank_cells(gray, self.NATIVE_BOX, self.NO_ROWS, speckle=True)}
+        self.assertNotIn((0, 0), plain)
+        self.assertIn((0, 0), found)
+        self.assertNotIn((0, 1), found)
+        self.assertNotIn((0, 2), found)
+        self.assertLessEqual(plain, found)  # The filter only adds blanks.
+
+    def test_native_long_rules_are_masked_but_single_cell_strokes_are_not(self):
+        gray = np.full((2304, 192), 200, dtype=np.uint8)
+        gray[:, 40:42] = 60                    # Band divider crossing column 0's cores, top to bottom.
+        gray[5 * 96 + 47:5 * 96 + 49, :] = 60  # Frame line across the band through row 5.
+        gray[10 * 96 + 20:10 * 96 + 76, 142:146] = 60  # A 丨 confined to column 1, row 10.
+        plain = {(c['col'], c['row']) for c in detect_blank_cells(gray, self.NATIVE_BOX, self.NO_ROWS)}
+        found = {(c['col'], c['row']) for c in detect_blank_cells(gray, self.NATIVE_BOX, self.NO_ROWS, long_rules=True)}
+        for row in (0, 12, 23):
+            self.assertNotIn((0, row), plain)
+            self.assertIn((0, row), found)
+        self.assertNotIn((1, 5), plain)
+        self.assertIn((1, 5), found)
+        self.assertNotIn((1, 10), found)
+        self.assertLessEqual(plain, found)
+
     def test_sparse_faint_line_and_dark_dot_remain_ink(self):
         gray = np.full((1440, 120), 220, dtype=np.uint8)
         gray[25, 20:40] = 130  # Pale, one-pixel 一 below the ink-density cutoff.

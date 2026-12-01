@@ -1,0 +1,47 @@
+{
+ "all": {
+  "pages": 943,
+  "TP": 19441,
+  "FP": 39,
+  "FN": 219,
+  "TN": 313297,
+  "precision": 0.998,
+  "recall": 0.9889,
+  "f1": 0.9934,
+  "accuracy": 0.9992,
+  "fpr": 0.00012,
+  "fnr": 0.0111,
+  "by_type": {
+   "star": {
+    "TP": 7574,
+    "FN": 75,
+    "recall": 0.9902
+   },
+   "gap": {
+    "TP": 2460,
+    "FN": 41,
+    "recall": 0.9836
+   },
+   "col-tail": {
+    "TP": 2446,
+    "FN": 33,
+    "recall": 0.9867
+   },
+   "page-tail": {
+    "TP": 496,
+    "FN": 7,
+    "recall": 0.9861
+   },
+   "empty-band": {
+    "TP": 6465,
+    "FN": 63,
+    "recall": 0.9903
+   }
+  },
+  "FP_by": {
+   "text": 18,
+   "centred": 21
+  },
+  "gold_large_scan_blank": 389
+ }
+}

@@ -46,7 +46,7 @@ def cells(gray, bands):
         "bands": bands,
         "large_rows": [p["large"] for p in protected],
         "centered_rows": [p["centered"] for p in protected],
-        "blank_cells": ocr_scan.detect_blank_cells(gray, bands, protected),
+        # blank_cells are measured once, by original_layout.refine, on the final rows.
     }
 
 
@@ -138,10 +138,6 @@ def scan_original(image, *, rings=False):
         large, additions = supplemental_large(scaled, bands, grid["large_rows"])
         if additions:
             grid["large_rows"] = large
-            protected = [
-                {"large": rows, "centered": grid["centered_rows"][i]} for i, rows in enumerate(large)
-            ]
-            grid["blank_cells"] = ocr_scan.detect_blank_cells(gray, grid["bands"], protected)
     grid, diagnostics = refine(image, grid)
     if diagnostics["reject_reason"]:
         raise Reject(diagnostics["reject_reason"])

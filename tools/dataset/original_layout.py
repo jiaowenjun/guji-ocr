@@ -329,17 +329,20 @@ def refine(im, grid):
                     native.update([start, start + 1])
                     extra -= {start, start + 1}
             g["large_rows"][i] = sorted(native)
-        prot = [{"large": g["large_rows"][i], "centered": g["centered_rows"][i]} for i in range(8)]
-        native = scan.detect_blank_cells(np.asarray(im.convert("L")), g["bands"], prot)
-        blank = {(x["band"], x["col"], x["row"]) for x in native}
-        for i, b in enumerate(g["bands"]):
-            for x in scan.detect_blank_cells(norm_band(im, b), [[0, 0, 120, 1560]], [prot[i]]):
-                blank.add((i, x["col"], x["row"]))
+    # Every page: native cells with flecks and crossing rules discounted, united with the
+    # same test on a site-scale band (resampling also smooths paper texture).
+    prot = [{"large": g["large_rows"][i], "centered": g["centered_rows"][i]} for i in range(8)]
+    native = scan.detect_blank_cells(np.asarray(im.convert("L")), g["bands"], prot, speckle=True, long_rules=True)
+    blank = {(x["band"], x["col"], x["row"]) for x in native}
+    for i, b in enumerate(g["bands"]):
+        for x in scan.detect_blank_cells(norm_band(im, b), [[0, 0, 120, 1560]], [prot[i]]):
+            blank.add((i, x["col"], x["row"]))
+    if sparse:
         for i, f in enumerate(fs):
             if i not in active and f["small_cells"] <= 1 and (not f["large"]) and (not f["centered"]):
                 protected = set(g["large_rows"][i]) | set(g["centered_rows"][i])
                 blank.update(((i, c, r) for c in range(2) for r in range(24) if r not in protected))
-        g["blank_cells"] = [{"band": i, "col": c, "row": r} for (i, c, r) in sorted(blank)]
+    g["blank_cells"] = [{"band": i, "col": c, "row": r} for (i, c, r) in sorted(blank)]
     (a, bs, _) = image_at_detection_scale(im, g)
     st = structure(a, bs)
     total = sum((f["small_cells"] for f in fs))

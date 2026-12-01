@@ -1,0 +1,114 @@
+{
+ "all": {
+  "old": {
+   "pages": 943,
+   "base_hints": 6,
+   "base_certain": 5,
+   "base_pages_with_hint": 6,
+   "deleted_stars": 7745,
+   "exact": 5986,
+   "range": 80,
+   "miss": 1679,
+   "exact_rate": 0.7729,
+   "found_rate": 0.7832,
+   "mean_hints_after_delete": 0.789
+  },
+  "new": {
+   "pages": 943,
+   "base_hints": 6,
+   "base_certain": 5,
+   "base_pages_with_hint": 6,
+   "deleted_stars": 7745,
+   "exact": 7430,
+   "range": 7,
+   "miss": 308,
+   "exact_rate": 0.9593,
+   "found_rate": 0.9602,
+   "mean_hints_after_delete": 0.967
+  },
+  "transitions": {
+   "exact->exact": 5985,
+   "exact->miss": 1,
+   "miss->exact": 1371,
+   "miss->miss": 306,
+   "miss->range": 2,
+   "range->exact": 74,
+   "range->miss": 1,
+   "range->range": 5
+  }
+ },
+ "dev": {
+  "old": {
+   "pages": 471,
+   "base_hints": 1,
+   "base_certain": 1,
+   "base_pages_with_hint": 1,
+   "deleted_stars": 3773,
+   "exact": 2862,
+   "range": 37,
+   "miss": 874,
+   "exact_rate": 0.7585,
+   "found_rate": 0.7684,
+   "mean_hints_after_delete": 0.769
+  },
+  "new": {
+   "pages": 471,
+   "base_hints": 2,
+   "base_certain": 2,
+   "base_pages_with_hint": 2,
+   "deleted_stars": 3773,
+   "exact": 3584,
+   "range": 3,
+   "miss": 186,
+   "exact_rate": 0.9499,
+   "found_rate": 0.9507,
+   "mean_hints_after_delete": 0.955
+  },
+  "transitions": {
+   "exact->exact": 2862,
+   "miss->exact": 687,
+   "miss->miss": 186,
+   "miss->range": 1,
+   "range->exact": 35,
+   "range->range": 2
+  }
+ },
+ "test": {
+  "old": {
+   "pages": 472,
+   "base_hints": 5,
+   "base_certain": 4,
+   "base_pages_with_hint": 5,
+   "deleted_stars": 3972,
+   "exact": 3124,
+   "range": 43,
+   "miss": 805,
+   "exact_rate": 0.7865,
+   "found_rate": 0.7973,
+   "mean_hints_after_delete": 0.808
+  },
+  "new": {
+   "pages": 472,
+   "base_hints": 4,
+   "base_certain": 3,
+   "base_pages_with_hint": 4,
+   "deleted_stars": 3972,
+   "exact": 3846,
+   "range": 4,
+   "miss": 122,
+   "exact_rate": 0.9683,
+   "found_rate": 0.9693,
+   "mean_hints_after_delete": 0.978
+  },
+  "transitions": {
+   "exact->exact": 3123,
+   "exact->miss": 1,
+   "miss->exact": 684,
+   "miss->miss": 120,
+   "miss->range": 1,
+   "range->exact": 39,
+   "range->miss": 1,
+   "range->range": 3
+  }
+ }
+}
