@@ -1,13 +1,12 @@
-// 校对页顶栏（经 portal 注入壳层工具栏插槽）：翻页、页清单、页标签、添加新页、字格开关、字头栏、OCR 结果。
+// 校对页顶栏（经 portal 注入壳层工具栏插槽）：翻页、跳页（页码、缩略图）、页标签、添加新页、字格开关、字头栏、OCR 结果。
 // 只管展示与交互，业务动作由 DatasetView 传入。
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronLeft, ChevronRight, ListFilter, Plus, ScanText } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, ScanText } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -18,84 +17,9 @@ import { Separator } from "@/components/ui/separator";
 import { callPageTool } from "@/lib/page-tool";
 import type { PageContinuation } from "./headwords";
 import { HeadwordStrip } from "./HeadwordStrip";
+import { PageJump, StatusDot } from "./PageJump";
+import { PageMinimap } from "./PageMinimap";
 import { LAST_PAGE, PAGE_STATUSES, STATUS_META, statusOf, type PageEntry, type PageStatus } from "./page-entry";
-
-const StatusDot = ({ status, className = "size-1.5" }: { status: PageStatus; className?: string }) => (
-  <span className={`inline-block shrink-0 rounded-full ${className} ${STATUS_META[status].dot}`} />
-);
-
-/** 页清单下拉：按标签筛选（默认全显；只作用于清单列表，翻页仍在全集循环），点一项跳过去 */
-function PageListMenu({ index, idx, title, onGo }: {
-  index: readonly PageEntry[];
-  idx: number;
-  title: string;
-  onGo: (i: number) => void;
-}) {
-  const [filter, setFilter] = useState<ReadonlySet<PageStatus>>(() => new Set(PAGE_STATUSES));
-  const counts = useMemo(() => {
-    const c: Record<PageStatus, number> = { draft: 0, first: 0, final: 0 };
-    for (const p of index) c[statusOf(p)]++;
-    return c;
-  }, [index]);
-  const visible = useMemo(
-    () => index.map((p, i) => ({ p, i })).filter(({ p }) => filter.has(statusOf(p))),
-    [index, filter],
-  );
-  const toggle = (status: PageStatus, on: boolean) =>
-    setFilter((prev) => {
-      const next = new Set(prev);
-      if (on) next.add(status);
-      else next.delete(status);
-      return next;
-    });
-  const entry = index[idx];
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm">
-          {filter.size < PAGE_STATUSES.length ? (
-            <ListFilter className="size-3.5 text-amber-600" aria-label="状态筛选生效中" />
-          ) : null}
-          {entry ? `第 ${idx + 1}/${index.length} 页 · @${entry.page}` : "页码"}
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start">
-        <DropdownMenuLabel className="flex items-center justify-between gap-3">
-          <span>{title} 页清单</span>
-          <span className="text-xs font-normal text-muted-foreground">
-            {visible.length}/{index.length}
-          </span>
-        </DropdownMenuLabel>
-        <div className="flex items-center gap-1 px-1 pb-1">
-          {PAGE_STATUSES.map((s) => (
-            <DropdownMenuCheckboxItem
-              key={s}
-              checked={filter.has(s)}
-              onCheckedChange={(checked) => toggle(s, checked)}
-              onSelect={(e) => e.preventDefault()} // 切筛选不关菜单
-              className="gap-1.5 py-1 pr-6 text-xs"
-            >
-              <StatusDot status={s} />
-              {STATUS_META[s].label}
-              <span className="text-muted-foreground">{counts[s]}</span>
-            </DropdownMenuCheckboxItem>
-          ))}
-        </div>
-        <DropdownMenuSeparator />
-        {visible.map(({ p, i }) => (
-          <DropdownMenuItem key={p.page} onClick={() => onGo(i)}>
-            <StatusDot status={statusOf(p)} />
-            @{p.page} · {STATUS_META[statusOf(p)].label} · {p.image}
-          </DropdownMenuItem>
-        ))}
-        {visible.length === 0 ? (
-          <div className="px-2 py-4 text-center text-xs text-muted-foreground">无匹配页：状态已全部滤除</div>
-        ) : null}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
 
 /** 页标签下拉（只写 manifest.json） */
 function StatusMenu({ entry, disabled, onSet }: {
@@ -171,8 +95,11 @@ function OcrButton({ page }: { page: number | undefined }) {
 export interface DatasetToolbarProps {
   index: readonly PageEntry[];
   idx: number;
-  /** 数据集名（页清单标题） */
-  title: string;
+  /** 显式跳转离开过的页（最近位置），最近的在前 */
+  recent: readonly number[];
+  /** 跳页面板开着；Ctrl+G 打开 */
+  jumpOpen: boolean;
+  onJumpOpenChange: (open: boolean) => void;
   onGo: (i: number) => void;
   onStep: (delta: number) => void;
   /** 加页（或「格式化并初校」）进行中：加页与改标签都停用——两者都整份重写 manifest.json，同时改会丢掉一方 */
@@ -186,7 +113,8 @@ export interface DatasetToolbarProps {
 }
 
 export function DatasetToolbar({
-  index, idx, title, onGo, onStep, busy, nextPage, onAdd, onSetStatus, cells, onToggleCells, continuation,
+  index, idx, recent, jumpOpen, onJumpOpenChange, onGo, onStep, busy, nextPage, onAdd, onSetStatus, cells, onToggleCells,
+  continuation,
 }: DatasetToolbarProps) {
   const entry = index[idx];
   return (
@@ -199,7 +127,8 @@ export function DatasetToolbar({
           <ChevronRight />
         </Button>
       </div>
-      <PageListMenu index={index} idx={idx} title={title} onGo={onGo} />
+      <PageJump index={index} idx={idx} recent={recent} open={jumpOpen} onOpenChange={onJumpOpenChange} onGo={onGo} />
+      <PageMinimap index={index} idx={idx} onGo={onGo} />
       <StatusMenu entry={entry} disabled={busy} onSet={onSetStatus} />
       <Button size="sm" variant="outline" disabled={busy} title={`直接添加下一页 @${nextPage}（封顶 ${LAST_PAGE}）`} onClick={onAdd}>
         <Plus data-icon="inline-start" />

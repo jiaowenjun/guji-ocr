@@ -43,3 +43,18 @@ export const isValidPage = (n: number) => Number.isInteger(n) && n >= 1 && n <= 
 /** 直接添加的下一页：清单最大页 +1，封顶 LAST_PAGE；空清单从 @313 起 */
 export const nextPageOf = (index: readonly PageEntry[] | null) =>
   Math.min(LAST_PAGE, (index?.[index.length - 1]?.page ?? 312) + 1);
+
+/** 从 from 的后一页（1）或前一页（-1）起，头一页标签在 statuses 里的清单位置；到头没有返回 -1 */
+export function findStatus(
+  index: readonly PageEntry[], from: number, direction: 1 | -1, statuses: ReadonlySet<PageStatus>,
+): number {
+  for (let i = from + direction; i >= 0 && i < index.length; i += direction)
+    if (statuses.has(statusOf(index[i]))) return i;
+  return -1;
+}
+
+/** 跳页输入框里的文字 → 页码：只认数字（可带 @、空白、前导零），别的写法返回 null。在不在清单里另算 */
+export function parsePageInput(raw: string): number | null {
+  const m = /^\s*@?\s*(\d{1,5})\s*$/.exec(raw);
+  return m && Number(m[1]) > 0 ? Number(m[1]) : null;
+}

@@ -4,7 +4,7 @@
 // datasets/kangxi-gold/annotations/NNNN.gj，逐处改动记入 datasets/kangxi-gold/edit-history/NNNN.jsonl。
 // 本组件只做接线：数据（use-dataset-data）、当前页（use-page-nav）、自动保存（use-page-autosave）、
 // 改清单的动作（use-dataset-actions）、格式化（format-page）、顶栏（DatasetToolbar）、三栏（DatasetWorkspace）。
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Database } from "lucide-react";
 import { useToolbarSlot } from "@/hooks/use-toolbar-slot";
@@ -16,7 +16,7 @@ import type { ConfirmedPreviews } from "./preview-confirm";
 import { useDatasetActions } from "./use-dataset-actions";
 import { useDatasetIndex, useDatasetText } from "./use-dataset-data";
 import { usePageAutosave } from "./use-page-autosave";
-import { usePageNav } from "./use-page-nav";
+import { useJumpShortcut, usePageNav } from "./use-page-nav";
 
 export type { PageEntry } from "./page-entry";
 
@@ -27,7 +27,11 @@ export function DatasetView({
 }) {
   const { index, config, error, reload, apply } = useDatasetIndex();
   const { texts, ensure, put } = useDatasetText();
-  const { idx, entry, goTo, step, jumpTo } = usePageNav(index);
+  // 停在哪页按数据集 id 记住，下次打开回到这里
+  const { idx, entry, goTo, step, jumpTo, recent } = usePageNav(index, config?.id);
+  const [jumpOpen, setJumpOpen] = useState(false);
+  const openJump = useCallback(() => setJumpOpen(true), []);
+  useJumpShortcut(openJump);
   const page = entry?.page;
   const original = page !== undefined ? texts[page] : undefined;
   const { autosave, edits, text, dirty, saveStatus, onChange, onDocChange, reset, typedCount } =
@@ -82,7 +86,9 @@ export function DatasetView({
           <DatasetToolbar
             index={index}
             idx={idx}
-            title={config?.title ?? "数据集"}
+            recent={recent}
+            jumpOpen={jumpOpen}
+            onJumpOpenChange={setJumpOpen}
             onGo={goTo}
             onStep={step}
             busy={actions.busy}
