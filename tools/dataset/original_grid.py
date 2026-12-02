@@ -104,7 +104,11 @@ def scan_original(image, *, rings=False):
     quad = [[x * sx, y * sy] for x, y in evidence.pop("quad")]
     body_frame.validate_quad(quad, gray.shape)
     dx, dy = frame_delta(baseline["bands"], quad) if baseline else (float("inf"), float("inf"))
-    repair_x, repair_y = dx > 0.55, dy > 0.55
+    repair_y = dy > 0.55
+    # A baseline whose frame misses the measured rules vertically came from weak legacy
+    # line evidence; its columns are no better, so a smaller horizontal gap is repaired too
+    # (@1717: bottom 2.7 rows off, rightmost column 0.33 small column short of the rule).
+    repair_x = dx > 0.55 or (repair_y and dx > 0.2)
     frame = body_frame.BodyFrame(quad, "original-rules", "inner-rule", diagnostics=evidence)
     if repair_x or repair_y:
         with detection_scale(sx, frame_search=False):

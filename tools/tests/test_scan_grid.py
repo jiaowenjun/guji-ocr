@@ -481,6 +481,60 @@ class ScanGridTests(unittest.TestCase):
         self.assertAlmostEqual(quad[1:3, 0].mean(), 971, delta=4)
         self.assertAlmostEqual(quad[2:, 1].mean(), 1721, delta=6)
 
+    def test_original_1716_left_rule_with_one_sparse_dashed_quarter_keeps_the_bottom(self):
+        # The left inner rule's dashes thin out over its top quarter (coverage ~0.27).
+        # With no left rule, the absolute-mode frame took a bottom edge ~2867px (full
+        # scale) and the vertical repair pulled the grid's lower edge up into the text.
+        mode, quad = self._original_frame(1716)
+        self.assertEqual(mode, 'contrast')
+        self.assertAlmostEqual(quad[[0, 3], 0].mean(), 69, delta=4)
+        self.assertAlmostEqual(quad[2:, 1].mean(), 1732, delta=6)
+
+    def _scan_original_with(self, baseline_bottom):
+        # 1717's geometry: measured frame x 236–1787; legacy baseline columns 268–1757
+        # (rightmost 0.33 small column short of the rule); frame-guided columns reach 1785.
+        import original_grid
+        width, height = 1893, 3280
+        sx = width / 1130
+        quad = [[236, 682], [1787, 682], [1787, 2918], [236, 2918]]
+
+        def bands(left, right, bottom):
+            edges = np.linspace(right, left, 9)
+            return [[edges[i + 1], 690, edges[i], bottom] for i in range(8)]
+
+        calls = []
+
+        def band_boxes(gray, w, h, prepared=None, **_):
+            calls.append(prepared)
+            return bands(268, 1785, 2916) if prepared else bands(268, 1757, baseline_bottom)
+
+        def cells(gray, boxes):
+            return {'ok': True, 'width': width, 'height': height, 'bands': boxes,
+                    'large_rows': [[] for _ in boxes], 'centered_rows': [[] for _ in boxes]}
+
+        with patch('scan_grid.band_boxes', band_boxes), \
+                patch.object(original_grid, 'cells', cells), \
+                patch.object(original_grid, 'find_frame',
+                             lambda gray, hint: {'quad': [[x / sx, y / sx] for x, y in quad]}), \
+                patch.object(original_grid, 'image_at_detection_scale', lambda image, grid: (None, grid['bands'], (1, 1))), \
+                patch.object(original_grid, 'structure', lambda scaled, bands: {'reject_reason': None, 'paired_rows': 80}), \
+                patch.object(original_grid, 'supplemental_large', lambda scaled, bands, large: (large, [])), \
+                patch.object(original_grid, 'refine', lambda image, grid: (grid, {'reject_reason': None, 'shifts': []})):
+            grid = original_grid.scan_original(Image.new('L', (width, height), 255))
+        return grid, calls
+
+    def test_original_1717_vertically_wrong_baseline_also_repairs_a_smaller_horizontal_gap(self):
+        grid, calls = self._scan_original_with(baseline_bottom=3150)  # 2.7 rows below the rule
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'xy')
+        self.assertAlmostEqual(grid['bands'][0][2], 1785)
+        self.assertAlmostEqual(grid['bands'][0][3], 2916)
+
+    def test_original_vertically_sound_baseline_keeps_its_columns_within_half_a_column(self):
+        grid, calls = self._scan_original_with(baseline_bottom=2916)
+        self.assertEqual(calls, [None])
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], '')
+        self.assertAlmostEqual(grid['bands'][0][2], 1757)
+
     def test_p578_sparse_text_keeps_the_full_page_width(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'
         with tempfile.TemporaryDirectory() as temp:

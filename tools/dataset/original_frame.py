@@ -36,10 +36,11 @@ def ink_mask(gray, mode):
     return ((gray.astype(np.float32) < background - 18) & (gray < 200)).astype(np.uint8)
 
 
-def ridge_lines(mask, lo, hi, vertical, core_width=3):
+def ridge_lines(mask, lo, hi, vertical, core_width=3, weakest=0.3):
     """Enumerate long narrow ink strokes by vectorized slope search, including broken/faint lines.
 
     core_width is the across-line tolerance of the core trace; flanks stay on the raw mask.
+    weakest is the floor for a vertical rule's faintest quarter.
     """
     n = mask.shape[1 if vertical else 0]
     coords = np.arange(round(lo), round(hi), 3)
@@ -86,10 +87,10 @@ def ridge_lines(mask, lo, hi, vertical, core_width=3):
         trace = (coremask[coords, path] if vertical else coremask[path, coords]) > 0
         changes = np.flatnonzero(np.diff(np.r_[False, trace, False].astype(int)))
         longest = max(changes[1::2] - changes[::2], default=0) * 3
-        # Every quarter must carry the rule, but one quarter may be faint (worn lower
-        # stretch of a dashed inner rule): three quarters >= 0.45, the weakest >= 0.3.
+        # Every quarter must carry the rule, but one quarter may be faint (worn stretch
+        # of a dashed inner rule): three quarters >= 0.45, the weakest >= `weakest`.
         quarters = sorted(part.mean() for part in np.array_split(trace, 4))
-        if vertical and (longest < (hi - lo) / 12 or quarters[1] < 0.45 or quarters[0] < 0.3):
+        if vertical and (longest < (hi - lo) / 12 or quarters[1] < 0.45 or quarters[0] < weakest):
             continue
         out.append(
             {
@@ -152,11 +153,11 @@ def _find_frame(gray, hint, mode):
             height = bottom["y"] - top["y"]
             if not 0.5 * H < height < 0.82 * H:
                 continue
-            def verticals(core_width=3):
+            def verticals(**tolerance):
                 vlines = [
                     {**v, "x": v["a"] * (top["y"] + bottom["y"]) / 2 + v["b"]}
                     for v in ridge_lines(
-                        mask, top["y"] + height * 0.12, bottom["y"] - height * 0.12, True, core_width
+                        mask, top["y"] + height * 0.12, bottom["y"] - height * 0.12, True, **tolerance
                     )
                 ]
                 return (
@@ -166,10 +167,11 @@ def _find_frame(gray, hint, mode):
 
             lefts, rights = verticals()
             if not lefts or not rights:
-                # A long inner rule can bow a pixel or two with the paper (worn, dashed rule
-                # beside the spine) and miss the straight core. Only a side with no rule at
-                # all gets ±2px tolerance, so strict rules elsewhere keep their geometry.
-                bowed_lefts, bowed_rights = verticals(5)
+                # The dashed inner rule beside the spine can bow a pixel or two with the
+                # paper and miss the straight core (@1710), or its dashes thin out over one
+                # quarter (@1716). Only a side with no rule at all gets ±2px tolerance and a
+                # lower floor for that quarter, so strict rules elsewhere keep their geometry.
+                bowed_lefts, bowed_rights = verticals(core_width=5, weakest=0.2)
                 lefts, rights = lefts or bowed_lefts, rights or bowed_rights
             for left in lefts:
                 for right in rights:
