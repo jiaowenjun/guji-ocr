@@ -69,6 +69,13 @@ def frame_delta(bands, quad):
     return float(dx), float(dy)
 
 
+def overhang(bands, quad):
+    """How far the outer columns reach past the measured side rules, in small columns (0 if inside)."""
+    q = np.asarray(quad)
+    cw = np.mean(q[[1, 2], 0] - q[[0, 3], 0]) / 16
+    return float(max(0, q[[0, 3], 0].mean() - bands[-1][0], bands[0][2] - q[[1, 2], 0].mean()) / cw)
+
+
 def scan_original(image, *, rings=False):
     from scan_grid import band_boxes
 
@@ -108,7 +115,9 @@ def scan_original(image, *, rings=False):
     # A baseline whose frame misses the measured rules vertically came from weak legacy
     # line evidence; its columns are no better, so a smaller horizontal gap is repaired too
     # (@1717: bottom 2.7 rows off, rightmost column 0.33 small column short of the rule).
-    repair_x = dx > 0.55 or (repair_y and dx > 0.2)
+    # Text never lies outside the inner rule: columns reaching past it into the margin or
+    # the 版心 are repaired from a smaller gap (@1813: rightmost 0.40 small column outside).
+    repair_x = dx > 0.55 or (repair_y and dx > 0.2) or (baseline and overhang(baseline["bands"], quad) > 0.3)
     frame = body_frame.BodyFrame(quad, "original-rules", "inner-rule", diagnostics=evidence)
     if repair_x or repair_y:
         with detection_scale(sx, frame_search=False):

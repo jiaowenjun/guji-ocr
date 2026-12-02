@@ -95,7 +95,7 @@ import kangxi_store  # noqa: E402
 import paths  # noqa: E402
 from kangxi_entry_parser import entry_card, resolve_entry  # noqa: E402
 from kangxi_semantics import (  # noqa: E402
-    IGNORED, _line_tokens, find_host_marks, strip_guwen_prefix, section_heading,
+    IGNORED, RULES, _line_tokens, find_host_marks, strip_guwen_prefix, section_heading,
 )
 import run_timing  # noqa: E402 —— 加页／预取分步耗时记录（tools/dataset/run_timing.py）
 import glyph_notes  # noqa: E402 —— 站点字形按语起草时改成 //： 注释（tools/dataset/glyph_notes.py）
@@ -1969,6 +1969,71 @@ def _draft_bands(
     return bands, counts
 
 
+_HEAD_LINE = re.compile(r"^#([^*#(\s])$")
+_STRAY_MAX = 6  # 部首页页首允许当作残字处理的续文字数（归一化）
+
+
+def _radical_juan(radical: str, store: kangxi_store.KangxiStore) -> str | None:
+    """部首字头所在的卷（「卯集上」）；站点 juan 字段缺失（玄部）时为 None"""
+    detail = entry_detail(radical, store)
+    juan = (detail or {}).get("juan") or ""
+    return juan.strip("〈〉 ") or None
+
+
+def _radical_of(head: str, store: kangxi_store.KangxiStore) -> str | None:
+    """字头是某部的部首字头时返回那个部首（214 部首表里的写法），否则 None。
+    部首表之外、余画为 0 的是本书部首的另一种字形（@1408 的「𡯁」，部首表作「尢」）"""
+    radicals = RULES["radicals"]
+    if head in radicals:
+        return head
+    detail = entry_detail(head, store) or {}
+    radical = detail.get("radical")
+    ok = isinstance(radical, str) and len(radical) == 1 and radical in radicals  # 部首表是一串字
+    return radical if ok and str(detail.get("extra_strokes")) == "0" else None
+
+
+def _open_radical_page(bands: list[list[str]], radical_of, juan_of) -> tuple[list[list[str]], list[str]]:
+    """部的第一页：在页首字头前加标题带（纯函数；radical_of 字头→部首或 None，juan_of 部首→卷名或 None）。
+    返回 (新的带序列, 加上的标题行)，不是部的第一页时原样返回、标题行为空。
+
+    部题行 #**X部$ 与校对页工具栏「插入标题行」同一判定（insert-heading.ts），X 用页首字头本身的写法：
+    初校 36/36 个页首是部首字头的页都手工插了它，一字不差。卷的第一个部（卷名与前一个部不同）再加
+    书名、卷名两行 #康熙字典$、#*卯集上$（初校 6 例）；站点缺卷名的部（玄部）跳过不比。
+    原书新部另起一页，部首字头前面若有几个字的续文（@1330「𤲶。」、@1636「𤳊。」，初校时都被删掉），
+    它们不在本页：改成注释留底（应属上一页末，或是站点多出的字）。续文超过几个字的，本页就不是部的
+    第一页，不加标题。"""
+    def content(line: str) -> bool:
+        return bool(line.strip()) and not line.strip().startswith("//")
+
+    # 第一个字头行（残字可能与它同在一带：@1330 的「𤲶。⏎#宀」）
+    at = next(((bi, li) for bi, band in enumerate(bands) for li, line in enumerate(band)
+               if _HEAD_LINE.match(line.strip())), None)
+    if at is None:
+        return bands, []
+    bi, li = at
+    # 先看页首续文的长短：多数页首是上一页的长续文，不必再查字头
+    before = [*(line for band in bands[:bi] for line in band), *bands[bi][:li]]
+    lead = [line for line in before if content(line)]
+    if len(_norm("".join(lead))) > _STRAY_MAX:
+        return bands, []
+    head = _HEAD_LINE.match(bands[bi][li].strip()).group(1)
+    radical = radical_of(head)
+    if not radical:
+        return bands, []
+    radicals = RULES["radicals"]
+    titles: list[str] = []
+    juan = juan_of(radical)
+    if juan:
+        prior = next((j for j in (juan_of(r) for r in reversed(radicals[:radicals.index(radical)])) if j), None)
+        if prior != juan:
+            titles += ["#康熙字典$", f"#*{juan}$"]
+    titles.append(f"#**{head}部$")
+    kept = [line for line in before if line.strip() and not content(line)]  # 原有的注释行照留
+    if lead:
+        kept.append(f"// 部首页页首的续文「{''.join(lead)}」：原书新部另起一页，它应属上一页末或是站点多出的字，请核对后删除本行")
+    return [*([kept] if kept else []), *([t] for t in titles), bands[bi][li:], *bands[bi + 1:]], titles
+
+
 def build_draft_gj(
     page: int,
     store: kangxi_store.KangxiStore,
@@ -2018,6 +2083,12 @@ def build_draft_gj(
         with run_timing.stage("draft.regroup", page=page):
             bands, note = ocr_regroup_bands(page, bands)
         notes.append(note)
+
+    bands, titles = _open_radical_page(
+        bands, lambda head: _radical_of(head, store), lambda radical: _radical_juan(radical, store))
+    if titles:
+        counts["titles"] = len(titles)
+        notes.append("页首是部首：已加" + "、".join(titles))
 
     # 不写首行草稿注释：页状态以 manifest status 为准，且人工校对页同样
     # 直接以 @页码 开头（若日后加回头注，注释与 @页码 间必须空行，否则

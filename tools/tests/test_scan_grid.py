@@ -490,13 +490,14 @@ class ScanGridTests(unittest.TestCase):
         self.assertAlmostEqual(quad[[0, 3], 0].mean(), 69, delta=4)
         self.assertAlmostEqual(quad[2:, 1].mean(), 1732, delta=6)
 
-    def _scan_original_with(self, baseline_bottom):
-        # 1717's geometry: measured frame x 236–1787; legacy baseline columns 268–1757
-        # (rightmost 0.33 small column short of the rule); frame-guided columns reach 1785.
+    def _scan_original_with(self, baseline_bottom, frame_x=(236, 1787), baseline_x=(268, 1757),
+                            repaired_x=(268, 1785)):
+        # Defaults are 1717's geometry: legacy baseline columns 268–1757 (rightmost 0.33
+        # small column short of the rule); frame-guided columns reach 1785.
         import original_grid
         width, height = 1893, 3280
         sx = width / 1130
-        quad = [[236, 682], [1787, 682], [1787, 2918], [236, 2918]]
+        quad = [[frame_x[0], 682], [frame_x[1], 682], [frame_x[1], 2918], [frame_x[0], 2918]]
 
         def bands(left, right, bottom):
             edges = np.linspace(right, left, 9)
@@ -506,7 +507,7 @@ class ScanGridTests(unittest.TestCase):
 
         def band_boxes(gray, w, h, prepared=None, **_):
             calls.append(prepared)
-            return bands(268, 1785, 2916) if prepared else bands(268, 1757, baseline_bottom)
+            return bands(*repaired_x, 2916) if prepared else bands(*baseline_x, baseline_bottom)
 
         def cells(gray, boxes):
             return {'ok': True, 'width': width, 'height': height, 'bands': boxes,
@@ -534,6 +535,18 @@ class ScanGridTests(unittest.TestCase):
         self.assertEqual(calls, [None])
         self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], '')
         self.assertAlmostEqual(grid['bands'][0][2], 1757)
+
+    def test_original_1813_columns_reaching_past_the_side_rule_are_repaired(self):
+        # Rule x 251–1772; the baseline's rightmost column ends at 1811, 0.40 small column
+        # into the margin beside the 版心, though the overall gap stays under 0.55.
+        grid, calls = self._scan_original_with(2916, (251, 1772), (240, 1811), (252, 1772))
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'x')
+        self.assertAlmostEqual(grid['bands'][0][2], 1772)
+
+    def test_original_columns_slightly_past_the_rule_are_kept(self):
+        grid, calls = self._scan_original_with(2916, (251, 1772), (240, 1795), (252, 1772))
+        self.assertEqual(calls, [None])
+        self.assertAlmostEqual(grid['bands'][0][2], 1795)
 
     def test_p578_sparse_text_keeps_the_full_page_width(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'
