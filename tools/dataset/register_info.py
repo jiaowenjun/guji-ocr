@@ -205,7 +205,8 @@ def _starts_radical(events: list[tuple]) -> bool:
 
 def register_info(pages, strokes=None) -> dict[int, dict]:
     """逐页推书脑信息。pages 是页号 → .gj 全文（带 @页码 行）；要从数据集开头给起，卷名、部首、
-    余画组都从前面的页延续下来。strokes 是可选的字头 → 余画查询（如爬取库的 extra_strokes）：
+    余画组都从前面的页延续下来。strokes 是可选的字头余画查询 strokes(字头, 页号)（如
+    kangxi_page_tool.head_strokes；同一字头在书里几处收录时余画随页而异，所以带页号）：
     部首开头没有圈的那一组原书不标，有查询就按字头自己的余画定，没有就按第一个数字圈的前一组推。
     返回页号 → dict：
     kind    'blank'（没有正文）/ 'mulu'（卷首总目页）/ 'text'
@@ -240,7 +241,7 @@ def register_info(pages, strokes=None) -> dict[int, dict]:
         values = set()
         for page, index in unlabeled:
             host = out[page]['hosts'][index]
-            value = strokes(host) if strokes and host else None
+            value = strokes(host, page) if strokes and host else None
             if value:
                 values.add(value)
         if not values and first is not None:

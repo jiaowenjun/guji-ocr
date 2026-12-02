@@ -173,5 +173,82 @@ class CachedSourceIntegrationTest(unittest.TestCase):
         self.assertEqual("".join(continuation), original[24:])
 
 
+def legacy_row(head, html=None):
+    """entries 表的一行，现存全库的形状：v1 旧记录（顶层字段是搜索页上第一张卡的）＋存档 HTML"""
+    return {"codepoint": ord(head), "sword": head, "record_json": json.dumps(FIXTURES[head]["legacy"]),
+            "raw_html": FIXTURES[head]["html"] if html is None else html}
+
+
+def meta_card(head, svg, *, page, nth, strokes=(3, 8, 11), code=True):
+    """只有元数据的一张卡，照站上的次序：缩略图 → 部首、笔画、统一碼、卷別、两版的页位 → 正文"""
+    lines = [f'<img src=../kxzt/{svg}>', f'<font48>{head}</font48>部首：弓<br>']
+    if strokes:
+        lines.append(f'部首筆畫：{strokes[0]}<br>部外筆畫：{strokes[1]}<br>總筆畫：{strokes[2]}<br>')
+    if code:
+        lines.append(f'统一碼：{ord(head):X}<br>')
+    lines.append(f'卷別：〈寅集下〉 <br><a href=/v2/index.php?page={page}>武英殿本</a>：{page}頁，第{nth}字')
+    lines.append('<p><font20><font color=000000>巨良切。<P align=\'right\'>《論壇交流》</p>')
+    return "\n".join(lines)
+
+
+class CardMetadataTest(unittest.TestCase):
+    """字头的部首、笔画按字头＋页位从来源卡取（page_cards / entry_card），不看正文：库里存的全是 v1 旧记录，
+    顶层字段是搜索页上第一张卡的，未必是搜索字自己的。"""
+
+    def test_search_word_takes_its_own_card_not_the_variant_in_front(self):
+        # 搜索 强，异体 強 在前：旧记录的「部外 8／總 11」和页位都是 強 的；@1722 的圈注曾因此报「余画是 8」
+        legacy = FIXTURES["强"]["legacy"]
+        self.assertEqual((legacy["extra_strokes"], legacy["total_strokes"], legacy["wuying_edition"]), (8, 11, {"page": 1720, "nth_char": 3}))
+        card = parser.entry_card(legacy_row("强"), ord("强"))
+        self.assertEqual({k: card[k] for k in parser.CARD_FIELDS},
+                         {"head": "强", "radical": "弓", "radical_strokes": 3, "extra_strokes": 9, "total_strokes": 12,
+                          "juan": "〈寅集下〉", "wuying_edition": {"page": 1722, "nth_char": 4}})
+
+    def test_headword_entered_twice_is_told_apart_by_page(self):
+        cards = parser.page_cards(FIXTURES["𠂳"]["html"])
+        self.assertEqual([(c["head"], c["radical"], c["extra_strokes"], c["wuying_edition"]["page"]) for c in cards],
+                         [("𠂳", "糸", 4, 4396), ("𠂳", "丿", 7, 350)])
+        row = legacy_row("𠂳")
+        # 不给页位：两处收录选不出唯一的一张，仍是旧记录（第一处）
+        self.assertEqual(parser.entry_card(row, ord("𠂳"))["extra_strokes"], 4)
+        self.assertEqual(parser.entry_card(row, ord("𠂳"), page=350)["extra_strokes"], 7)
+        self.assertEqual(parser.entry_card(row, ord("𠂳"), page=4396)["extra_strokes"], 4)
+        # 页号不是它任一处收录的页（只是续文或互见）：只按字头选，仍选不出
+        self.assertEqual(parser.entry_card(row, ord("𠂳"), page=999)["extra_strokes"], 4)
+
+    def test_card_carrying_another_cards_thumbnail_is_still_read(self):
+        # 厜 在 749 頁（餘 8）与 752 頁（餘 10）各有一条，站方给第一条挂了第二条的缩略图：_cards 不认它，
+        # 它的笔画数却是真的
+        html = FIXTURES["厜"]["html"]
+        self.assertEqual(len(parser.parse_detail(html, "厜")["cards"]), 1)
+        self.assertEqual([(c["wuying_edition"]["page"], c["extra_strokes"]) for c in parser.page_cards(html)], [(749, 8), (752, 10)])
+        self.assertEqual(parser.entry_card(legacy_row("厜"), ord("厜"), page=749)["extra_strokes"], 8)
+        self.assertEqual(parser.entry_card(legacy_row("厜"), ord("厜"), page=752)["extra_strokes"], 10)
+
+    def test_segment_without_codepoint_or_edition_is_not_a_card(self):
+        for head, svg in (("強", "1000s/1720-03-07519-5F37.svg"), ("强", "1000s/1722-04-07523-5F3A.svg")):
+            self.assertEqual(parser.page_cards(meta_card(head, svg, page=1, nth=1, code=False)), [])
+        without_mark = meta_card("强", "1000s/1722-04-07523-5F3A.svg", page=1722, nth=4).split("武英殿本")[0]
+        self.assertEqual(parser.page_cards(without_mark), [])
+        # 没有缩略图的元数据块也不是卡
+        self.assertEqual(parser.page_cards(meta_card("强", "x.svg", page=1722, nth=4).replace("<img src=../kxzt/x.svg>", "")), [])
+
+    def test_falls_back_to_the_record_when_no_unique_card(self):
+        row = legacy_row("强")
+        # 页上没有这个字头的卡（站方未收）：用记录顶层的
+        self.assertEqual(parser.entry_card(row, ord("弸")), {k: FIXTURES["强"]["legacy"].get(k) for k in parser.CARD_FIELDS})
+        # 没有存档 HTML：同样
+        row["raw_html"] = None
+        self.assertEqual(parser.entry_card(row, ord("强"))["extra_strokes"], 8)
+        self.assertIsNone(parser.entry_card(None, ord("强")))
+
+    def test_own_card_without_strokes_does_not_borrow_another_cards(self):
+        # 自己那张卡唯一但没有笔画数：就是没有，不拿同页别的卡的
+        html = "\n".join([meta_card("強", "1000s/1720-03-07519-5F37.svg", page=1720, nth=3),
+                          meta_card("强", "1000s/1722-04-07523-5F3A.svg", page=1722, nth=4, strokes=None)])
+        card = parser.entry_card(legacy_row("强", html), ord("强"))
+        self.assertEqual((card["head"], card["extra_strokes"], card["wuying_edition"]), ("强", None, {"page": 1722, "nth_char": 4}))
+
+
 if __name__ == "__main__":
     unittest.main()

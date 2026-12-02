@@ -44,6 +44,8 @@ const books = new Map<number, Book>();
 let strokeTable: Record<number, number | null> = {};
 let strokeOutages = 0;
 let strokeCalls = 0;
+/** 发出的余画查询（请求体）：同一字头几处收录时余画随页而异，请求须带本页页号 */
+const strokeRequests: Array<{ codepoints?: number[]; page?: number }> = [];
 /** 应答里不带余画字段（接口出错时的样子） */
 let strokeMalformed = false;
 /** 发出的保存请求（按先后）；saveBehavior 是服务端对它的处置 */
@@ -95,7 +97,7 @@ const typed = (source: string, hint: { insertAt: number | null; insert: string }
 beforeEach(() => {
   revealPosition.mockReset().mockImplementation((position: number) => editor.onCursor?.(position));
   insertText.mockReset();
-  strokeTable = {}; strokeOutages = 0; strokeCalls = 0; strokeMalformed = false;
+  strokeTable = {}; strokeOutages = 0; strokeCalls = 0; strokeMalformed = false; strokeRequests.length = 0;
   saves.length = 0; saveBehavior = "ok"; held.length = 0;
   localStorage.clear();
   vi.clearAllMocks();
@@ -103,9 +105,10 @@ beforeEach(() => {
   vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
     if (url === "/dataset/page-tool") {
-      const body = JSON.parse(String(init?.body)) as { action?: string; codepoints?: number[] };
+      const body = JSON.parse(String(init?.body)) as { action?: string; codepoints?: number[]; page?: number };
       if (body.action === "crawl-strokes") {
         strokeCalls += 1;
+        strokeRequests.push(body);
         if (strokeOutages > 0) { strokeOutages -= 1; throw new Error("database is locked"); }
         if (strokeMalformed) return { ok: true, json: async () => ({ ok: true }) };
         return { ok: true, json: async () => ({ ok: true, strokes: Object.fromEntries((body.codepoints ?? []).map((cp) => {
@@ -259,6 +262,19 @@ describe("原图圈注（数据集校对区）", () => {
     await act(async () => (rings()[0] as HTMLButtonElement).click());
     expect(insertText.mock.calls).toEqual([[draft.indexOf("#甲"), "#()"]]);
     expect(revealPosition).toHaveBeenLastCalledWith(draft.indexOf("#甲") + 2);
+  });
+
+  it("余画查询带上本页页号：同一字头几处收录时余画随页而异，后端按页位取卡", async () => {
+    // 𠂳 在书里两处收录（@350 丿部餘 7、@4396 糸部餘 4），爬取库的旧记录只存了第一处（4）：
+    // 请求不带页号时 @350 的圈注会被拿去跟 4 核对而误报冲突。这里页号是夹具的第 1 页
+    const reference = "@1\n\n#(七)𠂳\n乙乙乙乙\n";
+    const draft = uncircled(reference);
+    strokeTable = strokesOf({ "𠂳": 7 });
+    await openPage(draft, reference);
+    await flush();
+    expect(strokeRequests.map(({ codepoints, page }) => ({ codepoints, page })))
+      .toEqual([{ codepoints: ["𠂳".codePointAt(0)], page: 1 }]);
+    expect(rings()[0].textContent).toBe("七");
   });
 
   it("余画查询失败：落点拿不准的数字圈先显示 ?，自动重试成功后给出数字", async () => {

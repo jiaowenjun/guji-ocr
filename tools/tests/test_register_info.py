@@ -130,13 +130,17 @@ class RegisterInfoTest(unittest.TestCase):
         # 没有查询：第一个数字圈（三）的前一组；两组并列写
         self.assertEqual(ri.register_info(pages)[400]['strokes'], '二畫 三畫')
         # 有查询：㓅 自己的余画是 2
-        info = ri.register_info(pages, strokes=lambda ch: {'㓅': 2}.get(ch))
+        info = ri.register_info(pages, strokes=lambda ch, page: {'㓅': 2}.get(ch))
         self.assertEqual(info[400]['seq'], [None, 2, 3])
         self.assertEqual(info[400]['strokes'], '二畫 三畫')
         # 刀部：部首自身的 0 画变体（刂）不计，刃 一畫
         pages = {400: page(400, "#*子集下$\n\n#**刀部$\n\n#刀\n文\n\n#刁\n文\n\n#刂\n文\n\n#刃\n文")}
-        info = ri.register_info(pages, strokes=lambda ch: {'刁': 0, '刂': 0, '刃': 1}.get(ch))
+        info = ri.register_info(pages, strokes=lambda ch, page: {'刁': 0, '刂': 0, '刃': 1}.get(ch))
         self.assertEqual((info[400]['seq'], info[400]['strokes']), ([None, 1, 1, 1], '一畫'))
+        # 查询带页号：同一字头在书里几处收录时余画随页而异
+        asked = []
+        ri.register_info(pages, strokes=lambda ch, page: asked.append((ch, page)) or {'刁': 0, '刂': 0, '刃': 1}.get(ch))
+        self.assertEqual(asked, [('刁', 400), ('刂', 400), ('刃', 400)])
 
     def test_radical_only_page_has_no_strokes_line(self):
         pages = {400: page(400, "#*子集中$\n\n#**人部$\n\n#人\n古文：\n#𠔽\n文")}
@@ -187,7 +191,7 @@ class PageToolCommandTest(unittest.TestCase):
             def get_entry(self, cp):
                 self.asked.append(chr(cp))
                 # 冫部开头没有圈的 㓅 是二畫
-                return {"record_json": json.dumps({"extra_strokes": 2})} if chr(cp) == "㓅" else None
+                return {"record_json": json.dumps({"extra_strokes": 2}), "raw_html": None} if chr(cp) == "㓅" else None
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -216,6 +220,25 @@ class PageToolCommandTest(unittest.TestCase):
                 # 预览里的圈不改变余画时不算待确定
                 mid = kpt.cmd_register_info(606, page(606, "#(六)凌\n文"), store=store, preview=page(606, "#(六)凌\n文\n\n#(六)凍\n文"))
                 self.assertEqual((mid["strokes"], mid["strokesPending"]), ("六畫", False))
+
+    def test_strokes_follow_the_page_for_a_headword_entered_twice(self):
+        # 𠂳 两处收录：350 頁（丿部餘 7）、4396 頁（糸部餘 4）。部首开头无圈的一组按本页页号查字头余画；
+        # 库里是 v1 旧记录，只存了第一处（4），不带页号两页都会推成「四畫」
+        import json
+        import tempfile
+        from unittest.mock import patch
+        import kangxi_page_tool as kpt
+        fixture = json.loads((Path(__file__).parent / "fixtures/kangxi-entry-cards.json").read_text(encoding="utf-8"))["𠂳"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            db = root / "crawl.sqlite3"
+            kpt.kangxi_store.KangxiStore(db).save_entry("𠂳", fixture["legacy"], raw_html=fixture["html"])
+            read = kpt.kangxi_store.KangxiStore(db, readonly=True)
+            with patch.object(kpt, "ANNOTATIONS", root):
+                def strokes_at(page_no, radical):
+                    text = page(page_no, f"#*未集中$\n\n#**{radical}部$\n\n#{radical}\n文\n\n#𠂳\n文\n\n#(十一)甲\n文")
+                    return kpt.cmd_register_info(page_no, text, store=read)["strokes"]
+                self.assertEqual((strokes_at(350, "丿"), strokes_at(4396, "糸")), ("七畫 十一畫", "四畫 十一畫"))
 
 
 if __name__ == '__main__':

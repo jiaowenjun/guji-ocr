@@ -1,6 +1,7 @@
 """按来源卡片解析康熙字典详情；保留原文、来源身份及附带子段。
 
 纯解析模块，无网络或数据库写入。旧 record 可从已保存 HTML 按需升级。
+字头的部首、笔画等元数据按字头＋页位从卡片取（entry_card），不受正文映射的限制。
 """
 from __future__ import annotations
 
@@ -18,6 +19,10 @@ import urllib.parse
 PARSER_VERSION = 2
 PARA_SEP = "\ueab1"
 DETAIL_TEMPLATE = "https://www.kangxizidian.com/search/index_v.php?stype=Word&sword={sword}&detail=y"
+# 来源卡从字头缩略图起（_cards 与 page_cards 按它分段）
+CARD_IMAGE = re.compile(r"<img\b[^>]*\bsrc\s*=\s*['\"]?(?:\.\./|/)*kxzt/([^\s'\">]+\.svg)['\"]?[^>]*>", re.I)
+# 卡的元数据块到这一处为止（部首、笔画、统一碼、卷別、两版的页位都在它前面）
+CARD_MARK = re.compile(r"武英殿本</a>：(\d+)頁，第(\d+)字", re.I)
 
 
 def _plain(text):
@@ -116,9 +121,7 @@ def _legacy_detail(source, sword):
 
 def _cards(source):
     # 只认字头缩略图，不按外围重复的 cornerbody div 划分（其中有广告）。
-    images = list(re.finditer(
-        r"<img\b[^>]*\bsrc\s*=\s*['\"]?(?:\.\./|/)*kxzt/([^\s'\">]+\.svg)['\"]?[^>]*>",
-        source, re.I))
+    images = list(CARD_IMAGE.finditer(source))
     cards = []
     for i, image in enumerate(images):
         fragment = source[image.end():images[i + 1].start() if i + 1 < len(images) else len(source)]
@@ -289,3 +292,54 @@ def _resolve_cached(record_json, raw_html, sword):
 def resolve_entry(row, *, head=None, page=None, svg=None):
     record = _resolve_cached(row["record_json"], row.get("raw_html"), row["sword"])
     return select_entry(record, head=head, page=page, svg=svg)
+
+
+def page_cards(source):
+    """页上各来源卡的元数据（部首、笔画、统一碼、卷別、页位……），只看元数据：按字头缩略图分段，每段取到
+    「武英殿本：N頁，第M字」为止。不解析正文，也不核对缩略图身份——站方给个别卡挂了同页另一条的缩略图
+    （厜 749 頁那一条挂着 752 頁的图），_cards 不认它，它的笔画数却是真的。字头取卡自己的「统一碼」
+    （与缩略图文件名里的码位逐卡一致）。没有「统一碼」或页位的段不算卡。"""
+    images = list(CARD_IMAGE.finditer(source))
+    cards = []
+    for i, image in enumerate(images):
+        fragment = source[image.end(): images[i + 1].start() if i + 1 < len(images) else len(source)]
+        mark = CARD_MARK.search(fragment)
+        if not mark:
+            continue
+        meta = _metadata(fragment[:mark.end()])
+        try:
+            codepoint = int(meta["unihan"], 16)
+        except (TypeError, ValueError):
+            continue
+        if codepoint > 0x10FFFF or 0xD800 <= codepoint <= 0xDFFF or not meta["wuying_edition"]:
+            continue
+        cards.append({"head": chr(codepoint), **meta})
+    return cards
+
+
+CARD_FIELDS = ("head", "radical", "radical_strokes", "extra_strokes", "total_strokes", "juan", "wuying_edition")
+
+
+def pick_card(cards, codepoint, *, page=None):
+    """来源卡里这个字头的那一张：同一字头在书里几处收录（不同部首、備考）时余画随部首而异，按页位区分；
+    给的页号不是它任一处收录的页（字头在那页只是续文或互见）就只按字头选。选不出唯一的一张返回 None。"""
+    own = [card for card in cards if ord(card["head"]) == codepoint]
+    if page is not None:
+        on_page = [card for card in own if card["wuying_edition"]["page"] == page]
+        own = on_page or own
+    return own[0] if len(own) == 1 else None
+
+
+def entry_card(row, codepoint, *, page=None):
+    """库行的字头元数据（CARD_FIELDS）：按字头（＋页位）从存档 HTML 的来源卡里选。
+
+    v1 旧记录（parser_version 空，现存全库）的顶层字段是全页第一处「部首／部外筆畫」；搜索页上有几张卡时
+    那是第一张卡的，未必是搜索字自己的（强的库存「部外 8」是強的，强自己是 9）。这里不受 select_entry
+    「正文须映射回 og」的限制（og 只含第一张卡的正文，第二张卡永远映射不回去），笔画数在卡片自己的
+    元数据块里，与正文无关。选不出唯一的卡（站方未收这个字、同一字头几处收录而没给页位、没有存档 HTML）
+    时用记录顶层的。零网络、零写盘。row 是 entries 表的一行（sqlite3.Row 或 dict）；None 表示库里没有。"""
+    if row is None:
+        return None
+    record = json.loads(row["record_json"])
+    card = pick_card(page_cards(row["raw_html"]), codepoint, page=page) if row["raw_html"] else None
+    return {k: (card if card is not None else record).get(k) for k in CARD_FIELDS}

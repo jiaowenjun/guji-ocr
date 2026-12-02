@@ -26,6 +26,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kangxi_page_tool as kpt
 import register_info as ri
 import scan_source
 from scan_source import paths
@@ -47,18 +48,19 @@ def manifest_status():
 
 
 def db_strokes():
-    """爬取库的字头 → 余画（extra_strokes）；库里没有这个字返回 None。库打不开就返回 None。"""
+    """爬取库的字头余画查询 strokes(字头, 页号)：按字头＋页位选来源卡（kangxi_page_tool.head_strokes——
+    库里存的顶层字段是搜索页上第一张卡的，搜索字与异体同页、或同一字头几处收录时不对）；库里没有这个字
+    返回 None。库打不开就返回 None。"""
+    store = kpt.kangxi_store.KangxiStore(paths.CRAWL_DB, readonly=True)
     try:
-        con = sqlite3.connect(f'file:{paths.CRAWL_DB}?mode=ro', uri=True)
-        rows = con.execute('select sword, record_json from entries').fetchall()
+        store.get_entry(ord('互'))
     except sqlite3.Error:
         return None
-    table = {}
-    for sword, js in rows:
-        value = json.loads(js).get('extra_strokes')
-        if sword and value is not None:
-            table.setdefault(sword[0], value)
-    return table.get
+
+    def strokes(char, page):
+        record = kpt.head_strokes(store, ord(char[0]), page=page)
+        return record['extra_strokes'] if record else None
+    return strokes
 
 
 def db_ranges():
@@ -88,11 +90,16 @@ def db_info(sample: int = 0):
     的卷页范围定。返回 (页号 → 信息, 抽样页列表)。"""
     con = sqlite3.connect(f'file:{paths.CRAWL_DB}?mode=ro', uri=True)
     cur = con.cursor()
-    records = {cp: json.loads(js) for cp, js in cur.execute('select codepoint, record_json from entries')}
+    # 页上各字头的记录：按字头＋页位选过来源卡（同一字头几处收录时部首、余画随页而异）。整行连存档 HTML 一起
+    # 逐行取，不整库读进内存
+    joined = con.cursor()
+    joined.row_factory = sqlite3.Row
     pages = defaultdict(list)
-    for page, ch, cp in cur.execute('select page, char, codepoint from page_chars order by page, ord'):
-        if ch and cp in records:
-            pages[page].append(records[cp])
+    for row in joined.execute('select pc.page page, pc.char char, pc.codepoint codepoint, e.record_json record_json, '
+                              'e.raw_html raw_html from page_chars pc left join entries e on e.codepoint = pc.codepoint '
+                              'order by pc.page, pc.ord'):
+        if row['char'] and row['record_json'] is not None:
+            pages[row['page']].append(kpt.entry_card(row, row['codepoint'], page=row['page']))
     ranges = db_ranges()
     out = {}
     for page in sorted(pages):

@@ -64,11 +64,12 @@ function starHintsOn(layout: PageLayout, page: number | undefined, grid: ScanGri
 const RING_RETRIES = [1000, 3000, 9000];
 
 /** 圈内数字 = 所标字头的余画：读不出的标签按它补，读出的与它核对，落点拿不准的在候选字头里按它选。
- *  每个待补的圈可能标的字头（落点拿不准时候选都算）一次子进程查完；没查到（查询未返回或失败）为 null */
-function useRingStrokes(base: readonly RingHint[]): HeadStrokes | null {
+ *  每个待补的圈可能标的字头（落点拿不准时候选都算）一次子进程查完；没查到（查询未返回或失败）为 null。
+ *  按本页页号查：同一字头在书里几处收录时余画随页而异 */
+function useRingStrokes(base: readonly RingHint[], page: number | undefined): HeadStrokes | null {
   const headsKey = useMemo(() => [...ringStrokeHeads(base)].join(""), [base]);
   const heads = useMemo(() => new Set([...headsKey]), [headsKey]);
-  const { result, retry } = useCrawlStrokes(heads);
+  const { result, retry } = useCrawlStrokes(heads, page);
   const failed = result.status === "error";
   // 查询失败按间隔自动重试。重试的次数跟着要查的字头清单一起存：清单换了，计数自然从头来
   const [retried, setRetried] = useState({ key: "", count: 0 });
@@ -106,7 +107,7 @@ export function usePagePreviews({ page, text, config, layout, grid }: {
     const current = pageOn(layout.pages, page);
     return grid?.rings?.length && current ? resolveRings(layout.doc, current, grid, source) : [];
   }, [layout, page, grid, source]);
-  const strokes = useRingStrokes(ringBase);
+  const strokes = useRingStrokes(ringBase, page);
   // 余画还没查到：落点拿不准的数字圈先不给数字
   const ringHints = useMemo(() => ringHintsOn(layout, page, grid, source, strokes), [layout, page, grid, source, strokes]);
   const rings = useMemo(() => keepRings(ringHints, dismissedCells), [ringHints, dismissedCells]);

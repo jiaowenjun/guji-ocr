@@ -112,8 +112,10 @@ function datasetPageTool(): Plugin {
           && codepoints.every(cp => Number.isInteger(cp) && cp >= 1 && cp <= 0x10FFFF && !(cp >= 0xD800 && cp <= 0xDFFF))) {
           args = ['crawl-glyphs', '--codepoints', ...codepoints.map(String)]
         } else if (action === 'crawl-strokes' && Array.isArray(codepoints) && codepoints.length > 0 && codepoints.length <= 64
-          && codepoints.every(cp => Number.isInteger(cp) && cp >= 1 && cp <= 0x10FFFF && !(cp >= 0xD800 && cp <= 0xDFFF))) {
-          args = ['crawl-strokes', '--codepoints', ...codepoints.map(String)]
+          && codepoints.every(cp => Number.isInteger(cp) && cp >= 1 && cp <= 0x10FFFF && !(cp >= 0xD800 && cp <= 0xDFFF))
+          // page 可选：同一字头在书里几处收录时余画随页而异，按页位选卡（数据集页号即武英殿本页号）；给了就须有效
+          && (page === undefined || (pageOk && Number(page) >= 1 && Number(page) <= 7738))) {
+          args = ['crawl-strokes', '--codepoints', ...codepoints.map(String), ...(page === undefined ? [] : ['--page', String(page)])]
         } else if (action === 'add' && pageOk) {
           // 「格式化并初校」把「本页标签改为初校」并进加页请求：setStatus = { page, to }
           const relabel = setStatus as { page?: unknown; to?: unknown } | undefined

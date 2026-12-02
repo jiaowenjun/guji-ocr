@@ -68,10 +68,12 @@ export interface HeadwordStrokes {
   total_strokes: number;
 }
 
-/** 按页批量查字头笔画（一次子进程）；未收录字头值为 null（站方缺收如 𫵮/𩙎/𣲝）。 */
-export function useCrawlStrokes(chars: Set<string>) {
+/** 按页批量查字头笔画（一次子进程）；未收录字头值为 null（站方缺收如 𫵮/𩙎/𣲝）。
+ *  page 是这些字头所在的页：同一字头在书里几处收录（不同部首、備考）时余画随页而异，后端按页位选卡
+ *  （数据集页号即武英殿本页号）；不给只按字头选，几处收录的字取不到唯一的卡。 */
+export function useCrawlStrokes(chars: Set<string>, page?: number) {
   return usePageToolQuery<{ strokes: Record<string, HeadwordStrokes | null> }>(
-    chars.size ? JSON.stringify({ action: "crawl-strokes", codepoints: [...chars].map(ch => ch.codePointAt(0)).sort() }) : null,
+    chars.size ? JSON.stringify({ action: "crawl-strokes", codepoints: [...chars].map(ch => ch.codePointAt(0)).sort(), page }) : null,
   );
 }
 

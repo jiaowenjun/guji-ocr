@@ -12,6 +12,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dataset"))
 import kangxi_page_tool as kpt
 
+# 真实存档摘录（kangxi_entry_parser 的夹具）：v1 旧记录＋存档 HTML
+FIXTURES = json.loads((Path(__file__).parent / "fixtures/kangxi-entry-cards.json").read_text(encoding="utf-8"))
+
 
 class CrawlQueriesTest(unittest.TestCase):
     def setUp(self):
@@ -99,6 +102,43 @@ class CrawlQueriesTest(unittest.TestCase):
         for cps in ([0], [0xD800], [0x110000], list(range(65))):
             with self.assertRaises(ValueError):
                 kpt.cmd_crawl_strokes(cps, db_path=self.db)
+
+
+class HeadStrokesTest(unittest.TestCase):
+    """crawl-strokes 的余画按字头＋页位取自来源卡：库里存的全是 v1 旧记录，顶层字段是搜索页上第一张卡的"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.db = Path(self.tmp.name) / "crawl.sqlite3"
+        self.store = kpt.kangxi_store.KangxiStore(self.db)
+
+    def save(self, head):
+        fixture = FIXTURES[head]
+        self.store.save_entry(head, fixture["legacy"], raw_html=fixture["html"])
+
+    def test_search_word_takes_its_own_card_not_the_variant_in_front(self):
+        # 旧记录存的是异体 強 的「部外 8」；强 自己是 9
+        self.save("强")
+        strokes = kpt.cmd_crawl_strokes([ord("强"), ord("弸")], db_path=self.db)["strokes"]
+        self.assertEqual(strokes, {"强": {"radical": "弓", "radical_strokes": 3, "extra_strokes": 9, "total_strokes": 12}, "弸": None})
+
+    def test_page_tells_apart_a_headword_entered_twice(self):
+        # 厜：749 頁餘 8、752 頁餘 10。不给页位选不出唯一的一张，仍是旧记录
+        self.save("厜")
+        query = lambda page=None: kpt.cmd_crawl_strokes([ord("厜")], db_path=self.db, page=page)["strokes"]["厜"]["extra_strokes"]  # noqa: E731
+        self.assertEqual([query(), query(752), query(749), query(999)], [8, 10, 8, 8])
+
+    def test_invalid_page_is_rejected(self):
+        for page in (0, -1, 7739):
+            with self.assertRaises(ValueError):
+                kpt.cmd_crawl_strokes([ord("强")], db_path=self.db, page=page)
+
+    def test_reading_archived_html_does_not_write_the_database(self):
+        self.save("强")
+        before = self.db.read_bytes()
+        self.assertEqual(kpt.cmd_crawl_strokes([ord("强")], db_path=self.db)["strokes"]["强"]["extra_strokes"], 9)
+        self.assertEqual(self.db.read_bytes(), before)
 
 
 if __name__ == "__main__":

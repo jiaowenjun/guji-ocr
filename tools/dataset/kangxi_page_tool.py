@@ -26,6 +26,9 @@
   crawl-heads --page N   只读查询本页爬取字头；heads=null 表示阅读页尚未采集
   crawl-entry --codepoint N
                         只读查询单个码位的词条详情；entry=null 表示未收录
+  crawl-strokes --codepoints N ... [--page N]
+                        只读批量查字头的康熙式笔画（余画=extra_strokes）；同一字头几处
+                        收录时带页号按页位取；未收录为 null
   head-continuation --page N
   register-info --page N    本页书脑下半格（卷名、部首、余画、页码；stdin 可带本页文本）
                         本页页首续文检查（只读）：以前页 .gj 现状算出上一页末字头
@@ -90,7 +93,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crawl"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import kangxi_store  # noqa: E402
 import paths  # noqa: E402
-from kangxi_entry_parser import resolve_entry  # noqa: E402
+from kangxi_entry_parser import entry_card, resolve_entry  # noqa: E402
 from kangxi_semantics import (  # noqa: E402
     IGNORED, _line_tokens, find_host_marks, strip_guwen_prefix, section_heading,
 )
@@ -676,14 +679,13 @@ def cmd_register_info(page: int, text: str | None = None, store: kangxi_store.Ka
             raise ValueError(f"页码不在数据集内：{page}")
     pages = {int(f.stem): f.read_text(encoding="utf-8") for f in sorted(ANNOTATIONS.glob("*.gj"))}
     store = store or kangxi_store.KangxiStore(kangxi_store.DEFAULT_DB, readonly=True)
-    cache: dict[str, int | None] = {}
+    cache: dict[tuple[str, int], int | None] = {}
 
-    def strokes(char: str) -> int | None:
-        if char not in cache:
-            row = store.get_entry(ord(char[0]))
-            record = json.loads(row["record_json"]) if row else None
-            cache[char] = record.get("extra_strokes") if record else None
-        return cache[char]
+    def strokes(char: str, page: int) -> int | None:
+        if (char, page) not in cache:
+            record = head_strokes(store, ord(char[0]), page=page)
+            cache[char, page] = record["extra_strokes"] if record else None
+        return cache[char, page]
 
     info = register_info.register_info({**pages, page: text}, strokes=strokes)[page]
     pending = False
@@ -2681,21 +2683,31 @@ def cmd_crawl_glyphs(codepoints: list[int], *, db_path: Path | None = None) -> d
     return {"ok": True, "glyphs": glyph_urls(codepoints, store)}
 
 
-def cmd_crawl_strokes(codepoints: list[int], *, db_path: Path | None = None) -> dict:
+STROKE_FIELDS = ("radical", "radical_strokes", "extra_strokes", "total_strokes")
+
+
+def head_strokes(store: kangxi_store.KangxiStore, codepoint: int, *, page: int | None = None) -> dict | None:
+    """字头的康熙式笔画四字段，按字头（＋页位）选过来源卡（kangxi_entry_parser.entry_card）；
+    库里没有这个字返回 None。校对页的圈注提示与书脑余画共用。"""
+    card = entry_card(store.get_entry(codepoint), codepoint, page=page)
+    return {k: card.get(k) for k in STROKE_FIELDS} if card else None
+
+
+def cmd_crawl_strokes(codepoints: list[int], *, db_path: Path | None = None, page: int | None = None) -> dict:
     """字头康熙式笔画批量查询；余画=extra_strokes（.gj #(数字) 徽标同口径，
     total_strokes=radical_strokes+extra_strokes）。未收录字头值为 None
-    （如站方缺收的 𫵮 U+2BD6E / 𩙎 U+2964E / 𣲝 U+23C9D）。"""
+    （如站方缺收的 𫵮 U+2BD6E / 𩙎 U+2964E / 𣲝 U+23C9D）。
+
+    库里存的全是 v1 旧记录，顶层字段是搜索页上第一张卡的：搜索字与它的异体同页时取到的是异体的
+    （强 取到 強 的「部外 8」，强自己是 9）。有存档 HTML 就按卡片的「统一碼」取搜索字自己那张；
+    同一字头在书里几处收录（不同部首、備考）时余画随页而异，page 给了（数据集页号即武英殿本页号）
+    按页位选，不给就只按字头选、选不出唯一的一张仍用记录顶层的。"""
     if len(codepoints) > 64 or any(not 1 <= cp <= 0x10FFFF or 0xD800 <= cp <= 0xDFFF for cp in codepoints):
         raise ValueError("无效笔画查询码位（最多 64 字）")
+    if page is not None and not 1 <= page <= 7738:
+        raise ValueError(f"页码 {page} 超出站点范围 1-7738")
     store = kangxi_store.KangxiStore(db_path or kangxi_store.DEFAULT_DB, readonly=True)
-    strokes: dict[str, dict | None] = {}
-    for cp in codepoints:
-        row = store.get_entry(cp)
-        record = json.loads(row["record_json"]) if row else None
-        strokes[chr(cp)] = ({k: record.get(k) for k in
-                             ("radical", "radical_strokes", "extra_strokes", "total_strokes")}
-                            if record else None)
-    return {"ok": True, "strokes": strokes}
+    return {"ok": True, "strokes": {chr(cp): head_strokes(store, cp, page=page) for cp in codepoints}}
 
 
 def main() -> int:
@@ -2706,6 +2718,7 @@ def main() -> int:
     cg.add_argument("--codepoints", type=int, nargs="+", required=True)
     cs = sub.add_parser("crawl-strokes")
     cs.add_argument("--codepoints", type=int, nargs="+", required=True)
+    cs.add_argument("--page", type=int, help="这些字头所在的页号（数据集页号即武英殿本页号）：同一字头几处收录时按它选卡")
     a = sub.add_parser("add")
     a.add_argument("--page", type=int, required=True)
     a.add_argument("--set-status", nargs=2, metavar=("PAGE", "TO"),
@@ -2763,7 +2776,7 @@ def main() -> int:
         elif args.cmd == "crawl-glyphs":
             result = cmd_crawl_glyphs(args.codepoints)
         elif args.cmd == "crawl-strokes":
-            result = cmd_crawl_strokes(args.codepoints)
+            result = cmd_crawl_strokes(args.codepoints, page=args.page)
         elif args.cmd == "ocr-fold":
             result = cmd_ocr_fold(args.page)
         elif args.cmd == "ocr-view":
