@@ -21,6 +21,7 @@ export interface FormatRequest {
 }
 
 /** 格式化（一键）：<U+xxxx>编号转写为实际字符、全角及行首半角空格逐个→*、行内半角空格串→*、正文后尾空白清除、
+ *  紧挨在不占格标点前的 * 挪到标点之后（开书名号前／后的 * 落在开书名号前，format-stars.ts）、
  *  ◎→〇、•・→·、〔书名〕→【书名】、全角括号/速记归一、#(X 补右括号、同行重复 # 合并、行首逗号回贴前行大字、自动流式＋均式折行，
  *  保留大小字边界与显式 $ 换列。
  *  格式化即保存（2026-11-15）：不等防抖立刻写盘，缓冲与磁盘同形；没写上时改动留在缓冲里等重试。
@@ -45,7 +46,7 @@ export async function formatPage({ autosave, page, text, layout, confirmed, type
     if ((await saveStep()) === null) return false;
   }
   const source = confirmed?.stars.text ?? text;
-  const { text: formatted, spaces, circles, dots, brackets, codepoints } = formatDocument(source, layout);
+  const { text: formatted, spaces, stars, circles, dots, brackets, codepoints } = formatDocument(source, layout);
   const cut = truncateOverflow(formatted, layout);
   const reformatted = formatted !== source;
   if (!reformatted && !cut && !confirmed) {
@@ -71,6 +72,7 @@ export async function formatPage({ autosave, page, text, layout, confirmed, type
     ...(confirmed ? previewConfirmNotes(confirmed) : []),
     codepoints > 0 ? `<U+xxxx>→字符 ${codepoints} 处` : "",
     spaces > 0 ? `占位空格→* ${spaces} 处` : "",
+    stars > 0 ? `* 归位 ${stars} 处` : "",
     circles > 0 ? `◎→〇 ${circles} 处` : "",
     dots > 0 ? `•・→· ${dots} 处` : "",
     brackets > 0 ? `〔〕→【】 ${brackets} 处` : "",

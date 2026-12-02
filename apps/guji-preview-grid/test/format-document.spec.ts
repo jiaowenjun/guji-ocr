@@ -98,15 +98,15 @@ describe("formatDocument preserves type-size scopes", () => {
   });
   it("reports normalization counts and is idempotent", () => {
     const r = formatDocument("@2\n\n甲　乙◎丙　丁•戊\n");
-    expect(r).toEqual({ text: "@2\n\n甲*乙〇\n丙*丁·戊\n", spaces: 2, circles: 1, dots: 1, brackets: 0, codepoints: 0 });
-    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
+    expect(r).toEqual({ text: "@2\n\n甲*乙〇\n丙*丁·戊\n", spaces: 2, stars: 0, circles: 1, dots: 1, brackets: 0, codepoints: 0 });
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, stars: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
   });
   it("converts the site's ・ interval dot to · like • (page 588 唐書・李石傳), comments untouched", () => {
     // 正文小字照常均式折行（9 字折 5+4），整行注释前留空行；注释区内的 ・ 不转写
     const r = formatDocument("@588\n\n《唐書・李石傳》晉\n君臣 // 注・釋\n// ・整行注\n");
     expect(r.text).toBe("@588\n\n《唐書·李石\n傳》晉君臣 // 注・釋\n\n// ・整行注\n");
     expect(r.dots).toBe(1);
-    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, stars: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
   });
   it("converts 〔書名〕 to the standard 【書名】 like the page 622 labels 〔徐曰〕〔疏〕〔註〕", () => {
     // 站点转录对黑框标签的另一种写法：渲染上本就等同 【】，格式化只改拼写
@@ -119,7 +119,7 @@ describe("formatDocument preserves type-size scopes", () => {
     expect(r.text).not.toMatch(/[〔〕]/);
     expect(r.brackets).toBe(3);
     expect(visibleLayout(gj2ir(r.text))).toEqual(visibleLayout(gj2ir(source)));
-    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, stars: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
   });
   it("leaves comments untouched; an unpaired bracket still counts as one pair", () => {
     // 跨页续框：开框在前页、本页行首只有闭括号——照样转写，计一处；未闭合的开框同理
