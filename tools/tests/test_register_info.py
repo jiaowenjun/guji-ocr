@@ -144,6 +144,19 @@ class RegisterInfoTest(unittest.TestCase):
         self.assertIsNone(info[400]['strokes'])
         self.assertIn('本叶没有余画组', info[400]['flags'])
 
+    def test_radical_only_page_ignores_the_other_radical_on_the_a_side(self):
+        # @1703 是弋部末页（页首是五畫的续文），@1704 弓部首页只有部首自身：原书 @1704 不印余画行。
+        # a 面不同部，它页首续文所在的组不能当成本叶的组
+        pages = {
+            400: page(400, "#*寅集下$\n\n#**弋部$\n\n#弋\n文\n\n#(五)𢎃\n文\n\n#(六)𢎆\n文"),
+            401: page(401, "也。\n\n#(二十)𢎡\n文"),
+            402: page(402, "#**弓部$\n\n#弓\n文"),
+        }
+        info = ri.register_info(pages)
+        self.assertEqual((info[401]['radical'], info[401]['top']), ('弋部', 6))
+        self.assertIsNone(info[402]['strokes'])
+        self.assertIn('本叶没有余画组', info[402]['flags'])
+
     def test_radical_heading_in_text_form_outside_the_standard_list(self):
         pages = {400: page(400, "#*寅集上$\n\n#**𡯁部$\n\n#𡯁\n文\n\n#尥\n文")}
         info = ri.register_info(pages)

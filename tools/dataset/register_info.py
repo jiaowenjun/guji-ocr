@@ -341,8 +341,10 @@ def register_info(pages, strokes=None) -> dict[int, dict]:
         a_groups = list(before['seq']) if same and before is not None else []
         groups = {g for g in a_groups + info['seq'] if g is not None and g > 0}
         if not groups:
-            # 整叶没有起头的字头（或只有部首自身）：按页首续文所在的组；部首自身所在页就不印余画
-            top = info['top'] if info['top'] is not None else (before['top'] if before is not None else None)
+            # 整叶没有起头的字头（或只有部首自身）：按页首续文所在的组；部首自身所在页就不印余画。
+            # 本页页首没有内容（如整页只有部首自身）时只能问 a 面，a 面还须同部——上一部的末页就在 a 面时
+            # 它的续文组不是本叶的（@1704 弓部首页，a 面是弋部末页）
+            top = info['top'] if info['top'] is not None else (before['top'] if same and before is not None else None)
             if top is not None and top > 0:
                 groups = {top}
         info['groups'] = sorted(groups)
