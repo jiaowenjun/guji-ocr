@@ -12,7 +12,8 @@
 //   Ctrl-B/F 有意保持原生逐字符，用于在标点间精细定位光标。
 // Alt/Option-Z 插入 #(增)，Alt/Option-X 插入 □，Alt/Option-数字插入 #(数字)
 //   （如 Alt-1 → #(1)）；原生布局字符（≈/Ω/¡…）经 beforeinput 兜底吞掉。
-import { EditorSelection, Prec, type Text } from "@codemirror/state";
+// 正文里键入的空格直接落成占格 *，注释里与页码行上的空格照原样保留；见 spaceToStar。
+import { EditorSelection, EditorState, Prec, type ChangeSpec, type Text } from "@codemirror/state";
 import { EditorView, ViewPlugin, keymap, type Command } from "@codemirror/view";
 import { gjSourceLines } from "@/ir/gj2ir";
 import { compileProfile } from "@/ir/profile";
@@ -180,7 +181,8 @@ export interface CellUnits {
   ends: number[];
 }
 
-const PAGE_MARKER = /^@\d+\s*(?:\/\/.*)?$/;
+// 允许行首缩进：gjSourceLines 给出的页码行已去掉缩进，spaceKept 拿整行原文来判时还带着。
+const PAGE_MARKER = /^[ \t]*@\d+\s*(?:\/\/.*)?$/;
 const cleanText = compileProfile(GUJI_PROFILE);
 const unitCache = new WeakMap<Text, CellUnits>();
 
@@ -242,6 +244,42 @@ function moveByCell(forward: boolean): Command {
 export const cursorCellLeft = moveByCell(false);
 export const cursorCellRight = moveByCell(true);
 
+// ---- 键入的空格落成 * ----
+
+/** 这一处的空格是否照原样保留：注释里（行内首个 // 之后，含 // 本身）、页码声明行上。
+ *  口径同格式化（formatSpaces）与词法（scanInline）：正文里的空格占格，页码行的缩进、
+ *  注释里的空白不属于正文。 */
+export function spaceKept(doc: Text, pos: number): boolean {
+  const line = doc.lineAt(pos);
+  if (PAGE_MARKER.test(line.text)) return true;
+  const ci = line.text.indexOf("//");
+  return ci >= 0 && pos > line.from + ci;
+}
+
+// 挂在事务上而不拦 Space 的 keydown：Safari＋拼音下按键可能先经过输入法（见 optionInputGuard），
+// 这里不碰那条管线，只改写编辑器收到的那一次键入——注入输入（CDP insertText 等）因此同样生效。
+// 只有编辑器记作 input.type 的改动（用户键入）经过这里：输入法组合（input.type.compose）与粘贴不改。
+// 半角之外还认两种，都是保险：不换行空格（WebKit 的空白重平衡只在折叠空白的元素里做，编辑器的行是
+// pre-wrap、正常不会替入）与输入法的全角空格——格式化时它们本来也都是 *。
+const SPACE = /^[ \u00a0\u3000]$/;
+
+export const spaceToStar = EditorState.transactionFilter.of((tr) => {
+  if (!tr.isUserEvent("input.type") || tr.isUserEvent("input.type.compose")) return tr;
+  let hit = false;
+  const changes: ChangeSpec[] = [];
+  tr.changes.iterChanges((from, to, _fromA, _toB, inserted) => {
+    if (SPACE.test(inserted.toString()) && !spaceKept(tr.startState.doc, from)) {
+      hit = true;
+      changes.push({ from, to, insert: "*" });
+    } else {
+      changes.push({ from, to, insert: inserted });
+    }
+  });
+  if (!hit) return tr;
+  // * 与换掉的空格等长，原事务算好的选区与滚动照用；仍记作键入，撤销时与前后打的字并成一步
+  return { changes, selection: tr.selection, scrollIntoView: tr.scrollIntoView, userEvent: "input.type" };
+});
+
 export const gujiKeymap = [
   Prec.highest(optionInputGuard),
   Prec.highest(
@@ -256,4 +294,5 @@ export const gujiKeymap = [
     ]),
   ),
   altInsertHandler,
+  spaceToStar,
 ];
