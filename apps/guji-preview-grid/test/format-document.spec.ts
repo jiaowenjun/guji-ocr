@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { formatDocument } from "../src/components/dataset/format-document";
 import { formatBrackets } from "../src/components/dataset/format-brackets";
 import { formatCodepoints } from "../src/components/dataset/format-codepoints";
+import { formatCommas } from "../src/components/dataset/format-commas";
 import { parseKangxiDocument as gj2ir } from "../src/datasets/kangxi";
 import type { IRDocument } from "../src/ir/types";
 import { layout3 } from "../src/ir/layout3";
@@ -98,15 +99,30 @@ describe("formatDocument preserves type-size scopes", () => {
   });
   it("reports normalization counts and is idempotent", () => {
     const r = formatDocument("@2\n\n甲　乙◎丙　丁•戊\n");
-    expect(r).toEqual({ text: "@2\n\n甲*乙〇\n丙*丁·戊\n", spaces: 2, stars: 0, circles: 1, dots: 1, brackets: 0, codepoints: 0 });
-    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, stars: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
+    expect(r).toEqual({ text: "@2\n\n甲*乙〇\n丙*丁·戊\n", spaces: 2, stars: 0, circles: 1, dots: 1, brackets: 0, commas: 0, codepoints: 0 });
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, stars: 0, circles: 0, dots: 0, brackets: 0, commas: 0, codepoints: 0 });
   });
   it("converts the site's ・ interval dot to · like • (page 588 唐書・李石傳), comments untouched", () => {
     // 正文小字照常均式折行（9 字折 5+4），整行注释前留空行；注释区内的 ・ 不转写
     const r = formatDocument("@588\n\n《唐書・李石傳》晉\n君臣 // 注・釋\n// ・整行注\n");
     expect(r.text).toBe("@588\n\n《唐書·李石\n傳》晉君臣 // 注・釋\n\n// ・整行注\n");
     expect(r.dots).toBe(1);
-    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, stars: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, stars: 0, circles: 0, dots: 0, brackets: 0, commas: 0, codepoints: 0 });
+  });
+  it("converts the site's , half-width comma to the standard ， (page 2014 芮,無), comments untouched", () => {
+    // 站点个别处的半角句读：渲染上本就不占格（GUJI_PROFILE 把 , 折成 ，），格式化只改拼写
+    const source = "@2014\n\n#抉\n\n【史記·蘇秦傳】革抉㕹芮,無不畢具。\n";
+    const r = formatDocument(source);
+    // 与直接写成标准形的页面格式化结果逐字相同（折行位置也不例外）
+    expect(r.text).toBe(formatDocument(source.replace(",", "，")).text);
+    expect(r.text).toContain("芮，無");
+    expect(r.commas).toBe(1);
+    expect(visibleLayout(gj2ir(r.text))).toEqual(visibleLayout(gj2ir(source)));
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, stars: 0, circles: 0, dots: 0, brackets: 0, commas: 0, codepoints: 0 });
+    // 注释区不转写（@1014 的按语注释行里就有一个半角逗号）；行首的半角逗号转写后照常回贴到上一个字头
+    const note = "//：又囯,《正字通》俗國字。囻，同國，民國期間俗字。";
+    expect(formatCommas(`${note}\n甲,乙 // 注,釋`)).toEqual({ text: `${note}\n甲，乙 // 注,釋`, count: 1 });
+    expect(formatDocument("@317\n\n#三\n,古文：\n#弎\n").text).toBe("@317\n\n#三，\n古文：\n#弎\n");
   });
   it("converts 〔書名〕 to the standard 【書名】 like the page 622 labels 〔徐曰〕〔疏〕〔註〕", () => {
     // 站点转录对黑框标签的另一种写法：渲染上本就等同 【】，格式化只改拼写
@@ -119,7 +135,7 @@ describe("formatDocument preserves type-size scopes", () => {
     expect(r.text).not.toMatch(/[〔〕]/);
     expect(r.brackets).toBe(3);
     expect(visibleLayout(gj2ir(r.text))).toEqual(visibleLayout(gj2ir(source)));
-    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, stars: 0, circles: 0, dots: 0, brackets: 0, codepoints: 0 });
+    expect(formatDocument(r.text)).toEqual({ text: r.text, spaces: 0, stars: 0, circles: 0, dots: 0, brackets: 0, commas: 0, codepoints: 0 });
   });
   it("leaves comments untouched; an unpaired bracket still counts as one pair", () => {
     // 跨页续框：开框在前页、本页行首只有闭括号——照样转写，计一处；未闭合的开框同理
@@ -156,7 +172,7 @@ describe("formatDocument 全语料不变量：字符流/大字/overlay/带数不
     ...files.map((f) => [f, readFileSync(`${dir}/${f}`, "utf-8")] as [string, string]),
   ];
 
-  // 字符流按 profile 清洗口径比对：•・→· 在渲染/评测口径下剔除；◎〇同归○。
+  // 字符流按 profile 清洗口径比对：•・→·、,→， 在渲染/评测口径下剔除；◎〇同归○。
   const charStream = (doc: IRDocument) =>
     doc.pages
       .flatMap((p) => p.bands.flatMap((b) => b.lines.flatMap((l) => l.elements.map((e) => e.text))))
@@ -164,7 +180,7 @@ describe("formatDocument 全语料不变量：字符流/大字/overlay/带数不
       .replace(/\s/g, "")
       .split("")
       .map((ch) => (ch === "◎" || ch === "〇" ? "○" : ch))
-      .filter((ch) => !"。，；·•・\":：、《》─".includes(ch))
+      .filter((ch) => !"，,。；·•・\":：、《》─".includes(ch))
       .join("");
   const largeSeq = (doc: IRDocument) =>
     JSON.stringify(

@@ -22,7 +22,7 @@ export interface FormatRequest {
 
 /** 格式化（一键）：<U+xxxx>编号转写为实际字符、全角及行首半角空格逐个→*、行内半角空格串→*、正文后尾空白清除、
  *  紧挨在不占格标点前的 * 挪到标点之后（开书名号前／后的 * 落在开书名号前，format-stars.ts）、
- *  ◎→〇、•・→·、〔书名〕→【书名】、全角括号/速记归一、#(X 补右括号、同行重复 # 合并、行首逗号回贴前行大字、自动流式＋均式折行，
+ *  ◎→〇、•・→·、半角 ,→，、〔书名〕→【书名】、全角括号/速记归一、#(X 补右括号、同行重复 # 合并、行首逗号回贴前行大字、自动流式＋均式折行，
  *  保留大小字边界与显式 $ 换列。
  *  格式化即保存（2026-11-15）：不等防抖立刻写盘，缓冲与磁盘同形；没写上时改动留在缓冲里等重试。
  *  页上还有预览时先把它们都补上：这是单独的一次写盘，逐处记入草稿变动历史；格式化在补上之后的文本上做，另一次写盘。
@@ -46,7 +46,7 @@ export async function formatPage({ autosave, page, text, layout, confirmed, type
     if ((await saveStep()) === null) return false;
   }
   const source = confirmed?.stars.text ?? text;
-  const { text: formatted, spaces, stars, circles, dots, brackets, codepoints } = formatDocument(source, layout);
+  const { text: formatted, spaces, stars, circles, dots, brackets, commas, codepoints } = formatDocument(source, layout);
   const cut = truncateOverflow(formatted, layout);
   const reformatted = formatted !== source;
   if (!reformatted && !cut && !confirmed) {
@@ -76,6 +76,7 @@ export async function formatPage({ autosave, page, text, layout, confirmed, type
     circles > 0 ? `◎→〇 ${circles} 处` : "",
     dots > 0 ? `•・→· ${dots} 处` : "",
     brackets > 0 ? `〔〕→【】 ${brackets} 处` : "",
+    commas > 0 ? `,→， ${commas} 处` : "",
     // 只补了预览或只截了页尾、别的本来就是标准写法
     reformatted ? "流式＋均式排版、括号归一、字头独占一行" : "",
     cut ? overflowNote(cut) : "",

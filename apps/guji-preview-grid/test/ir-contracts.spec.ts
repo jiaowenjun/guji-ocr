@@ -102,8 +102,29 @@ describe("document profile and provenance", () => {
     expect(run.cells.slice(0, 5)).toEqual(["來", "切", "音", "臺", "台"]);
     expect(run.rawRanges.slice(0, 5)).toEqual([[0, 1], [1, 2], [3, 4], [4, 5], [7, 8]]);
   });
+  it("ignores the site's , half-width comma exactly like ， (page 2014 芮,無；原刻该处无字)", () => {
+    const source = "@2014\n\n【史記·蘇秦傳】革抉㕹芮,無不畢具。\n【註】以革爲決也。\n";
+    const half = parseKangxiDocument(source);
+    // 逐字符换成句读后，版面、字格 DOM 与阅读序文本都逐字相同
+    const comma = parseKangxiDocument(source.replace(",", "，"));
+    expect(visibleLayout(half)).toEqual(visibleLayout(comma));
+    expect(visibleLayout(half).pages[0].bands.flatMap((b) => b.cells.map((c) => c.text))).not.toContain(",");
+    expect(irToText(half)).toBe(irToText(comma));
+    const markup = (doc: IRDocument) => renderToStaticMarkup(createElement(MatrixPages, { pages: layout3(doc), overlays: doc.overlays }));
+    expect(markup(half)).toBe(markup(comma));
+    // 半角逗号不占格：「芮」之后紧接「無」；它不进任何字格的源码区间（芮 [9,10]、無 [11,12]，中间的 , 不属于任何一格）
+    const run = layout3(half)[0].bands[0].items.find((i) => i.kind === "run")!;
+    const at = run.cells.indexOf("芮");
+    expect(run.cells.slice(at, at + 2)).toEqual(["芮", "無"]);
+    expect(run.rawRanges.slice(at, at + 2)).toEqual([[9, 10], [11, 12]]);
+    // 评测口径同源：eval_cer.py 读 IR 内嵌的 profile，也不把 , 计入正文
+    const py = `import sys,runpy,tempfile\nfrom pathlib import Path\nfn=runpy.run_path(sys.argv[1])['ir_reference']\nwith tempfile.TemporaryDirectory() as d:\n p=Path(d)/'doc.json'\n p.write_text(sys.stdin.read())\n sys.stdout.write(fn(p))`;
+    expect(execFileSync("python3", ["-I", "-c", py, fileURLToPath(new URL("datasets/kangxi-gold/scripts/eval_cer.py", root))], { input: JSON.stringify(half), encoding: "utf8" })).toBe(irToText(half));
+  });
   it("渲染剔除的每个标点，手抄的口径都认得：语义忽略集、split() 兼容视图、编辑器标点着色、Python 匹配口径", () => {
-    const marks = GUJI_PROFILE.stripPunct;
+    // normalize 里折成句读的写法（, → ，）渲染上同样剔除，一并核对
+    const marks = [...GUJI_PROFILE.stripPunct, ...GUJI_PROFILE.normalize.filter(([, to]) => to === "，").map(([from]) => from)];
+    expect(marks).toContain(",");
     expect(marks.length).toBeGreaterThan(5);
     for (const ch of marks) {
       expect(rules.ignored, JSON.stringify(ch)).toContain(ch);

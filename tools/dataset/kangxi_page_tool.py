@@ -157,7 +157,9 @@ def run_fetch(script: str, page: int, label: str) -> str:
 
 
 # ─（U+2500）：站点把破折号写作「──」，不计入匹配口径（@803 音臺──台背）
-PUNCT_STRIP = "。，·\"：:、；《》【】〔〕*　 \t\n\r─"
+# ,（U+002C）：站点个别处把句读写作半角逗号（@2014 芮,無；原刻该处无字），与 ， 同等待遇；
+# 格式化时转写为 ，
+PUNCT_STRIP = "。，,·\"：:、；《》【】〔〕*　 \t\n\r─"
 
 
 def _norm(text: str) -> str:

@@ -67,6 +67,9 @@ describe("line-scoped large highlighting", () => {
   it("colors the site's ； semicolon as punctuation like ，", () => {
     expect(segments("甲；乙")).toEqual([["甲", "plain"], ["；", "comment"], ["乙", "plain"]]);
   });
+  it("colors the site's , half-width comma as punctuation like ，", () => {
+    expect(segments("芮,無")).toEqual([["芮", "plain"], [",", "comment"], ["無", "plain"]]);
+  });
   it("book style does not cancel large type after the closing bracket", () => {
     expect(segments("#甲【書】乙")).toEqual([["#甲", "strong"], ["【書】", "link"], ["乙", "strong"]]);
   });

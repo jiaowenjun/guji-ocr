@@ -137,7 +137,7 @@ describe("formatGj 全语料不变量：清洗字符流/大字/overlay/带数不
       .replace(/\s/g, "")
       .split("")
       .map((ch) => (ch === "◎" ? "○" : ch))
-      .filter((ch) => !"。，；·\":：、《》─".includes(ch))
+      .filter((ch) => !"，,。；·\":：、《》─".includes(ch))
       .join("");
   const largeSeq = (doc: IRDocument) =>
     JSON.stringify(
