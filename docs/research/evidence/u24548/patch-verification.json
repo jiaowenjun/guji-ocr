@@ -486,5 +486,11 @@
       "python_unit": "tools.tests.test_font_sweep 通过",
       "known_failure": "comment-out「1111.gj／1604.gj」与 gj2-migration「@317」是基点既有的语料类失败（@1111 自登记簿 #40 起在册），与本次无关"
     }
+  },
+  "git_commits": {
+    "font_change": "57e6ed2c7c68ded5d6b9977a528dd2470fdbab6b",
+    "docs_followup": "本回填提交自身（按惯例不自引）",
+    "landed_tree": "fe3fd4985191184993c8382acf1eba03379eca22",
+    "method": "临时索引拼树→导出隔离验证（基点对照确认语料类失败为既有）→commit-tree＋带旧值 update-ref→对本批路径 reset；68 个路径全部单写者"
   }
 }
