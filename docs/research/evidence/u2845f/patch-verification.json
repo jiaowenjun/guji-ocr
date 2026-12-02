@@ -482,5 +482,11 @@
       "build": "通过；dist 字体哈希与生产一致（47e021e5…），dist 缓存戳为新戳",
       "known_failure": "comment-out「1111.gj／1604.gj／1740.gj」是基点既有的语料类失败（@1111 自登记簿 #40 起在册），与本次无关"
     }
+  },
+  "git_commits": {
+    "font_change": "f3a77116bc0b476df28d439e221f9bc7f9c552e7",
+    "docs_followup": "本回填提交自身（按惯例不自引）",
+    "landed_tree": "0399063ca8fd05da74be4b7b7e8c36a99ab38b94",
+    "method": "临时索引拼树→导出隔离验证（基点对照确认语料类失败为既有）→commit-tree＋带旧值 update-ref→对本批路径 reset；52 个路径全部单写者"
   }
 }
