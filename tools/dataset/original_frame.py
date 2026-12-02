@@ -36,11 +36,12 @@ def ink_mask(gray, mode):
     return ((gray.astype(np.float32) < background - 18) & (gray < 200)).astype(np.uint8)
 
 
-def ridge_lines(mask, lo, hi, vertical, core_width=3, weakest=0.3):
+def ridge_lines(mask, lo, hi, vertical, core_width=3, weakest=0.3, dense=False):
     """Enumerate long narrow ink strokes by vectorized slope search, including broken/faint lines.
 
     core_width is the across-line tolerance of the core trace; flanks stay on the raw mask.
-    weakest is the floor for a vertical rule's faintest quarter.
+    weakest is the floor for a vertical rule's faintest quarter. dense lets a vertical trace covered
+    in every quarter stand in for a long unbroken run (a faint rule beside the 版心).
     """
     n = mask.shape[1 if vertical else 0]
     coords = np.arange(round(lo), round(hi), 3)
@@ -90,7 +91,12 @@ def ridge_lines(mask, lo, hi, vertical, core_width=3, weakest=0.3):
         # Every quarter must carry the rule, but one quarter may be faint (worn stretch
         # of a dashed inner rule): three quarters >= 0.45, the weakest >= `weakest`.
         quarters = sorted(part.mean() for part in np.array_split(trace, 4))
-        if vertical and (longest < (hi - lo) / 12 or quarters[1] < 0.45 or quarters[0] < weakest):
+        # A faint rule in the shadow beside the 版心 comes out as a dense dashed trace (@2169: longest
+        # run 81px against the 84 required, yet 0.82 covered and every quarter above 0.7). Only the
+        # retry for a side without any rule accepts it: in the absolute mask the edge of the shadow
+        # itself looks that way (@2160: a line 30px inside the rule).
+        dashed = dense and cores[j] >= 0.8 and quarters[0] >= 0.65
+        if vertical and ((longest < (hi - lo) / 12 and not dashed) or quarters[1] < 0.45 or quarters[0] < weakest):
             continue
         out.append(
             {
@@ -228,7 +234,7 @@ def _find_frame(gray, hint, mode, detail=None):
                 # paper and miss the straight core (@1710), or its dashes thin out over one
                 # quarter (@1716). Only a side with no rule at all gets ±2px tolerance and a
                 # lower floor for that quarter, so strict rules elsewhere keep their geometry.
-                bowed_lefts, bowed_rights = side_rules(mask, top, bottom, core_width=5, weakest=0.2)
+                bowed_lefts, bowed_rights = side_rules(mask, top, bottom, core_width=5, weakest=0.2, dense=True)
                 lefts, rights = lefts or bowed_lefts, rights or bowed_rights
             for left in lefts:
                 for right in rights:
@@ -261,32 +267,48 @@ def _find_frame(gray, hint, mode, detail=None):
         and c["score"] > best["score"] - 0.15
     ]
     if alternatives:
-        if hint is None:
-            raise Reject("competing frames disagree by more than half a small column")
+        anchored = []
+        if hint is not None:
 
-        def distance(c):
-            return max(abs(c["left"]["x"] - hint[0]), abs(c["right"]["x"] - hint[2])) / (
-                c["width"] / 16
-            ) + max(abs(c["top"]["y"] - hint[1]), abs(c["bottom"]["y"] - hint[3])) / (c["height"] / 24)
+            def distance(c):
+                return max(abs(c["left"]["x"] - hint[0]), abs(c["right"]["x"] - hint[2])) / (
+                    c["width"] / 16
+                ) + max(abs(c["top"]["y"] - hint[1]), abs(c["bottom"]["y"] - hint[3])) / (c["height"] / 24)
 
-        anchored = sorted(
-            [c for c in candidates if c["score"] >= candidates[0]["score"] - 0.35 and distance(c) < 1.0],
-            key=distance,
-        )
+            anchored = sorted(
+                [c for c in candidates if c["score"] >= candidates[0]["score"] - 0.35 and distance(c) < 1.0],
+                key=distance,
+            )
         if not anchored:
-            raise Reject("ambiguous independent frames disagree with the original-only grid")
+            # No grid to arbitrate, or none within a column and a row of it (@2160: the downsampled
+            # baseline's bottom lies two rows low, so no frame qualified). The caller settles these
+            # by column-line evidence (original_grid.settle_competing).
+            if detail is not None:
+                detail["competing"] = candidates
+                detail["mask_mode"] = mode
+            raise Reject(
+                "competing frames disagree by more than half a small column"
+                if hint is None
+                else "ambiguous independent frames disagree with the original-only grid"
+            )
         best = anchored[0]
 
     if detail is not None:
         # The chosen rules and their horizontal bundles, for a caller that re-examines the sides.
         detail.update(best=best, top_bundle=best["top_bundle"], bottom_bundle=best["bottom_bundle"], mask_mode=mode)
+    return frame_evidence(best, mode, len(candidates))
+
+
+def frame_evidence(frame, mask_mode, candidates):
+    """What find_frame reports about a chosen frame."""
     return {
-        "quad": corners(best),
-        "score": best["score"],
-        "candidates": len(candidates),
-        "aspect": best["aspect"],
-        "horizontal_support": best["horizontal_support"],
-        "vertical_support": [best["left"]["support"], best["right"]["support"]],
+        "quad": corners(frame),
+        "score": frame["score"],
+        "candidates": candidates,
+        "aspect": frame["aspect"],
+        "horizontal_support": frame["horizontal_support"],
+        "vertical_support": [frame["left"]["support"], frame["right"]["support"]],
+        "mask_mode": mask_mode,
     }
 
 
@@ -294,9 +316,7 @@ def find_frame(gray, hint=None, detail=None):
     errors = []
     for mode in ["contrast", "absolute"]:
         try:
-            r = _find_frame(gray, hint, mode, detail)
-            r["mask_mode"] = mode
-            return r
+            return _find_frame(gray, hint, mode, detail)
         except Reject as e:
             errors.append(f"{mode}: {e}")
     raise Reject("; ".join(errors))

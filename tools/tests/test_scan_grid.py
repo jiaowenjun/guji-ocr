@@ -701,6 +701,137 @@ class ScanGridTests(unittest.TestCase):
             self.assertAlmostEqual(xs[0], left, delta=6, msg=page)
             self.assertAlmostEqual(xs[-1], right, delta=6, msg=page)
 
+    def test_original_2169_faint_right_rule_in_the_spine_shadow_is_a_dense_dashed_trace(self):
+        # The right inner rule beside the 版心 is 1–2px of gray 90–130 on the spine's shadow (141): in
+        # the contrast mask it is a dense dashed trace, longest run 81px against the 84 a rule needs,
+        # and the absolute mask is the whole shadow. Only the retry for a side without any rule takes it.
+        mode, quad = self._original_frame(2169)
+        self.assertEqual(mode, 'contrast')
+        self.assertAlmostEqual(quad[[0, 3], 0].mean(), 153, delta=4)
+        self.assertAlmostEqual(quad[1:3, 0].mean(), 1061, delta=4)
+
+    def test_original_dense_dashed_trace_counts_as_a_rule_only_when_asked(self):
+        # A trace with every sixth sample missing (0.83 per quarter, longest run 15px where 50 are
+        # required) is a rule only with dense=True. One covered 0.70, or with a quarter at 0.40, is
+        # not: that is the edge of a shadow, not a rule. Solid rules are unaffected.
+        import original_frame
+        rows = np.arange(600)
+        solid = np.zeros((600, 200), np.uint8)
+        solid[50:550, 175] = 1
+        thin = solid.copy()
+        thin[rows[(rows // 3) % 6 == 5], 22] = 0
+        thin[rows[(rows // 3) % 6 != 5], 22] = 1
+        sparser = solid.copy()
+        sparser[rows[(rows // 3) % 10 < 7], 30] = 1
+        s = np.arange(200)
+        on = np.ones(200, bool)
+        on[:50] = s[:50] % 5 < 2
+        on[50:] = s[50:] % 16 != 7
+        lopsided = solid.copy()  # 0.40 in the first quarter, 0.94 elsewhere: 0.805 altogether
+        lopsided[rows[on[rows // 3]], 38] = 1
+        x = lambda lines: sorted(round(l['a'] * 298.5 + l['b']) for l in lines)
+        self.assertEqual(x(original_frame.ridge_lines(thin, 0, 600, True)), [175])
+        self.assertEqual(x(original_frame.ridge_lines(thin, 0, 600, True, dense=True)), [22, 175])
+        dashed = [l for l in original_frame.ridge_lines(thin, 0, 600, True, dense=True) if abs(l['b'] - 22) < 2]
+        self.assertAlmostEqual(dashed[0]['support'], 0.83, delta=0.05)
+        self.assertEqual(x(original_frame.ridge_lines(sparser, 0, 600, True, dense=True)), [175])
+        self.assertEqual(x(original_frame.ridge_lines(lopsided, 0, 600, True, dense=True)), [175])
+
+    def test_original_2160_competing_frames_go_to_the_caller_when_no_grid_can_arbitrate(self):
+        # The rule beside the 版心 (x≈89) and the column separator one small column in (x≈144) each
+        # make a frame, scores within 0.12. Without a hint, or with the downsampled baseline's bottom
+        # two rows low, no frame can be chosen: the candidates are handed to the caller instead.
+        import original_frame
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-original-2160-frame.jpg'
+        with Image.open(fixture) as image:  # pages_original resized to the detector's width 1130
+            gray = np.asarray(image.convert('L'))
+        detail = {}
+        with self.assertRaisesRegex(original_frame.Reject, 'competing frames disagree'):
+            original_frame._find_frame(gray, None, 'contrast', detail)
+        sides = {(round(f['left']['x']), round(f['right']['x'])) for f in detail['competing']}
+        self.assertEqual(sides, {(89, 980), (89, 996), (144, 980), (144, 996)})
+        self.assertEqual(detail['mask_mode'], 'contrast')
+        detail = {}
+        with self.assertRaisesRegex(original_frame.Reject, 'ambiguous independent frames'):
+            original_frame.find_frame(gray, [88, 374, 984, 1802], detail)
+        self.assertIn('competing', detail)
+        detail = {}
+        frame = original_frame.find_frame(gray, [88, 374, 984, 1690], detail)
+        self.assertNotIn('competing', detail)
+        self.assertAlmostEqual(np.asarray(frame['quad'])[[0, 3], 0].mean(), 92, delta=4)
+
+    def _settle_with(self, found=(11, 3), clear=(True, True), reach=(True, True), competing=True):
+        # @2160 at the detector's width: frames (89, 980) and (144, 980), tops 378, bottoms 1689.
+        # found: lines on ink valleys of the fit in each frame; clear: no boundary conflict; reach:
+        # the fitted outer lines reach the frame's rules.
+        import original_grid, original_frame
+        frames = [
+            {'left': {'x': left, 'a': 0.0, 'b': left, 'support': 0.8}, 'right': {'x': 980, 'a': 0.0, 'b': 980, 'support': 0.96},
+             'top': {'y': 378, 'a': 0.0, 'b': 378}, 'bottom': {'y': 1689, 'a': 0.0, 'b': 1689},
+             'aspect': 1.47, 'score': 3.5, 'horizontal_support': [0.97, 0.88], 'top_bundle': [], 'bottom_bundle': []}
+            for left in (89, 144)
+        ]
+        sx = 1.723
+        quads = [[[x * sx, y * sx] for x, y in original_frame.corners(f)] for f in frames]
+
+        def spanning(quad, inset=0):
+            edges = np.linspace(quad[1][0], quad[0][0] + inset, 9)
+            return [[edges[i + 1], quad[0][1], edges[i], quad[2][1]] for i in range(8)]
+
+        def lattice(dark, quad, ratio):
+            i = min(range(2), key=lambda i: abs(quads[i][0][0] - quad[0][0]))  # both share the right rule
+            return spanning(quad, 0 if reach[i] else 30), found[i]
+
+        def boundary_structure(image, boxes):
+            i = min(range(2), key=lambda i: abs(quads[i][0][0] - boxes[-1][0]))
+            return {'reject_reason': None if clear[i] else 'internal boundaries cross ink', 'paired_rows': 80}
+
+        detail = {'competing': frames[::-1], 'mask_mode': 'contrast'} if competing else {}  # lower score first
+        error = original_frame.Reject('competing frames disagree')
+        with patch.object(original_grid, 'frame_lattice', lattice), \
+                patch.object(original_grid, 'boundary_structure', boundary_structure):
+            evidence = original_grid.settle_competing(
+                None, np.zeros((3280, 1893)), detail, sx, sx, error)
+        return evidence, detail
+
+    def test_original_2160_competing_frames_are_settled_by_their_column_lines(self):
+        evidence, detail = self._settle_with((11, 3))
+        self.assertEqual(evidence['settled'], {'valley_lines': [[89, 980, 11, True], [144, 980, 3, True]]})
+        self.assertEqual(evidence['mask_mode'], 'contrast')
+        self.assertAlmostEqual(np.asarray(evidence['quad'])[0][0], 92, delta=0.5)  # detector's width
+        self.assertEqual(detail['best']['left']['x'], 89)
+
+    def test_original_competing_frames_stay_rejected_unless_one_clearly_outfits_the_others(self):
+        # Three more lines, fewer than ten, a winner that does not reach its rules or crosses ink,
+        # or no candidates at all: the detector's rejection stands.
+        import original_frame
+        for kwargs in ({'found': (11, 8)}, {'found': (9, 3)}, {'clear': (False, True)},
+                       {'reach': (False, True)}, {'competing': False}):
+            with self.assertRaisesRegex(original_frame.Reject, 'competing frames disagree', msg=kwargs):
+                self._settle_with(**kwargs)
+
+    def test_original_2160_and_2169_find_their_frames_on_the_original_pages(self):
+        # @2160: competing frames settled by column lines (11 against 5), the downsampled baseline's
+        # columns kept and its rows repaired; @2169: the faint right rule found by the dashed retry.
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        for page, left, right, settled in ((2160, 151.6, 1695.4, (89, 980)), (2169, 259.4, 1794.0, None)):
+            path, _ = scan_source.resolve_source(page, allow_unlisted=True)
+            with Image.open(path) as image:
+                grid = original_grid.scan_original(image.convert('RGB'))
+            xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
+            diagnostics = grid['frame']['diagnostics']
+            self.assertEqual(diagnostics['repaired_axes'], 'y', page)
+            self.assertAlmostEqual(xs[0], left, delta=6, msg=page)
+            self.assertAlmostEqual(xs[-1], right, delta=6, msg=page)
+            if settled:
+                self.assertEqual(diagnostics['settled']['valley_lines'][0][:2], list(settled), page)
+                self.assertGreaterEqual(diagnostics['settled']['valley_lines'][0][2], 10, page)
+            else:
+                self.assertNotIn('settled', diagnostics, page)
+
     def test_p578_sparse_text_keeps_the_full_page_width(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'
         with tempfile.TemporaryDirectory() as temp:

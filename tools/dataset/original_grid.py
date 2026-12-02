@@ -107,6 +107,39 @@ def reaches_rules(boxes, quad):
     )
 
 
+def settle_competing(image, dark, detail, sx, sy, error):
+    """Frames that disagreed with no usable grid to arbitrate (@2160: the rule beside the 版心 and
+    the column separator one small column in each made a frame with scores within 0.12, and the
+    downsampled baseline lay two rows off). The text decides: the 17 column lines are fitted in
+    every competing frame; the one where clearly the most sit on ink valleys, reaching its rules
+    with clear column boundaries, is kept. Re-raises the detector's rejection otherwise."""
+    ranked = []
+    for frame in detail.get("competing", []):
+        quad = [[x * sx, y * sy] for x, y in original_frame.corners(frame)]
+        try:
+            body_frame.validate_quad(quad, dark.shape)
+        except ValueError:
+            continue
+        fitted, found = frame_lattice(dark, quad, sx)
+        clear = reaches_rules(fitted, quad) and not boundary_structure(image, fitted)["reject_reason"]
+        ranked.append((found, clear, frame))
+    eligible = sorted(((n, f) for n, ok, f in ranked if ok), key=lambda item: -item[0])
+    runner_up = eligible[1][0] if len(eligible) > 1 else 0
+    if not eligible or eligible[0][0] < 10 or eligible[0][0] < runner_up + 4:
+        raise error
+    found, frame = eligible[0]
+    evidence = original_frame.frame_evidence(frame, detail["mask_mode"], len(detail["competing"]))
+    # Eligible frames first, most lines first: the winner leads.
+    evidence["settled"] = {
+        "valley_lines": [
+            [round(f["left"]["x"]), round(f["right"]["x"]), n, ok]
+            for n, ok, f in sorted(ranked, key=lambda item: (not item[1], -item[0]))
+        ]
+    }
+    detail.update(best=frame, top_bundle=frame["top_bundle"], bottom_bundle=frame["bottom_bundle"])
+    return evidence
+
+
 def boundary_structure(image, boxes):
     """Rows whose two half cells both carry small text with a clear boundary between them."""
     return structure(*image_at_detection_scale(image, {"bands": boxes})[:2])
@@ -205,7 +238,10 @@ def scan_original(image, *, rings=False):
         ]
     normalized_gray = np.asarray(normalized.convert("L"))
     detail = {}
-    evidence = find_frame(normalized_gray, hint, detail)
+    try:
+        evidence = find_frame(normalized_gray, hint, detail)
+    except Reject as error:
+        evidence = settle_competing(image, dark, detail, sx, sy, error)
     quad = [[x * sx, y * sy] for x, y in evidence.pop("quad")]
     body_frame.validate_quad(quad, gray.shape)
     fitted, lines = frame_lattice(dark, quad, sx)
