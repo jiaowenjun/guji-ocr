@@ -625,3 +625,56 @@ class TestContinuationAcrossBlankPage(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---- B2 部的第一页：标题带 ----
+
+
+class TestOpenRadicalPage(unittest.TestCase):
+    """页首是部首字头时加部题行（卷首再加书名、卷名）；初校 39/39 与手工一致、其余 856 页不加"""
+
+    JUAN = {"子": "寅集上", "宀": "寅集上", "尢": "寅集上", "彳": "寅集下", "心": "卯集上", "玄": None, "牛": "巳集下", "玉": "午集上"}
+
+    def run_page(self, bands, extra_radicals=None):
+        radical_of = lambda head: head if head in kpt.RULES["radicals"] else (extra_radicals or {}).get(head)  # noqa: E731
+        return kpt._open_radical_page(bands, radical_of, self.JUAN.get)
+
+    def test_radical_title(self):
+        bands, titles = self.run_page([["#宀"], ["【廣韻】武延切。"]])
+        self.assertEqual(titles, ["#**宀部$"])
+        self.assertEqual(bands, [["#**宀部$"], ["#宀"], ["【廣韻】武延切。"]])
+
+    def test_volume_start(self):
+        """卷名与前一个部不同：卷首，加 #康熙字典$、#*卷名$（@1796）"""
+        bands, titles = self.run_page([["#心"], ["【唐韻】息林切。"]])
+        self.assertEqual(titles, ["#康熙字典$", "#*卯集上$", "#**心部$"])
+        self.assertEqual(bands[:3], [["#康熙字典$"], ["#*卯集上$"], ["#**心部$"]])
+
+    def test_missing_juan_skipped(self):
+        """站点缺卷名的部（玄）不比：玄部不当卷首，玉部与玄之前的牛部比"""
+        self.assertEqual(self.run_page([["#玄"]])[1], ["#**玄部$"])
+        self.assertEqual(self.run_page([["#玉"]])[1], ["#康熙字典$", "#*午集上$", "#**玉部$"])
+
+    def test_variant_radical_form(self):
+        """部首的另一种字形（@1408 𡯁，部首表作 尢）：标题用页首字头本身的写法"""
+        _, titles = self.run_page([["#𡯁", "【廣韻】"]], {"𡯁": "尢"})
+        self.assertEqual(titles, ["#**𡯁部$"])
+
+    def test_not_radical_or_continuation(self):
+        """页首字头不是部首、页首是上一页的长续文：不加"""
+        self.assertEqual(self.run_page([["#丹"], ["段"]]), ([["#丹"], ["段"]], []))
+        long = [["上一页的續文還有很多字。"], ["#宀"]]
+        self.assertEqual(self.run_page(long), (long, []))
+        self.assertEqual(self.run_page([["正文"]]), ([["正文"]], []))
+
+    def test_stray_before_radical(self):
+        """部首字头前的几个字续文（@1330「𤲶。」与字头同带）：改成注释，标题照加"""
+        bands, titles = self.run_page([["𤲶。", "#宀"], ["【廣韻】"]])
+        self.assertEqual(titles, ["#**宀部$"])
+        self.assertEqual(len(bands), 4)
+        self.assertTrue(bands[0][0].startswith("// 部首页页首的续文「𤲶。」"))
+        self.assertEqual(bands[1:], [["#**宀部$"], ["#宀"], ["【廣韻】"]])
+
+    def test_existing_comment_kept(self):
+        bands, _ = self.run_page([["// 站点伴随字形"], ["#宀"]])
+        self.assertEqual(bands, [["// 站点伴随字形"], ["#**宀部$"], ["#宀"]])
