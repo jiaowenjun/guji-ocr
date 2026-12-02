@@ -1,9 +1,12 @@
 // 页尾待核 → 页尾候选字。页尾裁点没法确认时，kangxi_page_tool.py 在草稿末尾留一行注释：
 //   // 页尾待核：OCR 余文「…」N 字，库文邻文「…」，<原因>；请核对末列原图
 // 邻文是裁点之后的库文（至多 4 字）。转写比原书页尾短时，渲染图末尾（最左大列的底部）留着原图有墨、
-// 渲染为空的格子——空格对照里的红格。这里把邻文的第一字预先画在第一格上：左键补到页尾，右键删除提示。
+// 渲染为空的格子——空格对照里的红格。这里把邻文的字按阅读序逐个预先画在这些红格上（第 k 格画第 k 字，
+// 画到红格或邻文用完、遇到新字头 # 为止）：左键第 k 格一次补上前 k 字，右键删除那一格的提示。
+// 初校编辑历史（2026-12）里这类页尾几乎都是补邻文的前 N 字（N＝OCR 余文字数，OCR 只是把生僻字认成了
+// 形近字：嶸官高→嵥𡴎高、太→𠀤），多字时原来要逐字点或整段粘贴，现在点最后一格一次补齐。
 // 补上去的字排在注释行之前，注释行始终是本页最后一行（它后面本来就有内容的，这时移到页尾）；
-// 注释里的邻文同时去掉这个字（补完写作「（无）」），下一次接着取新的第一字。
+// 注释里的邻文同时去掉这几个字（补完写作「（无）」），下一次接着取剩下的。
 // 一次改动、一步撤销还原。只改编辑缓冲，写盘交给自动保存。纯函数。
 import type { CellHint } from "@/components/matrix/MatrixPages";
 import { gjSourceLines } from "@/ir/gj2ir";
@@ -115,8 +118,10 @@ export function tailGaps(page: L3Page, compared: readonly { col: number; row: nu
 }
 
 export interface TailHint {
-  /** 候选字 */
+  /** 候选字：画在这一格上的那个字 */
   char: string;
+  /** 左键补上的字：邻文的前 k 字（k＝这一格在页尾红格里的序号＋1），最后一个就是 char */
+  fill: string;
   nearby: string;
   /** 提示所在的原图片格：band 从右数，col／row 在本大列内从左上数 */
   cell: ScanCell;
@@ -131,13 +136,15 @@ export interface TailHint {
 /** 提示在页面上的身份（右键删除时按它记）：补上一字之后其余的红格位置会变 */
 export const tailKey = ({ band, col, row }: ScanCell) => `tail:${band}:${col}:${row}`;
 
-export function tailTitle({ cell, nearby, char }: Pick<TailHint, "cell" | "nearby" | "char">): string {
+export function tailTitle({ cell, nearby, char, fill = char }: Pick<TailHint, "cell" | "nearby" | "char"> & { fill?: string }): string {
   const where = `右起第${cell.band + 1}大列 · ${cell.col ? "右" : "左"}小列 · 第${cell.row + 1}行`;
-  return `页尾待核：原图此格有墨，转写缺字——库文邻文「${nearby}」的第 1 字「${char}」（${where}）—— 左键补到页尾，右键删除提示`;
+  const k = [...fill].length;
+  const adopt = k > 1 ? `左键把前 ${k} 字「${fill}」一次补到页尾` : "左键补到页尾";
+  return `页尾待核：原图此格有墨，转写缺字——库文邻文「${nearby}」的第 ${k} 字「${char}」（${where}）—— ${adopt}，右键删除提示`;
 }
 
-/** 左键采用要做的改动：补上 char，注释行里的邻文换成 rest，注释行保持本页最后一行 */
-function tailEdit(text: string, review: TailReview, char: string, rest: string): Omit<TailHint, "char" | "nearby" | "cell" | "title"> {
+/** 左键采用要做的改动：补上 char（可以是几个字），注释行里的邻文换成 rest，注释行保持本页最后一行 */
+function tailEdit(text: string, review: TailReview, char: string, rest: string): Omit<TailHint, "char" | "fill" | "nearby" | "cell" | "title"> {
   const note = text.slice(review.from, review.nearbyFrom) + rest + text.slice(review.nearbyTo, review.to); // 去掉这个字之后的注释行
   const start = review.to + eol(text, review.to); // 注释行之后
   const anchor = review.after?.anchor ?? review.before; // 新字接在哪：后面有内容就接在页尾，否则接在注释行之前
@@ -157,16 +164,26 @@ function tailEdit(text: string, review: TailReview, char: string, rest: string):
   return { replaceFrom, replaceTo: review.after.end, insert: `${body}\n${note}`, caret };
 }
 
-/** 页尾有红格、邻文里还有字才有提示；blanks 是当前页的空格对照（原图网格还没回来时没有） */
-export function findTailHint(page: L3Page, blanks: readonly { col: number; row: number; match: boolean }[] | undefined, text: string): TailHint | null {
+/** 页尾每处红格一个候选字：第 k 格画邻文第 k 字，左键补上前 k 字。页尾有红格、邻文里还有字才有提示；
+ *  画到红格用完、邻文用完或遇到新字头（#，补字头要另起一行、带圈注，交给人）为止。
+ *  blanks 是当前页的空格对照（原图网格还没回来时没有） */
+export function findTailHints(page: L3Page, blanks: readonly { col: number; row: number; match: boolean }[] | undefined, text: string): TailHint[] {
   const review = parseTailReview(text, page.no);
-  const cell = review && blanks ? tailGaps(page, blanks)[0] : null;
-  if (!review || !cell) return null;
+  if (!review || !blanks) return [];
+  const gaps = tailGaps(page, blanks);
   const chars = [...review.nearby];
-  // 下一字是新字头（#）：没有能预先画出来的字
-  if (!chars[0] || chars[0] === "#") return null;
-  const base = { char: chars[0], nearby: review.nearby, cell, ...tailEdit(text, review, chars[0], chars.slice(1).join("") || NONE) };
-  return { ...base, title: tailTitle(base) };
+  const stop = chars.indexOf("#");
+  const usable = stop < 0 ? chars : chars.slice(0, stop);
+  return gaps.slice(0, usable.length).map((cell, k) => {
+    const fill = usable.slice(0, k + 1).join("");
+    const base = { char: usable[k], fill, nearby: review.nearby, cell, ...tailEdit(text, review, fill, chars.slice(k + 1).join("") || NONE) };
+    return { ...base, title: tailTitle(base) };
+  });
+}
+
+/** 第一处红格上的候选字（只补一字）；没有时为 null */
+export function findTailHint(page: L3Page, blanks: readonly { col: number; row: number; match: boolean }[] | undefined, text: string): TailHint | null {
+  return findTailHints(page, blanks, text)[0] ?? null;
 }
 
 /** 提示的格 → 版框小格（页面左到右、上到下，从 0 起）；画不下的不画 */

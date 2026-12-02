@@ -22,7 +22,7 @@ import { acceptPreviews, type ConfirmedPreviews } from "./preview-confirm";
 import { liftRings, ringInlineHint, ringKey, ringPreview, ringShown, starCells, starPreview, through } from "./ring-previews";
 import { ringHintsFor, ringStrokeHeads } from "./ring-strokes";
 import { compareBlankCells, type ScanGrid } from "./scan-grid";
-import { findTailHint, tailKey, type TailHint } from "./tail-hint";
+import { findTailHints, tailKey, type TailHint } from "./tail-hint";
 
 /** 一份文本按书籍版式排出来的文档与各页（没有配置时不排） */
 export interface PageLayout { doc: IRDocument; pages: L3Page[] }
@@ -151,14 +151,13 @@ export function usePagePreviews({ page, text, config, layout, grid }: {
     [grid, scanPage],
   );
 
-  // 页尾待核：页尾（最左大列的底部）留着原图有墨、渲染为空的红格时，把库文邻文的第一字预先画在第一格上；
-  // 左键补到页尾（注释行保持在最后），右键删除提示。红格取自渲染图排的那一页；「注释行之后已补几字」只认真补
-  // 进去的，所以文本用没补 * 的那一层，替换范围再换算回真实文本。一行注释、一列红格，每次渲染现算
-  const tailFound = scanPage ? findTailHint(scanPage, blankCells?.get(scanPage), first.text) : null;
-  const tailReal = tailFound && first.rings
-    ? { ...tailFound, replaceFrom: first.rings.back(tailFound.replaceFrom), replaceTo: first.rings.back(tailFound.replaceTo) }
-    : tailFound;
-  const tailHint: TailHint | null = tailReal && !dismissedCells.has(tailKey(tailReal.cell)) ? tailReal : null;
+  // 页尾待核：页尾（最左大列的底部）留着原图有墨、渲染为空的红格时，把库文邻文的字逐个预先画在这些红格上；
+  // 左键第 k 格补上前 k 字（注释行保持在最后），右键删除那一格的提示。红格取自渲染图排的那一页；「注释行之后
+  // 已补几字」只认真补进去的，所以文本用没补 * 的那一层，替换范围再换算回真实文本。一行注释、一列红格，每次渲染现算
+  const tailFound = scanPage ? findTailHints(scanPage, blankCells?.get(scanPage), first.text) : [];
+  const tailHints: TailHint[] = tailFound
+    .map((hint) => first.rings ? { ...hint, replaceFrom: first.rings.back(hint.replaceFrom), replaceTo: first.rings.back(hint.replaceTo) } : hint)
+    .filter((hint) => !dismissedCells.has(tailKey(hint.cell)));
 
   // 预览的圈注与 * 在渲染图上的格，以及只为排版补进去、不画环的那些带圈大字
   const marks = useMemo(() => ({
@@ -190,7 +189,8 @@ export function usePagePreviews({ page, text, config, layout, grid }: {
     rings,
     /** 缺 * 提示，偏移是真实文本的 */
     starHints: stars.hints,
-    tailHint,
+    /** 页尾候选字：每处页尾红格一个，左键补上邻文的前 k 字 */
+    tailHints,
     inlineHints,
     /** 渲染图排的那一层：文本、排版，以及与真实文本的偏移换算（map） */
     shown,

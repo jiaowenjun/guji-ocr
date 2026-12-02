@@ -25,27 +25,29 @@ type Props = Omit<ComponentProps<typeof MatrixPages>, "cellHints" | "onCellHint"
   onRingHint?: (hint: RingHint) => void;
   /** 右键：删除这个提示 */
   onRingDismiss?: (hint: RingHint) => void;
-  /** 页尾待核的候选字（已滤掉右键删除的）：预先画在页尾第一处红格上 */
-  tailHint?: TailHint | null;
-  /** 左键：补到页尾 */
+  /** 页尾待核的候选字（已滤掉右键删除的）：逐个预先画在页尾的红格上 */
+  tailHints?: readonly TailHint[];
+  /** 左键：补到页尾（第 k 格补上前 k 字） */
   onTailHint?: (hint: TailHint) => void;
   /** 右键：删除这个提示 */
   onTailDismiss?: (hint: TailHint) => void;
 };
 
-export function StarHintedMatrix({ pages, starHints, starCells, onStarHint, onStarDismiss, ringHints = [], ringCells = [], onRingHint, onRingDismiss, tailHint, onTailHint, onTailDismiss, ...rest }: Props) {
+const NO_TAIL: readonly TailHint[] = [];
+
+export function StarHintedMatrix({ pages, starHints, starCells, onStarHint, onStarDismiss, ringHints = [], ringCells = [], onRingHint, onRingDismiss, tailHints = NO_TAIL, onTailHint, onTailDismiss, ...rest }: Props) {
   const page = pages[0];
-  const tailCell = page && tailHint ? tailCellHint(page, tailHint) : null;
-  const cellHints = useMemo(
-    () => (page ? [...starCells, ...ringCells, ...(tailCell ? [tailCell] : [])] : []),
-    [page, starCells, ringCells, tailCell],
-  );
+  const cellHints = useMemo(() => {
+    if (!page) return [];
+    const tailCells = tailHints.flatMap((hint) => { const cell = tailCellHint(page, hint); return cell ? [cell] : []; });
+    return [...starCells, ...ringCells, ...tailCells];
+  }, [page, starCells, ringCells, tailHints]);
   // 三种提示的 key 不会撞：缺 * 的是「大列:列:行」，圈注带 ring: 前缀，页尾候选字带 tail: 前缀
   const byKey = useMemo(() => new Map<string, MissingStarHint | RingHint | TailHint>([
     ...starHints.map((hint) => [cellKey(hint.scan), hint] as const),
     ...ringHints.map((hint) => [ringKey(hint.ring), hint] as const),
-    ...(tailHint ? [[tailKey(tailHint.cell), tailHint] as const] : []),
-  ]), [starHints, ringHints, tailHint]);
+    ...tailHints.map((hint) => [tailKey(hint.cell), hint] as const),
+  ]), [starHints, ringHints, tailHints]);
   // 左键补上、右键删除：按 key 找回提示，交给各自的回调
   const act = (key: string, onStar: (hint: MissingStarHint) => void, onRing?: (hint: RingHint) => void, onTail?: (hint: TailHint) => void) => {
     const hint = byKey.get(key);

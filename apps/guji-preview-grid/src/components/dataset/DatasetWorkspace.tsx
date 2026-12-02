@@ -262,7 +262,7 @@ export function DatasetWorkspace({
                   ringCells={previews.marks.rings?.cells ?? []}
                   onRingHint={onRingHint}
                   onRingDismiss={dismissRing}
-                  tailHint={previews.tailHint}
+                  tailHints={previews.tailHints}
                   onTailHint={onTailHint}
                   onTailDismiss={dismissTail}
                   overlays={shown.doc.overlays}

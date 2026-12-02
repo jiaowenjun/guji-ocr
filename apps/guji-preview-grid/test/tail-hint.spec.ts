@@ -3,7 +3,7 @@ import { act, createElement, createRef } from "react";
 import { createRoot } from "react-dom/client";
 import { EditorView } from "@codemirror/view";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { findTailHint, parseTailReview, tailCellHint, tailGaps, tailKey, type TailHint } from "../src/components/dataset/tail-hint";
+import { findTailHint, findTailHints, parseTailReview, tailCellHint, tailGaps, tailKey, type TailHint } from "../src/components/dataset/tail-hint";
 import { compareBlankCells, type ScanGrid } from "../src/components/dataset/scan-grid";
 import { hintTitle, type MissingStarHint } from "../src/components/dataset/missing-stars";
 import { StarHintedMatrix } from "../src/components/dataset/StarHintedMatrix";
@@ -277,6 +277,47 @@ describe("页尾待核：候选字提示", () => {
   });
 });
 
+describe("页尾待核：一次补多字", () => {
+  const findAll = (text: string, current: L3Page = laid(text)) => findTailHints(current, compareBlankCells(current, scan), text);
+
+  it("每处页尾红格一个候选字：第 k 格画邻文第 k 字，左键补上前 k 字；第一格与 findTailHint 相同", () => {
+    const hints = findAll(draft);
+    expect(hints.map((h) => [h.char, h.fill, h.cell.row])).toEqual([["公", "公", 22], ["則", "公則", 23]]);
+    expect(hints[0]).toEqual(find(draft));
+    expect(hints.map((h) => tailKey(h.cell))).toEqual(["tail:1:0:22", "tail:1:0:23"]);
+    // 点第二格：一次补上「公則」，注释里的邻文剩下「可衆」；一步改动
+    const both = adopt(draft, hints[1]);
+    expect(both).toBe(`@1\n\n#甲\n乙乙乙$\n#乙\n${BING}公則\n${withNote("可衆")}\n`);
+    expect(both).toBe(adopt(adopt(draft, hints[0]), find(adopt(draft, hints[0]))!));
+    expect(hints[1].caret).toBe(2);
+    expect(hints[1].title).toBe("页尾待核：原图此格有墨，转写缺字——库文邻文「公則可衆」的第 2 字「則」（右起第2大列 · 左小列 · 第24行）—— 左键把前 2 字「公則」一次补到页尾，右键删除提示");
+    // 补完之后接着按剩下的红格给
+    expect(findAll(both).map((h) => h.fill)).toEqual(["可"]);
+  });
+
+  it("画到红格用完、邻文用完或遇到新字头为止", () => {
+    // 邻文只剩一个字：只有第一格
+    expect(findAll(draft.replace("「公則可衆」", "「公」")).map((h) => h.fill)).toEqual(["公"]);
+    // 第二字是新字头：只给它之前的；补上之后注释里的邻文从 # 起
+    const headed = draft.replace("「公則可衆」", "「公#則可」");
+    const [only, ...more] = findAll(headed);
+    expect([only.fill, more]).toEqual(["公", []]);
+    expect(lastLine(adopt(headed, only))).toBe(withNote("#則可"));
+    // 补完写作「（无）」
+    const two = draft.replace("「公則可衆」", "「公則」");
+    expect(lastLine(adopt(two, findAll(two)[1]))).toBe(withNote("（无）"));
+  });
+
+  it("邻文里有 BMP 之外的字（𠀤）：按字切，不切断代理对", () => {
+    const wide = draft.replace("「公則可衆」", "「𠀤音灣說」");
+    const hints = findAll(wide);
+    expect(hints.map((h) => h.fill)).toEqual(["𠀤", "𠀤音"]);
+    const both = adopt(wide, hints[1]);
+    expect(both).toBe(`@1\n\n#甲\n乙乙乙$\n#乙\n${BING}𠀤音\n${withNote("灣說")}\n`);
+    expect(hints[1].caret).toBe("𠀤音".length);
+  });
+});
+
 describe("页尾待核：渲染图上的格", () => {
   const hint = find(draft)!;
 
@@ -329,7 +370,7 @@ describe("渲染图的页尾候选字", () => {
     const once = adopt(draft, hint);
     const next = find(once);
     await act(async () => root.render(createElement(StarHintedMatrix, {
-      pages: [laid(once)], overlays: [], rules: false, tailHint: next, onTailHint, onTailDismiss,
+      pages: [laid(once)], overlays: [], rules: false, tailHints: next ? [next] : [], onTailHint, onTailDismiss,
       starHints: [star], onStarHint, onStarDismiss,
       // 缺 * 的格由调用方按它排的版式给（这页没把 * 补进去排，格就按落点字格写死）
       starCells: [{ key: "0:1:2", title: hintTitle(star), star: 1, colStart: 15, colEnd: 16, rowStart: 2, rowEnd: 3 }],
@@ -348,7 +389,7 @@ describe("渲染图的页尾候选字", () => {
     expect(a.title).toBe(hintTitle(star));
     // 没有候选字时渲染图上没有它的标记
     await act(async () => root.render(createElement(StarHintedMatrix, {
-      pages: [page], overlays: [], rules: false, starHints: [], starCells: [], onStarHint, onStarDismiss, tailHint: null,
+      pages: [page], overlays: [], rules: false, starHints: [], starCells: [], onStarHint, onStarDismiss, tailHints: [],
     })));
     expect(buttons(container)).toEqual([]);
   });
