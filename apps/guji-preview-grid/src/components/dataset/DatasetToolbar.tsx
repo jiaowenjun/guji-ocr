@@ -1,6 +1,6 @@
-// 校对页顶栏（经 portal 注入壳层工具栏插槽）：翻页、跳页（页码、缩略图）、页标签、添加新页、字格开关、字头栏、OCR 结果。
+// 校对页顶栏（经 portal 注入壳层工具栏插槽）：翻页、跳页（页码、缩略图、卷部）、页标签、添加新页、字格开关、字头栏、OCR 结果。
 // 只管展示与交互，业务动作由 DatasetView 传入。
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Plus, ScanText } from "lucide-react";
 import { toast } from "sonner";
@@ -19,6 +19,7 @@ import type { PageContinuation } from "./headwords";
 import { HeadwordStrip } from "./HeadwordStrip";
 import { PageJump, StatusDot } from "./PageJump";
 import { PageMinimap } from "./PageMinimap";
+import { describePage, juansOf, juanTicks, type OutlineSegment } from "./page-outline";
 import { LAST_PAGE, PAGE_STATUSES, STATUS_META, statusOf, type PageEntry, type PageStatus } from "./page-entry";
 
 /** 页标签下拉（只写 manifest.json） */
@@ -97,6 +98,8 @@ export interface DatasetToolbarProps {
   idx: number;
   /** 显式跳转离开过的页（最近位置），最近的在前 */
   recent: readonly number[];
+  /** 卷部大纲（后台取的）；没到或取不到为 null */
+  outline: readonly OutlineSegment[] | null;
   /** 跳页面板开着；Ctrl+G 打开 */
   jumpOpen: boolean;
   onJumpOpenChange: (open: boolean) => void;
@@ -113,10 +116,20 @@ export interface DatasetToolbarProps {
 }
 
 export function DatasetToolbar({
-  index, idx, recent, jumpOpen, onJumpOpenChange, onGo, onStep, busy, nextPage, onAdd, onSetStatus, cells, onToggleCells,
+  index, idx, recent, outline, jumpOpen, onJumpOpenChange, onGo, onStep, busy, nextPage, onAdd, onSetStatus, cells, onToggleCells,
   continuation,
 }: DatasetToolbarProps) {
   const entry = index[idx];
+  // 窄缩略图上的卷界刻度；悬停说明带上卷部
+  const ticks = useMemo(() => {
+    if (!outline || index.length === 0) return undefined;
+    const positions = new Map(index.map((p, i) => [p.page, i] as const));
+    return juanTicks(juansOf(outline, index[0].page, index[index.length - 1].page), positions);
+  }, [outline, index]);
+  const describe = useMemo(
+    () => (outline ? (p: PageEntry) => describePage(p, STATUS_META[statusOf(p)].label, outline) : undefined),
+    [outline],
+  );
   return (
     <>
       <div className="flex items-center gap-1">
@@ -127,8 +140,10 @@ export function DatasetToolbar({
           <ChevronRight />
         </Button>
       </div>
-      <PageJump index={index} idx={idx} recent={recent} open={jumpOpen} onOpenChange={onJumpOpenChange} onGo={onGo} />
-      <PageMinimap index={index} idx={idx} onGo={onGo} />
+      <PageJump
+        index={index} idx={idx} recent={recent} outline={outline} open={jumpOpen} onOpenChange={onJumpOpenChange} onGo={onGo}
+      />
+      <PageMinimap index={index} idx={idx} onGo={onGo} ticks={ticks} describe={describe} />
       <StatusMenu entry={entry} disabled={busy} onSet={onSetStatus} />
       <Button size="sm" variant="outline" disabled={busy} title={`直接添加下一页 @${nextPage}（封顶 ${LAST_PAGE}）`} onClick={onAdd}>
         <Plus data-icon="inline-start" />

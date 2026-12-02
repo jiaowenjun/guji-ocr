@@ -15,17 +15,20 @@ const ANNOTATIONS_DIR = path.resolve(__dirname, '../../datasets/kangxi-gold/anno
 const EDIT_HISTORY_DIR = path.resolve(__dirname, '../../datasets/kangxi-gold/edit-history')
 const REPO = path.resolve(__dirname, '../..')
 const PAGE_TOOL = path.join(REPO, 'tools', 'dataset', 'kangxi_page_tool.py')
+const OUTLINE_TOOL = path.join(REPO, 'tools', 'dataset', 'kangxi_outline.py')
 // 加页耗时记录（各动作的往返耗时；分步记录由 Python 侧写同一文件）
 const TIMING_FILE = timingFile(REPO)
 const TIMING_STEPS_MAX = 20
 
 // 数据集动作桥接 kangxi_page_tool.py；crawl-heads/crawl-entry 只读本地库。
 // add 缺数据时增量补抓，子进程最长 10 分钟，stdout 末行是 JSON。
+// dataset-outline（卷部大纲）走单独的 kangxi_outline.py：只读爬取库，全书算一次约 4 秒、结果自带缓存文件。
 // head-continuation 带上本页编辑缓冲（stdin），不写盘。
 const PAGE_TEXT_LIMIT = 200_000
 function datasetPageTool(): Plugin {
   // 此处 connect 类型的 res 即 NextHandleFunction 的第二参（有 statusCode/setHeader/end）
   const run = (
+    script: string,
     args: string[],
     res: { statusCode: number; setHeader(k: string, v: string): void; end(body: string): void },
     input: string | undefined,
@@ -34,7 +37,7 @@ function datasetPageTool(): Plugin {
     const started = Date.now()
     const child = execFile(
       'python3',
-      [PAGE_TOOL, ...args],
+      [script, ...args],
       { cwd: REPO, timeout: 600_000, maxBuffer: 16 * 1024 * 1024 },
       (err, stdout) => {
         const lastLine = stdout.trim().split('\n').pop() ?? ''
@@ -69,6 +72,7 @@ function datasetPageTool(): Plugin {
       body += chunk
     })
     req.on('end', () => {
+      let script = PAGE_TOOL
       let args: string[] | null = null
       let input: string | undefined
       let meta: { action: string; page?: number } = { action: 'invalid' }
@@ -108,6 +112,10 @@ function datasetPageTool(): Plugin {
         }
         if (action === 'dataset-index') {
           args = ['dataset-index']
+        } else if (action === 'dataset-outline') {
+          // 卷部大纲：导航用，不带参数（清单范围由前端裁）
+          script = OUTLINE_TOOL
+          args = []
         } else if (action === 'crawl-glyphs' && Array.isArray(codepoints) && codepoints.length > 0 && codepoints.length <= 64
           && codepoints.every(cp => Number.isInteger(cp) && cp >= 1 && cp <= 0x10FFFF && !(cp >= 0xD800 && cp <= 0xDFFF))) {
           args = ['crawl-glyphs', '--codepoints', ...codepoints.map(String)]
@@ -155,7 +163,7 @@ function datasetPageTool(): Plugin {
         reply(400, { ok: false, error: '请求动作或参数无效（crawl-heads 需 page: 1–7738；crawl-entry 需有效整数 codepoint）' })
         return
       }
-      run(args, res, input, meta)
+      run(script, args, res, input, meta)
     })
   }
   return {

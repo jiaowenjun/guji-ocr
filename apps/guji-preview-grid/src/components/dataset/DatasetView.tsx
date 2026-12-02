@@ -15,6 +15,7 @@ import { resolvePageContinuation } from "./headwords";
 import type { ConfirmedPreviews } from "./preview-confirm";
 import { useDatasetActions } from "./use-dataset-actions";
 import { useDatasetIndex, useDatasetText } from "./use-dataset-data";
+import { useDatasetOutline } from "./use-dataset-outline";
 import { usePageAutosave } from "./use-page-autosave";
 import { useJumpShortcut, usePageNav } from "./use-page-nav";
 
@@ -38,6 +39,7 @@ export function DatasetView({
     usePageAutosave(page, original, put);
   const actions = useDatasetActions({ index, texts, apply, reload, jumpTo });
   const [cells, setCells] = useState(false); // 字格开关：渲染图与原图的格线同开同关（默认关）；空格高亮常开
+  const outline = useDatasetOutline(index); // 卷部大纲：后台取，给跳页面板和缩略图用
   const toolbarSlot = useToolbarSlot(); // 工具栏注入壳层插槽（见 JSX 内 portal）
 
   // 当前页 + 相邻页预取
@@ -87,6 +89,7 @@ export function DatasetView({
             index={index}
             idx={idx}
             recent={recent}
+            outline={outline}
             jumpOpen={jumpOpen}
             onJumpOpenChange={setJumpOpen}
             onGo={goTo}

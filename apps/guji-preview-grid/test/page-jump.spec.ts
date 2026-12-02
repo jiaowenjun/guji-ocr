@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // 跳页：真实 DatasetView（只替换编辑器输入和无布局能力的外壳），与应用入口一样包在 StrictMode 里。
-// 记住上次停的页、Ctrl+G 打开面板、输入页码回车跳、上一个／下一个草稿、最近位置、缩略图松手跳、焦点回到打开前的地方。
-// 纯函数（存储、找草稿、输入解析、缩略图的坐标与画法）也在这里测。
+// 记住上次停的页、Ctrl+G 打开面板、输入页码回车跳、上一个／下一个草稿、最近位置、缩略图松手跳、焦点回到打开前的地方；
+// 卷部大纲（后台取）到位后的宽缩略图、「卷 › 部」、说明里的卷部。纯函数（存储、找草稿、输入解析、缩略图的坐标与画法）也在这里测。
 import { StrictMode, act, createElement, useImperativeHandle, type ComponentProps, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -12,6 +12,8 @@ import {
   parseRecent, readLastPage, readRecent, remember, RECENT_MAX, writeLastPage, writeRecent,
 } from "../src/components/dataset/page-nav-store";
 import { drawMinimap, pageAtX, statusRuns, xOfPage } from "../src/components/dataset/page-minimap";
+import type { OutlineSegment } from "../src/components/dataset/page-outline";
+import { useDatasetOutline } from "../src/components/dataset/use-dataset-outline";
 import { KANGXI_DATASET } from "../src/datasets/kangxi";
 
 vi.mock("sonner", () => {
@@ -37,11 +39,27 @@ const pages: PageEntry[] = Array.from({ length: 8 }, (_, k) => ({
   page: k + 1, image: `${k + 1}.jpg`, gj: `${k + 1}.gj`, width: 1130, height: 1679, status: labels[k + 1],
 }));
 const texts: Record<number, string> = Object.fromEntries(pages.map((p) => [p.page, `@${p.page}\n\n#甲乙\n`]));
+/** 卷部大纲：子集上（一部、丶部）→ 子集中（人部…），@9 起的段在清单之外 */
+const outline: OutlineSegment[] = [
+  { page: 1, juan: "子集上", radical: "一" }, { page: 3, juan: "子集上", radical: "丶" },
+  { page: 5, juan: "子集中", radical: "人" }, { page: 9, juan: "子集中", radical: "儿" },
+];
+let outlineOk: boolean;
+/** 这次的大纲请求悬着不回，直到 releaseOutline() */
+let outlineHang: boolean;
+let releaseOutline: (() => void) | null = null;
+/** 大纲请求发了几次（StrictMode 下首次挂载会发两次，第一次被取消） */
+const outlineCalls: number[] = [];
 
 let root: Root | null;
 let container: HTMLDivElement;
 /** 让挂起的 promise、Radix 关面板后延迟还焦点的那一拍都落地 */
 const settle = async (ms = 10) => act(async () => { await new Promise((r) => setTimeout(r, ms)); });
+const panelButtons = () => [...document.querySelectorAll<HTMLButtonElement>('[data-slot="popover-content"] button')];
+const panelButton = (label: string) => panelButtons().find((b) => b.textContent === label)!;
+const panelLabels = () => [...document.querySelectorAll('[data-slot="popover-content"] span')].map((s) => s.textContent);
+/** 大纲到手：工具栏缩略图的说明带上了卷部 */
+const outlineReady = () => until(() => document.querySelector("canvas")?.getAttribute("aria-valuetext")?.includes("部") === true);
 /** 等到条件成立（最多 2 秒）：全量并跑时取文本、还焦点都比单跑慢 */
 const until = async (cond: () => boolean) => {
   for (let i = 0; i < 200 && !cond(); i++) await settle();
@@ -74,6 +92,10 @@ const typeQuery = (value: string) => act(async () => {
 
 beforeEach(async () => {
   vi.clearAllMocks();
+  outlineOk = true;
+  outlineHang = false;
+  releaseOutline = null;
+  outlineCalls.length = 0;
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.stubGlobal("ResizeObserver", class {
     observe() {}
@@ -81,8 +103,16 @@ beforeEach(async () => {
     disconnect() {}
   });
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
-    if (url === "/dataset/page-tool" && JSON.parse(String(init?.body)).action === "dataset-index") {
-      return { ok: true, json: async () => ({ ok: true, config: KANGXI_DATASET, pages }) };
+    if (url === "/dataset/page-tool") {
+      const action = JSON.parse(String(init?.body)).action;
+      if (action === "dataset-index") return { ok: true, json: async () => ({ ok: true, config: KANGXI_DATASET, pages }) };
+      if (action === "dataset-outline") {
+        outlineCalls.push(outlineCalls.length);
+        if (outlineHang) return new Promise((resolve) => { releaseOutline = () => resolve({ ok: true, json: async () => ({ ok: false, error: "悬着之后失败" }) }); });
+        return outlineOk
+          ? { ok: true, json: async () => ({ ok: true, segments: outline }) }
+          : { ok: false, status: 400, json: async () => ({ ok: false, error: "爬取库不可用" }) };
+      }
     }
     const page = Number(/\/(\d+)\.gj$/.exec(url)?.[1]);
     if (page in texts) return { ok: true, text: async () => texts[page] };
@@ -339,5 +369,111 @@ describe("校对页跳页", () => {
     await pointer("pointerup", 400);
     expect(at()).toBe(2);
     expect(document.body.textContent).not.toContain("松手跳到");
+  });
+});
+
+describe("卷部大纲", () => {
+  it("清单到手后在后台取一次；工具栏缩略图的说明和面板里的提示都带上卷部", async () => {
+    await outlineReady();
+    expect(outlineCalls.length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector("canvas")!.getAttribute("aria-valuetext")).toBe("@1 · 初校 · 子集上 · 一部");
+    await openJump();
+    await typeQuery("5");
+    expect(panelText()).toContain("回车跳到 @5 · 草稿 · 子集中 · 人部");
+    await key(input()!, "ArrowDown");
+    expect(panelText()).toContain("回车跳到 @4 · 初校 · 子集上 · 丶部");
+  });
+
+  it("面板里的宽缩略图标着卷名；「卷 › 部」里点一个部跳到它的头一页，点一卷看那一卷的部", async () => {
+    await outlineReady();
+    await openJump();
+    await until(() => panelText().includes("卷 › 部"));
+    const canvases = document.querySelectorAll("canvas");
+    expect(canvases).toHaveLength(2); // 工具栏的窄条＋面板里的宽条
+    expect(canvases[1].style.width).toBe("336px");
+    expect(panelLabels()).toEqual(expect.arrayContaining(["子集上", "子集中"])); // 色带下面的卷名
+    const chips = () => panelButtons().map((b) => b.textContent);
+    expect(chips()).toEqual(expect.arrayContaining(["子集上", "子集中", "一部", "丶部"]));
+    expect(chips()).not.toContain("人部"); // 当前在子集上，只列这一卷的部
+    await act(async () => panelButton("丶部").click());
+    await until(() => !input());
+    expect(at()).toBe(3);
+    // 现在在 @3（子集上·丶部）：点「子集中」看它的部，再点人部跳过去
+    await openJump();
+    await until(() => panelText().includes("卷 › 部"));
+    await act(async () => panelButton("子集中").click());
+    expect(chips()).toEqual(expect.arrayContaining(["人部"]));
+    expect(chips()).not.toContain("丶部");
+    expect(panelButton("人部").title).toBe("人部 · 清单里自 @5");
+    expect(panelButton("子集上").title).toBe("子集上 · 清单里 @1–@4");
+    await act(async () => panelButton("人部").click());
+    await until(() => !input());
+    expect(at()).toBe(5);
+    // 翻了页，之前点的卷不再算：跟着回到当前页所在的卷
+    await openJump();
+    await until(() => panelText().includes("卷 › 部"));
+    expect(chips()).toEqual(expect.arrayContaining(["人部"]));
+    expect(chips()).not.toContain("一部");
+  });
+
+  it("缩略图拖动时的预览也带卷部", async () => {
+    await outlineReady();
+    const strip = document.querySelector("canvas")!;
+    strip.getBoundingClientRect = () => ({ left: 0, top: 0, right: 120, bottom: 12, width: 120, height: 12, x: 0, y: 0 }) as DOMRect;
+    const Pointer = typeof PointerEvent === "function" ? PointerEvent : MouseEvent;
+    await act(async () => {
+      strip.dispatchEvent(new Pointer("pointerdown", { bubbles: true, cancelable: true, clientX: 75, clientY: 6, pointerId: 1, button: 0 }));
+    });
+    expect(document.body.textContent).toContain("松手跳到 @6 · 初校 · 子集中 · 人部");
+  });
+
+  it("大纲取不到时面板照常用：宽缩略图还在，没有卷名、刻度和「卷 › 部」，提示里也没有卷部", async () => {
+    outlineOk = false;
+    await act(async () => root!.unmount());
+    root = null;
+    await mount();
+    await until(() => outlineCalls.length >= 1);
+    await settle();
+    expect(document.querySelector("canvas")!.getAttribute("aria-valuetext")).toBe("@1 · 初校");
+    await openJump();
+    await typeQuery("5");
+    expect(document.querySelector('[data-slot="popover-content"] [aria-live]')!.textContent).toBe("回车跳到 @5 · 草稿");
+    expect(document.querySelectorAll("canvas")).toHaveLength(2);
+    expect(panelText()).not.toContain("卷 › 部");
+    expect(panelLabels()).not.toContain("子集上");
+    await key(input()!, "Enter");
+    expect(at()).toBe(5);
+  });
+
+  it("清单末页变了才再取一次；没变不重取；换了新清单、新的还没到之前先用着旧的", async () => {
+    await outlineReady();
+    let latest: OutlineSegment[] | null | undefined;
+    const Probe = ({ list }: { list: readonly PageEntry[] | null }) => {
+      latest = useDatasetOutline(list);
+      return null;
+    };
+    const more: PageEntry[] = [...pages, { page: 9, image: "9.jpg", gj: "9.gj", width: 1130, height: 1679 }];
+    const host = document.createElement("div");
+    document.body.append(host);
+    const probe = createRoot(host);
+    try {
+      await act(async () => probe.render(createElement(StrictMode, null, createElement(Probe, { list: pages }))));
+      await until(() => Array.isArray(latest));
+      expect(latest).toEqual(outline);
+      const n = outlineCalls.length;
+      await act(async () => probe.render(createElement(StrictMode, null, createElement(Probe, { list: [...pages] }))));
+      await settle();
+      expect(outlineCalls.length).toBe(n); // 末页没变
+      outlineHang = true;
+      await act(async () => probe.render(createElement(StrictMode, null, createElement(Probe, { list: more }))));
+      await until(() => outlineCalls.length > n);
+      expect(latest).toEqual(outline); // 新的还没回来，先用着旧的
+      await act(async () => releaseOutline!());
+      await settle();
+      expect(latest).toBeNull(); // 回来说没有
+    } finally {
+      await act(async () => probe.unmount());
+      host.remove();
+    }
   });
 });
