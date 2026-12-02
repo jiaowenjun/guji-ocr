@@ -98,6 +98,7 @@ from kangxi_semantics import (  # noqa: E402
     IGNORED, _line_tokens, find_host_marks, strip_guwen_prefix, section_heading,
 )
 import run_timing  # noqa: E402 —— 加页／预取分步耗时记录（tools/dataset/run_timing.py）
+import glyph_notes  # noqa: E402 —— 站点字形按语起草时改成 //： 注释（tools/dataset/glyph_notes.py）
 
 HERE = Path(__file__).resolve().parent          # tools/dataset
 CRAWL = HERE.parent / "crawl"
@@ -1892,8 +1893,13 @@ def _draft_bands(
     details: dict[int | str, dict | None],
     continuation: list[str] | None = None,
     skip_head: str | None = None,
+    scan_text: str | None = None,
 ) -> tuple[list[list[str]], dict]:
     """chars + 预取注入的字头详情 → band 序列（纯函数，可单测）。
+
+    scan_text 是本页原图 OCR（glyph_notes.scan_text 归一化过的全文）：给了才处理站点字形按语——
+    词条最后一段段末的按语（原图 OCR 里读不到的）拆成同一大行里的 //： 注释行（glyph_notes.py），
+    counts["glyph_notes"] 计数。续文的最后一段同样是那个词条的最后一段。没有原图 OCR 时不动。
 
     details 键为缩略图路径（兼容 codepoint；值 = entry_detail 结果）——数据
     获取由调用方完成，组装逻辑零 I/O。continuation 为前页未完字头的续文行
@@ -1903,10 +1909,19 @@ def _draft_bands(
     2 段名伴随字形只留注释（人工先例是删除）。"""
     bands: list[list[str]] = []  # 每项 = 一个大行（未折行时单元素）
     counts = {"chars": 0, "unencoded": 0, "with_text": 0}
+
+    def last_paragraph(lines: list[str]) -> list[str]:
+        """词条最后一段的末行：段末的站点按语拆成 //： 注释行"""
+        split = glyph_notes.note_lines(lines[-1], scan_text)
+        if len(split) > 1 or split[0] != lines[-1]:
+            counts["glyph_notes"] = counts.get("glyph_notes", 0) + 1
+        return [*lines[:-1], *split]
+
     if continuation:
-        for para in continuation:
+        for i, para in enumerate(continuation):
             # 余段最前的古文行（前页光杆字头的「古文：／#变体」）带内换行，同属一带
-            bands.append(para.split("\n"))
+            lines = para.split("\n")
+            bands.append(last_paragraph(lines) if i == len(continuation) - 1 else lines)
         counts["with_text"] += 1  # 续文计入有释文字头
     extra, orphans = _classify_unencoded(chars)
     for item in chars:
@@ -1944,7 +1959,8 @@ def _draft_bands(
             paragraphs = [p for p in detail.get("text_paragraphs") or [] if p.strip()]
             if paragraphs:
                 counts["with_text"] += 1
-                bands.extend([p] for p in paragraphs)
+                bands.extend([p] for p in paragraphs[:-1])
+                bands.append(last_paragraph([paragraphs[-1]]))
     for item in orphans:
         k = f"{item.get('k_code') or '？'}，{item['svg']}"
         bands.append(["#□"])
@@ -1983,8 +1999,13 @@ def build_draft_gj(
 
     with run_timing.stage("draft.details", page=page, heads=len(chars)):
         details = _page_entry_details(chars, page, store)
-    bands, counts = _draft_bands(chars, details, continuation, skip_head)
+    md_text = _ocr_cache_read(page, store)
+    scan_text = glyph_notes.scan_text("".join(_ocr_groups(md_text))) if md_text else None
+    bands, counts = _draft_bands(chars, details, continuation, skip_head, scan_text)
     notes = [d["selection_note"] for d in details.values() if d and d.get("selection_note")]
+    if counts.get("glyph_notes"):
+        notes.append(f"站点字形按语：{counts['glyph_notes']} 处已拆成 //： 注释（原图 OCR 无此文）；"
+                     "若渲染图在那里出现红格，说明是原文，删掉 //： 即可")
 
     with run_timing.stage("draft.trim", page=page):
         bands, note = _trim_bands_to_page(page, bands, store)
