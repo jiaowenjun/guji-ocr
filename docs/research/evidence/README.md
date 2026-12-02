@@ -1,5 +1,7 @@
 # 资料核查证据说明
 
+新增字体证据：**[U+2845F 𨑟 补录报告](../research/2026-12-02-U+2845F𨑟补录报告.md)**（@2174 页首＝撫字头古文唯一一形，大字第十二例；Variants↔kKangXi 双向互证通过的一例；**零同档且无同线兄弟→最近 print 高锚字高度通道**的一例；字体验收驱动随页面选择器改版更新），对应 [补前身份／同形字搜索／校准快照](u2845f/audit.json)、[写入核验](u2845f/patch-verification.json)、[浏览器验收](u2845f/browser.json)、[粗字形干跑](u2845f/dry-run.json) 与 [检查点复核图](../figures/u2845f/)。
+
 新增字体证据：**[U+24548 𤕈 补录报告](../research/2026-12-02-U+24548𤕈补录报告.md)**（@1949 戀字头古文唯一一形，大字第十一例；Variants↔kKangXi 互证通过的一例；**站方 SVG 纸渍墨岛经原页证据剔除后描摹**的一例；同档四成员取 𢥡），对应 [补前身份／同形字搜索／校准快照](u24548/audit.json)、[写入核验](u24548/patch-verification.json)、[浏览器验收](u24548/browser.json)、[粗字形干跑](u24548/dry-run.json) 与 [检查点复核图](../figures/u24548/)。
 
 新增字体证据：**[U+21D13 𡴓 补录报告](../research/2026-12-02-U+21D13𡴓补录报告.md)**（@1823 思字头古文四形之第三形，大字第十例；四源一致无转录分歧，**Unihan kSemanticVariant 误植（指向嬪 U+5B2A）入档的一例**；同档两成员按偶数规则取 怜 为主锚），对应 [补前身份／同形字搜索／校准快照](u21d13/audit.json)、[写入核验](u21d13/patch-verification.json)、[浏览器验收](u21d13/browser.json)、[粗字形干跑](u21d13/dry-run.json) 与 [检查点复核图](../figures/u21d13/)。

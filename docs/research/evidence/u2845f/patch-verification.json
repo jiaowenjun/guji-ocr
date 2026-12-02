@@ -1,0 +1,486 @@
+{
+  "checked_at": "2026-12-02T21:21:57+08:00",
+  "command": "python3 tools/fonts/kangxi_font_patch.py --font apps/guji-preview-grid/public/fonts/guji-large.ttf --svg tools/fonts/font-sources/u2845f-2174/target-2174-01-K0000.svg --cp 2845F --transform 1.0025,-135.74,-258.4",
+  "tool": "tools/fonts/kangxi_font_patch.py（--transform 直给模式：零同档且无同线兄弟时由验证脚本按最近 print 高锚字的高度通道算好；无 --dry-run 旗标，内置验证闸先于 os.replace 原子替换）",
+  "tool_version": {
+    "fontTools": "4.60.2",
+    "python": "Python 3.9.6"
+  },
+  "args": {
+    "svg": "tools/fonts/font-sources/u2845f-2174/target-2174-01-K0000.svg",
+    "svg_sha256": "318e2750003d844fa0c191f01ffe9da9e28e9794b2d6c9a1d064f26e4edf1387",
+    "cp": "2845F",
+    "transform": [
+      1.0025,
+      -135.74,
+      -258.4
+    ],
+    "gate": 0.15,
+    "transform_source": "audit calibration.transform（最近 print 高锚字高度通道，stand-in U+64AC）"
+  },
+  "transform_choice": "最近 print 高锚字高度通道：撬 U+64AC（原刻 94×94，比例 9.9255）；同档为零、无同线兄弟（详见 audit.json calibration 的 class_rule_applied 与 conclusion）。写入经 kangxi_font_patch --transform 1.0025,-135.74,-258.4",
+  "result": {
+    "glyph": {
+      "name": "u2845F",
+      "contours": 4,
+      "points": 219,
+      "bbox": [
+        47,
+        -140,
+        972,
+        765
+      ],
+      "width_height": [
+        925,
+        905
+      ],
+      "hmtx": [
+        1024,
+        47
+      ],
+      "line_hmtx": {
+        "U+64AB": [
+          1024,
+          36
+        ]
+      },
+      "compiled_sha256": "7e067b127dc46774c13ee0c225ab4deda7cdcf454c440b355e333ffad09e9297"
+    },
+    "scale": 1.0025,
+    "translate": [
+      -135.74,
+      -258.4
+    ],
+    "chamfer_svg_to_font": 0.044,
+    "chamfer_anchor_same_method": 0.032,
+    "chamfer_gate": 0.15,
+    "chamfer_note": "描摹保真回归分，不是字符身份证明；参考值＝主锚的 SVG 对其字体字形同法得分（chamfer_anchor_same_method），以及先例 U+2C1CC 0.024、U+2174F 0.062、U+21D4F 0.027、U+21D13 0.016、U+20AA5 0.019、U+201DD 0.033、U+23C9D 0.044",
+    "sha256_before": "423c72abd8606849759d06e42822ed94c5ce83c4707e2f72c9d9df9210b11f5c",
+    "bytes_before": 46632640,
+    "sha256_after": "47e021e50cc0c50adabf7a7f963bb18e69a81d0b5169e05468869cb820e730e2",
+    "bytes_after": 46633300,
+    "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-large.ttf.423c72abd8606849759d06e42822ed94c5ce83c4707e2f72c9d9df9210b11f5c.ttf"
+  },
+  "protection": {
+    "glyphs_preserved": 49421,
+    "hmtx_preserved": true,
+    "cmap_preserved": true,
+    "cmap_before": 49418,
+    "cmap_after": 49419,
+    "glyph_order_before": 49421,
+    "glyph_order_after": 49422,
+    "num_glyphs_maxp": 49422,
+    "hhea_number_of_h_metrics": [
+      49411,
+      49411
+    ],
+    "hhea_advance_width_max": [
+      1024,
+      1024
+    ],
+    "has_vmtx": false,
+    "upem": 1024,
+    "tables_before": [
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "GlyphOrder",
+      "OS/2",
+      "cmap",
+      "cvt ",
+      "gasp",
+      "glyf",
+      "head",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post"
+    ],
+    "tables_after": [
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "GlyphOrder",
+      "OS/2",
+      "cmap",
+      "cvt ",
+      "gasp",
+      "glyf",
+      "head",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post"
+    ],
+    "cmap_subtables": [
+      {
+        "subtable": [
+          0,
+          3,
+          4
+        ],
+        "before": 24859,
+        "after": 24859,
+        "has_target": false
+      },
+      {
+        "subtable": [
+          0,
+          4,
+          12
+        ],
+        "before": 49418,
+        "after": 49419,
+        "has_target": true
+      },
+      {
+        "subtable": [
+          1,
+          0,
+          6
+        ],
+        "before": 11,
+        "after": 11,
+        "has_target": false
+      },
+      {
+        "subtable": [
+          3,
+          1,
+          4
+        ],
+        "before": 24859,
+        "after": 24859,
+        "has_target": false
+      },
+      {
+        "subtable": [
+          3,
+          10,
+          12
+        ],
+        "before": 49418,
+        "after": 49419,
+        "has_target": true
+      }
+    ],
+    "head_field_changes": {
+      "checkSumAdjustment": [
+        3747399692,
+        1674752129
+      ],
+      "modified": [
+        3879035969,
+        3879062474
+      ]
+    }
+  },
+  "tables_changed_by_insert": [
+    "cmap",
+    "glyf",
+    "head",
+    "hmtx",
+    "loca",
+    "maxp",
+    "post"
+  ],
+  "table_bytes_changed": {
+    "cmap": [
+      438782,
+      438794
+    ],
+    "glyf": [
+      45277233,
+      45277867
+    ],
+    "head": [
+      54,
+      54
+    ],
+    "hmtx": [
+      197664,
+      197666
+    ],
+    "loca": [
+      197688,
+      197692
+    ],
+    "maxp": [
+      32,
+      32
+    ],
+    "post": [
+      518751,
+      518760
+    ]
+  },
+  "ext_b_coverage_after": {
+    "guji-large": {
+      "ext_b_codepoints": 24463,
+      "around_target": {
+        "U+28457": false,
+        "U+28458": false,
+        "U+28459": false,
+        "U+2845A": false,
+        "U+2845B": false,
+        "U+2845C": true,
+        "U+2845D": true,
+        "U+2845E": true,
+        "U+2845F": true,
+        "U+28460": true,
+        "U+28461": true,
+        "U+28462": true,
+        "U+28463": true,
+        "U+28464": true,
+        "U+28465": true,
+        "U+28466": true,
+        "U+28467": true
+      }
+    },
+    "guji-plane0": {
+      "ext_b_codepoints": 0
+    },
+    "guji-plane2": {
+      "ext_b_codepoints": 42713
+    },
+    "guji-planef": {
+      "ext_b_codepoints": 0
+    }
+  },
+  "line_mates": {
+    "note": "同页五个字头在 guji-large 里的宽×高（古文仅此一形、无同线兄弟）；新字形的宽×高应与它们同量级",
+    "widths": {
+      "U+64AB": 959
+    },
+    "heights": {
+      "U+64AB": 938
+    }
+  },
+  "retained_inserts": {
+    "U+2BD6E": true,
+    "U+2E85": true,
+    "U+2023F": true,
+    "U+23C9D": true,
+    "U+201DD": true,
+    "U+20AA5": true,
+    "U+2C1CC": true,
+    "U+2174F": true,
+    "U+21D4F": true,
+    "U+21D13": true,
+    "U+24548": true
+  },
+  "dry_run_replay": {
+    "method": "对补前哈希备份的临时副本重放 kangxi_font_patch.patch_font（同一函数路径、含验证闸），逐表比较编译字节",
+    "chamfer_replay": 0.044,
+    "scale_replay": 1.0025,
+    "bbox_replay": [
+      47,
+      -140,
+      972,
+      765
+    ],
+    "bytes_replay": 46633300,
+    "sha256_replay": "f710d54b58e8ae294dd79eaaa81aca09df9dd99bf76970c03176e85b36257751",
+    "tables_byte_identical": [
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "OS/2",
+      "cmap",
+      "cvt ",
+      "gasp",
+      "glyf",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post"
+    ],
+    "differing_tables": [
+      "head"
+    ],
+    "head_field_changes_replay_vs_production": {
+      "checkSumAdjustment": [
+        1674752049,
+        1674752129
+      ],
+      "modified": [
+        3879062514,
+        3879062474
+      ]
+    },
+    "whole_file_sha256_identical": false
+  },
+  "final_font": {
+    "path": "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+    "sha256": "47e021e50cc0c50adabf7a7f963bb18e69a81d0b5169e05468869cb820e730e2",
+    "bytes": 46633300,
+    "cmap": 49419,
+    "glyph_order": 49422,
+    "num_glyphs": 49422,
+    "covers_target": true,
+    "target_glyph": "u2845F",
+    "unmapped_count": 3
+  },
+  "other_fonts": [
+    {
+      "path": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": true
+    },
+    {
+      "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "~/Library/Fonts/KX_47043_14.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinA.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinB.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": true
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Songti.ttc",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "/System/Library/Fonts/STHeiti Light.ttc",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+      "sha256_unchanged_since_capture": true,
+      "covers_target": false
+    }
+  ],
+  "annotation_changes": "无。2174.gj 为加页流程新页（尚未入库），古文行已含目标码位；本次不改 .gj（该页当时的状态见 annotation_now）",
+  "annotation_now": {
+    "path": "datasets/kangxi-gold/annotations/2174.gj",
+    "exists": true,
+    "sha256": "65e4b2800821b65209c6eee6526a76b2276b2d64027119aaa2358a0524219d6b",
+    "tracked": false,
+    "head_blob": null,
+    "target_occurrences": 1,
+    "edit_history_exists": true,
+    "edit_history_records": 3
+  },
+  "system_font_synced": false,
+  "cache_version": "001026-2bd6e-2e85-2023f-23c9d-201dd-20aa5-2c1cc-2174f-21d4f-21d13-24548-2845f",
+  "visual": {
+    "comparison": "figures/u2845f/comparison.png：站方 SVG / 补录后 guji-large / plane2 同码位",
+    "lineup": "figures/u2845f/lineup-before.png 与 lineup-after.png：古文与同页字头同字号同基线，补前目标位由 plane2 顶替",
+    "page_context": "figures/u2845f/page-context.png：原页扫描页首的唯一古文与下方字头（红框为目标）",
+    "sweep_sheets": "figures/u2845f/sweep-A-*.png、sweep-B-*.png：两个检查点的复核图（本轮视觉端点持续 400，未逐格成文，IDS 描述为据）"
+  },
+  "rollback": {
+    "git_head": "ee527e1c295c7a501e9f53c94590f9a0909a6bd8",
+    "font_git_blob": "ca341a9c3d7e11f3b6823e0733fc9ddd8868953d",
+    "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-large.ttf.423c72abd8606849759d06e42822ed94c5ce83c4707e2f72c9d9df9210b11f5c.ttf（按补前哈希命名，gitignore 内）"
+  },
+  "engineering_regression": {
+    "working_tree_snapshot": {
+      "where": "APFS 克隆沙箱（工作区快照，含并行在途代码；对最终字体 47e021e5…），直接用 node 跑",
+      "runs": [
+        {
+          "test_files": "1 failed | 53 passed (54)",
+          "tests": "3 failed | 10661 passed (10664)",
+          "failed": [
+            "1111.gj 第 20 行第 1 字处",
+            "1604.gj 第 32 行第 2 字处",
+            "1740.gj 第 22 行第 2 字处"
+          ]
+        }
+      ],
+      "failing_files_alone": {
+        "test_files": "1 failed (1)",
+        "tests": "3 failed | 347 passed (350)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处",
+          "1604.gj 第 32 行第 2 字处",
+          "1740.gj 第 22 行第 2 字处"
+        ]
+      },
+      "failing_files_relaxed_limit": {
+        "test_files": "1 failed (1)",
+        "tests": "3 failed | 347 passed (350)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处",
+          "1604.gj 第 32 行第 2 字处",
+          "1740.gj 第 22 行第 2 字处"
+        ]
+      },
+      "tsc": "通过（0 行日志）",
+      "oxlint": "通过（6 条警告 0 错误，均来自并行会话在途代码）",
+      "build": "通过；dist 字体哈希与工作区一致（47e021e5…）",
+      "python_unit": "tools.tests.test_font_sweep 通过；两脚本语法解析通过",
+      "known_failure": "@1111／@1604／@1740＝基点既有语料类失败（与候选树基点对照一致）"
+    },
+    "candidate_tree": {
+      "tree": "5a18b9ca244b847529309d0ef6d518989070fb05",
+      "parent": "ee527e1c295c7a501e9f53c94590f9a0909a6bd8",
+      "how": "git archive 导出候选树的 apps、datasets/kangxi-gold、tools、docs，整份克隆 node_modules，直接用 node 跑；语料为 HEAD 的（1662 页）",
+      "tsc": "通过",
+      "oxlint": "Found 6 warnings and 0 errors.",
+      "vitest": {
+        "test_files": "1 failed | 53 passed (54)",
+        "tests": "3 failed | 9464 passed (9467)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处",
+          "1604.gj 第 32 行第 2 字处",
+          "1740.gj 第 22 行第 2 字处"
+        ]
+      },
+      "failing_files_alone": {
+        "test_files": "1 failed (1)",
+        "tests": "3 failed | 305 passed (308)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处",
+          "1604.gj 第 32 行第 2 字处",
+          "1740.gj 第 22 行第 2 字处"
+        ]
+      },
+      "failing_files_relaxed_limit": {
+        "test_files": "1 failed (1)",
+        "tests": "3 failed | 305 passed (308)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处",
+          "1604.gj 第 32 行第 2 字处",
+          "1740.gj 第 22 行第 2 字处"
+        ]
+      },
+      "base_control": {
+        "test_files": "1 failed (1)",
+        "tests": "3 failed | 305 passed (308)",
+        "failed": [
+          "1111.gj 第 20 行第 1 字处",
+          "1604.gj 第 32 行第 2 字处",
+          "1740.gj 第 22 行第 2 字处"
+        ],
+        "how": "把本次改动的两个应用文件（guji-large.ttf、index.css）换回基点版本后重跑失败 spec——同样 3 项失败，既有"
+      },
+      "build": "通过；dist 字体哈希与生产一致（47e021e5…），dist 缓存戳为新戳",
+      "known_failure": "comment-out「1111.gj／1604.gj／1740.gj」是基点既有的语料类失败（@1111 自登记簿 #40 起在册），与本次无关"
+    }
+  }
+}
