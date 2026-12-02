@@ -69,6 +69,43 @@ class OcrCacheTest(unittest.TestCase):
                 self.assertEqual(kpt.page_ocr(367, store=self.store), TEXT)
             self.assertEqual(submit.call_count, 4)
 
+    def write_verdict(self, **overrides):
+        """版框检测的定论（空页、封面）在缓存里的样子：识别子进程写下，加页与预取读到。"""
+        result = {'ok': False, 'failed': 'reject', 'error': 'no narrow horizontal frame strokes', 'page': 367,
+                  'source': SOURCE, 'sha256': original.digest(self.image), 'algorithm': original.signature(),
+                  'model': original.MODEL_ID, 'fetched_at': '2026-12-02', **overrides}
+        kpt._atomic_json(original.cache_path(367), result)
+        return result
+
+    def test_settled_no_result_page_costs_no_subprocess(self):
+        """空页、封面以前每次加页、每一轮预取都重测一遍（2–3 秒）才换回同一句拒绝。"""
+        self.write_verdict()
+        with patch.object(kpt, '_original_call', side_effect=AssertionError('又起了子进程')) as submit:
+            self.assertIsNone(kpt.page_ocr(367, store=self.store))
+            self.assertEqual(kpt.page_columns(367, source='original'),
+                             {'page': 367, 'error': '原图版框／字格检测无结果：no narrow horizontal frame strokes'})
+            self.assertEqual(kpt._ocr_cache_meta(367, '')['state'], 'failed')
+            self.assertFalse(cache_valid(367, self.store))
+            self.assertIsNone(kpt._ocr_cache_read(367, self.store))
+        submit.assert_not_called()
+
+    def test_settled_page_is_measured_again_once_the_algorithm_changes(self):
+        self.write_verdict()
+        with patch.object(original, 'signature', return_value='next-algorithm'):
+            self.assertEqual(kpt._ocr_cache_meta(367, '')['state'], 'stale')
+            with patch.object(kpt, '_original_call', return_value={'ok': False}) as submit:
+                self.assertIsNone(kpt.page_ocr(367, store=self.store))
+        self.assertEqual(submit.call_count, 1)
+        self.assertEqual(submit.call_args.args, ('ocr', 367))
+
+    def test_columns_come_from_the_cache_or_the_subprocess(self):
+        self.write()
+        self.assertEqual(kpt.page_columns(367, source='original'), {'majors': []})
+        original.cache_path(367).unlink()
+        with patch.object(kpt, '_original_call', return_value={'ok': True, 'majors': [1]}) as call:
+            self.assertEqual(kpt.page_columns(367, source='original'), {'ok': True, 'majors': [1]})
+        call.assert_called_once_with('columns', 367)
+
     def test_legacy_write_never_overwrites_original_result(self):
         self.write('')
         self.assertTrue(kpt.ocr_cache_write(367, self.store, TEXT))

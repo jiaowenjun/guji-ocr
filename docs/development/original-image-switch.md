@@ -45,11 +45,12 @@
 ### 裁片与识别
 
 - `original_crops.py`：识别前裁片门——整空白或去框线（形态学开运算分离横竖规则线）后无足量字形墨迹的小字裁片拒绝，逐块记录坐标与原因；大字裁片不过此门。空格掩码只进拒绝门（2026-12-01 起），识别输入不再把判空格子涂白、直接用原始扫描像素。
-- `original_ocr.py`：本地 ONNX PP-OCRv6 识别，识别惰性加载、跑在 `var/venvs/scan-grid` 环境；持久缓存 `var/ocr-cache/original/NNNN.json`，指纹校验原图字节、识别算法签名、来源与模型。列信息随 OCR 结果一并保存（原图列信息不再依赖站点列分割）。
+- `original_ocr.py`：本地 ONNX PP-OCRv6 识别，识别惰性加载、跑在 `var/venvs/scan-grid` 环境；持久缓存 `var/ocr-cache/original/NNNN.json`，指纹校验原图字节、识别算法签名、来源与模型。列信息随 OCR 结果一并保存（原图列信息不再依赖站点列分割）。2026-12-02 起版框／字格检测抛 `Reject` 的页（空页、封面）把定论也存进同一份缓存（`failed: "reject"`，同一套指纹核对，图或算法一变即失效；别的异常照旧不缓存）：`read_cached` 只认有效正文，`read_failure` 读定论，加页、预取、批处理对这样的页不再起子进程重测（原先每次 2–3 秒）。
 
 ### 加页与后台链路
 
 - `kangxi_page_tool.py`：`page_image`/`page_columns`/`_page_sha` 默认 `source="original"`；数值依赖经 `_original_call` 用与校对页相同的环境（`var/venvs/scan-grid/bin/python`，可用 `GUJI_SCAN_PYTHON` 覆盖）子进程调用 `original_ocr.py` CLI。本地 `paddleocr-baseline` 服务不再是加页/预取/列信息的依赖（服务与站点缓存保留作历史资料）。
+- 后台预取（`prefetch_next_page` → `prefetch-run --background`，2026-12-02 起）：深度 `PREFETCH_DEPTH` 默认 10（`GUJI_PREFETCH_DEPTH`；原先 3，一次停顿最多攒 3 页，连加追不上）。同一时刻只一个预取进程：加页遇到在跑的预取时不再另起进程排队，只把范围记进 `var/ocr-cache/original/prefetch-target.json`（`owner`＝接手它的预取的起始页），它做完手里一页就读新范围接着做；已进清单、识别已有定论（有效正文或 `reject` 定论）的页直接跳过。默认不再 `nice`（`GUJI_PREFETCH_NICE`，原先固定 10）：加页撞上预取时是空等页锁，被压低的正是它等的那一个。依据与回放见 `logs/add-timing.jsonl`（2026-12-02 复盘：568 次加页七成时间在等预取，深度 10 回放均值 3.4 → 1.4 秒）。
 - `prefetch_ocr.py`、`kangxi_ocr_worker.py`：预取与后台 worker 切到原图缓存。
 - `rebuild_original_cache.py`：批量重建/迁移 CLI——`var/venvs/scan-grid/bin/python tools/eval/rebuild_original_cache.py --report <json> [--proofread-only|--all|--grid-only|--pages N ...] [--workers 1-4]`；默认迁移既有 OCR 页与数据集页，空白页不在自动范围。
 

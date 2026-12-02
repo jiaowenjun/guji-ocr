@@ -742,6 +742,7 @@ def page_prefetch_state(page: int, store: kangxi_store.KangxiStore | None = None
     ocr_detail = {
         "valid": f"缓存有效（{ocr['chars']} 字，{ocr['fetched_at']}）",
         "stale": f"缓存失效（图已变或无图可比对，{ocr['chars']} 字）",
+        "failed": "版框／字格检测无结果（空页、封面），不再重试",
         "none": "无 OCR 缓存（需预取）",
         "invalid": ocr["reason"],
     }[ocr["state"]]
@@ -984,9 +985,14 @@ def page_columns(page: int, store: kangxi_store.KangxiStore | None = None, *, so
     它只取决于图像字节、列分割源码和版面分析给的正文框，任一变了就重算。
     """
     if source == "original":
-        from original_ocr import read_cached
+        from original_ocr import read_cached, read_failure
         cached = read_cached(page, MANIFEST)
-        return cached["columns"] if cached else _original_call("columns", page)
+        if cached:
+            return cached["columns"]
+        failed = read_failure(page, MANIFEST)
+        if failed:  # 无版框的页（空页、封面）：检测的定论已记下，不必再起子进程重测一遍
+            return {"page": page, "error": f"原图版框／字格检测无结果：{failed['error']}"}
+        return _original_call("columns", page)
     if source != "site":
         raise ValueError("扫描图来源无效")
     img = page_image(page, store, source="site")
@@ -1078,13 +1084,16 @@ def ocr_cache_snapshot(page: int, cur_sha: str = "") -> dict:
 
     cur_sha 不再使用（原图指纹由 read_cached 自己比对），留着兼容旧调用；
     调用方不必为它先摘要一遍原图（外置盘冷读约 0.1 秒）。"""
-    from original_ocr import read_cached, cache_path
+    from original_ocr import read_cached, read_failure, cache_path
     entry = read_cached(page, MANIFEST)
-    state = "valid" if entry is not None else "stale" if cache_path(page).exists() else "none"
+    failure = None if entry is not None else read_failure(page, MANIFEST)
+    state = ("valid" if entry is not None else "failed" if failure is not None
+             else "stale" if cache_path(page).exists() else "none")
     reason = {"valid": "原图 ONNX 缓存有效", "stale": "原图或识别代码已变化，需重新预取",
-              "none": "尚无原图 ONNX 缓存"}[state]
+              "none": "尚无原图 ONNX 缓存",
+              "failed": "原图版框／字格检测无结果（空页、封面）；图与识别代码不变不再重试"}[state]
     return {"state": state, "reason": reason,
-            "fetched_at": entry.get("fetched_at") if entry else None,
+            "fetched_at": (entry or failure or {}).get("fetched_at"),
             "chars": len(entry["markdown"]) if entry else 0,
             "markdown": entry["markdown"] if entry else None}
 
@@ -1207,10 +1216,16 @@ def _ocr_markdown(page: int, store: kangxi_store.KangxiStore, *, force: bool = F
     if not force:
         with run_timing.stage("ocr.cache_read", page=page) as step:
             cached = _ocr_cache_read(page, store)
+            settled = cached is None and _ocr_settled_empty(page)
             if step is not None:
                 step["hit"] = cached is not None
+                step["no_result"] = settled
         if cached is not None:
             return cached
+        if settled:
+            # 版框／字格检测对这一页的定论已记下（空页、封面）：不再起子进程换回同一句拒绝
+            ocr_attempt_failed(page, _page_sha(page, store), "page")
+            return None
     started = time.monotonic()
     result = _original_call("ocr", page, force=force, wait=wait)
     _record_ocr_timing(page, result, time.monotonic() - started)
@@ -1221,6 +1236,16 @@ def _ocr_markdown(page: int, store: kangxi_store.KangxiStore, *, force: bool = F
         return None
     ocr_attempt_succeeded(page, "page")
     return result["markdown"]
+
+
+def _ocr_settled_empty(page: int) -> bool:
+    """整页识别对这一页已记下「无结果」的定论（original_ocr.read_failure）。"""
+    try:
+        from original_ocr import read_failure
+
+        return read_failure(page, MANIFEST) is not None
+    except (ImportError, OSError, ValueError, TypeError):
+        return False
 
 
 def _record_ocr_timing(page: int, result: dict, wall: float) -> None:
@@ -2197,16 +2222,17 @@ def cmd_prefetch_run(page: int, until: int | None = None, *, background: bool = 
     """执行 page…until 各页的预取链路（同 add 后台预取，逐页同步完成）。
 
     手动调用（调试）：不依赖真实 add 即可验证预取行为。未爬页会联网爬取（fetch 自带限速）。
-    background（加页起的后台预取）：降低优先级；排队等前一个后台预取做完再开始
-    （同一时刻只一个，内存只容得下加页与预取两个识别进程）；已进清单的页跳过。
+    background（加页起的后台预取）：同一时刻只一个（内存只容得下加页与预取两个识别进程），
+    排队等前一个做完；已进清单、识别已有定论的页直接跳过；加页后来把范围往后延了
+    （prefetch_next_page 记在 prefetch-target.json）就接着做完延到的页。
     record：每页各记一行耗时（logs/add-timing.jsonl，kind=prefetch）。
     """
     until = page if until is None else until
     if not 1 <= page <= until <= 7738:
         raise RuntimeError(f"页码 {page}–{until} 超出站点范围 1-7738")
-    if background:
+    if background and PREFETCH_NICE:
         try:
-            os.nice(10)
+            os.nice(PREFETCH_NICE)
         except OSError:
             pass
     from original_ocr import exclusive, lock_path
@@ -2215,10 +2241,22 @@ def cmd_prefetch_run(page: int, until: int | None = None, *, background: bool = 
     pages = []
     with (exclusive(lock_path("prefetch")) if background else contextlib.nullcontext()):
         queued = round(time.monotonic() - queued_at, 3)
-        for p in range(page, until + 1):
-            if background and _in_manifest(p):
-                pages.append({"page": p, "skipped": "已在数据集中"})
-                continue
+        p = page
+        while True:
+            if background:  # 后来的加页续了范围：接着做。做完最后一页还要再看一眼，否则那一页识别的几秒里续上的范围会被丢掉
+                until = min(7738, max(until, _prefetch_target_last(page)))
+            if p > until:
+                break
+            if background:
+                skip = None
+                if _in_manifest(p):
+                    skip = "已在数据集中"
+                elif _prefetch_ready(p):
+                    skip = "识别结果已有定论"
+                if skip:
+                    pages.append({"page": p, "skipped": skip})
+                    p += 1
+                    continue
             if record:
                 run_timing.start_run("prefetch", p)
                 run_timing.note(range=[page, until], queued=queued if p == page else 0.0)
@@ -2231,6 +2269,7 @@ def cmd_prefetch_run(page: int, until: int | None = None, *, background: bool = 
             if record:
                 run_timing.finish_run()
             pages.append({"page": p, "completed": all(s["ok"] for s in steps), "steps": steps})
+            p += 1
     first = next((item for item in pages if "steps" in item), {"completed": True, "steps": []})
     return {"ok": True, "page": page, "until": until, "completed": first["completed"],
             "steps": first["steps"], "pages": pages}
@@ -2241,6 +2280,46 @@ def _in_manifest(page: int) -> bool:
     try:
         return any(p.get("page") == page for p in load_manifest().get("pages", []))
     except (OSError, ValueError):
+        return False
+
+
+def _prefetch_target() -> dict | None:
+    """加页最近一次请求预取的范围 {owner, first, last}：owner 是接手它的预取进程的起始页。
+    没有、读坏了 → None。"""
+    try:
+        from original_ocr import prefetch_target_path
+
+        target = json.loads(prefetch_target_path().read_text(encoding="utf-8"))
+        return {"owner": int(target["owner"]), "first": int(target["first"]), "last": int(target["last"])}
+    except (ImportError, OSError, ValueError, TypeError, KeyError):
+        return None
+
+
+def _prefetch_target_last(first: int) -> int:
+    """起点为 first 的那个预取该做到哪一页：加页把范围续给了它（owner 对得上）就取续到的页码，否则 0。
+    别的预取留下的旧目标对不上 owner，不会把这一次的范围带偏。"""
+    target = _prefetch_target()
+    return target["last"] if target and target["owner"] == first else 0
+
+
+def _prefetch_ready(page: int) -> bool:
+    """整页识别对这一页已有定论——有效正文，或记下的「无版框」——预取链路对它无事可做：
+    列坐标在识别缓存里，字格检测是识别时顺手存下的；页数据、字头详情、svg 加页自己会补。"""
+    try:
+        from original_ocr import read_cached, read_failure
+
+        return read_cached(page, MANIFEST) is not None or read_failure(page, MANIFEST) is not None
+    except (ImportError, OSError, ValueError, TypeError):
+        return False
+
+
+def _prefetch_running() -> bool:
+    """此刻是否有后台预取进程拿着预取锁；探不到按没有算。"""
+    try:
+        from original_ocr import held, lock_path
+
+        return held(lock_path("prefetch"))
+    except (ImportError, OSError):
         return False
 
 
@@ -2543,7 +2622,29 @@ def _prefetch_pipeline(nxt: int) -> list[dict]:
 
 # 加页时往后预取几页。连加时两页间隔只有几秒，而一页识别要十来秒：只预取下一页、且等加完才开始，
 # 一旦没命中就页页不命中（2026-12-01 实测连续 15 页）。提前开始、多备几页，停顿时能攒下余量。
-PREFETCH_DEPTH = max(1, int(os.environ.get("GUJI_PREFETCH_DEPTH", "3")))
+# 深度 3 时一次停顿最多攒 3 页，连加照样追不上（2026-12-02 复盘：568 次加页七成时间在等预取）；
+# 按真实加页时刻回放，深度 10 命中率 63% → 约 89%、均值 3.4 → 1.4 秒，再深没有增益。
+PREFETCH_DEPTH = max(1, int(os.environ.get("GUJI_PREFETCH_DEPTH", "10")))
+# 后台预取的 nice 值，0＝不降。原先固定 10：加页撞上预取时是空等页锁，机器一忙，被压低的
+# 正是它等的那一个（2026-12-02 并行重活期间冷识别 8 秒 → 16–19 秒）。
+PREFETCH_NICE = int(os.environ.get("GUJI_PREFETCH_NICE", "0"))
+
+
+def _prefetch_hand_over(first: int, last: int) -> bool:
+    """记下这次要预取的范围；已有后台预取在跑、且是顺着往后要的，就记成续给它的、返回 True：
+    它做完手里这一页就读到新范围、接着往下做。往回跳着加页时它接不上，记成一次新请求（False），
+    照旧另起一个进程。范围记不上、锁探不到，都按新请求算（宁可多起一个进程排队，也不漏预取）。"""
+    owner = first
+    try:
+        from original_ocr import prefetch_target_path
+
+        previous, running = _prefetch_target(), _prefetch_running()
+        if running and previous is not None and first >= previous["first"]:
+            owner = previous["owner"]  # 续给在跑的那个：记它的起始页，它只认 owner 是自己的目标
+        _atomic_json(prefetch_target_path(), {"owner": owner, "first": first, "last": last})
+    except (ImportError, OSError, TypeError, ValueError, KeyError):
+        return False
+    return owner != first
 
 
 def prefetch_next_page(page: int) -> None:
@@ -2552,11 +2653,16 @@ def prefetch_next_page(page: int) -> None:
 
     加页一开始就调用（不等本页做完），用户校对完第 n 页再添加 n+1 时 OCR 已就绪。
     独立进程（start_new_session 脱离进程组），add 退出不等它；预取链路自身失败只写
-    prefetch.log，不影响 add 结果。同一时刻只有一个预取进程在干活（后来的排队），
-    本机 8GB 内存只容得下加页与预取两个识别进程并行；预取降低优先级，不抢加页的 CPU。
+    prefetch.log，不影响 add 结果。同一时刻只有一个预取进程在干活：已经有一个在跑时
+    不再起进程排队，只把范围记进 prefetch-target.json 让它接着做（2026-12-02 之前每次
+    加页各起一个、彼此排队，队里每个轮到时先把已就绪的页复查一遍才轮到新页）。
+    本机 8GB 内存只容得下加页与预取两个识别进程并行。
     """
     first, last = page + 1, min(7738, page + PREFETCH_DEPTH)
     if not 1 <= first <= last:
+        return
+    if _prefetch_hand_over(first, last):
+        _log_ts(f"预取 @{first}–{last}：已有预取在跑，范围已续给它")
         return
     subprocess.Popen(
         [sys.executable, str(Path(__file__).resolve()), "prefetch-run", "--page", str(first),

@@ -157,25 +157,44 @@ def image_for(page, manifest_path=scan_source.MANIFEST):
     return scan_source.resolve_source(page, manifest_path, allow_unlisted=True)
 
 
-def read_cached(page, manifest_path=scan_source.MANIFEST):
+def _read_entry(page, manifest_path):
+    """缓存条目，以及它是否仍属于这一页、这张图、这套算法：读不出或不属于 → (None, False)。"""
     try:
         result = json.loads(cache_path(page).read_text(encoding="utf-8"))
+        if not isinstance(result, dict) or result.get("page") != page:
+            return None, False
         image, source = image_for(page, manifest_path)
         stat = image.stat()
         unchanged = result.get("image_stat") == [stat.st_size, stat.st_mtime_ns]
-        if (
-            result.get("page") == page
-            and (unchanged or result.get("sha256") == digest(image))
+        current = (
+            (unchanged or result.get("sha256") == digest(image))
             and result.get("source") == source
             and result.get("algorithm") == signature()
             and result.get("model") == MODEL_ID
-            and result.get("ok") is True
-            and isinstance(result.get("markdown"), str)
-        ):
-            return result
+        )
+        return result, bool(current)
     except (OSError, ValueError, TypeError):
-        pass
+        return None, False
+
+
+def read_cached(page, manifest_path=scan_source.MANIFEST):
+    result, current = _read_entry(page, manifest_path)
+    if current and result.get("ok") is True and isinstance(result.get("markdown"), str):
+        return result
     return None
+
+
+def read_failure(page, manifest_path=scan_source.MANIFEST):
+    """这一页在这张图、这套算法下记下的「无结果」定论（版框／字格检测的 Reject：空页、封面……）。
+    与 read_cached 同一套核对，图或算法一变即失效；别的异常不入库，下次照常重测。"""
+    result, current = _read_entry(page, manifest_path)
+    if current and result.get("failed") == "reject" and isinstance(result.get("error"), str):
+        return result
+    return None
+
+
+def prefetch_target_path():
+    return paths.OCR_CACHE_DIR / "original" / "prefetch-target.json"
 
 
 def ocr_threads():
@@ -318,6 +337,11 @@ def _previous_reads(page, key, count):
     return None
 
 
+def _settled(page, manifest_path):
+    """这一页已经算定的结果：有效正文，或记下的无结果定论；都没有 → None（得现算）。"""
+    return read_cached(page, manifest_path) or read_failure(page, manifest_path)
+
+
 def recognize_page(page, *, force=False, manifest_path=scan_source.MANIFEST, wait=True):
     """整页识别并写缓存。返回值多带一个 timing（各段秒数，不进缓存）。
 
@@ -326,18 +350,18 @@ def recognize_page(page, *, force=False, manifest_path=scan_source.MANIFEST, wai
     """
     started = time.monotonic()
     if not force:
-        cached = read_cached(page, manifest_path)
-        if cached is not None:
-            return cached
+        settled = _settled(page, manifest_path)
+        if settled is not None:
+            return settled
     with exclusive(page_lock_path(page), wait) as got:
         if not got:
             return {"ok": False, "busy": True, "page": page, "error": "另一进程正在识别本页"}
         timing = {"lock_wait": round(time.monotonic() - started, 3)}
         if not force:  # 等锁期间别人可能刚算完
-            cached = read_cached(page, manifest_path)
-            if cached is not None:
+            settled = _settled(page, manifest_path)
+            if settled is not None:
                 timing["total"] = round(time.monotonic() - started, 3)
-                return {**cached, "timing": timing}
+                return {**settled, "timing": timing}
         result = _recognize(page, manifest_path, force, timing)
     timing["total"] = round(time.monotonic() - started, 3)
     return {**result, "timing": timing}
@@ -356,7 +380,31 @@ def _recognize(page, manifest_path, force, timing):
     image, source = image_for(page, manifest_path)
     sha, algorithm = digest(image), signature()
     t = lap("signature", t)
-    grid = page_grid(page, manifest_path)
+    try:
+        grid = page_grid(page, manifest_path)
+    except ValueError as error:
+        from original_frame import Reject
+
+        if not isinstance(error, Reject):
+            raise
+        # 版框／字格检测对这张图的定论（空页、封面、格线对不上版框）：同一张图、同一套算法
+        # 重测多少次都是它。记进缓存，加页与预取不再为这一页起进程重测；图或算法一变条目自然失效。
+        t = lap("grid", t)
+        result = {
+            "ok": False,
+            "failed": "reject",
+            "error": str(error),
+            "page": page,
+            "source": source,
+            "sha256": sha,
+            "algorithm": algorithm,
+            "image_stat": [image.stat().st_size, image.stat().st_mtime_ns],
+            "model": MODEL_ID,
+            "fetched_at": date.today().isoformat(),
+        }
+        page_tool._atomic_json(cache_path(page), result)
+        lap("finish", t)
+        return result
     t = lap("grid", t)
     rgb, segments, crops, owners, skipped = recognition_inputs(image, grid)
     key = inputs_key(crops)
@@ -406,7 +454,10 @@ def main():
             result = recognize_page(args.page, force=args.force, wait=not args.no_wait)
         else:
             cached = read_cached(args.page)
-            if args.action == "columns" and cached:
+            settled = None if cached or args.force else read_failure(args.page)
+            if settled is not None:  # 无版框的页：列坐标、字格同样无从谈起，直接回定论
+                result = {"ok": False, "failed": settled["failed"], "error": settled["error"]}
+            elif args.action == "columns" and cached:
                 result = {"ok": True, **cached["columns"]}
             else:
                 grid = page_grid(args.page)
