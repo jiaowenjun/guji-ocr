@@ -1,5 +1,7 @@
 # 资料核查证据说明
 
+新增字体证据：**[U+24548 𤕈 补录报告](../research/2026-12-02-U+24548𤕈补录报告.md)**（@1949 戀字头古文唯一一形，大字第十一例；Variants↔kKangXi 互证通过的一例；**站方 SVG 纸渍墨岛经原页证据剔除后描摹**的一例；同档四成员取 𢥡），对应 [补前身份／同形字搜索／校准快照](u24548/audit.json)、[写入核验](u24548/patch-verification.json)、[浏览器验收](u24548/browser.json)、[粗字形干跑](u24548/dry-run.json) 与 [检查点复核图](../figures/u24548/)。
+
 新增字体证据：**[U+21D13 𡴓 补录报告](../research/2026-12-02-U+21D13𡴓补录报告.md)**（@1823 思字头古文四形之第三形，大字第十例；四源一致无转录分歧，**Unihan kSemanticVariant 误植（指向嬪 U+5B2A）入档的一例**；同档两成员按偶数规则取 怜 为主锚），对应 [补前身份／同形字搜索／校准快照](u21d13/audit.json)、[写入核验](u21d13/patch-verification.json)、[浏览器验收](u21d13/browser.json)、[粗字形干跑](u21d13/dry-run.json) 与 [检查点复核图](../figures/u21d13/)。
 
 新增字体证据：**[U+21D4F 𡵏 补录报告](../2026-11-28-U+21D4F𡵏补录报告.md)**（@1392 專字头古文三形之第三形，`⿱山幺`，大字；**转录分歧一例**：刻形与 guji-large 自家 𡴁 U+21D01 同构、ctext 写 𡴁，报请用户后按站方／Unihan 口径补录；**同档锚字为零的一例**：写入比例取同行高度归一，工具为此新增 --transform 直给模式），对应 [补前身份／同形字搜索／校准快照](u21d4f/audit.json)、[写入核验](u21d4f/patch-verification.json)、[浏览器验收](u21d4f/browser.json)、[粗字形干跑](u21d4f/dry-run.json) 与 [检查点复核图](../figures/u21d4f/)。
