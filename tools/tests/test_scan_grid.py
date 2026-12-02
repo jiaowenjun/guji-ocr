@@ -471,6 +471,16 @@ class ScanGridTests(unittest.TestCase):
         self.assertAlmostEqual(quad[[0, 3], 0].mean(), 129, delta=4)
         self.assertAlmostEqual(quad[2:, 1].mean(), 1783, delta=6)
 
+    def test_original_1710_bowed_left_rule_beside_spine_is_not_replaced_by_the_spine(self):
+        # The dashed inner left rule (x≈66) bows ~3px over its worn lower stretch, so no
+        # straight path keeps 0.65 core coverage. Without it the absolute-mode fallback
+        # took the 版心's outer edge (x≈20), 0.74 small column outside the body.
+        mode, quad = self._original_frame(1710)
+        self.assertEqual(mode, 'contrast')
+        self.assertAlmostEqual(quad[[0, 3], 0].mean(), 69, delta=4)
+        self.assertAlmostEqual(quad[1:3, 0].mean(), 971, delta=4)
+        self.assertAlmostEqual(quad[2:, 1].mean(), 1721, delta=6)
+
     def test_p578_sparse_text_keeps_the_full_page_width(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'
         with tempfile.TemporaryDirectory() as temp:

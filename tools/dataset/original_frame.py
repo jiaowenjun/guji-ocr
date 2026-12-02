@@ -36,8 +36,11 @@ def ink_mask(gray, mode):
     return ((gray.astype(np.float32) < background - 18) & (gray < 200)).astype(np.uint8)
 
 
-def ridge_lines(mask, lo, hi, vertical):
-    """Enumerate long narrow ink strokes by vectorized slope search, including broken/faint lines."""
+def ridge_lines(mask, lo, hi, vertical, core_width=3):
+    """Enumerate long narrow ink strokes by vectorized slope search, including broken/faint lines.
+
+    core_width is the across-line tolerance of the core trace; flanks stay on the raw mask.
+    """
     n = mask.shape[1 if vertical else 0]
     coords = np.arange(round(lo), round(hi), 3)
     center = float(coords.mean())
@@ -47,7 +50,7 @@ def ridge_lines(mask, lo, hi, vertical):
     cores = np.zeros(n)
     f1 = np.ones(n)
     f2 = np.ones(n)
-    coremask = cv2.dilate(mask, np.ones((1, 3) if vertical else (3, 1), np.uint8))
+    coremask = cv2.dilate(mask, np.ones((1, core_width) if vertical else (core_width, 1), np.uint8))
     slope_max = 0.035 if vertical else 0.08
     for a in np.arange(-slope_max, slope_max + 0.0001, 0.0015):
         p = pos[None, :] + np.rint((coords - center) * a).astype(int)[:, None]
@@ -149,12 +152,25 @@ def _find_frame(gray, hint, mode):
             height = bottom["y"] - top["y"]
             if not 0.5 * H < height < 0.82 * H:
                 continue
-            vlines = [
-                {**v, "x": v["a"] * (top["y"] + bottom["y"]) / 2 + v["b"]}
-                for v in ridge_lines(mask, top["y"] + height * 0.12, bottom["y"] - height * 0.12, True)
-            ]
-            lefts = [l for l in vlines if 4 < l["x"] < W * 0.24]
-            rights = [l for l in vlines if W * 0.75 < l["x"] < W - 4]
+            def verticals(core_width=3):
+                vlines = [
+                    {**v, "x": v["a"] * (top["y"] + bottom["y"]) / 2 + v["b"]}
+                    for v in ridge_lines(
+                        mask, top["y"] + height * 0.12, bottom["y"] - height * 0.12, True, core_width
+                    )
+                ]
+                return (
+                    [l for l in vlines if 4 < l["x"] < W * 0.24],
+                    [l for l in vlines if W * 0.75 < l["x"] < W - 4],
+                )
+
+            lefts, rights = verticals()
+            if not lefts or not rights:
+                # A long inner rule can bow a pixel or two with the paper (worn, dashed rule
+                # beside the spine) and miss the straight core. Only a side with no rule at
+                # all gets ±2px tolerance, so strict rules elsewhere keep their geometry.
+                bowed_lefts, bowed_rights = verticals(5)
+                lefts, rights = lefts or bowed_lefts, rights or bowed_rights
             for left in lefts:
                 for right in rights:
                     width = right["x"] - left["x"]
