@@ -490,10 +490,54 @@ class ScanGridTests(unittest.TestCase):
         self.assertAlmostEqual(quad[[0, 3], 0].mean(), 69, delta=4)
         self.assertAlmostEqual(quad[2:, 1].mean(), 1732, delta=6)
 
+    def test_original_1934_rule_beside_the_brain_is_only_in_the_absolute_mask(self):
+        # The dashed column boundary at x≈109 is the one left rule the contrast mask has: the rule
+        # beside the 版心 (x≈53) sits in the spine's shadow and shows in the absolute mask only.
+        # The frame one small column wider exists only when both masks' side rules are enumerated.
+        import original_frame
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-original-1934-frame.jpg'
+        with Image.open(fixture) as image:  # pages_original resized to the detector's width 1130
+            gray = np.asarray(image.convert('L'))
+        detail = {}
+        frame = original_frame.find_frame(gray, None, detail)
+        quad = np.asarray(frame['quad'])
+        left, right = quad[[0, 3], 0].mean(), quad[[1, 2], 0].mean()
+        pitch = (right - left) / 16
+        self.assertAlmostEqual(left, 112, delta=4)
+        wider = [
+            f for f in original_frame.alternate_frames(gray, detail)
+            if 0.5 <= (left - np.asarray(f['quad'])[[0, 3], 0].mean()) / pitch <= 1.5
+            and abs(np.asarray(f['quad'])[[1, 2], 0].mean() - right) < 0.2 * pitch
+        ]
+        self.assertEqual(len(wider), 1)
+        self.assertAlmostEqual(np.asarray(wider[0]['quad'])[[0, 3], 0].mean(), 56, delta=4)
+        self.assertGreater(wider[0]['left']['support'], frame['vertical_support'][0])
+
+    def test_original_alternate_frames_cover_the_rules_find_frame_could_use(self):
+        # @1710's left rule bows ~3px and is found with the relaxed tolerance only. Frames that keep
+        # the chosen top and bottom must enumerate that tolerance too, or the chosen frame (69, 971)
+        # would not be among them and a re-selection could never fall back to it.
+        import original_frame
+        fixture = Path(__file__).parent / 'fixtures' / 'kangxi-original-1710-frame.jpg'
+        with Image.open(fixture) as image:
+            gray = np.asarray(image.convert('L'))
+        detail = {}
+        frame = original_frame.find_frame(gray, None, detail)
+        chosen = np.asarray(frame['quad'])
+        sides = [
+            (round(np.asarray(f['quad'])[[0, 3], 0].mean()), round(np.asarray(f['quad'])[[1, 2], 0].mean()))
+            for f in original_frame.alternate_frames(gray, detail)
+        ]
+        self.assertEqual((round(chosen[[0, 3], 0].mean()), round(chosen[[1, 2], 0].mean())), (69, 971))
+        self.assertIn((69, 971), sides)
+
     def _scan_original_with(self, baseline_bottom, frame_x=(236, 1787), baseline_x=(268, 1757),
-                            repaired_x=(268, 1785)):
+                            repaired_x=(268, 1785), baseline_lines=None, frame_lines=0, lattice_x=None,
+                            reselect=None):
         # Defaults are 1717's geometry: legacy baseline columns 268–1757 (rightmost 0.33
         # small column short of the rule); frame-guided columns reach 1785.
+        # baseline_lines / frame_lines: lines on ink valleys of the legacy baseline and of the fit
+        # inside the measured frame, whose columns span lattice_x (the frame itself by default).
         import original_grid
         width, height = 1893, 3280
         sx = width / 1130
@@ -505,8 +549,10 @@ class ScanGridTests(unittest.TestCase):
 
         calls = []
 
-        def band_boxes(gray, w, h, prepared=None, **_):
+        def band_boxes(gray, w, h, prepared=None, frame_out=None, **_):
             calls.append(prepared)
+            if frame_out is not None and baseline_lines is not None:
+                frame_out['diagnostics'] = {'lines_evidence': f'{baseline_lines}/17'}
             return bands(*repaired_x, 2916) if prepared else bands(*baseline_x, baseline_bottom)
 
         def cells(gray, boxes):
@@ -516,7 +562,10 @@ class ScanGridTests(unittest.TestCase):
         with patch('scan_grid.band_boxes', band_boxes), \
                 patch.object(original_grid, 'cells', cells), \
                 patch.object(original_grid, 'find_frame',
-                             lambda gray, hint: {'quad': [[x / sx, y / sx] for x, y in quad]}), \
+                             lambda gray, hint, detail=None: {'quad': [[x / sx, y / sx] for x, y in quad]}), \
+                patch.object(original_grid, 'frame_lattice',
+                             lambda dark, measured, ratio: (bands(*(lattice_x or frame_x), 2916), frame_lines)), \
+                patch.object(original_grid, 'reselect_frame', lambda *args: reselect), \
                 patch.object(original_grid, 'image_at_detection_scale', lambda image, grid: (None, grid['bands'], (1, 1))), \
                 patch.object(original_grid, 'structure', lambda scaled, bands: {'reject_reason': None, 'paired_rows': 80}), \
                 patch.object(original_grid, 'supplemental_large', lambda scaled, bands, large: (large, [])), \
@@ -547,6 +596,110 @@ class ScanGridTests(unittest.TestCase):
         grid, calls = self._scan_original_with(2916, (251, 1772), (240, 1795), (252, 1772))
         self.assertEqual(calls, [None])
         self.assertAlmostEqual(grid['bands'][0][2], 1795)
+
+    def test_original_1933_inset_baseline_yields_to_a_frame_fit_that_reaches_the_rules_with_more_support(self):
+        # The legacy fit ends 0.33 small column inside both rules with 9 of its 17 lines on valleys;
+        # the fit inside the measured frame reaches both rules with 13. @1933: the right rule tilts
+        # 11px and was invisible to the legacy frame finder, so every line drifted left of its column.
+        grid, calls = self._scan_original_with(2916, repaired_x=(236, 1787), baseline_lines=9, frame_lines=13)
+        self.assertEqual([call is None for call in calls], [True, False])
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'x')
+        self.assertEqual(grid['frame']['diagnostics']['lattice'], {'inset': 0.33, 'valley_lines': [9, 13]})
+        self.assertAlmostEqual(grid['bands'][0][2], 1787)
+
+    def test_original_inset_baseline_is_kept_unless_the_frame_fit_clearly_outsupports_it(self):
+        # Three more lines is not clear (@1933 is the narrowest case with four). A fit that stops
+        # short of a rule sits on a thick outer rule's frame, where the baseline is already right.
+        # A baseline within 0.2 small column of the rules is not inset at all.
+        for kwargs in ({'baseline_lines': 10, 'frame_lines': 13},
+                       {'baseline_lines': 9, 'frame_lines': 13, 'lattice_x': (250, 1772)},
+                       {'baseline_x': (245, 1770), 'baseline_lines': 5, 'frame_lines': 12}):
+            grid, calls = self._scan_original_with(2916, repaired_x=(236, 1787), **kwargs)
+            self.assertEqual(calls, [None], kwargs)
+            self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], '')
+            self.assertNotIn('lattice', grid['frame']['diagnostics'], kwargs)
+            self.assertAlmostEqual(grid['bands'][0][2], kwargs.get('baseline_x', (268, 1757))[1])
+
+    def test_original_reselected_frame_rebuilds_the_columns_even_when_the_baseline_matches_it(self):
+        # @1934's baseline columns happen to span the re-selected frame, so every ordinary gap check
+        # passes; those were passed against the frame just replaced, and the new frame's fit is the
+        # lattice that found the support.
+        reselected = [[268, 682], [1757, 682], [1757, 2918], [268, 2918]]
+        grid, calls = self._scan_original_with(2916, reselect=reselected, repaired_x=(268, 1785))
+        self.assertEqual([call is None for call in calls], [True, False])
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'x')
+        self.assertAlmostEqual(grid['bands'][0][2], 1785)
+
+    def _reselect_with(self, moves, found=12, paired=103, reach=True, default_lines=6, default_paired=60, reject=None):
+        # @1934 at the detector's width: side rules 112/959 (pitch 52.9). Each move is (left, right)
+        # in small columns outward; the default fit finds default_lines lines and default_paired rows.
+        import original_grid, original_frame
+        pitch = (959 - 112) / 16
+        top, bottom = 407.5, 1722.5
+
+        def quad_for(move):
+            left, right = 112 - move[0] * pitch, 959 + move[1] * pitch
+            return [[left, top], [right, top], [right, bottom], [left, bottom]]
+
+        frames = [{'quad': quad_for(move), 'aspect': 1.45, 'score': 3.2, 'horizontal_support': [0.95, 0.77],
+                   'left': {'support': 0.87}, 'right': {'support': 0.98}} for move in moves]
+        native = lambda q: [[x * 1.685, y * 1.685] for x, y in q]
+
+        def spanning(quad, inset=0):
+            edges = np.linspace(quad[1][0], quad[0][0] + inset, 9)
+            return [[edges[i + 1], quad[0][1], edges[i], quad[2][1]] for i in range(8)]
+
+        default = spanning(native(quad_for((0, 0))))
+
+        def boundary_structure(image, boxes):
+            if boxes is default:
+                return {'reject_reason': None, 'paired_rows': default_paired}
+            return {'reject_reason': reject, 'paired_rows': paired}
+
+        evidence = {'aspect': 1.551, 'score': 3.15}
+        with patch.object(original_frame, 'alternate_frames', lambda gray, detail: frames), \
+                patch.object(original_grid, 'frame_lattice', lambda dark, quad, ratio: (spanning(quad, 0 if reach else 20), found)), \
+                patch.object(original_grid, 'boundary_structure', boundary_structure):
+            moved = original_grid.reselect_frame(
+                Image.new('L', (1904, 3283), 255), np.zeros((3283, 1904), np.uint8), None,
+                native(quad_for((0, 0))), evidence, {'mask_mode': 'contrast'}, default, default_lines, 1.685, 1.685)
+        return moved, evidence, quad_for
+
+    def test_original_1934_weak_frame_takes_the_rule_one_small_column_out(self):
+        moved, evidence, quad_for = self._reselect_with([(1.06, 0), (0.59, 0)])
+        self.assertAlmostEqual(moved[0][0], quad_for((1.06, 0))[0][0] * 1.685, delta=0.5)
+        self.assertAlmostEqual(moved[1][0], 959 * 1.685, delta=0.5)
+        self.assertEqual(evidence['vertical_support'], [0.87, 0.98])
+        self.assertEqual(evidence['reselected']['valley_lines'], [6, 12])
+        self.assertEqual(evidence['reselected']['side_rules'][0], [112 * 1.685, 959 * 1.685])
+
+    def test_original_weak_frame_is_kept_unless_one_wider_frame_clearly_outsupports_it(self):
+        # Too small or too wide a move, both sides moving, four more lines only, lines that do not
+        # reach the new rules, ten more paired rows only, a boundary conflict, or a frame that is
+        # not weak to begin with: each leaves the frame alone.
+        cases = [((0.3, 0), {}), ((2, 0), {}), ((1.06, 1), {}), ((1.06, 0), {'found': 10}), ((1.06, 0), {'reach': False}),
+                 ((1.06, 0), {'paired': 70}), ((1.06, 0), {'reject': 'internal boundaries cross ink'}),
+                 ((1.06, 0), {'default_lines': 7})]
+        for moves, kwargs in cases:
+            moved, evidence, _ = self._reselect_with([moves], **kwargs)
+            self.assertIsNone(moved, (moves, kwargs))
+            self.assertNotIn('reselected', evidence, (moves, kwargs))
+
+    def test_original_1933_and_1934_keep_every_column_on_the_original_pages(self):
+        # @1933: the legacy lattice stopped 0.22 small column inside the right rule; @1934: the
+        # frame's left rule was a broken line one column inside the text, leaving column 1 cellless.
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        for page, left, right in ((1933, 283.5, 1802), (1934, 94.5, 1615)):
+            path, _ = scan_source.resolve_source(page, allow_unlisted=True)
+            with Image.open(path) as image:
+                grid = original_grid.scan_original(image.convert('RGB'))
+            xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
+            self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'x', page)
+            self.assertAlmostEqual(xs[0], left, delta=6, msg=page)
+            self.assertAlmostEqual(xs[-1], right, delta=6, msg=page)
 
     def test_p578_sparse_text_keeps_the_full_page_width(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'

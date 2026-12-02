@@ -105,9 +105,8 @@ def ridge_lines(mask, lo, hi, vertical, core_width=3, weakest=0.3):
     return out
 
 
-def _find_frame(gray, hint, mode):
-    (H, W) = gray.shape
-    mask = ink_mask(gray, mode)
+def horizontal_bundles(mask, H, W):
+    """Horizontal double rules as bundles ordered inner line first: (tops, bottoms)."""
     hlines = ridge_lines(mask, W * 0.18, W * 0.86, False)
     if not hlines:
         raise Reject("no narrow horizontal frame strokes")
@@ -124,87 +123,118 @@ def _find_frame(gray, hint, mode):
     bottoms = [
         sorted(g, key=lambda l: l["y"]) for g in bundles if 0.65 * H < np.mean([l["y"] for l in g]) < 0.945 * H
     ]
+    return tops, bottoms
+
+
+def side_rules(mask, top, bottom, **tolerance):
+    """Vertical rules between two horizontal rules, (lefts, rights); each line's x is taken at mid-height."""
+    height = bottom["y"] - top["y"]
+    vlines = [
+        {**v, "x": v["a"] * (top["y"] + bottom["y"]) / 2 + v["b"]}
+        for v in ridge_lines(mask, top["y"] + height * 0.12, bottom["y"] - height * 0.12, True, **tolerance)
+    ]
+    W = mask.shape[1]
+    return [l for l in vlines if 4 < l["x"] < W * 0.24], [l for l in vlines if W * 0.75 < l["x"] < W - 4]
+
+
+def horizontal_evidence(bundle, xcoords, mask, support_mask):
+    """Inner line's own support and flank, and how the bundle passes.
+
+    Returns "inner" when the inner line passes by itself, "partner" when only a
+    solid outer partner does (a thin inner rule broken under a large glyph), else
+    None. Geometry and score always stay on the inner line.
+    """
+    measured = []
+    for l in bundle:
+        sup = sample(support_mask, l["a"], l["b"], xcoords, False)
+        flank = max(
+            min((sample(mask, l["a"], l["b"], xcoords, False, -d) for d in (20, 24, 28))),
+            min((sample(mask, l["a"], l["b"], xcoords, False, d) for d in (20, 24, 28))),
+        )
+        measured.append((sup, flank))
+        if sup >= 0.66 and flank <= 0.7:
+            return (*measured[0], "inner" if len(measured) == 1 else "partner")
+    return (*measured[0], None)
+
+
+def candidate_frame(left, right, top_bundle, bottom_bundle, mask, support_mask, H, W):
+    """One four-sided frame from two side rules and two horizontal bundles, or None when its width
+    or aspect is implausible or a horizontal rule fails its own evidence."""
+    top, bottom = top_bundle[0], bottom_bundle[0]
+    height = bottom["y"] - top["y"]
+    width = right["x"] - left["x"]
+    aspect = height / width
+    if not 0.72 * W < width < 0.93 * W or not 1.33 < aspect < 1.59:
+        return None
+    xcoords = np.arange(round(left["x"] + 15), round(right["x"] - 15), 2)
+    sup, flank, passed = zip(*(horizontal_evidence(b, xcoords, mask, support_mask) for b in [top_bundle, bottom_bundle]))
+    sup, flank = list(sup), list(flank)
+    if None in passed:
+        return None
+    score = sum(sup) + left["score"] + right["score"] - 0.4 * abs(aspect - 1.48) - 0.1 * sum(flank)
+    return {
+        "top": top,
+        "bottom": bottom,
+        "left": left,
+        "right": right,
+        "aspect": aspect,
+        "score": score,
+        "horizontal_support": sup,
+        "partner": "partner" in passed,
+        "height": height,
+        "width": width,
+        "top_bundle": top_bundle,
+        "bottom_bundle": bottom_bundle,
+    }
+
+
+def corners(frame):
+    """Rule intersections, moved 3px inward to the inner edge of the rules."""
+    def intersect(v, h):
+        x = (v["a"] * h["b"] + v["b"]) / (1 - v["a"] * h["a"])
+        return [x, h["a"] * x + h["b"]]
+
+    q = [
+        intersect(frame["left"], frame["top"]),
+        intersect(frame["right"], frame["top"]),
+        intersect(frame["right"], frame["bottom"]),
+        intersect(frame["left"], frame["bottom"]),
+    ]
+    q[0][0] += 3
+    q[3][0] += 3
+    q[1][0] -= 3
+    q[2][0] -= 3
+    q[0][1] += 3
+    q[1][1] += 3
+    q[2][1] -= 3
+    q[3][1] -= 3
+    return q
+
+
+def _find_frame(gray, hint, mode, detail=None):
+    (H, W) = gray.shape
+    mask = ink_mask(gray, mode)
+    tops, bottoms = horizontal_bundles(mask, H, W)
     support_mask = cv2.dilate(mask, np.ones((5, 1), np.uint8))
-
-    def horizontal_evidence(bundle, xcoords):
-        """Inner line's own support and flank, and how the bundle passes.
-
-        Returns "inner" when the inner line passes by itself, "partner" when only a
-        solid outer partner does (a thin inner rule broken under a large glyph), else
-        None. Geometry and score always stay on the inner line.
-        """
-        measured = []
-        for l in bundle:
-            sup = sample(support_mask, l["a"], l["b"], xcoords, False)
-            flank = max(
-                min((sample(mask, l["a"], l["b"], xcoords, False, -d) for d in (20, 24, 28))),
-                min((sample(mask, l["a"], l["b"], xcoords, False, d) for d in (20, 24, 28))),
-            )
-            measured.append((sup, flank))
-            if sup >= 0.66 and flank <= 0.7:
-                return (*measured[0], "inner" if len(measured) == 1 else "partner")
-        return (*measured[0], None)
-
     candidates = []
     for top_bundle in tops:
-        top = top_bundle[0]
         for bottom_bundle in bottoms:
-            bottom = bottom_bundle[0]
-            height = bottom["y"] - top["y"]
-            if not 0.5 * H < height < 0.82 * H:
+            top, bottom = top_bundle[0], bottom_bundle[0]
+            if not 0.5 * H < bottom["y"] - top["y"] < 0.82 * H:
                 continue
-            def verticals(**tolerance):
-                vlines = [
-                    {**v, "x": v["a"] * (top["y"] + bottom["y"]) / 2 + v["b"]}
-                    for v in ridge_lines(
-                        mask, top["y"] + height * 0.12, bottom["y"] - height * 0.12, True, **tolerance
-                    )
-                ]
-                return (
-                    [l for l in vlines if 4 < l["x"] < W * 0.24],
-                    [l for l in vlines if W * 0.75 < l["x"] < W - 4],
-                )
-
-            lefts, rights = verticals()
+            lefts, rights = side_rules(mask, top, bottom)
             if not lefts or not rights:
                 # The dashed inner rule beside the spine can bow a pixel or two with the
                 # paper and miss the straight core (@1710), or its dashes thin out over one
                 # quarter (@1716). Only a side with no rule at all gets ±2px tolerance and a
                 # lower floor for that quarter, so strict rules elsewhere keep their geometry.
-                bowed_lefts, bowed_rights = verticals(core_width=5, weakest=0.2)
+                bowed_lefts, bowed_rights = side_rules(mask, top, bottom, core_width=5, weakest=0.2)
                 lefts, rights = lefts or bowed_lefts, rights or bowed_rights
             for left in lefts:
                 for right in rights:
-                    width = right["x"] - left["x"]
-                    aspect = height / width
-                    if not 0.72 * W < width < 0.93 * W or not 1.33 < aspect < 1.59:
-                        continue
-                    xcoords = np.arange(round(left["x"] + 15), round(right["x"] - 15), 2)
-                    sup, flank, passed = zip(*(horizontal_evidence(b, xcoords) for b in [top_bundle, bottom_bundle]))
-                    sup, flank = list(sup), list(flank)
-                    if None in passed:
-                        continue
-                    score = (
-                        sum(sup)
-                        + left["score"]
-                        + right["score"]
-                        - 0.4 * abs(aspect - 1.48)
-                        - 0.1 * sum(flank)
-                    )
-                    candidates.append(
-                        {
-                            "top": top,
-                            "bottom": bottom,
-                            "left": left,
-                            "right": right,
-                            "aspect": aspect,
-                            "score": score,
-                            "horizontal_support": sup,
-                            "partner": "partner" in passed,
-                            "height": height,
-                            "width": width,
-                        }
-                    )
+                    frame = candidate_frame(left, right, top_bundle, bottom_bundle, mask, support_mask, H, W)
+                    if frame:
+                        candidates.append(frame)
     # Partner-vouched candidates only when no inner rule pair passes by itself: a thick
     # outer rule scores higher than the thin inner one, so admitting it alongside strict
     # candidates would let it displace the inner frame.
@@ -247,26 +277,11 @@ def _find_frame(gray, hint, mode):
             raise Reject("ambiguous independent frames disagree with the original-only grid")
         best = anchored[0]
 
-    def intersect(v, h):
-        x = (v["a"] * h["b"] + v["b"]) / (1 - v["a"] * h["a"])
-        return [x, h["a"] * x + h["b"]]
-
-    q = [
-        intersect(best["left"], best["top"]),
-        intersect(best["right"], best["top"]),
-        intersect(best["right"], best["bottom"]),
-        intersect(best["left"], best["bottom"]),
-    ]
-    q[0][0] += 3
-    q[3][0] += 3
-    q[1][0] -= 3
-    q[2][0] -= 3
-    q[0][1] += 3
-    q[1][1] += 3
-    q[2][1] -= 3
-    q[3][1] -= 3
+    if detail is not None:
+        # The chosen rules and their horizontal bundles, for a caller that re-examines the sides.
+        detail.update(best=best, top_bundle=best["top_bundle"], bottom_bundle=best["bottom_bundle"], mask_mode=mode)
     return {
-        "quad": q,
+        "quad": corners(best),
         "score": best["score"],
         "candidates": len(candidates),
         "aspect": best["aspect"],
@@ -275,13 +290,47 @@ def _find_frame(gray, hint, mode):
     }
 
 
-def find_frame(gray, hint=None):
+def find_frame(gray, hint=None, detail=None):
     errors = []
     for mode in ["contrast", "absolute"]:
         try:
-            r = _find_frame(gray, hint, mode)
+            r = _find_frame(gray, hint, mode, detail)
             r["mask_mode"] = mode
             return r
         except Reject as e:
             errors.append(f"{mode}: {e}")
     raise Reject("; ".join(errors))
+
+
+def alternate_frames(gray, detail):
+    """Frames on the chosen top and bottom rules whose side rules come from either ink mask at
+    either tolerance. ``find_frame`` could only see one mask and, per side, one tolerance:
+    @1934's rule beside the 版心 shows in the absolute mask only, while a broken line inside the
+    text is the one left rule the contrast mask has. The chosen frame itself is among them.
+    """
+    (H, W) = gray.shape
+    best = detail["best"]
+    mask = ink_mask(gray, detail["mask_mode"])
+    support_mask = cv2.dilate(mask, np.ones((5, 1), np.uint8))
+    rules = []
+    for mode in ("contrast", "absolute"):
+        ink = ink_mask(gray, mode)
+        for tolerance in ({}, {"core_width": 5, "weakest": 0.2}):
+            lefts, rights = side_rules(ink, best["top"], best["bottom"], **tolerance)
+            rules += [{**l, "side": "left"} for l in lefts] + [{**l, "side": "right"} for l in rights]
+    # One record per physical rule: the best-scoring path within 3px.
+    rules.sort(key=lambda l: -l["score"])
+    kept = []
+    for l in rules:
+        if all(l["side"] != k["side"] or abs(l["x"] - k["x"]) > 3 for k in kept):
+            kept.append(l)
+    frames = []
+    for left in [l for l in kept if l["side"] == "left"]:
+        for right in [l for l in kept if l["side"] == "right"]:
+            frame = candidate_frame(
+                left, right, detail["top_bundle"], detail["bottom_bundle"], mask, support_mask, H, W
+            )
+            if frame:
+                frame["quad"] = corners(frame)
+                frames.append(frame)
+    return frames

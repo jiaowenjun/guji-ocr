@@ -11,6 +11,7 @@ from PIL import Image
 
 import body_frame
 import ocr_scan
+import original_frame
 from original_frame import find_frame, Reject
 from original_layout import image_at_detection_scale, refine, structure, supplemental_large
 
@@ -76,6 +77,100 @@ def overhang(bands, quad):
     return float(max(0, q[[0, 3], 0].mean() - bands[-1][0], bands[0][2] - q[[1, 2], 0].mean()) / cw)
 
 
+def inset(bands, quad):
+    """How far the outer columns fall short of the measured side rules, in small columns (0 if they reach)."""
+    q = np.asarray(quad)
+    cw = np.mean(q[[1, 2], 0] - q[[0, 3], 0]) / 16
+    return float(max(0, bands[-1][0] - q[[0, 3], 0].mean(), q[[1, 2], 0].mean() - bands[0][2]) / cw)
+
+
+def frame_lattice(dark, quad, ratio):
+    """The column lines the repair path fits inside a measured frame: eight boxes, rightmost first,
+    and how many of the 17 lines sit on ink valleys."""
+    frame = body_frame.BodyFrame(quad, "original-rules", "inner-rule")
+    with detection_scale(ratio, frame_search=False):
+        detected = body_frame.grid_from_frame(dark, frame)
+    return (
+        [[m["x1"], m["y1"], m["x2"], m["y2"]] for m in detected["majors"]],
+        int(detected["lines_evidence"].split("/")[0]),
+    )
+
+
+def reaches_rules(boxes, quad):
+    """Whether fitted outer lines land on the measured side rules, within 0.12 small column: the text
+    fills this frame, so it is the inner rule rather than a thick outer one."""
+    q = np.asarray(quad)
+    pitch = np.mean(q[[1, 2], 0] - q[[0, 3], 0]) / 16
+    return bool(
+        abs(boxes[0][2] - q[[1, 2], 0].mean()) <= 0.12 * pitch
+        and abs(q[[0, 3], 0].mean() - boxes[-1][0]) <= 0.12 * pitch
+    )
+
+
+def boundary_structure(image, boxes):
+    """Rows whose two half cells both carry small text with a clear boundary between them."""
+    return structure(*image_at_detection_scale(image, {"bands": boxes})[:2])
+
+
+def valley_lines(located):
+    """How many of a legacy baseline's 17 lines sit on ink valleys; None without a measurement."""
+    evidence = str(located.get("diagnostics", {}).get("lines_evidence", ""))
+    return int(evidence.split("/")[0]) if "/" in evidence else None
+
+
+def reselect_frame(image, dark, normalized, quad, evidence, detail, boxes, lines, sx, sy):
+    """A frame whose own column lines find little valley support may have taken one side rule from
+    a broken line inside the text (@1934: the contrast mask has no rule beside the 版心 and used a
+    dashed column boundary one small column in, so 16 slots were fitted into 15 columns and the
+    first column had no cells). Replace it by the frame one small column wider on one side, from
+    either ink mask, whose lines find clearly more support, reach its rules and keep the column
+    boundaries clear. Returns the new quad, else None.
+    """
+    if lines > 6 or not detail:
+        return None
+    q = np.asarray(quad)
+    left, right = q[[0, 3], 0].mean(), q[[1, 2], 0].mean()
+    pitch = (right - left) / 16
+    current = boundary_structure(image, boxes)
+    best = None
+    for frame in original_frame.alternate_frames(normalized, detail):
+        moved = [[x * sx, y * sy] for x, y in frame["quad"]]
+        a = np.asarray(moved)
+        outward = (left - a[[0, 3], 0].mean(), a[[1, 2], 0].mean() - right) / pitch
+        if not (
+            0.5 <= outward[0] <= 1.5 and abs(outward[1]) < 0.2
+            or 0.5 <= outward[1] <= 1.5 and abs(outward[0]) < 0.2
+        ):
+            continue
+        try:
+            body_frame.validate_quad(moved, dark.shape)
+        except ValueError:
+            continue
+        fitted, found = frame_lattice(dark, moved, sx)
+        if found < lines + 5 or not reaches_rules(fitted, moved):
+            continue
+        check = boundary_structure(image, fitted)
+        if check["reject_reason"] or check["paired_rows"] < current["paired_rows"] + 20:
+            continue
+        if best is None or found > best[2]:
+            best = (moved, frame, found)
+    if best is None:
+        return None
+    moved, frame, found = best
+    a = np.asarray(moved)
+    evidence.update(
+        aspect=frame["aspect"],
+        score=frame["score"],
+        horizontal_support=frame["horizontal_support"],
+        vertical_support=[frame["left"]["support"], frame["right"]["support"]],
+        reselected={
+            "side_rules": [[float(left), float(right)], [float(a[[0, 3], 0].mean()), float(a[[1, 2], 0].mean())]],
+            "valley_lines": [lines, found],
+        },
+    )
+    return moved
+
+
 def scan_original(image, *, rings=False):
     from scan_grid import band_boxes
 
@@ -84,10 +179,11 @@ def scan_original(image, *, rings=False):
     nh = round(h * 1130 / w)
     normalized = image.resize((1130, nh), Image.Resampling.BICUBIC)
     sx, sy = w / 1130, h / nh
-    baseline = None
+    dark = (gray < ocr_scan.segmentation.DARK_THR).astype(float)
+    baseline, located = None, {}
     try:
         with detection_scale(sx):
-            baseline = cells(gray, band_boxes(gray, w, h))
+            baseline = cells(gray, band_boxes(gray, w, h, frame_out=located))
     except ValueError:
         try:
             # The existing detector can recover faint native frames after downsampling.
@@ -107,9 +203,19 @@ def scan_original(image, *, rings=False):
             boxes[0][2] / sx,
             float(np.mean([b[3] for b in boxes])) / sy,
         ]
-    evidence = find_frame(np.asarray(normalized.convert("L")), hint)
+    normalized_gray = np.asarray(normalized.convert("L"))
+    detail = {}
+    evidence = find_frame(normalized_gray, hint, detail)
     quad = [[x * sx, y * sy] for x, y in evidence.pop("quad")]
     body_frame.validate_quad(quad, gray.shape)
+    fitted, lines = frame_lattice(dark, quad, sx)
+    moved = reselect_frame(
+        image, dark, normalized_gray, quad, evidence, detail, fitted, lines, sx, sy
+    )
+    if moved:
+        quad = moved
+        body_frame.validate_quad(quad, gray.shape)
+        fitted, lines = frame_lattice(dark, quad, sx)
     dx, dy = frame_delta(baseline["bands"], quad) if baseline else (float("inf"), float("inf"))
     repair_y = dy > 0.55
     # A baseline whose frame misses the measured rules vertically came from weak legacy
@@ -118,6 +224,29 @@ def scan_original(image, *, rings=False):
     # Text never lies outside the inner rule: columns reaching past it into the margin or
     # the 版心 are repaired from a smaller gap (@1813: rightmost 0.40 small column outside).
     repair_x = dx > 0.55 or (repair_y and dx > 0.2) or (baseline and overhang(baseline["bands"], quad) > 0.3)
+    baseline_lines = valley_lines(located)
+    if (
+        baseline
+        and not repair_x
+        and baseline_lines is not None
+        and inset(baseline["bands"], quad) > 0.2
+        and reaches_rules(fitted, quad)
+        and lines >= baseline_lines + 4
+    ):
+        # The legacy fit is bounded by the block its frame finder saw; a side rule tilted past the
+        # fixed-row projection leaves the text edge as that bound and every line drifts further from
+        # its column (@1933: right rule tilted 11px, 9/17 lines on valleys, rightmost 0.22 small
+        # column short). Only a frame fit that reaches both rules with clearly more support
+        # displaces a vertically sound baseline: one stopping short of a rule sits on an outer
+        # thick rule's frame, where the baseline is already right (@1717's geometry).
+        repair_x = True
+        evidence["lattice"] = {
+            "inset": round(inset(baseline["bands"], quad), 3),
+            "valley_lines": [baseline_lines, lines],
+        }
+    if moved:
+        # The baseline's horizontal verdict was passed against the frame just replaced.
+        repair_x = True
     frame = body_frame.BodyFrame(quad, "original-rules", "inner-rule", diagnostics=evidence)
     if repair_x or repair_y:
         with detection_scale(sx, frame_search=False):
