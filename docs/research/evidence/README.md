@@ -1,5 +1,7 @@
 # 资料核查证据说明
 
+新增字体证据：**[U+21D13 𡴓 补录报告](../research/2026-12-02-U+21D13𡴓补录报告.md)**（@1823 思字头古文四形之第三形，大字第十例；四源一致无转录分歧，**Unihan kSemanticVariant 误植（指向嬪 U+5B2A）入档的一例**；同档两成员按偶数规则取 怜 为主锚），对应 [补前身份／同形字搜索／校准快照](u21d13/audit.json)、[写入核验](u21d13/patch-verification.json)、[浏览器验收](u21d13/browser.json)、[粗字形干跑](u21d13/dry-run.json) 与 [检查点复核图](../figures/u21d13/)。
+
 新增字体证据：**[U+21D4F 𡵏 补录报告](../2026-11-28-U+21D4F𡵏补录报告.md)**（@1392 專字头古文三形之第三形，`⿱山幺`，大字；**转录分歧一例**：刻形与 guji-large 自家 𡴁 U+21D01 同构、ctext 写 𡴁，报请用户后按站方／Unihan 口径补录；**同档锚字为零的一例**：写入比例取同行高度归一，工具为此新增 --transform 直给模式），对应 [补前身份／同形字搜索／校准快照](u21d4f/audit.json)、[写入核验](u21d4f/patch-verification.json)、[浏览器验收](u21d4f/browser.json)、[粗字形干跑](u21d4f/dry-run.json) 与 [检查点复核图](../figures/u21d4f/)。
 
 新增字体证据：**[U+2174F 𡝏 补录报告](../2026-11-27-U+2174F𡝏补录报告.md)**（@1283 嬪字头古文五形之第二形，`⿰女𡧍`，大字；站方字头索引为 K0000 而其 嬪 词条详情的 guwen 字段列出五个码位、ctext 同；**大字第八例；同档有两个成员、没有唯一居中者的一例**），对应 [补前身份／隐藏字形／字体覆盖／校准审计](u2174f/audit.json)（Unihan kSemanticVariant U+5B2A<kKangXi:TZ；连码邻字在库的个案缺口；十份字体覆盖；十锚校准表与所用取法 `class_rule_applied`；三个搜索的逐候选复核结论）、[同形字搜索 A](u2174f/shape-sweep-A.json)（站方 SVG 栅格扫 planef，前 5 名）、[B](u2174f/shape-sweep-B.json)（粗字形扫四份字体，各前 20 名）与 [B 加深到前 40 名](u2174f/shape-sweep-B-planef40.json)、[粗字形干跑记录](u2174f/dry-run.json)、[补录后保护检查与重放](u2174f/patch-verification.json)、[无头 Chrome 渲染验收](u2174f/browser.json)，图在 `figures/u2174f/`。
