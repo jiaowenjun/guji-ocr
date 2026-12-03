@@ -13,9 +13,9 @@ interface Box { left: number; right: number; top: number; bottom: number }
 const NO_MARGIN: Box = { left: 0, right: 0, top: 0, bottom: 0 };
 
 /** 版框外的纸边（原图像素）：识别出网格时按各大列的外沿量（左右取两端大列、上下取各列平均），
- *  否则按配置里的边距从清单尺寸换算到原图尺寸 */
+ *  否则（没有网格，或网格一条大列也没有——无小字页的归类结果）按配置里的边距从清单尺寸换算到原图尺寸 */
 function scanMargin(grid: ScanGrid | undefined, legacy: Box, scanSize: Size | undefined, entry: PageEntry | undefined): Box {
-  if (grid) {
+  if (grid?.bands.length) {
     const { bands } = grid;
     return {
       left: Math.max(0, bands[bands.length - 1][0]),

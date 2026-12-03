@@ -24,7 +24,11 @@ export function useScanGrid(entry: PageEntry | undefined, layout: L3Page | undef
   const cacheable = !frame || frame === "rules";
   const [result, setResult] = useState<{ key: string; grid?: ScanGrid; error?: string } | null>(null);
   const [retry, setRetry] = useState(0);
-  const grid = request ? (cacheable ? cache.get(key) : undefined) ?? (result?.key === key ? result.grid : undefined) : undefined;
+  const found = request ? (cacheable ? cache.get(key) : undefined) ?? (result?.key === key ? result.grid : undefined) : undefined;
+  // 无小字页（空白页、衬纸、封面、部封面）：服务端已归类，不是失败——对下游等同于「没有字格」
+  // （它的大列是空的，纸面几何、提示层、点击定位都按没有字格走），只是不弹状态条
+  const noSmallText = found?.kind === "no_small_text";
+  const grid = noSmallText ? undefined : found;
   const error = layoutError || (result?.key === key ? result.error : undefined);
 
   useEffect(() => {
@@ -59,7 +63,7 @@ export function useScanGrid(entry: PageEntry | undefined, layout: L3Page | undef
   }, [request, key, retry, cacheable, source]);
 
   return {
-    grid, error, canRetry: Boolean(error && !layoutError),
+    grid, noSmallText, error, canRetry: Boolean(error && !layoutError),
     retry: () => { cache.delete(key); setResult(null); setRetry((v) => v + 1); },
   };
 }

@@ -2,8 +2,8 @@ import type { PageCellRect, ScanGrid } from "./scan-grid";
 import type { ScanGridState } from "./use-scan-grid";
 
 export function ScanGridOverlay({ state, cells = true, blanks = true, active }: { state: ScanGridState; cells?: boolean; blanks?: boolean; active?: PageCellRect | null }) {
-  // 无小字页没有格可画，也不弹状态条
-  if (state.grid?.kind === "no_small_text") return null;
+  // 无小字页（useScanGrid 对下游不给 grid）：没有格可画，也不弹状态条
+  if (state.noSmallText) return null;
   if (state.grid) return <ScanGridLines grid={state.grid} cells={cells} blanks={blanks} active={active} />;
   // 格线/空格两档都关时只剩光标描边：静默等待识别，不弹「正在定位」状态条
   if (cells || blanks) return <ScanGridStatus state={state} label={cells ? "原图字格" : "原图空格"} />;
@@ -11,7 +11,7 @@ export function ScanGridOverlay({ state, cells = true, blanks = true, active }: 
 }
 
 export function ScanGridStatus({ state, label }: { state: ScanGridState; label: string }) {
-  if (state.grid?.kind === "no_small_text") return null;
+  if (state.noSmallText) return null;
   return (
     <div className="absolute top-2 left-2 right-2 rounded bg-background/90 px-2 py-1 text-xs" role="status">
       {state.error ? `${label}：${state.error}` : label === "原图字格" ? "正在定位原图字格…" : "正在识别原图空格…"}
