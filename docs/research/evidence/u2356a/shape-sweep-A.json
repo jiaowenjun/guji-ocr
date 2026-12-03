@@ -1,0 +1,169 @@
+{
+  "tool": "tools/fonts/guji_font_sweep.py",
+  "tool_sha256": "8914abf61547aa79c603920cd4d3c0cbc654acdcbb356949e5884941716ea915",
+  "generated_at": "2026-12-03T13:45:58+08:00",
+  "ruler": {
+    "ink": "guji_pua_patch.norm_ink (128 grid, long side 120, centred)",
+    "distance": "guji_pua_patch.chamfer",
+    "render": {
+      "font_px": 220,
+      "canvas_px": 440,
+      "ink_below": 128
+    },
+    "from_codepoint": "U+2E80"
+  },
+  "queries": [
+    {
+      "name": "query-A",
+      "ink_box": [
+        384,
+        317
+      ],
+      "path": "/private/tmp/u2574/sweep/query-A.png",
+      "sha256": "4455a0bf5c09db8863b5815bfc6bdaa1fb1f343df686740965ebb7695f6527e7"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "guji-planef.ttf",
+      "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "swept": 42520,
+      "blank": 5,
+      "seconds": 84.9,
+      "top": {
+        "query-A": [
+          {
+            "cp": "U+F32CD",
+            "char": "󳋍",
+            "glyph": "uF32CD",
+            "score": 1.6999
+          },
+          {
+            "cp": "U+F55FF",
+            "char": "󵗿",
+            "glyph": "uF55FF",
+            "score": 1.7361
+          },
+          {
+            "cp": "U+FC612",
+            "char": "󼘒",
+            "glyph": "uFC612",
+            "score": 1.7986
+          },
+          {
+            "cp": "U+F3970",
+            "char": "󳥰",
+            "glyph": "uF3970",
+            "score": 1.8191
+          },
+          {
+            "cp": "U+F0C5F",
+            "char": "󰱟",
+            "glyph": "uF0C5F",
+            "score": 1.84
+          },
+          {
+            "cp": "U+F496C",
+            "char": "󴥬",
+            "glyph": "uF496C",
+            "score": 1.8647
+          },
+          {
+            "cp": "U+F4639",
+            "char": "󴘹",
+            "glyph": "uF4639",
+            "score": 1.8963
+          },
+          {
+            "cp": "U+F103F",
+            "char": "󱀿",
+            "glyph": "uF103F",
+            "score": 1.8981
+          },
+          {
+            "cp": "U+F3760",
+            "char": "󳝠",
+            "glyph": "uF3760",
+            "score": 1.9016
+          },
+          {
+            "cp": "U+F2CF3",
+            "char": "󲳳",
+            "glyph": "uF2CF3",
+            "score": 1.9148
+          },
+          {
+            "cp": "U+F4F28",
+            "char": "󴼨",
+            "glyph": "uF4F28",
+            "score": 1.9152
+          },
+          {
+            "cp": "U+F4F16",
+            "char": "󴼖",
+            "glyph": "uF4F16",
+            "score": 1.9244
+          },
+          {
+            "cp": "U+F5120",
+            "char": "󵄠",
+            "glyph": "uF5120",
+            "score": 1.9256
+          },
+          {
+            "cp": "U+F4BEF",
+            "char": "󴯯",
+            "glyph": "uF4BEF",
+            "score": 1.9312
+          },
+          {
+            "cp": "U+F50CD",
+            "char": "󵃍",
+            "glyph": "uF50CD",
+            "score": 1.9316
+          },
+          {
+            "cp": "U+F538E",
+            "char": "󵎎",
+            "glyph": "uF538E",
+            "score": 1.9401
+          },
+          {
+            "cp": "U+F3543",
+            "char": "󳕃",
+            "glyph": "uF3543",
+            "score": 1.9421
+          },
+          {
+            "cp": "U+F37A8",
+            "char": "󳞨",
+            "glyph": "uF37A8",
+            "score": 1.948
+          },
+          {
+            "cp": "U+F36A6",
+            "char": "󳚦",
+            "glyph": "uF36A6",
+            "score": 1.9545
+          },
+          {
+            "cp": "U+F3513",
+            "char": "󳔓",
+            "glyph": "uF3513",
+            "score": 1.9649
+          }
+        ]
+      }
+    }
+  ],
+  "review_sheets": [
+    "/private/tmp/u2574/sweep/sheet-A-guji-planef-query-A-1.png",
+    "/private/tmp/u2574/sweep/sheet-A-guji-planef-query-A-2.png",
+    "/private/tmp/u2574/sweep/sheet-A-guji-planef-query-A-3.png",
+    "/private/tmp/u2574/sweep/sheet-A-guji-planef-query-A-4.png",
+    "/private/tmp/u2574/sweep/sheet-A-guji-planef-query-A-5.png"
+  ],
+  "seconds": 85.1,
+  "note": "A ranking only. Each listed candidate needs review at large size, part by part, against the target; an empty result is \"not found in this sweep\", never proof of absence."
+}

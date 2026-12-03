@@ -1,0 +1,9 @@
+{
+  "ran_at": "2026-12-03T13:50:24+08:00",
+  "command": "python3 tools/fonts/kangxi_font_patch.py --font /tmp/u2574/rough/guji-large.ttf --svg tools/fonts/font-sources/u2356a-2574/target-2574-06-K0000.svg --cp 2356A --anchor-svg tools/fonts/font-sources/u2356a-2574/anchor-2574-04-12085-6959.svg --anchor-cp 6959",
+  "note": "粗字形干跑：对补前哈希备份的 /tmp 副本按主锚 楙 校准转出第一版字形，供检查点 B 当查询图（rough-query.png，220 px／440 画布）；比例与最终标尺同法",
+  "base_sha256": "3d5fa4630d9c3568fe8bde729ef6bbea832ee77584a645f8ad94acc02153e6b8",
+  "copy_sha256": "5bd0fddafaf2ae3ebf888a4e9c417186fcf1946bc925b696125477d5e689d5f3",
+  "chamfer_svg_to_rough": 0.075,
+  "gate": 0.15
+}
