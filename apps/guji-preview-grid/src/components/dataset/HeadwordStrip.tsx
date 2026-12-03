@@ -112,7 +112,9 @@ interface HeadwordDetail {
   uncovered: Set<string>;
   svgMap: Record<string, string> | null;
 }
-/** 爬取词条 record 展示（字段与爬取演示页「字头详情」卡片一致） */
+/** 爬取词条 record 展示（字段与爬取演示页「字头详情」卡片一致）。
+ *  字体同字格两副（index.css）：字头与古文变体 hw-large（大字字体），表里的取值与释文 hw-small（小字字体）；
+ *  行标签与告警是界面文字，不设 */
 function CrawlRecordSection({ rec }: { rec: CrawlEntryRecord }) {
   const edition = (name: string, e: CrawlEdition | null) =>
     e ? `${name}第 ${e.page} 頁，第 ${e.nth_char} 字` : null;
@@ -122,38 +124,43 @@ function CrawlRecordSection({ rec }: { rec: CrawlEntryRecord }) {
   return (
     <div className="space-y-1.5">
       <div className="flex flex-wrap items-baseline gap-x-3">
-        <span className="text-base font-semibold">{rec.head}</span>
-        {rec.guwen ? <span className="text-xs">古文 {rec.guwen}</span> : null}
-        {rec.juan ? <span className="text-muted-foreground text-xs">{rec.juan}</span> : null}
+        <span className="hw-large text-base">{rec.head}</span>
+        {rec.guwen ? (
+          <span className="text-xs">
+            古文 <span className="hw-large text-base">{rec.guwen}</span>
+          </span>
+        ) : null}
+        {rec.juan ? <span className="hw-small text-muted-foreground text-xs">{rec.juan}</span> : null}
         <code className="text-muted-foreground text-[10px]">{rec.unicode}</code>
       </div>
       <table className="w-full border-collapse text-xs">
         <tbody>
           <tr>
             <td className="text-muted-foreground w-24 border-b border-dashed py-0.5 pr-2 whitespace-nowrap align-top">部首</td>
-            <td className="border-b border-dashed py-0.5">
+            <td className="hw-small border-b border-dashed py-0.5">
               {rec.radical}（部首 {rec.radical_strokes} 畫，部外 {rec.extra_strokes} 畫，共 {rec.total_strokes} 畫）
             </td>
           </tr>
           <tr>
             <td className="text-muted-foreground w-24 border-b border-dashed py-0.5 pr-2 whitespace-nowrap align-top">拼音 / 注音</td>
-            <td className="border-b border-dashed py-0.5">
+            <td className="hw-small border-b border-dashed py-0.5">
               {rec.pinyin.join("，") || "—"} ／ {rec.zhuyin.join("，") || "—"}
             </td>
           </tr>
           <tr>
             <td className="text-muted-foreground w-24 border-b border-dashed py-0.5 pr-2 whitespace-nowrap align-top">倉頡 · 統一碼</td>
-            <td className="border-b border-dashed py-0.5">{rec.cangjie ?? "—"} · {rec.unihan ?? "—"}</td>
+            <td className="hw-small border-b border-dashed py-0.5">{rec.cangjie ?? "—"} · {rec.unihan ?? "—"}</td>
           </tr>
           {editions ? (
             <tr>
               <td className="text-muted-foreground w-24 py-0.5 pr-2 whitespace-nowrap align-top">版本頁位</td>
-              <td className="py-0.5">{editions}</td>
+              <td className="hw-small py-0.5">{editions}</td>
             </tr>
           ) : null}
         </tbody>
       </table>
-      <pre className="whitespace-pre-wrap text-xs leading-6">{rec.text_paragraphs.join("\n")}</pre>
+      {/* preflight 给 pre/code 单独指定等宽字体族（不靠继承），小字字体须设在 pre 自己身上 */}
+      <pre className="hw-small whitespace-pre-wrap text-xs leading-6">{rec.text_paragraphs.join("\n")}</pre>
       {rec.pua_other.length > 0 ? (
         <div className="text-xs text-amber-600">
           ⚠ 释文含疑似 kxfont 字形的私用区字符：{rec.pua_other.join(" ")}，需人工定字

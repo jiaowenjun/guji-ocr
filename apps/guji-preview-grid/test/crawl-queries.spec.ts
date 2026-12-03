@@ -161,6 +161,52 @@ describe("字头栏按需查询当前爬取库", () => {
     expect(container.textContent).toContain("互的完整释文");
   });
 
+  it("弹窗词条按字格两副字体排：字头与古文用大字字体，表里的取值与释文用小字字体", async () => {
+    await render(1392);
+    await reply(0, { ok: true, heads: [head("專")] });
+    await click('button[title="爬取字头详情：專"]');
+    await reply(1, {
+      ok: true,
+      entry: {
+        ...entry("【說文】六寸簿也。从寸叀聲。"),
+        head: "專", guwen: "𠧡、𠧢、𡵏", juan: "〈寅集上〉", radical: "寸",
+        radical_strokes: 3, extra_strokes: 8, total_strokes: 11,
+        pinyin: ["zhuān"], zhuyin: ["ㄓㄨㄢ"], cangjie: "JIDI", unihan: "5C08",
+        tongwen_edition: { page: 295, nth_char: 1 },
+      },
+    });
+    const dialog = container.querySelector<HTMLElement>(".fixed")!;
+    const texts = (selector: string) => [...dialog.querySelectorAll(selector)].map((el) => el.textContent);
+    expect(texts(".hw-large")).toEqual(["專", "𠧡、𠧢、𡵏"]);
+    expect(texts(".hw-small")).toEqual([
+      "〈寅集上〉",
+      "寸（部首 3 畫，部外 8 畫，共 11 畫）",
+      "zhuān ／ ㄓㄨㄢ",
+      "JIDI · 5C08",
+      "同文書局本第 295 頁，第 1 字",
+      "【說文】六寸簿也。从寸叀聲。",
+    ]);
+    // 大样仍走 .hw-char 的大字栈；行标签是界面文字，不设字体
+    expect(texts(".hw-char-lg")).toEqual(["專"]);
+    expect(dialog.querySelectorAll("td:first-child")).toHaveLength(4);
+    expect(dialog.querySelectorAll("td:first-child.hw-small, td:first-child.hw-large")).toHaveLength(0);
+  });
+
+  it("弹窗两副字体栈与字格同源：小字同 .m-run，大字同编辑器的字头标记", () => {
+    const read = (file: string) => readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../src", file), "utf8");
+    /** 选择器列表里有这个类名的那条规则声明的 font-family（去空白与引号） */
+    const stack = (css: string, className: string) => {
+      const rule = [...css.matchAll(/([^{}]+)\{([^{}]*font-family:\s*([^;]+);)/g)]
+        .find((m) => m[1].split(",").some((s) => s.trim().split(/\s+/).pop() === className));
+      expect(rule, className).toBeDefined();
+      return rule![3].replace(/['"\s]/g, "");
+    };
+    const index = read("index.css");
+    expect(stack(index, ".hw-small")).toBe(stack(read("matrix.css"), ".m-run"));
+    expect(stack(index, ".hw-large")).toBe(stack(index, ".cm-guji-large-char"));
+    expect(stack(index, ".hw-large").startsWith("GujiLarge")).toBe(true);
+  });
+
   it("零字头、未采集和查询失败分别展示；失败可重试", async () => {
     await render(332);
     await reply(0, { ok: true, heads: [] });
