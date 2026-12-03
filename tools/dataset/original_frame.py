@@ -29,11 +29,12 @@ def sample(mask, a, b, coords, vertical, off=0):
     return float(vals.mean()) if valid.mean() > 0.95 else 1.0
 
 
-def ink_mask(gray, mode):
+def ink_mask(gray, mode, delta=18):
+    """Ink by absolute threshold, or by local contrast: darker than the blurred background by delta levels."""
     if mode == "absolute":
         return (gray < 160).astype(np.uint8)
     background = cv2.GaussianBlur(gray.astype(np.float32), (0, 0), 15)
-    return ((gray.astype(np.float32) < background - 18) & (gray < 200)).astype(np.uint8)
+    return ((gray.astype(np.float32) < background - delta) & (gray < 200)).astype(np.uint8)
 
 
 def ridge_lines(mask, lo, hi, vertical, core_width=3, weakest=0.3, dense=False):
@@ -236,6 +237,12 @@ def _find_frame(gray, hint, mode, detail=None):
                 # lower floor for that quarter, so strict rules elsewhere keep their geometry.
                 bowed_lefts, bowed_rights = side_rules(mask, top, bottom, core_width=5, weakest=0.2, dense=True)
                 lefts, rights = lefts or bowed_lefts, rights or bowed_rights
+                if mode == "contrast" and not (lefts and rights):
+                    # A rule fainter than the mask's 18 levels (@2459: gray 132 on 150 beside the 版心,
+                    # 0.75 covered) shows at 12 and passes the ordinary criteria. The contrast mask
+                    # only: at this contrast the edge of the spine's shadow becomes a line too (@2160).
+                    faint_lefts, faint_rights = side_rules(ink_mask(gray, mode, delta=12), top, bottom)
+                    lefts, rights = lefts or faint_lefts, rights or faint_rights
             for left in lefts:
                 for right in rights:
                     frame = candidate_frame(left, right, top_bundle, bottom_bundle, mask, support_mask, H, W)

@@ -533,7 +533,7 @@ class ScanGridTests(unittest.TestCase):
 
     def _scan_original_with(self, baseline_bottom, frame_x=(236, 1787), baseline_x=(268, 1757),
                             repaired_x=(268, 1785), baseline_lines=None, frame_lines=0, lattice_x=None,
-                            reselect=None):
+                            reselect=None, text=0.0):
         # Defaults are 1717's geometry: legacy baseline columns 268–1757 (rightmost 0.33
         # small column short of the rule); frame-guided columns reach 1785.
         # baseline_lines / frame_lines: lines on ink valleys of the legacy baseline and of the fit
@@ -566,6 +566,7 @@ class ScanGridTests(unittest.TestCase):
                 patch.object(original_grid, 'frame_lattice',
                              lambda dark, measured, ratio: (bands(*(lattice_x or frame_x), 2916), frame_lines)), \
                 patch.object(original_grid, 'reselect_frame', lambda *args: reselect), \
+                patch.object(original_grid, 'text_beyond_grid', lambda dark, bands, quad: text), \
                 patch.object(original_grid, 'image_at_detection_scale', lambda image, grid: (None, grid['bands'], (1, 1))), \
                 patch.object(original_grid, 'structure', lambda scaled, bands: {'reject_reason': None, 'paired_rows': 80}), \
                 patch.object(original_grid, 'supplemental_large', lambda scaled, bands, large: (large, [])), \
@@ -831,6 +832,75 @@ class ScanGridTests(unittest.TestCase):
                 self.assertGreaterEqual(diagnostics['settled']['valley_lines'][0][2], 10, page)
             else:
                 self.assertNotIn('settled', diagnostics, page)
+
+    def test_original_2459_faint_rule_beside_the_brain_shows_at_a_lower_contrast(self):
+        # The right rule (x≈1056) is gray 132 on 150: covered 0.75 at the mask's 18 levels, too little
+        # for the dashed retry (0.8), continuous at 12. Without it the absolute mask took the middle of
+        # the dense last text column (x≈1028) for the rule and the frame fell 0.4 small column short.
+        mode, quad = self._original_frame(2459)
+        self.assertEqual(mode, 'contrast')
+        self.assertAlmostEqual(quad[1:3, 0].mean(), 1053, delta=4)
+        self.assertAlmostEqual(quad[[0, 3], 0].mean(), 139, delta=4)
+
+    def test_original_text_beyond_grid_counts_text_not_rules(self):
+        # The strip between an inset baseline's right line (1672) and the rule (1700): a thick rule, a
+        # thin separator and a tall thin stroke are not text; text in most rows is; text in a few rows
+        # is not; a baseline reaching both rules has no strip at all.
+        import original_grid
+        dark = np.zeros((3280, 1893))
+        quad = [[200, 700], [1700, 700], [1700, 2900], [200, 2900]]
+        edges = np.linspace(1672, 200, 9)
+        inset = [[edges[i + 1], 700, edges[i], 2900] for i in range(8)]
+        reaching = [[e - 28, 700, e, 2900] for e in np.linspace(1700, 387.5, 8)]
+        measure = lambda bands: original_grid.text_beyond_grid(dark, bands, quad)
+        dark[854:2746, 1694:1700] = 1
+        dark[854:2746, 1686:1689] = 1
+        dark[1200:1300, 1691:1694] = 1
+        self.assertEqual(measure(inset), 0.0)
+        for k, y in enumerate(range(860, 2740, 40)):
+            dark[y : y + 30, 1676 + (k % 2) : 1684 + (k % 2)] = 1
+        self.assertGreaterEqual(measure(inset), 0.08)
+        self.assertEqual(measure(reaching), 0.0)
+        dark[854:2746, 1676:1700] = 0
+        dark[1000:1030, 1677:1685] = 1
+        self.assertEqual(measure(inset), 0.0)
+
+    def test_original_2459_text_beyond_an_inset_baseline_yields_to_the_frame_fit(self):
+        # Dense columns: 7 of 17 lines on valleys either way, so the valley count cannot prefer the fit
+        # inside the measured frame; the baseline's right line cuts 0.33 small column into the last
+        # column, and the rest of that column lies between it and the rule.
+        grid, calls = self._scan_original_with(2916, repaired_x=(236, 1787), baseline_lines=7, frame_lines=7, text=0.33)
+        self.assertEqual([call is None for call in calls], [True, False])
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'x')
+        self.assertEqual(grid['frame']['diagnostics']['lattice'], {'inset': 0.33, 'valley_lines': [7, 7], 'text': 0.33})
+        self.assertAlmostEqual(grid['bands'][0][2], 1787)
+
+    def test_original_text_beyond_an_inset_baseline_needs_a_fit_no_weaker_than_the_baseline(self):
+        # A blank margin (cached pages whose frame is the thick outer rule beside the thin inner one the
+        # baseline reaches), a fit three lines weaker than the baseline, or one that stops short of the
+        # rules: the baseline stays.
+        for kwargs in ({'text': 0.03}, {'text': 0.33, 'frame_lines': 4}, {'text': 0.33, 'lattice_x': (250, 1772)}):
+            grid, calls = self._scan_original_with(2916, repaired_x=(236, 1787), baseline_lines=7, **kwargs)
+            self.assertEqual(calls, [None], kwargs)
+            self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], '', kwargs)
+            self.assertNotIn('lattice', grid['frame']['diagnostics'], kwargs)
+
+    def test_original_2459_keeps_the_whole_last_column_on_the_original_page(self):
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        path, _ = scan_source.resolve_source(2459, allow_unlisted=True)
+        with Image.open(path) as image:
+            grid = original_grid.scan_original(image.convert('RGB'))
+        xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
+        diagnostics = grid['frame']['diagnostics']
+        self.assertEqual(diagnostics['repaired_axes'], 'x')
+        self.assertEqual(diagnostics['mask_mode'], 'contrast')
+        self.assertAlmostEqual(xs[0], 231.2, delta=6)
+        self.assertAlmostEqual(xs[-1], 1747.0, delta=6)
+        self.assertEqual(diagnostics['lattice']['valley_lines'], [7, 7])
+        self.assertGreaterEqual(diagnostics['lattice']['text'], 0.08)
 
     def test_p578_sparse_text_keeps_the_full_page_width(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'

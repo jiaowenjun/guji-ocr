@@ -6,6 +6,7 @@ excludes paper edges; sparse refinements operate at the existing glyph scale.
 
 from contextlib import contextmanager
 
+import cv2
 import numpy as np
 from PIL import Image
 
@@ -145,6 +146,40 @@ def boundary_structure(image, boxes):
     return structure(*image_at_detection_scale(image, {"bands": boxes})[:2])
 
 
+def text_beyond_grid(dark, bands, quad):
+    """Density of text, rules and separators left out, between an inset baseline's outer line and the
+    measured rule on the side that falls short. A baseline cutting into a column leaves the rest of
+    that column there (@2459: the last column, 0.37 small column); a baseline that is right leaves a
+    blank margin however many lines lie beyond it (38 cached pages: a thick outer rule beside the thin
+    inner one the baseline reaches). 0 when both sides reach their rule."""
+    q = np.asarray(quad)
+    left, right = q[[0, 3], 0].mean(), q[[1, 2], 0].mean()
+    top, bottom = q[:2, 1].mean(), q[2:, 1].mean()
+    pitch = (right - left) / 16
+    y0, y1 = top + 0.07 * (bottom - top), bottom - 0.07 * (bottom - top)
+    strips = []
+    if (bands[-1][0] - left) / pitch > 0.2:
+        strips.append((left, bands[-1][0] - 4))
+    if (right - bands[0][2]) / pitch > 0.2:
+        strips.append((bands[0][2] + 4, right))
+    best = 0.0
+    for x0, x1 in strips:
+        strip = (dark[int(round(y0)) : int(round(y1)), int(round(x0)) : int(round(x1))] > 0).astype(np.uint8)
+        if strip.shape[1] < 3:
+            continue
+        count, labels, stats, _ = cv2.connectedComponentsWithStats(strip, connectivity=8)
+        keep = np.ones(count, bool)
+        keep[0] = False
+        for i in range(1, count):
+            x, y, w, h, area = stats[i]
+            if h >= 150 or (h >= 60 and w <= 4):
+                keep[i] = False
+        text = keep[labels]
+        if text.any(axis=1).mean() >= 0.5:
+            best = max(best, float(text.mean()))
+    return best
+
+
 def valley_lines(located):
     """How many of a legacy baseline's 17 lines sit on ink valleys; None without a measurement."""
     evidence = str(located.get("diagnostics", {}).get("lines_evidence", ""))
@@ -267,19 +302,24 @@ def scan_original(image, *, rings=False):
         and baseline_lines is not None
         and inset(baseline["bands"], quad) > 0.2
         and reaches_rules(fitted, quad)
-        and lines >= baseline_lines + 4
     ):
         # The legacy fit is bounded by the block its frame finder saw; a side rule tilted past the
         # fixed-row projection leaves the text edge as that bound and every line drifts further from
         # its column (@1933: right rule tilted 11px, 9/17 lines on valleys, rightmost 0.22 small
         # column short). Only a frame fit that reaches both rules with clearly more support
         # displaces a vertically sound baseline: one stopping short of a rule sits on an outer
-        # thick rule's frame, where the baseline is already right (@1717's geometry).
-        repair_x = True
-        evidence["lattice"] = {
-            "inset": round(inset(baseline["bands"], quad), 3),
-            "valley_lines": [baseline_lines, lines],
-        }
+        # (@1717's geometry). Where the columns are dense the valleys say nothing either way (@2459:
+        # 7 and 7), and the text decides: a baseline whose outer line cuts into a column leaves the rest
+        # of the column between itself and the rule.
+        beyond = text_beyond_grid(dark, baseline["bands"], quad) if lines >= baseline_lines - 1 else 0.0
+        if lines >= baseline_lines + 4 or beyond >= 0.08:
+            repair_x = True
+            evidence["lattice"] = {
+                "inset": round(inset(baseline["bands"], quad), 3),
+                "valley_lines": [baseline_lines, lines],
+            }
+            if lines < baseline_lines + 4:
+                evidence["lattice"]["text"] = beyond
     if moved:
         # The baseline's horizontal verdict was passed against the frame just replaced.
         repair_x = True
