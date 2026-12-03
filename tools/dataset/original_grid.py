@@ -319,13 +319,29 @@ def unframed_page(gray):
     return None
 
 
-def small_text_weak(image, grid):
+def dense_small_text(normalized_gray):
+    """Whether the page carries small text in quantity, whatever grid was fitted on it: pieces of ink
+    the size of a small character's stroke, counted in the centre of the normalized page. A 部封面
+    has at most a few hundred (@1460: 326), a text page a thousand and more (@2995: 1398); 700 lies
+    between. The grid fitted on a text page can be so wrong that it shows but a dozen small cells
+    (@3072: 13 inside a frame whose left rule stands in the first column, 1929 strokes on the page)."""
+    height, width = normalized_gray.shape
+    centre = normalized_gray[int(height * 0.06) : int(height * 0.94), int(width * 0.08) : int(width * 0.92)]
+    _, _, stats, _ = cv2.connectedComponentsWithStats((centre < 120).astype(np.uint8), connectivity=8)
+    heights, widths = stats[1:, cv2.CC_STAT_HEIGHT], stats[1:, cv2.CC_STAT_WIDTH]
+    strokes = int(((heights >= 3) & (heights <= 40) & (widths >= 2) & (widths <= 40)).sum())
+    return strokes > 700
+
+
+def small_text_weak(image, grid, normalized_gray):
     """Whether a grid meets no small text to align: fewer than six small cells in all eight bands or
     no run of two (the final gate's own measure), or a 部封面, whose large title reads as a dozen
     small cells in runs in bands that carry large rows of their own: strokes of the title in at
     least three bands beside fewer than thirty small cells (@1154: 12 small cells, large rows in six
     bands; @556: 14 and eight). A short text page keeps its large rows to the first column or two
-    (@1406: 18 small cells, large rows in one band)."""
+    (@1406: 18 small cells, large rows in one band). A page dense with small text is never weak."""
+    if dense_small_text(normalized_gray):
+        return False
     features = small_evidence(image, grid)
     small = sum(f["small_cells"] for f in features)
     titled = sum(1 for rows in grid["large_rows"] if rows)
@@ -372,39 +388,17 @@ def _scan_original(image, *, rings=False):
             float(np.mean([b[3] for b in boxes])) / sy,
         ]
     normalized_gray = np.asarray(normalized.convert("L"))
-    detail = {}
-    try:
-        evidence = find_frame(normalized_gray, hint, detail)
-    except Reject as error:
-        try:
-            evidence = settle_competing(image, dark, detail, sx, sy, error)
-        except Reject:
-            # No frame at all: an endpaper or a cover has no small text either way.
-            unframed = unframed_page(gray)
-            if unframed is None:
-                raise
-            raise NoSmallText(f"no frame: {unframed}") from error
-    quad = [[x * sx, y * sy] for x, y in evidence.pop("quad")]
-    body_frame.validate_quad(quad, gray.shape)
-    fitted, lines = frame_lattice(dark, quad, sx)
-    moved = reselect_frame(
-        image, dark, normalized_gray, quad, evidence, detail, fitted, lines, sx, sy
-    )
-    if moved:
-        quad = moved
-        body_frame.validate_quad(quad, gray.shape)
-        fitted, lines = frame_lattice(dark, quad, sx)
-
     def reject(grid, reason):
         # A blank leaf or a 部封面 has no small text to align whatever check stops it (@1399:
         # bleed-through read as four small cells; @792: strokes of the title read as five; @1154:
         # twelve beside 31 large rows, stopped one check earlier). With small text present the
         # rejection stands.
-        if small_text_weak(image, grid):
+        # A page dense with small text is never taken for one without, whatever its grid shows (@3072).
+        if small_text_weak(image, grid, normalized_gray):
             raise NoSmallText(reason)
         raise Reject(reason)
 
-    def assemble(quad, evidence, fitted, lines, keep_columns=False):
+    def assemble(quad, evidence, fitted, lines, keep_columns=False, moved=False):
         dx, dy = frame_delta(baseline["bands"], quad) if baseline else (float("inf"), float("inf"))
         repair_y = dy > 0.55
         # A baseline whose frame misses the measured rules vertically came from weak legacy
@@ -492,32 +486,82 @@ def _scan_original(image, *, rings=False):
         )
         return frame, grid
 
-    try:
-        frame, grid = assemble(quad, evidence, fitted, lines)
-    except Reject:
-        # The frame may be the one that is wrong. A rule beside the 版心 lost in the spine's
-        # shadow leaves the absolute mask's edge of the shadow in its place, and a thick outer
-        # rule outscores the thin inner one (@522, @1434: the frame begins 0.60 and 0.62 small
-        # columns outside the baseline's columns, which are right: 14 and 12 of their 17 lines
-        # on valleys; @481: the frame ends 0.76 past them). The disagreement made the pipeline
-        # refit the baseline inside the wrong frame. A frame decisive by column-line evidence
-        # replaces the chosen one; else a baseline with many lines keeps its columns when the
-        # frame's fit finds few. Both run only where the page would otherwise be rejected.
-        rescued = rescue_frame(image, dark, normalized_gray, evidence, detail, sx, sy)
-        if rescued:
-            evidence = rescued
-            quad = [[x * sx, y * sy] for x, y in evidence.pop("quad")]
+    def measured():
+        """The grid built on the measured frame, with its rescues; raises Reject when none holds."""
+        detail = {}
+        try:
+            evidence = find_frame(normalized_gray, hint, detail)
+        except Reject as error:
+            try:
+                evidence = settle_competing(image, dark, detail, sx, sy, error)
+            except Reject:
+                # No frame at all: an endpaper or a cover has no small text either way.
+                unframed = unframed_page(gray)
+                if unframed is None:
+                    raise
+                raise NoSmallText(f"no frame: {unframed}") from error
+        quad = [[x * sx, y * sy] for x, y in evidence.pop("quad")]
+        body_frame.validate_quad(quad, gray.shape)
+        fitted, lines = frame_lattice(dark, quad, sx)
+        moved = reselect_frame(
+            image, dark, normalized_gray, quad, evidence, detail, fitted, lines, sx, sy
+        )
+        if moved:
+            quad = moved
             body_frame.validate_quad(quad, gray.shape)
             fitted, lines = frame_lattice(dark, quad, sx)
-            frame, grid = assemble(quad, evidence, fitted, lines)
-        elif baseline and lines <= 6 and (valley_lines(located) or 0) >= 10:
-            evidence["rescued"] = {
-                "kept_baseline": [lines, valley_lines(located)],
-                "frame_gap": round(frame_delta(baseline["bands"], quad)[0], 3),
-            }
-            frame, grid = assemble(quad, evidence, fitted, lines, keep_columns=True)
-        else:
-            raise
+
+        try:
+            frame, grid = assemble(quad, evidence, fitted, lines, False, bool(moved))
+        except Reject:
+            # The frame may be the one that is wrong. A rule beside the 版心 lost in the spine's
+            # shadow leaves the absolute mask's edge of the shadow in its place, and a thick outer
+            # rule outscores the thin inner one (@522, @1434: the frame begins 0.60 and 0.62 small
+            # columns outside the baseline's columns, which are right: 14 and 12 of their 17 lines
+            # on valleys; @481: the frame ends 0.76 past them). The disagreement made the pipeline
+            # refit the baseline inside the wrong frame. A frame decisive by column-line evidence
+            # replaces the chosen one; else a baseline with many lines keeps its columns when the
+            # frame's fit finds few. Both run only where the page would otherwise be rejected.
+            rescued = rescue_frame(image, dark, normalized_gray, evidence, detail, sx, sy)
+            if rescued:
+                evidence = rescued
+                quad = [[x * sx, y * sy] for x, y in evidence.pop("quad")]
+                body_frame.validate_quad(quad, gray.shape)
+                fitted, lines = frame_lattice(dark, quad, sx)
+                frame, grid = assemble(quad, evidence, fitted, lines, False, bool(moved))
+            elif baseline and lines <= 6 and (valley_lines(located) or 0) >= 10:
+                evidence["rescued"] = {
+                    "kept_baseline": [lines, valley_lines(located)],
+                    "frame_gap": round(frame_delta(baseline["bands"], quad)[0], 3),
+                }
+                frame, grid = assemble(quad, evidence, fitted, lines, keep_columns=True)
+            else:
+                # No frame decides: the caller may still fall back to the baseline's columns.
+                raise
+        return frame, grid
+
+    def baseline_only(error):
+        """The measured frame is wrong, weak or missing altogether and no other frame is decisive:
+        the legacy baseline's columns stand on their own, held by assemble() to the same ink and
+        small-text checks as any grid (@3075 has no frame at all; @3080, @3088 and @3118: the frame's
+        fit found no valley to stand on and the baseline's own lines are too few to keep it by
+        evidence). Without a baseline the rejection stands."""
+        if not baseline:
+            raise error
+        boxes = baseline["bands"]
+        top, bottom = float(np.mean([b[1] for b in boxes])), float(np.mean([b[3] for b in boxes]))
+        quad = [[boxes[-1][0], top], [boxes[0][2], top], [boxes[0][2], bottom], [boxes[-1][0], bottom]]
+        body_frame.validate_quad(quad, gray.shape)
+        evidence = {
+            "mask_mode": "baseline",
+            "rescued": {"baseline_only": valley_lines(located), "frame_rejected": str(error)},
+        }
+        return assemble(quad, evidence, [], 0, keep_columns=True)
+
+    try:
+        frame, grid = measured()
+    except Reject as error:
+        frame, grid = baseline_only(error)
     grid["frame"] = frame.public()
     if rings:
         scaled, bands, scale = image_at_detection_scale(image, grid)
