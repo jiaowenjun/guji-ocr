@@ -4,7 +4,7 @@ Import/cache reads use only the standard library. Recognition is lazy, in the
 scan-grid environment. No annotations or historical site-coordinate data change.
 """
 
-from contextlib import contextmanager, redirect_stdout
+from contextlib import contextmanager, nullcontext, redirect_stdout
 from datetime import date
 import fcntl
 from functools import lru_cache
@@ -85,6 +85,41 @@ def exclusive(path, wait=True):
         finally:
             if got:
                 fcntl.flock(f, fcntl.LOCK_UN)
+
+
+@contextmanager
+def shared(path, wait=True):
+    """共享端文件锁：几个「交互方」可以同时持有；批量任务用 exclusive(wait=False) 探它，探不到就等。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a") as f:
+        fcntl.flock(f, fcntl.LOCK_SH | (0 if wait else fcntl.LOCK_NB))
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def interactive_lock_path():
+    return lock_path("interactive")
+
+
+def interactive_busy():
+    """此刻有加页／后台预取的识别在跑（它们持这把锁的共享端）。批量重建开工前先看它。"""
+    try:
+        with exclusive(interactive_lock_path(), wait=False) as free:
+            return not free
+    except OSError:
+        return False
+
+
+def wait_for_interactive(max_wait=900):
+    """批量任务让路：加页／预取正在识别就等它们做完（最多 max_wait 秒），不跟用户抢 CPU。"""
+    waited = time.monotonic()
+    while interactive_busy():
+        if time.monotonic() - waited > max_wait:
+            return False
+        time.sleep(0.5)
+    return True
 
 
 def held(path):
@@ -195,6 +230,16 @@ def read_failure(page, manifest_path=scan_source.MANIFEST):
 
 def prefetch_target_path():
     return paths.OCR_CACHE_DIR / "original" / "prefetch-target.json"
+
+
+def prefetch_slot_path(index):
+    """后台预取进程的名额锁：同一时刻最多 PREFETCH_WORKERS 个预取进程。"""
+    return lock_path(f"prefetch-slot-{index}")
+
+
+def prefetch_claim_path(page):
+    """预取进程认领一页的锁：两个预取进程不会对同一页各做一遍。"""
+    return lock_path(f"prefetch-claim-{page:04d}")
 
 
 def ocr_threads():
@@ -342,11 +387,13 @@ def _settled(page, manifest_path):
     return read_cached(page, manifest_path) or read_failure(page, manifest_path)
 
 
-def recognize_page(page, *, force=False, manifest_path=scan_source.MANIFEST, wait=True):
+def recognize_page(page, *, force=False, manifest_path=scan_source.MANIFEST, wait=True, interactive=False):
     """整页识别并写缓存。返回值多带一个 timing（各段秒数，不进缓存）。
 
     同一页同时只有一个进程在算：wait=True 时等别人算完再读它的结果；
     wait=False（后台预取）拿不到锁就返回 {"ok": False, "busy": True}，交给正在算的那个。
+    interactive=True：这是用户在等的识别（加页、后台预取），算的期间持交互锁的共享端，
+    批量重建（rebuild_original_cache）见到它就让路。
     """
     started = time.monotonic()
     if not force:
@@ -362,7 +409,8 @@ def recognize_page(page, *, force=False, manifest_path=scan_source.MANIFEST, wai
             if settled is not None:
                 timing["total"] = round(time.monotonic() - started, 3)
                 return {**settled, "timing": timing}
-        result = _recognize(page, manifest_path, force, timing)
+        with (shared(interactive_lock_path()) if interactive else nullcontext()):
+            result = _recognize(page, manifest_path, force, timing)
     timing["total"] = round(time.monotonic() - started, 3)
     return {**result, "timing": timing}
 
@@ -451,7 +499,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "ocr":
-            result = recognize_page(args.page, force=args.force, wait=not args.no_wait)
+            result = recognize_page(args.page, force=args.force, wait=not args.no_wait, interactive=True)
         else:
             cached = read_cached(args.page)
             settled = None if cached or args.force else read_failure(args.page)

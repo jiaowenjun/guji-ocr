@@ -50,9 +50,9 @@
 ### 加页与后台链路
 
 - `kangxi_page_tool.py`：`page_image`/`page_columns`/`_page_sha` 默认 `source="original"`；数值依赖经 `_original_call` 用与校对页相同的环境（`var/venvs/scan-grid/bin/python`，可用 `GUJI_SCAN_PYTHON` 覆盖）子进程调用 `original_ocr.py` CLI。本地 `paddleocr-baseline` 服务不再是加页/预取/列信息的依赖（服务与站点缓存保留作历史资料）。
-- 后台预取（`prefetch_next_page` → `prefetch-run --background`，2026-12-02 起）：深度 `PREFETCH_DEPTH` 默认 10（`GUJI_PREFETCH_DEPTH`；原先 3，一次停顿最多攒 3 页，连加追不上）。同一时刻只一个预取进程：加页遇到在跑的预取时不再另起进程排队，只把范围记进 `var/ocr-cache/original/prefetch-target.json`（`owner`＝接手它的预取的起始页），它做完手里一页就读新范围接着做；已进清单、识别已有定论（有效正文或 `reject` 定论）的页直接跳过。默认不再 `nice`（`GUJI_PREFETCH_NICE`，原先固定 10）：加页撞上预取时是空等页锁，被压低的正是它等的那一个。依据与回放见 `logs/add-timing.jsonl`（2026-12-02 复盘：568 次加页七成时间在等预取，深度 10 回放均值 3.4 → 1.4 秒）。
+- 后台预取（`prefetch_next_page` → `prefetch-run --background`，2026-12-02 起）：深度 `PREFETCH_DEPTH` 默认 10（`GUJI_PREFETCH_DEPTH`；原先 3，一次停顿最多攒 3 页，连加追不上）。同一时刻最多 `PREFETCH_WORKERS` 个预取进程（默认 2，`GUJI_PREFETCH_WORKERS`；各占一把名额锁 `locks/prefetch-slot-N.lock`，各用一半推理线程）：加页遇到在跑的预取时不再另起进程排队，只把范围记进 `var/ocr-cache/original/prefetch-target.json`（`{first, last, at}`），在跑的进程每做一页前重读、只接自己启动之后写下的、顺着往后的范围；一页先认领（`locks/prefetch-claim-NNNN.lock`）再做，两个进程不撞页。已进清单、识别已有定论（有效正文或 `reject` 定论）的页直接跳过；同一套签名下做过（或没做成）的页不再重做。范围里没有要做的页时守 `PREFETCH_LINGER` 秒（默认 300）再退出：识别代码一变、签名变了，范围里的页自动重做一遍。进程用 scan-grid 环境的解释器起、带 `GUJI_OCR_INPROCESS=1`，识别在进程内做、模型常驻（每页省子进程启动与建模型约 1.2–2 秒；进程峰值内存约 0.9GB）。默认不再 `nice`（`GUJI_PREFETCH_NICE`，原先固定 10）：加页撞上预取时是空等页锁，被压低的正是它等的那一个。依据与回放见 `logs/add-timing.jsonl`（2026-12-02 复盘：568 次加页七成时间在等预取，深度 10 回放均值 3.4 → 1.4 秒）。
 - `prefetch_ocr.py`、`kangxi_ocr_worker.py`：预取与后台 worker 切到原图缓存。
-- `rebuild_original_cache.py`：批量重建/迁移 CLI——`var/venvs/scan-grid/bin/python tools/eval/rebuild_original_cache.py --report <json> [--proofread-only|--all|--grid-only|--pages N ...] [--workers 1-4]`；默认迁移既有 OCR 页与数据集页，空白页不在自动范围。
+- `rebuild_original_cache.py`：批量重建/迁移 CLI——`var/venvs/scan-grid/bin/python tools/eval/rebuild_original_cache.py --report <json> [--proofread-only|--all|--grid-only|--pages N ...] [--workers 1-4]`；默认迁移既有 OCR 页与数据集页，空白页不在自动范围。2026-12-02 起每页开工前先让路：加页／后台预取正在识别（它们持 `locks/interactive.lock` 的共享端，`recognize_page(interactive=True)`）就等它们做完再开始，最多等 15 分钟——重建开 4 个 worker 曾把冷识别从 8 秒拖到 20 秒、用户加页等了 14 秒。别的批处理脚本想让路就调 `original_ocr.wait_for_interactive()`。
 
 ### 前端
 

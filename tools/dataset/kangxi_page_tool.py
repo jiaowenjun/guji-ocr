@@ -1227,7 +1227,7 @@ def _ocr_markdown(page: int, store: kangxi_store.KangxiStore, *, force: bool = F
             ocr_attempt_failed(page, _page_sha(page, store), "page")
             return None
     started = time.monotonic()
-    result = _original_call("ocr", page, force=force, wait=wait)
+    result = _ocr_recognize(page, force=force, wait=wait)
     _record_ocr_timing(page, result, time.monotonic() - started)
     if result.get("busy"):
         raise OcrBusy(f"@{page} 正被别的进程识别")
@@ -1236,6 +1236,34 @@ def _ocr_markdown(page: int, store: kangxi_store.KangxiStore, *, force: bool = F
         return None
     ocr_attempt_succeeded(page, "page")
     return result["markdown"]
+
+
+def _ocr_inprocess() -> bool:
+    """这个进程要不要自己识别：后台预取进程起的时候带 GUJI_OCR_INPROCESS=1，且跑在 scan-grid 环境里
+    （认得出 onnxruntime）。是的话模型只载入一次、常驻到进程退出——每页省下子进程启动与建模型会话
+    （空载约 1.2 秒，机器忙时 2 秒）。加页进程是系统 python3、批量脚本，照旧走子进程。"""
+    global _OCR_INPROCESS
+    if _OCR_INPROCESS is None:
+        from importlib.util import find_spec
+
+        _OCR_INPROCESS = (os.environ.get("GUJI_OCR_INPROCESS") == "1"
+                          and find_spec("onnxruntime") is not None)
+    return _OCR_INPROCESS
+
+
+def _ocr_recognize(page: int, *, force: bool, wait: bool) -> dict:
+    """识别子进程的替身或本尊：能就地识别就在本进程调 recognize_page（同一把页锁、同一份缓存）。"""
+    if _ocr_inprocess():
+        from original_ocr import recognize_page
+
+        try:
+            return recognize_page(page, force=force, wait=wait, interactive=True)
+        except Exception as e:  # noqa: BLE001 —— 与子进程出错同一口径：报回 ok=False，由调用方记一次失败
+            return {"ok": False, "error": f"{type(e).__name__}: {e}"}
+    return _original_call("ocr", page, force=force, wait=wait)
+
+
+_OCR_INPROCESS = None
 
 
 def _ocr_settled_empty(page: int) -> bool:
@@ -2222,57 +2250,138 @@ def cmd_prefetch_run(page: int, until: int | None = None, *, background: bool = 
     """执行 page…until 各页的预取链路（同 add 后台预取，逐页同步完成）。
 
     手动调用（调试）：不依赖真实 add 即可验证预取行为。未爬页会联网爬取（fetch 自带限速）。
-    background（加页起的后台预取）：同一时刻只一个（内存只容得下加页与预取两个识别进程），
-    排队等前一个做完；已进清单、识别已有定论的页直接跳过；加页后来把范围往后延了
-    （prefetch_next_page 记在 prefetch-target.json）就接着做完延到的页。
+    手动调用不带 --background：按 page…until 顺序各做一遍（调试用）。
+
+    background（加页起的后台预取）：先占一个名额（同一时刻最多 PREFETCH_WORKERS 个进程，占不到
+    就退出，除非 --background 之外还带着等名额的意图），然后反复看 prefetch-target.json 里加页
+    要的范围：已进清单、识别已有定论的页不做，剩下的从最近的做起；一页先认领再做，两个预取
+    进程不会撞在同一页上。加页后来把范围往后延了就接着做。范围里没有要做的页时先不退出，
+    再守 PREFETCH_LINGER 秒：识别代码一变（缓存签名变了），范围里的页自然又要重做一遍——
+    签名变更后的重热不用等到下一次加页。同一套签名下做过（或没做成）的页不再重做。
     record：每页各记一行耗时（logs/add-timing.jsonl，kind=prefetch）。
     """
     until = page if until is None else until
     if not 1 <= page <= until <= 7738:
         raise RuntimeError(f"页码 {page}–{until} 超出站点范围 1-7738")
-    if background and PREFETCH_NICE:
+    if not background:
+        return _prefetch_walk(page, until, record)
+    if PREFETCH_NICE:
         try:
             os.nice(PREFETCH_NICE)
         except OSError:
             pass
-    from original_ocr import exclusive, lock_path
+    from original_ocr import exclusive, prefetch_claim_path, prefetch_slot_path, prefetch_target_path, signature
 
     queued_at = time.monotonic()
-    pages = []
-    with (exclusive(lock_path("prefetch")) if background else contextlib.nullcontext()):
-        queued = round(time.monotonic() - queued_at, 3)
-        p = page
-        while True:
-            if background:  # 后来的加页续了范围：接着做。做完最后一页还要再看一眼，否则那一页识别的几秒里续上的范围会被丢掉
-                until = min(7738, max(until, _prefetch_target_last(page)))
-            if p > until:
+    slot, held = None, None
+    deadline = queued_at + PREFETCH_SLOT_WAIT
+    while slot is None:
+        for index in range(PREFETCH_WORKERS):
+            claim = exclusive(prefetch_slot_path(index), wait=False)
+            if claim.__enter__():
+                slot, held = index, claim
                 break
-            if background:
-                skip = None
-                if _in_manifest(p):
-                    skip = "已在数据集中"
-                elif _prefetch_ready(p):
-                    skip = "识别结果已有定论"
-                if skip:
-                    pages.append({"page": p, "skipped": skip})
-                    p += 1
-                    continue
+            claim.__exit__(None, None, None)
+        if slot is None:
+            if time.monotonic() > deadline:
+                return {"ok": True, "page": page, "until": until, "completed": True, "steps": [],
+                        "pages": [], "skipped": "预取进程已满"}
+            time.sleep(0.2)
+    os.environ.setdefault("GUJI_OCR_THREADS", str(max(1, 4 // PREFETCH_WORKERS)))  # 名额多了各用一半推理线程
+    try:
+        return _prefetch_serve(page, until, record, slot, round(time.monotonic() - queued_at, 3))
+    finally:
+        held.__exit__(None, None, None)
+
+
+def _prefetch_walk(page: int, until: int, record: bool) -> dict:
+    """按 page…until 顺序各做一遍预取链路（手动调用）。"""
+    pages = []
+    for p in range(page, until + 1):
+        if record:
+            run_timing.start_run("prefetch", p)
+            run_timing.note(range=[page, until], queued=0.0)
+        try:
+            steps = _prefetch_pipeline(p)
+        except Exception as e:
             if record:
-                run_timing.start_run("prefetch", p)
-                run_timing.note(range=[page, until], queued=queued if p == page else 0.0)
+                run_timing.finish_run(ok=False, error=f"{type(e).__name__}: {e}")
+            raise
+        if record:
+            run_timing.finish_run()
+        pages.append({"page": p, "completed": all(s["ok"] for s in steps), "steps": steps})
+    first = next((item for item in pages if "steps" in item), {"completed": True, "steps": []})
+    return {"ok": True, "page": page, "until": until, "completed": first["completed"],
+            "steps": first["steps"], "pages": pages}
+
+
+def _prefetch_serve(page: int, until: int, record: bool, slot: int, queued: float) -> dict:
+    """后台预取进程的主循环（已占名额 slot）。见 cmd_prefetch_run。"""
+    from original_ocr import exclusive, prefetch_claim_path, prefetch_target_path, signature
+
+    born = time.time()
+    idle_since = None
+    attempted: set[tuple[str, int]] = set()  # 这套签名下已经做过（或没做成）的页
+    seen = None
+    algorithm = None
+    pages = []
+    while True:
+        # 只有签名、目标范围或清单变了才重新盘一遍要做的页；守着不动时几乎不花 CPU
+        key = (signature(), _file_stamp(prefetch_target_path()), _file_stamp(MANIFEST))
+        if key != seen:
+            seen = key
+            if key[0] != algorithm:
+                algorithm, attempted = key[0], set()
+            target = _prefetch_target()
+            # 只接这个进程启动之后写下的、顺着往后的目标；更早留下的旧目标不带偏它自己的范围
+            served = (target is not None and target["first"] >= page
+                      and target["at"] >= born - PREFETCH_CLOCK_SLACK)
+            first, last = (page, max(until, target["last"])) if served else (page, until)
+        pending = [p for p in range(first, last + 1)
+                   if (algorithm, p) not in attempted and not _in_manifest(p) and not _prefetch_ready(p)]
+        if not pending:
+            if idle_since is None:
+                idle_since = time.monotonic()
+            if time.monotonic() - idle_since >= PREFETCH_LINGER:
+                break
+            time.sleep(PREFETCH_POLL)
+            continue
+        claim, current = None, None
+        for p in pending:
+            hold = exclusive(prefetch_claim_path(p), wait=False)
+            if hold.__enter__():
+                claim, current = hold, p
+                break
+            hold.__exit__(None, None, None)
+        if claim is None:  # 都被别的预取进程认领了：当作暂时无事可做
+            if idle_since is None:
+                idle_since = time.monotonic()
+            if time.monotonic() - idle_since >= PREFETCH_LINGER:
+                break
+            time.sleep(PREFETCH_POLL)
+            continue
+        idle_since = None
+        try:
+            if record:
+                run_timing.start_run("prefetch", current)
+                run_timing.note(range=[first, last], queued=queued if not pages else 0.0, worker=slot)
             try:
-                steps = _prefetch_pipeline(p)
+                steps = _prefetch_pipeline(current)
             except Exception as e:
                 if record:
                     run_timing.finish_run(ok=False, error=f"{type(e).__name__}: {e}")
                 raise
             if record:
                 run_timing.finish_run()
-            pages.append({"page": p, "completed": all(s["ok"] for s in steps), "steps": steps})
-            p += 1
-    first = next((item for item in pages if "steps" in item), {"completed": True, "steps": []})
-    return {"ok": True, "page": page, "until": until, "completed": first["completed"],
-            "steps": first["steps"], "pages": pages}
+        finally:
+            claim.__exit__(None, None, None)
+        pages.append({"page": current, "completed": all(s["ok"] for s in steps), "steps": steps})
+        # 不论成败都记下：成功的页自然就绪；失败或被加页进程接手的页，同一套签名下不再重做
+        # （否则守着的那几分钟里会对它空转），签名一变上面清零、它会重做一遍
+        attempted.add((algorithm, current))
+    done = next((item for item in pages if "steps" in item), {"completed": True, "steps": []})
+    return {"ok": True, "page": page, "until": last, "completed": done["completed"],
+            "steps": done["steps"], "pages": pages, "worker": slot}
 
 
 def _in_manifest(page: int) -> bool:
@@ -2284,22 +2393,28 @@ def _in_manifest(page: int) -> bool:
 
 
 def _prefetch_target() -> dict | None:
-    """加页最近一次请求预取的范围 {owner, first, last}：owner 是接手它的预取进程的起始页。
-    没有、读坏了 → None。"""
+    """加页最近一次请求预取的范围 {first, last, at}，at 是写下它的时刻（epoch 秒）。没有、读坏了 → None。"""
     try:
         from original_ocr import prefetch_target_path
 
         target = json.loads(prefetch_target_path().read_text(encoding="utf-8"))
-        return {"owner": int(target["owner"]), "first": int(target["first"]), "last": int(target["last"])}
+        return {"first": int(target["first"]), "last": int(target["last"]), "at": float(target["at"])}
     except (ImportError, OSError, ValueError, TypeError, KeyError):
         return None
 
 
-def _prefetch_target_last(first: int) -> int:
-    """起点为 first 的那个预取该做到哪一页：加页把范围续给了它（owner 对得上）就取续到的页码，否则 0。
-    别的预取留下的旧目标对不上 owner，不会把这一次的范围带偏。"""
-    target = _prefetch_target()
-    return target["last"] if target and target["owner"] == first else 0
+def _prefetch_workers_running() -> int:
+    """此刻有几个后台预取进程占着名额（每个进程活着期间持一把名额锁）。"""
+    from original_ocr import exclusive, prefetch_slot_path
+
+    running = 0
+    for index in range(PREFETCH_WORKERS):
+        try:
+            with exclusive(prefetch_slot_path(index), wait=False) as free:
+                running += 0 if free else 1
+        except OSError:
+            pass
+    return running
 
 
 def _prefetch_ready(page: int) -> bool:
@@ -2313,14 +2428,18 @@ def _prefetch_ready(page: int) -> bool:
         return False
 
 
-def _prefetch_running() -> bool:
-    """此刻是否有后台预取进程拿着预取锁；探不到按没有算。"""
+def _file_stamp(path: Path) -> tuple:
     try:
-        from original_ocr import held, lock_path
+        stat = path.stat()
+    except OSError:
+        return (0, 0)
+    return (stat.st_mtime_ns, stat.st_size)
 
-        return held(lock_path("prefetch"))
-    except (ImportError, OSError):
-        return False
+
+def _prefetch_python() -> str:
+    """起后台预取进程用的解释器：scan-grid 环境（能在进程内识别、模型常驻）；没有就退回当前解释器。"""
+    python = os.environ.get("GUJI_SCAN_PYTHON") or str(REPO / "var/venvs/scan-grid/bin/python")
+    return python if Path(python).is_file() else sys.executable
 
 
 def cmd_prefetch_log(tail_n: int = 50) -> dict:
@@ -2628,23 +2747,28 @@ PREFETCH_DEPTH = max(1, int(os.environ.get("GUJI_PREFETCH_DEPTH", "10")))
 # 后台预取的 nice 值，0＝不降。原先固定 10：加页撞上预取时是空等页锁，机器一忙，被压低的
 # 正是它等的那一个（2026-12-02 并行重活期间冷识别 8 秒 → 16–19 秒）。
 PREFETCH_NICE = int(os.environ.get("GUJI_PREFETCH_NICE", "0"))
+# 同时在跑的后台预取进程数。冷识别 8 秒对上连加节奏时单进程追不上；两个进程并行、各用一半的推理线程，
+# 吞吐约翻倍（每个进程常驻一份模型，约 350MB）。
+PREFETCH_WORKERS = min(4, max(1, int(os.environ.get("GUJI_PREFETCH_WORKERS", "2"))))
+# 范围里没有要做的页时，预取进程再守这么久（秒）才退出：期间识别代码一变就自动重做范围里的页。
+PREFETCH_LINGER = max(0.0, float(os.environ.get("GUJI_PREFETCH_LINGER", "300")))
+PREFETCH_POLL = 1.0            # 守着时多久看一眼
+PREFETCH_SLOT_WAIT = 600.0     # 名额满了（往回跳着加页时）最多等多久
+PREFETCH_CLOCK_SLACK = 5.0     # 目标文件的写入时刻与进程启动时刻的容差
 
 
 def _prefetch_hand_over(first: int, last: int) -> bool:
-    """记下这次要预取的范围；已有后台预取在跑、且是顺着往后要的，就记成续给它的、返回 True：
-    它做完手里这一页就读到新范围、接着往下做。往回跳着加页时它接不上，记成一次新请求（False），
-    照旧另起一个进程。范围记不上、锁探不到，都按新请求算（宁可多起一个进程排队，也不漏预取）。"""
-    owner = first
+    """记下这次要预取的范围；已有后台预取在跑、且是顺着往后要的，就只续范围、返回 True：
+    在跑的进程做完手里这一页读到新范围、接着往下做。往回跳着加页时在跑的接不上，返回 False。
+    范围记不上、名额探不到，都按 False 算（宁可多起一个进程，也不漏预取）。"""
     try:
         from original_ocr import prefetch_target_path
 
-        previous, running = _prefetch_target(), _prefetch_running()
-        if running and previous is not None and first >= previous["first"]:
-            owner = previous["owner"]  # 续给在跑的那个：记它的起始页，它只认 owner 是自己的目标
-        _atomic_json(prefetch_target_path(), {"owner": owner, "first": first, "last": last})
-    except (ImportError, OSError, TypeError, ValueError, KeyError):
+        previous, running = _prefetch_target(), _prefetch_workers_running()
+        _atomic_json(prefetch_target_path(), {"first": first, "last": last, "at": time.time()})
+    except (ImportError, OSError, TypeError, ValueError):
         return False
-    return owner != first
+    return running > 0 and previous is not None and first >= previous["first"]
 
 
 def prefetch_next_page(page: int) -> None:
@@ -2653,10 +2777,10 @@ def prefetch_next_page(page: int) -> None:
 
     加页一开始就调用（不等本页做完），用户校对完第 n 页再添加 n+1 时 OCR 已就绪。
     独立进程（start_new_session 脱离进程组），add 退出不等它；预取链路自身失败只写
-    prefetch.log，不影响 add 结果。同一时刻只有一个预取进程在干活：已经有一个在跑时
-    不再起进程排队，只把范围记进 prefetch-target.json 让它接着做（2026-12-02 之前每次
+    prefetch.log，不影响 add 结果。同一时刻最多 PREFETCH_WORKERS 个预取进程在干活：名额已经
+    占满时不再起进程排队，只把范围记进 prefetch-target.json 让它们接着做（2026-12-02 之前每次
     加页各起一个、彼此排队，队里每个轮到时先把已就绪的页复查一遍才轮到新页）。
-    本机 8GB 内存只容得下加页与预取两个识别进程并行。
+    进程用 scan-grid 环境的解释器起，识别在进程内做、模型常驻。
     """
     first, last = page + 1, min(7738, page + PREFETCH_DEPTH)
     if not 1 <= first <= last:
@@ -2664,13 +2788,17 @@ def prefetch_next_page(page: int) -> None:
     if _prefetch_hand_over(first, last):
         _log_ts(f"预取 @{first}–{last}：已有预取在跑，范围已续给它")
         return
-    subprocess.Popen(
-        [sys.executable, str(Path(__file__).resolve()), "prefetch-run", "--page", str(first),
-         "--until", str(last), "--background"],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        start_new_session=True, cwd=str(REPO),
-    )
-    _log_ts(f"预取 @{first}–{last} 已移交独立进程（prefetch-run）")
+    running = _prefetch_workers_running()
+    spawn = max(1, PREFETCH_WORKERS - running)
+    for _ in range(spawn):
+        subprocess.Popen(
+            [_prefetch_python(), str(Path(__file__).resolve()), "prefetch-run", "--page", str(first),
+             "--until", str(last), "--background"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            start_new_session=True, cwd=str(REPO),
+            env={**os.environ, "GUJI_OCR_INPROCESS": "1"},
+        )
+    _log_ts(f"预取 @{first}–{last} 已移交独立进程（prefetch-run，{spawn} 个，在跑 {running}）")
 
 
 def _prefetch_inflight(page: int) -> bool:

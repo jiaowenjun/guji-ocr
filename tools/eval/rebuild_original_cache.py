@@ -28,6 +28,8 @@ def worker(page, grid_only=False):
     if not grid_only:
         import torch
         torch.set_num_threads(1)
+    # 让路：加页／后台预取正在识别就先等它们（用户在等那几页），最多等 15 分钟
+    original_ocr.wait_for_interactive()
     start = time.monotonic()
     try:
         result = original_ocr.page_grid(page) if grid_only else original_ocr.recognize_page(page)

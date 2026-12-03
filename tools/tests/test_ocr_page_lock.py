@@ -210,113 +210,250 @@ class CachedVerdictTest(TempCache):
             self.assertEqual(json.loads(out.getvalue())["failed"], "reject")
 
 
+class InteractiveLockTest(TempCache):
+    """加页／预取的识别持交互锁的共享端；批量重建见到它就让路。"""
+
+    def test_recognizing_for_the_user_holds_the_shared_lock_only_while_computing(self):
+        seen = []
+
+        def compute(page, *_):
+            seen.append(original.interactive_busy())
+            return {"ok": True, "page": page}
+
+        self.assertFalse(original.interactive_busy())
+        with mock.patch.object(original, "read_cached", return_value=None), \
+             mock.patch.object(original, "read_failure", return_value=None), \
+             mock.patch.object(original, "_recognize", side_effect=compute):
+            self.assertTrue(original.recognize_page(1070, interactive=True)["ok"])
+            original.recognize_page(1070)  # 批量任务：不持锁
+        self.assertEqual(seen, [True, False])
+        self.assertFalse(original.interactive_busy())
+        self.assertTrue(original.wait_for_interactive())
+
+    def test_batch_job_waits_while_the_user_is_being_served(self):
+        with original.shared(original.interactive_lock_path()):
+            self.assertTrue(original.interactive_busy())
+            self.assertFalse(original.wait_for_interactive(max_wait=0.05))
+        self.assertTrue(original.wait_for_interactive())
+
+    def test_rebuild_worker_yields_before_each_page(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
+        import rebuild_original_cache
+
+        with mock.patch.object(original, "wait_for_interactive", return_value=True) as wait, \
+             mock.patch.object(original, "page_grid", return_value={"bands": []}) as grid:
+            self.assertTrue(rebuild_original_cache.worker(5, grid_only=True)["ok"])
+        wait.assert_called_once_with()
+        grid.assert_called_once_with(5)
+
+
+class InProcessOcrTest(TempCache):
+    """后台预取进程跑在 scan-grid 环境里：识别在进程内做，模型常驻，不再每页起子进程。"""
+
+    def test_subprocess_when_this_interpreter_cannot_recognize(self):
+        with mock.patch.object(kpt, "_OCR_INPROCESS", False), \
+             mock.patch.object(original, "recognize_page") as direct, \
+             mock.patch.object(kpt, "_original_call", return_value={"ok": True, "markdown": "正文"}) as sub, \
+             mock.patch.object(kpt, "_ocr_cache_read", return_value=None):
+            self.assertEqual(kpt.page_ocr(1070), "正文")
+        sub.assert_called_once_with("ocr", 1070, force=False, wait=True)
+        direct.assert_not_called()
+
+    def test_in_process_only_when_the_prefetch_process_asked_for_it(self):
+        """测试也跑在 scan-grid 环境里：光认得出 onnxruntime 不算，要起进程时明确要求。"""
+        self.addCleanup(setattr, kpt, "_OCR_INPROCESS", None)
+        with mock.patch.dict(kpt.os.environ, {"GUJI_OCR_INPROCESS": ""}), mock.patch.object(kpt, "_OCR_INPROCESS", None):
+            self.assertFalse(kpt._ocr_inprocess())
+        with mock.patch.dict(kpt.os.environ, {"GUJI_OCR_INPROCESS": "1"}), mock.patch.object(kpt, "_OCR_INPROCESS", None):
+            self.assertTrue(kpt._ocr_inprocess())
+        with mock.patch.object(kpt, "_OCR_INPROCESS", True), \
+             mock.patch.object(original, "recognize_page", return_value={"ok": True, "markdown": "正文"}) as direct, \
+             mock.patch.object(kpt, "_original_call", side_effect=AssertionError("又起了子进程")), \
+             mock.patch.object(kpt, "_ocr_cache_read", return_value=None):
+            self.assertEqual(kpt.page_ocr(1070, wait=False), "正文")
+        direct.assert_called_once_with(1070, force=False, wait=False, interactive=True)
+
+    def test_an_exception_in_process_reports_like_a_failed_subprocess(self):
+        with mock.patch.object(kpt, "_OCR_INPROCESS", True), \
+             mock.patch.object(original, "recognize_page", side_effect=RuntimeError("模型没载入")), \
+             mock.patch.object(kpt, "_ocr_cache_read", return_value=None):
+            self.assertIsNone(kpt.page_ocr(1070))
+
+
 class BackgroundPrefetchTest(TempCache):
-    def run_background(self, first, until, pipeline, *, ready=None, manifest_pages=()):
+    def setUp(self):
+        super().setUp()
+        patches = [mock.patch.object(kpt, "PREFETCH_LINGER", 0.0), mock.patch.object(kpt, "PREFETCH_POLL", 0.01),
+                   mock.patch.object(kpt, "PREFETCH_SLOT_WAIT", 0.05), mock.patch.object(kpt.os, "nice")]
+        self.nice = patches[-1].start()
+        for p in patches[:-1]:
+            p.start()
+        for p in patches:
+            self.addCleanup(p.stop)
+
+    def serve(self, first, until, pipeline, *, ready=lambda p: False, manifest_pages=()):
         with mock.patch.object(kpt, "_prefetch_pipeline", pipeline) as run, \
-             mock.patch.object(kpt, "load_manifest",
-                               return_value={"pages": [{"page": p} for p in manifest_pages]}), \
-             mock.patch.object(kpt, "_prefetch_ready", side_effect=ready, return_value=False) as is_ready, \
-             mock.patch.object(kpt.os, "nice") as nice:
-            result = kpt.cmd_prefetch_run(first, until, background=True)
-        return result, run, is_ready, nice
+             mock.patch.object(kpt, "load_manifest", return_value={"pages": [{"page": p} for p in manifest_pages]}), \
+             mock.patch.object(kpt, "_prefetch_ready", side_effect=ready):
+            result = kpt.cmd_prefetch_run(first, until, background=True, record=True)
+        return result, run
 
     def test_background_run_skips_pages_already_added_and_walks_the_rest(self):
         steps = [{"step": "ocr", "ok": True, "detail": "正文"}]
-        result, pipeline, _, nice = self.run_background(1071, 1073, mock.Mock(return_value=steps),
-                                                        manifest_pages=[1071])
+        result, pipeline = self.serve(1071, 1073, mock.Mock(return_value=steps), manifest_pages=[1071])
         self.assertEqual([c.args[0] for c in pipeline.call_args_list], [1072, 1073])
-        self.assertEqual(result["pages"][0], {"page": 1071, "skipped": "已在数据集中"})
+        self.assertEqual([p["page"] for p in result["pages"]], [1072, 1073])
         self.assertEqual(result["steps"], steps)
-        if kpt.PREFETCH_NICE:
-            nice.assert_called_once_with(kpt.PREFETCH_NICE)
-        else:  # 加页撞上预取时是空等页锁：默认不再压低预取的优先级
-            nice.assert_not_called()
+        self.nice.assert_not_called()  # 加页撞上预取时是空等页锁：默认不压低预取的优先级
 
     def test_background_run_skips_pages_whose_ocr_is_settled(self):
         """识别已有定论的页（有效正文，或记下的无结果）不再过一遍预取链路：以前每页复查约 0.3 秒。"""
-        result, pipeline, _, _ = self.run_background(1071, 1074, mock.Mock(return_value=[]),
-                                                     ready=[True, False, False, True])
+        _, pipeline = self.serve(1071, 1074, mock.Mock(return_value=[]), ready=lambda p: p in (1071, 1074))
         self.assertEqual([c.args[0] for c in pipeline.call_args_list], [1072, 1073])
-        self.assertEqual([p["skipped"] for p in result["pages"] if "skipped" in p], ["识别结果已有定论"] * 2)
 
     def test_a_later_request_extends_the_running_prefetch(self):
-        """加页把新范围记进 prefetch-target.json：在跑的预取做完手里一页就接着做，不必等下一个进程。"""
+        """加页把新范围记进 prefetch-target.json：在跑的预取做完手里这一页就接着做，不必等下一个进程。"""
         done = []
 
         def pipeline(p):
             done.append(p)
             if p == 1072:  # 做到这一页时用户加到了 1074，请求预取 1075–1077
-                kpt._atomic_json(original.prefetch_target_path(), {"owner": 1071, "first": 1075, "last": 1077})
+                kpt._atomic_json(original.prefetch_target_path(), {"first": 1075, "last": 1077, "at": time.time()})
             return []
 
-        result, _, _, _ = self.run_background(1071, 1073, pipeline)
+        result, _ = self.serve(1071, 1073, pipeline)
         self.assertEqual(done, [1071, 1072, 1073, 1074, 1075, 1076, 1077])
         self.assertEqual(result["until"], 1077)
 
     def test_a_request_during_the_last_page_still_extends_the_run(self):
-        """做完最后一页、正要放手时才续上的范围也要接住：检查放在循环顶上，而不是只在循环体里。"""
+        """做完最后一页、正要放手时才续上的范围也要接住：每轮循环都重读目标。"""
         done = []
 
         def pipeline(p):
             done.append(p)
-            if p == 1073:  # 正在做这一批的最后一页时，用户加到了 1075
-                kpt._atomic_json(original.prefetch_target_path(), {"owner": 1071, "first": 1076, "last": 1077})
+            if p == 1073:
+                kpt._atomic_json(original.prefetch_target_path(), {"first": 1076, "last": 1077, "at": time.time()})
             return []
 
-        result, _, _, _ = self.run_background(1071, 1073, pipeline)
+        result, _ = self.serve(1071, 1073, pipeline)
         self.assertEqual(done, [1071, 1072, 1073, 1074, 1075, 1076, 1077])
         self.assertEqual(result["until"], 1077)
 
     def test_a_stale_target_of_another_run_does_not_extend_this_one(self):
-        """目标文件里留着别的预取（从 2000 起）的范围：这一个从 1001 起，不能被它带着做到 2003。"""
-        kpt._atomic_json(original.prefetch_target_path(), {"owner": 2000, "first": 2001, "last": 2003})
-        result, pipeline, _, _ = self.run_background(1001, 1003, mock.Mock(return_value=[]))
+        """目标文件里留着别的预取（更早写下、从 2001 起）的范围：这一个从 1001 起，不能被它带着做到 2003。"""
+        kpt._atomic_json(original.prefetch_target_path(), {"first": 2001, "last": 2003, "at": 1.0})
+        result, pipeline = self.serve(1001, 1003, mock.Mock(return_value=[]))
         self.assertEqual([c.args[0] for c in pipeline.call_args_list], [1001, 1002, 1003])
         self.assertEqual(result["until"], 1003)
 
+    def test_a_page_claimed_by_another_prefetch_is_left_to_it(self):
+        with original.exclusive(original.prefetch_claim_path(1072)):
+            result, pipeline = self.serve(1071, 1073, mock.Mock(return_value=[]))
+        self.assertEqual([c.args[0] for c in pipeline.call_args_list], [1071, 1073])
+
+    def test_a_process_without_a_free_slot_quietly_steps_aside(self):
+        with original.exclusive(original.prefetch_slot_path(0)), original.exclusive(original.prefetch_slot_path(1)):
+            self.assertEqual(kpt._prefetch_workers_running(), 2)
+            result, pipeline = self.serve(1071, 1073, mock.Mock(return_value=[]))
+        pipeline.assert_not_called()
+        self.assertEqual(result["skipped"], "预取进程已满")
+
+    def test_two_prefetch_processes_split_the_pages(self):
+        done = []
+
+        done_pages = set()
+
+        def pipeline(p):
+            done.append((threading.get_ident(), p))
+            done_pages.add(p)
+            time.sleep(0.15)
+            return []
+
+        results = []
+        with mock.patch.object(kpt, "_prefetch_pipeline", side_effect=pipeline), \
+             mock.patch.object(kpt, "load_manifest", return_value={"pages": []}), \
+             mock.patch.object(kpt, "_prefetch_ready", side_effect=lambda p: p in done_pages):
+            threads = [threading.Thread(target=lambda: results.append(
+                kpt.cmd_prefetch_run(1071, 1076, background=True, record=True))) for _ in range(2)]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join(10)
+        by_worker = {}
+        for ident, p in done:
+            by_worker.setdefault(ident, []).append(p)
+        self.assertEqual(len(by_worker), 2, by_worker)
+        self.assertEqual(sorted(p for ps in by_worker.values() for p in ps), list(range(1071, 1077)))
+        self.assertEqual(sorted(r["worker"] for r in results), [0, 1])
+
+    def test_a_page_that_failed_is_not_retried_until_the_algorithm_changes(self):
+        """同一套签名下失败过的页不再重试（代码改到一半时不反复撞同一堵墙）；签名一变清零重来。"""
+        algorithms = ["a", "a", "b"] + ["b"] * 80
+        with mock.patch.object(kpt, "PREFETCH_LINGER", 0.15), \
+             mock.patch.object(original, "signature", side_effect=algorithms):
+            _, pipeline = self.serve(1071, 1071, mock.Mock(return_value=[{"step": "ocr", "ok": False}]))
+        self.assertEqual(pipeline.call_count, 2)
+
+    def test_a_loitering_process_reworks_the_range_when_the_algorithm_changes(self):
+        """守着不退出的预取进程：识别代码一变，范围里的页又要重做——签名变更后的重热不必等下一次加页。"""
+        done, calls, state = [], [], {"algorithm": "a"}
+
+        def signature():
+            calls.append(1)
+            state["algorithm"] = "b" if calls and len(calls) > 2 else "a"
+            return state["algorithm"]
+
+        def pipeline(p):
+            done.append((state["algorithm"], p))
+            return []
+
+        with mock.patch.object(kpt, "PREFETCH_LINGER", 0.15), \
+             mock.patch.object(original, "signature", side_effect=signature):
+            _ = self.serve(1071, 1071, pipeline, ready=lambda p: (state["algorithm"], p) in done)
+        self.assertEqual(done, [("a", 1071), ("b", 1071)])
+
     def test_add_hands_a_forward_range_to_the_running_prefetch_without_spawning(self):
-        # 在跑的预取由加 1069 的那次起：目标记着它从 1070 起
-        kpt._atomic_json(original.prefetch_target_path(), {"owner": 1070, "first": 1070, "last": 1079})
-        with original.exclusive(original.lock_path("prefetch")), \
+        now = time.time()
+        kpt._atomic_json(original.prefetch_target_path(), {"first": 1070, "last": 1079, "at": now})  # 在跑的那个自己的范围
+        with original.exclusive(original.prefetch_slot_path(0)), \
              mock.patch.object(kpt.subprocess, "Popen") as popen, mock.patch.object(kpt, "_log_ts") as log:
             kpt.prefetch_next_page(1070)
             popen.assert_not_called()
         self.assertIn("范围已续给它", log.call_args.args[0])
-        self.assertEqual(kpt._prefetch_target(), {"owner": 1070, "first": 1071, "last": 1070 + kpt.PREFETCH_DEPTH})
-        with mock.patch.object(kpt.subprocess, "Popen") as popen, mock.patch.object(kpt, "_log_ts"):
-            kpt.prefetch_next_page(1070)  # 没有预取在跑：照旧起进程
-        popen.assert_called_once()
+        self.assertEqual(kpt._prefetch_target()["last"], 1070 + kpt.PREFETCH_DEPTH)
+        self.assertGreaterEqual(kpt._prefetch_target()["at"], now)
 
-    def test_add_going_back_starts_another_run_instead_of_handing_over(self):
-        kpt._atomic_json(original.prefetch_target_path(), {"owner": 2000, "first": 2000, "last": 2009})
-        with original.exclusive(original.lock_path("prefetch")), \
+    def test_add_going_back_starts_another_run_that_waits_for_a_slot(self):
+        kpt._atomic_json(original.prefetch_target_path(), {"first": 2000, "last": 2009, "at": time.time()})
+        with original.exclusive(original.prefetch_slot_path(0)), \
              mock.patch.object(kpt.subprocess, "Popen") as popen, mock.patch.object(kpt, "_log_ts"):
             kpt.prefetch_next_page(1499)
-        popen.assert_called_once()  # 在跑的那个从 2000 起，接不上 1500 往后：另起一个排队
-        self.assertEqual(kpt._prefetch_target(), {"owner": 1500, "first": 1500, "last": 1499 + kpt.PREFETCH_DEPTH})
+        popen.assert_called_once()  # 在跑的那个从 2000 起，接不上 1500 往后：另起一个等名额
+        self.assertEqual(kpt._prefetch_target()["last"], 1499 + kpt.PREFETCH_DEPTH)
 
-    def test_a_target_left_by_an_earlier_run_makes_the_next_add_spawn_normally(self):
-        """上一次预取早收工了、目标文件还留着：没有进程在跑，加页照旧起新进程，范围记成新请求。"""
-        kpt._atomic_json(original.prefetch_target_path(), {"owner": 1070, "first": 1070, "last": 1079})
-        with mock.patch.object(kpt.subprocess, "Popen") as popen, mock.patch.object(kpt, "_log_ts"):
-            kpt.prefetch_next_page(1071)
-        popen.assert_called_once()
-        target = kpt._prefetch_target()
-        self.assertEqual((target["owner"], target["first"], target["last"]), (1072, 1072, 1071 + kpt.PREFETCH_DEPTH))
-
-    def test_default_depth_is_ten_pages(self):
-        self.assertEqual(kpt.PREFETCH_DEPTH, int(os.environ.get("GUJI_PREFETCH_DEPTH", "10")))
-
-    def test_add_hands_the_next_pages_to_one_background_process(self):
-        with mock.patch.object(kpt.subprocess, "Popen") as popen, mock.patch.object(kpt, "_log_ts"):
-            kpt.prefetch_next_page(7736)
+    def test_add_starts_one_process_per_free_slot_with_the_recognizing_interpreter(self):
+        with mock.patch.object(kpt.subprocess, "Popen") as popen, mock.patch.object(kpt, "_log_ts"), \
+             mock.patch.object(kpt, "_prefetch_python", return_value="/venv/bin/python"):
+            kpt.prefetch_next_page(1070)
+        self.assertEqual(popen.call_count, kpt.PREFETCH_WORKERS)
         args = popen.call_args.args[0]
-        self.assertEqual(args[args.index("--page") + 1], "7737")
-        self.assertEqual(args[args.index("--until") + 1], "7738")  # 不越过全书末页
+        self.assertEqual(args[0], "/venv/bin/python")
+        self.assertEqual(args[args.index("--page") + 1], "1071")
+        self.assertEqual(args[args.index("--until") + 1], str(1070 + kpt.PREFETCH_DEPTH))
         self.assertIn("--background", args)
+        self.assertTrue(all(call.args[0] == args for call in popen.call_args_list))
         with mock.patch.object(kpt.subprocess, "Popen") as popen:
             kpt.prefetch_next_page(7738)
         popen.assert_not_called()
+
+    def test_prefetch_python_falls_back_to_the_current_interpreter(self):
+        with mock.patch.dict(kpt.os.environ, {"GUJI_SCAN_PYTHON": "/nonexistent/python"}):
+            self.assertEqual(kpt._prefetch_python(), sys.executable)
+
+    def test_defaults(self):
+        self.assertEqual(kpt.PREFETCH_DEPTH, int(os.environ.get("GUJI_PREFETCH_DEPTH", "10")))
+        self.assertEqual(kpt.PREFETCH_WORKERS, int(os.environ.get("GUJI_PREFETCH_WORKERS", "2")))
+        self.assertEqual(kpt.PREFETCH_NICE, 0)
 
 
 if __name__ == "__main__":
