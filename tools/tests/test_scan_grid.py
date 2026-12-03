@@ -533,19 +533,37 @@ class ScanGridTests(unittest.TestCase):
 
     def _scan_original_with(self, baseline_bottom, frame_x=(236, 1787), baseline_x=(268, 1757),
                             repaired_x=(268, 1785), baseline_lines=None, frame_lines=0, lattice_x=None,
-                            reselect=None, text=0.0):
+                            reselect=None, text=0.0, alternates=(), alt_lines=None, structure_test=None,
+                            detail_best=False, small=(200, 12), large_rows=None, inked=False):
         # Defaults are 1717's geometry: legacy baseline columns 268–1757 (rightmost 0.33
         # small column short of the rule); frame-guided columns reach 1785.
         # baseline_lines / frame_lines: lines on ink valleys of the legacy baseline and of the fit
         # inside the measured frame, whose columns span lattice_x (the frame itself by default).
+        # alternates: other frames on the same top and bottom rules, (left, right, top, bottom) in
+        # page pixels; alt_lines: their lines on valleys by (left rule, right rule) in normalized
+        # x, or (lines, reaches) when the fit stops short of a rule. structure_test decides whether
+        # a grid's internal boundaries cross the text, or gives the structure reading outright
+        # (paired_rows). detail_best: find_frame reports the chosen frame. small: small cells and
+        # longest run the grid meets; large_rows: the large rows of its eight bands; inked: a page
+        # with ink in most columns (coverage above one half).
         import original_grid
         width, height = 1893, 3280
         sx = width / 1130
         quad = [[frame_x[0], 682], [frame_x[1], 682], [frame_x[1], 2918], [frame_x[0], 2918]]
+        page = Image.new('L', (width, height), 255)
+        if inked:
+            ImageDraw.Draw(page).rectangle([frame_x[0], 700, frame_x[1], 2900], fill=90)
 
         def bands(left, right, bottom):
             edges = np.linspace(right, left, 9)
             return [[edges[i + 1], 690, edges[i], bottom] for i in range(8)]
+
+        def frame_of(left, right, top, bottom):
+            rule = lambda x: {'a': 0.0, 'b': x / sx, 'x': x / sx, 'support': 1.0, 'score': 1.0}
+            return {'left': rule(left), 'right': rule(right), 'top': {'a': 0.0, 'b': top / sx},
+                    'bottom': {'a': 0.0, 'b': bottom / sx}, 'score': 1.0, 'aspect': 1.5,
+                    'horizontal_support': [1.0, 1.0], 'top_bundle': [{'y': top / sx}],
+                    'bottom_bundle': [{'y': bottom / sx}]}
 
         calls = []
 
@@ -553,25 +571,75 @@ class ScanGridTests(unittest.TestCase):
             calls.append(prepared)
             if frame_out is not None and baseline_lines is not None:
                 frame_out['diagnostics'] = {'lines_evidence': f'{baseline_lines}/17'}
-            return bands(*repaired_x, 2916) if prepared else bands(*baseline_x, baseline_bottom)
+            if prepared is None:
+                return bands(*baseline_x, baseline_bottom)
+            q = np.asarray(prepared.quad)
+            if reselect is not None and np.allclose(q, reselect):
+                return bands(*repaired_x, 2916)
+            left, right = q[[0, 3], 0].mean(), q[[1, 2], 0].mean()
+            if abs(left - frame_x[0]) < 6 and abs(right - frame_x[1]) < 6:
+                return bands(*repaired_x, 2916)
+            return bands(left, right, 2916)
+
+        def find_frame(gray, hint, detail=None):
+            if detail is not None and detail_best:
+                detail.update(best=frame_of(*frame_x, 682, 2918), mask_mode='absolute')
+            return {'quad': [[x / sx, y / sx] for x, y in quad], 'candidates': 1}
+
+        def frame_lattice(dark, measured, ratio):
+            left, right = measured[0][0], measured[1][0]
+            # An alternate frame is known by its rules, the corners' 3px inset undone.
+            found = (alt_lines or {}).get((round(left / sx - 3), round(right / sx + 3)))
+            if found is None:
+                return bands(*(lattice_x or frame_x), 2916), frame_lines
+            reach = True
+            if isinstance(found, tuple):
+                found, reach = found
+            pitch = (right - left) / 16
+            return bands(left + (0 if reach else 0.3) * pitch, right - (0 if reach else 0.3) * pitch, 2916), found
+
+        def structure(scaled, bands_):
+            outcome = structure_test(bands_) if structure_test is not None else None
+            if isinstance(outcome, dict):
+                return {'reject_reason': outcome.get('reject_reason'), 'paired_rows': outcome.get('paired_rows', 80)}
+            return {'reject_reason': outcome, 'paired_rows': 2 if outcome else 80}
+
+        def refine(image, grid):
+            return grid, {'reject_reason': structure(None, grid['bands'])['reject_reason'], 'shifts': []}
+
+        def boundary_structure(image, boxes):
+            return {'reject_reason': None, 'paired_rows': 80}
 
         def cells(gray, boxes):
+            rows = large_rows if large_rows is not None else [[] for _ in boxes]
             return {'ok': True, 'width': width, 'height': height, 'bands': boxes,
-                    'large_rows': [[] for _ in boxes], 'centered_rows': [[] for _ in boxes]}
+                    'large_rows': [list(rows_) for rows_ in rows], 'centered_rows': [[] for _ in boxes]}
+
+        def small_evidence(image, grid):
+            return [{'small_cells': small[0], 'runs': [small[1], 0]}] + [{'small_cells': 0, 'runs': [0, 0]} for _ in range(7)]
+
+        def frame_evidence(frame, mask_mode, candidates):
+            # The real one reads the rule records; corners() is the real geometry.
+            return {'quad': original_grid.original_frame.corners(frame), 'score': frame['score'],
+                    'candidates': candidates, 'mask_mode': mask_mode}
 
         with patch('scan_grid.band_boxes', band_boxes), \
                 patch.object(original_grid, 'cells', cells), \
-                patch.object(original_grid, 'find_frame',
-                             lambda gray, hint, detail=None: {'quad': [[x / sx, y / sx] for x, y in quad]}), \
-                patch.object(original_grid, 'frame_lattice',
-                             lambda dark, measured, ratio: (bands(*(lattice_x or frame_x), 2916), frame_lines)), \
+                patch.object(original_grid, 'find_frame', find_frame), \
+                patch.object(original_grid, 'frame_lattice', frame_lattice), \
+                patch.object(original_grid, 'boundary_structure', boundary_structure), \
+                patch.object(original_grid.original_frame, 'alternate_frames',
+                             lambda gray, detail: [frame_of(*a) for a in alternates]), \
+                patch.object(original_grid.original_frame, 'frame_evidence', frame_evidence), \
                 patch.object(original_grid, 'reselect_frame', lambda *args: reselect), \
                 patch.object(original_grid, 'text_beyond_grid', lambda dark, bands, quad: text), \
+                patch.object(original_grid, 'small_evidence', small_evidence), \
+                patch.object(original_grid, 'unframed_page', lambda gray: None), \
                 patch.object(original_grid, 'image_at_detection_scale', lambda image, grid: (None, grid['bands'], (1, 1))), \
-                patch.object(original_grid, 'structure', lambda scaled, bands: {'reject_reason': None, 'paired_rows': 80}), \
+                patch.object(original_grid, 'structure', structure), \
                 patch.object(original_grid, 'supplemental_large', lambda scaled, bands, large: (large, [])), \
-                patch.object(original_grid, 'refine', lambda image, grid: (grid, {'reject_reason': None, 'shifts': []})):
-            grid = original_grid.scan_original(Image.new('L', (width, height), 255))
+                patch.object(original_grid, 'refine', refine):
+            grid = original_grid.scan_original(page)
         return grid, calls
 
     def test_original_1717_vertically_wrong_baseline_also_repairs_a_smaller_horizontal_gap(self):
@@ -901,6 +969,191 @@ class ScanGridTests(unittest.TestCase):
         self.assertAlmostEqual(xs[-1], 1747.0, delta=6)
         self.assertEqual(diagnostics['lattice']['valley_lines'], [7, 7])
         self.assertGreaterEqual(diagnostics['lattice']['text'], 0.08)
+
+    CROSS = 'internal boundaries cross sustained ink with displaced clear valleys'
+
+    def _crossing_frame_guided_columns(self, right):
+        # The grid refitted inside the wrong frame crosses the text; the baseline's columns do not.
+        return lambda bands: self.CROSS if abs(bands[0][2] - right) < 1 else None
+
+    def test_original_522_keeps_a_well_supported_baseline_when_the_frame_finds_no_column_lines(self):
+        # @522: the rule beside the 版心 is lost in the spine's shadow and the absolute mask offers
+        # the shadow's edge instead, 0.78 small column outside the baseline's columns, which are
+        # right (14 of 17 lines on valleys; 0 inside the frame). Refitting them inside that frame
+        # crosses the text: the baseline's columns stay and the frame's verdict is void.
+        grid, calls = self._scan_original_with(2916, (39, 1700), (120, 1646), (39, 1700), baseline_lines=14,
+                                               structure_test=self._crossing_frame_guided_columns(1700))
+        self.assertEqual([call is None for call in calls], [True, False])
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], '')
+        self.assertEqual(grid['frame']['diagnostics']['rescued'], {'kept_baseline': [0, 14], 'frame_gap': 0.78})
+        self.assertAlmostEqual(grid['bands'][0][2], 1646)
+        self.assertAlmostEqual(grid['bands'][-1][0], 120)
+
+    def test_original_keeps_the_baseline_only_when_its_lines_are_many_and_the_frame_s_are_few(self):
+        # A baseline with few lines of its own, or a frame whose fit finds some: the rejection stands.
+        import original_frame
+        for kwargs in ({'baseline_lines': 6}, {'baseline_lines': 14, 'frame_lines': 7}):
+            with self.subTest(**kwargs), self.assertRaisesRegex(original_frame.Reject, self.CROSS):
+                self._scan_original_with(2916, (39, 1700), (120, 1646), (39, 1700), structure_test=self._crossing_frame_guided_columns(1700), **kwargs)
+
+    def test_original_481_takes_a_decisive_alternative_frame_when_the_grid_inside_the_chosen_one_fails(self):
+        # @481: the right rule lies in the shadow at the paper's edge and the chosen frame ends
+        # 0.76 small column past the baseline's columns. Of the other frames on the same top and
+        # bottom rules, the one ending at the inner rule reaches both rules with 13 of 17 lines on
+        # valleys and clear boundaries; one more has 14 lines but stops short of the left rule, the
+        # rest are weak. The chosen frame is among them (12 lines here) and never runs against itself.
+        import original_frame
+        alternates = [(276, 1853, 682, 2918), (244, 1778, 682, 2918), (271, 1782, 682, 2918), (244, 1853, 682, 2918)]
+        alt_lines = {(165, 1106): 12, (146, 1061): (14, False), (162, 1064): 13, (146, 1106): 0}
+        grid, calls = self._scan_original_with(2916, (276, 1853), (283, 1777), (276, 1853), baseline_lines=14,
+                                               alternates=alternates, alt_lines=alt_lines, detail_best=True,
+                                               structure_test=self._crossing_frame_guided_columns(1853))
+        self.assertEqual(grid['frame']['diagnostics']['rescued'], {'valley_lines': [[162, 1064, 13, True],
+                                                                                     [146, 1106, 0, True], [146, 1061, 14, False]]})
+        self.assertAlmostEqual(grid['frame']['quad'][1][0], 1782 - 3 * 1893 / 1130, delta=1)
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], '')
+        self.assertAlmostEqual(grid['bands'][0][2], 1777)
+
+    def test_original_an_alternative_frame_must_be_decisive(self):
+        # @522: the frame on the inner rules has 10 lines against 7 for the one keeping the outer
+        # rule: not decisive, so no frame replaces the chosen one; nine lines with no rival are too
+        # few; with a weak baseline as well the page stays rejected.
+        import original_frame
+        for alt_lines in ({(66, 983): 10, (66, 1015): 7}, {(66, 983): 9}):
+            with self.subTest(alt_lines=alt_lines), self.assertRaisesRegex(original_frame.Reject, self.CROSS):
+                self._scan_original_with(2916, (39, 1700), (120, 1646), (39, 1700), baseline_lines=5, detail_best=True,
+                                         alternates=[(110, 1646, 682, 2918), (110, 1700, 682, 2918)], alt_lines=alt_lines,
+                                         structure_test=self._crossing_frame_guided_columns(1700))
+
+    def test_original_the_rescued_frame_s_fit_decides_whether_the_baseline_yields(self):
+        # After the rescue the baseline is judged against the new frame by the new frame's fit: an
+        # inset baseline with 9 lines gives way to a fit with 13 that reaches the rescued rules.
+        import original_frame
+        alternates = [(271, 1782, 682, 2918)]
+        grid, calls = self._scan_original_with(2916, (276, 1853), (300, 1740), (276, 1853), baseline_lines=9, alternates=alternates,
+                                               alt_lines={(162, 1064): 13}, detail_best=True,
+                                               structure_test=self._crossing_frame_guided_columns(1853))
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'x')
+        self.assertEqual(grid['frame']['diagnostics']['lattice']['valley_lines'], [9, 13])
+        self.assertAlmostEqual(grid['bands'][0][2], 1782 - 3 * 1893 / 1130, delta=1)
+        self.assertAlmostEqual(grid['bands'][-1][0], 271 + 3 * 1893 / 1130, delta=1)
+
+    def test_original_522_1434_481_follow_the_text_when_the_frame_sits_on_a_shadow_edge(self):
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        for page, left, right, kind in ((522, 99.6, 1647.0, 'kept_baseline'), (1434, 102.0, 1652.0, 'kept_baseline'),
+                                        (481, 286.0, 1799.0, 'valley_lines')):
+            with self.subTest(page=page):
+                path, _ = scan_source.resolve_source(page, allow_unlisted=True)
+                with Image.open(path) as image:
+                    grid = original_grid.scan_original(image.convert('RGB'))
+                xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
+                self.assertIn(kind, grid['frame']['diagnostics']['rescued'])
+                self.assertAlmostEqual(xs[0], left, delta=6)
+                self.assertAlmostEqual(xs[-1], right, delta=6)
+
+    NO_TEXT = 'no coherent small-text sequence after excluding large glyphs and page rules'
+
+    def test_original_page_without_small_text_is_reported_not_rejected(self):
+        # A blank leaf, an endpaper or a 部封面 has nothing to align: the final gate's reading (three
+        # small cells, @363; or seven in no run of two) is reported as a page without small text
+        # instead of a failure.
+        for small in ((3, 2), (7, 1)):
+            with self.subTest(small=small):
+                grid, calls = self._scan_original_with(2916, structure_test=lambda bands: self.NO_TEXT, small=small)
+                self.assertEqual((grid['kind'], grid['reason']), ('no_small_text', self.NO_TEXT))
+                self.assertEqual((grid['bands'], grid['blank_cells'], grid['large_rows'], grid['rings']), ([], [], [], []))
+                self.assertEqual((grid['width'], grid['height']), (1893, 3280))
+
+    def test_original_page_without_small_text_is_reported_whatever_check_stops_it(self):
+        # Refitted columns that stop short of the measured frame (@556's check): no small text, so
+        # the page is reported rather than failed; with text the check still rejects.
+        import original_frame
+        grid, calls = self._scan_original_with(2916, (236, 1787), (300, 1757), (300, 1500), small=(3, 2))
+        self.assertEqual([call is None for call in calls], [True, False])
+        self.assertTrue(grid['kind'] == 'no_small_text' and grid['reason'].startswith('字格未覆盖实测版框'), grid)
+        with self.assertRaisesRegex(original_frame.Reject, '字格未覆盖实测版框'):
+            self._scan_original_with(2916, (236, 1787), (300, 1757), (300, 1500), small=(73, 8))
+
+    def test_original_page_with_small_text_still_fails_when_its_grid_crosses_the_text(self):
+        import original_frame
+        with self.assertRaisesRegex(original_frame.Reject, self.CROSS):
+            self._scan_original_with(2916, (39, 1700), (120, 1646), (39, 1700),
+                                     structure_test=self._crossing_frame_guided_columns(1700), small=(73, 8))
+
+    def test_original_title_page_stopped_before_the_final_gate_is_reported_by_its_large_rows(self):
+        # @1154: strokes of the title read as twelve small cells in runs of five, so the gate's own
+        # measure would pass them; stopped earlier for a repair without parallel small-text columns,
+        # the page is known by large rows in six of its eight bands beside a dozen small cells.
+        large = ([0, 1] * 6, [0, 1] * 6, [0, 1] * 4, [], [0, 1], [0, 1], [], [])
+        stopped = lambda bands: {'reject_reason': None, 'paired_rows': 2}
+        grid, calls = self._scan_original_with(2916, (236, 1787), (300, 1757), (236, 1787), small=(12, 5), large_rows=large,
+                                               structure_test=stopped, inked=True)
+        self.assertEqual([call is None for call in calls], [True, False])
+        self.assertEqual(grid['kind'], 'no_small_text')
+        self.assertEqual(grid['reason'], '版框横向修正缺少平行小字列支持')
+
+    def test_original_a_page_with_a_dozen_small_cells_is_a_title_page_only_with_large_rows_across_the_page(self):
+        # Text is present, or the large rows sit in fewer than three bands (a short page: its text
+        # and its headwords share the first column or two, @1406): the rejection stands.
+        import original_frame
+        large = ([0, 1] * 6, [0, 1] * 6, [0, 1] * 4, [], [0, 1], [0, 1], [], [])
+        for kwargs in ({'small': (73, 8), 'large_rows': large}, {'small': (12, 5), 'large_rows': None},
+                       {'small': (20, 7), 'large_rows': ([0, 1] * 7, [0, 1] * 7, [], [], [], [], [], [])}):
+            with self.subTest(**kwargs), self.assertRaisesRegex(original_frame.Reject, '缺少平行小字列支持'):
+                self._scan_original_with(2916, (236, 1787), (300, 1757), (236, 1787),
+                                         structure_test=lambda bands: {'reject_reason': None, 'paired_rows': 2}, inked=True, **kwargs)
+
+    def test_original_unframed_page_is_an_endpaper_or_a_cover_by_the_centre_of_the_page(self):
+        import original_grid
+        paper = np.full((3280, 1893), 200, np.uint8)
+        self.assertEqual(original_grid.unframed_page(paper), 'blank')
+        self.assertEqual(original_grid.unframed_page(np.full((3280, 1893), 90, np.uint8)), 'cover')
+        text = paper.copy()
+        for row in range(600, 2900, 40):   # glyphs eight pixels wide on a 40 by 30 grid: four per cent ink
+            for col in range(200, 1700, 30):
+                text[row:row + 20, col:col + 8] = 40
+        self.assertIsNone(original_grid.unframed_page(text))
+        edged = paper.copy()
+        edged[:190] = 40   # a dark band confined to the top margin does not count
+        self.assertEqual(original_grid.unframed_page(edged), 'blank')
+
+    def test_original_page_without_a_frame_is_reported_only_when_it_is_an_endpaper_or_a_cover(self):
+        import original_grid, original_frame
+        blank = np.full((3280, 1893), 200, np.uint8)
+        with patch.object(original_grid, 'find_frame', side_effect=original_frame.Reject('contrast: no narrow horizontal frame strokes')), \
+                patch.object(original_grid, 'unframed_page', lambda gray: 'blank' if gray[0, 0] == 200 else None):
+            grid = original_grid.scan_original(Image.fromarray(blank))
+            self.assertEqual((grid['kind'], grid['reason']), ('no_small_text', 'no frame: blank'))
+            with self.assertRaisesRegex(original_frame.Reject, 'no narrow horizontal frame strokes'):
+                original_grid.scan_original(Image.fromarray(np.full((3280, 1893), 150, np.uint8)))
+
+    def test_original_792_1154_1399_1460_and_363_are_pages_without_small_text(self):
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        for page in (792, 1154, 1399, 1460, 363):
+            with self.subTest(page=page):
+                path, _ = scan_source.resolve_source(page, allow_unlisted=True)
+                with Image.open(path) as image:
+                    grid = original_grid.scan_original(image.convert('RGB'))
+                self.assertEqual(grid['kind'], 'no_small_text', grid.get('reason'))
+                self.assertEqual(grid['bands'], [])
+
+    def test_original_endpaper_and_cover_are_pages_without_small_text(self):
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        for page, why in ((2216, 'no frame: blank'), (392, 'no frame: cover')):
+            with self.subTest(page=page):
+                path, _ = scan_source.resolve_source(page, allow_unlisted=True)
+                with Image.open(path) as image:
+                    grid = original_grid.scan_original(image.convert('RGB'))
+                self.assertEqual((grid['kind'], grid['reason']), ('no_small_text', why))
 
     def test_p578_sparse_text_keeps_the_full_page_width(self):
         fixture = Path(__file__).parent / 'fixtures' / 'kangxi-0578.jpg'

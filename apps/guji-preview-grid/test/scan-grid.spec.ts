@@ -289,6 +289,28 @@ it("换字、补空格和大字重排都复用同一原图结果，请求不含�
   expect(container.querySelectorAll("[data-scan-band]")).toHaveLength(8);
 });
 
+it("无小字页（空白页、封面、部封面）不报错也不画格，结果照常复用", async () => {
+  const fetcher = vi.fn(async () => ({ ok: true, json: async () => ({ ok: true, kind: "no_small_text", reason: "no frame: blank",
+    width: 1130, height: 1679, bands: [], blank_cells: [], large_rows: [], centered_rows: [], rings: [] }) }));
+  vi.stubGlobal("fetch", fetcher);
+  await show(320);
+  await flush();
+  expect(container.querySelector('[role="status"]')).toBeNull();
+  expect(container.querySelector("[data-scan-grid]")).toBeNull();
+  await show(320, "@320\n#甲\n");
+  await flush();
+  expect(fetcher).toHaveBeenCalledTimes(1);
+  expect(container.textContent).not.toContain("重试");
+});
+
+it("无小字页的结果带着大列时按识别失败处理", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => ({ ok: true, kind: "no_small_text", ...grid }) })));
+  await show(321);
+  await flush();
+  expect(container.textContent).toContain("无小字页的结果带着大列");
+  expect(container.querySelector("[data-scan-grid]")).toBeNull();
+});
+
 it("原图识别失败可重试", async () => {
   const fetcher = vi.fn().mockResolvedValueOnce({ ok: false, json: async () => ({ ok: false, error: "定位失败" }) })
     .mockResolvedValue({ ok: true, json: async () => ({ ok: true, ...grid }) });

@@ -28,6 +28,9 @@ export interface ScanRing {
 }
 export interface ScanGrid {
   source?: { requested: "site" | "original"; kind: "site" | "original"; fallback_reason: string | null };
+  /** 无小字页（空白页、衬纸、封面、部封面）：服务端已归类，没有大列可画，也不是识别失败。 */
+  kind?: "no_small_text";
+  reason?: string;
   frame?: {
     quad: Array<[number, number]>;
     provider: string;

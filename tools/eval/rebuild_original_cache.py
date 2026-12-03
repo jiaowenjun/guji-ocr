@@ -36,6 +36,8 @@ def worker(page, grid_only=False):
         return {
             "page": page,
             "ok": True,
+            # 空白页、衬纸、封面、部封面：没有小字可对齐，报 kind 而不是字格
+            **({"kind": result["kind"]} if result.get("kind") else {}),
             "chars": len(result.get("markdown", "")),
             "seconds": round(time.monotonic() - start, 2),
         }
@@ -86,6 +88,7 @@ def main():
                 "processed": len(rows),
                 "ok": good,
                 "failed": len(rows) - good,
+                "no_small_text": sum(row.get("kind") == "no_small_text" for row in rows),
                 "algorithm_unchanged": algorithm == original_ocr.signature(),
             }
         )

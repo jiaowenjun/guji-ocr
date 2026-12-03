@@ -43,6 +43,7 @@ export function useScanGrid(entry: PageEntry | undefined, layout: L3Page | undef
         const data = await response.json() as ScanGrid & { ok?: boolean; error?: string };
         if (!response.ok || data.ok !== true) throw new Error(data.error ?? `HTTP ${response.status}`);
         if (source === "original" && data.source?.requested !== source) throw new Error("扫描图与字格来源不一致，请重新识别");
+        if (data.kind === "no_small_text" && data.bands.length) throw new Error("无小字页的结果带着大列，请重新识别");
         if (controller.signal.aborted) return;
         if (cacheable) cache.set(key, data);
         if (cache.size > 24) cache.delete(cache.keys().next().value!);

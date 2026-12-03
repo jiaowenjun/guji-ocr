@@ -220,7 +220,8 @@ def read_cached(page, manifest_path=scan_source.MANIFEST):
 
 
 def read_failure(page, manifest_path=scan_source.MANIFEST):
-    """这一页在这张图、这套算法下记下的「无结果」定论（版框／字格检测的 Reject：空页、封面……）。
+    """这一页在这张图、这套算法下记下的「无结果」定论（版框／字格检测的 Reject，或归类为无小字页：
+    空页、衬纸、封面、部封面……）。
     与 read_cached 同一套核对，图或算法一变即失效；别的异常不入库，下次照常重测。"""
     result, current = _read_entry(page, manifest_path)
     if current and result.get("failed") == "reject" and isinstance(result.get("error"), str):
@@ -428,6 +429,7 @@ def _recognize(page, manifest_path, force, timing):
     image, source = image_for(page, manifest_path)
     sha, algorithm = digest(image), signature()
     t = lap("signature", t)
+    verdict = None  # 这一页没有可识别的小字时是原因（见下），否则 None
     try:
         grid = page_grid(page, manifest_path)
     except ValueError as error:
@@ -435,13 +437,20 @@ def _recognize(page, manifest_path, force, timing):
 
         if not isinstance(error, Reject):
             raise
+        verdict = str(error)
+    else:
+        if grid.get("kind") == "no_small_text":
+            # 空白页、衬纸、封面、部封面：字格检测把它们归类为无小字页（original_grid），不是失败；
+            # 对整页识别同样是定论——没有小字可识别，不裁片、不载模型，也不记成「识别出了空正文」。
+            verdict = f"no small text: {grid['reason']}"
+    if verdict is not None:
         # 版框／字格检测对这张图的定论（空页、封面、格线对不上版框）：同一张图、同一套算法
         # 重测多少次都是它。记进缓存，加页与预取不再为这一页起进程重测；图或算法一变条目自然失效。
         t = lap("grid", t)
         result = {
             "ok": False,
             "failed": "reject",
-            "error": str(error),
+            "error": verdict,
             "page": page,
             "source": source,
             "sha256": sha,

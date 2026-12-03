@@ -208,6 +208,35 @@ class ScanGridCacheTests(unittest.TestCase):
         self.assertEqual(calls, [*GRID, 'detect_rings'] * 2 + list(GRID))
         self.assertEqual((self.cache / '0578.json').read_bytes(), before)
 
+    def test_a_page_without_small_text_is_stored_and_served_like_a_grid(self):
+        # 原图路径：空白页、衬纸、封面、部封面没有小字可对齐，scan_original 不抛错而是报 kind。
+        # 这份结果进缓存，再次请求不必重算；CLI 以 0 退出、原样输出。真正的失败照旧什么都不存。
+        import original_grid, scan_source
+        source = {'requested': 'original', 'kind': 'original', 'fallback_reason': None}
+        request = {'page': 578, 'source': 'original', 'rings': True}
+        found = original_grid.no_small_text(Image.new('L', (64, 64)), 'no frame: blank')
+        with patch.object(scan_source, 'resolve_source', return_value=(self.scan, source)), \
+                patch.object(original_grid, 'scan_original', return_value=found) as measuring:
+            first = module.scan_grid(request, self.manifest, self.cache)
+            self.assertEqual(module.scan_grid(request, self.manifest, self.cache), first)
+            self.assertEqual(measuring.call_count, 1)
+            self.assertEqual(first, {**found, 'source': source})
+            self.assertEqual(json.loads((self.cache / 'original' / '0578.json').read_text(encoding='utf-8'))['result'], first)
+            self.assertEqual(module.scan_grid({**request, 'rings': False}, self.manifest, self.cache),
+                             {key: value for key, value in first.items() if key != 'rings'})
+            out = io.StringIO()
+            with patch.object(module, 'MANIFEST', self.manifest), \
+                    patch.object(module.paths, 'SCAN_GRID_CACHE_DIR', self.cache), \
+                    patch('sys.stdin', io.StringIO(json.dumps(request))), contextlib.redirect_stdout(out):
+                code = module.main()
+            self.assertEqual(code, 0)
+            self.assertEqual(out.getvalue(), json.dumps(first, ensure_ascii=False) + '\n')
+            self.assertEqual(measuring.call_count, 1)
+            with patch.object(original_grid, 'scan_original', side_effect=original_grid.Reject('版框相持不下')), \
+                    self.assertRaises(original_grid.Reject):
+                module.scan_grid(request, self.manifest, self.root / 'never')
+        self.assertFalse((self.root / 'never').exists())
+
     def test_the_cli_serves_the_stored_result_byte_for_byte(self):
         self.manifest.write_text(json.dumps({'images_dir': str(FIXTURE.parent.resolve()),
                                              'pages': [{'page': 578, 'image': FIXTURE.name}]}))

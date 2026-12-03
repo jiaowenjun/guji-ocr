@@ -180,6 +180,24 @@ class CachedVerdictTest(TempCache):
             self.assertTrue(original.recognize_page(1070, force=True)["ok"])
         run.assert_called_once()
 
+    def test_a_page_without_small_text_is_the_same_verdict(self):
+        """空白页、衬纸、封面、部封面：字格检测不再抛 Reject 而是归类（original_grid.no_small_text）。
+        对整页识别仍是定论——没有小字可识别：不裁片、不载模型，也不记成「识别出了空正文」。"""
+        from PIL import Image
+        import original_grid
+        found = original_grid.no_small_text(Image.new("L", (64, 96)), "no frame: blank")
+        with mock.patch.object(original, "page_grid", return_value=found) as grid, \
+             mock.patch.object(original_crops, "recognition_inputs", side_effect=AssertionError("裁片了")) as crops:
+            first = original.recognize_page(1070)
+        grid.assert_called_once()
+        crops.assert_not_called()
+        self.assertEqual((first["ok"], first["failed"]), (False, "reject"))
+        self.assertEqual(first["error"], "no small text: no frame: blank")
+        self.assertIsNone(original.read_cached(1070))
+        with mock.patch.object(original, "_recognize", side_effect=AssertionError("又测了一遍")):
+            again = original.recognize_page(1070)
+        self.assertEqual((again["ok"], again["error"]), (False, "no small text: no frame: blank"))
+
     def test_only_the_detector_verdict_is_stored(self):
         """磁盘、模型、别的 ValueError 都可能是暂时的：不入库，下次照常重测。"""
         for error in (OSError("外置盘没挂上"), ValueError("版框四角无效"), RuntimeError("模型没载入")):
