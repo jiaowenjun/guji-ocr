@@ -1,0 +1,9 @@
+{
+  "ran_at": "2026-12-03T15:33:55+08:00",
+  "command": "python3 tools/fonts/kangxi_font_patch.py --font /tmp/u2798/rough/guji-large.ttf --svg tools/fonts/font-sources/u22ff9-2798/target-2798-07-K0000.svg --cp 22FF9 --transform 0.8772,-59.96,-239.58",
+  "note": "粗字形干跑：对补前哈希备份的 /tmp 副本按同线兄弟比例（首算 8.7593 同中位、心位手取 (512,308)）转出第一版字形，供检查点 B 当查询图（rough-query.png，220 px／440 画布）；最终标尺同法但心位由六兄弟中心中位精算",
+  "base_sha256": "8ce405edf74c138f8b3e67779bc7363f9a1d0d2466cc03f27c35fbc60b9c12d8",
+  "copy_sha256": "b92c96862469daf7440e97f5c06a0fb306a1d4b2fc6aa501bc476603a839acff",
+  "chamfer_svg_to_rough": 0.03,
+  "gate": 0.15
+}
