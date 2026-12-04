@@ -85,6 +85,19 @@ def inset(bands, quad):
     return float(max(0, bands[-1][0] - q[[0, 3], 0].mean(), q[[1, 2], 0].mean() - bands[0][2]) / cw)
 
 
+RULE_TILT = 0.02
+
+
+def rule_tilt(quad):
+    """How far the frame's two side rules differ in slope (dx per pixel of height). Both are cut on one
+    block: paper tilt moves them together, and warp beside the 版心 leans one of them by 0.0136 at most
+    in the frames checked (@2274). The edge of the shadow there, taken for a rule when the real one is
+    too faint, leans further (@2958: left -0.0336 against right -0.0005, the top left corner 77px right
+    of the bottom one; @2956 0.0226, @2412 0.0211)."""
+    q = np.asarray(quad)
+    return float(abs((q[3][0] - q[0][0]) / (q[3][1] - q[0][1]) - (q[2][0] - q[1][0]) / (q[2][1] - q[1][1])))
+
+
 def frame_lattice(dark, quad, ratio):
     """The column lines the repair path fits inside a measured frame: eight boxes, rightmost first,
     and how many of the 17 lines sit on ink valleys."""
@@ -435,6 +448,15 @@ def _scan_original(image, *, rings=False):
         if moved:
             # The baseline's horizontal verdict was passed against the frame just replaced.
             repair_x = True
+        if not keep_columns and repair_x and not moved and baseline and rule_tilt(quad) > RULE_TILT:
+            # The frame's side rules are not parallel, so it is not the printed frame (@2958: the rule
+            # beside the 版心 is a dashed line fainter than any contrast mask, and the absolute mask
+            # offers the tilted edge of the shadow 0.56 small column outside the columns, which are
+            # right, 12 of 17 lines on valleys). Its horizontal verdict is void before the columns are
+            # refitted inside it: a grid refitted there may pass every ink check with each line beside
+            # its column. The caller rescues: a decisive alternative frame, else the baseline's columns;
+            # a page without small text meets its own gates there and is reported in its own words.
+            raise Reject("版框两侧框线不平行，不能据此横向修正")
         if keep_columns:
             # The frame's own lines found no valley to stand on: it cannot overrule the baseline's columns.
             repair_x = False
@@ -521,7 +543,8 @@ def _scan_original(image, *, rings=False):
             # on valleys; @481: the frame ends 0.76 past them). The disagreement made the pipeline
             # refit the baseline inside the wrong frame. A frame decisive by column-line evidence
             # replaces the chosen one; else a baseline with many lines keeps its columns when the
-            # frame's fit finds few. Both run only where the page would otherwise be rejected.
+            # frame's fit finds few. Both run only where the page would otherwise be rejected: by its
+            # gates, or by a frame whose side rules are not parallel.
             rescued = rescue_frame(image, dark, normalized_gray, evidence, detail, sx, sy)
             if rescued:
                 evidence = rescued
@@ -529,11 +552,13 @@ def _scan_original(image, *, rings=False):
                 body_frame.validate_quad(quad, gray.shape)
                 fitted, lines = frame_lattice(dark, quad, sx)
                 frame, grid = assemble(quad, evidence, fitted, lines, False, bool(moved))
-            elif baseline and lines <= 6 and (valley_lines(located) or 0) >= 10:
+            elif baseline and (rule_tilt(quad) > RULE_TILT or (lines <= 6 and (valley_lines(located) or 0) >= 10)):
                 evidence["rescued"] = {
                     "kept_baseline": [lines, valley_lines(located)],
                     "frame_gap": round(frame_delta(baseline["bands"], quad)[0], 3),
                 }
+                if rule_tilt(quad) > RULE_TILT:
+                    evidence["rescued"]["rule_tilt"] = round(rule_tilt(quad), 4)
                 frame, grid = assemble(quad, evidence, fitted, lines, keep_columns=True)
             else:
                 # No frame decides: the caller may still fall back to the baseline's columns.

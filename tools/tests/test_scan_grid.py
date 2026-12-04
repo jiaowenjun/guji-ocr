@@ -535,7 +535,7 @@ class ScanGridTests(unittest.TestCase):
                             repaired_x=(268, 1785), baseline_lines=None, frame_lines=0, lattice_x=None,
                             reselect=None, text=0.0, alternates=(), alt_lines=None, structure_test=None,
                             detail_best=False, small=(200, 12), large_rows=None, inked=False,
-                            dense=False, no_frame=False, no_baseline=False):
+                            dense=False, no_frame=False, no_baseline=False, tilt=0.0):
         # Defaults are 1717's geometry: legacy baseline columns 268–1757 (rightmost 0.33
         # small column short of the rule); frame-guided columns reach 1785.
         # baseline_lines / frame_lines: lines on ink valleys of the legacy baseline and of the fit
@@ -553,7 +553,8 @@ class ScanGridTests(unittest.TestCase):
         import original_grid, original_frame
         width, height = 1893, 3280
         sx = width / 1130
-        quad = [[frame_x[0], 682], [frame_x[1], 682], [frame_x[1], 2918], [frame_x[0], 2918]]
+        # tilt: the left rule's slope; its bottom corner moves left by tilt times the frame's height.
+        quad = [[frame_x[0], 682], [frame_x[1], 682], [frame_x[1], 2918], [frame_x[0] - tilt * (2918 - 682), 2918]]
         page = Image.new('L', (width, height), 255)
         if inked:
             ImageDraw.Draw(page).rectangle([frame_x[0], 700, frame_x[1], 2900], fill=90)
@@ -1011,6 +1012,66 @@ class ScanGridTests(unittest.TestCase):
                                  {'baseline_only': kwargs['baseline_lines'], 'frame_rejected': self.CROSS})
                 self.assertAlmostEqual(grid['bands'][0][2], 1646)
 
+    def test_rule_tilt_is_the_difference_between_the_side_rules_slopes(self):
+        # Paper tilt moves both rules together and perspective by like amounts either way: no tilt. One
+        # rule leaning on its own counts, whichever side and direction; @2958's frame leans 0.0335.
+        import original_grid
+        rect = [[100, 600], [1700, 600], [1700, 3000], [100, 3000]]
+        self.assertEqual(original_grid.rule_tilt(rect), 0.0)
+        self.assertAlmostEqual(original_grid.rule_tilt([[160, 600], [1810, 600], [1790, 3000], [140, 3000]]), 0.0)  # both lean alike
+        self.assertAlmostEqual(original_grid.rule_tilt([[150, 600], [1750, 600], [1726, 3000], [174, 3000]]), 0.02)  # keystone
+        self.assertAlmostEqual(original_grid.rule_tilt([[100, 600], [1700, 600], [1700, 3000], [52, 3000]]), 0.02)
+        self.assertAlmostEqual(original_grid.rule_tilt([[100, 600], [1700, 600], [1748, 3000], [100, 3000]]), 0.02)
+        self.assertAlmostEqual(original_grid.rule_tilt([[86.4, 627.8], [1625.6, 620.1], [1624.4, 2926.0], [9.1, 2926.8]]), 0.0331, places=4)
+
+    def test_original_2958_keeps_the_columns_when_the_frame_s_side_rules_are_not_parallel(self):
+        # @2958's geometry: the left rule leans 0.037 (the page's leans 0.0335) while the right one
+        # stands, and the frame lies 0.56 small column outside the baseline's columns, whose bottom is
+        # 2 rows low (12 of 17 lines on valleys; 0 inside the frame, though that reading is not what
+        # decides). The grid refitted inside the frame would pass the ink check: the tilt voids the
+        # frame's verdict before that, and the caller keeps the columns. Rows are still repaired.
+        frame_x, baseline_x, tilt = (91, 1708), (108, 1704), 82 / (2918 - 682)
+        gap = round((baseline_x[0] - (frame_x[0] - 41)) / (((frame_x[1]) - (frame_x[0] - 41)) / 16), 3)
+        grid, calls = self._scan_original_with(3150, frame_x, baseline_x, frame_x, tilt=tilt, baseline_lines=12, frame_lines=0)
+        self.assertEqual([call is None for call in calls], [True, False])
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'y')
+        self.assertEqual(grid['frame']['diagnostics']['rescued'], {'kept_baseline': [0, 12], 'frame_gap': gap,
+                                                                  'rule_tilt': round(tilt, 4)})
+        self.assertAlmostEqual(grid['bands'][0][2], 1704)
+        self.assertAlmostEqual(grid['bands'][-1][0], 108)
+        self.assertAlmostEqual(grid['bands'][0][3], 2916)
+        # The tilt alone decides: the same frame is kept out of the columns when the baseline's own lines
+        # are few, or when the fit inside it finds some (the readings are not what the rule stands on).
+        for kwargs, kept in (({'baseline_lines': 9}, 9), ({'baseline_lines': 12, 'frame_lines': 7}, 12)):
+            grid, calls = self._scan_original_with(3150, frame_x, baseline_x, frame_x, tilt=tilt, **kwargs)
+            self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'y', kwargs)
+            self.assertEqual(grid['frame']['diagnostics']['rescued']['kept_baseline'][1], kept, kwargs)
+            self.assertAlmostEqual(grid['bands'][-1][0], 108, msg=kwargs)
+
+    def test_original_a_parallel_frame_still_moves_the_columns_however_few_lines_its_fit_finds(self):
+        # @616: the frame is right and its fit reads 0 of 17 lines on valleys (the valley fit inside
+        # it lands more than half a pitch from the rules, is discarded, and the frame is divided
+        # evenly, which happens to be right), the baseline reads 11 and lies 0.32 small column outside
+        # the frame: the columns follow the frame. Nor does a baseline that agrees with a tilting frame
+        # need rescuing, and a frame just re-selected by column-line evidence keeps its verdict.
+        frame_x, baseline_x, tilt = (91, 1708), (108, 1704), 82 / (2918 - 682)
+        grid, calls = self._scan_original_with(2916, (236, 1787), (204, 1818), (236, 1787), baseline_lines=11)
+        self.assertEqual([call is None for call in calls], [True, False])
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'x')
+        self.assertAlmostEqual(grid['bands'][-1][0], 236)
+        grid, calls = self._scan_original_with(3150, frame_x, baseline_x, frame_x, tilt=0.005, baseline_lines=12)
+        self.assertEqual([call is None for call in calls], [True, False])
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'xy', 'a keystone within 0.02')
+        self.assertNotIn('rescued', grid['frame']['diagnostics'])
+        self.assertAlmostEqual(grid['bands'][-1][0], 91)
+        grid, calls = self._scan_original_with(2916, frame_x, (60, 1700), frame_x, tilt=tilt, baseline_lines=12)
+        self.assertEqual(calls, [None], 'a baseline within half a column of the rules')
+        self.assertNotIn('rescued', grid['frame']['diagnostics'])
+        reselected = [[91, 682], [1708, 682], [1708, 2918], [9, 2918]]
+        grid, calls = self._scan_original_with(2916, frame_x, baseline_x, repaired_x=(50, 1708), reselect=reselected)
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'x')
+        self.assertNotIn('rescued', grid['frame']['diagnostics'])
+
     def test_original_481_takes_a_decisive_alternative_frame_when_the_grid_inside_the_chosen_one_fails(self):
         # @481: the right rule lies in the shadow at the paper's edge and the chosen frame ends
         # 0.76 small column past the baseline's columns. Of the other frames on the same top and
@@ -1087,6 +1148,29 @@ class ScanGridTests(unittest.TestCase):
                 self.assertIn(kind, grid['frame']['diagnostics']['rescued'])
                 self.assertAlmostEqual(xs[0], left, delta=6)
                 self.assertAlmostEqual(xs[-1], right, delta=6)
+
+    def test_original_2958_and_616_follow_the_parallel_rules_on_the_original_pages(self):
+        # @2958: the left rule beside the 版心 is a dashed line fainter than every contrast mask (it
+        # shows at 10 levels only); the absolute mask takes the shadow's edge for it, a line tilting
+        # 77px over the page. The baseline's columns are right and stay; the rows are fitted inside the
+        # frame's top and bottom rules. @616: a parallel frame whose fit reads no valley is still right.
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        for page, left, right, repaired, rescued in (
+                (2958, 103.0, 1622.0, 'y', {'kept_baseline': [0, 12], 'frame_gap': 0.561, 'rule_tilt': 0.0331}),
+                (616, 99.0, 1619.0, 'x', None)):
+            with self.subTest(page=page):
+                path, _ = scan_source.resolve_source(page, allow_unlisted=True)
+                with Image.open(path) as image:
+                    grid = original_grid.scan_original(image.convert('RGB'))
+                xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
+                diagnostics = grid['frame']['diagnostics']
+                self.assertEqual(diagnostics['repaired_axes'], repaired)
+                self.assertEqual(diagnostics.get('rescued'), rescued)
+                self.assertAlmostEqual(xs[0], left, delta=2)
+                self.assertAlmostEqual(xs[-1], right, delta=2)
 
     NO_TEXT = 'no coherent small-text sequence after excluding large glyphs and page rules'
 
