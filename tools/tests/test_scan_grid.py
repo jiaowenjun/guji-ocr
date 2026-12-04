@@ -535,7 +535,8 @@ class ScanGridTests(unittest.TestCase):
                             repaired_x=(268, 1785), baseline_lines=None, frame_lines=0, lattice_x=None,
                             reselect=None, text=0.0, alternates=(), alt_lines=None, structure_test=None,
                             detail_best=False, small=(200, 12), large_rows=None, inked=False,
-                            dense=False, no_frame=False, no_baseline=False, tilt=0.0):
+                            dense=False, no_frame=False, no_baseline=False, tilt=0.0, extents=None,
+                            rule_scores=(1.0, 1.0)):
         # Defaults are 1717's geometry: legacy baseline columns 268–1757 (rightmost 0.33
         # small column short of the rule); frame-guided columns reach 1785.
         # baseline_lines / frame_lines: lines on ink valleys of the legacy baseline and of the fit
@@ -549,7 +550,10 @@ class ScanGridTests(unittest.TestCase):
         # with ink in most columns (coverage above one half).
         # dense: a page dense with small strokes whatever the page shows (stands in for
         # dense_small_text); no_frame: no frame in either mask; no_baseline: the legacy fit finds
-        # no columns.
+        # no columns. extents: (top, bottom) ridge run lengths of the frame reported with
+        # detail_best; at most nine is a thin rule, and only a frame resting on thin rules lends its rows.
+        # rule_scores: the ridge scores of that frame's top and bottom rule; below 0.6 one is no printed
+        # rule (@3075: a line of text), and a frame kept from the columns lends no rows either.
         import original_grid, original_frame
         width, height = 1893, 3280
         sx = width / 1130
@@ -565,12 +569,14 @@ class ScanGridTests(unittest.TestCase):
 
         def frame_of(left, right, top, bottom):
             rule = lambda x: {'a': 0.0, 'b': x / sx, 'x': x / sx, 'support': 1.0, 'score': 1.0}
-            return {'left': rule(left), 'right': rule(right), 'top': {'a': 0.0, 'b': top / sx},
-                    'bottom': {'a': 0.0, 'b': bottom / sx}, 'score': 1.0, 'aspect': 1.5,
+            return {'left': rule(left), 'right': rule(right),
+                    'top': {'a': 0.0, 'b': top / sx, 'score': rule_scores[0], **({'extent': extents[0]} if extents else {})},
+                    'bottom': {'a': 0.0, 'b': bottom / sx, 'score': rule_scores[1], **({'extent': extents[1]} if extents else {})},
+                    'score': 1.0, 'aspect': 1.5,
                     'horizontal_support': [1.0, 1.0], 'top_bundle': [{'y': top / sx}],
                     'bottom_bundle': [{'y': bottom / sx}]}
 
-        calls = []
+        calls, located = [], []
 
         def band_boxes(gray, w, h, prepared=None, frame_out=None, **_):
             calls.append(prepared)
@@ -619,8 +625,10 @@ class ScanGridTests(unittest.TestCase):
         def boundary_structure(image, boxes):
             return {'reject_reason': None, 'paired_rows': 80}
 
-        def cells(gray, boxes):
+        def cells(gray, boxes, lattice=None):
+            # the real one locates large glyphs on `lattice` when the bands carry the rules' rows
             rows = large_rows if large_rows is not None else [[] for _ in boxes]
+            located.append([round(box[1]) for box in lattice or boxes])
             return {'ok': True, 'width': width, 'height': height, 'bands': boxes,
                     'large_rows': [list(rows_) for rows_ in rows], 'centered_rows': [[] for _ in boxes]}
 
@@ -650,6 +658,7 @@ class ScanGridTests(unittest.TestCase):
                 patch.object(original_grid, 'supplemental_large', lambda scaled, bands, large: (large, [])), \
                 patch.object(original_grid, 'refine', refine):
             grid = original_grid.scan_original(page)
+        self.located = located   # the rows each cells() call located the glyphs on
         return grid, calls
 
     def test_original_1717_vertically_wrong_baseline_also_repairs_a_smaller_horizontal_gap(self):
@@ -890,13 +899,15 @@ class ScanGridTests(unittest.TestCase):
                 self._settle_with(**kwargs)
 
     def test_original_2160_and_2169_find_their_frames_on_the_original_pages(self):
-        # @2160: competing frames settled by column lines (11 against 5), the downsampled baseline's
-        # columns kept and its rows repaired; @2169: the faint right rule found by the dashed retry.
+        # @2160: two frames used to compete for it and went to the caller, settled by column lines (11
+        # against 5); the gap one text row above its bottom rule (a run of 46 positions) is no thin
+        # rule, the frame rests on the thick one, and the downsampled baseline's columns are kept.
+        # @2169: the faint right rule found by the dashed retry; its rows are the rules'.
         import original_grid, scan_source
         from crawl.kangxi_page_map import ORIGINAL_DIR
         if not ORIGINAL_DIR.is_dir():
             self.skipTest('原始扫描图目录未挂载')
-        for page, left, right, settled in ((2160, 151.6, 1695.4, (89, 980)), (2169, 259.4, 1794.0, None)):
+        for page, left, right, frame_rows in ((2160, 151.6, 1695.4, None), (2169, 259.4, 1794.0, list(range(8)))):
             path, _ = scan_source.resolve_source(page, allow_unlisted=True)
             with Image.open(path) as image:
                 grid = original_grid.scan_original(image.convert('RGB'))
@@ -905,11 +916,8 @@ class ScanGridTests(unittest.TestCase):
             self.assertEqual(diagnostics['repaired_axes'], 'y', page)
             self.assertAlmostEqual(xs[0], left, delta=6, msg=page)
             self.assertAlmostEqual(xs[-1], right, delta=6, msg=page)
-            if settled:
-                self.assertEqual(diagnostics['settled']['valley_lines'][0][:2], list(settled), page)
-                self.assertGreaterEqual(diagnostics['settled']['valley_lines'][0][2], 10, page)
-            else:
-                self.assertNotIn('settled', diagnostics, page)
+            self.assertNotIn('settled', diagnostics, page)
+            self.assertEqual(diagnostics.get('frame_rows'), frame_rows, page)
 
     def test_original_2459_faint_rule_beside_the_brain_shows_at_a_lower_contrast(self):
         # The right rule (x≈1056) is gray 132 on 150: covered 0.75 at the mask's 18 levels, too little
@@ -1012,6 +1020,341 @@ class ScanGridTests(unittest.TestCase):
                                  {'baseline_only': kwargs['baseline_lines'], 'frame_rejected': self.CROSS})
                 self.assertAlmostEqual(grid['bands'][0][2], 1646)
 
+    def test_original_2052_baseline_slightly_outside_the_rules_yields_to_a_clearly_better_frame_fit(self):
+        # @2052: the legacy lattice ends 0.24 small column outside both rules (into the 版心 and the
+        # margin) with 9 of its 17 lines on valleys; the fit inside the measured frame reaches the rules
+        # with 12. Under 0.3 small column that evidence moves the columns, not the gap alone.
+        grid, calls = self._scan_original_with(2916, (251, 1772), (240, 1795), (252, 1772), baseline_lines=9, frame_lines=12)
+        self.assertEqual([call is None for call in calls], [True, False])
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'x')
+        self.assertEqual(grid['frame']['diagnostics']['lattice'], {'overhang': 0.242, 'valley_lines': [9, 12]})
+        self.assertEqual(grid['bands'][0][1:], [690, 1772, 2916])   # columns repaired, rows the legacy ones
+
+    def test_original_baseline_slightly_outside_the_rules_stays_on_weaker_evidence(self):
+        # Two more lines only, no line count of its own to compare with, or a fit that stops short of a
+        # rule (it sits on a thick outer rule's frame, where the baseline may already be right).
+        for kwargs in ({'baseline_lines': 10, 'frame_lines': 12}, {'frame_lines': 12},
+                       {'baseline_lines': 9, 'frame_lines': 12, 'lattice_x': (300, 1700)}):
+            grid, calls = self._scan_original_with(2916, (251, 1772), (240, 1795), (252, 1772), **kwargs)
+            self.assertEqual(calls, [None], kwargs)
+            self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], '', kwargs)
+            self.assertNotIn('lattice', grid['frame']['diagnostics'], kwargs)
+            self.assertAlmostEqual(grid['bands'][0][2], 1795, msg=kwargs)
+
+    def test_a_frame_on_thin_rules_lends_its_rows_to_a_repaired_grid(self):
+        # The row lattice runs rule to rule (@540: so divided, its 24 lines fall on the gaps between the
+        # text rows). @2052's legacy rows end 13px under the top rule at the right end of a page leaning
+        # 43px; fitted to the ink they shrink from both rules, whose ink is no row boundary (@513: tops
+        # 12-15px inside). Only a frame resting on thin rules lends its rows: on a thick one they would
+        # lie outside the printed frame, and the legacy rows stay.
+        for extents, top, bottom, rows in (((4, 5), 682, 2918, list(range(8))), (None, 690, 2950, None), ((4, 15), 690, 2950, None)):
+            with self.subTest(extents=extents):
+                grid, calls = self._scan_original_with(2950, (251, 1772), (240, 1811), (252, 1772), detail_best=True, extents=extents)
+                self.assertEqual([call is None for call in calls], [True, False])
+                self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'x')
+                self.assertEqual(grid['bands'][0][2], 1772)
+                self.assertAlmostEqual(grid['bands'][0][1], top, delta=0.5)
+                self.assertAlmostEqual(grid['bands'][-1][3], bottom, delta=0.5)
+                self.assertEqual(grid['frame']['diagnostics'].get('frame_rows'), rows)
+                # the glyphs are located on the rows the rules replace (the baseline's here), not on the rules'
+                self.assertEqual(self.located[-1], [690] * 8)
+
+    def test_a_blank_band_of_an_unrepaired_grid_takes_the_rows_of_a_thin_frame(self):
+        # A band without text has no rows of its own to keep (@2686's blank bands at the end of a 集 kept
+        # the legacy frame's bottom, 0.5 row below the rule, under the thick one). Where one band takes
+        # the rules' rows, all do (@341: the two blank bands on the rule, a neighbour's bottom 17px
+        # above it).
+        import original_grid
+        grid, calls = self._scan_original_with(2950, baseline_x=(252, 1772), repaired_x=(252, 1772), detail_best=True, extents=(4, 5))
+        self.assertEqual(calls, [None])
+        self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], '')
+        self.assertAlmostEqual(grid['bands'][0][1], 682, delta=0.5)
+        self.assertAlmostEqual(grid['bands'][-1][3], 2918, delta=0.5)
+        self.assertEqual(grid['frame']['diagnostics']['frame_rows'], list(range(8)))   # a blank page: every band
+        seen = []
+        def one_blank(dark, box):
+            seen.append(box)
+            return 0.0 if len(seen) == 4 else 10 * original_grid.BLANK_BAND
+        with patch.object(original_grid, 'band_text', one_blank):
+            grid, calls = self._scan_original_with(2950, baseline_x=(252, 1772), repaired_x=(252, 1772), detail_best=True, extents=(4, 5))
+        self.assertEqual(calls, [None])
+        self.assertEqual(len(seen), 8)
+        self.assertEqual(grid['frame']['diagnostics']['frame_rows'], list(range(8)))
+        self.assertAlmostEqual(grid['bands'][0][1], 682, delta=0.5)
+        with patch.object(original_grid, 'band_text', lambda dark, box: 10 * original_grid.BLANK_BAND):
+            grid, calls = self._scan_original_with(2950, baseline_x=(252, 1772), repaired_x=(252, 1772), detail_best=True, extents=(4, 5))
+        self.assertEqual(grid['bands'][0][1:], [690, 1772, 2950])   # text in every band: the legacy rows stay
+        self.assertNotIn('frame_rows', grid['frame']['diagnostics'])
+        grid, calls = self._scan_original_with(2950, baseline_x=(252, 1772), repaired_x=(252, 1772))
+        self.assertEqual(grid['bands'][0][1:], [690, 1772, 2950])
+        self.assertNotIn('frame_rows', grid['frame']['diagnostics'])
+
+    def test_frame_rules_and_rule_rows(self):
+        import original_grid
+        top, bottom = original_grid.frame_rules({'top': {'extent': 4, 'score': 0.9}, 'bottom': {'extent': 9, 'score': 1.0}})
+        self.assertEqual((top['extent'], bottom['extent']), (4, 9))
+        text_line = {'top': {'extent': 6, 'score': 0.83}, 'bottom': {'extent': 38, 'score': 0.52}}   # @3075
+        for frame in ({'top': {'extent': 4, 'score': 0.9}, 'bottom': {'extent': 15, 'score': 1.2}},
+                      {'top': {'extent': 13, 'score': 1.2}, 'bottom': {'extent': 3, 'score': 0.9}},
+                      None, {'top': {}, 'bottom': {}}, text_line):
+            self.assertIsNone(original_grid.frame_rules(frame), frame)
+        # Printed rules, thin or thick, still lend the lattice fitted inside the frame.
+        thick = {'top': {'extent': 15, 'score': 1.2}, 'bottom': {'extent': 12, 'score': 1.2}}
+        self.assertEqual(original_grid.printed_rules(thick), (thick['top'], thick['bottom']))
+        # a weak but narrow line is a rule worn faint (@2160, one position, 0.44): its frame still competes
+        faint = {'top': {'extent': 4, 'score': 0.9}, 'bottom': {'extent': 1, 'score': 0.44}}
+        self.assertEqual(original_grid.printed_rules(faint), (faint['top'], faint['bottom']))
+        for frame in (text_line, {'top': {'extent': 4, 'score': 0.9}, 'bottom': {'extent': 43, 'score': 0.51}}, None):
+            self.assertIsNone(original_grid.printed_rules(frame), frame)
+        rules = ({'a': 0.01, 'b': 400.0}, {'a': -0.005, 'b': 1700.0})
+        for rule in rules: rule['extent'] = 4
+        top, bottom = original_grid.rule_rows(rules, [200.0, 0, 600.0, 0], 1.7, 1.75)   # at the band's centre
+        self.assertAlmostEqual(top, (0.01 * 400 / 1.7 + 400) * 1.75)
+        self.assertAlmostEqual(bottom, (-0.005 * 400 / 1.7 + 1700) * 1.75)
+
+    def test_crops_of_a_band_on_the_rules_begin_at_the_rules_inner_edge(self):
+        # A band with the rules' rows begins and ends on a rule's centre line: its first and last crop
+        # would carry half the rule to the recognizer (@2055: 菝 read 拔). The crops of such bands begin
+        # and end at the rule's inner edge, 3px of the normalized page in; other bands are as they are.
+        import original_crops
+        page = Image.new('RGB', (2260, 2400), (235, 225, 200))
+        draw = ImageDraw.Draw(page)
+        for y in (200, 2196):   # the top and bottom rule, four pixels thick
+            draw.rectangle([100, y, 2259, y + 3], fill=(40, 35, 30))
+        draw.rectangle([1300, 240, 1340, 290], fill=(40, 35, 30))   # a glyph in band 0's first chunk
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'page.png'
+            page.save(path)
+            grid = {'bands': [[1160.0, 200.0, 2260.0, 2200.0], [0.0, 215.0, 1100.0, 2185.0]], 'blank_cells': [],
+                    'large_rows': [[], []], 'frame': {'diagnostics': {'frame_rows': [0]}}}
+            rgb, segs, crops, owners, skipped = original_crops.recognition_inputs(path, grid)
+            self.assertEqual([seg[2] for seg in segs[:2]], [(1710.0, 206.0, 2260.0, 2194.0), (1160.0, 206.0, 1710.0, 2194.0)])
+            self.assertEqual([seg[2] for seg in segs[2:]], [(550.0, 215.0, 1100.0, 2185.0), (0.0, 215.0, 550.0, 2185.0)])
+            (crop,) = crops   # the chunk with the glyph, nothing of the rule in it
+            self.assertGreater(float(np.asarray(crop)[:4].mean()), 200)
+            grid['frame']['diagnostics']['frame_rows'] = []
+            _, segs, _, _, _ = original_crops.recognition_inputs(path, grid)
+            self.assertEqual(segs[0][2], (1710.0, 200.0, 2260.0, 2200.0))
+
+    def test_band_text_ignores_rules_and_specks(self):
+        import original_grid
+        dark = np.zeros((300, 200))
+        box = [10, 10, 190, 290]
+        self.assertEqual(original_grid.band_text(dark, box), 0.0)
+        dark[12:288, 100:103] = 1   # a rule running the height of the band
+        dark[100:102, 50:52] = 1    # a speck
+        dark[12:19, 20:180] = 1     # a fragment of a horizontal rule at the band's top edge
+        self.assertEqual(original_grid.band_text(dark, box), 0.0)
+        dark[100:130, 50:80] = 1    # a glyph
+        self.assertGreater(original_grid.band_text(dark, box), original_grid.BLANK_BAND)
+
+    def test_valleys_inside_a_measured_frame_need_ink_on_both_sides(self):
+        # @764: in the blank bands left of the two that carry text the smoothed profile is zero between
+        # the rules and has a local minimum every few dozen pixels; fitted as column lines they squeezed
+        # the lattice to pitch 186 for a frame of 192. A valley between two columns of ink counts, one
+        # beside a lone printed rule or out in the open does not.
+        import original_grid, ocr_scan
+        find = ocr_scan.segmentation.find_valleys
+        prof = np.zeros(400)
+        prof[95:105] = 0.12
+        prof[200:212] = 0.2
+        prof[216:228] = 0.2
+        every = find(prof, 0.1)
+        self.assertGreater(len(every), 5)
+        self.assertEqual(original_grid.ink_flanked_valleys(find, 50)(prof, 0.1), [i for i in every if 212 <= i <= 215])
+        with original_grid.detection_scale(1.7, frame_search=False):
+            self.assertIsNot(ocr_scan.segmentation.find_valleys, find)
+        self.assertIs(ocr_scan.segmentation.find_valleys, find)
+        with original_grid.detection_scale(1.7):
+            self.assertIs(ocr_scan.segmentation.find_valleys, find)
+
+    def test_ridge_peaks_split_two_rules_joined_by_steep_paths(self):
+        # @1794's bottom in the contrast mask: the thin rule (1.14), paths hopping across the paper
+        # between (0.59-0.75) and the thick rule's flat top (1.19) form one run of ridge positions. Each
+        # rule is a peak of its own and a thick rule's flat top is one; a bump lower than the valley next
+        # to a higher neighbour is not a line.
+        import original_frame
+        best = np.full(30, -10.0)
+        best[5:10] = [0.89, 1.13, 1.14, 1.03, 0.69]
+        best[11:13] = [0.59, 0.59]
+        best[14:17] = [0.72, 0.75, 0.74]
+        best[17:30] = [0.97, 1.16, 1.17, 1.18, 1.18, 1.18, 1.18, 1.19, 1.18, 1.18, 1.16, 1.08, 0.81]
+        run = [5, 6, 7, 8, 9, 11, 12, 14, 15, 16] + list(range(17, 30))
+        self.assertEqual(original_frame.ridge_peaks(run, best), [7, 24])
+        self.assertEqual(original_frame.ridge_peaks(run[11:], best), [24])
+        self.assertEqual(original_frame.ridge_peaks(run[:5], best), [7])
+        best[6:8] = [1.19, 1.19]   # two rules of one weight: the plateau counts once
+        self.assertEqual(original_frame.ridge_peaks(run, best), [6, 24])
+        # A lesser maximum counts only beside a stronger one, as a double rule's thin line beside its
+        # thick one (@481: a faint crease in the paper 54px under the thick rule).
+        far = np.full(70, -10.0)
+        far[5:10] = [0.7, 1.0, 0.7, 0.1, 0.1]
+        far[21:26] = [0.1, 0.5, 0.6, 0.5, 0.1]
+        far[60:65] = [0.1, 0.5, 0.6, 0.5, 0.1]
+        self.assertEqual(original_frame.ridge_peaks(list(range(5, 65)), far), [6, 23])
+
+    def test_ridge_lines_take_no_path_steeper_than_any_printed_rule(self):
+        # @1134: in the absolute mask a path at slope -0.08 hops across the thick bottom rule with core
+        # 0.65 (the thin rule above it has 0.96); taken for a rule it became the frame's bottom, 1.1 rows
+        # below the thin one. The steepest printed rule of every third page leans 0.05; the search
+        # limit itself (0.08) is where such paths live.
+        import original_frame
+        for slope, found in ((0.05, True), (0.06, True), (0.08, False)):
+            mask = np.zeros((600, 1130), np.uint8)
+            xs = np.arange(200, 975)
+            mask[np.rint(150 - slope * (xs - 587)).astype(int), xs] = 1
+            lines = original_frame.ridge_lines(mask, 1130 * 0.18, 1130 * 0.86, False)
+            self.assertEqual(bool(lines), found, slope)
+
+    def test_a_bundle_is_a_double_rule(self):
+        # @481's bottom in the absolute mask: two short steep paths (0.46, 0.35), the thin rule (0.81)
+        # and the thick one (0.92). Ordered inner line first, a weak line chained into the bundle would
+        # have been the frame's own rule (@522: a path leaning 100px across the page). A bundle is its
+        # strongest line and the strongest of those a thin rule's distance inside it.
+        import original_frame
+        def line(y, score, extent=4):
+            return {'a': 0.0, 'b': y, 'support': 0.9, 'flanks': [0.1, 0.0], 'score': score, 'extent': extent}
+        lines = [line(1699.7, 0.46), line(1706.5, 0.35), line(1726.2, 0.81), line(1741.9, 0.92), line(1798.3, 0.47),
+                 line(418.9, 1.18), line(435.9, 0.79), line(410.0, 0.5)]
+        with patch.object(original_frame, 'ridge_lines', lambda mask, lo, hi, vertical, **tolerance: lines):
+            tops, bottoms = original_frame.horizontal_bundles(np.zeros((1937, 1130), np.uint8), 1937, 1130)
+        self.assertEqual([[l['y'] for l in b] for b in tops], [[435.9, 418.9]])
+        self.assertEqual([[l['y'] for l in b] for b in bottoms], [[1726.2, 1741.9], [1798.3]])
+        # the two maxima of one thick rule (@764: 1.19 three px apart) are one rule
+        thick = [line(1738.0, 1.19, 3), line(1741.0, 1.19, 12), line(1724.0, 1.0)]
+        with patch.object(original_frame, 'ridge_lines', lambda mask, lo, hi, vertical, **tolerance: thick):
+            self.assertEqual([[l['y'] for l in b] for b in original_frame.horizontal_bundles(np.zeros((1937, 1130), np.uint8), 1937, 1130)[1]],
+                             [[1724.0, 1738.0]])
+        # the inner line is thin: the gap between the last two rows of text lies a thin rule's distance
+        # inside the bottom rule (@3400: 0.49, a run of 13), so does a text row's gap above the thick
+        # rule on @2160 (0.71, a run of 46); neither is the rule
+        gap = [line(1669.9, 0.49, 13), line(1692.8, 0.86, 8), line(1695.8, 0.55, 13), line(1709.9, 0.85, 29),
+               line(1731.9, 0.53, 6), line(1740.8, 0.52, 34)]
+        with patch.object(original_frame, 'ridge_lines', lambda mask, lo, hi, vertical, **tolerance: gap):
+            self.assertEqual([[l['y'] for l in b] for b in original_frame.horizontal_bundles(np.zeros((1937, 1130), np.uint8), 1937, 1130)[1]],
+                             [[1692.8]])
+        above = [line(1684.0, 0.71, 46), line(1704.0, 1.19, 11)]
+        with patch.object(original_frame, 'ridge_lines', lambda mask, lo, hi, vertical, **tolerance: above):
+            self.assertEqual([[l['y'] for l in b] for b in original_frame.horizontal_bundles(np.zeros((1937, 1130), np.uint8), 1937, 1130)[1]],
+                             [[1704.0]])
+
+    def test_side_rules_are_searched_over_the_span_the_frame_s_bundles_lend(self):
+        # @1212: a cropped page's worn left rule holds together over the full height of the frame, thick
+        # rules included, and comes apart between the thin ones (126px of unbroken trace against the 86
+        # required there, 81 against 84). The span is each bundle's inner line, or the thick rule's own
+        # run where that line is a lesser maximum of it (@1212); a bundle of thin rules of their own
+        # (@2459, the faint rule beside the 版心) keeps the inner lines. The rules given bound the
+        # search unless a span is passed.
+        import original_frame
+        seen = []
+        def rules(mask, lo, hi, vertical, **tolerance):
+            seen.append((lo, hi))
+            return [{'a': 0.0, 'b': 180.0, 'support': 1.0, 'score': 1.0, 'flanks': [0.0, 0.0], 'extent': 4}]
+        bottom = [{'y': 1726.2, 'score': 0.8, 'lesser': False}, {'y': 1741.9, 'score': 1.2, 'lesser': False}]
+        tops = ([{'y': 435.9, 'score': 0.79, 'lesser': False}, {'y': 418.9, 'score': 1.18, 'lesser': False}],
+                [{'y': 435.9, 'score': 0.79, 'lesser': True}, {'y': 418.9, 'score': 1.18, 'lesser': False}])
+        self.assertEqual(original_frame.search_span(tops[0], bottom), (435.9, 1726.2))
+        self.assertEqual(original_frame.search_span(tops[1], bottom), (418.9, 1726.2))
+        mask = np.zeros((1937, 1130), np.uint8)
+        with patch.object(original_frame, 'ridge_lines', rules):
+            lefts, rights = original_frame.side_rules(mask, tops[1][0], bottom[0], span=original_frame.search_span(tops[1], bottom))
+            self.assertEqual((len(lefts), len(rights)), (1, 0))
+            self.assertAlmostEqual(lefts[0]['x'], 180.0)   # taken at the inner rules' mid-height
+            original_frame.side_rules(mask, tops[0][0], bottom[0])
+        self.assertEqual(len(seen), 2)
+        self.assertAlmostEqual(seen[0][0], 418.9 + 1307.3 * 0.12)
+        self.assertAlmostEqual(seen[0][1], 1726.2 - 1307.3 * 0.12)
+        self.assertAlmostEqual(seen[1][0], 435.9 + 1290.3 * 0.12)
+
+    def test_original_1134_764_2052_and_2686_keep_their_outer_frame_on_the_rules(self):
+        # @1134: the two right bands' rows were refitted under a bottom rule 1.1 rows low and the last
+        # row fell outside the grid; @764: valleys of the blank bands squeezed the lattice (left edge
+        # 44px inside the rule); @2052: the baseline's outer lines lay 0.24 small column into the 版心,
+        # its rows 13px under the top rule at the right end; @2686: the blank bands kept the legacy
+        # frame's rows, 0.5 row below the rule.
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        for page, left, right, axes, first_bottom, last_bottom in ((1134, 115.4, 1650, '', 2916, 2922),
+                                                                  (764, 110, 1632, 'x', 2931, 2924),
+                                                                  (2052, 122, 1632, 'x', 2934, 2911),
+                                                                  (2686, 92, 1625, 'x', 2939, 2910)):
+            path, _ = scan_source.resolve_source(page, allow_unlisted=True)
+            with Image.open(path) as image:
+                grid = original_grid.scan_original(image.convert('RGB'))
+            xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
+            self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], axes, page)
+            self.assertAlmostEqual(xs[0], left, delta=6, msg=page)
+            self.assertAlmostEqual(xs[-1], right, delta=6, msg=page)
+            self.assertAlmostEqual(grid['bands'][0][3], first_bottom, delta=8, msg=page)
+            self.assertAlmostEqual(grid['bands'][-1][3], last_bottom, delta=8, msg=page)
+            self.assertEqual(grid['frame']['diagnostics'].get('frame_rows'), None if page == 1134 else list(range(8)), page)
+
+    def test_original_1134_1794_and_1212_rest_their_frame_on_the_thin_rules(self):
+        # @1134: the contrast mask has no left rule, and the absolute mask's bottom bundle began with a
+        # path hopping across the thick rule; the thin rule was lost in the thick one's run.
+        # @1794: steep paths join the thin rule to the thick one 11px below; the higher one alone was
+        # kept and the frame dropped to the thick rule. @1212: a cropped page whose worn left rule is
+        # found over the frame's whole height only.
+        import original_frame, scan_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        for page, right_corner, left_corner, left_x in ((1134, 2917, 2906, 123), (1794, 2884, 2908, 85), (1212, 2922, 2904, 108)):
+            path, _ = scan_source.resolve_source(page, allow_unlisted=True)
+            with Image.open(path) as image:
+                width, height = image.size
+                normalized = image.convert('RGB').resize((1130, round(height * 1130 / width)), Image.Resampling.BICUBIC)
+                gray = np.asarray(normalized.convert('L'))
+            sx, sy = width / gray.shape[1], height / gray.shape[0]
+            # the hint is the legacy frame, as the scan passes it
+            legacy = scan_grid.band_boxes(gray, gray.shape[1], gray.shape[0])
+            hint = [legacy[-1][0], np.mean([b[1] for b in legacy]), legacy[0][2], np.mean([b[3] for b in legacy])]
+            detail = {}
+            frame = original_frame.find_frame(gray, hint, detail)
+            self.assertLessEqual(detail['best']['bottom']['extent'], 9, page)
+            quad = np.asarray(frame['quad'])
+            bottom = quad[2:, 1] * sy
+            self.assertAlmostEqual(bottom[0], right_corner, delta=6, msg=page)
+            self.assertAlmostEqual(bottom[1], left_corner, delta=6, msg=page)
+            self.assertAlmostEqual(quad[[0, 3], 0].mean() * sx, left_x, delta=6, msg=page)   # the left rule's mean x
+
+    def test_original_1794_title_leaf_is_a_page_without_small_text(self):
+        # 卯集上's title leaf had its bottom on the thick rule, 24px under the thin one, and passed
+        # for a page with small text by the strokes of its seals: six cells in its two right bands, a
+        # run of four (the OCR read the stamps as "10", "HOE", "国"). With its rows on the thin rules
+        # the same strokes leave three cells in no run of two, and the title's own are large glyphs:
+        # no small text, as @792 is. The detector keeps no rule for seals; a page with one is tagged by
+        # hand. The leaf's frame itself is still found on the thin rules (the test above).
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        path, _ = scan_source.resolve_source(1794, allow_unlisted=True)
+        with Image.open(path) as image:
+            grid = original_grid.scan_original(image.convert('RGB'))
+        self.assertEqual(grid['kind'], 'no_small_text')
+        self.assertEqual(grid['bands'], [])
+
+    def test_original_3190_and_3400_rest_their_frame_on_printed_rules(self):
+        # @3190: the shade along the lower edge of the page (0.51) makes a frame a little taller than
+        # the thin rules' own, so nearer the expected aspect, and it scored above it; the rows refitted
+        # under it ended 1.9 rows low. A frame on lines weaker than any printed rule stands only when
+        # no other does. @3400: the gap between the last two rows of text (0.49, a run of 13 positions)
+        # is no thin rule inside the bottom rule. Both keep the legacy rows.
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        for page, last_bottom in ((3190, 2909.2), (3400, 2896.2)):
+            path, _ = scan_source.resolve_source(page, allow_unlisted=True)
+            with Image.open(path) as image:
+                grid = original_grid.scan_original(image.convert('RGB'))
+            self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], '', page)
+            self.assertNotIn('frame_rows', grid['frame']['diagnostics'], page)
+            self.assertAlmostEqual(grid['bands'][-1][3], last_bottom, delta=1, msg=page)
+
     def test_rule_tilt_is_the_difference_between_the_side_rules_slopes(self):
         # Paper tilt moves both rules together and perspective by like amounts either way: no tilt. One
         # rule leaning on its own counts, whichever side and direction; @2958's frame leans 0.0335.
@@ -1047,6 +1390,25 @@ class ScanGridTests(unittest.TestCase):
             self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], 'y', kwargs)
             self.assertEqual(grid['frame']['diagnostics']['rescued']['kept_baseline'][1], kept, kwargs)
             self.assertAlmostEqual(grid['bands'][-1][0], 108, msg=kwargs)
+
+    def test_original_a_kept_baseline_keeps_its_rows_from_a_frame_on_no_printed_rule(self):
+        # @3075: the frame found in the spine's shadow leans (0.035), so the baseline's columns stay;
+        # its bottom is a line of text 1.7 small rows above the rule, so its rows stay as well (the
+        # frame's took the bottom of the page with them). On printed rules the rows are still repaired:
+        # from thin rules rule to rule, from thick ones by the lattice fitted inside the frame.
+        frame_x, baseline_x, tilt = (91, 1708), (108, 1704), 82 / (2918 - 682)
+        for kwargs, axes, bottom, frame_rows, prepared in (
+                ({'rule_scores': (1.0, 0.52)}, '', 3150, None, [True]),
+                ({'extents': (3, 3)}, 'y', 2918, list(range(8)), [True, False]),
+                ({}, 'y', 2916, None, [True, False])):
+            with self.subTest(**kwargs):
+                grid, calls = self._scan_original_with(3150, frame_x, baseline_x, frame_x, tilt=tilt, baseline_lines=12,
+                                                       frame_lines=0, detail_best=True, **kwargs)
+                self.assertEqual([call is None for call in calls], prepared)
+                self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], axes)
+                self.assertEqual(grid['frame']['diagnostics'].get('frame_rows'), frame_rows)
+                self.assertAlmostEqual(grid['bands'][0][3], bottom, delta=0.5)
+                self.assertAlmostEqual(grid['bands'][-1][0], 108)
 
     def test_original_a_parallel_frame_still_moves_the_columns_however_few_lines_its_fit_finds(self):
         # @616: the frame is right and its fit reads 0 of 17 lines on valleys (the valley fit inside
@@ -1314,26 +1676,33 @@ class ScanGridTests(unittest.TestCase):
         # 06_午集: the rule beside the 版心 is lost or wrong and no other frame is decisive. @3072
         # reads as a 部封面 inside the wrong frame (thirteen small cells beside large rows in six
         # bands) though 1929 strokes of small text cover the page; its baseline's twelve lines keep
-        # their columns. @3075 has no frame at all. On @3080, @3088 and @3118 the baseline's own lines
-        # are too few to keep it by evidence and its columns stand alone. @2995 has neither a frame
-        # nor a baseline: the rejection stands.
+        # their columns, and the frame now found agrees with them. @3075's frame is found in the
+        # spine's shadow: its side rules lean, its bottom is a line of text; the baseline's columns
+        # and rows stay. On @3080 the baseline's own lines are too few to keep it by evidence and its
+        # columns stand alone; on @3088 and @3118 the frame agrees with the baseline. @2995 has
+        # neither a frame nor a baseline: the rejection stands.
         import original_grid, original_frame, scan_source
         from crawl.kangxi_page_map import ORIGINAL_DIR
         if not ORIGINAL_DIR.is_dir():
             self.skipTest('原始扫描图目录未挂载')
-        for page, left, right, rescued in ((3072, 93.0, 1653.0, 'kept_baseline'), (3075, 229.8, 1773.0, 'baseline_only'),
-                                           (3080, 103.2, 1623.0, 'baseline_only'), (3088, 79.9, 1635.0, 'baseline_only'),
-                                           (3118, 114.3, 1633.0, 'baseline_only')):
+        for page, left, right, rescued in ((3072, 93.0, 1653.0, None), (3075, 229.8, 1773.0, 'kept_baseline'),
+                                           (3080, 103.2, 1623.0, 'baseline_only'), (3088, 79.9, 1635.0, None),
+                                           (3118, 114.3, 1633.0, None)):
             with self.subTest(page=page):
                 path, _ = scan_source.resolve_source(page, allow_unlisted=True)
                 with Image.open(path) as image:
                     grid = original_grid.scan_original(image.convert('RGB'))
-                self.assertIn(rescued, grid['frame']['diagnostics']['rescued'], grid.get('reason'))
+                if rescued:
+                    self.assertIn(rescued, grid['frame']['diagnostics']['rescued'], grid.get('reason'))
+                else:
+                    self.assertNotIn('rescued', grid['frame']['diagnostics'])
+                self.assertEqual(grid['frame']['diagnostics']['repaired_axes'], '')
+                self.assertNotIn('frame_rows', grid['frame']['diagnostics'])
                 xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
                 self.assertAlmostEqual(xs[0], left, delta=6)
                 self.assertAlmostEqual(xs[-1], right, delta=6)
         path, _ = scan_source.resolve_source(2995, allow_unlisted=True)
-        with Image.open(path) as image, self.assertRaisesRegex(original_frame.Reject, 'internal boundaries cross'):
+        with Image.open(path) as image, self.assertRaisesRegex(original_frame.Reject, '字格未覆盖实测版框'):
             original_grid.scan_original(image.convert('RGB'))
 
     def test_original_unframed_page_is_an_endpaper_or_a_cover_by_the_centre_of_the_page(self):

@@ -6,21 +6,37 @@ import cv2, numpy as np
 from PIL import Image, ImageDraw
 
 
+def rule_inset_bands(bands, rule_bands, inset):
+    """Bands whose rows are the frame's rules (`frame_rows` in the grid's frame diagnostics), begun and
+    ended `inset` px inside: at the rules' inner edge. Other bands as they are."""
+    out = [list(b) for b in bands]
+    for bi in rule_bands:
+        if 0 <= bi < len(out):
+            out[bi][1] += inset
+            out[bi][3] -= inset
+    return out
+
+
 def recognition_inputs(image_path, grid, chunk_rows=6):
     g = grid
     rgb = Image.open(image_path).convert("RGB")
     gray = np.asarray(rgb.convert("L"))
     s = rgb.width / 1130
+    # A band with the rules' rows begins and ends on a rule's centre line, and its first and last crop
+    # would carry half the rule to the recognizer (@2055: 菝 read 拔). Crops begin at the rule's inner
+    # edge, 3px of the normalized page in from its centre, as they do on a frame's fitted rows.
+    rule_bands = ((g.get("frame") or {}).get("diagnostics") or {}).get("frame_rows") or []
+    bands = rule_inset_bands(g["bands"], rule_bands, round(3 * s))
     background = cv2.GaussianBlur(gray.astype(np.float32), (0, 0), 15 * s)
     ink = ((gray < background - 30) & (gray < 160)).astype(np.uint8) * 255
-    ch = np.median([(b[3] - b[1]) / 24 for b in g["bands"]])
-    cw = np.median([(b[2] - b[0]) / 2 for b in g["bands"]])
+    ch = np.median([(b[3] - b[1]) / 24 for b in bands])
+    cw = np.median([(b[2] - b[0]) / 2 for b in bands])
     vertical = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((max(3, round(ch * 2.2)), 1), np.uint8))
     horizontal = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((1, max(3, round(cw * 2.5))), np.uint8))
     rules = cv2.dilate(vertical | horizontal, np.ones((3, 3), np.uint8))
     ink[rules > 0] = 0
     inkim = Image.fromarray(ink)
-    segs = segments(g["bands"], g["blank_cells"], g["large_rows"])
+    segs = segments(bands, g["blank_cells"], g["large_rows"])
     crops = []
     owners = []
     skipped = []

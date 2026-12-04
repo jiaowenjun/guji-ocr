@@ -23,9 +23,11 @@ def detection_scale(ratio, *, frame_search=True):
 
     The HTTP bridge runs a separate process per request. Batch callers must scan
     sequentially in each process, as with the existing segmentation module.
+    Without a frame search (a fit inside a measured frame), valleys count only
+    with ink on both sides.
     """
     seg = ocr_scan.segmentation
-    old = seg.PITCH_RANGE, seg.SMOOTH_K, seg.SNAP_TOL, seg.frame_candidates
+    old = seg.PITCH_RANGE, seg.SMOOTH_K, seg.SNAP_TOL, seg.frame_candidates, seg.find_valleys
     seg.PITCH_RANGE = tuple(v * ratio for v in old[0])
     seg.SMOOTH_K = max(3, round(old[1] * ratio))
     seg.SNAP_TOL = old[2] * ratio
@@ -33,14 +35,37 @@ def detection_scale(ratio, *, frame_search=True):
         seg.frame_candidates = lambda dark, expected_w=960, **kw: old[3](
             dark, round(expected_w * ratio), **kw
         )
+    else:
+        seg.find_valleys = ink_flanked_valleys(seg.find_valleys, round(0.6 * old[0][0] * ratio))
     try:
         yield
     finally:
-        seg.PITCH_RANGE, seg.SMOOTH_K, seg.SNAP_TOL, seg.frame_candidates = old
+        seg.PITCH_RANGE, seg.SMOOTH_K, seg.SNAP_TOL, seg.frame_candidates = old[:4]
+        seg.find_valleys = old[4]
 
 
-def cells(gray, bands):
-    protected = ocr_scan.protected_rows(gray, bands)
+def ink_flanked_valleys(find, reach, level=0.04):
+    """find_valleys for a fit inside a measured frame: a valley is the gap between two columns of ink,
+    so it counts only with ink within `reach` px on both sides in the block's ink profile. In the blank
+    part of a page the smoothed profile is zero between the rules and has a local minimum every few
+    dozen pixels; taken for column lines they squeeze the lattice (@764: only the two right bands carry
+    text, 13 such valleys left of them, pitch 186 for a frame of 192 and the left edge 44px inside the
+    rule)."""
+
+    def framed(prof, med):
+        return [
+            i
+            for i in find(prof, med)
+            if prof[max(0, i - reach) : i + 1].max() >= level and prof[i : i + reach + 1].max() >= level
+        ]
+
+    return framed
+
+
+def cells(gray, bands, lattice=None):
+    """The grid on `bands`. lattice: the rows the text sits on, where the bands carry the rules' rows
+    instead (see assemble); the large and centred glyphs are located on it."""
+    protected = ocr_scan.protected_rows(gray, lattice or bands)
     return {
         "ok": True,
         "width": gray.shape[1],
@@ -240,6 +265,53 @@ def text_beyond_grid(dark, bands, quad):
     return best
 
 
+BLANK_BAND = 0.001
+
+
+def band_text(dark, box):
+    """Share of a band's area that carries ink other than rules and specks. A horizontal rule counts
+    for none wherever it lies in the band: a fragment of the thin rule inside a fitted row edge
+    decided a band that carries no text (@764)."""
+    left, top, right, bottom = (int(round(v)) for v in box)
+    strip = (
+        dark[max(0, top + 3) : min(dark.shape[0], bottom - 3), max(0, left + 3) : min(dark.shape[1], right - 3)] > 0
+    ).astype(np.uint8)
+    if not strip.size or not strip.any():
+        return 0.0
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(strip, connectivity=8)
+    keep = np.ones(count, bool)
+    keep[0] = False
+    for i in range(1, count):
+        x, y, w, h, area = stats[i]
+        if area < 6 or h >= 150 or (h >= 60 and w <= 4) or (w >= 60 and h <= 20):
+            keep[i] = False
+    return float(keep[labels].mean())
+
+
+def frame_rules(frame):
+    """The top and bottom rule of a chosen frame that rests on thin ones (not on a thick outer
+    rule): a thick rule's ridge run is eleven positions or more, a thin one's at most nine. Else None."""
+    if not frame or max(frame["top"].get("extent", 99), frame["bottom"].get("extent", 99)) > original_frame.THIN_RUN:
+        return None
+    return frame["top"], frame["bottom"]
+
+
+def printed_rules(frame):
+    """The top and bottom rule of a chosen frame that rests on printed ones, thin or thick
+    (`original_frame.printed`). Else None."""
+    if not frame or not (original_frame.printed(frame["top"]) and original_frame.printed(frame["bottom"])):
+        return None
+    return frame["top"], frame["bottom"]
+
+
+def rule_rows(rules, box, sx, sy):
+    """A measured frame's top and bottom rule where they cross a band's centre, in page pixels: the
+    rules' centre lines, where the row lattice runs rule to rule. (The frame's quad is the rules'
+    inner edge, 3px in.)"""
+    x = (box[0] + box[2]) / 2 / sx
+    return [(rule["a"] * x + rule["b"]) * sy for rule in rules]
+
+
 def valley_lines(located):
     """How many of a legacy baseline's 17 lines sit on ink valleys; None without a measurement."""
     evidence = str(located.get("diagnostics", {}).get("lines_evidence", ""))
@@ -401,6 +473,9 @@ def _scan_original(image, *, rings=False):
             float(np.mean([b[3] for b in boxes])) / sy,
         ]
     normalized_gray = np.asarray(normalized.convert("L"))
+    # the text's rows of the grid last assembled, where its bands carry the rules' rows
+    text = {"rows": None}
+
     def reject(grid, reason):
         # A blank leaf or a 部封面 has no small text to align whatever check stops it (@1399:
         # bleed-through read as four small cells; @792: strokes of the title read as five; @1154:
@@ -411,16 +486,37 @@ def _scan_original(image, *, rings=False):
             raise NoSmallText(reason)
         raise Reject(reason)
 
-    def assemble(quad, evidence, fitted, lines, keep_columns=False, moved=False):
+    def assemble(quad, evidence, fitted, lines, keep_columns=False, moved=False, rules=None, rows=True):
         dx, dy = frame_delta(baseline["bands"], quad) if baseline else (float("inf"), float("inf"))
-        repair_y = dy > 0.55
+        # rows: whether a vertical repair may take the frame's fitted lattice. The caller keeps the
+        # baseline's columns because the frame is not the printed one: a frame not resting on printed
+        # rules lends no rows either (@3075: a frame found in the spine's shadow ends on a line of text
+        # 1.7 small rows above the rule, and its rows took the bottom of the page with them).
+        repair_y = dy > 0.55 and rows
+        baseline_lines = valley_lines(located)
+        # Text never lies outside the inner rule: columns reaching past it into the margin or
+        # the 版心 are repaired from a smaller gap (@1813: rightmost 0.40 small column outside),
+        # and from one of 0.2 small column when the frame's own lattice reaches its rules with
+        # clearly more support than the baseline's (@2052: the outer lines lie 0.24 and 0.16 small
+        # columns outside the rules, 12 lines against the baseline's 9).
+        beyond_rule = baseline and (
+            overhang(baseline["bands"], quad) > 0.3
+            or (
+                overhang(baseline["bands"], quad) > 0.2
+                and reaches_rules(fitted, quad)
+                and baseline_lines is not None
+                and lines >= baseline_lines + 3
+            )
+        )
         # A baseline whose frame misses the measured rules vertically came from weak legacy
         # line evidence; its columns are no better, so a smaller horizontal gap is repaired too
         # (@1717: bottom 2.7 rows off, rightmost column 0.33 small column short of the rule).
-        # Text never lies outside the inner rule: columns reaching past it into the margin or
-        # the 版心 are repaired from a smaller gap (@1813: rightmost 0.40 small column outside).
-        repair_x = dx > 0.55 or (repair_y and dx > 0.2) or (baseline and overhang(baseline["bands"], quad) > 0.3)
-        baseline_lines = valley_lines(located)
+        repair_x = dx > 0.55 or (repair_y and dx > 0.2) or bool(beyond_rule)
+        if beyond_rule and overhang(baseline["bands"], quad) <= 0.3:
+            evidence["lattice"] = {
+                "overhang": round(overhang(baseline["bands"], quad), 3),
+                "valley_lines": [baseline_lines, lines],
+            }
         if (
             baseline
             and not repair_x
@@ -461,6 +557,18 @@ def _scan_original(image, *, rings=False):
             # The frame's own lines found no valley to stand on: it cannot overrule the baseline's columns.
             repair_x = False
         frame = body_frame.BodyFrame(quad, "original-rules", "inner-rule", diagnostics=evidence)
+        frame_rows = []
+        # A frame on thin rules carries the row lattice rule to rule (@540: so divided, the 24 rows fall
+        # on the gaps between the text rows). Fitted to the ink the lattice shrinks from both rules, whose
+        # ink is no row boundary (@513: tops 12-15px inside), and the legacy rows are not always better
+        # (@2052: 13px under the top rule at the right end of a page leaning 43px). Only a frame resting
+        # on thin rules lends its rows: on a thick one they would lie outside the printed frame.
+        # The ink is still read on the rows the rules replace (text_rows): a headword is 1.9 rows of
+        # text from a quarter row into its cell, and the rules divide the page half a row gap above the
+        # text's own division; on the rules' rows it ends 0.04 row past the two-row cell a scan allows
+        # (@681 勇, @1695 弈 lost, @853 a line of small text taken for one). On the lattice fitted to the
+        # ink, or the legacy one, it is found as before.
+        text_rows = None
         if repair_x or repair_y:
             with detection_scale(sx, frame_search=False):
                 boxes = band_boxes(gray, w, h, prepared=frame)
@@ -468,16 +576,45 @@ def _scan_original(image, *, rings=False):
                 for i, box in enumerate(boxes):
                     for j in ([0, 2] if not repair_x else []) + ([1, 3] if not repair_y else []):
                         box[j] = baseline["bands"][i][j]
-            grid = cells(gray, boxes)
+            if rules:
+                text_rows = [list(box) for box in boxes]
+                grid = cells(gray, boxes, text_rows)
+                for i, box in enumerate(boxes):
+                    box[1], box[3] = rule_rows(rules, box, sx, sy)
+                    frame_rows.append(i)
+            else:
+                grid = cells(gray, boxes)
         else:
             grid = baseline
+            # A band without text has no rows of its own to keep (@2686: the blank bands at the end of a
+            # 集 kept the legacy frame's bottom, 0.5 row below the rule, under the thick one). The
+            # baseline itself stays as it is: it is what the caller falls back to.
+            bands = [list(box) for box in baseline["bands"]] if baseline else []
+            if baseline and rules:
+                blank = []
+                for box in bands:
+                    rows = rule_rows(rules, box, sx, sy)
+                    # judged between the rules themselves: a legacy row edge 40px past the rule would
+                    # otherwise read the thick rule under it as text
+                    blank.append(band_text(dark, [box[0], rows[0], box[2], rows[1]]) < BLANK_BAND)
+                if any(blank):
+                    # Where one band takes the rules' rows, all do: neighbours' edges on the rule and
+                    # 35px under it make a step no print has (@341).
+                    text_rows = [list(box) for box in baseline["bands"]]
+                    grid = cells(gray, bands, text_rows)
+                    for i, box in enumerate(bands):
+                        box[1], box[3] = rule_rows(rules, box, sx, sy)
+                        frame_rows.append(i)
+        # Every reading of the ink is taken on the text's rows, here and in the caller's rings; the
+        # bands leave on the rules'.
+        view = {**grid, "bands": text_rows} if text_rows else grid
         if not keep_columns:
             dx, dy = frame_delta(grid["bands"], quad)
             if dx > 0.65 or dy > 0.65:
-                reject(grid, f"字格未覆盖实测版框（横向 {dx:.2f}、纵向 {dy:.2f} 格）")
+                reject(view, f"字格未覆盖实测版框（横向 {dx:.2f}、纵向 {dy:.2f} 格）")
         # A frame disagreement is repaired only when the resulting internal boundaries
         # pass the same ink/valley check. Dense pages no longer fail solely for disagreeing.
-        scaled, bands, _ = image_at_detection_scale(image, grid)
+        scaled, bands, _ = image_at_detection_scale(image, view)
         check = structure(scaled, bands)
         if repair_x and baseline:
             q = np.asarray(quad)
@@ -489,28 +626,37 @@ def _scan_original(image, *, rings=False):
             window = max(3, round(sx * 11))
             coverage = float((np.convolve(profile, np.ones(window) / window, mode="same") > 0.05).mean())
             if coverage > 0.5 and check["paired_rows"] < 20:
-                reject(grid, "版框横向修正缺少平行小字列支持")
+                reject(view, "版框横向修正缺少平行小字列支持")
         if not check["reject_reason"]:
-            large, additions = supplemental_large(scaled, bands, grid["large_rows"])
+            large, additions = supplemental_large(scaled, bands, view["large_rows"])
             if additions:
-                grid["large_rows"] = large
-        grid, diagnostics = refine(image, grid)
+                view["large_rows"] = large
+        view, diagnostics = refine(image, view)
         if diagnostics["reject_reason"]:
-            reject(grid, diagnostics["reject_reason"])
+            reject(view, diagnostics["reject_reason"])
+        grid = view
+        if text_rows:
+            text_rows = [list(box) for box in grid["bands"]]
+            for box in grid["bands"]:
+                box[1], box[3] = rule_rows(rules, box, sx, sy)
+            view = {**grid, "bands": text_rows}
         # Sparse shifts must not move the outermost columns outside the measured frame.
         if not keep_columns:
             dx, dy = frame_delta(grid["bands"], quad)
             if dx > 0.65 or dy > 0.65:
-                reject(grid, "稀疏列调整后超出版框")
+                reject(view, "稀疏列调整后超出版框")
         frame.diagnostics.update(
             repaired_axes=("x" if repair_x else "") + ("y" if repair_y else ""),
             sparse_shifts=diagnostics["shifts"],
+            **({"frame_rows": frame_rows} if frame_rows else {}),
         )
+        text["rows"] = text_rows
         return frame, grid
 
     def measured():
         """The grid built on the measured frame, with its rescues; raises Reject when none holds."""
         detail = {}
+        rules = None
         try:
             evidence = find_frame(normalized_gray, hint, detail)
         except Reject as error:
@@ -534,7 +680,8 @@ def _scan_original(image, *, rings=False):
             fitted, lines = frame_lattice(dark, quad, sx)
 
         try:
-            frame, grid = assemble(quad, evidence, fitted, lines, False, bool(moved))
+            rules = frame_rules(detail.get("best"))
+            frame, grid = assemble(quad, evidence, fitted, lines, False, bool(moved), rules)
         except Reject:
             # The frame may be the one that is wrong. A rule beside the 版心 lost in the spine's
             # shadow leaves the absolute mask's edge of the shadow in its place, and a thick outer
@@ -551,7 +698,10 @@ def _scan_original(image, *, rings=False):
                 quad = [[x * sx, y * sy] for x, y in evidence.pop("quad")]
                 body_frame.validate_quad(quad, gray.shape)
                 fitted, lines = frame_lattice(dark, quad, sx)
-                frame, grid = assemble(quad, evidence, fitted, lines, False, bool(moved))
+                rules = frame_rules(detail.get("best"))
+                frame, grid = assemble(quad, evidence, fitted, lines, False, bool(moved), rules)
+            # A frame that is not the printed one lends neither its columns nor, unless it rests on
+            # printed rules, its rows (@3075: found in the spine's shadow, its bottom on a line of text).
             elif baseline and (rule_tilt(quad) > RULE_TILT or (lines <= 6 and (valley_lines(located) or 0) >= 10)):
                 evidence["rescued"] = {
                     "kept_baseline": [lines, valley_lines(located)],
@@ -559,7 +709,9 @@ def _scan_original(image, *, rings=False):
                 }
                 if rule_tilt(quad) > RULE_TILT:
                     evidence["rescued"]["rule_tilt"] = round(rule_tilt(quad), 4)
-                frame, grid = assemble(quad, evidence, fitted, lines, keep_columns=True)
+                best = detail.get("best")
+                frame, grid = assemble(quad, evidence, fitted, lines, keep_columns=True, rules=frame_rules(best),
+                                       rows=best is None or printed_rules(best) is not None)
             else:
                 # No frame decides: the caller may still fall back to the baseline's columns.
                 raise
@@ -568,9 +720,9 @@ def _scan_original(image, *, rings=False):
     def baseline_only(error):
         """The measured frame is wrong, weak or missing altogether and no other frame is decisive:
         the legacy baseline's columns stand on their own, held by assemble() to the same ink and
-        small-text checks as any grid (@3075 has no frame at all; @3080, @3088 and @3118: the frame's
-        fit found no valley to stand on and the baseline's own lines are too few to keep it by
-        evidence). Without a baseline the rejection stands."""
+        small-text checks as any grid (@3080, @3088 and @3118: the frame's fit found no valley to
+        stand on and the baseline's own lines are too few to keep it by evidence). Without a baseline
+        the rejection stands."""
         if not baseline:
             raise error
         boxes = baseline["bands"]
@@ -589,7 +741,9 @@ def _scan_original(image, *, rings=False):
         frame, grid = baseline_only(error)
     grid["frame"] = frame.public()
     if rings:
-        scaled, bands, scale = image_at_detection_scale(image, grid)
+        scaled, bands, scale = image_at_detection_scale(
+            image, {**grid, "bands": text["rows"]} if text["rows"] else grid
+        )
         found = ocr_scan.detect_rings(scaled, bands, ocr_scan.load_ring_labels())
         for ring in found:
             ring["x"] /= scale[0]
