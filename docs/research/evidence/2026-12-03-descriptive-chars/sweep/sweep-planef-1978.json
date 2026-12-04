@@ -1,0 +1,103 @@
+{
+  "tool": "tools/fonts/guji_font_sweep.py",
+  "tool_sha256": "8914abf61547aa79c603920cd4d3c0cbc654acdcbb356949e5884941716ea915",
+  "generated_at": "2026-12-03T23:25:25+08:00",
+  "ruler": {
+    "ink": "guji_pua_patch.norm_ink (128 grid, long side 120, centred)",
+    "distance": "guji_pua_patch.chamfer",
+    "render": {
+      "font_px": 220,
+      "canvas_px": 440,
+      "ink_below": 128
+    },
+    "from_codepoint": "U+2E80"
+  },
+  "queries": [
+    {
+      "name": "p1978-0",
+      "ink_box": [
+        155,
+        172
+      ],
+      "path": "/private/tmp/rare-chars/q/p1978-0.png",
+      "sha256": "c0bf63ebd1831ce6c72b982e1d5bd10ee06e15db2160c5a89b10bdaf3e5fe5a6"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "guji-planef.ttf",
+      "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "swept": 42520,
+      "blank": 5,
+      "seconds": 199.6,
+      "top": {
+        "p1978-0": [
+          {
+            "cp": "U+F2403",
+            "char": "󲐃",
+            "glyph": "uF2403",
+            "score": 1.8455
+          },
+          {
+            "cp": "U+F5199",
+            "char": "󵆙",
+            "glyph": "uF5199",
+            "score": 1.8541
+          },
+          {
+            "cp": "U+F565C",
+            "char": "󵙜",
+            "glyph": "uF565C",
+            "score": 1.861
+          },
+          {
+            "cp": "U+F463F",
+            "char": "󴘿",
+            "glyph": "uF463F",
+            "score": 1.8969
+          },
+          {
+            "cp": "U+F5167",
+            "char": "󵅧",
+            "glyph": "uF5167",
+            "score": 1.9059
+          },
+          {
+            "cp": "U+F5666",
+            "char": "󵙦",
+            "glyph": "uF5666",
+            "score": 1.9079
+          },
+          {
+            "cp": "U+F506B",
+            "char": "󵁫",
+            "glyph": "uF506B",
+            "score": 1.917
+          },
+          {
+            "cp": "U+F51B8",
+            "char": "󵆸",
+            "glyph": "uF51B8",
+            "score": 1.9223
+          },
+          {
+            "cp": "U+F4C75",
+            "char": "󴱵",
+            "glyph": "uF4C75",
+            "score": 1.9274
+          },
+          {
+            "cp": "U+F1832",
+            "char": "󱠲",
+            "glyph": "uF1832",
+            "score": 1.9292
+          }
+        ]
+      }
+    }
+  ],
+  "review_sheets": [],
+  "seconds": 199.6,
+  "note": "A ranking only. Each listed candidate needs review at large size, part by part, against the target; an empty result is \"not found in this sweep\", never proof of absence."
+}

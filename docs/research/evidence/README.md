@@ -1,5 +1,7 @@
 # 资料核查证据说明
 
+盘点证据：**[草稿页描述式生僻字符盘点](../2026-12-03-草稿頁描述式生僻字符盤點.md)**（141 个草稿页里 49 处 `〈…〉` 描述式、45 页；按原刻结构判为 A 2／B 16／C 8／D 23 处，只读盘点、未改 `.gj`／字体／注册表），证据在 [2026-12-03-descriptive-chars/](2026-12-03-descriptive-chars/README.md)：[tokens.json](2026-12-03-descriptive-chars/tokens.json)（49 条记录）、[字格表](2026-12-03-descriptive-chars/cells-1.png)、[上下文条](2026-12-03-descriptive-chars/context-1.jpg)、审计图 `audit/`（原刻裁片｜判定码位的字体字形｜字头字形）、planef 同形字粗扫 `sweep/`、IDS 检索输出 `ids-search/`、格线与最终位置 `grids.json`／`final_boxes.json`、脚本 `scripts/`。
+
 新增字体证据：**[U+22FF9 𢿹 补录报告](../research/2026-12-03-U+22FF9𢿹补录报告.md)**（@2798 殺(五) 古文行七形之第三形，大字第十五例；**同线六兄弟全在库的高度归一**——六比例中位定标；补齐后古文行七形全部在库），对应 [补前快照](u22ff9/audit.json)、[写入核验](u22ff9/patch-verification.json)、[浏览器验收](u22ff9/browser.json)、[粗字形干跑](u22ff9/dry-run.json) 与 [复核图](../figures/u22ff9/)。
 新增字体证据：**[U+2356A 𣕪 补录报告](../research/2026-12-03-U+2356A𣕪补录报告.md)**（@2574 楚(五) 古文唯一一形，大字第十四例；四源一致无转录分歧；同档两成员按偶数规则取 楙 为主锚；⿴林X 同族近亲的判读），对应 [补前快照](u2356a/audit.json)、[写入核验](u2356a/patch-verification.json)、[浏览器验收](u2356a/browser.json)、[粗字形干跑](u2356a/dry-run.json) 与 [复核图](../figures/u2356a/)。
 新增字体证据：**[U+E816 补录报告](../research/2026-12-03-U+E816补录报告.md)**（@2406 有(二) 古文唯一一形，大字第十三例·**首例厂商 PUA 码位**（站方 guwen 与 plane0 上游中华书局宋体同码；ctext 转录 U+20087 𠂇 分歧按先例入档不改码）；**锚字首次跨页**（@2407 对面页八字头），同档三成员取居中 𣍡 为主锚），对应 [补前身份／同形字搜索／校准快照](ue816/audit.json)、[写入核验](ue816/patch-verification.json)、[浏览器验收](ue816/browser.json)、[粗字形干跑](ue816/dry-run.json) 与 [检查点复核图](../figures/ue816/)。
