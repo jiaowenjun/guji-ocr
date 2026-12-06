@@ -30,6 +30,9 @@ def main():
     blob = {n: subprocess.run(['git', 'rev-parse', f'HEAD:apps/guji-preview-grid/public/fonts/{n}'], cwd=str(REPO), capture_output=True, text=True).stdout.strip()
             for n in ('guji-plane0.ttf', 'guji-plane2.ttf')}
     stamps = browser['check']['cache_stamps']
+    commit = (verify.get('git_commits') or {}).get('font_and_evidence')
+    commit_phrase = f'字体提交：`{commit}`；文档回填提交为回填提交自身（不自引）。' if commit else '字体提交与文档回填提交：**待提交**。'
+    commit_cell = f'`{commit}`' if commit else '待提交'
     assert stamps[1].endswith('e739-1') and stamps[2].endswith('31ecb-1'), stamps
     reg = json.loads((REPO / 'apps/guji-preview-grid/src/pua-registry.json').read_text())
     at = min(h['at'] for g in reg['glyphs'] if g['cp'] >= 'E720' for h in g['history'])
@@ -60,7 +63,7 @@ def main():
 - **补字工具改了一处**：`guji_pua_patch.py` 新增字位的 vmtx 原来照抄锚字 㐺 的，现在配方里给了就用配方的（既有配方都是 `[1024, 22]`，结果不变）。
 - 应用渲染（无头 Chrome，对着应用自己的 `@font-face` 与新缓存戳）：{browser['check']['passed']}/{browser['check']['total']} 通过——单一族与小字栈的画布墨迹相同、页面直排与横排都有墨迹、220 px 墨迹对字体文件渲染的平均最近距离 ≤ 1.2 格。**正文 `.gj` 没有改**（47 处描述式仍在 44 页草稿里，替换另行请示），所以页面上还看不到这些字。
 - 工程回归：{regression['summary'].rstrip('。')}。
-- 缓存戳 plane0 `?v={stamps[1]}`（原串后接 `e720-1-…-e739-1`）、plane2 `?v={stamps[2]}`。字体提交与文档回填提交：**待提交**。回滚点＝按 `{p0['sha256_before'][:8]}…`、`{p2['sha256_before'][:8]}…` 命名的备份。
+- 缓存戳 plane0 `?v={stamps[1]}`（原串后接 `e720-1-…-e739-1`）、plane2 `?v={stamps[2]}`。{commit_phrase}回滚点＝按 `{p0['sha256_before'][:8]}…`、`{p2['sha256_before'][:8]}…` 命名的备份。
 - **[完整报告]({REPORT})** · [证据说明]({EV}/README.md) · [补前审计]({EV}/audit.json) · [同形字搜索 A]({EV}/shape-sweep-A.json)／[B]({EV}/shape-sweep-B.json)／[复核]({EV}/sweep-review.json) · [部件形]({EV}/forms.json) · [干跑]({EV}/dry-run.jsonl) · [写入]({EV}/patch-results.jsonl) · [机器验证]({EV}/patch-verification.json) · [浏览器渲染]({EV}/browser.json)
 
 """
@@ -85,7 +88,7 @@ def main():
            f"| guji-plane0.ttf + guji-plane2.ttf；系统未同步；plane0 SHA `{p0['sha256_before']}`→`{p0['sha256_after']}`，{p0['bytes_before']:,}→{p0['bytes_after']:,} B；plane2 `{p2['sha256_before']}`→`{p2['sha256_after']}`，{p2['bytes_before']:,}→{p2['bytes_after']:,} B "
            f"| chamfer {min(cham)}–{max(cham)}（闸＝各字读数＋0.25 上取 0.5，回归绊线）；plane0 cmap {p0['cmap_before']:,}→{p0['cmap_after']:,}、glyphOrder {p0['glyph_order_before']:,}→{p0['glyph_order_after']:,}；plane2 cmap {p2['cmap_before']:,}→{p2['cmap_after']:,}、glyphOrder {p2['glyph_order_before']:,}→{p2['glyph_order_after']:,}；"
            f"既有字形／度量逐字节相同（对按哈希命名的补前备份）；31 个字与冻结配方重放相同；干跑 31／31；无头 Chrome {browser['check']['passed']}/{browser['check']['total']}；{regression['summary']} "
-           f"| 待提交 | [补录报告]({REPORT}) |")
+           f"| {commit_cell} | [补录报告]({REPORT}) |")
     r = r.replace(anchor, row + '\n' + anchor)
     # hash baseline
     old0 = "- `apps/guji-preview-grid/public/fonts/guji-plane0.ttf`（17,262,200 B，"

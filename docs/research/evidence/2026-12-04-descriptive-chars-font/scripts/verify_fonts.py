@@ -107,7 +107,10 @@ def main():
     out['tool_results'] = {mode: load(f'{mode}.jsonl') for mode in ('dry-run', 'patch-results')}
     out['all_passed'] &= all(r['returncode'] == 0 for r in out['tool_results']['dry-run']) and len(out['tool_results']['dry-run']) == 31 \
         and all(r['returncode'] == 0 for r in out['tool_results']['patch-results']) and len(out['tool_results']['patch-results']) == 31
-    (EVID / 'patch-verification.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
+    prev = EVID / 'patch-verification.json'
+    if prev.exists():          # the commit hashes are entered by hand after the commit; a rerun must not drop them
+        out['git_commits'] = json.loads(prev.read_text()).get('git_commits')
+    prev.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
     for b, r in out['fonts'].items():
         print(b, {k: v for k, v in r.items() if isinstance(v, bool)}, r.get('sha256_after', '')[:12], r.get('bytes_after'))
     print('dry-run records', len(out['tool_results']['dry-run']), 'write records', len(out['tool_results']['patch-results']), 'ALL PASSED' if out['all_passed'] else 'NOT PASSED')
