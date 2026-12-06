@@ -1,9 +1,9 @@
 import os as _os; WORK=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # 证据目录（数据文件所在；脚本原先在 /tmp/rare-chars 里运行）
 import json, os, sys
 sys.path.insert(0,WORK)
-from final_pos import FINAL, CENTRE
+from final_pos import FINAL
 from PIL import Image, ImageDraw, ImageFont
-import importlib, final_pos; importlib.reload(final_pos); FINAL=final_pos.FINAL; CENTRE=final_pos.CENTRE
+import importlib, final_pos; importlib.reload(final_pos); FINAL=final_pos.FINAL
 OUT=WORK+'/sheets'; os.makedirs(OUT,exist_ok=True)
 placed=json.load(open(WORK+'/placed.json'))
 grids={int(k):v for k,v in json.load(open(WORK+'/grids.json')).items()}
@@ -37,10 +37,7 @@ items=[]
 for page,lst in sorted(FINAL.items()):
     g=grids[page]; im=Image.open(g['image']).convert('RGB')
     for (k,bi,col,row) in lst:
-        if k in CENTRE.get(page,{}):
-            w=CENTRE[page][k]; a,b_=(row if isinstance(row,tuple) else (row,row)); l,t,r,b=g['bands'][bi]; cw=(r-l)/2; ch=(b-t)/24
-            mid=l+cw; box=[mid-w/2*cw, t+a*ch, mid+w/2*cw, t+(b_+1)*ch]; col='mid'
-        elif isinstance(row,tuple):
+        if isinstance(row,tuple):
             a,b_=row; box=cell_box(g,bi,col,a); box2=cell_box(g,bi,col,b_); box=[box[0],box[1],box[2],box2[3]]  # 首末行都含
         else:
             box=cell_box(g,bi,col,row)

@@ -68,6 +68,7 @@ CAT_TXT = {'A': 'A 不是生僻字 → 改回普通文字', 'B': 'B Unicode 已�
            'C': 'C Unicode 已收 → 模擬補錄進 plane2 副本', 'D': 'D Unicode 未收 → 模擬補錄進 plane0 副本（私有區）'}
 tokens = []
 for r in R:
+    if r['category'] == 'A': continue      # user's ruling (2026-12-04): @2494 holds no rare character — left untouched, nothing to review
     cands = [e for e in PI['replacements'] if e['page'] == r['page'] and e['before'] == r['token']]
     tokens.append((r, cands[r['occurrence']] if r['occurrence'] < len(cands) else cands[0]))
 CS = 60; K = 4
@@ -78,6 +79,9 @@ def render_cell(dr, rend, c, W, y, size=None):
     else: dr.text((W//2, y+CS//2), '?', font=HAN, fill=(180, 0, 0), anchor='mm')
 STRIP = set('。，；·":：、《》─')          # GUJI_PROFILE.stripPunct: 不占格的标点（应用清洗口径，apps/guji-preview-grid/src/ir/types.ts）
 LW = 660; BW = 300; GW = 396; SZS = (64, 40, 28); WRAP = 34
+# Second-round rulings (2026-12-04): the described form and the encoded character with the same parts are two different characters —
+# never merged; the thumbnail of that character is shown for comparison only. The other such characters are still the user's call.
+RULED = {762: '用戶已定是另一個字，不混同', 775: '用戶已定是另一個字，不混同', 2289: '用戶已定是左右式，不取半包圍的 㦴，另補一字', 2937: '用戶已定不是 𣲵：本字八上口下，𣲵 口上八下'}
 cards = []
 for r, e in tokens:
     page = r['page']; b = fb[(page, r['occurrence'])]; g = grids[page]
@@ -85,14 +89,13 @@ for r, e in tokens:
     l, t_, rr, bb_ = g['bands'][b['band']]; cw = (rr-l)/2; chh = (bb_-t_)/24
     x0, y0, x1, y1 = b['box']
     crop = im.crop((int(x0-6), int(y0-6), int(x1+6), int(y1+6)))
-    wide = r['small_column'] == '中'
     rows = r['row'] if isinstance(r['row'], list) else [r['row'], r['row']]
-    col = 0 if r['small_column'] in ('左', '中') else 1
+    col = 0 if r['small_column'] == '左' else 1
     ncells = rows[1]-rows[0]+1
     r0 = max(0, rows[0]-K); r1 = min(24, rows[1]+1+K)
-    sx0 = l + (0 if wide else col*cw); sx1 = l + (2*cw if wide else (col+1)*cw)
+    sx0 = l + col*cw; sx1 = l + (col+1)*cw
     strip = im.crop((int(sx0), int(t_+r0*chh), int(sx1), int(t_+r1*chh)))
-    sc = (CS*(2 if wide else 1))/strip.width
+    sc = CS/strip.width
     strip = strip.resize((int(strip.width*sc), int(strip.height*sc)), Image.LANCZOS)
     d0 = ImageDraw.Draw(strip)
     d0.rectangle([(x0-sx0)*sc-2, (y0-(t_+r0*chh))*sc-2, (x1-sx0)*sc+2, (y1-(t_+r0*chh))*sc+2], outline=(220, 0, 0), width=4)
@@ -104,18 +107,13 @@ for r, e in tokens:
     if cut >= 0: post = post[:cut]
     pre = re.sub(r'//.*$', '', pre)
     pre = ''.join(c for c in pre if c not in STRIP); post = ''.join(c for c in post if c not in STRIP)
-    W = CS*(2 if wide else 1)
+    W = CS
     top_pad = max(0, (rows[0]-r0) - len(pre))           # same offset from the top as in the original strip
     H = CS*(top_pad+len(pre)+ncells+len(post))
     rend = Image.new('RGB', (W, H), (250, 246, 236)); dr = ImageDraw.Draw(rend); y = CS*top_pad
     for c in pre: render_cell(dr, rend, c, W, y); y += CS
     yb = y
-    if wide:
-        gi = render_char(new, int(CS*1.7))
-        if gi: paste_glyph(rend, gi, W//2, y+CS)
-        y += CS*ncells
-    else:
-        for c in new: render_cell(dr, rend, c, W, y); y += CS
+    for c in new: render_cell(dr, rend, c, W, y); y += CS
     dr.rectangle([2, yb+2, W-2, y-2], outline=(220, 0, 0), width=4)
     for c in post: render_cell(dr, rend, c, W, y); y += CS
     # ---- card ----
@@ -124,7 +122,7 @@ for r, e in tokens:
     card = Image.new('RGB', (CW, CH_), 'white'); d = ImageDraw.Draw(card)
     x1b, x2b = LW, LW+(BW+20); xs = x2b+GW+20
     y = 14
-    pos = r['position'].replace('帶中線大字格（跨兩小列）', '中線大字格').replace('（一大字格）', '')
+    pos = r['position'].replace('（一大字格）', '')
     draw_text(d, (16, y), f"@{page}  {pos}", HAN_T); y += 40
     draw_text(d, (16, y), f".gj L{r['line']} 第 {r['column']} 字　所屬字頭 {r.get('head_char') or ''}（@{r.get('head_page')}）", HAN_S, GREY); y += 30
     draw_text(d, (16, y), CAT_TXT[e['category']], HAN, RED if e['category'] in ('C', 'D') else GREEN); y += 34
@@ -182,7 +180,7 @@ for r, e in tokens:
         draw_text(d, (x2b+116, yy), f"{alt} {r['alt_codepoint']}", HAN, GREY); yy += 28
         for w in wrap(alt_read + f"（小字字體已有字形：{cov}）", 15): draw_text(d, (x2b+116, yy), w, HAN_S, GREY); yy += 24
         draw_text(d, (x2b+116, yy), 'IDS 取自 CHISE，字形以縮圖為準', HAN_S, LIGHT); yy += 24
-        draw_text(d, (x2b+116, yy), '逕用則不必補錄', HAN_S, LIGHT)
+        for w in wrap(RULED[page] + '；縮圖只作對照' if page in RULED else '逕用則不必補錄', 15): draw_text(d, (x2b+116, yy), w, HAN_S, LIGHT); yy += 24
     draw_text(d, (xs, 2), '原圖直條', HAN_S, GREY); draw_text(d, (xs+strip.width+24, 2), '修復後渲染', HAN_S, GREY)
     card.paste(strip, (xs, 26)); card.paste(rend, (xs+strip.width+24, 26))
     if e['category'] != 'A' and gi:      # print cell | glyph pair for the report table
@@ -195,7 +193,7 @@ for r, e in tokens:
     cards.append(dict(name=name, page=page, occurrence=r['occurrence'], category=e['category'], token=r['token'], after=e['after'], codepoint=e['codepoint'], ids=r['ids_print'],
                       ids_read=reading, position=r['position'], line=r['line'], column=e['column'], note=r['note'], head=r.get('head_char'), head_page=r.get('head_page'),
                       font=(gi[1].replace(' 模擬副本', ' 正式（未改）') if gi and e['category'] == 'B' else (gi[1] if gi else None)),
-                      alt=(None if not alt else dict(char=alt, codepoint=r['alt_codepoint'], ids=alt_ids, read=alt_read, coverage=cov))))
+                      alt=(None if not alt else dict(char=alt, codepoint=r['alt_codepoint'], ids=alt_ids, read=alt_read, coverage=cov, ruling=RULED.get(page)))))
 json.dump(cards, open(OUT/'cards.json', 'w'), ensure_ascii=False, indent=1)
 # ---- contact sheets: crop | glyph, 5 per row ----
 S = 240
@@ -219,7 +217,7 @@ order = {'D': 0, 'C': 1, 'B': 2, 'A': 3}
 n = {k: sum(1 for c in cards if c['category'] == k) for k in 'DCBA'}
 def alt_txt(c):
     if not c['alt']: return ''
-    return f"<br><span class=\"note\">排列不同的已編碼字 <code>{c['alt']['char']}</code> <code>{c['alt']['codepoint']}</code> IDS <code class=\"ids\">{html.escape(c['alt']['ids'] or '')}</code>（{html.escape(c['alt']['read'] or '')}；小字字體已有字形：{html.escape(c['alt']['coverage'])}）——逕用則不必補錄。IDS 取自 CHISE，字形以卡片縮圖為準。</span>"
+    return f"<br><span class=\"note\">排列不同的已編碼字 <code>{c['alt']['char']}</code> <code>{c['alt']['codepoint']}</code> IDS <code class=\"ids\">{html.escape(c['alt']['ids'] or '')}</code>（{html.escape(c['alt']['read'] or '')}；小字字體已有字形：{html.escape(c['alt']['coverage'])}）——{(html.escape(c['alt']['ruling']) + '；縮圖只作對照') if c['alt'].get('ruling') else '逕用則不必補錄'}。IDS 取自 CHISE，字形以卡片縮圖為準。</span>"
 index_rows, cards_html = [], []
 for c in sorted(cards, key=lambda c: (order[c['category']], c['page'], c['occurrence'])):
     cid = f"p{c['page']}-{c['occurrence']}"
@@ -245,7 +243,7 @@ code{{background:#f1efe9;padding:1px 5px;border-radius:4px}} .ids{{font-size:17p
 .hidden{{display:none}}</style></head><body>
 <header><b>模擬補錄與修復審核</b>（只讀模擬：未改正式字體、PUA 註冊表與正文）<br><br>
 <button class="on" data-f="all">全部 {len(cards)}</button><button data-f="D">D 未收→私有區 {n['D']}</button>
-<button data-f="C">C 已收→plane2 {n['C']}</button><button data-f="B">B 只換碼位 {n['B']}</button><button data-f="A">A 普通文字 {n['A']}</button></header>
+<button data-f="C">C 已收→plane2 {n['C']}</button><button data-f="B">B 只換碼位 {n['B']}</button></header>
 <div class="note-block"><b>每張卡</b>：左＝資訊；中左＝原圖字格；中右＝模擬補錄後的字體字形（下排是 64／40／28 px 的實際小字尺寸，旁置同字體的「亨」對照筆畫粗細）；右＝原圖該小列（上下各四格）｜修復後以模擬字體渲染的同一行，紅框是該字。<br>
 <b>D／C 的字形是粗組合候選</b>：IDS 構字器的預設布局（@1978 的包圍結構以字體自己的 𢧔 為類比字拼出），沒有做補錄規範 v2 的檢查點 A／B、取件清點與小字號審閱，只供核對結構與修復位置，不是正式字形。<b>私有區字位 E720 起是建議</b>，待您定。</div>
 <table><tr><th>頁</th><th>.gj 位置</th><th>類</th><th>描述式</th><th>替換為</th><th>IDS</th><th>讀法</th><th>字頭</th></tr>{''.join(index_rows)}</table>

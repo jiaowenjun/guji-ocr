@@ -1,7 +1,7 @@
 """Simulated repair, step 3: replace every 〈…〉 placeholder on the draft pages with its target character — in COPIES only.
     B / C  -> the standard codepoint character
     D      -> the proposed PUA character (U+E720…)
-    A      -> the plain text (poem titles are written bare in 88 of 90 proofread places, 《》 in 2)
+    A      -> not touched (user's ruling, 2026-12-04: @2494 holds no rare character, the page is ignored); listed under "skipped"
 Outputs: OUT/annotations/NNNN.gj (patched copies of the affected pages), OUT/patch-index.json, OUT/diffs/NNNN.diff.
 The real annotations under datasets/ are only read; every replacement is re-read from the current file so a page edited
 since the survey is detected instead of being patched at a stale position."""
@@ -19,8 +19,10 @@ def replacement(r):
     if r['category'] == 'D': return chr(int(r['pua_slot'][2:], 16)), r['pua_slot']
     return r['token'][1:-1], None
 
-by_page = {}
-for r in R: by_page.setdefault(r['page'], []).append(r)
+by_page, skipped = {}, []
+for r in R:
+    if r['category'] == 'A': skipped.append({'page': r['page'], 'line': r['line'], 'column': r['column'], 'token': r['token'], 'reason': 'A: no rare character (user: ignore this page)'}); continue
+    by_page.setdefault(r['page'], []).append(r)
 index, problems, changed_pages = [], [], []
 for page, recs in sorted(by_page.items()):
     src = ANN/f'{page:04d}.gj'
@@ -56,13 +58,13 @@ index.sort(key=lambda e: (e['page'], e['line'], e['column']))
 surveyed = {(r['page'], r['line'], r['column']) for r in R}
 extra = []
 for p, s in status.items():
-    if s != 'draft' or p in by_page: continue
+    if s != 'draft' or p in {r['page'] for r in R}: continue      # every surveyed page, touched or skipped, is "covered"
     f = ANN/f'{p:04d}.gj'
     if not f.exists(): continue
     for i, ln in enumerate(f.read_text(encoding='utf-8').split('\n'), 1):
         for m in PAT.finditer(ln): extra.append({'page': p, 'line': i, 'column': m.start()+1, 'token': m.group(0)})
-json.dump({'pages': changed_pages, 'replacements': index, 'problems': problems, 'placeholders_on_other_draft_pages': extra,
+json.dump({'pages': changed_pages, 'replacements': index, 'skipped': skipped, 'problems': problems, 'placeholders_on_other_draft_pages': extra,
            'source': 'datasets/kangxi-gold/annotations (read-only); copies written to '+str(OUT/'annotations')},
           open(OUT/'patch-index.json', 'w'), ensure_ascii=False, indent=1)
-print(len(changed_pages), 'pages,', len(index), 'replacements,', len(problems), 'problems,', len(extra), 'placeholders on other draft pages')
+print(len(changed_pages), 'pages,', len(index), 'replacements,', len(skipped), 'skipped (A),', len(problems), 'problems,', len(extra), 'placeholders on other draft pages')
 for pb in problems: print('  !', pb)

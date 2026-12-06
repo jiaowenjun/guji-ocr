@@ -48,11 +48,10 @@ def glyph(cp,size):
     return None,None
 def pos_name(page,k):
     b=fb[(page,k)]
-    bi=b['band']; col={1:'右',0:'左'}.get(b['col'],'中')
+    bi=b['band']; col={1:'右',0:'左'}[b['col']]
     r=b['row']
     if isinstance(r,list): rs=f"行{r[0]+1}–{r[1]+1}（一大字格）" if V[(page,k)]['cat']!='A' else f"行{r[0]+1}–{r[1]+1}（{r[1]-r[0]+1}格）"
     else: rs=f"行{r+1}"
-    if col=='中': return f"第{bi+1}帶帶中線大字格（跨兩小列）{rs}"
     return f"第{bi+1}帶{col}小列{rs}"
 records=[]
 pua=0xE720
@@ -60,7 +59,7 @@ for (page,k),v in sorted(V.items()):
     r=tok_by_pk[(page,k)]; b=fb[(page,k)]; s=site_by_pk[(page,k)]
     g=grids[page]
     rec=dict(page=page,occurrence=k,line=r['line'],column=r['col'],token=r['token'],line_text=r['text'],category=v['cat'],ids_print=v['ids'],note=v['note'],
-             position=pos_name(page,k),band=b['band']+1,small_column={1:'右',0:'左'}.get(b['col'],'中'),
+             position=pos_name(page,k),band=b['band']+1,small_column={1:'右',0:'左'}[b['col']],
              row=(b['row'] if isinstance(b['row'],list) else b['row']),pixel_box=[round(v) for v in b['box']],image=os.path.relpath(g['image'],'/Volumes/WD-2T/guji-ocr'),
              headword=s.get('head'),head_char=s.get('head_char'),head_line=s.get('head_line'),head_page=s.get('head_page'),
              site_unicode=s.get('unicode'),site_kangxi_page=s.get('kx_page'),site_pua_other=s.get('pua_other'),site_match=s.get('site_match'),site_para=s.get('site_para'))
@@ -101,7 +100,7 @@ for si in range(0,len(chars),12):
         cx=(i%4)*(CW+30)+10; cy=(i//4)*CH+10
         c=cell_img(x['page'],x['occurrence']); s=(CH-150)/c.height; c=c.resize((int(c.width*s),CH-150),Image.Resampling.LANCZOS)
         sheet.paste(c,(cx,cy+40))
-        short=x['position'].replace('帶中線大字格（跨兩小列）','中線大字格').replace('（一大字格）','').replace('小列','')
+        short=x['position'].replace('（一大字格）','').replace('小列','')
         draw_text(d,(cx,cy),f"@{x['page']} {short} .gj L{x['line']}",20,(0,0,0))
         draw_text(d,(cx,cy+CH-105),f"{x['token']} → {x['ids_print'] or '普通文字'}",20,(0,0,160))
         tag={'B':'已收·字體有','C':'已收·字體缺','D':'未編碼'}.get(x['category'])
@@ -116,7 +115,7 @@ for si in range(0,len(strips),7):
         g=grids[x['page']]; bi=x['band']-1; l,t,r,b=g['bands'][bi]; ch=(b-t)/24
         y0=x['row'][0] if isinstance(x['row'],list) else x['row']; y1=(x['row'][1] if isinstance(x['row'],list) else x['row'])
         return (min(24,y1+7)-max(0,y0-6))*ST*0.92
-    W=len(chunk)*(ST*2+70)+20; H=100+max(strip_h(x) for x in chunk)+50
+    W=len(chunk)*(ST*2+70)+20; H=100+max(strip_h(x) for x in chunk)+190
     sheet=Image.new('RGB',(int(W),int(H)),'white'); d=ImageDraw.Draw(sheet)
     for i,x in enumerate(chunk):
         g=grids[x['page']]; bi=x['band']-1; l,t,r,b=g['bands'][bi]; cw=(r-l)/2; ch=(b-t)/24
@@ -128,11 +127,7 @@ for si in range(0,len(strips),7):
         bx=20+i*(c.width+70); sheet.paste(c,(bx,100))
         dd=ImageDraw.Draw(sheet)
         half=c.width/2
-        if x['small_column']=='中':
-            mid=bx+half; fw=(fb[(x['page'],x['occurrence'])]['box'][2]-fb[(x['page'],x['occurrence'])]['box'][0])/(r-l)*c.width
-            colx=mid-fw/2; cw_=fw
-        else:
-            colx=bx+(0 if x['small_column']=='左' else 1)*half; cw_=half
+        colx=bx+(0 if x['small_column']=='左' else 1)*half; cw_=half
         dd.rectangle([colx+2,100+(y0-r0)*ST*0.92+2,colx+cw_-2,100+(y1-r0+1)*ST*0.92-2],outline=(220,0,0),width=4)
         for lab,yy in (('前',y0-1),('後',y1+1)):
             if 0<=yy<24: dd.text((bx-2,100+(yy-r0)*ST*0.92+40),lab,font=HAN_S,fill=(0,0,200))
@@ -140,5 +135,11 @@ for si in range(0,len(strips),7):
         draw_text(dd,(bx,32),x['token'],18,(0,0,160))
         draw_text(dd,(bx,58),x['position'].replace('第','帶').replace('帶','帶 ',1),15,(120,0,0))
         draw_text(dd,(bx,c.height+108),x['category']+' '+(x.get('codepoint') or x.get('pua_slot') or ''),18,(170,0,0))
+        # the .gj text around this occurrence: the cells above / below the token in reading order should show these characters
+        same=[y for y in records if y['page']==x['page'] and y['line']==x['line']]; t=x['line_text']; i=-1
+        for _ in range(same.index(x)+1): i=t.find(x['token'],i+1)
+        before,after=t[max(0,i-9):i],t[i+len(x['token']):i+len(x['token'])+9]
+        draw_text(dd,(bx,c.height+136),'前 '+'…'*(i>9)+before,17,(120,0,0))
+        draw_text(dd,(bx,c.height+160),'後 '+after+('…' if i+len(x['token'])+9<len(t) else ''),17,(120,0,0))
     sheet.save(f'{OUT}/context-{si//7+1}.jpg',quality=90,optimize=True)
 print('records',len(records),'pua next',hex(pua))
