@@ -186,7 +186,7 @@ def chamfer(a, b):
     return 0.5 * (ea[b].mean() + eb[a].mean())
 
 
-def patch_font(font_path, cp, glyph, adv, has_vmtx_expected, output_path=None):
+def patch_font(font_path, cp, glyph, adv, has_vmtx_expected, output_path=None, vertical_metrics=None):
     font = TTFont(font_path, recalcTimestamp=False)
     cmap = font.getBestCmap()
     name = cmap.get(cp, f"uni{cp:04X}")
@@ -214,7 +214,9 @@ def patch_font(font_path, cp, glyph, adv, has_vmtx_expected, output_path=None):
             va, origin = vertical_origin
             vm.metrics[name] = (va, origin - glyph.yMax)
         else:
-            vm.metrics[name] = vm[cmap[ANCHOR_CP]]
+            # A new glyph takes the vertical metrics the recipe names (this family's convention is 870 − yMax, so that
+            # every glyph hangs from the same vertical origin); recipes that name none get the anchor's, as before.
+            vm.metrics[name] = tuple(vertical_metrics) if vertical_metrics else vm[cmap[ANCHOR_CP]]
     hit = 0
     # 只写 Windows/Unicode 子表；Mac (1,0,*) 的 format-0/6 子表区间小，
     # 塞 BMP PUA 会使 entryCount 撑爆 length 字段（guji-large 实测坑）
@@ -316,7 +318,8 @@ def main():
                 raise SystemExit('已有字位须显式 --replace；新增字位不能使用 --replace')
             _, adv, _, has_vmtx = font_facts(font)
             glyph = BUILDERS[scheme](font, data)
-            tmp = patch_font(path, cp, glyph, adv, has_vmtx, os.path.join(temp, basename))
+            tmp = patch_font(path, cp, glyph, adv, has_vmtx, os.path.join(temp, basename),
+                             vertical_metrics=data.get('metrics', {}).get('vmtx'))
             after = TTFont(tmp, recalcTimestamp=False)
             if args.replace:
                 verify_replacement(font, after, cp)

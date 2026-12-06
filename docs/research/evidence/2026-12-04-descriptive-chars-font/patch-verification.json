@@ -1,0 +1,2584 @@
+{
+ "event": "2026-12-04-descriptive-chars-font",
+ "spec": "docs/font-replenishment-spec.md §4.3",
+ "fonts": {
+  "guji-plane0.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+   "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+   "bytes_before": 17262200,
+   "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde.ttf",
+   "backup_exists": true,
+   "sha256_after": "04ae4a95901fdff2d1cafa0c2b879ac00ae625fb415facdc4140dbadece9c1b5",
+   "bytes_after": 17279172,
+   "cmap_before": 30729,
+   "cmap_after": 30755,
+   "glyph_order_before": 30825,
+   "glyph_order_after": 30851,
+   "added_code_points": [
+    "U+E720",
+    "U+E721",
+    "U+E722",
+    "U+E723",
+    "U+E724",
+    "U+E725",
+    "U+E726",
+    "U+E727",
+    "U+E728",
+    "U+E729",
+    "U+E72A",
+    "U+E72B",
+    "U+E72C",
+    "U+E72D",
+    "U+E72E",
+    "U+E72F",
+    "U+E730",
+    "U+E731",
+    "U+E732",
+    "U+E733",
+    "U+E734",
+    "U+E735",
+    "U+E736",
+    "U+E737",
+    "U+E738",
+    "U+E739"
+   ],
+   "added_are_exactly_the_targets": true,
+   "glyph_order_is_old_plus_new_names": true,
+   "appended_glyph_names_in_write_order": [
+    "uniE720",
+    "uniE721",
+    "uniE722",
+    "uniE723",
+    "uniE724",
+    "uniE725",
+    "uniE726",
+    "uniE727",
+    "uniE728",
+    "uniE729",
+    "uniE72A",
+    "uniE72B",
+    "uniE72C",
+    "uniE72D",
+    "uniE72E",
+    "uniE72F",
+    "uniE730",
+    "uniE731",
+    "uniE732",
+    "uniE733",
+    "uniE734",
+    "uniE735",
+    "uniE736",
+    "uniE737",
+    "uniE738",
+    "uniE739"
+   ],
+   "existing_glyphs_byte_identical": true,
+   "existing_metrics_identical": true,
+   "existing_cmap_entries_kept": true,
+   "tables_unchanged": true,
+   "units_per_em": 1024,
+   "maxp_num_glyphs": 30851,
+   "num_glyphs_equals_order": true,
+   "new_glyphs": {
+    "U+E720": {
+     "name": "uniE720",
+     "ids": "⿰𠘭几",
+     "contours": 3,
+     "points": 130,
+     "box": [
+      36,
+      -134,
+      1004,
+      858
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      12
+     ],
+     "chamfer": 4.568,
+     "chamfer_gate": 5.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "e3e81c2c029869e9f9f5162d4f4b2572262573c439345b54de7437875a1d079d"
+    },
+    "U+E721": {
+     "name": "uniE721",
+     "ids": "⿰出叕",
+     "contours": 6,
+     "points": 283,
+     "box": [
+      36,
+      -119,
+      1004,
+      857
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      13
+     ],
+     "chamfer": 2.928,
+     "chamfer_gate": 3.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "861806fa9f83bb2d2dcd9bc70eb43fac8ba5cffa2cf70d18778b2144ce02faf4"
+    },
+    "U+E722": {
+     "name": "uniE722",
+     "ids": "⿱𣪫心",
+     "contours": 14,
+     "points": 264,
+     "box": [
+      19,
+      -130,
+      1005,
+      848
+     ],
+     "hmtx": [
+      1024,
+      19
+     ],
+     "vmtx": [
+      1024,
+      22
+     ],
+     "chamfer": 3.779,
+     "chamfer_gate": 4.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "0bc41dc33aa1d0b011195414588055ce04b0f1bd233ecc376c68ccb52bbd8613"
+    },
+    "U+E723": {
+     "name": "uniE723",
+     "ids": "⿰虫亨",
+     "contours": 8,
+     "points": 169,
+     "box": [
+      36,
+      -132,
+      1004,
+      853
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      17
+     ],
+     "chamfer": 3.581,
+     "chamfer_gate": 4.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "d4acbb265bfcc6f192af01dce9e718252a71dae917b214eba45fa76da9bec8e9"
+    },
+    "U+E724": {
+     "name": "uniE724",
+     "ids": "⿱炙肉",
+     "contours": 5,
+     "points": 247,
+     "box": [
+      34,
+      -130,
+      1001,
+      848
+     ],
+     "hmtx": [
+      1024,
+      34
+     ],
+     "vmtx": [
+      1024,
+      22
+     ],
+     "chamfer": 3.065,
+     "chamfer_gate": 3.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "cb2564415dfb61e4a66372485f4a7576024e661f87bde184e7446fb9f6a73a0c"
+    },
+    "U+E725": {
+     "name": "uniE725",
+     "ids": "⿰氵造",
+     "contours": 8,
+     "points": 201,
+     "box": [
+      36,
+      -108,
+      1004,
+      855
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      15
+     ],
+     "chamfer": 3.383,
+     "chamfer_gate": 4.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "42f542c0272b6bf2ced145ae840ee450e07b5f09f7676600a4648a001a76721e"
+    },
+    "U+E726": {
+     "name": "uniE726",
+     "ids": "⿰口默",
+     "contours": 13,
+     "points": 228,
+     "box": [
+      36,
+      -130,
+      1004,
+      815
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      55
+     ],
+     "chamfer": 2.552,
+     "chamfer_gate": 3.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "3d513d177a6c7bdca754eec25b649937284cd660b6c72f50b2be74b6887dfa8a"
+    },
+    "U+E727": {
+     "name": "uniE727",
+     "ids": "⿰重孚",
+     "contours": 10,
+     "points": 221,
+     "box": [
+      36,
+      -122,
+      1004,
+      845
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      25
+     ],
+     "chamfer": 3.025,
+     "chamfer_gate": 3.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "137b06ecfd54073bbfa0e1aefcb9d7367767709cf39e537b9dc4f765baa84c63"
+    },
+    "U+E728": {
+     "name": "uniE728",
+     "ids": "⿰嘼𡥉",
+     "contours": 14,
+     "points": 284,
+     "box": [
+      36,
+      -132,
+      1004,
+      853
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      17
+     ],
+     "chamfer": 3.088,
+     "chamfer_gate": 3.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "71fc0b58e175c6745658e6e21c0ffaa2c80309243433e013a9ad120d5e8df1ea"
+    },
+    "U+E729": {
+     "name": "uniE729",
+     "ids": "⿱宷火",
+     "contours": 4,
+     "points": 115,
+     "box": [
+      48,
+      -130,
+      996,
+      848
+     ],
+     "hmtx": [
+      1024,
+      48
+     ],
+     "vmtx": [
+      1024,
+      22
+     ],
+     "chamfer": 4.47,
+     "chamfer_gate": 5.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "e1bc9754d6db589206108431c26370155492691abc77e5c153f50bc932654f23"
+    },
+    "U+E72A": {
+     "name": "uniE72A",
+     "ids": "⿱𡷈甫",
+     "contours": 9,
+     "points": 220,
+     "box": [
+      47,
+      -130,
+      1005,
+      848
+     ],
+     "hmtx": [
+      1024,
+      47
+     ],
+     "vmtx": [
+      1024,
+      22
+     ],
+     "chamfer": 2.606,
+     "chamfer_gate": 3.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "532a38fdd4666acf8a7477942140d55e6050d3a64e96583695d5ee351923bf5c"
+    },
+    "U+E72B": {
+     "name": "uniE72B",
+     "ids": "⿰丸弓",
+     "contours": 2,
+     "points": 131,
+     "box": [
+      36,
+      -126,
+      1005,
+      849
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      21
+     ],
+     "chamfer": 7.384,
+     "chamfer_gate": 8.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "d38206ce3d10bbaa012de4102124752674b4f2cb7a34a1df0532ae8b2326dac4"
+    },
+    "U+E72C": {
+     "name": "uniE72C",
+     "ids": "⿰足𢾿",
+     "contours": 10,
+     "points": 279,
+     "box": [
+      36,
+      -126,
+      1004,
+      834
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      36
+     ],
+     "chamfer": 2.708,
+     "chamfer_gate": 3.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "0de5351b41424e87f28102718d6c7363a8bf550d57a7175857009042621a09f4"
+    },
+    "U+E72D": {
+     "name": "uniE72D",
+     "ids": "⿱卻心",
+     "contours": 10,
+     "points": 197,
+     "box": [
+      38,
+      -130,
+      980,
+      848
+     ],
+     "hmtx": [
+      1024,
+      38
+     ],
+     "vmtx": [
+      1024,
+      22
+     ],
+     "chamfer": 2.635,
+     "chamfer_gate": 3.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "9d8e326fb81a923402fd5c60444269b3c91ac561448160d0bd7dd9b50549bd92"
+    },
+    "U+E72E": {
+     "name": "uniE72E",
+     "ids": "⿱𢞎心",
+     "contours": 12,
+     "points": 240,
+     "box": [
+      12,
+      -130,
+      1005,
+      848
+     ],
+     "hmtx": [
+      1024,
+      12
+     ],
+     "vmtx": [
+      1024,
+      22
+     ],
+     "chamfer": 3.371,
+     "chamfer_gate": 4.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "5d81b6fb848ec1d6470b27199c27c255ea82ae3031d44e7a81e7d000e8c7820e"
+    },
+    "U+E72F": {
+     "name": "uniE72F",
+     "ids": "⿰忄兾",
+     "contours": 13,
+     "points": 192,
+     "box": [
+      31,
+      -125,
+      1004,
+      847
+     ],
+     "hmtx": [
+      1024,
+      31
+     ],
+     "vmtx": [
+      1024,
+      23
+     ],
+     "chamfer": 3.49,
+     "chamfer_gate": 4.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "f66b89003988416e2b6f951c87179326bac499d8eaf0f0979d6491093acce52a"
+    },
+    "U+E730": {
+     "name": "uniE730",
+     "ids": "⿰牛戎",
+     "contours": 4,
+     "points": 207,
+     "box": [
+      36,
+      -123,
+      1004,
+      844
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      26
+     ],
+     "chamfer": 3.679,
+     "chamfer_gate": 4.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "35a7a47ad225bee9c197fcde8dcfd0024ff8252ef3694daf97420e7746adc589"
+    },
+    "U+E731": {
+     "name": "uniE731",
+     "ids": "⿰扌𠂹",
+     "contours": 6,
+     "points": 202,
+     "box": [
+      36,
+      -127,
+      1004,
+      844
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      26
+     ],
+     "chamfer": 3.438,
+     "chamfer_gate": 4.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "55690f2dc34987cebec74d4fd5d46ed063b9736b46408fb17eb161eb2a43e329"
+    },
+    "U+E732": {
+     "name": "uniE732",
+     "ids": "⿰𢪓𢪓",
+     "contours": 6,
+     "points": 278,
+     "box": [
+      36,
+      -127,
+      1004,
+      847
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      23
+     ],
+     "chamfer": 2.815,
+     "chamfer_gate": 3.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "bdea6c6bb0f31c57748eea1cde17a57d413e3640ae3c6391b3fdc79e0e43f30b"
+    },
+    "U+E733": {
+     "name": "uniE733",
+     "ids": "⿰各戈",
+     "contours": 4,
+     "points": 179,
+     "box": [
+      36,
+      -116,
+      1007,
+      838
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      32
+     ],
+     "chamfer": 3.093,
+     "chamfer_gate": 3.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "c5bad6e2832c0c443fc8473e350b7864015a2b0be319d9cc5391284b45f52528"
+    },
+    "U+E734": {
+     "name": "uniE734",
+     "ids": "⿰木䕏",
+     "contours": 6,
+     "points": 319,
+     "box": [
+      36,
+      -131,
+      1004,
+      855
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      15
+     ],
+     "chamfer": 2.784,
+     "chamfer_gate": 3.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "7bc71639b67bdf8542936159b7629891bf0bd892bc879e98be80c1502dd51c78"
+    },
+    "U+E735": {
+     "name": "uniE735",
+     "ids": "⿰𡏳欠",
+     "contours": 8,
+     "points": 244,
+     "box": [
+      36,
+      -130,
+      1004,
+      854
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      16
+     ],
+     "chamfer": 3.797,
+     "chamfer_gate": 4.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "9cad19f78343fead051421a22215725f97c07d805a37b3721c8dcc1b203f3f74"
+    },
+    "U+E736": {
+     "name": "uniE736",
+     "ids": "⿱牛匕",
+     "contours": 2,
+     "points": 122,
+     "box": [
+      28,
+      -131,
+      997,
+      848
+     ],
+     "hmtx": [
+      1024,
+      28
+     ],
+     "vmtx": [
+      1024,
+      22
+     ],
+     "chamfer": 5.389,
+     "chamfer_gate": 6.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "f4f6d3c611f62665ae01d500398dcd8dec8cd2af865a3d180770d33086b1c0c2"
+    },
+    "U+E737": {
+     "name": "uniE737",
+     "ids": "⿰𠂤來",
+     "contours": 6,
+     "points": 187,
+     "box": [
+      36,
+      -128,
+      1004,
+      848
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      22
+     ],
+     "chamfer": 2.775,
+     "chamfer_gate": 3.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "05f7b8b968ac6c29d0fa576eee274d0967a6c99e4ad1c76df715163283738e93"
+    },
+    "U+E738": {
+     "name": "uniE738",
+     "ids": "⿱䜌正",
+     "contours": 15,
+     "points": 345,
+     "box": [
+      43,
+      -130,
+      1001,
+      848
+     ],
+     "hmtx": [
+      1024,
+      43
+     ],
+     "vmtx": [
+      1024,
+      22
+     ],
+     "chamfer": 2.417,
+     "chamfer_gate": 3.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "46337874d6b427abea686476d35fa42f48e0747730de7d849666ff4c33ee3133"
+    },
+    "U+E739": {
+     "name": "uniE739",
+     "ids": "⿰氵⿱八口",
+     "contours": 7,
+     "points": 133,
+     "box": [
+      36,
+      -120,
+      1004,
+      829
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": [
+      1024,
+      41
+     ],
+     "chamfer": 3.194,
+     "chamfer_gate": 4.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "b12e2933b2a82a14c009355135ec35919074dec4a1ea9b302796d253a9fa877d"
+    }
+   },
+   "every_new_glyph_replays_from_its_recipe": true,
+   "final_file_is_the_last_write": true,
+   "writes_in_page_order": true,
+   "passed": true
+  },
+  "guji-plane2.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+   "sha256_before": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+   "bytes_before": 39845524,
+   "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane2.ttf.4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09.ttf",
+   "backup_exists": true,
+   "sha256_after": "e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd",
+   "bytes_after": 39848872,
+   "cmap_before": 61229,
+   "cmap_after": 61234,
+   "glyph_order_before": 61230,
+   "glyph_order_after": 61235,
+   "added_code_points": [
+    "U+2EC1F",
+    "U+304AB",
+    "U+31674",
+    "U+31ECB",
+    "U+32797"
+   ],
+   "added_are_exactly_the_targets": true,
+   "glyph_order_is_old_plus_new_names": true,
+   "appended_glyph_names_in_write_order": [
+    "u2EC1F",
+    "u32797",
+    "u304AB",
+    "u31674",
+    "u31ECB"
+   ],
+   "existing_glyphs_byte_identical": true,
+   "existing_metrics_identical": true,
+   "existing_cmap_entries_kept": true,
+   "tables_unchanged": true,
+   "units_per_em": 1024,
+   "maxp_num_glyphs": 61235,
+   "num_glyphs_equals_order": true,
+   "new_glyphs": {
+    "U+2EC1F": {
+     "name": "u2EC1F",
+     "ids": "⿱亦土",
+     "contours": 5,
+     "points": 113,
+     "box": [
+      31,
+      -130,
+      999,
+      848
+     ],
+     "hmtx": [
+      1024,
+      31
+     ],
+     "vmtx": null,
+     "chamfer": 6.666,
+     "chamfer_gate": 7.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "3079bc9350ab30e8e39ae434f204765d0a70ebe3a6ce73855e408e181ec8e65c"
+    },
+    "U+304AB": {
+     "name": "u304AB",
+     "ids": "⿹戈旾",
+     "contours": 6,
+     "points": 213,
+     "box": [
+      30,
+      -120,
+      986,
+      840
+     ],
+     "hmtx": [
+      1024,
+      30
+     ],
+     "vmtx": null,
+     "chamfer": 4.591,
+     "chamfer_gate": 5.0,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "1409dcf6949b23f452b9d27f2c074d5639b8901dd2d92f244b6bb99814b8144d"
+    },
+    "U+31674": {
+     "name": "u31674",
+     "ids": "⿰女歡",
+     "contours": 13,
+     "points": 356,
+     "box": [
+      36,
+      -125,
+      1004,
+      829
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": null,
+     "chamfer": 2.118,
+     "chamfer_gate": 2.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "904db8c59712b6c6426b7e46daf14507f4e89f9714433798a38f9f32f6b73ce0"
+    },
+    "U+31ECB": {
+     "name": "u31ECB",
+     "ids": "⿰羊毛",
+     "contours": 3,
+     "points": 164,
+     "box": [
+      36,
+      -122,
+      1004,
+      845
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": null,
+     "chamfer": 3.634,
+     "chamfer_gate": 4.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "2c5f92e3c602c7f96ff1aecc06bf5d72a058b35c453a7f0e598eb57cfd177a7b"
+    },
+    "U+32797": {
+     "name": "u32797",
+     "ids": "⿰山鬳",
+     "contours": 9,
+     "points": 272,
+     "box": [
+      36,
+      -134,
+      1004,
+      859
+     ],
+     "hmtx": [
+      1024,
+      36
+     ],
+     "vmtx": null,
+     "chamfer": 3.861,
+     "chamfer_gate": 4.5,
+     "gate_held": true,
+     "replay_from_recipe_identical": true,
+     "metrics_as_recipe": true,
+     "frozen_recipe_equals_package": true,
+     "glyph_sha256": "6f1d7f9c0243746609a98912435548cd446deaddc7e46de539ee154714c24678"
+    }
+   },
+   "every_new_glyph_replays_from_its_recipe": true,
+   "final_file_is_the_last_write": true,
+   "writes_in_page_order": true,
+   "passed": true
+  }
+ },
+ "targets": {},
+ "all_passed": true,
+ "tool_results": {
+  "dry-run": [
+   {
+    "name": "e720",
+    "code": "U+E720",
+    "ids": "⿰𠘭几",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E720 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e720-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "acf26e99e63e9e76002cc01865f6bb28e46ca79a132acf19be7559bd7490e5ff",
+     "bytes_before": 17262200,
+     "bytes_after": 17262612,
+     "chamfer": 4.568,
+     "chamfer_gate": 5.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e721",
+    "code": "U+E721",
+    "ids": "⿰出叕",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E721 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e721-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "fb2b104d95bb4b45629cc522f8632ce900166a9f0253c180a95cb3b4e474f627",
+     "bytes_before": 17262200,
+     "bytes_after": 17263068,
+     "chamfer": 2.928,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e722",
+    "code": "U+E722",
+    "ids": "⿱𣪫心",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E722 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e722-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "2b61e216837e997a6a93d746b857a8e39acc97533543d3807ec127cb4af2cfbb",
+     "bytes_before": 17262200,
+     "bytes_after": 17263036,
+     "chamfer": 3.779,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e723",
+    "code": "U+E723",
+    "ids": "⿰虫亨",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E723 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e723-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "1217e70c8f1ba7c05d0e26bc8f62f256f02bc4f257ba85ce8359336fc33e2a59",
+     "bytes_before": 17262200,
+     "bytes_after": 17262732,
+     "chamfer": 3.581,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e724",
+    "code": "U+E724",
+    "ids": "⿱炙肉",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E724 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e724-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "a8c96dc27baeaf4d217f6b4e6a78080e189471bb30981dacb63dac9e5dfbff41",
+     "bytes_before": 17262200,
+     "bytes_after": 17262972,
+     "chamfer": 3.065,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e725",
+    "code": "U+E725",
+    "ids": "⿰氵造",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E725 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e725-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "9d5d050a37cf20d652b6a0b26fb6b5bcf67b1a97f8a43f42eedf2e42e722cfee",
+     "bytes_before": 17262200,
+     "bytes_after": 17262832,
+     "chamfer": 3.383,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e726",
+    "code": "U+E726",
+    "ids": "⿰口默",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E726 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e726-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "9b3a4f4bc73659e72f07ed7dbebc570164403f4e7a166d682cfb205f70f5aedf",
+     "bytes_before": 17262200,
+     "bytes_after": 17262912,
+     "chamfer": 2.552,
+     "chamfer_gate": 3.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "2ec1f",
+    "code": "U+2EC1F",
+    "ids": "⿱亦土",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_std_patch.py --cp 2EC1F --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u2ec1f-songti-v1.json --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u2ec1f-songti-v1.json",
+     "cp": "U+2EC1F",
+     "sha256_before": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+     "sha256_after": "28ec143abb228f95656958aa0918b97f6e87cf93fa6a2879951380267fc3ec79",
+     "bytes_before": 39845524,
+     "bytes_after": 39845892,
+     "chamfer": 6.666,
+     "chamfer_gate": 7.0,
+     "cmap_before": 61229,
+     "cmap_after": 61230,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体与流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e727",
+    "code": "U+E727",
+    "ids": "⿰重孚",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E727 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e727-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "559b55299d1697b7caf34744931edc36a3dd8d7c65f48ff0535a07bfb49edc91",
+     "bytes_before": 17262200,
+     "bytes_after": 17262856,
+     "chamfer": 3.025,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e728",
+    "code": "U+E728",
+    "ids": "⿰嘼𡥉",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E728 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e728-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "a1267d57ce27881c693f985a4922d6d2e1f55f936ce35e8327895c81813b5196",
+     "bytes_before": 17262200,
+     "bytes_after": 17263052,
+     "chamfer": 3.088,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e729",
+    "code": "U+E729",
+    "ids": "⿱宷火",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E729 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e729-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "7224928bdcdf40d5d2355a4596d81130156ac30a05927075c61632269986a0bd",
+     "bytes_before": 17262200,
+     "bytes_after": 17262572,
+     "chamfer": 4.47,
+     "chamfer_gate": 5.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72a",
+    "code": "U+E72A",
+    "ids": "⿱𡷈甫",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72A --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72a-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "9f0d987a7548180cf68e32d906435cea6fab11d89ba3eb1926439a7690a22a16",
+     "bytes_before": 17262200,
+     "bytes_after": 17262864,
+     "chamfer": 2.606,
+     "chamfer_gate": 3.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "32797",
+    "code": "U+32797",
+    "ids": "⿰山鬳",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_std_patch.py --cp 32797 --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u32797-songti-v1.json --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u32797-songti-v1.json",
+     "cp": "U+32797",
+     "sha256_before": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+     "sha256_after": "ef74d7619e8be52f11479ae4102a1a2d42703e786b63df93eac10a8d96be0e7d",
+     "bytes_before": 39845524,
+     "bytes_after": 39846308,
+     "chamfer": 3.861,
+     "chamfer_gate": 4.5,
+     "cmap_before": 61229,
+     "cmap_after": 61230,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体与流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72b",
+    "code": "U+E72B",
+    "ids": "⿰丸弓",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72B --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72b-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "1cc55ebb27d87bfcb854c8cc2e07ed57e6dab93b3f4b378017baef5ab68e4011",
+     "bytes_before": 17262200,
+     "bytes_after": 17262616,
+     "chamfer": 7.384,
+     "chamfer_gate": 8.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72c",
+    "code": "U+E72C",
+    "ids": "⿰足𢾿",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72C --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72c-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "c73a9edda176c2c0695a2db9afbed2634517f3b5814d5f13affd63c144c2916c",
+     "bytes_before": 17262200,
+     "bytes_after": 17263044,
+     "chamfer": 2.708,
+     "chamfer_gate": 3.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72d",
+    "code": "U+E72D",
+    "ids": "⿱卻心",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72D --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72d-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "0e4977c0b3ef23233f8932fd413fcf816f3fb5841f53c08e74e8b7575c806b62",
+     "bytes_before": 17262200,
+     "bytes_after": 17262832,
+     "chamfer": 2.635,
+     "chamfer_gate": 3.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72e",
+    "code": "U+E72E",
+    "ids": "⿱𢞎心",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72E --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72e-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "f11d202bc67ab6df339ced66884289be9ab1ba35052c443aef6ffcfe4cc21d0a",
+     "bytes_before": 17262200,
+     "bytes_after": 17262932,
+     "chamfer": 3.371,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72f",
+    "code": "U+E72F",
+    "ids": "⿰忄兾",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72F --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72f-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "e33633cd7b78be35b601c85995e1b65ae4f1c03add3b63cbe8971f55cee77ea9",
+     "bytes_before": 17262200,
+     "bytes_after": 17262796,
+     "chamfer": 3.49,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e730",
+    "code": "U+E730",
+    "ids": "⿰牛戎",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E730 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e730-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "23b50ea58bcc6730a3a84432ff66396ddc486b1ae998dd3b5fab8d9a0ba2a69c",
+     "bytes_before": 17262200,
+     "bytes_after": 17262832,
+     "chamfer": 3.679,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "304ab",
+    "code": "U+304AB",
+    "ids": "⿹戈旾",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_std_patch.py --cp 304AB --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u304ab-songti-v1.json --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u304ab-songti-v1.json",
+     "cp": "U+304AB",
+     "sha256_before": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+     "sha256_after": "241028081438002ff13694a4b9ab53c5629430f91a0f05c5616570a083ca1556",
+     "bytes_before": 39845524,
+     "bytes_after": 39846156,
+     "chamfer": 4.591,
+     "chamfer_gate": 5.0,
+     "cmap_before": 61229,
+     "cmap_after": 61230,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体与流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e731",
+    "code": "U+E731",
+    "ids": "⿰扌𠂹",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E731 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e731-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "f892fba3a4b32c888a53748de53d73242c7f42b6ff7314685c0023a92f21a1bc",
+     "bytes_before": 17262200,
+     "bytes_after": 17262832,
+     "chamfer": 3.438,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e732",
+    "code": "U+E732",
+    "ids": "⿰𢪓𢪓",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E732 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e732-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "73d9df7f9b00a4523e276254bafbe213608adba76cb0092c3470a29ebd0a3b68",
+     "bytes_before": 17262200,
+     "bytes_after": 17263016,
+     "chamfer": 2.815,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e733",
+    "code": "U+E733",
+    "ids": "⿰各戈",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E733 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e733-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "e115ae71dfc8b8ef60d1aa40834d849569ec516121345ea4d564fcd048ec6958",
+     "bytes_before": 17262200,
+     "bytes_after": 17262752,
+     "chamfer": 3.093,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e734",
+    "code": "U+E734",
+    "ids": "⿰木䕏",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E734 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e734-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "23ce199b9ce82382f57290c743ce5fd8e7dbb80d4fd3bb7311e20e77745dfef1",
+     "bytes_before": 17262200,
+     "bytes_after": 17263144,
+     "chamfer": 2.784,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e735",
+    "code": "U+E735",
+    "ids": "⿰𡏳欠",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E735 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e735-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "025ab7e17879e55cec27af6fe9980abc7fd2e80e945c3ea33f85927ffdca223b",
+     "bytes_before": 17262200,
+     "bytes_after": 17262912,
+     "chamfer": 3.797,
+     "chamfer_gate": 4.5,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "31674",
+    "code": "U+31674",
+    "ids": "⿰女歡",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_std_patch.py --cp 31674 --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u31674-songti-v1.json --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u31674-songti-v1.json",
+     "cp": "U+31674",
+     "sha256_before": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+     "sha256_after": "d42b7d1b99ef88b21d51071756f9b188c287c952a64e8d1db0a26981228c2b3a",
+     "bytes_before": 39845524,
+     "bytes_after": 39846580,
+     "chamfer": 2.118,
+     "chamfer_gate": 2.5,
+     "cmap_before": 61229,
+     "cmap_after": 61230,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体与流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e736",
+    "code": "U+E736",
+    "ids": "⿱牛匕",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E736 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e736-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "2df0b10f65272b6f775b215306eeaab3e8e4315a9eb2866263eb524b7013f841",
+     "bytes_before": 17262200,
+     "bytes_after": 17262584,
+     "chamfer": 5.389,
+     "chamfer_gate": 6.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e737",
+    "code": "U+E737",
+    "ids": "⿰𠂤來",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E737 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e737-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "6ed9e50c06f6611ebee7ad06cf49008f37859f027bd5d2ea7a46a83109f3af3c",
+     "bytes_before": 17262200,
+     "bytes_after": 17262780,
+     "chamfer": 2.775,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e738",
+    "code": "U+E738",
+    "ids": "⿱䜌正",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E738 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e738-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "82e39e6a84aa8ccca20f86c5eeadd96f0b5c281e47f2a007e889583fb8771392",
+     "bytes_before": 17262200,
+     "bytes_after": 17263260,
+     "chamfer": 2.417,
+     "chamfer_gate": 3.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "31ecb",
+    "code": "U+31ECB",
+    "ids": "⿰羊毛",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_std_patch.py --cp 31ECB --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u31ecb-songti-v1.json --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u31ecb-songti-v1.json",
+     "cp": "U+31ECB",
+     "sha256_before": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+     "sha256_after": "5205685a6fac5375d5534581fbfc3cfbbed6f379244b95f637a4e7fb71c4928c",
+     "bytes_before": 39845524,
+     "bytes_after": 39846020,
+     "chamfer": 3.634,
+     "chamfer_gate": 4.5,
+     "cmap_before": 61229,
+     "cmap_after": 61230,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体与流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e739",
+    "code": "U+E739",
+    "ids": "⿰氵⿱八口",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E739 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e739-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "13f9867461c820a554416e71a1058dd25727845952785d7f0c9d5e30b0c0a11a",
+     "bytes_before": 17262200,
+     "bytes_after": 17262648,
+     "chamfer": 3.194,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   }
+  ],
+  "patch-results": [
+   {
+    "name": "e720",
+    "code": "U+E720",
+    "ids": "⿰𠘭几",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E720 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e720-songti-v1.json",
+     "sha256_before": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+     "sha256_after": "acf26e99e63e9e76002cc01865f6bb28e46ca79a132acf19be7559bd7490e5ff",
+     "bytes_before": 17262200,
+     "bytes_after": 17262612,
+     "chamfer": 4.568,
+     "chamfer_gate": 5.0,
+     "cmap_before": 30729,
+     "cmap_after": 30730,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e721",
+    "code": "U+E721",
+    "ids": "⿰出叕",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E721 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e721-songti-v1.json",
+     "sha256_before": "acf26e99e63e9e76002cc01865f6bb28e46ca79a132acf19be7559bd7490e5ff",
+     "sha256_after": "98458be9b62fde0168d841c17ed70849d873c352b1dfb50c6b87c32d96727866",
+     "bytes_before": 17262612,
+     "bytes_after": 17263464,
+     "chamfer": 2.928,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30730,
+     "cmap_after": 30731,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e722",
+    "code": "U+E722",
+    "ids": "⿱𣪫心",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E722 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e722-songti-v1.json",
+     "sha256_before": "98458be9b62fde0168d841c17ed70849d873c352b1dfb50c6b87c32d96727866",
+     "sha256_after": "c1043c110a04172ff9bd71c4d70f461a34bc72d5bed6a28fe2dd5810dd4a209b",
+     "bytes_before": 17263464,
+     "bytes_after": 17264288,
+     "chamfer": 3.779,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30731,
+     "cmap_after": 30732,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e723",
+    "code": "U+E723",
+    "ids": "⿰虫亨",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E723 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e723-songti-v1.json",
+     "sha256_before": "c1043c110a04172ff9bd71c4d70f461a34bc72d5bed6a28fe2dd5810dd4a209b",
+     "sha256_after": "7f04559791ea7e8b6e7cbca31d784461989ddba52a46d379713ac6ac5aab10ce",
+     "bytes_before": 17264288,
+     "bytes_after": 17264804,
+     "chamfer": 3.581,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30732,
+     "cmap_after": 30733,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e724",
+    "code": "U+E724",
+    "ids": "⿱炙肉",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E724 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e724-songti-v1.json",
+     "sha256_before": "7f04559791ea7e8b6e7cbca31d784461989ddba52a46d379713ac6ac5aab10ce",
+     "sha256_after": "7cf6e9cfa7a8e2dfccef2677a0d31881c7f873bf138bf5fb6ca20464d95c60d0",
+     "bytes_before": 17264804,
+     "bytes_after": 17265568,
+     "chamfer": 3.065,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30733,
+     "cmap_after": 30734,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e725",
+    "code": "U+E725",
+    "ids": "⿰氵造",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E725 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e725-songti-v1.json",
+     "sha256_before": "7cf6e9cfa7a8e2dfccef2677a0d31881c7f873bf138bf5fb6ca20464d95c60d0",
+     "sha256_after": "1069e6ba267942bbb3cb51a30a025677bf446ea48a6ddb840c333f962e79a553",
+     "bytes_before": 17265568,
+     "bytes_after": 17266184,
+     "chamfer": 3.383,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30734,
+     "cmap_after": 30735,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e726",
+    "code": "U+E726",
+    "ids": "⿰口默",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E726 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e726-songti-v1.json",
+     "sha256_before": "1069e6ba267942bbb3cb51a30a025677bf446ea48a6ddb840c333f962e79a553",
+     "sha256_after": "1d25d79e6734e0f3123b5d77d45ff9302bbc60fc0861642c78023f454fd6823d",
+     "bytes_before": 17266184,
+     "bytes_after": 17266888,
+     "chamfer": 2.552,
+     "chamfer_gate": 3.0,
+     "cmap_before": 30735,
+     "cmap_after": 30736,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "2ec1f",
+    "code": "U+2EC1F",
+    "ids": "⿱亦土",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_std_patch.py --cp 2EC1F --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u2ec1f-songti-v1.json --cache-version u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u2ec1f-songti-v1.json",
+     "cp": "U+2EC1F",
+     "sha256_before": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+     "sha256_after": "28ec143abb228f95656958aa0918b97f6e87cf93fa6a2879951380267fc3ec79",
+     "bytes_before": 39845524,
+     "bytes_after": 39845892,
+     "chamfer": 6.666,
+     "chamfer_gate": 7.0,
+     "cmap_before": 61229,
+     "cmap_after": 61230,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 apps/guji-preview-grid/public/fonts/guji-plane2.ttf（标准码位 U+2EC1F）；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e727",
+    "code": "U+E727",
+    "ids": "⿰重孚",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E727 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e727-songti-v1.json",
+     "sha256_before": "1d25d79e6734e0f3123b5d77d45ff9302bbc60fc0861642c78023f454fd6823d",
+     "sha256_after": "2efc10ddede17cda02188e95482189e3534b44bdac238834abcc7203bcf96c74",
+     "bytes_before": 17266888,
+     "bytes_after": 17267528,
+     "chamfer": 3.025,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30736,
+     "cmap_after": 30737,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e728",
+    "code": "U+E728",
+    "ids": "⿰嘼𡥉",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E728 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e728-songti-v1.json",
+     "sha256_before": "2efc10ddede17cda02188e95482189e3534b44bdac238834abcc7203bcf96c74",
+     "sha256_after": "899121e16632034b66983d15068120a10831de19fe3dddd51c8278a3e0313596",
+     "bytes_before": 17267528,
+     "bytes_after": 17268372,
+     "chamfer": 3.088,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30737,
+     "cmap_after": 30738,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e729",
+    "code": "U+E729",
+    "ids": "⿱宷火",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E729 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e729-songti-v1.json",
+     "sha256_before": "899121e16632034b66983d15068120a10831de19fe3dddd51c8278a3e0313596",
+     "sha256_after": "94758741a54e680161d07260a9181f631a7f5a65da3dde7a4497086ecedd9cdd",
+     "bytes_before": 17268372,
+     "bytes_after": 17268728,
+     "chamfer": 4.47,
+     "chamfer_gate": 5.0,
+     "cmap_before": 30738,
+     "cmap_after": 30739,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72a",
+    "code": "U+E72A",
+    "ids": "⿱𡷈甫",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72A --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72a-songti-v1.json",
+     "sha256_before": "94758741a54e680161d07260a9181f631a7f5a65da3dde7a4497086ecedd9cdd",
+     "sha256_after": "41f268b8871ed8342bf567c1c451289fbeb08d4771af6eea047009cf9a0d8ce7",
+     "bytes_before": 17268728,
+     "bytes_after": 17269380,
+     "chamfer": 2.606,
+     "chamfer_gate": 3.0,
+     "cmap_before": 30739,
+     "cmap_after": 30740,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "32797",
+    "code": "U+32797",
+    "ids": "⿰山鬳",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_std_patch.py --cp 32797 --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u32797-songti-v1.json --cache-version u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u32797-songti-v1.json",
+     "cp": "U+32797",
+     "sha256_before": "28ec143abb228f95656958aa0918b97f6e87cf93fa6a2879951380267fc3ec79",
+     "sha256_after": "f5bd08730830f0bf723fff90ad10eb06874ff8dfecbca136410fbdc89b3137a8",
+     "bytes_before": 39845892,
+     "bytes_after": 39846684,
+     "chamfer": 3.861,
+     "chamfer_gate": 4.5,
+     "cmap_before": 61230,
+     "cmap_after": 61231,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 apps/guji-preview-grid/public/fonts/guji-plane2.ttf（标准码位 U+32797）；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72b",
+    "code": "U+E72B",
+    "ids": "⿰丸弓",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72B --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72b-songti-v1.json",
+     "sha256_before": "41f268b8871ed8342bf567c1c451289fbeb08d4771af6eea047009cf9a0d8ce7",
+     "sha256_after": "692a4230972c0850cac9df6e1d1756b2501a235473fe886fc50e2b6598b280aa",
+     "bytes_before": 17269380,
+     "bytes_after": 17269780,
+     "chamfer": 7.384,
+     "chamfer_gate": 8.0,
+     "cmap_before": 30740,
+     "cmap_after": 30741,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72c",
+    "code": "U+E72C",
+    "ids": "⿰足𢾿",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72C --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72c-songti-v1.json",
+     "sha256_before": "692a4230972c0850cac9df6e1d1756b2501a235473fe886fc50e2b6598b280aa",
+     "sha256_after": "72dd958bc34218686248962e82c6c69d0e20fcbb14dc01b23e93829d5b958a37",
+     "bytes_before": 17269780,
+     "bytes_after": 17270616,
+     "chamfer": 2.708,
+     "chamfer_gate": 3.0,
+     "cmap_before": 30741,
+     "cmap_after": 30742,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72d",
+    "code": "U+E72D",
+    "ids": "⿱卻心",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72D --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72d-songti-v1.json",
+     "sha256_before": "72dd958bc34218686248962e82c6c69d0e20fcbb14dc01b23e93829d5b958a37",
+     "sha256_after": "8ec07bd8cbf590fa4ec23cabc192fca50c798f92bbf8fe86bcbeceeff9cc1274",
+     "bytes_before": 17270616,
+     "bytes_after": 17271232,
+     "chamfer": 2.635,
+     "chamfer_gate": 3.0,
+     "cmap_before": 30742,
+     "cmap_after": 30743,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72e",
+    "code": "U+E72E",
+    "ids": "⿱𢞎心",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72E --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72e-songti-v1.json",
+     "sha256_before": "8ec07bd8cbf590fa4ec23cabc192fca50c798f92bbf8fe86bcbeceeff9cc1274",
+     "sha256_after": "f746509cd9b77e99ddafcbf23aed09f17d2cebee5a574dd759a467b372a49b29",
+     "bytes_before": 17271232,
+     "bytes_after": 17271956,
+     "chamfer": 3.371,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30743,
+     "cmap_after": 30744,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e72f",
+    "code": "U+E72F",
+    "ids": "⿰忄兾",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E72F --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e72f-songti-v1.json",
+     "sha256_before": "f746509cd9b77e99ddafcbf23aed09f17d2cebee5a574dd759a467b372a49b29",
+     "sha256_after": "ff03ab47d2201247d9f843c7d9e7ea0b0db8da6a18063ceac41168db7ac3d6c2",
+     "bytes_before": 17271956,
+     "bytes_after": 17272532,
+     "chamfer": 3.49,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30744,
+     "cmap_after": 30745,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e730",
+    "code": "U+E730",
+    "ids": "⿰牛戎",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E730 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e730-songti-v1.json",
+     "sha256_before": "ff03ab47d2201247d9f843c7d9e7ea0b0db8da6a18063ceac41168db7ac3d6c2",
+     "sha256_after": "eef43785b9d434b4e0155d9927e31fe0194cca197a50f5b98c77f0c9e2e76bcb",
+     "bytes_before": 17272532,
+     "bytes_after": 17273156,
+     "chamfer": 3.679,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30745,
+     "cmap_after": 30746,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "304ab",
+    "code": "U+304AB",
+    "ids": "⿹戈旾",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_std_patch.py --cp 304AB --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u304ab-songti-v1.json --cache-version u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u304ab-songti-v1.json",
+     "cp": "U+304AB",
+     "sha256_before": "f5bd08730830f0bf723fff90ad10eb06874ff8dfecbca136410fbdc89b3137a8",
+     "sha256_after": "a8304e392bc7d90f064a609a7cb328c708a194aa9f1adcaab59a160b67d7d050",
+     "bytes_before": 39846684,
+     "bytes_after": 39847316,
+     "chamfer": 4.591,
+     "chamfer_gate": 5.0,
+     "cmap_before": 61231,
+     "cmap_after": 61232,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 apps/guji-preview-grid/public/fonts/guji-plane2.ttf（标准码位 U+304AB）；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e731",
+    "code": "U+E731",
+    "ids": "⿰扌𠂹",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E731 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e731-songti-v1.json",
+     "sha256_before": "eef43785b9d434b4e0155d9927e31fe0194cca197a50f5b98c77f0c9e2e76bcb",
+     "sha256_after": "d7cc3e4fe01d6933930bd7e036929756979baff5b84452aa1f5d6833390ae7ac",
+     "bytes_before": 17273156,
+     "bytes_after": 17273772,
+     "chamfer": 3.438,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30746,
+     "cmap_after": 30747,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e732",
+    "code": "U+E732",
+    "ids": "⿰𢪓𢪓",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E732 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e732-songti-v1.json",
+     "sha256_before": "d7cc3e4fe01d6933930bd7e036929756979baff5b84452aa1f5d6833390ae7ac",
+     "sha256_after": "40440b975bdfbbbed24dfe5bfbdb52436d5a8e90bf71937283e64ed1d15850c7",
+     "bytes_before": 17273772,
+     "bytes_after": 17274584,
+     "chamfer": 2.815,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30747,
+     "cmap_after": 30748,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e733",
+    "code": "U+E733",
+    "ids": "⿰各戈",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E733 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e733-songti-v1.json",
+     "sha256_before": "40440b975bdfbbbed24dfe5bfbdb52436d5a8e90bf71937283e64ed1d15850c7",
+     "sha256_after": "08774a6fcf1182b084c2cdca49bc9eb9c668d49a62916d9c4276d41af83a31dc",
+     "bytes_before": 17274584,
+     "bytes_after": 17275116,
+     "chamfer": 3.093,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30748,
+     "cmap_after": 30749,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e734",
+    "code": "U+E734",
+    "ids": "⿰木䕏",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E734 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e734-songti-v1.json",
+     "sha256_before": "08774a6fcf1182b084c2cdca49bc9eb9c668d49a62916d9c4276d41af83a31dc",
+     "sha256_after": "fed68750ac3d75478af29673ccb33589bee8c5c7cc5d192077589ce94cb784ed",
+     "bytes_before": 17275116,
+     "bytes_after": 17276052,
+     "chamfer": 2.784,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30749,
+     "cmap_after": 30750,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e735",
+    "code": "U+E735",
+    "ids": "⿰𡏳欠",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E735 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e735-songti-v1.json",
+     "sha256_before": "fed68750ac3d75478af29673ccb33589bee8c5c7cc5d192077589ce94cb784ed",
+     "sha256_after": "f5d639cfb007344d22e24c5aa2abc54904a4d4ce0b4138ceee1046067db9f1b9",
+     "bytes_before": 17276052,
+     "bytes_after": 17276752,
+     "chamfer": 3.797,
+     "chamfer_gate": 4.5,
+     "cmap_before": 30750,
+     "cmap_after": 30751,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "31674",
+    "code": "U+31674",
+    "ids": "⿰女歡",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_std_patch.py --cp 31674 --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u31674-songti-v1.json --cache-version u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u31674-songti-v1.json",
+     "cp": "U+31674",
+     "sha256_before": "a8304e392bc7d90f064a609a7cb328c708a194aa9f1adcaab59a160b67d7d050",
+     "sha256_after": "d8363cdf17cf327a7bae626986d96a66d94bf3a6f2429197713bcebd41b79e5e",
+     "bytes_before": 39847316,
+     "bytes_after": 39848376,
+     "chamfer": 2.118,
+     "chamfer_gate": 2.5,
+     "cmap_before": 61232,
+     "cmap_after": 61233,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 apps/guji-preview-grid/public/fonts/guji-plane2.ttf（标准码位 U+31674）；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e736",
+    "code": "U+E736",
+    "ids": "⿱牛匕",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E736 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e736-songti-v1.json",
+     "sha256_before": "f5d639cfb007344d22e24c5aa2abc54904a4d4ce0b4138ceee1046067db9f1b9",
+     "sha256_after": "e3de3f57f73a6f7b24752e044959c9e7bec9d5570465c8b3f53c250a2c06bc3c",
+     "bytes_before": 17276752,
+     "bytes_after": 17277128,
+     "chamfer": 5.389,
+     "chamfer_gate": 6.0,
+     "cmap_before": 30751,
+     "cmap_after": 30752,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e737",
+    "code": "U+E737",
+    "ids": "⿰𠂤來",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E737 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e737-songti-v1.json",
+     "sha256_before": "e3de3f57f73a6f7b24752e044959c9e7bec9d5570465c8b3f53c250a2c06bc3c",
+     "sha256_after": "6ab59b3de3759f48e06ef97e99ecc373afb2d6cd1bd69aecd18dadfdc5b6b077",
+     "bytes_before": 17277128,
+     "bytes_after": 17277688,
+     "chamfer": 2.775,
+     "chamfer_gate": 3.5,
+     "cmap_before": 30752,
+     "cmap_after": 30753,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e738",
+    "code": "U+E738",
+    "ids": "⿱䜌正",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E738 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e738-songti-v1.json",
+     "sha256_before": "6ab59b3de3759f48e06ef97e99ecc373afb2d6cd1bd69aecd18dadfdc5b6b077",
+     "sha256_after": "06c9b8f9a0eca7c61d894df2c3152ceb527512a9906f4a04546d61d6ab082fab",
+     "bytes_before": 17277688,
+     "bytes_after": 17278740,
+     "chamfer": 2.417,
+     "chamfer_gate": 3.0,
+     "cmap_before": 30753,
+     "cmap_after": 30754,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "31ecb",
+    "code": "U+31ECB",
+    "ids": "⿰羊毛",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_std_patch.py --cp 31ECB --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u31ecb-songti-v1.json --cache-version u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u31ecb-songti-v1.json",
+     "cp": "U+31ECB",
+     "sha256_before": "d8363cdf17cf327a7bae626986d96a66d94bf3a6f2429197713bcebd41b79e5e",
+     "sha256_after": "e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd",
+     "bytes_before": 39848376,
+     "bytes_after": 39848872,
+     "chamfer": 3.634,
+     "chamfer_gate": 4.5,
+     "cmap_before": 61233,
+     "cmap_after": 61234,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 apps/guji-preview-grid/public/fonts/guji-plane2.ttf（标准码位 U+31ECB）；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "e739",
+    "code": "U+E739",
+    "ids": "⿰氵⿱八口",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E739 --cache-version e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e739-songti-v1.json",
+     "sha256_before": "06c9b8f9a0eca7c61d894df2c3152ceb527512a9906f4a04546d61d6ab082fab",
+     "sha256_after": "04ae4a95901fdff2d1cafa0c2b879ac00ae625fb415facdc4140dbadece9c1b5",
+     "bytes_before": 17278740,
+     "bytes_after": 17279172,
+     "chamfer": 3.194,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30754,
+     "cmap_after": 30755,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   }
+  ]
+ }
+}

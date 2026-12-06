@@ -1,0 +1,80 @@
+{
+ "ran_at": "2026-12-06T12:28:17+08:00",
+ "note": "测试与构建的实际结果，2026-12-06 在工作区（含别的会话未提交的数据集改动）上跑完后手写；字体事件自己的改动只涉及两份 TTF、注册表、index.css 缓存戳、README 与 tools/fonts。",
+ "tools_tests": {
+  "command": "var/venvs/scan-grid/bin/python -m unittest discover -s tools/tests",
+  "ran": 617,
+  "result": "OK",
+  "system_python3": "python3 跑同一套：Ran 560，errors=83，全部是 import cv2／torch 失败（系统 Python 没装这两个模块），不是测试失败；字体相关模块在 python3 下 test_ids_* 71 条里只有 test_ids_generation 因缺 torch 导入失败，test_font_sweep 5、test_repository_layout 5、test_glyph_notes 12、test_kangxi_outline 10 全过"
+ },
+ "app_tests": {
+  "command": "pnpm --dir apps/guji-preview-grid test",
+  "files": "1 failed | 54 passed (55)",
+  "tests": "4 failed | 14568 passed (14572)",
+  "failed": [
+   {
+    "test": "test/comment-out.spec.ts > 语料页上任意位置注释之后 > 1111.gj 第 20 行第 1 字处",
+    "assertion": "格式化不是不动点（formatDocument(formatted) ≠ formatted）"
+   },
+   {
+    "test": "… > 1604.gj 第 32 行第 2 字处",
+    "assertion": "注释后的版面 18 大列，删掉同一段文字的版面 16 大列"
+   },
+   {
+    "test": "… > 1740.gj 第 22 行第 2 字处",
+    "assertion": "同上，18 对 16"
+   },
+   {
+    "test": "… > 2862.gj 第 17 行第 2 字处",
+    "assertion": "同上，18 对 16"
+   }
+  ],
+  "attribution": "在 HEAD（f4987a9）的 git archive 导出上单跑这一个 spec（只带 HEAD 的语料页）：同样 3 条失败（1111／1604／1740），452 条通过——是既有的失败，与本事件无关；2862.gj 是工作区里别的会话未提交的新页，HEAD 没有。应用的 TS 代码工作区与 HEAD 相同（本事件只改了 index.css 与 pua-registry.json），字体与注册表也不在这个 spec 的依赖里。没有修，另行处理。",
+  "head_baseline": {
+   "export": "/tmp/head-export-dcfont（git archive HEAD apps/guji-preview-grid（不含 public）＋ datasets/kangxi-gold/annotations ＋ dataset-config.json）",
+   "tests": "3 failed | 452 passed (455)"
+  }
+ },
+ "lint": {
+  "command": "npm run lint（oxlint，apps/guji-preview-grid）",
+  "result": "0 errors, 6 warnings",
+  "warning_files": [
+   "src/components/dataset/use-scan-grid.ts",
+   "src/components/frame-review/FrameReview.tsx ×3",
+   "src/components/ui/button.tsx",
+   "src/hooks/use-toolbar-slot.ts"
+  ],
+  "note": "都是 React hooks 规则的既有警告，本事件没有改这些文件"
+ },
+ "build": {
+  "command": "pnpm --dir apps/guji-preview-grid build（tsc -b && vite build）",
+  "result": "exit 0",
+  "note": "产物 CSS 里两份小字字体的 ?v= 以 e739-1／u31ecb-1 结尾（dist 在 .gitignore 里）"
+ },
+ "ids_font_tools": {
+  "prepare_web_fonts": "先在 /tmp/idst-sandbox（字体目录软链到仓库）试跑 apps/ids-font-tools/tools/prepare_web_fonts.py，gujiRanges.ts 只差 plane2 一行；再在仓库里重生成：plane2 的 unicode-range 12 段→16 段（U+20000-2EBE0 延到 2EC1F，另加 304AB、31674、31ECB、32797 四个单码位段），plane0／planef 不变；web/public/fonts/ 三份是 gitignore 的本地产物",
+  "tests": "npm --prefix apps/ids-font-tools/web test：55 passed（重生成前后各跑一次）",
+  "build": "npm --prefix apps/ids-font-tools/web run build：exit 0"
+ },
+ "json": {
+  "result": "268 份 .json、2 份 .jsonl（62 条记录）全部能解析",
+  "scope": [
+   "apps/guji-preview-grid/src/pua-registry.json",
+   "tools/fonts/sources/*.json",
+   "docs/research/evidence/2026-12-04-descriptive-chars-font/",
+   "docs/research/evidence/2026-12-04-descriptive-chars-sim/",
+   "docs/research/evidence/2026-12-03-descriptive-chars/"
+  ],
+  "registry": "49 条，E720–E739 26 条版本 1、都有 history，sha256_after 都是写入后的 plane0",
+  "note": "写入后更正过注册表 E72C 与三份配方的文字字段（None 占位、英文说明），更正后重跑：verify_fonts.py 仍 ALL PASSED，test_ids_font_compose 11 条、test_repository_layout 5 条全过，JSON 校验重做"
+ },
+ "diff_check": {
+  "command": "git diff --check -- . ':!*.ttf'",
+  "result": "exit 0"
+ },
+ "font_checks_for_reference": {
+  "verify_fonts": true,
+  "browser": "31/31"
+ },
+ "summary": "tools 测试（scan-grid venv，unittest）617 条全过；应用 vitest 14,572 条里 4 条失败，都在 `test/comment-out.spec.ts` 的语料页抽样里（1111／1604／1740 三页在 HEAD `f4987a9` 的导出上同样失败，是既有问题；2862 是工作区里别的会话未提交的新页），与本事件无关、没有修；oxlint 0 错误（6 条既有警告，不在本事件改的文件里）；`tsc -b && vite build` 通过；ids-font-tools 重生成 `gujiRanges.ts`（plane2 12→16 段）后测试 55 条全过、构建通过；JSON 269 份＋JSONL 2 份（62 条）校验通过；`git diff --check` 通过。"
+}

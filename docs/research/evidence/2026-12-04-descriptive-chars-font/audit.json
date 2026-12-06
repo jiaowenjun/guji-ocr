@@ -1,0 +1,4979 @@
+{
+ "event": "2026-12-04-descriptive-chars-font",
+ "generated_at": "2026-12-04T23:40:46+08:00",
+ "head": "f4987a9f5b00349d9cf6e8a57a5ed09957de5b68",
+ "fonts_before": {
+  "guji-plane0.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+   "sha256": "20a769ca93c1cfb82ae0bf3b5fbe92f3e1114f3dccad181f26e2c97720ba1fde",
+   "bytes": 17262200,
+   "cmap": 30729,
+   "glyph_order": 30825,
+   "units_per_em": 1024,
+   "has_vmtx": true,
+   "unmapped_glyphs": 95,
+   "unmapped_names": [
+    "glyph00220",
+    "glyph00229",
+    "glyph00231",
+    "glyph00279",
+    "glyph00281",
+    "glyph00316",
+    "glyph00479",
+    "glyph00629",
+    "glyph00732",
+    "glyph00733",
+    "glyph00741",
+    "glyph00744",
+    "glyph00746",
+    "glyph01076",
+    "glyph01206",
+    "glyph01244",
+    "glyph01345",
+    "glyph01359",
+    "glyph01362",
+    "glyph01618",
+    "glyph01623",
+    "glyph01641",
+    "glyph01704",
+    "glyph30055",
+    "glyph30731",
+    "glyph30732",
+    "glyph30733",
+    "glyph30734",
+    "glyph30735",
+    "glyph30736",
+    "glyph30737",
+    "glyph30738",
+    "glyph30739",
+    "glyph30740",
+    "glyph30741",
+    "glyph30742",
+    "glyph30743",
+    "glyph30744",
+    "glyph30745",
+    "glyph30746",
+    "glyph30747",
+    "glyph30748",
+    "glyph30749",
+    "glyph30750",
+    "glyph30751",
+    "glyph30752",
+    "glyph30753",
+    "glyph30754",
+    "glyph30755",
+    "glyph30756",
+    "glyph30757",
+    "glyph30758",
+    "glyph30759",
+    "glyph30760",
+    "glyph30761",
+    "glyph30762",
+    "glyph30763",
+    "glyph30764",
+    "glyph30765",
+    "glyph30766",
+    "glyph30767",
+    "glyph30768",
+    "glyph30769",
+    "glyph30770",
+    "glyph30771",
+    "glyph30772",
+    "glyph30773",
+    "glyph30774",
+    "glyph30775",
+    "glyph30776",
+    "glyph30777",
+    "glyph30778",
+    "glyph30779",
+    "glyph30780",
+    "glyph30781",
+    "glyph30782",
+    "glyph30783",
+    "glyph30784",
+    "glyph30785",
+    "glyph30786",
+    "glyph30787",
+    "glyph30788",
+    "glyph30789",
+    "glyph30790",
+    "glyph30791",
+    "glyph30792",
+    "glyph30793",
+    "glyph30794",
+    "glyph30795",
+    "glyph30796",
+    "glyph30797",
+    "glyph30798",
+    "glyph30799",
+    "glyph30800",
+    "glyph30801"
+   ],
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 195
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 30729
+    }
+   ],
+   "gsub_features": [
+    "hani/vert"
+   ],
+   "glyphs_sha256": {
+    "出 U+51FA": "10a5ae1b68abad2aeb1a4c1f57903ab7532586efbce1fb950ba862ca28224121",
+    "叕 U+53D5": "93d42d446ca96c93c1b4d9845bc7fec1acb08a4a35f21077ec99a8cc2a9ef9ea",
+    "心 U+5FC3": "248f19af1488e4f5e1df1f52d029bc223ad7866d66c6454a0990e0a4f4d3237f",
+    "虫 U+866B": "3409e7d863a18a1e62082ea5577dfc34441d85fa3c02ff1b54a42477e01a170e",
+    "悙 U+6099": "79dec1f5b0752f576183d15b0aabf0e7d84e7cb09768f1b169f4aa3ff65396db",
+    "炙 U+7099": "80f07cd8da5a18d6617d16f2f503d7c472b3ed9163fe4a53efea7478ff31341b",
+    "肉 U+8089": "00626acf3c63ae50a0e19c059cabb25de42f7e88701bd26ada569ee18392603b",
+    "氵 U+6C35": "a87ed4669588f5032485410e4ff1e501698b74fdf5a5e9a06281ed2213c4fc09",
+    "造 U+9020": "de130cbd0e9f39c3196b655175a3345e86429c14b9c960be7cffa4cafc4f263a",
+    "吹 U+5439": "4e0a0b7ca1b0b3271abd4575662977d7d64d7b27ffc247d54a1b4ba3ad506ae0",
+    "默 U+9ED8": "24f51f5e21159defcbf6ac58ac63964e80b4ee48815ee472c4436d9561a83a80",
+    "亦 U+4EA6": "61880ed0dad2c157cf2cf875dcaf0f7dbc10726a3de9facc5c60274a8c499ee3",
+    "土 U+571F": "905cade094127bcfd06748999233f81268a8cd9a90a147c80a9f7b2d604a22de",
+    "重 U+91CD": "573418e77ea749b4a77a71a8ab7e5133814b70dac5fb6f75cbc71835e1fe42fe",
+    "孚 U+5B5A": "9a356c54a5e58fd7c5f7df9af27fd79c46e1a77a7a7396d3f02620f7cda773db",
+    "嘼 U+563C": "429fc038084e72221377b991296530f1a2abffbb8577af8721d144bc55e0b111",
+    "宷 U+5BB7": "f6cd5eef5837c80457cbe74bb16d33707ca38ed6ab9462ec030a7077228669f8",
+    "火 U+706B": "737d23f6b3308134eb088a75b3e6f15c8411deabfd55a2487b468d343c80a85e",
+    "山 U+5C71": "bc51a02452155bdd219281dd22fd7e4b42375861a5cd8057cc1ef6b8366e888c",
+    "不 U+4E0D": "479dc858859155c55f25e2b803735e355d6098e8334aaf7ae4cf39123cff731a",
+    "甫 U+752B": "c88f89c2e10a44e89da7d2ac0bfc102ffc8c76e58d187a86a8fdd577cefaeba2",
+    "鬳 U+9B33": "91babc015509a05a79ce9f6664f45ed8c003f5037de868ce09fa9f672b6f3698",
+    "丸 U+4E38": "03f7340c9bb857329a425dab668aeac663ec68a3006e96a8872f850b47be8086",
+    "弓 U+5F13": "a7fe010a5c314f2be7ca3e60d768dcedf4552c39512770968dd353aecf83c0d4",
+    "足 U+8DB3": "4a4a14166cf5da5300ca6f0914ebbeb1f37ec897dd6cc3cc1bb6c1bde47ff532",
+    "卻 U+537B": "bc82f552592f14a1ed37a285b8d309120c82c4472cded42c1fc7258d4aba2b95",
+    "惝 U+60DD": "6a138848d3cf3c872d21eeb14e796d914f4b650fda5bbc98a2c3c10c97e10c48",
+    "柬 U+67EC": "8b043fd9319a810c1de593f21f17e5159386c6e2a57208c8cc69528137688c1f",
+    "兾 U+517E": "b2c7f8ff331ca352e73c91dbca7f90182061a0206625b376141da5651debdb7e",
+    "牛 U+725B": "c439bc94c2fcbec038bbeaf47c468d21016fb47390a5519fba1031099c865d27",
+    "戎 U+620E": "454c800414fac3ce8606051bfa84aac07c3f17a4a00fb8634187f9bb75a96966",
+    "旾 U+65FE": "a820e9f3487c1eb6e86cfac8680164cfbac9e58db3e98df4be24d29906f0ded9",
+    "扌 U+624C": "0f5f55dae60da0da33202234fd2f4a227ff215fac9fe2c859839be9649015a73",
+    "各 U+5404": "00c4ab3fb180055bb2ef29cb935c0249883092dd6e821f3922aec58070b6c8ec",
+    "戈 U+6208": "c50c315cf4c49504b3593c53a5a2eb74eceae6aa842b50b7d879ed2bed3237e8",
+    "木 U+6728": "afe2f642d2fbb0900fa25ac9771fb63ffb8a795c23823686a6f674dbbc2764b4",
+    "䕏 U+454F": "c8c48155a739ebf9d0b57bd6901ce3abd0a819b237b8738fb54e58a094ad860f",
+    "欠 U+6B20": "f577f297e40b3c510f26d11c7e479b7796b587b2ad4b5dee37678930d96f2cd7",
+    "女 U+5973": "299c8b03dabd0c3082c5012fb8d981f9a661b1d4a213392a2f70e7435c945ba1",
+    "歡 U+6B61": "7fe85466a1fb2ad29b31851f190cb5e6b395fd54a0f29664e2b6c677827bd0a4",
+    "匕 U+5315": "d1f82e2a398ca128c40d289b31e434755b1660b0809a474857dfbafcd842a7a1",
+    "來 U+4F86": "5c7214c865a9e3adc2f8ad40ac41bef49db78dcbc523248733444a59e3902f6f",
+    "䜌 U+470C": "73ae21887493130397008e86d90825f301312a7885571f7d93f7fd3d67cef08f",
+    "正 U+6B63": "47a538a17a23651e6bff6b465df4eeb5026975a8291b3d8051cd92bab5f270b8",
+    "丂 U+4E02": "08bbb3a353ed41be67cf270af4e593952173d64e921489cc8b14f5527bb1263f",
+    "羊 U+7F8A": "cc860721d58770d25a7f583d962ed71a58600d62af1080c2a45b3e993eb00840",
+    "毛 U+6BDB": "548ab88a43551229dfbdfcc93cca533995fbdab02dfd5cd886fed8365d4b30d8",
+    "八 U+516B": "1f2c3ff6b16c4a2f84624ea572d562aeea01bec2c23f36d6a915f2c4be1d1c20",
+    "口 U+53E3": "a8195086c0c6b8bee78c98989dd2a18c6ad7ec08508b855e27d5bdd4cbd17f03"
+   }
+  },
+  "guji-plane2.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+   "sha256": "4992b916dd1be1bee3d33f6b213b2d7fbbb82f3bc92bf379fd05434a9bee8a09",
+   "bytes": 39845524,
+   "cmap": 61229,
+   "glyph_order": 61230,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "unmapped_glyphs": 0,
+   "unmapped_names": [],
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 228
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 173
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 61229
+    }
+   ],
+   "gsub_features": [],
+   "glyphs_sha256": {
+    "𠘭 U+2062D": "c963aba88085f9d802fd9b62c61373c77aadd0e9f14c77c7b594a4c89a0ef843",
+    "𠙆 U+20646": "b2eb1cddde8298239dc5888d5d17f2b1fea2cc01b268cbc2c3e3913df4f35403",
+    "𣪫 U+23AAB": "647075eb530c5f2c9d9c23624cedc6afc163401d88685e4a0236fb36b6d4273c",
+    "𡥉 U+21949": "0f8b72321b409ccce5565bb49ad611b58a6698395eb49a003a93280a067fb326",
+    "𡷈 U+21DC8": "984078cf4061dc361097817add5252b0acf942e1286d9372649b072d01b8cd48",
+    "𢾿 U+22FBF": "46cf3f6d699406ed390dbfb7b11f9d69e8280c474622116a6bd1a48426081846",
+    "𢞎 U+2278E": "b22a6e517aaff8416e948d0cc0614e24b971bbb6f18c9cd18c79923a48d40d4b",
+    "𢧔 U+229D4": "8ecada37f27719c7032d66f85f30f48917ddc6bb24a08e766d9df27ff0f143e6",
+    "𠂹 U+200B9": "98d1e5de079b836853273d7a08bd9202f623318e66a6c1087c512dda0fe83608",
+    "𢪓 U+22A93": "276ce77af24b717d480cb1a4e9ad0550a95677c9a6c989b2722d1bd867a4c7f6",
+    "𡏳 U+213F3": "9e89d9f193e718b43794692fe733960340218e38baa33e754cc6fa9e7c87ae03",
+    "𠂤 U+200A4": "01bbbce651e1936cdc29fa9616ce798be7a4eeb33502435217de36968a4ab27c"
+   }
+  },
+  "guji-planef.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+   "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+   "bytes": 26189728,
+   "cmap": 42620,
+   "glyph_order": 42621,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "unmapped_glyphs": 0,
+   "unmapped_names": [],
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 255
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 95
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 42620
+    }
+   ],
+   "gsub_features": [],
+   "glyphs_sha256": {}
+  },
+  "guji-large.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+   "sha256": "f77c64c1eabbfc7020c032508a9cf1c2f81aeb0c64ba3d1f3ef32255490cdc63",
+   "bytes": 46636136,
+   "cmap": 49422,
+   "glyph_order": 49425,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "unmapped_glyphs": 2,
+   "unmapped_names": [
+    ".null",
+    "nonmarkingreturn"
+   ],
+   "cmap_subtables": [
+    {
+     "platform": 0,
+     "encoding": 3,
+     "format": 4,
+     "entries": 24859
+    },
+    {
+     "platform": 0,
+     "encoding": 4,
+     "format": 12,
+     "entries": 49422
+    },
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 6,
+     "entries": 11
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 24859
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 49422
+    }
+   ],
+   "gsub_features": [
+    "DFLT/vert"
+   ],
+   "glyphs_sha256": {}
+  }
+ },
+ "registry_before": {
+  "glyphs": 23,
+  "cps": [
+   "E701",
+   "E704",
+   "E705",
+   "E706",
+   "E707",
+   "E708",
+   "E709",
+   "E710",
+   "E711",
+   "E712",
+   "E713",
+   "E714",
+   "E715",
+   "E716",
+   "E717",
+   "E718",
+   "E719",
+   "E71A",
+   "E71B",
+   "E71C",
+   "E71D",
+   "E71E",
+   "E71F"
+  ]
+ },
+ "search_scope": {
+  "checkpoint_A": "guji-planef.ttf only; queries = 34 print crops + every character the descriptions name; top 5",
+  "checkpoint_B": "guji-plane0, plane2, planef; query = each first rough composition; top 20",
+  "unmapped_glyphs": "plane0: rendered from a scratch copy and scored against every target (below); plane2／planef have none; large has only .null and nonmarkingreturn"
+ },
+ "unmapped_plane0": {
+  "count": 95,
+  "scored": 34,
+  "nearest": {
+   "U+E720": {
+    "nearest_to_print": [
+     [
+      2.235,
+      "glyph30789"
+     ],
+     [
+      4.091,
+      "glyph30756"
+     ],
+     [
+      4.207,
+      "glyph30761"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.254,
+      "glyph30789"
+     ],
+     [
+      3.756,
+      "glyph30756"
+     ],
+     [
+      4.991,
+      "glyph30765"
+     ]
+    ]
+   },
+   "U+E721": {
+    "nearest_to_print": [
+     [
+      1.752,
+      "glyph30789"
+     ],
+     [
+      3.675,
+      "glyph30756"
+     ],
+     [
+      4.097,
+      "glyph01618"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.203,
+      "glyph30789"
+     ],
+     [
+      3.259,
+      "glyph30756"
+     ],
+     [
+      3.872,
+      "glyph30779"
+     ]
+    ]
+   },
+   "U+E722": {
+    "nearest_to_print": [
+     [
+      1.858,
+      "glyph30789"
+     ],
+     [
+      3.682,
+      "glyph30756"
+     ],
+     [
+      3.818,
+      "glyph30761"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.28,
+      "glyph30789"
+     ],
+     [
+      3.888,
+      "glyph30756"
+     ],
+     [
+      4.737,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E723": {
+    "nearest_to_print": [
+     [
+      2.922,
+      "glyph30789"
+     ],
+     [
+      4.512,
+      "glyph30767"
+     ],
+     [
+      4.696,
+      "glyph01623"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.615,
+      "glyph30789"
+     ],
+     [
+      3.165,
+      "glyph30756"
+     ],
+     [
+      4.184,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E724": {
+    "nearest_to_print": [
+     [
+      1.637,
+      "glyph30789"
+     ],
+     [
+      3.857,
+      "glyph00229"
+     ],
+     [
+      3.942,
+      "glyph01618"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.235,
+      "glyph30789"
+     ],
+     [
+      3.735,
+      "glyph30761"
+     ],
+     [
+      3.757,
+      "glyph30756"
+     ]
+    ]
+   },
+   "U+E725": {
+    "nearest_to_print": [
+     [
+      1.894,
+      "glyph30789"
+     ],
+     [
+      3.58,
+      "glyph30761"
+     ],
+     [
+      3.594,
+      "glyph30756"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.861,
+      "glyph30789"
+     ],
+     [
+      3.833,
+      "glyph30756"
+     ],
+     [
+      4.452,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E726": {
+    "nearest_to_print": [
+     [
+      1.719,
+      "glyph30789"
+     ],
+     [
+      4.054,
+      "glyph01618"
+     ],
+     [
+      4.1,
+      "glyph30768"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      1.761,
+      "glyph30789"
+     ],
+     [
+      3.703,
+      "glyph30756"
+     ],
+     [
+      4.218,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+2EC1F": {
+    "nearest_to_print": [
+     [
+      3.302,
+      "glyph00281"
+     ],
+     [
+      3.764,
+      "glyph00231"
+     ],
+     [
+      3.797,
+      "glyph30792"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.976,
+      "glyph30789"
+     ],
+     [
+      5.309,
+      "glyph30768"
+     ],
+     [
+      5.829,
+      "glyph30756"
+     ]
+    ]
+   },
+   "U+E727": {
+    "nearest_to_print": [
+     [
+      2.133,
+      "glyph30789"
+     ],
+     [
+      3.713,
+      "glyph30756"
+     ],
+     [
+      4.161,
+      "glyph30781"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.401,
+      "glyph30756"
+     ],
+     [
+      2.406,
+      "glyph30789"
+     ],
+     [
+      3.789,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E728": {
+    "nearest_to_print": [
+     [
+      1.499,
+      "glyph30789"
+     ],
+     [
+      2.964,
+      "glyph30756"
+     ],
+     [
+      4.081,
+      "glyph00746"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.152,
+      "glyph30756"
+     ],
+     [
+      2.176,
+      "glyph30789"
+     ],
+     [
+      3.673,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E729": {
+    "nearest_to_print": [
+     [
+      2.432,
+      "glyph30789"
+     ],
+     [
+      3.758,
+      "glyph30787"
+     ],
+     [
+      4.11,
+      "glyph00479"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.001,
+      "glyph30789"
+     ],
+     [
+      5.078,
+      "glyph30787"
+     ],
+     [
+      5.08,
+      "glyph00479"
+     ]
+    ]
+   },
+   "U+32746": {
+    "nearest_to_print": [
+     [
+      2.593,
+      "glyph30789"
+     ],
+     [
+      4.19,
+      "glyph30756"
+     ],
+     [
+      4.518,
+      "glyph30768"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.359,
+      "glyph30789"
+     ],
+     [
+      4.063,
+      "glyph30756"
+     ],
+     [
+      4.606,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E72A": {
+    "nearest_to_print": [
+     [
+      1.851,
+      "glyph30789"
+     ],
+     [
+      3.584,
+      "glyph01623"
+     ],
+     [
+      3.89,
+      "glyph30787"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      1.765,
+      "glyph30789"
+     ],
+     [
+      3.741,
+      "glyph30756"
+     ],
+     [
+      4.184,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+32797": {
+    "nearest_to_print": [
+     [
+      1.58,
+      "glyph30789"
+     ],
+     [
+      3.625,
+      "glyph30756"
+     ],
+     [
+      3.839,
+      "glyph01623"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.285,
+      "glyph30789"
+     ],
+     [
+      3.521,
+      "glyph30756"
+     ],
+     [
+      4.09,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E72B": {
+    "nearest_to_print": [
+     [
+      2.967,
+      "glyph30789"
+     ],
+     [
+      3.884,
+      "glyph30787"
+     ],
+     [
+      3.957,
+      "glyph00279"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.781,
+      "glyph30789"
+     ],
+     [
+      4.286,
+      "glyph30756"
+     ],
+     [
+      5.114,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E72C": {
+    "nearest_to_print": [
+     [
+      1.601,
+      "glyph30789"
+     ],
+     [
+      3.15,
+      "glyph01618"
+     ],
+     [
+      3.975,
+      "glyph01623"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.087,
+      "glyph30789"
+     ],
+     [
+      2.684,
+      "glyph30756"
+     ],
+     [
+      3.671,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E72D": {
+    "nearest_to_print": [
+     [
+      2.306,
+      "glyph30789"
+     ],
+     [
+      2.973,
+      "glyph30756"
+     ],
+     [
+      3.927,
+      "glyph30765"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.756,
+      "glyph30789"
+     ],
+     [
+      4.217,
+      "glyph30756"
+     ],
+     [
+      5.07,
+      "glyph30765"
+     ]
+    ]
+   },
+   "U+E72E": {
+    "nearest_to_print": [
+     [
+      1.943,
+      "glyph30789"
+     ],
+     [
+      3.768,
+      "glyph30756"
+     ],
+     [
+      4.04,
+      "glyph30781"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.253,
+      "glyph30789"
+     ],
+     [
+      4.077,
+      "glyph30756"
+     ],
+     [
+      5.1,
+      "glyph30779"
+     ]
+    ]
+   },
+   "U+317AB": {
+    "nearest_to_print": [
+     [
+      1.792,
+      "glyph30789"
+     ],
+     [
+      3.747,
+      "glyph30756"
+     ],
+     [
+      3.8,
+      "glyph01623"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.43,
+      "glyph30789"
+     ],
+     [
+      3.867,
+      "glyph30756"
+     ],
+     [
+      4.805,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E72F": {
+    "nearest_to_print": [
+     [
+      1.959,
+      "glyph30789"
+     ],
+     [
+      3.937,
+      "glyph30756"
+     ],
+     [
+      4.045,
+      "glyph01623"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.277,
+      "glyph30789"
+     ],
+     [
+      3.901,
+      "glyph30756"
+     ],
+     [
+      4.616,
+      "glyph30768"
+     ]
+    ]
+   },
+   "U+E730": {
+    "nearest_to_print": [
+     [
+      1.824,
+      "glyph30789"
+     ],
+     [
+      3.22,
+      "glyph30756"
+     ],
+     [
+      3.88,
+      "glyph00746"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.041,
+      "glyph30756"
+     ],
+     [
+      3.54,
+      "glyph30789"
+     ],
+     [
+      4.542,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+304AB": {
+    "nearest_to_print": [
+     [
+      2.695,
+      "glyph30789"
+     ],
+     [
+      4.178,
+      "glyph01623"
+     ],
+     [
+      4.47,
+      "glyph30756"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.26,
+      "glyph30756"
+     ],
+     [
+      3.33,
+      "glyph30789"
+     ],
+     [
+      4.323,
+      "glyph30779"
+     ]
+    ]
+   },
+   "U+E731": {
+    "nearest_to_print": [
+     [
+      2.073,
+      "glyph30789"
+     ],
+     [
+      4.267,
+      "glyph30756"
+     ],
+     [
+      4.419,
+      "glyph30761"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.626,
+      "glyph30789"
+     ],
+     [
+      2.909,
+      "glyph30756"
+     ],
+     [
+      4.44,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E732": {
+    "nearest_to_print": [
+     [
+      1.646,
+      "glyph30789"
+     ],
+     [
+      3.268,
+      "glyph30756"
+     ],
+     [
+      3.702,
+      "glyph01623"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.149,
+      "glyph30789"
+     ],
+     [
+      2.576,
+      "glyph30756"
+     ],
+     [
+      3.763,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E733": {
+    "nearest_to_print": [
+     [
+      2.287,
+      "glyph30789"
+     ],
+     [
+      3.67,
+      "glyph30756"
+     ],
+     [
+      3.916,
+      "glyph01623"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.207,
+      "glyph30756"
+     ],
+     [
+      3.401,
+      "glyph30789"
+     ],
+     [
+      4.467,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E734": {
+    "nearest_to_print": [
+     [
+      1.844,
+      "glyph30789"
+     ],
+     [
+      3.257,
+      "glyph01623"
+     ],
+     [
+      3.81,
+      "glyph30756"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.54,
+      "glyph30756"
+     ],
+     [
+      2.611,
+      "glyph30789"
+     ],
+     [
+      3.802,
+      "glyph01623"
+     ]
+    ]
+   },
+   "U+E735": {
+    "nearest_to_print": [
+     [
+      2.319,
+      "glyph30789"
+     ],
+     [
+      4.282,
+      "glyph30787"
+     ],
+     [
+      4.728,
+      "glyph01623"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.567,
+      "glyph30789"
+     ],
+     [
+      2.706,
+      "glyph30756"
+     ],
+     [
+      4.339,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+31674": {
+    "nearest_to_print": [
+     [
+      1.598,
+      "glyph30789"
+     ],
+     [
+      3.487,
+      "glyph01623"
+     ],
+     [
+      4.026,
+      "glyph30781"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.401,
+      "glyph30789"
+     ],
+     [
+      2.868,
+      "glyph30756"
+     ],
+     [
+      4.185,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+E736": {
+    "nearest_to_print": [
+     [
+      3.437,
+      "glyph30789"
+     ],
+     [
+      4.792,
+      "glyph01623"
+     ],
+     [
+      5.012,
+      "glyph30761"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      4.172,
+      "glyph30789"
+     ],
+     [
+      5.286,
+      "glyph00229"
+     ],
+     [
+      5.499,
+      "glyph00220"
+     ]
+    ]
+   },
+   "U+E737": {
+    "nearest_to_print": [
+     [
+      2.243,
+      "glyph30789"
+     ],
+     [
+      3.292,
+      "glyph01618"
+     ],
+     [
+      4.285,
+      "glyph30756"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.706,
+      "glyph30789"
+     ],
+     [
+      3.527,
+      "glyph30756"
+     ],
+     [
+      4.527,
+      "glyph30768"
+     ]
+    ]
+   },
+   "U+E738": {
+    "nearest_to_print": [
+     [
+      1.84,
+      "glyph30789"
+     ],
+     [
+      3.314,
+      "glyph30756"
+     ],
+     [
+      3.852,
+      "glyph30779"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      2.253,
+      "glyph30789"
+     ],
+     [
+      3.965,
+      "glyph30756"
+     ],
+     [
+      4.07,
+      "glyph00746"
+     ]
+    ]
+   },
+   "U+30007": {
+    "nearest_to_print": [
+     [
+      3.19,
+      "glyph30789"
+     ],
+     [
+      3.398,
+      "glyph30756"
+     ],
+     [
+      3.953,
+      "glyph30779"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.592,
+      "glyph30756"
+     ],
+     [
+      4.253,
+      "glyph30779"
+     ],
+     [
+      4.381,
+      "glyph30789"
+     ]
+    ]
+   },
+   "U+31ECB": {
+    "nearest_to_print": [
+     [
+      2.668,
+      "glyph30789"
+     ],
+     [
+      3.744,
+      "glyph30756"
+     ],
+     [
+      4.598,
+      "glyph01623"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.015,
+      "glyph30756"
+     ],
+     [
+      3.563,
+      "glyph30789"
+     ],
+     [
+      4.654,
+      "glyph00229"
+     ]
+    ]
+   },
+   "U+E739": {
+    "nearest_to_print": [
+     [
+      3.013,
+      "glyph30789"
+     ],
+     [
+      5.084,
+      "glyph30756"
+     ],
+     [
+      5.387,
+      "glyph00741"
+     ]
+    ],
+    "nearest_to_rough": [
+     [
+      3.566,
+      "glyph30789"
+     ],
+     [
+      4.342,
+      "glyph30756"
+     ],
+     [
+      4.354,
+      "glyph00746"
+     ]
+    ]
+   }
+  },
+  "sheet": "docs/research/figures/2026-12-04-descriptive-chars-font/unmapped-plane0.png",
+  "tiles": "index = position in unmapped_names; 130 px",
+  "parts": "拉丁字母帶附加符號（Ġ Ĥ ĥ Ŝ ŝ Ĵ Ŷ…）、中央元音與國際音標字母、箭頭與幾何形、角號與點框、平假名與片假名、標點；沒有一個是漢字",
+  "min_distance": {
+   "to_print": 1.499,
+   "to_rough": 1.761
+  },
+  "conclusion": "沒有同形字（部件讀法是助手從接觸表讀的）"
+ },
+ "targets": {
+  "U+E720": {
+   "key": "p762-0",
+   "page": 762,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈𠘭几〉",
+   "ids": "⿰𠘭几",
+   "codepoint": "U+E720",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 4,
+    "column": 1,
+    "line_text": "〈𠘭几〉。"
+   },
+   "position": "第1帶左小列行1",
+   "cell_box": [
+    1445,
+    666,
+    1540,
+    760
+   ],
+   "page_image": "raw/kangxizidian/pages_original/01.子集/01_0231_L.jpg",
+   "headword": "#𠫠",
+   "head_page": 761,
+   "site": {
+    "unicode": "U+20AE0",
+    "kangxi_page": 761,
+    "pua_other": [],
+    "match": "token",
+    "para": "【字彙補】古文徒字。註詳彳部七畫。亦作〈𠘭几〉。"
+   },
+   "note": "𠘭 在左、几 在右的異體字；字頭 𠫠 是 𠘭 上、几 下的上下式，是兩個字，另補一字（Unicode 只有 𠫠）",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰𠘭几",
+    "exact": [],
+    "same_leaves": [
+     {
+      "cp": "U+20AE0",
+      "ids": "⿱厶𠘬"
+     }
+    ]
+   },
+   "rough": {
+    "package": "packages/p762-0",
+    "contours": 3,
+    "points": 138,
+    "bounds": [
+     48,
+     -130,
+     976,
+     848
+    ],
+    "parts": [
+     {
+      "char": "𠘭",
+      "font": "plane2",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.619,
+       0.0,
+       0.0,
+       0.986,
+       21.375,
+       2.109
+      ]
+     },
+     {
+      "char": "𠙆",
+      "font": "plane2",
+      "role": "右几（𠙆的完整右半）",
+      "how": "e714-right",
+      "transform": [
+       0.553,
+       0.0,
+       0.0,
+       1.094,
+       418.854,
+       -9.664
+      ]
+     }
+    ],
+    "warnings": [
+     "𠘭 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1445,
+     666,
+     1540,
+     760
+    ],
+    "ink_crop": [
+     1457,
+     684,
+     1539,
+     766
+    ],
+    "scan_mask": "tools/fonts/sources/e720-scan-mask.png"
+   },
+   "arrangement_variant_of": {
+    "cp": "U+20AE0",
+    "ids": "⿱厶𠘬",
+    "ruling": "用戶已定不混同、另補一字"
+   }
+  },
+  "U+E721": {
+   "key": "p775-0",
+   "page": 775,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈出叕〉",
+   "ids": "⿰出叕",
+   "codepoint": "U+E721",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 31,
+    "column": 3,
+    "line_text": "亦作〈出叕〉。"
+   },
+   "position": "第3帶左小列行19",
+   "cell_box": [
+    1239,
+    2354,
+    1334,
+    2448
+   ],
+   "page_image": "raw/kangxizidian/pages_original/01.子集/01_0238_R.jpg",
+   "headword": "#𠭴",
+   "head_page": 775,
+   "site": {
+    "unicode": "U+20B74",
+    "kangxi_page": 775,
+    "pua_other": [],
+    "match": "token",
+    "para": "【五音集韻】陟劣切，音輟。吳人呼短物也。亦作〈出叕〉。"
+   },
+   "note": "出 在左、叕 在右的異體字；字頭 𠭴 是 叕 左 出 右，左右相反，是兩個字，另補一字",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰出叕",
+    "exact": [],
+    "same_leaves": [
+     {
+      "cp": "U+20B74",
+      "ids": "⿰叕出"
+     }
+    ]
+   },
+   "rough": {
+    "package": "packages/p775-0",
+    "contours": 6,
+    "points": 286,
+    "bounds": [
+     48,
+     -127,
+     976,
+     845
+    ],
+    "parts": [
+     {
+      "char": "出",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.502,
+       0.0,
+       0.0,
+       1.004,
+       -0.216,
+       -3.121
+      ]
+     },
+     {
+      "char": "叕",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.502,
+       0.0,
+       0.0,
+       1.004,
+       472.748,
+       -3.623
+      ]
+     }
+    ],
+    "warnings": [
+     "出 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "叕 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1239,
+     2354,
+     1334,
+     2448
+    ],
+    "ink_crop": [
+     1258,
+     2365,
+     1336,
+     2451
+    ],
+    "scan_mask": "tools/fonts/sources/e721-scan-mask.png"
+   },
+   "arrangement_variant_of": {
+    "cp": "U+20B74",
+    "ids": "⿰叕出",
+    "ruling": "用戶已定不混同、另補一字"
+   }
+  },
+  "U+E722": {
+   "key": "p897-0",
+   "page": 897,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈𣪫下心〉",
+   "ids": "⿱𣪫心",
+   "codepoint": "U+E722",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 39,
+    "column": 10,
+    "line_text": "【集韻】本作𣪍，同〈𣪫下心〉𣣈。"
+   },
+   "position": "第6帶左小列行18",
+   "cell_box": [
+    594,
+    2255,
+    690,
+    2348
+   ],
+   "page_image": "raw/kangxizidian/pages_original/02.丑集/02_0057_R.jpg",
+   "headword": "#唸",
+   "head_page": 897,
+   "site": {
+    "unicode": "U+5538",
+    "kangxi_page": 897,
+    "pua_other": [],
+    "match": "token",
+    "para": "【集韻】本作𣪍，同〈𣪫下心〉𣣈。"
+   },
+   "note": "𣪫 在上、心在下橫貫全寬，站方「下」正確；與 @2803 是同一個字",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿱𣪫心",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p897-0",
+    "contours": 14,
+    "points": 266,
+    "bounds": [
+     36,
+     -130,
+     988,
+     848
+    ],
+    "parts": [
+     {
+      "char": "𣪫",
+      "font": "plane2",
+      "role": "above",
+      "how": "whole",
+      "transform": [
+       0.948,
+       0.0,
+       0.0,
+       0.512,
+       29.99,
+       421.386
+      ]
+     },
+     {
+      "char": "心",
+      "font": "plane0",
+      "role": "below",
+      "how": "whole",
+      "transform": [
+       0.983,
+       0.0,
+       0.0,
+       0.512,
+       3.972,
+       -79.87
+      ]
+     }
+    ],
+    "warnings": [
+     "𣪫 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "心 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     594,
+     2255,
+     690,
+     2348
+    ],
+    "ink_crop": [
+     592,
+     2263,
+     679,
+     2346
+    ],
+    "scan_mask": "tools/fonts/sources/e722-scan-mask.png"
+   }
+  },
+  "U+E723": {
+   "key": "p902-0",
+   "page": 902,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈虫亨〉",
+   "ids": "⿰虫亨",
+   "codepoint": "U+E723",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 38,
+    "column": 10,
+    "line_text": "【集韻】亨孟切，音〈虫亨〉。"
+   },
+   "position": "第8帶右小列行19",
+   "cell_box": [
+    192,
+    2327,
+    288,
+    2423
+   ],
+   "page_image": "raw/kangxizidian/pages_original/02.丑集/02_0059_L.jpg",
+   "headword": "#啈",
+   "head_page": 902,
+   "site": {
+    "unicode": "U+5548",
+    "kangxi_page": 902,
+    "pua_other": [],
+    "match": "token",
+    "para": "【集韻】亨孟切，音〈虫亨〉。"
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰虫亨",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p902-0",
+    "contours": 8,
+    "points": 164,
+    "bounds": [
+     48,
+     -136,
+     977,
+     848
+    ],
+    "parts": [
+     {
+      "char": "虫",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.599,
+       0.0,
+       0.0,
+       1.019,
+       -9.531,
+       -5.655
+      ]
+     },
+     {
+      "char": "悙",
+      "font": "plane0",
+      "role": "右亨（悙的完整右部五轮廓）",
+      "how": "e709-right",
+      "transform": [
+       0.6,
+       0.0,
+       0.0,
+       1.005,
+       384.986,
+       -9.383
+      ]
+     }
+    ],
+    "warnings": [
+     "虫 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     192,
+     2327,
+     288,
+     2423
+    ],
+    "ink_crop": [
+     199,
+     2338,
+     275,
+     2427
+    ],
+    "scan_mask": "tools/fonts/sources/e723-scan-mask.png"
+   }
+  },
+  "U+E724": {
+   "key": "p918-0",
+   "page": 918,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈炙下肉〉",
+   "ids": "⿱炙肉",
+   "codepoint": "U+E724",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 33,
+    "column": 13,
+    "line_text": "書】以匈奴之饑，飯羹㗖膹〈炙下肉〉，喗𣿧多飲酒。　又【集韻】粗本切，音"
+   },
+   "position": "第4帶左小列行11",
+   "cell_box": [
+    881,
+    1646,
+    976,
+    1736
+   ],
+   "page_image": "raw/kangxizidian/pages_original/02.丑集/02_0067_L.jpg",
+   "headword": "#喗",
+   "head_page": 918,
+   "site": {
+    "unicode": "U+5597",
+    "kangxi_page": 918,
+    "pua_other": [],
+    "match": "token",
+    "para": "【賈誼·新書】以匈奴之饑，飯羹㗖膹〈炙下肉〉，喗𣿧多飲酒。　又【集韻】粗本切，音鱒。義同。本作𠱜。"
+   },
+   "note": "前一格是 膹（U+81B9），勿混",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿱炙肉",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p918-0",
+    "contours": 5,
+    "points": 252,
+    "bounds": [
+     48,
+     -130,
+     976,
+     848
+    ],
+    "parts": [
+     {
+      "char": "炙",
+      "font": "plane0",
+      "role": "above",
+      "how": "whole",
+      "transform": [
+       0.96,
+       0.0,
+       0.0,
+       0.49,
+       15.371,
+       430.809
+      ]
+     },
+     {
+      "char": "肉",
+      "font": "plane0",
+      "role": "below",
+      "how": "whole",
+      "transform": [
+       0.98,
+       0.0,
+       0.0,
+       0.49,
+       -2.748,
+       -71.662
+      ]
+     }
+    ],
+    "warnings": [
+     "炙 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "肉 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     881,
+     1646,
+     976,
+     1736
+    ],
+    "ink_crop": [
+     884,
+     1653,
+     962,
+     1735
+    ],
+    "scan_mask": "tools/fonts/sources/e724-scan-mask.png"
+   }
+  },
+  "U+E725": {
+   "key": "p945-0",
+   "page": 945,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈氵造〉",
+   "ids": "⿰氵造",
+   "codepoint": "U+E725",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 4,
+    "column": 33,
+    "line_text": "又【集韻】蘇臥切，音䐝。又【集韻】【類篇】𠀤先侯切，音摗。或作𠻛〈氵造〉。又"
+   },
+   "position": "第1帶左小列行23",
+   "cell_box": [
+    1580,
+    2719,
+    1674,
+    2809
+   ],
+   "page_image": "raw/kangxizidian/pages_original/02.丑集/02_0081_R.jpg",
+   "headword": "#嗾",
+   "head_page": 944,
+   "site": {
+    "unicode": "U+55FE",
+    "kangxi_page": 944,
+    "pua_other": [],
+    "match": "token",
+    "para": "【廣韻】同𠻛。　又【唐韻】蘇奏切【集韻】【韻會】【正韻】先奏切，𠀤音漱。或作族。又【廣韻】倉奏切【集韻】千𠋫切，𠀤音湊。或作𠻛。又【集韻】蘇臥切，音䐝。又【集韻】【類篇】𠀤先侯切，音摗。或作𠻛〈氵造〉。又【集韻】作木切，音鏃。或作𠻛，義𠀤同。"
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰氵造",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p945-0",
+    "contours": 8,
+    "points": 179,
+    "bounds": [
+     48,
+     -135,
+     976,
+     848
+    ],
+    "parts": [
+     {
+      "char": "氵",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.633,
+       0.0,
+       0.0,
+       1.029,
+       2.452,
+       2.987
+      ]
+     },
+     {
+      "char": "造",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.633,
+       0.0,
+       0.0,
+       1.0,
+       346.553,
+       -2.0
+      ]
+     }
+    ],
+    "warnings": [
+     "氵 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "造 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1580,
+     2719,
+     1674,
+     2809
+    ],
+    "ink_crop": [
+     1599,
+     2725,
+     1677,
+     2808
+    ],
+    "scan_mask": "tools/fonts/sources/e725-scan-mask.png"
+   }
+  },
+  "U+E726": {
+   "key": "p983-0",
+   "page": 983,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈口默〉",
+   "ids": "⿰口默",
+   "codepoint": "U+E726",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 13,
+    "column": 9,
+    "line_text": "【楚辭·卜居】作〈口默〉〈口默〉。"
+   },
+   "position": "第3帶左小列行11",
+   "cell_box": [
+    1218,
+    1590,
+    1309,
+    1684
+   ],
+   "page_image": "raw/kangxizidian/pages_original/02.丑集/02_0100_R.jpg",
+   "headword": "#嚜",
+   "head_page": 982,
+   "site": {
+    "unicode": "U+569C",
+    "kangxi_page": 982,
+    "pua_other": [],
+    "match": "token",
+    "para": "【楚辭·卜居】作〈口默〉〈口默〉。"
+   },
+   "note": "與下一處同一字，佔一個字位即可",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰口默",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p983-0",
+    "contours": 13,
+    "points": 260,
+    "bounds": [
+     48,
+     -130,
+     976,
+     848
+    ],
+    "parts": [
+     {
+      "char": "吹",
+      "font": "plane0",
+      "role": "左口（口旁外轮廓与内白）",
+      "how": "e705-left",
+      "transform": [
+       0.528,
+       0.0,
+       0.0,
+       1.004,
+       30.042,
+       -70.16
+      ]
+     },
+     {
+      "char": "默",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.753,
+       0.0,
+       0.0,
+       1.034,
+       207.467,
+       6.465
+      ]
+     }
+    ],
+    "warnings": [
+     "默 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1218,
+     1590,
+     1309,
+     1684
+    ],
+    "ink_crop": [
+     1224,
+     1593,
+     1306,
+     1678
+    ],
+    "scan_mask": "tools/fonts/sources/e726-scan-mask.png"
+   }
+  },
+  "U+2EC1F": {
+   "key": "p1057-0",
+   "page": 1057,
+   "occurrence": 0,
+   "category": "C",
+   "token": "〈亦下土〉",
+   "ids": "⿱亦土",
+   "codepoint": "U+2EC1F",
+   "slot_decision": "標準碼位",
+   "gj": {
+    "line": 39,
+    "column": 11,
+    "line_text": "掃除也。與𥻎𡐢𡏙坋𡏰〈亦下土〉坴同。"
+   },
+   "position": "第5帶左小列行18",
+   "cell_box": [
+    793,
+    2247,
+    893,
+    2341
+   ],
+   "page_image": "raw/kangxizidian/pages_original/02.丑集/02_0137_R.jpg",
+   "headword": "#𡊄",
+   "head_page": 1057,
+   "site": {
+    "unicode": "U+21284",
+    "kangxi_page": 1057,
+    "pua_other": [],
+    "match": "token",
+    "para": "【說文】掃除也。與𥻎𡐢𡏙坋𡏰〈亦下土〉坴同。"
+   },
+   "note": "「與…同」裡列舉的異體；字頭 𡊄（U+21284，⿱厶圶）是另一個字",
+   "coverage_before": {
+    "plane0": false,
+    "plane2": false,
+    "planef": false,
+    "large": false
+   },
+   "index": {
+    "ids": "⿱亦土",
+    "exact": [
+     "U+2EC1F"
+    ],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1057-0",
+    "contours": 5,
+    "points": 112,
+    "bounds": [
+     48,
+     -130,
+     984,
+     848
+    ],
+    "parts": [
+     {
+      "char": "亦",
+      "font": "plane0",
+      "role": "above",
+      "how": "whole",
+      "transform": [
+       0.955,
+       0.0,
+       0.0,
+       0.505,
+       28.899,
+       419.23
+      ]
+     },
+     {
+      "char": "土",
+      "font": "plane0",
+      "role": "below",
+      "how": "whole",
+      "transform": [
+       0.963,
+       0.0,
+       0.0,
+       0.505,
+       28.731,
+       -82.022
+      ]
+     }
+    ],
+    "warnings": [
+     "亦 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "土 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     793,
+     2231,
+     893,
+     2341
+    ],
+    "ink_crop": [
+     808,
+     2208,
+     882,
+     2341
+    ],
+    "scan_mask": "tools/fonts/sources/2ec1f-scan-mask.png"
+   },
+   "unihan": {
+    "kRSUnicode": "32.6",
+    "kKangXi": null,
+    "kIRG_GSource": "GIDC23-048",
+    "kTotalStrokes": "9",
+    "plane": "CJK Unified Ideographs Extension I",
+    "block": "CJK Unified Ideographs Extension I"
+   }
+  },
+  "U+E727": {
+   "key": "p1327-0",
+   "page": 1327,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈重孚〉",
+   "ids": "⿰重孚",
+   "codepoint": "U+E727",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 35,
+    "column": 9,
+    "line_text": "種。乳汁也。亦作〈重孚〉𠄉。"
+   },
+   "position": "第6帶左小列行16",
+   "cell_box": [
+    638,
+    2060,
+    732,
+    2154
+   ],
+   "page_image": "raw/kangxizidian/pages_original/03.寅集/03_0014_R.jpg",
+   "headword": "#𡦢",
+   "head_page": 1327,
+   "site": {
+    "unicode": "U+219A2",
+    "kangxi_page": 1327,
+    "pua_other": [],
+    "match": "token",
+    "para": "【集韻】【類篇】𠀤竹用切，音種。乳汁也。亦作〈重孚〉𠄉。"
+   },
+   "note": "原刻重左孚右；字頭 𡦢（⿰孚重）左右與此相反，其後的 𠄉 又是另一形；Unicode 無 ⿰重孚",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰重孚",
+    "exact": [],
+    "same_leaves": [
+     {
+      "cp": "U+219A2",
+      "ids": "⿰孚重"
+     }
+    ]
+   },
+   "rough": {
+    "package": "packages/p1327-0",
+    "contours": 10,
+    "points": 221,
+    "bounds": [
+     48,
+     -97,
+     977,
+     815
+    ],
+    "parts": [
+     {
+      "char": "重",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.471,
+       0.0,
+       0.0,
+       0.942,
+       34.337,
+       12.244
+      ]
+     },
+     {
+      "char": "孚",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.471,
+       0.0,
+       0.0,
+       0.942,
+       513.042,
+       18.369
+      ]
+     }
+    ],
+    "warnings": [
+     "重 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "孚 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     638,
+     2060,
+     732,
+     2154
+    ],
+    "ink_crop": [
+     651,
+     2082,
+     731,
+     2159
+    ],
+    "scan_mask": "tools/fonts/sources/e727-scan-mask.png"
+   },
+   "arrangement_variant_of": {
+    "cp": "U+219A2",
+    "ids": "⿰孚重",
+    "ruling": "用戶已定不混同、另補一字"
+   }
+  },
+  "U+E728": {
+   "key": "p1329-0",
+   "page": 1329,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈嘼𡥉〉",
+   "ids": "⿰嘼𡥉",
+   "codepoint": "U+E728",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 9,
+    "column": 4,
+    "line_text": "从嘼作〈嘼𡥉〉，或書作𡦳。//：又𡦵𡦲𡦭。"
+   },
+   "position": "第2帶左小列行4",
+   "cell_box": [
+    1388,
+    942,
+    1485,
+    1035
+   ],
+   "page_image": "raw/kangxizidian/pages_original/03.寅集/03_0015_R.jpg",
+   "headword": "#𡦱",
+   "head_page": 1328,
+   "site": {
+    "unicode": "U+219B1",
+    "kangxi_page": 1328,
+    "pua_other": [],
+    "match": "token",
+    "para": "【正譌】从嘼作〈嘼𡥉〉，或書作𡦳。又𡦵𡦲𡦭。"
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰嘼𡥉",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1329-0",
+    "contours": 14,
+    "points": 270,
+    "bounds": [
+     48,
+     -114,
+     977,
+     832
+    ],
+    "parts": [
+     {
+      "char": "嘼",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.48,
+       0.0,
+       0.0,
+       0.961,
+       28.784,
+       12.63
+      ]
+     },
+     {
+      "char": "𡥉",
+      "font": "plane2",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.48,
+       0.0,
+       0.0,
+       0.961,
+       505.857,
+       12.63
+      ]
+     }
+    ],
+    "warnings": [
+     "嘼 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "𡥉 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1388,
+     942,
+     1485,
+     1035
+    ],
+    "ink_crop": [
+     1409,
+     949,
+     1487,
+     1029
+    ],
+    "scan_mask": "tools/fonts/sources/e728-scan-mask.png"
+   }
+  },
+  "U+E729": {
+   "key": "p1369-0",
+   "page": 1369,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈宷下火〉",
+   "ids": "⿱宷火",
+   "codepoint": "U+E729",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 11,
+    "column": 3,
+    "line_text": "亦作〈宷下火〉。"
+   },
+   "position": "第1帶左小列行23",
+   "cell_box": [
+    1524,
+    2719,
+    1616,
+    2813
+   ],
+   "page_image": "raw/kangxizidian/pages_original/03.寅集/03_0035_R.jpg",
+   "headword": "#𡩨",
+   "head_page": 1369,
+   "site": {
+    "unicode": "U+21A68",
+    "kangxi_page": 1369,
+    "pua_other": [],
+    "match": "token",
+    "para": "亦作〈宷下火〉。"
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿱宷火",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1369-0",
+    "contours": 6,
+    "points": 199,
+    "bounds": [
+     51,
+     -130,
+     973,
+     848
+    ],
+    "parts": [
+     {
+      "char": "宷",
+      "font": "plane0",
+      "role": "above",
+      "how": "whole",
+      "transform": [
+       0.973,
+       0.0,
+       0.0,
+       0.487,
+       18.018,
+       436.222
+      ]
+     },
+     {
+      "char": "火",
+      "font": "plane0",
+      "role": "below",
+      "how": "whole",
+      "transform": [
+       0.973,
+       0.0,
+       0.0,
+       0.487,
+       3.849,
+       -61.857
+      ]
+     }
+    ],
+    "warnings": [
+     "宷 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "火 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1524,
+     2719,
+     1616,
+     2813
+    ],
+    "ink_crop": [
+     1532,
+     2717,
+     1602,
+     2802
+    ],
+    "scan_mask": "tools/fonts/sources/e729-scan-mask.png"
+   }
+  },
+  "U+32746": {
+   "key": "p1473-0",
+   "page": 1473,
+   "occurrence": 0,
+   "category": "C",
+   "token": "〈山不〉",
+   "ids": "⿰山不",
+   "codepoint": "U+32746",
+   "slot_decision": "標準碼位",
+   "gj": {
+    "line": 41,
+    "column": 4,
+    "line_text": "或作𠂾〈山不〉。又㞸。"
+   },
+   "position": "第7帶左小列行10",
+   "cell_box": [
+    446,
+    1510,
+    543,
+    1604
+   ],
+   "page_image": "raw/kangxizidian/pages_original/03.寅集/03_0087_R.jpg",
+   "headword": "#岯",
+   "head_page": 1473,
+   "site": {
+    "unicode": "U+5CAF",
+    "kangxi_page": 1473,
+    "pua_other": [],
+    "match": "token",
+    "para": "或作𠂾〈山不〉。又㞸。"
+   },
+   "note": "勿與下一格的 㞸（U+37B8，⿱山不，plane0 有）混同",
+   "coverage_before": {
+    "plane0": false,
+    "plane2": false,
+    "planef": false,
+    "large": false
+   },
+   "index": {
+    "ids": "⿰山不",
+    "exact": [
+     "U+32746"
+    ],
+    "same_leaves": [
+     {
+      "cp": "U+37B8",
+      "ids": "⿱山不"
+     }
+    ]
+   },
+   "rough": {
+    "package": "packages/p1473-0",
+    "contours": 3,
+    "points": 101,
+    "bounds": [
+     48,
+     -127,
+     977,
+     845
+    ],
+    "parts": [
+     {
+      "char": "山",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.511,
+       0.0,
+       0.0,
+       1.023,
+       -7.746,
+       -9.739
+      ]
+     },
+     {
+      "char": "不",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.511,
+       0.0,
+       0.0,
+       1.023,
+       471.378,
+       -6.159
+      ]
+     }
+    ],
+    "warnings": [
+     "山 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "不 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     446,
+     1510,
+     543,
+     1604
+    ],
+    "ink_crop": [
+     456,
+     1516,
+     531,
+     1594
+    ],
+    "scan_mask": "tools/fonts/sources/32746-scan-mask.png"
+   },
+   "unihan": {
+    "kRSUnicode": "46.4",
+    "kKangXi": null,
+    "kIRG_GSource": null,
+    "kTotalStrokes": "7",
+    "plane": "CJK Unified Ideographs Extension J",
+    "block": "CJK Unified Ideographs Extension J"
+   }
+  },
+  "U+E72A": {
+   "key": "p1520-0",
+   "page": 1520,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈𡷈下甫〉",
+   "ids": "⿱𡷈甫",
+   "codepoint": "U+E72A",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 31,
+    "column": 2,
+    "line_text": "作〈𡷈下甫〉。《字彙》作𡼘，引薛註"
+   },
+   "position": "第5帶右小列行2",
+   "cell_box": [
+    763,
+    800,
+    862,
+    892
+   ],
+   "page_image": "raw/kangxizidian/pages_original/03.寅集/03_0110_L.jpg",
+   "headword": "#𡼘",
+   "head_page": 1520,
+   "site": {
+    "unicode": "U+21F18",
+    "kangxi_page": 1520,
+    "pua_other": [],
+    "match": "token",
+    "para": "【字彙】見《石鼓文》○按《石鼓文》本作𦱧，音忽，疾也。與《說文》音訓同。或譌作〈𡷈下甫〉。《字彙》作𡼘，引薛註作華，《鄭註》作拜，𠀤非。"
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿱𡷈甫",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1520-0",
+    "contours": 9,
+    "points": 223,
+    "bounds": [
+     48,
+     -130,
+     978,
+     848
+    ],
+    "parts": [
+     {
+      "char": "𡷈",
+      "font": "plane2",
+      "role": "above",
+      "how": "whole",
+      "transform": [
+       0.996,
+       0.0,
+       0.0,
+       0.498,
+       -9.043,
+       429.535
+      ]
+     },
+     {
+      "char": "甫",
+      "font": "plane0",
+      "role": "below",
+      "how": "whole",
+      "transform": [
+       0.975,
+       0.0,
+       0.0,
+       0.498,
+       13.87,
+       -72.71
+      ]
+     }
+    ],
+    "warnings": [
+     "𡷈 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "甫 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     763,
+     800,
+     862,
+     892
+    ],
+    "ink_crop": [
+     762,
+     802,
+     837,
+     891
+    ],
+    "scan_mask": "tools/fonts/sources/e72a-scan-mask.png"
+   }
+  },
+  "U+32797": {
+   "key": "p1535-0",
+   "page": 1535,
+   "occurrence": 0,
+   "category": "C",
+   "token": "〈山鬳〉",
+   "ids": "⿰山鬳",
+   "codepoint": "U+32797",
+   "slot_decision": "標準碼位",
+   "gj": {
+    "line": 13,
+    "column": 11,
+    "line_text": "【正字通】六書故省作〈山鬳〉，非。"
+   },
+   "position": "第2帶左小列行20",
+   "cell_box": [
+    1334,
+    2450,
+    1432,
+    2544
+   ],
+   "page_image": "raw/kangxizidian/pages_original/03.寅集/03_0118_R.jpg",
+   "headword": "#巘",
+   "head_page": 1534,
+   "site": {
+    "unicode": "U+5DD8",
+    "kangxi_page": 1534,
+    "pua_other": [],
+    "match": "token",
+    "para": "【正字通】六書故省作〈山鬳〉，非。"
+   },
+   "note": "",
+   "coverage_before": {
+    "plane0": false,
+    "plane2": false,
+    "planef": false,
+    "large": false
+   },
+   "index": {
+    "ids": "⿰山鬳",
+    "exact": [
+     "U+32797"
+    ],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1535-0",
+    "contours": 9,
+    "points": 270,
+    "bounds": [
+     48,
+     -130,
+     977,
+     848
+    ],
+    "parts": [
+     {
+      "char": "山",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.514,
+       0.0,
+       0.0,
+       1.028,
+       -8.027,
+       -11.604
+      ]
+     },
+     {
+      "char": "鬳",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.514,
+       0.0,
+       0.0,
+       0.987,
+       475.968,
+       1.255
+      ]
+     }
+    ],
+    "warnings": [
+     "山 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "鬳 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1334,
+     2450,
+     1432,
+     2544
+    ],
+    "ink_crop": [
+     1354,
+     2450,
+     1426,
+     2541
+    ],
+    "scan_mask": "tools/fonts/sources/32797-scan-mask.png"
+   },
+   "unihan": {
+    "kRSUnicode": "46.16",
+    "kKangXi": null,
+    "kIRG_GSource": null,
+    "kTotalStrokes": "19",
+    "plane": "CJK Unified Ideographs Extension J",
+    "block": "CJK Unified Ideographs Extension J"
+   }
+  },
+  "U+E72B": {
+   "key": "p1708-0",
+   "page": 1708,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈丸下弓〉",
+   "ids": "⿰丸弓",
+   "codepoint": "U+E72B",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 52,
+    "column": 7,
+    "line_text": "【玉篇】亦作〈丸下弓〉。"
+   },
+   "position": "第7帶左小列行21",
+   "cell_box": [
+    299,
+    2533,
+    396,
+    2626
+   ],
+   "page_image": "raw/kangxizidian/pages_original/03.寅集/03_0204_L.jpg",
+   "headword": "#𢎫",
+   "head_page": 1708,
+   "site": {
+    "unicode": "U+223AB",
+    "kangxi_page": 1708,
+    "pua_other": [],
+    "match": "token",
+    "para": "【玉篇】亦作〈丸下弓〉。"
+   },
+   "note": "原刻丸左弓右；同頁字頭 𢎫（U+223AB，⿰弓丸）是弓左丸右，左右相反，是兩個字，另補一字。站方寫「丸下弓」（上下式），與原刻不符",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰丸弓",
+    "exact": [],
+    "same_leaves": [
+     {
+      "cp": "U+223AB",
+      "ids": "⿰弓丸"
+     }
+    ]
+   },
+   "rough": {
+    "package": "packages/p1708-0",
+    "contours": 2,
+    "points": 131,
+    "bounds": [
+     48,
+     -130,
+     978,
+     848
+    ],
+    "parts": [
+     {
+      "char": "丸",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.509,
+       0.0,
+       0.0,
+       0.989,
+       36.812,
+       2.51
+      ]
+     },
+     {
+      "char": "弓",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.509,
+       0.0,
+       0.0,
+       1.017,
+       513.431,
+       -8.181
+      ]
+     }
+    ],
+    "warnings": [
+     "丸 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "弓 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     299,
+     2533,
+     396,
+     2626
+    ],
+    "ink_crop": [
+     326,
+     2537,
+     392,
+     2628
+    ],
+    "scan_mask": "tools/fonts/sources/e72b-scan-mask.png"
+   },
+   "arrangement_variant_of": {
+    "cp": "U+223AB",
+    "ids": "⿰弓丸",
+    "ruling": "用戶已定不混同、另補一字"
+   }
+  },
+  "U+E72C": {
+   "key": "p1776-0",
+   "page": 1776,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈足𢾿〉",
+   "ids": "⿰足𢾿",
+   "codepoint": "U+E72C",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 10,
+    "column": 7,
+    "line_text": "【集韻】或作〈足𢾿〉。"
+   },
+   "position": "第2帶左小列行14",
+   "cell_box": [
+    1246,
+    1903,
+    1341,
+    1995
+   ],
+   "page_image": "raw/kangxizidian/pages_original/03.寅集/03_0238_L.jpg",
+   "headword": "#𢖉𢕹",
+   "head_page": 1775,
+   "site": {
+    "unicode": "U+22589",
+    "kangxi_page": 1778,
+    "pua_other": [],
+    "match": "4gram:0",
+    "para": null
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰足𢾿",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1776-0",
+    "contours": 10,
+    "points": 290,
+    "bounds": [
+     48,
+     -78,
+     976,
+     796
+    ],
+    "parts": [
+     {
+      "char": "足",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.462,
+       0.0,
+       0.0,
+       0.924,
+       41.533,
+       35.648
+      ]
+     },
+     {
+      "char": "𢾿",
+      "font": "plane2",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.462,
+       0.0,
+       0.0,
+       0.924,
+       518.226,
+       25.947
+      ]
+     }
+    ],
+    "warnings": [
+     "足 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "𢾿 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1246,
+     1903,
+     1341,
+     1995
+    ],
+    "ink_crop": [
+     1249,
+     1919,
+     1337,
+     1994
+    ],
+    "scan_mask": "tools/fonts/sources/e72c-scan-mask.png"
+   }
+  },
+  "U+E72D": {
+   "key": "p1877-0",
+   "page": 1877,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈卻下心〉",
+   "ids": "⿱卻心",
+   "codepoint": "U+E72D",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 46,
+    "column": 20,
+    "line_text": "𠌢。或作𠊬。俗作𢜭𧮭。*【正字通】一作〈卻下心〉。"
+   },
+   "position": "第8帶左小列行17",
+   "cell_box": [
+    273,
+    2154,
+    366,
+    2248
+   ],
+   "page_image": "raw/kangxizidian/pages_original/04.卯集/04_0046_R.jpg",
+   "headword": "#𢜭",
+   "head_page": 1877,
+   "site": {
+    "unicode": "U+2272D",
+    "kangxi_page": 1877,
+    "pua_other": [],
+    "match": "token",
+    "para": "【正字通】一作〈卻下心〉。"
+   },
+   "note": "卻在上、心在下，站方「下」正確；與字頭 𢜭（⿰忄卻）部件相同、排列不同",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿱卻心",
+    "exact": [],
+    "same_leaves": [
+     {
+      "cp": "U+2272D",
+      "ids": "⿰心卻"
+     }
+    ]
+   },
+   "rough": {
+    "package": "packages/p1877-0",
+    "contours": 10,
+    "points": 199,
+    "bounds": [
+     36,
+     -130,
+     988,
+     848
+    ],
+    "parts": [
+     {
+      "char": "卻",
+      "font": "plane0",
+      "role": "above",
+      "how": "whole",
+      "transform": [
+       0.988,
+       0.0,
+       0.0,
+       0.507,
+       10.445,
+       420.17
+      ]
+     },
+     {
+      "char": "心",
+      "font": "plane0",
+      "role": "below",
+      "how": "whole",
+      "transform": [
+       0.983,
+       0.0,
+       0.0,
+       0.507,
+       3.972,
+       -80.323
+      ]
+     }
+    ],
+    "warnings": [
+     "卻 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "心 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     273,
+     2154,
+     366,
+     2248
+    ],
+    "ink_crop": [
+     278,
+     2171,
+     350,
+     2249
+    ],
+    "scan_mask": "tools/fonts/sources/e72d-scan-mask.png"
+   },
+   "arrangement_variant_of": {
+    "cp": "U+2272D",
+    "ids": "⿰心卻",
+    "ruling": "用戶已定不混同、另補一字"
+   }
+  },
+  "U+E72E": {
+   "key": "p1917-0",
+   "page": 1917,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈𢞎下心〉",
+   "ids": "⿱𢞎心",
+   "codepoint": "U+E72E",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 31,
+    "column": 16,
+    "line_text": "吉，不可大事也。王肅讀。*別作〈𢞎下心〉。"
+   },
+   "position": "第5帶左小列行14",
+   "cell_box": [
+    853,
+    1874,
+    945,
+    1969
+   ],
+   "page_image": "raw/kangxizidian/pages_original/04.卯集/04_0066_R.jpg",
+   "headword": "#憊",
+   "head_page": 1917,
+   "site": {
+    "unicode": "U+618A",
+    "kangxi_page": 1917,
+    "pua_other": [],
+    "match": "token",
+    "para": "別作〈𢞎下心〉。"
+   },
+   "note": "𢞎 在上、心 在下橫貫全寬，與字頭 憊（⿱備心）同式；不是左忄右㥯的 懚",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿱𢞎心",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1917-0",
+    "contours": 12,
+    "points": 242,
+    "bounds": [
+     36,
+     -130,
+     988,
+     848
+    ],
+    "parts": [
+     {
+      "char": "𢞎",
+      "font": "plane2",
+      "role": "above",
+      "how": "whole",
+      "transform": [
+       0.946,
+       0.0,
+       0.0,
+       0.504,
+       25.845,
+       420.693
+      ]
+     },
+     {
+      "char": "心",
+      "font": "plane0",
+      "role": "below",
+      "how": "whole",
+      "transform": [
+       0.983,
+       0.0,
+       0.0,
+       0.504,
+       3.972,
+       -80.559
+      ]
+     }
+    ],
+    "warnings": [
+     "𢞎 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "心 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     853,
+     1874,
+     945,
+     1969
+    ],
+    "ink_crop": [
+     857,
+     1876,
+     929,
+     1960
+    ],
+    "scan_mask": "tools/fonts/sources/e72e-scan-mask.png"
+   }
+  },
+  "U+317AB": {
+   "key": "p1945-0",
+   "page": 1945,
+   "occurrence": 0,
+   "category": "C",
+   "token": "〈忄柬〉",
+   "ids": "⿰忄柬",
+   "codepoint": "U+317AB",
+   "slot_decision": "標準碼位",
+   "gj": {
+    "line": 5,
+    "column": 16,
+    "line_text": "文】懈也，怠也。一曰臥也。亦作〈忄柬〉㦨孏。"
+   },
+   "position": "第1帶左小列行12",
+   "cell_box": [
+    1621,
+    1680,
+    1716,
+    1775
+   ],
+   "page_image": "raw/kangxizidian/pages_original/04.卯集/04_0080_R.jpg",
+   "headword": "#懶",
+   "head_page": 1944,
+   "site": {
+    "unicode": "U+61F6",
+    "kangxi_page": 1945,
+    "pua_other": [],
+    "match": "token",
+    "para": "【說文】懈也，怠也。一曰臥也。亦作〈忄柬〉㦨孏。"
+   },
+   "note": "大字字體已收，小字三份皆無；站方 1885 頁有此字頭（序號 08455），本地無 SVG",
+   "coverage_before": {
+    "plane0": false,
+    "plane2": false,
+    "planef": false,
+    "large": true
+   },
+   "index": {
+    "ids": "⿰忄柬",
+    "exact": [
+     "U+317AB",
+     "U+2F8A4"
+    ],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1945-0",
+    "contours": 8,
+    "points": 155,
+    "bounds": [
+     42,
+     -130,
+     976,
+     848
+    ],
+    "parts": [
+     {
+      "char": "惝",
+      "font": "plane0",
+      "role": "左忄（惝的完整竖心旁：竖＋左右点）",
+      "how": "e713-left",
+      "transform": [
+       0.712,
+       0.0,
+       0.0,
+       1.011,
+       0.18,
+       -1.555
+      ]
+     },
+     {
+      "char": "柬",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.712,
+       0.0,
+       0.0,
+       0.985,
+       276.195,
+       3.946
+      ]
+     }
+    ],
+    "warnings": [
+     "柬 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1621,
+     1680,
+     1716,
+     1775
+    ],
+    "ink_crop": [
+     1640,
+     1682,
+     1717,
+     1763
+    ],
+    "scan_mask": "tools/fonts/sources/317ab-scan-mask.png"
+   },
+   "unihan": {
+    "kRSUnicode": "61.9",
+    "kKangXi": null,
+    "kIRG_GSource": null,
+    "kTotalStrokes": "12",
+    "plane": "CJK Unified Ideographs Extension H",
+    "block": "CJK Unified Ideographs Extension H"
+   }
+  },
+  "U+E72F": {
+   "key": "p1947-0",
+   "page": 1947,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈忄兾〉",
+   "ids": "⿰忄兾",
+   "codepoint": "U+E72F",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 59,
+    "column": 9,
+    "line_text": "任俠爲姦。*俗作〈忄兾〉，非。"
+   },
+   "position": "第7帶左小列行10",
+   "cell_box": [
+    483,
+    1479,
+    580,
+    1575
+   ],
+   "page_image": "raw/kangxizidian/pages_original/04.卯集/04_0081_R.jpg",
+   "headword": "#懻",
+   "head_page": 1947,
+   "site": {
+    "unicode": "U+61FB",
+    "kangxi_page": 1947,
+    "pua_other": [],
+    "match": "token",
+    "para": "俗作〈忄兾〉，非。"
+   },
+   "note": "右半是 兾（上 丷、下 異）；字頭 懻 的右半是 冀（上 北），俗字與字頭是兩個字，另補一字",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰忄兾",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1947-0",
+    "contours": 13,
+    "points": 186,
+    "bounds": [
+     42,
+     -134,
+     978,
+     848
+    ],
+    "parts": [
+     {
+      "char": "惝",
+      "font": "plane0",
+      "role": "左忄（惝的完整竖心旁：竖＋左右点）",
+      "how": "e713-left",
+      "transform": [
+       0.716,
+       0.0,
+       0.0,
+       1.011,
+       -0.097,
+       -1.555
+      ]
+     },
+     {
+      "char": "兾",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.716,
+       0.0,
+       0.0,
+       0.995,
+       271.649,
+       2.841
+      ]
+     }
+    ],
+    "warnings": [
+     "兾 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     483,
+     1479,
+     580,
+     1575
+    ],
+    "ink_crop": [
+     494,
+     1490,
+     570,
+     1576
+    ],
+    "scan_mask": "tools/fonts/sources/e72f-scan-mask.png"
+   }
+  },
+  "U+E730": {
+   "key": "p1970-0",
+   "page": 1970,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈牛戎〉",
+   "ids": "⿰牛戎",
+   "codepoint": "U+E730",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 37,
+    "column": 21,
+    "line_text": "皇父，整我六師，以脩我戎。*本作𢦦。俗作〈牛戎〉。"
+   },
+   "position": "第8帶左小列行18",
+   "cell_box": [
+    72,
+    2250,
+    169,
+    2344
+   ],
+   "page_image": "raw/kangxizidian/pages_original/04.卯集/04_0092_L.jpg",
+   "headword": "#戎",
+   "head_page": 1970,
+   "site": {
+    "unicode": "U+620E",
+    "kangxi_page": 1970,
+    "pua_other": [],
+    "match": "token",
+    "para": "【詩·大雅】南仲太祖，太師皇父，整我六師，以脩我戎。本作𢦦。俗作〈牛戎〉。"
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰牛戎",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1970-0",
+    "contours": 4,
+    "points": 211,
+    "bounds": [
+     48,
+     -103,
+     977,
+     821
+    ],
+    "parts": [
+     {
+      "char": "牛",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.474,
+       0.0,
+       0.0,
+       0.949,
+       38.036,
+       16.916
+      ]
+     },
+     {
+      "char": "戎",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.474,
+       0.0,
+       0.0,
+       0.949,
+       513.076,
+       10.921
+      ]
+     }
+    ],
+    "warnings": [
+     "牛 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "戎 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     72,
+     2250,
+     169,
+     2344
+    ],
+    "ink_crop": [
+     89,
+     2247,
+     171,
+     2328
+    ],
+    "scan_mask": "tools/fonts/sources/e730-scan-mask.png"
+   }
+  },
+  "U+304AB": {
+   "key": "p1978-0",
+   "page": 1978,
+   "occurrence": 0,
+   "category": "C",
+   "token": "〈戈下旾〉",
+   "ids": "⿹戈旾",
+   "codepoint": "U+304AB",
+   "slot_decision": "標準碼位",
+   "gj": {
+    "line": 42,
+    "column": 17,
+    "line_text": "【字彙】音義同蠢。◎按集韻蠢或作〈戈下旾〉。从旾从戈，旾卽春字。"
+   },
+   "position": "第6帶左小列行5",
+   "cell_box": [
+    466,
+    1016,
+    563,
+    1111
+   ],
+   "page_image": "raw/kangxizidian/pages_original/04.卯集/04_0096_L.jpg",
+   "headword": "#(九)#𢧔",
+   "head_page": 1978,
+   "site": {
+    "unicode": "U+229D4",
+    "kangxi_page": 1978,
+    "pua_other": [],
+    "match": "token",
+    "para": "【字彙】音義同蠢。◎按集韻蠢或作〈戈下旾〉。从旾从戈，旾卽春字。又𢧨𢧸𢧭。"
+   },
+   "note": "戈在上、斜筆沿旾左側下垂，下從旾（屯日）；字頭 𢧔（U+229D4，⿹戈春）下從春，是兩個字；同帶中線行 14–15 的大字是下一條的字頭 戠，不是本字",
+   "coverage_before": {
+    "plane0": false,
+    "plane2": false,
+    "planef": false,
+    "large": false
+   },
+   "index": {
+    "ids": "⿹戈旾",
+    "exact": [
+     "U+304AB"
+    ],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p1978-0",
+    "contours": null,
+    "points": null,
+    "bounds": [
+     30,
+     -120,
+     986,
+     840
+    ],
+    "parts": [
+     {
+      "char": "𢧔",
+      "font": "plane2",
+      "role": "outside(戈的橫、斜鉤、點)",
+      "how": [
+       1
+      ],
+      "transform": [
+       1,
+       0,
+       0,
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "char": "𢧔",
+      "font": "plane2",
+      "role": "outside(戈的橫、斜鉤、點)",
+      "how": [
+       4
+      ],
+      "transform": [
+       1,
+       0,
+       0,
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "char": "旾",
+      "font": "plane0",
+      "role": "inside",
+      "how": "whole",
+      "transform": [
+       0.52,
+       0.0,
+       0.0,
+       0.52,
+       26.8,
+       -51.36
+      ]
+     }
+    ],
+    "warnings": [
+     "包圍結構：戈取自 𢧔、旾縮放並左移，比例為模擬時所定"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     466,
+     1016,
+     563,
+     1111
+    ],
+    "ink_crop": [
+     481,
+     1028,
+     557,
+     1116
+    ],
+    "scan_mask": "tools/fonts/sources/304ab-scan-mask.png"
+   },
+   "unihan": {
+    "kRSUnicode": "62.8",
+    "kKangXi": null,
+    "kIRG_GSource": "GHZR-31511.04",
+    "kTotalStrokes": "12",
+    "plane": "CJK Unified Ideographs Extension G",
+    "block": "CJK Unified Ideographs Extension G"
+   }
+  },
+  "U+E731": {
+   "key": "p2081-0",
+   "page": 2081,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈扌𠂹〉",
+   "ids": "⿰扌𠂹",
+   "codepoint": "U+E731",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 8,
+    "column": 7,
+    "line_text": "本作𢴹，省作〈扌𠂹〉。通作搥。"
+   },
+   "position": "第3帶左小列行10",
+   "cell_box": [
+    1181,
+    1500,
+    1276,
+    1595
+   ],
+   "page_image": "raw/kangxizidian/pages_original/04.卯集/04_0148_R.jpg",
+   "headword": "#捶",
+   "head_page": 2080,
+   "site": {
+    "unicode": "U+6376",
+    "kangxi_page": 2080,
+    "pua_other": [],
+    "match": "token",
+    "para": "本作𢴹，省作〈扌𠂹〉。通作搥。"
+   },
+   "note": "與 E705（⿰口𠂹）同類不同字",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰扌𠂹",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p2081-0",
+    "contours": 6,
+    "points": 201,
+    "bounds": [
+     48,
+     -130,
+     976,
+     848
+    ],
+    "parts": [
+     {
+      "char": "扌",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.631,
+       0.0,
+       0.0,
+       0.998,
+       26.562,
+       3.727
+      ]
+     },
+     {
+      "char": "𠂹",
+      "font": "plane2",
+      "role": "右𠂹（整字五轮廓）",
+      "how": "e705-right",
+      "transform": [
+       0.553,
+       0.0,
+       0.0,
+       1.019,
+       444.803,
+       -6.731
+      ]
+     }
+    ],
+    "warnings": [
+     "扌 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1181,
+     1500,
+     1276,
+     1595
+    ],
+    "ink_crop": [
+     1188,
+     1503,
+     1266,
+     1590
+    ],
+    "scan_mask": "tools/fonts/sources/e731-scan-mask.png"
+   }
+  },
+  "U+E732": {
+   "key": "p2102-0",
+   "page": 2102,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈𢪓𢪓〉",
+   "ids": "⿰𢪓𢪓",
+   "codepoint": "U+E732",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 25,
+    "column": 1,
+    "line_text": "〈𢪓𢪓〉。"
+   },
+   "position": "第3帶左小列行16",
+   "cell_box": [
+    1086,
+    2066,
+    1181,
+    2158
+   ],
+   "page_image": "raw/kangxizidian/pages_original/04.卯集/04_0158_L.jpg",
+   "headword": "#𢮠",
+   "head_page": 2102,
+   "site": {
+    "unicode": "U+22BA0",
+    "kangxi_page": 2102,
+    "pua_other": [],
+    "match": "token",
+    "para": "【字彙補】古拜字。◎按《說文》古作𣬓。集韻作𣬊。改作𢮠，非。篇海又譌作〈𢪓𢪓〉。𣬓字原作比下幷。"
+   },
+   "note": "兩個 𢪓（⿱与手）並列、各自帶手；字頭 𢮠（U+22BA0，⿱⿰与与手）底部一橫通貫，不同",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰𢪓𢪓",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p2102-0",
+    "contours": 6,
+    "points": 278,
+    "bounds": [
+     48,
+     -104,
+     976,
+     822
+    ],
+    "parts": [
+     {
+      "char": "𢪓",
+      "font": "plane2",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.476,
+       0.0,
+       0.0,
+       0.951,
+       32.301,
+       16.477
+      ]
+     },
+     {
+      "char": "𢪓",
+      "font": "plane2",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.476,
+       0.0,
+       0.0,
+       0.951,
+       508.301,
+       16.477
+      ]
+     }
+    ],
+    "warnings": [
+     "𢪓 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1086,
+     2066,
+     1181,
+     2158
+    ],
+    "ink_crop": [
+     1083,
+     2070,
+     1168,
+     2158
+    ],
+    "scan_mask": "tools/fonts/sources/e732-scan-mask.png"
+   }
+  },
+  "U+E733": {
+   "key": "p2289-0",
+   "page": 2289,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈各戈〉",
+   "ids": "⿰各戈",
+   "codepoint": "U+E733",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 16,
+    "column": 1,
+    "line_text": "〈各戈〉。"
+   },
+   "position": "第3帶左小列行1",
+   "cell_box": [
+    1232,
+    696,
+    1326,
+    788
+   ],
+   "page_image": "raw/kangxizidian/pages_original/04.卯集/04_0252_R.jpg",
+   "headword": "#㪾",
+   "head_page": 2289,
+   "site": {
+    "unicode": "U+3ABE",
+    "kangxi_page": 2289,
+    "pua_other": [],
+    "match": "token",
+    "para": "【玉篇】亦作〈各戈〉。"
+   },
+   "note": "各 在左、戈 在右的左右式，不是半包圍的 㦴 U+39B4（⿹戈各）；本條字頭的碼位 U+3ABE 在索引裡記作 ⿰各斤、plane0 字形右半作 斤，用戶已定另補一字，不動字頭的碼位與字形",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰各戈",
+    "exact": [],
+    "same_leaves": [
+     {
+      "cp": "U+39B4",
+      "ids": "⿹戈各"
+     }
+    ]
+   },
+   "rough": {
+    "package": "packages/p2289-0",
+    "contours": 6,
+    "points": 201,
+    "bounds": [
+     48,
+     -114,
+     978,
+     832
+    ],
+    "parts": [
+     {
+      "char": "各",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.484,
+       0.0,
+       0.0,
+       0.967,
+       18.499,
+       8.862
+      ]
+     },
+     {
+      "char": "戈",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.484,
+       0.0,
+       0.0,
+       0.967,
+       499.517,
+       8.983
+      ]
+     }
+    ],
+    "warnings": [
+     "各 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "戈 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1232,
+     696,
+     1326,
+     788
+    ],
+    "ink_crop": [
+     1242,
+     698,
+     1325,
+     781
+    ],
+    "scan_mask": "tools/fonts/sources/e733-scan-mask.png"
+   },
+   "arrangement_variant_of": {
+    "cp": "U+39B4",
+    "ids": "⿹戈各 ; ⿹戈各",
+    "ruling": "用戶已定不混同、另補一字"
+   }
+  },
+  "U+E734": {
+   "key": "p2656-0",
+   "page": 2656,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈木䕏〉",
+   "ids": "⿰木䕏",
+   "codepoint": "U+E734",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 5,
+    "column": 3,
+    "line_text": "本作〈木䕏〉，俗省作檥。"
+   },
+   "position": "第1帶左小列行10",
+   "cell_box": [
+    1475,
+    1541,
+    1574,
+    1632
+   ],
+   "page_image": "raw/kangxizidian/pages_original/05.辰集/05_0166_L.jpg",
+   "headword": "#檥",
+   "head_page": 2655,
+   "site": {
+    "unicode": "U+6AA5",
+    "kangxi_page": 2655,
+    "pua_other": [],
+    "match": "token",
+    "para": "本作〈木䕏〉，俗省作檥。"
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰木䕏",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p2656-0",
+    "contours": 6,
+    "points": 315,
+    "bounds": [
+     48,
+     -108,
+     976,
+     826
+    ],
+    "parts": [
+     {
+      "char": "木",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.472,
+       0.0,
+       0.0,
+       0.943,
+       31.968,
+       18.546
+      ]
+     },
+     {
+      "char": "䕏",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.472,
+       0.0,
+       0.0,
+       0.943,
+       508.177,
+       17.603
+      ]
+     }
+    ],
+    "warnings": [
+     "木 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "䕏 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1475,
+     1541,
+     1574,
+     1632
+    ],
+    "ink_crop": [
+     1483,
+     1550,
+     1564,
+     1637
+    ],
+    "scan_mask": "tools/fonts/sources/e734-scan-mask.png"
+   }
+  },
+  "U+E735": {
+   "key": "p2734-0",
+   "page": 2734,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈𡏳欠〉",
+   "ids": "⿰𡏳欠",
+   "codepoint": "U+E735",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 40,
+    "column": 7,
+    "line_text": "【說文】本作〈𡏳欠〉。籀文作"
+   },
+   "position": "第6帶左小列行17",
+   "cell_box": [
+    468,
+    2185,
+    562,
+    2276
+   ],
+   "page_image": "raw/kangxizidian/pages_original/05.辰集/05_0205_L.jpg",
+   "headword": "#歎",
+   "head_page": 2734,
+   "site": {
+    "unicode": "U+6B4E",
+    "kangxi_page": 2734,
+    "pua_other": [],
+    "match": "token",
+    "para": "【說文】本作〈𡏳欠〉。籀文作𣥁。"
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰𡏳欠",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p2734-0",
+    "contours": 8,
+    "points": 266,
+    "bounds": [
+     48,
+     -111,
+     976,
+     829
+    ],
+    "parts": [
+     {
+      "char": "𡏳",
+      "font": "plane2",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.475,
+       0.0,
+       0.0,
+       0.95,
+       20.923,
+       12.221
+      ]
+     },
+     {
+      "char": "欠",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.475,
+       0.0,
+       0.0,
+       0.95,
+       501.911,
+       16.497
+      ]
+     }
+    ],
+    "warnings": [
+     "𡏳 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "欠 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     468,
+     2185,
+     562,
+     2276
+    ],
+    "ink_crop": [
+     462,
+     2189,
+     551,
+     2275
+    ],
+    "scan_mask": "tools/fonts/sources/e735-scan-mask.png"
+   }
+  },
+  "U+31674": {
+   "key": "p2741-0",
+   "page": 2741,
+   "occurrence": 0,
+   "category": "C",
+   "token": "〈女歡〉",
+   "ids": "⿰女歡",
+   "codepoint": "U+31674",
+   "slot_decision": "標準碼位",
+   "gj": {
+    "line": 49,
+    "column": 5,
+    "line_text": "孉。亦作〈女歡〉。"
+   },
+   "position": "第8帶左小列行4",
+   "cell_box": [
+    245,
+    970,
+    343,
+    1062
+   ],
+   "page_image": "raw/kangxizidian/pages_original/05.辰集/05_0209_R.jpg",
+   "headword": "#𧆒",
+   "head_page": 2741,
+   "site": {
+    "unicode": "U+27192",
+    "kangxi_page": 5122,
+    "pua_other": [],
+    "match": "4gram:0",
+    "para": null
+   },
+   "note": "與前一格 孉（U+5B49，⿰女雚）是兩個字；站方詞條庫裡 𧆒 是另一條（武英殿 5122 頁），本頁這條站方無文",
+   "coverage_before": {
+    "plane0": false,
+    "plane2": false,
+    "planef": false,
+    "large": false
+   },
+   "index": {
+    "ids": "⿰女歡",
+    "exact": [
+     "U+31674"
+    ],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p2741-0",
+    "contours": 14,
+    "points": 334,
+    "bounds": [
+     48,
+     -103,
+     976,
+     821
+    ],
+    "parts": [
+     {
+      "char": "女",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.463,
+       0.0,
+       0.0,
+       0.926,
+       29.019,
+       23.352
+      ]
+     },
+     {
+      "char": "歡",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.463,
+       0.0,
+       0.0,
+       0.926,
+       510.26,
+       25.204
+      ]
+     }
+    ],
+    "warnings": [
+     "女 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "歡 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     245,
+     970,
+     343,
+     1062
+    ],
+    "ink_crop": [
+     253,
+     981,
+     341,
+     1065
+    ],
+    "scan_mask": "tools/fonts/sources/31674-scan-mask.png"
+   },
+   "unihan": {
+    "kRSUnicode": "38.22",
+    "kKangXi": null,
+    "kIRG_GSource": null,
+    "kTotalStrokes": "25",
+    "plane": "CJK Unified Ideographs Extension H",
+    "block": "CJK Unified Ideographs Extension H"
+   }
+  },
+  "U+E736": {
+   "key": "p2749-0",
+   "page": 2749,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈牛下匕〉",
+   "ids": "⿱牛匕",
+   "codepoint": "U+E736",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 16,
+    "column": 3,
+    "line_text": "亦作〈牛下匕〉。○按𣥅卽此"
+   },
+   "position": "第2帶左小列行19",
+   "cell_box": [
+    1350,
+    2342,
+    1442,
+    2434
+   ],
+   "page_image": "raw/kangxizidian/pages_original/05.辰集/05_0213_R.jpg",
+   "headword": "#𣥅",
+   "head_page": 2749,
+   "site": {
+    "unicode": "U+23945",
+    "kangxi_page": 2749,
+    "pua_other": [],
+    "match": "token",
+    "para": "【字彙補】倉里切，音此。亦作〈牛下匕〉。○按𣥅卽此之變體。譌作兩字。"
+   },
+   "note": "字頭 𣥅（U+23945，⿱止匕）是另一形；Unicode 只有左右式的 牝（⿰牛匕）",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿱牛匕",
+    "exact": [],
+    "same_leaves": [
+     {
+      "cp": "U+725D",
+      "ids": "⿰牛匕"
+     }
+    ]
+   },
+   "rough": {
+    "package": "packages/p2749-0",
+    "contours": 2,
+    "points": 124,
+    "bounds": [
+     48,
+     -130,
+     978,
+     848
+    ],
+    "parts": [
+     {
+      "char": "牛",
+      "font": "plane0",
+      "role": "above",
+      "how": "whole",
+      "transform": [
+       0.957,
+       0.0,
+       0.0,
+       0.523,
+       27.902,
+       405.239
+      ]
+     },
+     {
+      "char": "匕",
+      "font": "plane0",
+      "role": "below",
+      "how": "whole",
+      "transform": [
+       1.045,
+       0.0,
+       0.0,
+       0.523,
+       -23.285,
+       -96.022
+      ]
+     }
+    ],
+    "warnings": [
+     "牛 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "匕 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1350,
+     2342,
+     1442,
+     2434
+    ],
+    "ink_crop": [
+     1351,
+     2348,
+     1432,
+     2429
+    ],
+    "scan_mask": "tools/fonts/sources/e736-scan-mask.png"
+   },
+   "arrangement_variant_of": {
+    "cp": "U+725D",
+    "ids": "⿰牛匕 ; ⿰牛匕",
+    "ruling": "用戶已定不混同、另補一字"
+   }
+  },
+  "U+E737": {
+   "key": "p2765-1",
+   "page": 2765,
+   "occurrence": 1,
+   "category": "D",
+   "token": "〈𠂤來〉",
+   "ids": "⿰𠂤來",
+   "codepoint": "U+E737",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 26,
+    "column": 6,
+    "line_text": "作〈去來〉〈𠂤來〉。"
+   },
+   "position": "第4帶左小列行3",
+   "cell_box": [
+    953,
+    912,
+    1046,
+    1001
+   ],
+   "page_image": "raw/kangxizidian/pages_original/05.辰集/05_0221_R.jpg",
+   "headword": "#𣦨",
+   "head_page": 2765,
+   "site": {
+    "unicode": "U+239A8",
+    "kangxi_page": 2765,
+    "pua_other": [],
+    "match": "token",
+    "para": "【字彙補】與歸同。亦作〈去來〉〈𠂤來〉。"
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰𠂤來",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p2765-1",
+    "contours": 5,
+    "points": 195,
+    "bounds": [
+     48,
+     -130,
+     976,
+     848
+    ],
+    "parts": [
+     {
+      "char": "𠂤",
+      "font": "plane2",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.538,
+       0.0,
+       0.0,
+       1.0,
+       -39.148,
+       -5.0
+      ]
+     },
+     {
+      "char": "來",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.538,
+       0.0,
+       0.0,
+       1.001,
+       439.661,
+       -1.869
+      ]
+     }
+    ],
+    "warnings": [
+     "𠂤 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "來 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     953,
+     912,
+     1046,
+     1001
+    ],
+    "ink_crop": [
+     974,
+     929,
+     1050,
+     1009
+    ],
+    "scan_mask": "tools/fonts/sources/e737-scan-mask.png"
+   }
+  },
+  "U+E738": {
+   "key": "p2765-2",
+   "page": 2765,
+   "occurrence": 2,
+   "category": "D",
+   "token": "〈䜌下正〉",
+   "ids": "⿱䜌正",
+   "codepoint": "U+E738",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 33,
+    "column": 1,
+    "line_text": "〈䜌下正〉。"
+   },
+   "position": "第5帶右小列行1",
+   "cell_box": [
+    854,
+    731,
+    953,
+    821
+   ],
+   "page_image": "raw/kangxizidian/pages_original/05.辰集/05_0221_R.jpg",
+   "headword": "#𣦱",
+   "head_page": 2765,
+   "site": {
+    "unicode": "U+239B1",
+    "kangxi_page": 2765,
+    "pua_other": [],
+    "match": "token",
+    "para": "【字彙補】與轡同。亦作〈䜌下正〉。"
+   },
+   "note": "",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿱䜌正",
+    "exact": [],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p2765-2",
+    "contours": 15,
+    "points": 305,
+    "bounds": [
+     42,
+     -130,
+     987,
+     848
+    ],
+    "parts": [
+     {
+      "char": "䜌",
+      "font": "plane0",
+      "role": "above",
+      "how": "whole",
+      "transform": [
+       0.956,
+       0.0,
+       0.0,
+       0.539,
+       33.212,
+       401.722
+      ]
+     },
+     {
+      "char": "正",
+      "font": "plane0",
+      "role": "below",
+      "how": "whole",
+      "transform": [
+       0.959,
+       0.0,
+       0.0,
+       0.539,
+       26.901,
+       -97.122
+      ]
+     }
+    ],
+    "warnings": [
+     "䜌 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "正 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     854,
+     731,
+     953,
+     821
+    ],
+    "ink_crop": [
+     863,
+     751,
+     945,
+     828
+    ],
+    "scan_mask": "tools/fonts/sources/e738-scan-mask.png"
+   }
+  },
+  "U+30007": {
+   "key": "p2766-0",
+   "page": 2766,
+   "occurrence": 0,
+   "category": "C",
+   "token": "〈丂丂〉",
+   "ids": "⿰丂丂",
+   "codepoint": "U+30007",
+   "slot_decision": "標準碼位",
+   "gj": {
+    "line": 60,
+    "column": 8,
+    "line_text": "【楊愼外集】作〈丂丂〉塗，誤。　又【集韻】許救"
+   },
+   "position": "第8帶左小列行16",
+   "cell_box": [
+    91,
+    2088,
+    187,
+    2178
+   ],
+   "page_image": "raw/kangxizidian/pages_original/05.辰集/05_0221_L.jpg",
+   "headword": "#㱙",
+   "head_page": 2766,
+   "site": {
+    "unicode": "U+3C59",
+    "kangxi_page": 2766,
+    "pua_other": [],
+    "match": "token",
+    "para": "【楊愼外集】作〈丂丂〉塗，誤。　又【集韻】許救切，音嗅。義同。㱙字左从㱑作。"
+   },
+   "note": "",
+   "coverage_before": {
+    "plane0": false,
+    "plane2": false,
+    "planef": false,
+    "large": false
+   },
+   "index": {
+    "ids": "⿰丂丂",
+    "exact": [
+     "U+30007"
+    ],
+    "same_leaves": []
+   },
+   "rough": {
+    "package": "packages/p2766-0",
+    "contours": 2,
+    "points": 92,
+    "bounds": [
+     48,
+     -72,
+     977,
+     790
+    ],
+    "parts": [
+     {
+      "char": "丂",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.472,
+       0.0,
+       0.0,
+       0.944,
+       35.257,
+       21.543
+      ]
+     },
+     {
+      "char": "丂",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.472,
+       0.0,
+       0.0,
+       0.944,
+       511.257,
+       21.543
+      ]
+     }
+    ],
+    "warnings": [
+     "丂 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     91,
+     2088,
+     187,
+     2178
+    ],
+    "ink_crop": [
+     95,
+     2096,
+     172,
+     2170
+    ],
+    "scan_mask": "tools/fonts/sources/30007-scan-mask.png"
+   },
+   "unihan": {
+    "kRSUnicode": "1.3",
+    "kKangXi": null,
+    "kIRG_GSource": "GHZR-10014.09",
+    "kTotalStrokes": "4",
+    "plane": "CJK Unified Ideographs Extension G",
+    "block": "CJK Unified Ideographs Extension G"
+   }
+  },
+  "U+31ECB": {
+   "key": "p2841-0",
+   "page": 2841,
+   "occurrence": 0,
+   "category": "C",
+   "token": "〈羊毛〉",
+   "ids": "⿰羊毛",
+   "codepoint": "U+31ECB",
+   "slot_decision": "標準碼位",
+   "gj": {
+    "line": 13,
+    "column": 4,
+    "line_text": "音箋。〈羊毛〉屬。"
+   },
+   "position": "第2帶左小列行16",
+   "cell_box": [
+    1418,
+    2068,
+    1510,
+    2160
+   ],
+   "page_image": "raw/kangxizidian/pages_original/05.辰集/05_0259_R.jpg",
+   "headword": "#𣮏",
+   "head_page": 2841,
+   "site": {
+    "unicode": "U+23B8F",
+    "kangxi_page": 2841,
+    "pua_other": [],
+    "match": "token",
+    "para": "【集韻】將先切，音箋。〈羊毛〉屬。"
+   },
+   "note": "CHISE 記作 ⿺毛羊，原刻羊左毛右；本機四份字體都沒有它的字形，字形待核",
+   "coverage_before": {
+    "plane0": false,
+    "plane2": false,
+    "planef": false,
+    "large": false
+   },
+   "index": {
+    "ids": "⿰羊毛",
+    "exact": [],
+    "same_leaves": [
+     {
+      "cp": "U+31ECB",
+      "ids": "⿺毛羊"
+     }
+    ]
+   },
+   "rough": {
+    "package": "packages/p2841-0",
+    "contours": 3,
+    "points": 151,
+    "bounds": [
+     48,
+     -109,
+     976,
+     827
+    ],
+    "parts": [
+     {
+      "char": "羊",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.474,
+       0.0,
+       0.0,
+       0.948,
+       34.257,
+       18.752
+      ]
+     },
+     {
+      "char": "毛",
+      "font": "plane0",
+      "role": "right",
+      "how": "whole",
+      "transform": [
+       0.474,
+       0.0,
+       0.0,
+       0.948,
+       508.277,
+       17.046
+      ]
+     }
+    ],
+    "warnings": [
+     "羊 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "毛 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     1418,
+     2068,
+     1510,
+     2160
+    ],
+    "ink_crop": [
+     1429,
+     2075,
+     1510,
+     2163
+    ],
+    "scan_mask": "tools/fonts/sources/31ecb-scan-mask.png"
+   },
+   "unihan": {
+    "kRSUnicode": "123.4",
+    "kKangXi": null,
+    "kIRG_GSource": "GDM-00961",
+    "kTotalStrokes": "10",
+    "plane": "CJK Unified Ideographs Extension H",
+    "block": "CJK Unified Ideographs Extension H"
+   }
+  },
+  "U+E739": {
+   "key": "p2937-0",
+   "page": 2937,
+   "occurrence": 0,
+   "category": "D",
+   "token": "〈氵㕣〉",
+   "ids": "⿰氵⿱八口",
+   "codepoint": "U+E739",
+   "slot_decision": "用戶 2026-12-04：D 類按 U+E720–E739 的頁序分配；排列異構字不逕用",
+   "gj": {
+    "line": 25,
+    "column": 21,
+    "line_text": "【疏】謂因而更攺也。　又【集韻】沇，古作〈氵㕣〉，卽沿"
+   },
+   "position": "第4帶左小列行22",
+   "cell_box": [
+    929,
+    2651,
+    1032,
+    2742
+   ],
+   "page_image": "raw/kangxizidian/pages_original/06.巳集/06_0032_R.jpg",
+   "headword": "#沿",
+   "head_page": 2937,
+   "site": {
+    "unicode": "U+6CBF",
+    "kangxi_page": 2937,
+    "pua_other": [],
+    "match": "token",
+    "para": "【疏】謂因而更攺也。　又【集韻】沇，古作〈氵㕣〉，卽沿字。註詳四畫。俗作㳂。"
+   },
+   "note": "右半是八上口下（八 是分筆的短撇與捺）。兩行下的「沿」右半是几上口下；Unicode 收的 𣲵 U+23CB5（同頁 𣲵 條的字頭，康熙 0614.150）右半是口上八下。三個字外形都不同，另補一字",
+   "coverage_before": "私有區字位，補前無字形",
+   "index": {
+    "ids": "⿰氵⿱八口",
+    "exact": [],
+    "same_leaves": [
+     {
+      "cp": "U+23CB5",
+      "ids": "⿰水只"
+     }
+    ]
+   },
+   "rough": {
+    "package": "packages/p2937-0",
+    "contours": 7,
+    "points": 127,
+    "bounds": [
+     48,
+     -135,
+     976,
+     848
+    ],
+    "parts": [
+     {
+      "char": "氵",
+      "font": "plane0",
+      "role": "left",
+      "how": "whole",
+      "transform": [
+       0.653,
+       0.0,
+       0.0,
+       1.029,
+       0.971,
+       2.987
+      ]
+     },
+     {
+      "char": "八",
+      "font": "plane0",
+      "role": "above",
+      "how": "whole",
+      "transform": [
+       0.61,
+       0.0,
+       0.0,
+       0.594,
+       360.703,
+       383.185
+      ]
+     },
+     {
+      "char": "口",
+      "font": "plane0",
+      "role": "below",
+      "how": "whole",
+      "transform": [
+       0.776,
+       0.0,
+       0.0,
+       0.594,
+       272.084,
+       -106.224
+      ]
+     }
+    ],
+    "warnings": [
+     "氵 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "八 使用独体轮廓；请核对压缩后的笔画和位置变体",
+     "口 使用独体轮廓；请核对压缩后的笔画和位置变体"
+    ]
+   },
+   "crop": {
+    "cell_box": [
+     929,
+     2651,
+     1032,
+     2742
+    ],
+    "ink_crop": [
+     952,
+     2650,
+     1023,
+     2725
+    ],
+    "scan_mask": "tools/fonts/sources/e739-scan-mask.png"
+   },
+   "arrangement_variant_of": {
+    "cp": "U+23CB5",
+    "ids": "⿰水只",
+    "ruling": "用戶已定不混同、另補一字"
+   }
+  }
+ }
+}
