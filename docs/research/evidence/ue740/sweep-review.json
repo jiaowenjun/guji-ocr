@@ -1,0 +1,973 @@
+{
+ "target": {
+  "code": "U+E740",
+  "ids": "⿰氏攵"
+ },
+ "spec": "docs/font-replenishment-spec.md §3.1",
+ "tool": "tools/fonts/guji_font_sweep.py",
+ "order": "A then B, one after the other, before any component was looked at; nothing between them and nothing refined before B",
+ "checkpoints": {
+  "A": {
+   "fonts": {
+    "guji-planef.ttf": 42520
+   },
+   "queries": [
+    "scan-original",
+    "donor-U+6C0F",
+    "donor-U+6535"
+   ],
+   "seconds": 59.0,
+   "generated_at": "2026-12-07T20:16:38+08:00",
+   "review_sheets": 6,
+   "candidates": [
+    {
+     "query": "scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F5903",
+     "score": 2.0423,
+     "ids": [],
+     "reading": "left: a 𠥑-like box with strokes inside; right 攵 — not 氏",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F77D7",
+     "score": 2.1571,
+     "ids": [],
+     "reading": "left 飠; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F9236",
+     "score": 2.2046,
+     "ids": [],
+     "reading": "left a 皿-like box; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F0E7C",
+     "score": 2.3013,
+     "ids": [],
+     "reading": "a cursive two-stroke glyph; neither part is 氏 or 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F242F",
+     "score": 2.3387,
+     "ids": [],
+     "reading": "left a 臣-like box; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6C0F",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F5A53",
+     "score": 1.0686,
+     "ids": [],
+     "reading": "氏 alone, a variant with the dot grown into the hook",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6C0F",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F5A54",
+     "score": 1.1071,
+     "ids": [],
+     "reading": "氏 alone, a variant",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6C0F",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F1660",
+     "score": 1.7106,
+     "ids": [],
+     "reading": "氏 alone, a variant",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6C0F",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F1454",
+     "score": 1.8061,
+     "ids": [],
+     "reading": "氏 alone, a variant",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6C0F",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F15BB",
+     "score": 2.1367,
+     "ids": [],
+     "reading": "a 乇-like form; no 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6535",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F18DE",
+     "score": 2.7942,
+     "ids": [],
+     "reading": "攵 alone",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6535",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F29BC",
+     "score": 2.8952,
+     "ids": [],
+     "reading": "攵 alone",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6535",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F5FF5",
+     "score": 2.9534,
+     "ids": [],
+     "reading": "攵 alone",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6535",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F1244",
+     "score": 2.993,
+     "ids": [],
+     "reading": "攵 alone",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6535",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F83EE",
+     "score": 3.0734,
+     "ids": [],
+     "reading": "攵 alone",
+     "same_form": false,
+     "nearest": false
+    }
+   ],
+   "reviewed": 15
+  },
+  "B": {
+   "fonts": {
+    "guji-plane0.ttf": 29044,
+    "guji-plane2.ttf": 61128,
+    "guji-planef.ttf": 42520
+   },
+   "queries": [
+    "rough-first"
+   ],
+   "seconds": 90.4,
+   "generated_at": "2026-12-07T20:18:09+08:00",
+   "review_sheets": 15,
+   "candidates": [
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 1,
+     "cp": "U+655E",
+     "score": 1.9737,
+     "ids": [
+      "⿰尚攵"
+     ],
+     "reading": "IDS ⿰尚攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 2,
+     "cp": "U+6543",
+     "score": 2.0354,
+     "ids": [
+      "⿰民攵"
+     ],
+     "reading": "IDS ⿰民攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 3,
+     "cp": "U+6575",
+     "score": 2.0541,
+     "ids": [
+      "⿰啇攵"
+     ],
+     "reading": "IDS ⿰啇攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 4,
+     "cp": "U+3AA3",
+     "score": 2.1041,
+     "ids": [
+      "⿰高攵"
+     ],
+     "reading": "IDS ⿰高攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 5,
+     "cp": "U+655D",
+     "score": 2.1857,
+     "ids": [
+      "⿰㡀攵"
+     ],
+     "reading": "IDS ⿰㡀攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 6,
+     "cp": "U+6554",
+     "score": 2.2045,
+     "ids": [
+      "⿰吾攵"
+     ],
+     "reading": "IDS ⿰吾攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 7,
+     "cp": "U+66BE",
+     "score": 2.2592,
+     "ids": [
+      "⿰日敦"
+     ],
+     "reading": "IDS ⿰日敦: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 8,
+     "cp": "U+654C",
+     "score": 2.2661,
+     "ids": [
+      "⿰舌攵"
+     ],
+     "reading": "IDS ⿰舌攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 9,
+     "cp": "U+3A87",
+     "score": 2.2896,
+     "ids": [
+      "⿰先攵"
+     ],
+     "reading": "IDS ⿰先攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 10,
+     "cp": "U+3A99",
+     "score": 2.3129,
+     "ids": [
+      "⿰果攵"
+     ],
+     "reading": "IDS ⿰果攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 11,
+     "cp": "U+9F24",
+     "score": 2.3229,
+     "ids": [
+      "⿰鼠文"
+     ],
+     "reading": "IDS ⿰鼠文: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 12,
+     "cp": "U+3AA6",
+     "score": 2.326,
+     "ids": [
+      "⿰寅攵"
+     ],
+     "reading": "IDS ⿰寅攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 13,
+     "cp": "U+653F",
+     "score": 2.3283,
+     "ids": [
+      "⿰正攵"
+     ],
+     "reading": "IDS ⿰正攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 14,
+     "cp": "U+657F",
+     "score": 2.3285,
+     "ids": [
+      "⿰喬攵"
+     ],
+     "reading": "IDS ⿰喬攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 15,
+     "cp": "U+3CB3",
+     "score": 2.3829,
+     "ids": [
+      "⿰氐失"
+     ],
+     "reading": "⿰氐失: left 氐, right 失",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 16,
+     "cp": "U+6555",
+     "score": 2.393,
+     "ids": [
+      "⿰束攵"
+     ],
+     "reading": "IDS ⿰束攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 17,
+     "cp": "U+6556",
+     "score": 2.4073,
+     "ids": [
+      "⿰𫠤攵",
+      "⿽放土"
+     ],
+     "reading": "IDS ⿰𫠤攵 / ⿽放土: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 18,
+     "cp": "U+7713",
+     "score": 2.4089,
+     "ids": [
+      "⿰目戉"
+     ],
+     "reading": "IDS ⿰目戉: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 19,
+     "cp": "U+3A84",
+     "score": 2.4282,
+     "ids": [
+      "⿰弗攵"
+     ],
+     "reading": "IDS ⿰弗攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 20,
+     "cp": "U+99C7",
+     "score": 2.4289,
+     "ids": [
+      "⿰馬攵"
+     ],
+     "reading": "IDS ⿰馬攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 1,
+     "cp": "U+22F33",
+     "score": 1.6261,
+     "ids": [
+      "⿰匡攵"
+     ],
+     "reading": "IDS ⿰匡攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 2,
+     "cp": "U+22FBA",
+     "score": 1.7224,
+     "ids": [
+      "⿰匪攵"
+     ],
+     "reading": "IDS ⿰匪攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 3,
+     "cp": "U+22F47",
+     "score": 1.7914,
+     "ids": [
+      "⿰⿷匚⿻丷大攵"
+     ],
+     "reading": "IDS ⿰⿷匚⿻丷大攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 4,
+     "cp": "U+22FDB",
+     "score": 1.9068,
+     "ids": [
+      "⿰區攵"
+     ],
+     "reading": "IDS ⿰區攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 5,
+     "cp": "U+2A42B",
+     "score": 1.9302,
+     "ids": [
+      "⿰黑攵"
+     ],
+     "reading": "IDS ⿰黑攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 6,
+     "cp": "U+2388E",
+     "score": 1.966,
+     "ids": [
+      "⿰氏欠"
+     ],
+     "reading": "⿰氏欠: the left part is 氏, the right part is 欠 (hooked top stroke), not 攵",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 7,
+     "cp": "U+22F79",
+     "score": 2.0105,
+     "ids": [
+      "⿰昏攵"
+     ],
+     "reading": "IDS ⿰昏攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 8,
+     "cp": "U+22F9E",
+     "score": 2.016,
+     "ids": [
+      "⿰昬攵"
+     ],
+     "reading": "IDS ⿰昬攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 9,
+     "cp": "U+22F52",
+     "score": 2.0171,
+     "ids": [
+      "⿰⿱亠由攵"
+     ],
+     "reading": "IDS ⿰⿱亠由攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 10,
+     "cp": "U+22F15",
+     "score": 2.03,
+     "ids": [
+      "⿰氐攵"
+     ],
+     "reading": "⿰氐攵: the right part is 攵, the left part is 氐 (bottom horizontal) — one stroke more than the target; the nearest encoded kin",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 11,
+     "cp": "U+2ABD4",
+     "score": 2.0313,
+     "ids": [
+      "⿰商攵"
+     ],
+     "reading": "IDS ⿰商攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 12,
+     "cp": "U+22F4A",
+     "score": 2.0427,
+     "ids": [
+      "⿰甫攵"
+     ],
+     "reading": "IDS ⿰甫攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 13,
+     "cp": "U+22F4B",
+     "score": 2.0668,
+     "ids": [
+      "⿰⿱⺊𠕁攵"
+     ],
+     "reading": "IDS ⿰⿱⺊𠕁攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 14,
+     "cp": "U+2D8E9",
+     "score": 2.0885,
+     "ids": [
+      "⿰出攵"
+     ],
+     "reading": "IDS ⿰出攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 15,
+     "cp": "U+22F50",
+     "score": 2.1463,
+     "ids": [
+      "⿰肖攵"
+     ],
+     "reading": "IDS ⿰肖攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 16,
+     "cp": "U+2BFB1",
+     "score": 2.151,
+     "ids": [
+      "⿰𦣞攵"
+     ],
+     "reading": "IDS ⿰𦣞攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 17,
+     "cp": "U+22F75",
+     "score": 2.1882,
+     "ids": [
+      "⿰冐攵"
+     ],
+     "reading": "IDS ⿰冐攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 18,
+     "cp": "U+252C6",
+     "score": 2.1942,
+     "ids": [
+      "⿰目敦"
+     ],
+     "reading": "IDS ⿰目敦: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 19,
+     "cp": "U+2BFDD",
+     "score": 2.2066,
+     "ids": [
+      "⿰𫃅攵"
+     ],
+     "reading": "IDS ⿰𫃅攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 20,
+     "cp": "U+22F6F",
+     "score": 2.2094,
+     "ids": [
+      "⿰⿳亠夕③攵"
+     ],
+     "reading": "IDS ⿰⿳亠夕③攵: the parts do not both match ⿰氏攵 (seen on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F62F4",
+     "score": 1.4816,
+     "ids": [],
+     "reading": "the nearest of checkpoint B (1.48): left a 匚-shaped enclosure with strokes inside (the 斜钩 of 氏 is not there); right 攵 — not the same form",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F1E4E",
+     "score": 1.8437,
+     "ids": [],
+     "reading": "left a 㡀-like form; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F2034",
+     "score": 1.8621,
+     "ids": [],
+     "reading": "left a 爭-like form; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F6899",
+     "score": 1.9048,
+     "ids": [],
+     "reading": "left a 冊-like form; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F5AA3",
+     "score": 1.9515,
+     "ids": [],
+     "reading": "left 鳥; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 6,
+     "cp": "U+F14B0",
+     "score": 1.9808,
+     "ids": [],
+     "reading": "⿰氐攵 as the vendor draws it: 氐 with its bottom horizontal — the form differs from the target in that stroke",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 7,
+     "cp": "U+F0334",
+     "score": 1.9945,
+     "ids": [],
+     "reading": "left 咅; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 8,
+     "cp": "U+F9205",
+     "score": 2.0218,
+     "ids": [],
+     "reading": "left 業; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 9,
+     "cp": "U+F1500",
+     "score": 2.0374,
+     "ids": [],
+     "reading": "left 咅; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 10,
+     "cp": "U+F9161",
+     "score": 2.047,
+     "ids": [],
+     "reading": "left 酉; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 11,
+     "cp": "U+F034E",
+     "score": 2.0634,
+     "ids": [],
+     "reading": "left 南; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 12,
+     "cp": "U+F0E6B",
+     "score": 2.0649,
+     "ids": [],
+     "reading": "left a 吅-like pair; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 13,
+     "cp": "U+F7BD6",
+     "score": 2.1236,
+     "ids": [],
+     "reading": "氐 on the left with a curled bottom stroke, 攵 on the right — the bottom horizontal makes it 氐, not 氏",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 14,
+     "cp": "U+F172F",
+     "score": 2.1281,
+     "ids": [],
+     "reading": "left 亩; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 15,
+     "cp": "U+FCB50",
+     "score": 2.1329,
+     "ids": [],
+     "reading": "left 來; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 16,
+     "cp": "U+F0922",
+     "score": 2.1373,
+     "ids": [],
+     "reading": "left 副; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 17,
+     "cp": "U+F88A5",
+     "score": 2.1564,
+     "ids": [],
+     "reading": "left 麻; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 18,
+     "cp": "U+F71AD",
+     "score": 2.1616,
+     "ids": [],
+     "reading": "left a 翏-like form; right 攵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 19,
+     "cp": "U+FCB2C",
+     "score": 2.1686,
+     "ids": [],
+     "reading": "left a 臣-like box; right 攵",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 20,
+     "cp": "U+FCB53",
+     "score": 2.2,
+     "ids": [],
+     "reading": "left 糸; right 攵",
+     "same_form": false,
+     "nearest": false
+    }
+   ],
+   "reviewed": 75
+  }
+ },
+ "figures": {
+  "tool_sheets": "figures/ue740/sweep-*.png (the tool's 380 px sheets, copied from the scratch directory the tool wrote to)",
+  "labelled_sheets": "figures/ue740/review-A-*.png, review-B-*.png (every candidate of a font in one picture with its IDS)",
+  "nearest": "figures/ue740/kin-1.png, kin-2.png (the nearest six at 360 px beside the carving, with 氏 and 氐)"
+ },
+ "scratch_paths": "the tool recorded its queries and sheets under /private/tmp/dc-3010/formal/; the query images are the bytes now kept under <event>/queries/ and tools/fonts/sources/, the sheets under figures/ue740/",
+ "conclusion": {
+  "A": "未发现同形字（planef 42,520 个码位；查询：原刻裁片、部件 氏、部件 攵，各前 5 名，15 个逐个看过）。裁片最近的是 U+F5903（2.04，左半是方框）、U+F77D7（2.16，⿰飠攵）；部件 氏 的前 5 名都是 氏 的异形，部件 攵 的前 5 名都是 攵 单体。",
+  "B": "未发现同形字（plane0 29,044、plane2 61,128、planef 42,520 个码位，粗组合查询各前 20 名，60 个逐个看过）。最近的是 planef U+F62F4（1.48，左半是匚形框）、U+F14B0（1.98，⿰氐攵）；plane2 U+2388E（1.97，⿰氏欠）、U+22F15（2.03，⿰氐攵）；plane0 U+655E 敞（1.97）。都是「⿰某攵」的近亲：左半不是 氏，或比 氏 多一笔底横（氐）；U+2388E 左半是 氏 而右半是 欠。",
+  "nearest": {
+   "A": [],
+   "B": [
+    "U+3CB3（2.38，⿰氐失: left 氐, right 失）",
+    "U+2388E（1.97，⿰氏欠: the left part is 氏, the right part ）",
+    "U+22F15（2.03，⿰氐攵: the right part is 攵, the left part ）",
+    "U+F62F4（1.48，the nearest of checkpoint B (1.48): left）",
+    "U+F14B0（1.98，⿰氐攵 as the vendor draws it: 氐 with its b）",
+    "U+F7BD6（2.12，氐 on the left with a curled bottom strok）",
+    "U+FCB2C（2.17，left a 臣-like box; right 攵）"
+   ]
+  },
+  "reviewed_code_points": 75,
+  "note": "A ranking is not proof of absence. What the code-point sweep cannot see is in audit.json (hidden_forms): the small font plane0 and the large font carry only a `vert` table, none of whose 71 resp. 22 substitutions touches the parts or the headword; plane2 and planef have no GSUB; no font has a format-14 cmap; plane0 has 95 unmapped glyphs, all far from the print (the nearest 2.589; same-form glyphs measure 0.7–1.7)."
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "report": {
+  "links": 18
+ },
+ "documents": [
+  {
+   "document": "docs/font-changelog.md",
+   "lines": 8,
+   "links": 9
+  },
+  {
+   "document": "docs/font-operations.md",
+   "lines": 3,
+   "links": 2
+  },
+  {
+   "document": "docs/README.md",
+   "lines": 2,
+   "links": 1
+  },
+  {
+   "document": "docs/research/evidence/README.md",
+   "lines": 1,
+   "links": 16
+  },
+  {
+   "document": "apps/guji-preview-grid/README.md",
+   "lines": 2,
+   "links": 1
+  }
+ ],
+ "missing": [],
+ "passed": true,
+ "facts": {
+  "font hash after, in full: report, Changelog block, register row": true,
+  "hash before, in full: register baseline line, report (first 12), Changelog (first 12)": true,
+  "page hash after, in full: report, Changelog block": true,
+  "registry version 1 with the new hash": true,
+  "cache stamp ends -e740-1 in index.css and in the Changelog block": true,
+  "register header counts seventy-five and names E740": true,
+  "register has rows 50, 51 and 52 once each": true,
+  "Changelog status row and block heading once each": true,
+  "commit named in the documents: before the backfill 「待提交」 once in the Changelog block and once in row 52 and 「待回填」 twice in the report (its first line and the last item of the checklist); after it the hash once in the Changelog block, once in row 52, twice in the report, and no placeholder left": true,
+  "the commit entered is an ancestor of HEAD and holds this event's font (nothing to check before the backfill)": true,
+  "the two page lines quoted in the documents are the page\\s": true,
+  "no other 「待提交」 left in the app README and the indexes for this event": true
+ },
+ "commit": "not entered yet (placeholders checked)"
+}

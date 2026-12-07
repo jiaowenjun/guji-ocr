@@ -1,0 +1,114 @@
+{
+ "event": "ue740",
+ "page": 3010,
+ "script": "docs/research/evidence/ue740/scripts/app_check_compare.py",
+ "comparison_functions": "docs/research/evidence/2026-12-07-descriptive-chars-copy/scripts/app_check_compare.py (imported)",
+ "app_check": {
+  "window": {
+   "width": 3200,
+   "height": 1400,
+   "deviceScaleFactor": 1
+  },
+  "start_title": "跳页（Ctrl+G）· 第 1 / 3153 页",
+  "editor_head": "@3010\n\n\n則淩掕音",
+  "title_head": "@3010\n草稿\n添加新页\n字格关\n@3009 "
+ },
+ "method": "字格窗口內的墨跡（亮度低於窗口背景與黑的中點；貼着窗口邊的連通墨跡是畫在字格邊上的框線或圈，不算）與生產字體在截圖比例下渲染出的墨跡，各取墨跡外框、按框的 1.25% 高斯模糊、縮到 96×96，在 ±2 格平移範圍內取歸一化互相關的最大值；與近親、字頭、兩個部件單字、相鄰字位逐一比，本字必須排第一。字體：瀏覽器自報畫這個字格所用的字體（CSS.getPlatformFontsForNode）須等於按字體棧與 cmap 對字格裏各字預測的結果",
+ "accept": {
+  "min_ncc": 0.8,
+  "min_margin": 0.15,
+  "max_center_offset": 0.12,
+  "max_aspect_deviation": 0.08,
+  "note": "門檻沿用 2026-12-07 複製事件（助手按那一輪的讀數定的）"
+ },
+ "candidates": {
+  "U+E740": "U+E740 itself",
+  "U+22F15": "near kin ⿰氐攵 (an extra bottom stroke on the left)",
+  "U+2388E": "near kin ⿰氏欠 (right part 欠)",
+  "U+23D8C": "the headword 𣶌 of the entry",
+  "U+6C0F": "the left part on its own",
+  "U+6535": "the right part on its own",
+  "U+E739": "the slot before this one (2026-12-05 batch)",
+  "U+E704": "another slot of the PUA range (2026-11-23)"
+ },
+ "occurrences": [
+  {
+   "k": 0,
+   "visible": true,
+   "visible_as_loaded": true,
+   "screenshot": "app-check-3010-U+E740-1.png",
+   "scrolled": [],
+   "run": "",
+   "x": 1506.140625,
+   "y": 440.375,
+   "w": 30.125,
+   "h": 34,
+   "platform_fonts": [
+    {
+     "familyName": "ZhongHuaSongPlane00",
+     "postScriptName": "FZSONG_ZHSJ_SIP--GB1-5",
+     "isCustomFont": true,
+     "glyphCount": 1
+    }
+   ],
+   "font_size_css_px": "30.113px",
+   "image_scale": 8.0,
+   "background_luminance": 188.0,
+   "ink_pixels": 11064,
+   "ink_touching_edge_dropped": 0,
+   "reference_px": 241,
+   "center_offset": [
+    0.0104,
+    -0.0312
+   ],
+   "ncc": {
+    "U+E740": 0.9955,
+    "U+22F15": 0.411,
+    "U+2388E": 0.4284,
+    "U+23D8C": 0.3475,
+    "U+6C0F": 0.1978,
+    "U+6535": 0.0586,
+    "U+E739": 0.0035,
+    "U+E704": 0.1053
+   },
+   "reference_ink_box": [
+    227,
+    226
+   ],
+   "ink_box": [
+    228,
+    227
+   ],
+   "aspect": 1.0044,
+   "reference_aspect": 1.0044,
+   "aspect_deviation": 0.0,
+   "rank": 1,
+   "ncc_own": 0.9955,
+   "best_other": {
+    "codepoint": "U+2388E",
+    "ncc": 0.4284,
+    "what": "near kin ⿰氏欠 (right part 欠)"
+   },
+   "margin": 0.5671,
+   "font_expected": "ZhongHuaSongPlane00",
+   "font_predicted": {
+    "ZhongHuaSongPlane00": 1
+   },
+   "font_reported": {
+    "ZhongHuaSongPlane00": 1
+   },
+   "checks": {
+    "ncc": true,
+    "first": true,
+    "margin": true,
+    "centred": true,
+    "aspect": true,
+    "font": true
+   },
+   "passed": true
+  }
+ ],
+ "errors": [],
+ "expected_occurrences": 1,
+ "all_passed": true
+}

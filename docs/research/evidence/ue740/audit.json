@@ -1,0 +1,538 @@
+{
+ "event": "ue740",
+ "generated_at": "2026-12-07T20:33:47+08:00",
+ "head": "cf43183cf208c699072922de7a287487f1afa035",
+ "target": {
+  "code": "U+E740",
+  "ids": "⿰氏攵",
+  "ids_as_searched": [
+   "⿰氏攵",
+   "⿰氏攴"
+  ],
+  "category": "D (unencoded form → project PUA)",
+  "token": "〈氏\n攵〉",
+  "token_one_line": "〈氏攵〉",
+  "parts": [
+   "氏",
+   "攵"
+  ],
+  "page": 3010,
+  "key": "p3010-0",
+  "slot_note": "U+E740 is the assistant's pick: the next free slot after the 26 of 2026-12-05 (U+E720–E739)"
+ },
+ "identity": {
+  "reading": "The print shows ⿰氏攵: the left part is 氏 (the rising foot of its 竖提, no bottom horizontal — that would be 氐), the right part 攵. The station writes the same form as 〈氏攵〉.",
+  "headword": {
+   "char": "𣶌",
+   "cp": "U+23D8C",
+   "ids": "⿰氵⿰氏攵",
+   "note": "the headword above the form: 汶 written with 氏攵 for 文; the same 氏 sits in it, at headword size"
+  },
+  "context": "【集韻】汶或从〈氏攵〉。詳汶字註。",
+  "station_record": {
+   "sword": "𣶌",
+   "unicode": "U+23D8C",
+   "codepoint_column": 146828,
+   "radical": "水",
+   "total_strokes": 12,
+   "pua_other": [],
+   "juan": "〈巳集上〉",
+   "wuying_edition": {
+    "page": 3010,
+    "nth_char": 2
+   },
+   "tongwen_edition": {
+    "page": 631,
+    "nth_char": 3
+   },
+   "text_paragraphs": [
+    "【集韻】汶或从〈氏攵〉。詳汶字註。"
+   ],
+   "fetched_at": "2026-11-19"
+  },
+  "page_chars_of_page": [
+   {
+    "ord": 0,
+    "k_code": null,
+    "codepoint": 15613,
+    "char": "㳽",
+    "svg": "3000s/3010-01-14284-3CFD.svg"
+   },
+   {
+    "ord": 1,
+    "k_code": null,
+    "codepoint": 146828,
+    "char": "𣶌",
+    "svg": "3000s/3010-02-14285-23D8C.svg"
+   },
+   {
+    "ord": 2,
+    "k_code": null,
+    "codepoint": 146829,
+    "char": "𣶍",
+    "svg": "3000s/3010-03-14286-23D8D.svg"
+   },
+   {
+    "ord": 3,
+    "k_code": null,
+    "codepoint": 146830,
+    "char": "𣶎",
+    "svg": "3000s/3010-04-14287-23D8E.svg"
+   },
+   {
+    "ord": 4,
+    "k_code": null,
+    "codepoint": 28138,
+    "char": "淪",
+    "svg": "3000s/3010-05-14288-6DEA.svg"
+   }
+  ],
+  "first_evidence": "the user's screenshot matched the station scan at scale 0.31 (page pixels 814,447 53×65); the character was then read on the original scan at ×6–×14",
+  "user_request": "「处理3010页草稿生僻字〈氏攵〉」with a crop of the print (2026-12-07)"
+ },
+ "position": {
+  "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/06.巳集/06_0068_L.jpg",
+  "page_image_bytes": 1878452,
+  "page_image_sha256": "7d7eaa13ac171b73fdc77ad849e4f54651418f7294cd1587cbdf2a04623f6dd7",
+  "site_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/3010.jpg",
+  "site_image_sha256": "5a4c494bbbd0bb72fde187423a7fbb92ac7b21367ab560528e7186283327e894",
+  "site_image_match": {
+   "scale": 0.31,
+   "box": [
+    814,
+    447,
+    53,
+    65
+   ],
+   "score": 0.97
+  },
+  "band_0_based_from_right": 1,
+  "minor": "left (0-based col 0 of the band)",
+  "row_0_based": 5,
+  "note": "the headword fills rows 3–4 of the band (the grid's large_rows); the form is the first small cell under its left half",
+  "cell_box_on_original": [
+   1280,
+   1127,
+   1385,
+   1222
+  ],
+  "ink_box_on_original": [
+   1300,
+   1140,
+   1370,
+   1212
+  ],
+  "box_note": "x: the band's left minor column (1286.0–1379.16, pitch 93.16 from the page's grid) widened by 6 units on each side, so that the character's left stroke (x ≥ 1300) stays outside the 15-unit column-segment band of the extraction rules; y: between the headword's bottom ink (y 1120) and the top ink of the character below (y 1226); the character's ink is x 1300–1370, y 1140–1212",
+  "position_note": "the first small cell under the left half of the headword 𣶌 (band 1 counting the bands from the right at 0, left minor column, small row 5; the headword fills rows 3–4)",
+  "extraction": {
+   "window_box": [
+    1206,
+    1061,
+    1459,
+    1288
+   ],
+   "ink_crop": [
+    1297,
+    1137,
+    1374,
+    1216
+   ],
+   "crop_size": [
+    77,
+    79
+   ],
+   "kept_px": 1106,
+   "components": 5,
+   "specks_removed_px": [
+    1,
+    1,
+    1
+   ],
+   "solid_line_px_removed": 192,
+   "column_segments_removed_page_x": [
+    [
+     1265,
+     1384
+    ]
+   ],
+   "column_segments_px": 247,
+   "extra_ink_px": 0,
+   "other_ink_dropped_px": 8363,
+   "otsu_of_window": 127
+  },
+  "scan_original": {
+   "path": "tools/fonts/sources/e740-scan-original.png",
+   "sha256": "0e50e96f795cd35022719727a5f4b79a7e7475b7d388af71e3421d803b13e7b0"
+  },
+  "scan_mask": {
+   "path": "tools/fonts/sources/e740-scan-mask.png",
+   "sha256": "97c6a9e75ad7e24d090667be1f3ba3e7830793d70b1401e447c50196eda03e43"
+  }
+ },
+ "draft": {
+  "file": "datasets/kangxi-gold/annotations/3010.gj",
+  "sha256": "5483f636265adbdbad1a704117b0125748ae02f0578675ca91c0675db76d6d63",
+  "status": "draft",
+  "head_line": 10,
+  "headword": "#𣶌",
+  "token_line0": 11,
+  "token_column0": 7,
+  "token": "〈氏\n攵〉",
+  "spans_two_lines": true,
+  "lines_around": [
+   "#𣶌",
+   "【集韻】汶或从〈氏",
+   "攵〉。詳汶字註。"
+  ],
+  "tracked_in_git": false,
+  "history_file": "datasets/kangxi-gold/edit-history/3010.jsonl",
+  "history_exists": true,
+  "history_records": 4,
+  "token_end_line0": 12
+ },
+ "encoding": {
+  "ids_index": {
+   "path": "apps/ids-font-tools/web/public/ids-unicode-index.json",
+   "unihan_version": "18.0.0",
+   "entries_for_the_ids": [],
+   "hit": false
+  },
+  "raw_chise_equal_to_the_ids": [],
+  "raw_chise_containing_the_ids": [
+   {
+    "code": "U+23D8C",
+    "char": "𣶌",
+    "ids": "⿰氵⿰氏攵",
+    "file": "IDS-UCS-Ext-B-2.txt"
+   }
+  ],
+  "raw_chise_files": [
+   "IDS-UCS-Basic.txt",
+   "IDS-UCS-Ext-B-1.txt",
+   "IDS-UCS-Ext-B-2.txt",
+   "IDS-UCS-Ext-B.txt",
+   "IDS-UCS-Ext-Bcd.txt"
+  ],
+  "fallback_has_the_ids": false,
+  "kin": {
+   "U+22F15": {
+    "ids": "⿰氐攵",
+    "index": [
+     "⿰氐攵"
+    ],
+    "fallback": "⿰氐攵"
+   },
+   "U+2388E": {
+    "ids": "⿰氏欠",
+    "index": [
+     "⿰氏欠"
+    ],
+    "fallback": "⿰氏欠"
+   },
+   "U+3CB3": {
+    "ids": "⿰氐失",
+    "index": [
+     "⿰氐失"
+    ],
+    "fallback": "⿰氐失"
+   },
+   "U+4CAD": {
+    "ids": "⿰氏鳥",
+    "index": [
+     "⿰氏鳥"
+    ],
+    "fallback": "⿰氏鳥"
+   },
+   "U+2654C": {
+    "ids": "⿰氏耳",
+    "index": [
+     "⿰氏耳"
+    ],
+    "fallback": "⿰氏耳"
+   },
+   "U+3A7F": {
+    "ids": "⿰乞攴",
+    "index": [
+     "⿰乞攵"
+    ],
+    "fallback": "⿰乞攵"
+   }
+  },
+  "verdict": "not encoded: no character of IDS ⿰氏攵 (nor ⿰氏攴) in the CHISE snapshot; the nearest encoded forms differ in a part"
+ },
+ "coverage_before": {
+  "guji-plane0.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+   "sha256": "04ae4a95901fdff2d1cafa0c2b879ac00ae625fb415facdc4140dbadece9c1b5",
+   "bytes": 17279172,
+   "cmap": 30755,
+   "glyph_order": 30851,
+   "units_per_em": 1024,
+   "has_vmtx": true,
+   "has_gsub": true,
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 195
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 30755
+    }
+   ],
+   "maps": {
+    "target": false,
+    "U+22F15": false,
+    "U+2388E": false,
+    "U+3CB3": true,
+    "U+4CAD": true,
+    "U+2654C": false,
+    "U+3A7F": true
+   }
+  },
+  "guji-plane2.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+   "sha256": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+   "bytes": 39850136,
+   "cmap": 61237,
+   "glyph_order": 61238,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "has_gsub": false,
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 228
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 173
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 61237
+    }
+   ],
+   "maps": {
+    "target": false,
+    "U+22F15": true,
+    "U+2388E": true,
+    "U+3CB3": false,
+    "U+4CAD": false,
+    "U+2654C": true,
+    "U+3A7F": false
+   }
+  },
+  "guji-planef.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+   "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+   "bytes": 26189728,
+   "cmap": 42620,
+   "glyph_order": 42621,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "has_gsub": false,
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 255
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 95
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 42620
+    }
+   ],
+   "maps": {
+    "target": false,
+    "U+22F15": false,
+    "U+2388E": false,
+    "U+3CB3": false,
+    "U+4CAD": false,
+    "U+2654C": false,
+    "U+3A7F": false
+   }
+  },
+  "guji-large.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+   "sha256": "24daf5f15f468ce14e1f255ddd909617cc4184b9f7225178c3e61b3cda85b99e",
+   "bytes": 46637220,
+   "cmap": 49423,
+   "glyph_order": 49426,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "has_gsub": true,
+   "cmap_subtables": [
+    {
+     "platform": 0,
+     "encoding": 3,
+     "format": 4,
+     "entries": 24859
+    },
+    {
+     "platform": 0,
+     "encoding": 4,
+     "format": 12,
+     "entries": 49423
+    },
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 6,
+     "entries": 11
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 24859
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 49423
+    }
+   ],
+   "maps": {
+    "target": false,
+    "U+22F15": false,
+    "U+2388E": true,
+    "U+3CB3": true,
+    "U+4CAD": true,
+    "U+2654C": true,
+    "U+3A7F": true
+   }
+  }
+ },
+ "hidden_forms": {
+  "guji-plane0.ttf": {
+   "gsub": {
+    "features": [
+     "vert"
+    ],
+    "scripts": [
+     "hani"
+    ],
+    "lookups": 1,
+    "substitutions": 71,
+    "touches_the_parts_or_the_headword": []
+   },
+   "glyphs": 30851,
+   "unmapped": 95,
+   "unmapped_nearest_to_the_print": [
+    {
+     "glyph": "glyph01641",
+     "score": 2.589,
+     "width": 279,
+     "height": 293
+    },
+    {
+     "glyph": "glyph00746",
+     "score": 2.619,
+     "width": 441,
+     "height": 427
+    },
+    {
+     "glyph": "glyph30745",
+     "score": 2.64,
+     "width": 278,
+     "height": 276
+    },
+    {
+     "glyph": "glyph30789",
+     "score": 2.646,
+     "width": 145,
+     "height": 136
+    },
+    {
+     "glyph": "glyph00744",
+     "score": 2.663,
+     "width": 736,
+     "height": 663
+    }
+   ],
+   "unmapped_wider_than_100_units": 91
+  },
+  "guji-plane2.ttf": {
+   "gsub": null,
+   "glyphs": 61238,
+   "unmapped": 0,
+   "unmapped_nearest_to_the_print": [],
+   "unmapped_wider_than_100_units": 0
+  },
+  "guji-planef.ttf": {
+   "gsub": null,
+   "glyphs": 42621,
+   "unmapped": 0,
+   "unmapped_nearest_to_the_print": [],
+   "unmapped_wider_than_100_units": 0
+  },
+  "guji-large.ttf": {
+   "gsub": {
+    "features": [
+     "vert"
+    ],
+    "scripts": [
+     "DFLT"
+    ],
+    "lookups": 1,
+    "substitutions": 22,
+    "touches_the_parts_or_the_headword": []
+   },
+   "glyphs": 49426,
+   "unmapped": 0,
+   "unmapped_nearest_to_the_print": [],
+   "unmapped_wider_than_100_units": 0
+  }
+ },
+ "scope": {
+  "write": [
+   "apps/guji-preview-grid/public/fonts/guji-plane0.ttf"
+  ],
+  "not_written": [
+   "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+   "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+   "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+   "system fonts"
+  ]
+ },
+ "corrections": [
+  {
+   "at": "2026-12-07",
+   "fields": [
+    "draft.head_line",
+    "draft.token_line0"
+   ],
+   "was": {
+    "head_line": 11,
+    "token_line0": 12
+   },
+   "now": {
+    "head_line": 10,
+    "token_line0": 11,
+    "token_end_line0": 12
+   },
+   "why": "the first version of audit_pre.py put the token's first line in head_line and its second line in token_line0; line numbers are 0-based throughout. Corrected from the same audited file (sha256 unchanged) before the text was replaced; the registry entry's station_record was corrected with it."
+  }
+ ]
+}

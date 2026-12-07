@@ -1,0 +1,73 @@
+# -*- coding: utf-8 -*-
+"""Cut the target's cell out of the original page scan: <name>-scan-original.png (grey crop) and <name>-scan-mask.png
+(ink < 128; frame／column lines and the neighbours' strokes taken out, specks under 8 px removed — the patcher's verify
+image), both in tools/fonts/sources/, the record in <event>/crops.json and the untouched window (cell box red, crop blue)
+in figures/ue740/cell.png. The extraction rules are the 2026-12-04 batch's (prep_crops.extract, imported); the cell box
+was measured by the assistant on the scan.
+
+    var/venvs/scan-grid/bin/python prep_crop.py"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import EVID, FIG, PAGE_IMAGE, REPO, SOURCES, T, add_paths  # noqa: E402
+
+add_paths()
+import prep_crops as PC  # noqa: E402
+
+BOX = (1280, 1127, 1385, 1222)
+BOX_NOTE = ("x: the band's left minor column (1286.0–1379.16, pitch 93.16 from the page's grid) widened by 6 units on each side, so that the "
+            "character's left stroke (x ≥ 1300) stays outside the 15-unit column-segment band of the extraction rules; y: between the headword's "
+            "bottom ink (y 1120) and the top ink of the character below (y 1226); the character's ink is x 1300–1370, y 1140–1212")
+POSITION = ('the first small cell under the left half of the headword \U00023D8C (band 1 counting the bands from the right at 0, left minor '
+            'column, small row 5; the headword fills rows 3–4)')
+INK_BOX = [1300, 1140, 1370, 1212]
+RECORD_KEYS = ('window_box', 'ink_crop', 'crop_size', 'kept_px', 'components', 'specks_removed_px', 'solid_line_px_removed',
+               'column_segments_removed_page_x', 'column_segments_px', 'extra_ink_px', 'other_ink_dropped_px', 'otsu_of_window')
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def main():
+    FIG.mkdir(parents=True, exist_ok=True)
+    image = Image.open(PAGE_IMAGE).convert('L')
+    original, mask, record = PC.extract(image, BOX)
+    rec = dict(name=T['name'], page=T['page'], page_image=str(PAGE_IMAGE), page_image_sha256=sha(PAGE_IMAGE), box_note=BOX_NOTE,
+               position=POSITION, ink_box_on_original=INK_BOX, **record)
+    assert rec['cell_box'] == list(BOX)
+    for suffix, pic in (('scan-original', original), ('scan-mask', mask)):
+        path = SOURCES / f"{T['name']}-{suffix}.png"
+        if path.exists():                       # already cut with these rules: must be the same picture
+            have = Image.open(path).convert('L')
+            assert have.size == pic.size and np.array_equal(np.asarray(have), np.asarray(pic)), ('the kept crop differs', path)
+        else:
+            pic.save(path)
+        rec[suffix.replace('-', '_')] = dict(path=str(path.relative_to(REPO)), sha256=sha(path))
+    (EVID / 'crops.json').write_text(json.dumps(rec, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    wx0, wy0, wx1, wy1 = record['window_box']
+    view = image.crop((wx0, wy0, wx1, wy1)).convert('RGB')
+    view = view.resize((view.width * 3, view.height * 3), Image.NEAREST)
+    d = ImageDraw.Draw(view)
+    x0, y0, x1, y1 = BOX
+    d.rectangle([(x0 - wx0) * 3, (y0 - wy0) * 3, (x1 - wx0) * 3 - 1, (y1 - wy0) * 3 - 1], outline=(255, 0, 0))
+    ex0, ey0, ex1, ey1 = record['ink_crop']
+    d.rectangle([(ex0 - wx0) * 3, (ey0 - wy0) * 3, (ex1 - wx0) * 3 - 1, (ey1 - wy0) * 3 - 1], outline=(0, 90, 255))
+    view.save(FIG / 'cell.png')
+    a = original.convert('RGB').resize((original.width * 6, original.height * 6), Image.LANCZOS)
+    b = mask.convert('RGB').resize((mask.width * 6, mask.height * 6), Image.NEAREST)
+    sheet = Image.new('RGB', (a.width + b.width + 20, max(a.height, b.height)), (235, 235, 235))
+    sheet.paste(a, (0, 0))
+    sheet.paste(b, (a.width + 20, 0))
+    sheet.save(FIG / 'crop-and-mask.png')
+    print({k: rec[k] for k in ('cell_box', 'ink_crop', 'crop_size', 'kept_px', 'components', 'solid_line_px_removed', 'column_segments_px', 'other_ink_dropped_px', 'otsu_of_window')})
+
+
+if __name__ == '__main__':
+    main()

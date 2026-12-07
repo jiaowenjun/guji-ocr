@@ -1,0 +1,89 @@
+{
+ "event": "ue740",
+ "generated_at": "2026-12-07T21:01:08+08:00",
+ "page": 3010,
+ "file": "datasets/kangxi-gold/annotations/3010.gj",
+ "status": "draft",
+ "authorization": "用户 2026-12-07：「处理3010页草稿生僻字〈氏攵〉」（附原刻截图）",
+ "event_name": "script.descriptive-chars",
+ "glyph_font": {
+  "U+E740": "guji-plane0.ttf"
+ },
+ "before_sha256": "5483f636265adbdbad1a704117b0125748ae02f0578675ca91c0675db76d6d63",
+ "after_sha256": "6524aadc4b626db06486027ba6f51819f4780b81fc562c295f3d64a7a347bc65",
+ "bytes_before": 1545,
+ "bytes_after": 1536,
+ "chars_before": 558,
+ "chars_after": 555,
+ "replacement": {
+  "line_1based": 12,
+  "column_1based": 8,
+  "before": "〈氏\n攵〉",
+  "after": "\n",
+  "before_display": "〈氏攵〉 (the station broke the line after 氏)",
+  "after_display": "line break + U+E740",
+  "codepoint": "U+E740",
+  "ids": "⿰氏攵",
+  "lines_before": [
+   "【集韻】汶或从〈氏",
+   "攵〉。詳汶字註。"
+  ],
+  "lines_after": [
+   "【集韻】汶或从",
+   "。詳汶字註。"
+  ]
+ },
+ "ops": [
+  {
+   "from": 95,
+   "to": 100,
+   "insert": "\n"
+  }
+ ],
+ "lines_kept": "two (the print has two columns here; see the module docstring)",
+ "history": {
+  "file": "datasets/kangxi-gold/edit-history/3010.jsonl",
+  "exists": true,
+  "records": 4,
+  "last_hash": "5483f636265adbdbad1a704117b0125748ae02f0578675ca91c0675db76d6d63",
+  "chain_matches_file": true,
+  "last_events": [
+   "baseline",
+   "input.star-confirm",
+   "text",
+   "input.format-truncate"
+  ]
+ },
+ "applied": {
+  "at": "2026-12-07T21:01:20+08:00",
+  "records_appended": [
+   "edit"
+  ],
+  "git_status_at_write": [
+   "??",
+   "??"
+  ],
+  "note": "the page and its history are the add workflow's files, not yet in git: they stay in the working tree with this change"
+ },
+ "verification": {
+  "at": "2026-12-07T21:01:20+08:00",
+  "file_equals_plan": true,
+  "history_replays_to_file": true,
+  "records": 5,
+  "script_records": 1,
+  "ops_of_last_script_record": [
+   {
+    "from": 95,
+    "to": 100,
+    "insert": "\n"
+   }
+  ],
+  "token_left": false,
+  "edit_history_py": {
+   "command": "python3 -I datasets/kangxi-gold/scripts/edit_history.py --pages 3010",
+   "exit": 0,
+   "output": "@3010  记录 5（基线 1 · 改动 3 · 全文 1）  事件 input.star-confirm×1 input.format-truncate×1 script.descriptive-chars×1  插入 1 替换 2  全文来源 format×1"
+  },
+  "all_passed": true
+ }
+}

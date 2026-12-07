@@ -1,0 +1,63 @@
+{
+ "name": "e740",
+ "page": 3010,
+ "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/06.巳集/06_0068_L.jpg",
+ "page_image_sha256": "7d7eaa13ac171b73fdc77ad849e4f54651418f7294cd1587cbdf2a04623f6dd7",
+ "box_note": "x: the band's left minor column (1286.0–1379.16, pitch 93.16 from the page's grid) widened by 6 units on each side, so that the character's left stroke (x ≥ 1300) stays outside the 15-unit column-segment band of the extraction rules; y: between the headword's bottom ink (y 1120) and the top ink of the character below (y 1226); the character's ink is x 1300–1370, y 1140–1212",
+ "position": "the first small cell under the left half of the headword 𣶌 (band 1 counting the bands from the right at 0, left minor column, small row 5; the headword fills rows 3–4)",
+ "ink_box_on_original": [
+  1300,
+  1140,
+  1370,
+  1212
+ ],
+ "cell_box": [
+  1280,
+  1127,
+  1385,
+  1222
+ ],
+ "window_box": [
+  1206,
+  1061,
+  1459,
+  1288
+ ],
+ "ink_crop": [
+  1297,
+  1137,
+  1374,
+  1216
+ ],
+ "crop_size": [
+  77,
+  79
+ ],
+ "kept_px": 1106,
+ "components": 5,
+ "specks_removed_px": [
+  1,
+  1,
+  1
+ ],
+ "solid_line_px_removed": 192,
+ "column_segments_removed_page_x": [
+  [
+   1265,
+   1384
+  ]
+ ],
+ "column_segments_px": 247,
+ "extra_rects_dropped": [],
+ "extra_ink_px": 0,
+ "other_ink_dropped_px": 8363,
+ "otsu_of_window": 127,
+ "scan_original": {
+  "path": "tools/fonts/sources/e740-scan-original.png",
+  "sha256": "0e50e96f795cd35022719727a5f4b79a7e7475b7d388af71e3421d803b13e7b0"
+ },
+ "scan_mask": {
+  "path": "tools/fonts/sources/e740-scan-mask.png",
+  "sha256": "97c6a9e75ad7e24d090667be1f3ba3e7830793d70b1401e447c50196eda03e43"
+ }
+}
