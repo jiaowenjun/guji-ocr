@@ -105,7 +105,7 @@
 - 正文替换：3010.gj 的 `〈氏⏎攵〉` 换成 U+E740，**保留两行**——原刻右小列到「从」止、目标字格是左小列的第一格，站方的断行处就是原刻的断列处：第 12 行「【集韻】汶或从」、第 13 行以 U+E740 起；页仍是草稿，清单不动。先替换 `.gj`（sha256 `5483f636265a…`→`6524aadc4b626db06486027ba6f51819f4780b81fc562c295f3d64a7a347bc65`），再往 edit-history 追加 1 条（`script.descriptive-chars`，ops 的 insert 是换行加字位），`edit_history.py --pages 3010` 重放通过。3010.gj 与其历史文件是加页流程未入库的新页，这次改动留在工作区。
 - 工程回归：tools 测试（scan-grid venv，unittest）627 条全过；应用 vitest Tests  4 failed | 18171 passed (18175)，失败 4 条：基点既有（1111／1604／1740 三页，`comment-out.spec.ts`，在 HEAD 的导出上同样失败）3 条、点名其他页 1 条（2862.gj，加页流程未入库的新页，不是本事件的）、本事件须负责的 0 条；全语料那条单独重跑通过；oxlint Found 6 warnings and 0 errors.；`tsc -b && vite build` 通过（dist 的 CSS 里有新缓存戳）；ids-font-tools 测试与构建通过（它的 plane0 范围 U+E701-E864 已覆盖 E740，`gujiRanges.ts` 未重生成）；生产解析器对页面清单快照（3,153 页，含本事件改的 3010 页）解析通过，数据集自检 `verify_dataset.py` 在快照上除 314 个空白页的「派生为空」外全部通过；JSON／JSONL 2546 份（JSONL 14,013 条记录）校验通过；`git diff --check` 通过；码位审计通过（本事件自己写的文字与记录里，增补平面的字只有本字的四个相关字和该页站方登记的其他字头，没有形近的那个错字；3010.gj 的私有区字只有 U+E740、描述式括号 0 个）。
 - 本轮抓到并更正的三处（另：链接检查发现证据索引里 9 个报告链接多写了一层 `research/`，其中 8 个是此前各次留下的，一并改正）：冻结配方里字头曾写成形近的 U+2368C（重建配方包、与冻结文件比对时抓到，写入前重新冻结）；审计的行号字段起初差一位（注册表的 station_record 跟着更正）；曾设想把跨两行的描述式并成一行，对原刻放大核对后否决。
-- 字体提交与文档回填提交：**待提交**。
+- 字体提交：`c7c2edf39ba7d9184f3030d27109796f952dea25`；文档回填提交为回填提交自身（不自引）。
 - **[完整报告](research/2026-12-07-U+E740氏攵补录报告.md)** · [补前审计](research/evidence/ue740/audit.json) · [同形字复核](research/evidence/ue740/sweep-review.json) · [写入核验](research/evidence/ue740/patch-verification.json) · [浏览器验收](research/evidence/ue740/browser.json) · [正文替换](research/evidence/ue740/annotation.json) · [真实应用核对](research/evidence/ue740/app-check-compare.json) · [测试与构建](research/evidence/ue740/regression.json)
 
 ####### 2026-12-07 15:05:00 — 新增 U+23E27〈𣸧〉大字（深字头古文）

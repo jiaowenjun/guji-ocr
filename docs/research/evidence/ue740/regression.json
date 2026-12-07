@@ -205,10 +205,10 @@
   "tracked": {
    "command": "git diff --check -- . :!*.ttf",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "log": "logs/ue740/git-diff-check.log"
   },
-  "untracked_files": 642,
+  "untracked_files": 594,
   "untracked_scope": "scripts, records, figures and documents of the event that are not in git yet, and the edit histories of pages not in git yet (gj/*.diff are diffs and exempt)",
   "untracked_problems": [],
   "passed": true
@@ -313,6 +313,15 @@
     "cp"
    ],
    "at": "2026-12-07T23:17:51+08:00",
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  },
+  {
+   "steps": [
+    "diff",
+    "json",
+    "cp"
+   ],
+   "at": "2026-12-07T23:24:20+08:00",
    "note": "run again later; the other steps keep the records of the run started at ran_at"
   }
  ]
