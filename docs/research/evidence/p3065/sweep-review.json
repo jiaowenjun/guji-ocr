@@ -1,0 +1,1026 @@
+{
+ "target": {
+  "ids": "⿰氵𦊴",
+  "page": 3065,
+  "same_form": "U+F7D39",
+  "slot_not_opened": "U+E741"
+ },
+ "spec": "docs/font-replenishment-spec.md §3.1",
+ "tool": "tools/fonts/guji_font_sweep.py",
+ "order": "A, then the first rough composition, then B — one after the other, before any component was looked at; nothing refined before B",
+ "checkpoints": {
+  "A": {
+   "fonts": {
+    "guji-planef.ttf": 42520
+   },
+   "queries": [
+    "scan-original",
+    "donor-U+6C35",
+    "donor-U+262B4"
+   ],
+   "seconds": 57.4,
+   "generated_at": "2026-12-07T22:03:59+08:00",
+   "review_sheets": 6,
+   "candidates": [
+    {
+     "query": "scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F4DCB",
+     "score": 1.7813,
+     "ids": [],
+     "reading": "a 卜-like stroke over a 冂-like frame with strokes inside; no water, no net — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F4E20",
+     "score": 1.788,
+     "ids": [],
+     "reading": "a 角-like left part and a 萑-like right part; no water — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F4964",
+     "score": 1.8426,
+     "ids": [],
+     "reading": "a 魚-like left part and a coiled right part; no water — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F5627",
+     "score": 1.8436,
+     "ids": [],
+     "reading": "a 臣-like left part and two upright frames with 丷 and 木 inside; no water — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F561A",
+     "score": 1.8776,
+     "ids": [],
+     "reading": "as U+F5627: a 臣-like left part and upright frames with strokes inside — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6C35",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+FC749",
+     "score": 2.6657,
+     "ids": [],
+     "reading": "a solid leaf",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6C35",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F18EE",
+     "score": 2.6972,
+     "ids": [],
+     "reading": "a hook, 了-like",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6C35",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+FC6BF",
+     "score": 2.8773,
+     "ids": [],
+     "reading": "a stick-figure glyph",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6C35",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F551B",
+     "score": 2.9207,
+     "ids": [],
+     "reading": "a totem-like glyph",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+6C35",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F5B63",
+     "score": 3.0374,
+     "ids": [],
+     "reading": "a 人 over a 工-like shape: none of the five is a water — the vendor plane has no water glyph of its own near the top",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+262B4",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F992D",
+     "score": 1.6863,
+     "ids": [],
+     "reading": "a net on top, a bar, 土 and 八 over a base line below; no cover, no mouth — not the right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+262B4",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F286E",
+     "score": 2.0265,
+     "ids": [],
+     "reading": "a cover (⺇-like) on top, 𠆢 with a bar and a mouth below: the lower two thirds as the target, the top is a cover, not a net — not the same",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+262B4",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F6FF8",
+     "score": 2.0914,
+     "ids": [],
+     "reading": "a net on top, ⺌ and 巾 below; no cover, no mouth — not the right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+262B4",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F103F",
+     "score": 2.118,
+     "ids": [],
+     "reading": "a solid blob (a placeholder shape) — not the right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+262B4",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+FD008",
+     "score": 2.1336,
+     "ids": [],
+     "reading": "a 養-like glyph — not the right part",
+     "same_form": false,
+     "nearest": false
+    }
+   ],
+   "reviewed": 15
+  },
+  "B": {
+   "fonts": {
+    "guji-plane0.ttf": 29045,
+    "guji-plane2.ttf": 61128,
+    "guji-planef.ttf": 42520
+   },
+   "queries": [
+    "rough-first"
+   ],
+   "seconds": 88.2,
+   "generated_at": "2026-12-07T22:12:19+08:00",
+   "review_sheets": 15,
+   "candidates": [
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 1,
+     "cp": "U+6E42",
+     "score": 1.5856,
+     "ids": [
+      "⿰氵咢"
+     ],
+     "reading": "⿰氵咠: two mouths on top and an open 丂-like frame below — neither the net nor the mouth of the target; the nearest encoded kin (1.59)",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 2,
+     "cp": "U+6498",
+     "score": 2.1053,
+     "ids": [
+      "⿰扌答"
+     ],
+     "reading": "⿰扌荅",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 3,
+     "cp": "U+6FD0",
+     "score": 2.1505,
+     "ids": [
+      "⿰氵暑"
+     ],
+     "reading": "⿰氵維: a net-shaped top (the 糸 of 維), then 隹 — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 4,
+     "cp": "U+6FD6",
+     "score": 2.1536,
+     "ids": [
+      "⿰氵署"
+     ],
+     "reading": "⿰氵維 as U+6FD0",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 5,
+     "cp": "U+6F3B",
+     "score": 2.1807,
+     "ids": [
+      "⿰氵翏"
+     ],
+     "reading": "⿰氵 with a ⺈ top and slanting strokes below",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 6,
+     "cp": "U+6115",
+     "score": 2.189,
+     "ids": [
+      "⿰忄咢"
+     ],
+     "reading": "⿰忄咢: 忄 on the left, 咢 on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 7,
+     "cp": "U+6DBD",
+     "score": 2.1997,
+     "ids": [
+      "⿰氵昏"
+     ],
+     "reading": "⿰氵普",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 8,
+     "cp": "U+6D56",
+     "score": 2.2082,
+     "ids": [
+      "⿰氵寽"
+     ],
+     "reading": "⿰氵孚",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 9,
+     "cp": "U+7001",
+     "score": 2.2266,
+     "ids": [
+      "⿰氵養"
+     ],
+     "reading": "⿰氵魚",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 10,
+     "cp": "U+6FEF",
+     "score": 2.258,
+     "ids": [
+      "⿰氵翟"
+     ],
+     "reading": "⿰氵帶",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 11,
+     "cp": "U+6E8D",
+     "score": 2.2625,
+     "ids": [
+      "⿰氵晋"
+     ],
+     "reading": "⿰氵眔: a net-shaped top, a water-like bottom — no cover, no mouth",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 12,
+     "cp": "U+3D64",
+     "score": 2.3319,
+     "ids": [
+      "⿰氵翜"
+     ],
+     "reading": "⿰忄聚",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 13,
+     "cp": "U+6DBA",
+     "score": 2.335,
+     "ids": [
+      "⿰氵居"
+     ],
+     "reading": "⿰氵居",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 14,
+     "cp": "U+6E9A",
+     "score": 2.3513,
+     "ids": [
+      "⿰氵荅"
+     ],
+     "reading": "⿰氵 with 水 over 日",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 15,
+     "cp": "U+3CE2",
+     "score": 2.3711,
+     "ids": [
+      "⿰氵乔"
+     ],
+     "reading": "⿰氵乔",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 16,
+     "cp": "U+8921",
+     "score": 2.3816,
+     "ids": [
+      "⿰衤荅"
+     ],
+     "reading": "⿰衤荅",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 17,
+     "cp": "U+6FE9",
+     "score": 2.389,
+     "ids": [
+      "⿰氵蒦"
+     ],
+     "reading": "⿰氵 with a 艹-like top and slanting strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 18,
+     "cp": "U+6D84",
+     "score": 2.4106,
+     "ids": [
+      "⿰氵甹"
+     ],
+     "reading": "⿰氵肖",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 19,
+     "cp": "U+6F1D",
+     "score": 2.4183,
+     "ids": [
+      "⿰氵習"
+     ],
+     "reading": "⿰氵習",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane0.ttf",
+     "rank": 20,
+     "cp": "U+6999",
+     "score": 2.4241,
+     "ids": [
+      "⿰木荅"
+     ],
+     "reading": "⿰木荅",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 1,
+     "cp": "U+23F22",
+     "score": 1.8689,
+     "ids": [
+      "⿰氵䎆"
+     ],
+     "reading": "⿰氵 with a 宀-like roof and ㇒ over 女/夂-like strokes: no net",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 2,
+     "cp": "U+23F5B",
+     "score": 1.9579,
+     "ids": [
+      "⿰氵答"
+     ],
+     "reading": "⿰氵答",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 3,
+     "cp": "U+2DC6D",
+     "score": 2.0295,
+     "ids": [
+      "⿰氵䙷"
+     ],
+     "reading": "⿰氵爭",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 4,
+     "cp": "U+24046",
+     "score": 2.0571,
+     "ids": [
+      "⿰氵⿱⺫哀",
+      "⿰氵⿱罒哀"
+     ],
+     "reading": "a net on top of a 衣-like form, no water — the top alone agrees",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 5,
+     "cp": "U+22101",
+     "score": 2.0674,
+     "ids": [
+      "⿱丵巾",
+      "⿳业䒑巿"
+     ],
+     "reading": "⿱丷巾-like",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 6,
+     "cp": "U+23FD3",
+     "score": 2.1279,
+     "ids": [
+      "⿰氵罪"
+     ],
+     "reading": "⿰氵 with 一 over 巾",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 7,
+     "cp": "U+27761",
+     "score": 2.1814,
+     "ids": [
+      "⿰衤答"
+     ],
+     "reading": "⿰衤答",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 8,
+     "cp": "U+23EBD",
+     "score": 2.1886,
+     "ids": [
+      "⿰氵罢"
+     ],
+     "reading": "⿰氵 with a 宀-like roof and 夂/女-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 9,
+     "cp": "U+26B85",
+     "score": 2.1941,
+     "ids": [
+      "⿳艸一⿻屮冂"
+     ],
+     "reading": "two 屮 over 巾",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 10,
+     "cp": "U+23D9F",
+     "score": 2.1958,
+     "ids": [
+      "⿰氵𡶍"
+     ],
+     "reading": "⿰氵凶",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 11,
+     "cp": "U+2E5AE",
+     "score": 2.2209,
+     "ids": [
+      "⿰衤翏"
+     ],
+     "reading": "⿰木翏",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 12,
+     "cp": "U+23D20",
+     "score": 2.2461,
+     "ids": [
+      "⿰氵𠯑"
+     ],
+     "reading": "⿰氵 with 乂 over 凵",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 13,
+     "cp": "U+23F41",
+     "score": 2.2536,
+     "ids": [
+      "⿰氵𦊽"
+     ],
+     "reading": "⿰氵凶",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 14,
+     "cp": "U+23EF5",
+     "score": 2.2693,
+     "ids": [
+      "⿰氵𠵛"
+     ],
+     "reading": "⿰氵凶",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 15,
+     "cp": "U+24073",
+     "score": 2.271,
+     "ids": [
+      "⿰氵霅"
+     ],
+     "reading": "⿰氵 with a ⻗-like top and 彐",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 16,
+     "cp": "U+2C1F3",
+     "score": 2.2717,
+     "ids": [
+      "⿰氵⿸尸斤"
+     ],
+     "reading": "⿰氵 with a 尸/户-like frame and 斤",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 17,
+     "cp": "U+243E7",
+     "score": 2.2761,
+     "ids": [
+      "⿰火答"
+     ],
+     "reading": "⿱火答",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 18,
+     "cp": "U+24025",
+     "score": 2.2824,
+     "ids": [
+      "⿰氵箅"
+     ],
+     "reading": "⿰氵尊",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 19,
+     "cp": "U+23DE2",
+     "score": 2.2847,
+     "ids": [
+      "⿰氵𦙃"
+     ],
+     "reading": "⿰氵区",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-plane2.ttf",
+     "rank": 20,
+     "cp": "U+2F910",
+     "score": 2.2904,
+     "ids": [
+      "⿰氵⿱日⿱⿺夂卜口",
+      "⿰氵晷"
+     ],
+     "reading": "a compatibility ideograph: a net over 暑-like parts — the net alone agrees",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F79EA",
+     "score": 1.8798,
+     "ids": [],
+     "reading": "⿰氵 with a ⺳-like top and slanting strokes (㐱-like) below: no 𠆢 with a bar, no mouth — not the same",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F7D39",
+     "score": 1.9669,
+     "ids": [],
+     "reading": "⿰氵 with a net on top, 𠆢 with a bar in the middle and a mouth at the bottom — every part and the structure agree with ⿰氵𦊴: the same form",
+     "same_form": true,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F85CC",
+     "score": 2.0407,
+     "ids": [],
+     "reading": "⿰氵 with a ⺤-like top (hooked strokes), a bar and a mouth: the top is not a net — not the same",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F0101",
+     "score": 2.1422,
+     "ids": [],
+     "reading": "⿰亻咠: 亻 on the left; the right part as in 湂",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F7549",
+     "score": 2.1611,
+     "ids": [],
+     "reading": "⿰扌 with 荅",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 6,
+     "cp": "U+F7E84",
+     "score": 2.172,
+     "ids": [],
+     "reading": "⿰氵 with a ⺤-like top, a bar and a mouth: the top is not a net — not the same",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 7,
+     "cp": "U+F0B6B",
+     "score": 2.1953,
+     "ids": [],
+     "reading": "⿰氵 with ⺊/丬-like strokes, 彐 and a hook",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 8,
+     "cp": "U+F69D7",
+     "score": 2.2006,
+     "ids": [],
+     "reading": "⿰氵 with a ⺳-like top and 早 below",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 9,
+     "cp": "U+F0ABC",
+     "score": 2.2163,
+     "ids": [],
+     "reading": "⿰氵維",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 10,
+     "cp": "U+F295C",
+     "score": 2.2171,
+     "ids": [],
+     "reading": "⿰氵 with a ⺤-like top, a bar and 朩-like strokes below",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 11,
+     "cp": "U+F8B91",
+     "score": 2.2599,
+     "ids": [],
+     "reading": "⿰忄咠",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 12,
+     "cp": "U+F052B",
+     "score": 2.2658,
+     "ids": [],
+     "reading": "⿰忄 with 荅/答",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 13,
+     "cp": "U+F03F8",
+     "score": 2.2775,
+     "ids": [],
+     "reading": "⿰氵維",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 14,
+     "cp": "U+F919B",
+     "score": 2.2794,
+     "ids": [],
+     "reading": "⿰亻 with a ⺾/罒-like top and 丘 below",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 15,
+     "cp": "U+F7285",
+     "score": 2.2979,
+     "ids": [],
+     "reading": "⿰氵 with a ⺤-like top, a bar and 夂",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 16,
+     "cp": "U+F0BBB",
+     "score": 2.3129,
+     "ids": [],
+     "reading": "⿰氵 with a ⺤-like top, a bar and 阝/乃-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 17,
+     "cp": "U+F8D2B",
+     "score": 2.3213,
+     "ids": [],
+     "reading": "⿰氵 with a ⺳-like top and 心 below",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 18,
+     "cp": "U+F5E15",
+     "score": 2.3389,
+     "ids": [],
+     "reading": "⿰氵 with a ⺤-like top and 㐅 below",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 19,
+     "cp": "U+F5B2E",
+     "score": 2.367,
+     "ids": [],
+     "reading": "an odd solid three-pronged glyph",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough-first",
+     "font": "guji-planef.ttf",
+     "rank": 20,
+     "cp": "U+F6383",
+     "score": 2.3839,
+     "ids": [],
+     "reading": "no water: a ⺤-like top over 大/犬-like strokes",
+     "same_form": false,
+     "nearest": false
+    }
+   ],
+   "reviewed": 75
+  }
+ },
+ "figures": {
+  "tool_sheets": "figures/p3065/sweep-*.png (the tool's 380 px sheets, copied from the scratch directory the tool wrote to)",
+  "labelled_sheets": "figures/p3065/review-A-*.png, review-B-*.png (every candidate of a font and query in one picture with its IDS)",
+  "same_form": "figures/p3065/kin-1.png, kin-2.png, planef-neighbourhood.png (same_form.py)"
+ },
+ "scratch_paths": "the tool recorded its queries and sheets under /tmp/dc-3065/formal/; the query images are the bytes now kept under <event>/queries/, the sheets under figures/p3065/",
+ "conclusion": {
+  "A": "未发现同形字（planef 42,520 个码位；查询：原刻裁片、部件 氵（U+6C35）、部件 𦊴（U+262B4），各前 5 名，15 个逐个看过）。裁片的前 5 名是没有水的密体字（1.78–1.88）；部件 𦊴 的前 5 名里没有 𦊴 本身（最近的是 U+F992D 1.69，罒下一横、土八、底线）；部件 氵 的前 5 名没有一个是氵。",
+  "B": "发现同形字：planef U+F7D39（粗组合查询，第 2 名，距离 1.97）——氵在左，罒在上，𠆢加一横居中，口在下，部件与结构同 ⿰氵𦊴 逐一对得上（same-form.json：右半对 plane2 的 𦊴 压到同宽，chamfer 0.80；左半对 plane0 独体 氵，0.95）。按规范 §3.1 到此停止，不写字体。其余 59 个逐个看过：plane0 29,045、plane2 61,128、planef 42,520 个码位，各前 20 名。距离分不出同形与近亲：plane0 第 1 名 湂 U+6E42（1.59）上下都不是，而同形的 U+F7D39 排在 planef 第 2。",
+  "same_form": {
+   "code": "U+F7D39",
+   "font": "guji-planef.ttf",
+   "found_by": "checkpoint B",
+   "rank": 2,
+   "score": 1.97,
+   "measurements": {
+    "whole_against_rough": {
+     "chamfer": 1.881
+    },
+    "whole_against_print": {
+     "chamfer": 2.282,
+     "note": "woodblock against type: only a trip-wire, not evidence of identity"
+    },
+    "split": {
+     "water_components": 3,
+     "right_components": 3,
+     "rule": "connected components: centre in the left 40% of the glyph width = water",
+     "left_box": [
+      103,
+      114,
+      234,
+      501
+     ]
+    },
+    "right_part_against_plane2_U+262B4_squeezed": {
+     "box": [
+      201,
+      113,
+      521,
+      515
+     ],
+     "size": [
+      320,
+      402
+     ],
+     "standalone_size": [
+      423,
+      415
+     ],
+     "width_ratio": 0.757,
+     "chamfer": 0.804,
+     "iou": 0.3865
+    },
+    "left_part_against_plane0_standalone_water": {
+     "chamfer": 0.95,
+     "note": "the standalone 氵 is not squeezed: a reading aid only"
+    }
+   },
+   "readings": "same form as ⿰氵\\U000262B4: every part and the structure agree; proportions and stroke shapes differ only as one typeface's compounds do"
+  },
+  "nearest": {
+   "A": [],
+   "B": [
+    "U+6E42（1.59，⿰氵咠: two mouths on top and an open 丂-like frame below — neit）",
+    "U+23F22（1.87，⿰氵 with a 宀-like roof and ㇒ over 女/夂-like strokes: no net）",
+    "U+F79EA（1.88，⿰氵 with a ⺳-like top and slanting strokes (㐱-like) below: no）",
+    "U+F85CC（2.04，⿰氵 with a ⺤-like top (hooked strokes), a bar and a mouth: th）",
+    "U+F0101（2.14，⿰亻咠: 亻 on the left; the right part as in 湂）"
+   ]
+  },
+  "reviewed_code_points": 75,
+  "note": "A ranking is not proof of absence. What the code-point sweep cannot see is in audit.json (hidden_forms). U+F7D39 has no IDS in the ids-font-tools index; the planef preview data of 2026-11-28 lists ⿰氵⿱罒合-like structures among its image-search candidates (hit: none) — a corroboration, not an identification."
+ }
+}

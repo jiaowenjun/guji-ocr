@@ -1,0 +1,2112 @@
+{
+ "rule": "every CHISE line whose IDS starts ⿰氵⿱ (water on the left, a stack on the right) or has water with a net-like component; none has a net over a cover with a bar over a mouth on the right",
+ "stacked": 140,
+ "stacked_all": [
+  {
+   "code": "U+06CBF",
+   "char": "沿",
+   "ids": "⿰氵⿱几口",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+51E0",
+    "U+53E3"
+   ],
+   "file": "IDS-UCS-Basic.txt"
+  },
+  {
+   "code": "U+06E01",
+   "char": "渁",
+   "ids": "⿰氵⿱水水",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6C34",
+    "U+6C34"
+   ],
+   "file": "IDS-UCS-Basic.txt"
+  },
+  {
+   "code": "U+06E0B",
+   "char": "渋",
+   "ids": "⿰氵⿱止&CDP-89AE;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6B62",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0039",
+    "U+0041",
+    "U+0045",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Basic.txt"
+  },
+  {
+   "code": "U+06E13",
+   "char": "渓",
+   "ids": "⿰氵⿱爫夫",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+722B",
+    "U+592B"
+   ],
+   "file": "IDS-UCS-Basic.txt"
+  },
+  {
+   "code": "U+06E7D",
+   "char": "湽",
+   "ids": "⿰氵⿱𡿧田",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+21FE7",
+    "U+7530"
+   ],
+   "file": "IDS-UCS-Basic.txt"
+  },
+  {
+   "code": "U+06E84",
+   "char": "溄",
+   "ids": "⿰氵⿱山𡕖",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C71",
+    "U+21556"
+   ],
+   "file": "IDS-UCS-Basic.txt"
+  },
+  {
+   "code": "U+06F1B",
+   "char": "漛",
+   "ids": "⿰氵⿱龹氺",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+9FB9",
+    "U+6C3A"
+   ],
+   "file": "IDS-UCS-Basic.txt"
+  },
+  {
+   "code": "U+06F42",
+   "char": "潂",
+   "ids": "⿰氵⿱山並",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C71",
+    "U+4E26"
+   ],
+   "file": "IDS-UCS-Basic.txt"
+  },
+  {
+   "code": "U+06F48",
+   "char": "潈",
+   "ids": "⿰氵⿱血&GT-K02140;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+8840",
+    "U+0026",
+    "U+0047",
+    "U+0054",
+    "U+002D",
+    "U+004B",
+    "U+0030",
+    "U+0032",
+    "U+0031",
+    "U+0034",
+    "U+0030",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Basic.txt"
+  },
+  {
+   "code": "U+06F78",
+   "char": "潸",
+   "ids": "⿰氵⿱林&CDP-8958;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6797",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0039",
+    "U+0035",
+    "U+0038",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Basic.txt"
+  },
+  {
+   "code": "U+23C87",
+   "char": "𣲇",
+   "ids": "⿰氵⿱一丁",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4E00",
+    "U+4E01"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23C8C",
+   "char": "𣲌",
+   "ids": "⿰氵⿱⺄十",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2E84",
+    "U+5341"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23C94",
+   "char": "𣲔",
+   "ids": "⿰氵⿱大一",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5927",
+    "U+4E00"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CC0",
+   "char": "𣳀",
+   "ids": "⿰氵⿱口十",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+53E3",
+    "U+5341"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CC1",
+   "char": "𣳁",
+   "ids": "⿰氵⿱𠆢亡",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+201A2",
+    "U+4EA1"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CC3",
+   "char": "𣳃",
+   "ids": "⿰氵⿱七土",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4E03",
+    "U+571F"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CC4",
+   "char": "𣳄",
+   "ids": "⿰氵⿱口丄",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+53E3",
+    "U+4E04"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CCA",
+   "char": "𣳊",
+   "ids": "⿰氵⿱匕土",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5315",
+    "U+571F"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CCC",
+   "char": "𣳌",
+   "ids": "⿰氵⿱亠⿸&CDP-89F6;乚",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4EA0",
+    "U+2FF8",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0039",
+    "U+0046",
+    "U+0036",
+    "U+003B",
+    "U+4E5A"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CCD",
+   "char": "𣳍",
+   "ids": "⿰氵⿱&CDP-8BAE;𠃌",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0042",
+    "U+0041",
+    "U+0045",
+    "U+003B",
+    "U+200CC"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CCF",
+   "char": "𣳏",
+   "ids": "⿰氵⿱𰀁又",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+30001",
+    "U+53C8"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CD2",
+   "char": "𣳒",
+   "ids": "⿰氵⿱山又",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C71",
+    "U+53C8"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CDB",
+   "char": "𣳛",
+   "ids": "⿰氵⿱丿水",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4E3F",
+    "U+6C34"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CDE",
+   "char": "𣳞",
+   "ids": "⿰氵⿱冖&CDP-88AF;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5196",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0038",
+    "U+0041",
+    "U+0046",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CE4",
+   "char": "𣳤",
+   "ids": "⿰氵⿱口土",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+53E3",
+    "U+571F"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23CF0",
+   "char": "𣳰",
+   "ids": "⿰氵⿱木十",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6728",
+    "U+5341"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D04",
+   "char": "𣴄",
+   "ids": "⿰氵⿱冖及",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5196",
+    "U+53CA"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D09",
+   "char": "𣴉",
+   "ids": "⿰氵⿱日又",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+65E5",
+    "U+53C8"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D0C",
+   "char": "𣴌",
+   "ids": "⿰氵⿱幺大",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5E7A",
+    "U+5927"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D11",
+   "char": "𣴑",
+   "ids": "⿰氵⿱𠫔𫶧",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+20AD4",
+    "U+2BDA7"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D15",
+   "char": "𣴕",
+   "ids": "⿰氵⿱火儿",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+706B",
+    "U+513F"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D16",
+   "char": "𣴖",
+   "ids": "⿰氵⿱巛夕",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5DDB",
+    "U+5915"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D17",
+   "char": "𣴗",
+   "ids": "⿰氵⿱攵巾",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6535",
+    "U+5DFE"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D26",
+   "char": "𣴦",
+   "ids": "⿰氵⿱冖弘",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5196",
+    "U+5F18"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D38",
+   "char": "𣴸",
+   "ids": "⿰氵⿱&GT-K01554;八",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+0026",
+    "U+0047",
+    "U+0054",
+    "U+002D",
+    "U+004B",
+    "U+0030",
+    "U+0031",
+    "U+0035",
+    "U+0035",
+    "U+0034",
+    "U+003B",
+    "U+516B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D39",
+   "char": "𣴹",
+   "ids": "⿰氵⿱玄儿",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+7384",
+    "U+513F"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D45",
+   "char": "𣵅",
+   "ids": "⿰氵⿱亡㣺",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4EA1",
+    "U+38FA"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D49",
+   "char": "𣵉",
+   "ids": "⿰氵⿱亣大",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4EA3",
+    "U+5927"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D4B",
+   "char": "𣵋",
+   "ids": "⿰氵⿱二用",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4E8C",
+    "U+7528"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D4C",
+   "char": "𣵌",
+   "ids": "⿰氵⿱彐水",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5F50",
+    "U+6C34"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D4F",
+   "char": "𣵏",
+   "ids": "⿰氵⿱&CDP-8C44;不",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0043",
+    "U+0034",
+    "U+0034",
+    "U+003B",
+    "U+4E0D"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D52",
+   "char": "𣵒",
+   "ids": "⿰氵⿱土&CDP-88F0;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+571F",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0038",
+    "U+0046",
+    "U+0030",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D54",
+   "char": "𣵔",
+   "ids": "⿰氵⿱⺊田",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2E8A",
+    "U+7530"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D55",
+   "char": "𣵕",
+   "ids": "⿰氵⿱⺊疋",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2E8A",
+    "U+758B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D56",
+   "char": "𣵖",
+   "ids": "⿰氵⿱日大",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+65E5",
+    "U+5927"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D58",
+   "char": "𣵘",
+   "ids": "⿰氵⿱山元",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C71",
+    "U+5143"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D59",
+   "char": "𣵙",
+   "ids": "⿰氵⿱山片",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C71",
+    "U+7247"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D5A",
+   "char": "𣵚",
+   "ids": "⿰氵⿱夭小",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+592D",
+    "U+5C0F"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D5C",
+   "char": "𣵜",
+   "ids": "⿰氵⿱夭山",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+592D",
+    "U+5C71"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D5F",
+   "char": "𣵟",
+   "ids": "⿰氵⿱大水",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5927",
+    "U+6C34"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D6B",
+   "char": "𣵫",
+   "ids": "⿰氵⿱㓁大",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+34C1",
+    "U+5927"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23D78",
+   "char": "𣵸",
+   "ids": "⿰氵⿱竹几",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+7AF9",
+    "U+51E0"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DA0",
+   "char": "𣶠",
+   "ids": "⿰氵⿱七𠇍",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4E03",
+    "U+201CD"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DA5",
+   "char": "𣶥",
+   "ids": "⿰氵⿱土石",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+571F",
+    "U+77F3"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DA8",
+   "char": "𣶨",
+   "ids": "⿰氵⿱𠂇虫",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+20087",
+    "U+866B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DB3",
+   "char": "𣶳",
+   "ids": "⿰氵⿱夂玉",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5902",
+    "U+7389"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DC1",
+   "char": "𣷁",
+   "ids": "⿰氵⿱穴巛",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+7A74",
+    "U+5DDB"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DC7",
+   "char": "𣷇",
+   "ids": "⿰氵⿱火灬",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+706B",
+    "U+706C"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DD0",
+   "char": "𣷐",
+   "ids": "⿰氵⿱日龰",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+65E5",
+    "U+9FB0"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DD1",
+   "char": "𣷑",
+   "ids": "⿰氵⿱⿱⺊⺕女",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2FF1",
+    "U+2E8A",
+    "U+2E95",
+    "U+5973"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DE4",
+   "char": "𣷤",
+   "ids": "⿰氵⿱⿵&CDP-8BC0;&CDP-8C78;日",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2FF5",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0042",
+    "U+0043",
+    "U+0030",
+    "U+003B",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0043",
+    "U+0037",
+    "U+0038",
+    "U+003B",
+    "U+65E5"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DE6",
+   "char": "𣷦",
+   "ids": "⿰氵⿱𠆢米",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+201A2",
+    "U+7C73"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DE7",
+   "char": "𣷧",
+   "ids": "⿰氵⿱丶否",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4E36",
+    "U+5426"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DE9",
+   "char": "𣷩",
+   "ids": "⿰氵⿱火&CDP-8958;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+706B",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0039",
+    "U+0035",
+    "U+0038",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DF6",
+   "char": "𣷶",
+   "ids": "⿰氵⿱⺊⿴囗幺",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2E8A",
+    "U+2FF4",
+    "U+56D7",
+    "U+5E7A"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DF9",
+   "char": "𣷹",
+   "ids": "⿰氵⿱夭水",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+592D",
+    "U+6C34"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23DFA",
+   "char": "𣷺",
+   "ids": "⿰氵⿱羽又",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+7FBD",
+    "U+53C8"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E0C",
+   "char": "𣸌",
+   "ids": "⿰氵⿱少可",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C11",
+    "U+53EF"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E13",
+   "char": "𣸓",
+   "ids": "⿰氵⿱厽䒑",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+53BD",
+    "U+4491"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E16",
+   "char": "𣸖",
+   "ids": "⿰氵⿱夭𢆉",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+592D",
+    "U+22189"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E21",
+   "char": "𣸡",
+   "ids": "⿰氵⿱土米",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+571F",
+    "U+7C73"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E27",
+   "char": "𣸧",
+   "ids": "⿰氵⿱㓁𡗜",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+34C1",
+    "U+215DC"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E2E",
+   "char": "𣸮",
+   "ids": "⿰氵⿱令云",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4EE4",
+    "U+4E91"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E33",
+   "char": "𣸳",
+   "ids": "⿰氵⿱太衣",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+592A",
+    "U+8863"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E37",
+   "char": "𣸷",
+   "ids": "⿰氵⿱𡗜水",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+215DC",
+    "U+6C34"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E3F",
+   "char": "𣸿",
+   "ids": "⿰氵⿱艹兄",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+8279",
+    "U+5144"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E40",
+   "char": "𣹀",
+   "ids": "⿰氵⿱艹⿱丿月",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+8279",
+    "U+2FF1",
+    "U+4E3F",
+    "U+6708"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E43",
+   "char": "𣹃",
+   "ids": "⿰氵⿱⿰&CDP-8CBD;刀皿",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2FF0",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0043",
+    "U+0042",
+    "U+0044",
+    "U+003B",
+    "U+5200",
+    "U+76BF"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E44",
+   "char": "𣹄",
+   "ids": "⿰氵⿱爫用",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+722B",
+    "U+7528"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E48",
+   "char": "𣹈",
+   "ids": "⿰氵⿱日白",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+65E5",
+    "U+767D"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E49",
+   "char": "𣹉",
+   "ids": "⿰氵⿱水皿",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6C34",
+    "U+76BF"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E4F",
+   "char": "𣹏",
+   "ids": "⿰氵⿱子⿰子子",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5B50",
+    "U+2FF0",
+    "U+5B50",
+    "U+5B50"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E52",
+   "char": "𣹒",
+   "ids": "⿰氵⿱勿田",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+52FF",
+    "U+7530"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E5A",
+   "char": "𣹚",
+   "ids": "⿰氵⿱向廾",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5411",
+    "U+5EFE"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E63",
+   "char": "𣹣",
+   "ids": "⿰氵⿱刕止",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5215",
+    "U+6B62"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E75",
+   "char": "𣹵",
+   "ids": "⿰氵⿱山耴",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C71",
+    "U+8034"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E7F",
+   "char": "𣹿",
+   "ids": "⿰氵⿱&CDP-8BAE;⿵冂方",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0042",
+    "U+0041",
+    "U+0045",
+    "U+003B",
+    "U+2FF5",
+    "U+5182",
+    "U+65B9"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E83",
+   "char": "𣺃",
+   "ids": "⿰氵⿱厽&CDP-8958;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+53BD",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0039",
+    "U+0035",
+    "U+0038",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E85",
+   "char": "𣺅",
+   "ids": "⿰氵⿱臼勿",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+81FC",
+    "U+52FF"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E86",
+   "char": "𣺆",
+   "ids": "⿰氵⿱⿱⺈田廾",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2FF1",
+    "U+2E88",
+    "U+7530",
+    "U+5EFE"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E87",
+   "char": "𣺇",
+   "ids": "⿰氵⿱未甘",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+672A",
+    "U+7518"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E91",
+   "char": "𣺑",
+   "ids": "⿰氵⿱⿱宀父山",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2FF1",
+    "U+5B80",
+    "U+7236",
+    "U+5C71"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E92",
+   "char": "𣺒",
+   "ids": "⿰氵⿱文衣",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6587",
+    "U+8863"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E99",
+   "char": "𣺙",
+   "ids": "⿰氵⿱共?",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5171",
+    "U+003F"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E9A",
+   "char": "𣺚",
+   "ids": "⿰氵⿱大辰",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5927",
+    "U+8FB0"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E9B",
+   "char": "𣺛",
+   "ids": "⿰氵⿱艹夅",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+8279",
+    "U+5905"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E9D",
+   "char": "𣺝",
+   "ids": "⿰氵⿱日𢆶",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+65E5",
+    "U+221B6"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E9F",
+   "char": "𣺟",
+   "ids": "⿰氵⿱少羽",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C11",
+    "U+7FBD"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23EA8",
+   "char": "𣺨",
+   "ids": "⿰氵⿱攵&CDP-8DE3;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6535",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0044",
+    "U+0045",
+    "U+0033",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23EB7",
+   "char": "𣺷",
+   "ids": "⿰氵⿱匈&CDP-8958;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5308",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0039",
+    "U+0035",
+    "U+0038",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23ECD",
+   "char": "𣻍",
+   "ids": "⿰氵⿱𠮥&CDP-8DBF;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+20BA5",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0044",
+    "U+0042",
+    "U+0046",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23ED6",
+   "char": "𣻖",
+   "ids": "⿰氵⿱少免",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C11",
+    "U+514D"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23EE8",
+   "char": "𣻨",
+   "ids": "⿰氵⿱尾水",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C3E",
+    "U+6C34"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23EED",
+   "char": "𣻭",
+   "ids": "⿰氵⿱刕皿",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5215",
+    "U+76BF"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23EF2",
+   "char": "𣻲",
+   "ids": "⿰氵⿱𠀐回",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+20010",
+    "U+56DE"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F03",
+   "char": "𣼃",
+   "ids": "⿰氵⿱龹⿱一木",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+9FB9",
+    "U+2FF1",
+    "U+4E00",
+    "U+6728"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F08",
+   "char": "𣼈",
+   "ids": "⿰氵⿱疋虫",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+758B",
+    "U+866B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F0A",
+   "char": "𣼊",
+   "ids": "⿰氵⿱夾夊",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+593E",
+    "U+590A"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F0F",
+   "char": "𣼏",
+   "ids": "⿰氵⿱艹⿶凵氶",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+8279",
+    "U+2FF6",
+    "U+51F5",
+    "U+6C36"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F11",
+   "char": "𣼑",
+   "ids": "⿰氵⿱艹呆",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+8279",
+    "U+5446"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F12",
+   "char": "𣼒",
+   "ids": "⿰氵⿱艹系",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+8279",
+    "U+7CFB"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F15",
+   "char": "𣼕",
+   "ids": "⿰氵⿱合𠕁",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5408",
+    "U+20541"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F17",
+   "char": "𣼗",
+   "ids": "⿰氵⿱⿱⿵冖一日六",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2FF1",
+    "U+2FF5",
+    "U+5196",
+    "U+4E00",
+    "U+65E5",
+    "U+516D"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F1B",
+   "char": "𣼛",
+   "ids": "⿰氵⿱廿𠕒",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5EFF",
+    "U+20552"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F1C",
+   "char": "𣼜",
+   "ids": "⿰氵⿱大&CDP-88E5;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5927",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0038",
+    "U+0045",
+    "U+0035",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F26",
+   "char": "𣼦",
+   "ids": "⿰氵⿱日⿱&GT-K00764;𰀁",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+65E5",
+    "U+2FF1",
+    "U+0026",
+    "U+0047",
+    "U+0054",
+    "U+002D",
+    "U+004B",
+    "U+0030",
+    "U+0030",
+    "U+0037",
+    "U+0036",
+    "U+0034",
+    "U+003B",
+    "U+30001"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F28",
+   "char": "𣼨",
+   "ids": "⿰氵⿱居廾",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5C45",
+    "U+5EFE"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F42",
+   "char": "𣽂",
+   "ids": "⿰氵⿱大𣶒",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5927",
+    "U+23D92"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F49",
+   "char": "𣽉",
+   "ids": "⿰氵⿱𤰔&CDP-8C40;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+24C14",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0043",
+    "U+0034",
+    "U+0030",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F4D",
+   "char": "𣽍",
+   "ids": "⿰氵⿱自乑",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+81EA",
+    "U+4E51"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F59",
+   "char": "𣽙",
+   "ids": "⿰氵⿱昆灬",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6606",
+    "U+706C"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F6A",
+   "char": "𣽪",
+   "ids": "⿰氵⿱巛眉",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5DDB",
+    "U+7709"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F71",
+   "char": "𣽱",
+   "ids": "⿰氵⿱亠⿱厽&CDP-8958;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+4EA0",
+    "U+2FF1",
+    "U+53BD",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0039",
+    "U+0035",
+    "U+0038",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F7A",
+   "char": "𣽺",
+   "ids": "⿰氵⿱品亏",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+54C1",
+    "U+4E8F"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F7D",
+   "char": "𣽽",
+   "ids": "⿰氵⿱林&CDP-8958;",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6797",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0039",
+    "U+0035",
+    "U+0038",
+    "U+003B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F7E",
+   "char": "𣽾",
+   "ids": "⿰氵⿱立見",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+7ACB",
+    "U+898B"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F85",
+   "char": "𣾅",
+   "ids": "⿰氵⿱止𦨉",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6B62",
+    "U+26A09"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F8C",
+   "char": "𣾌",
+   "ids": "⿰氵⿱&CDP-8BAE;⿵冂羊",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+0026",
+    "U+0043",
+    "U+0044",
+    "U+0050",
+    "U+002D",
+    "U+0038",
+    "U+0042",
+    "U+0041",
+    "U+0045",
+    "U+003B",
+    "U+2FF5",
+    "U+5182",
+    "U+7F8A"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F95",
+   "char": "𣾕",
+   "ids": "⿰氵⿱林水",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+6797",
+    "U+6C34"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23F9D",
+   "char": "𣾝",
+   "ids": "⿰氵⿱非日",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+975E",
+    "U+65E5"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23FA4",
+   "char": "𣾤",
+   "ids": "⿰氵⿱兓灬",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5153",
+    "U+706C"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23FB1",
+   "char": "𣾱",
+   "ids": "⿰氵⿱雨太",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+96E8",
+    "U+592A"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23FB2",
+   "char": "𣾲",
+   "ids": "⿰氵⿱雨厷",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+96E8",
+    "U+53B7"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23FB3",
+   "char": "𣾳",
+   "ids": "⿰氵⿱雨化",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+96E8",
+    "U+5316"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23FE1",
+   "char": "𣿡",
+   "ids": "⿰氵⿱魚又",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+9B5A",
+    "U+53C8"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23FE3",
+   "char": "𣿣",
+   "ids": "⿰氵⿱𠜤皿",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+20724",
+    "U+76BF"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23FE4",
+   "char": "𣿤",
+   "ids": "⿰氵⿱⿰占占久",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2FF0",
+    "U+5360",
+    "U+5360",
+    "U+4E45"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23FF5",
+   "char": "𣿵",
+   "ids": "⿰氵⿱穴表",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+7A74",
+    "U+8868"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23FF6",
+   "char": "𣿶",
+   "ids": "⿰氵⿱宀⿳一由灬",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+5B80",
+    "U+2FF3",
+    "U+4E00",
+    "U+7531",
+    "U+706C"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23FF7",
+   "char": "𣿷",
+   "ids": "⿰氵⿱𫀄土",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+2B004",
+    "U+571F"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  }
+ ],
+ "with_a_net_like_component": [
+  {
+   "code": "U+23D6B",
+   "char": "𣵫",
+   "ids": "⿰氵⿱㓁大",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+34C1",
+    "U+5927"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  },
+  {
+   "code": "U+23E27",
+   "char": "𣸧",
+   "ids": "⿰氵⿱㓁𡗜",
+   "ids_code_points": [
+    "U+2FF0",
+    "U+6C35",
+    "U+2FF1",
+    "U+34C1",
+    "U+215DC"
+   ],
+   "file": "IDS-UCS-Ext-B-2.txt"
+  }
+ ]
+}

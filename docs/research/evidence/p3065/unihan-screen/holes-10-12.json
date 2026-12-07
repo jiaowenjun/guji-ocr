@@ -1,0 +1,819 @@
+{
+ "range": [
+  10,
+  12
+ ],
+ "rule": "right half (past 45% of the ink width): at least two enclosed holes above 48% of the ink height and one below",
+ "drawn": 1042,
+ "kept": 101,
+ "keep": [
+  {
+   "code": "U+23ED7",
+   "rs": 11,
+   "chamfer": 2.373,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 3
+  },
+  {
+   "code": "U+03D2B",
+   "rs": 10,
+   "chamfer": 2.433,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 4
+  },
+  {
+   "code": "U+06F0A",
+   "rs": 11,
+   "chamfer": 2.461,
+   "upper_holes": 4,
+   "lower_holes": 3,
+   "rank_in_range": 7
+  },
+  {
+   "code": "U+23F5E",
+   "rs": 12,
+   "chamfer": 2.527,
+   "upper_holes": 4,
+   "lower_holes": 2,
+   "rank_in_range": 13
+  },
+  {
+   "code": "U+2DC63",
+   "rs": 10,
+   "chamfer": 2.618,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 29
+  },
+  {
+   "code": "U+23F87",
+   "rs": 12,
+   "chamfer": 2.642,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 37
+  },
+  {
+   "code": "U+06F8A",
+   "rs": 12,
+   "chamfer": 2.651,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 40
+  },
+  {
+   "code": "U+23FB7",
+   "rs": 12,
+   "chamfer": 2.711,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 55
+  },
+  {
+   "code": "U+06EAD",
+   "rs": 10,
+   "chamfer": 2.748,
+   "upper_holes": 4,
+   "lower_holes": 1,
+   "rank_in_range": 68
+  },
+  {
+   "code": "U+2DC6C",
+   "rs": 10,
+   "chamfer": 2.749,
+   "upper_holes": 4,
+   "lower_holes": 1,
+   "rank_in_range": 69
+  },
+  {
+   "code": "U+06F45",
+   "rs": 11,
+   "chamfer": 2.764,
+   "upper_holes": 2,
+   "lower_holes": 3,
+   "rank_in_range": 82
+  },
+  {
+   "code": "U+23E69",
+   "rs": 10,
+   "chamfer": 2.772,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 88
+  },
+  {
+   "code": "U+06F05",
+   "rs": 11,
+   "chamfer": 2.782,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 96
+  },
+  {
+   "code": "U+03D52",
+   "rs": 12,
+   "chamfer": 2.799,
+   "upper_holes": 5,
+   "lower_holes": 3,
+   "rank_in_range": 107
+  },
+  {
+   "code": "U+06E93",
+   "rs": 10,
+   "chamfer": 2.831,
+   "upper_holes": 3,
+   "lower_holes": 2,
+   "rank_in_range": 130
+  },
+  {
+   "code": "U+23E7B",
+   "rs": 10,
+   "chamfer": 2.835,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 132
+  },
+  {
+   "code": "U+06EE0",
+   "rs": 10,
+   "chamfer": 2.858,
+   "upper_holes": 3,
+   "lower_holes": 1,
+   "rank_in_range": 146
+  },
+  {
+   "code": "U+06E9D",
+   "rs": 10,
+   "chamfer": 2.869,
+   "upper_holes": 2,
+   "lower_holes": 4,
+   "rank_in_range": 153
+  },
+  {
+   "code": "U+06EEB",
+   "rs": 11,
+   "chamfer": 2.869,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 154
+  },
+  {
+   "code": "U+06EED",
+   "rs": 11,
+   "chamfer": 2.876,
+   "upper_holes": 4,
+   "lower_holes": 2,
+   "rank_in_range": 157
+  },
+  {
+   "code": "U+23EBB",
+   "rs": 10,
+   "chamfer": 2.882,
+   "upper_holes": 2,
+   "lower_holes": 3,
+   "rank_in_range": 163
+  },
+  {
+   "code": "U+06F55",
+   "rs": 12,
+   "chamfer": 2.882,
+   "upper_holes": 3,
+   "lower_holes": 3,
+   "rank_in_range": 164
+  },
+  {
+   "code": "U+06F15",
+   "rs": 11,
+   "chamfer": 2.896,
+   "upper_holes": 7,
+   "lower_holes": 2,
+   "rank_in_range": 178
+  },
+  {
+   "code": "U+2ADD7",
+   "rs": 12,
+   "chamfer": 2.896,
+   "upper_holes": 4,
+   "lower_holes": 1,
+   "rank_in_range": 180
+  },
+  {
+   "code": "U+06F23",
+   "rs": 11,
+   "chamfer": 2.908,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 187
+  },
+  {
+   "code": "U+0F992",
+   "rs": 11,
+   "chamfer": 2.908,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 188
+  },
+  {
+   "code": "U+06F75",
+   "rs": 12,
+   "chamfer": 2.915,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 197
+  },
+  {
+   "code": "U+2DC94",
+   "rs": 12,
+   "chamfer": 2.926,
+   "upper_holes": 4,
+   "lower_holes": 4,
+   "rank_in_range": 206
+  },
+  {
+   "code": "U+06F91",
+   "rs": 12,
+   "chamfer": 2.928,
+   "upper_holes": 3,
+   "lower_holes": 4,
+   "rank_in_range": 208
+  },
+  {
+   "code": "U+23F3C",
+   "rs": 11,
+   "chamfer": 2.932,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 209
+  },
+  {
+   "code": "U+06FD0",
+   "rs": 12,
+   "chamfer": 2.938,
+   "upper_holes": 2,
+   "lower_holes": 3,
+   "rank_in_range": 213
+  },
+  {
+   "code": "U+06F50",
+   "rs": 12,
+   "chamfer": 2.938,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 214
+  },
+  {
+   "code": "U+06EFD",
+   "rs": 11,
+   "chamfer": 2.955,
+   "upper_holes": 2,
+   "lower_holes": 4,
+   "rank_in_range": 230
+  },
+  {
+   "code": "U+06F70",
+   "rs": 12,
+   "chamfer": 2.964,
+   "upper_holes": 2,
+   "lower_holes": 3,
+   "rank_in_range": 239
+  },
+  {
+   "code": "U+06F8C",
+   "rs": 12,
+   "chamfer": 2.966,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 241
+  },
+  {
+   "code": "U+23EF2",
+   "rs": 11,
+   "chamfer": 2.972,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 246
+  },
+  {
+   "code": "U+06F67",
+   "rs": 12,
+   "chamfer": 2.974,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 249
+  },
+  {
+   "code": "U+23EAF",
+   "rs": 10,
+   "chamfer": 3.016,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 286
+  },
+  {
+   "code": "U+2DC85",
+   "rs": 11,
+   "chamfer": 3.018,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 289
+  },
+  {
+   "code": "U+2ADC8",
+   "rs": 11,
+   "chamfer": 3.029,
+   "upper_holes": 4,
+   "lower_holes": 3,
+   "rank_in_range": 303
+  },
+  {
+   "code": "U+06F6D",
+   "rs": 12,
+   "chamfer": 3.029,
+   "upper_holes": 4,
+   "lower_holes": 2,
+   "rank_in_range": 304
+  },
+  {
+   "code": "U+06F9B",
+   "rs": 12,
+   "chamfer": 3.033,
+   "upper_holes": 5,
+   "lower_holes": 2,
+   "rank_in_range": 307
+  },
+  {
+   "code": "U+23F6F",
+   "rs": 12,
+   "chamfer": 3.035,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 311
+  },
+  {
+   "code": "U+23F89",
+   "rs": 12,
+   "chamfer": 3.047,
+   "upper_holes": 2,
+   "lower_holes": 3,
+   "rank_in_range": 320
+  },
+  {
+   "code": "U+06EB4",
+   "rs": 10,
+   "chamfer": 3.049,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 321
+  },
+  {
+   "code": "U+03D51",
+   "rs": 12,
+   "chamfer": 3.056,
+   "upper_holes": 2,
+   "lower_holes": 3,
+   "rank_in_range": 326
+  },
+  {
+   "code": "U+06F95",
+   "rs": 12,
+   "chamfer": 3.072,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 344
+  },
+  {
+   "code": "U+2DC9F",
+   "rs": 12,
+   "chamfer": 3.087,
+   "upper_holes": 2,
+   "lower_holes": 4,
+   "rank_in_range": 360
+  },
+  {
+   "code": "U+06F7C",
+   "rs": 12,
+   "chamfer": 3.099,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 368
+  },
+  {
+   "code": "U+06ED1",
+   "rs": 10,
+   "chamfer": 3.102,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 371
+  },
+  {
+   "code": "U+0F904",
+   "rs": 10,
+   "chamfer": 3.102,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 372
+  },
+  {
+   "code": "U+06F60",
+   "rs": 12,
+   "chamfer": 3.109,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 378
+  },
+  {
+   "code": "U+2DC9A",
+   "rs": 12,
+   "chamfer": 3.11,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 379
+  },
+  {
+   "code": "U+03D4A",
+   "rs": 12,
+   "chamfer": 3.112,
+   "upper_holes": 2,
+   "lower_holes": 5,
+   "rank_in_range": 382
+  },
+  {
+   "code": "U+23EFA",
+   "rs": 11,
+   "chamfer": 3.126,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 399
+  },
+  {
+   "code": "U+06F85",
+   "rs": 12,
+   "chamfer": 3.127,
+   "upper_holes": 2,
+   "lower_holes": 4,
+   "rank_in_range": 402
+  },
+  {
+   "code": "U+23F60",
+   "rs": 12,
+   "chamfer": 3.13,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 404
+  },
+  {
+   "code": "U+06EEC",
+   "rs": 11,
+   "chamfer": 3.138,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 409
+  },
+  {
+   "code": "U+06F93",
+   "rs": 12,
+   "chamfer": 3.139,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 411
+  },
+  {
+   "code": "U+06EA4",
+   "rs": 10,
+   "chamfer": 3.141,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 416
+  },
+  {
+   "code": "U+06EB5",
+   "rs": 10,
+   "chamfer": 3.142,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 418
+  },
+  {
+   "code": "U+03D2C",
+   "rs": 10,
+   "chamfer": 3.153,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 434
+  },
+  {
+   "code": "U+06F69",
+   "rs": 12,
+   "chamfer": 3.162,
+   "upper_holes": 4,
+   "lower_holes": 1,
+   "rank_in_range": 444
+  },
+  {
+   "code": "U+2ADD1",
+   "rs": 12,
+   "chamfer": 3.174,
+   "upper_holes": 2,
+   "lower_holes": 4,
+   "rank_in_range": 456
+  },
+  {
+   "code": "U+2DCA3",
+   "rs": 12,
+   "chamfer": 3.178,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 461
+  },
+  {
+   "code": "U+06F8B",
+   "rs": 12,
+   "chamfer": 3.2,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 482
+  },
+  {
+   "code": "U+23E82",
+   "rs": 10,
+   "chamfer": 3.204,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 486
+  },
+  {
+   "code": "U+23EF1",
+   "rs": 11,
+   "chamfer": 3.209,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 493
+  },
+  {
+   "code": "U+03D4B",
+   "rs": 12,
+   "chamfer": 3.217,
+   "upper_holes": 4,
+   "lower_holes": 2,
+   "rank_in_range": 507
+  },
+  {
+   "code": "U+23F1A",
+   "rs": 11,
+   "chamfer": 3.229,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 518
+  },
+  {
+   "code": "U+23F28",
+   "rs": 11,
+   "chamfer": 3.241,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 529
+  },
+  {
+   "code": "U+06F66",
+   "rs": 12,
+   "chamfer": 3.243,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 531
+  },
+  {
+   "code": "U+23F77",
+   "rs": 12,
+   "chamfer": 3.253,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 540
+  },
+  {
+   "code": "U+23EA6",
+   "rs": 10,
+   "chamfer": 3.259,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 547
+  },
+  {
+   "code": "U+23EE2",
+   "rs": 11,
+   "chamfer": 3.26,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 548
+  },
+  {
+   "code": "U+23F36",
+   "rs": 11,
+   "chamfer": 3.26,
+   "upper_holes": 4,
+   "lower_holes": 1,
+   "rank_in_range": 549
+  },
+  {
+   "code": "U+23F6D",
+   "rs": 12,
+   "chamfer": 3.266,
+   "upper_holes": 2,
+   "lower_holes": 3,
+   "rank_in_range": 553
+  },
+  {
+   "code": "U+06F36",
+   "rs": 11,
+   "chamfer": 3.269,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 558
+  },
+  {
+   "code": "U+06F6C",
+   "rs": 12,
+   "chamfer": 3.306,
+   "upper_holes": 4,
+   "lower_holes": 2,
+   "rank_in_range": 587
+  },
+  {
+   "code": "U+06F01",
+   "rs": 11,
+   "chamfer": 3.309,
+   "upper_holes": 3,
+   "lower_holes": 2,
+   "rank_in_range": 589
+  },
+  {
+   "code": "U+06EB3",
+   "rs": 10,
+   "chamfer": 3.31,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 591
+  },
+  {
+   "code": "U+03D2F",
+   "rs": 10,
+   "chamfer": 3.318,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 596
+  },
+  {
+   "code": "U+23FBA",
+   "rs": 12,
+   "chamfer": 3.324,
+   "upper_holes": 4,
+   "lower_holes": 1,
+   "rank_in_range": 600
+  },
+  {
+   "code": "U+2ADC9",
+   "rs": 11,
+   "chamfer": 3.341,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 614
+  },
+  {
+   "code": "U+2C234",
+   "rs": 12,
+   "chamfer": 3.363,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 631
+  },
+  {
+   "code": "U+06F2B",
+   "rs": 11,
+   "chamfer": 3.383,
+   "upper_holes": 5,
+   "lower_holes": 1,
+   "rank_in_range": 642
+  },
+  {
+   "code": "U+03D27",
+   "rs": 10,
+   "chamfer": 3.388,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 647
+  },
+  {
+   "code": "U+06F6E",
+   "rs": 12,
+   "chamfer": 3.413,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 665
+  },
+  {
+   "code": "U+06F43",
+   "rs": 11,
+   "chamfer": 3.414,
+   "upper_holes": 2,
+   "lower_holes": 2,
+   "rank_in_range": 667
+  },
+  {
+   "code": "U+23ECB",
+   "rs": 10,
+   "chamfer": 3.483,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 711
+  },
+  {
+   "code": "U+23FC3",
+   "rs": 12,
+   "chamfer": 3.5,
+   "upper_holes": 4,
+   "lower_holes": 1,
+   "rank_in_range": 720
+  },
+  {
+   "code": "U+03D4E",
+   "rs": 12,
+   "chamfer": 3.588,
+   "upper_holes": 4,
+   "lower_holes": 2,
+   "rank_in_range": 765
+  },
+  {
+   "code": "U+23F6A",
+   "rs": 12,
+   "chamfer": 3.652,
+   "upper_holes": 2,
+   "lower_holes": 3,
+   "rank_in_range": 789
+  },
+  {
+   "code": "U+06F97",
+   "rs": 12,
+   "chamfer": 3.678,
+   "upper_holes": 4,
+   "lower_holes": 2,
+   "rank_in_range": 797
+  },
+  {
+   "code": "U+2C22A",
+   "rs": 11,
+   "chamfer": 3.713,
+   "upper_holes": 4,
+   "lower_holes": 1,
+   "rank_in_range": 804
+  },
+  {
+   "code": "U+06F73",
+   "rs": 12,
+   "chamfer": 3.776,
+   "upper_holes": 2,
+   "lower_holes": 3,
+   "rank_in_range": 821
+  },
+  {
+   "code": "U+06E96",
+   "rs": 10,
+   "chamfer": 3.784,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 824
+  },
+  {
+   "code": "U+2C232",
+   "rs": 12,
+   "chamfer": 3.822,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 834
+  },
+  {
+   "code": "U+2C226",
+   "rs": 11,
+   "chamfer": 3.883,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 845
+  },
+  {
+   "code": "U+23F74",
+   "rs": 12,
+   "chamfer": 3.943,
+   "upper_holes": 4,
+   "lower_holes": 2,
+   "rank_in_range": 852
+  },
+  {
+   "code": "U+06F7F",
+   "rs": 12,
+   "chamfer": 3.972,
+   "upper_holes": 2,
+   "lower_holes": 1,
+   "rank_in_range": 857
+  }
+ ]
+}

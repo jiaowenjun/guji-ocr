@@ -1,0 +1,18 @@
+{
+ "A": {
+  "command": "var/venvs/scan-grid/bin/python tools/fonts/guji_font_sweep.py <scan crop> --donor 氵 --donor 𦊴 --top 5 --font apps/guji-preview-grid/public/fonts/guji-planef.ttf --output shape-sweep-A.json --sheet sweep-A",
+  "query_images": {
+   "scan-original": "queries/scan-original.png (the print crop; prep_crop.py)",
+   "donors": {
+    "U+6C35": "queries/donor-U+6C35 (rendered by the tool from guji-plane0.ttf)",
+    "U+262B4": "queries/donor-U+262B4 (rendered by the tool from guji-plane2.ttf)"
+   }
+  }
+ },
+ "B": {
+  "command": "var/venvs/scan-grid/bin/python tools/fonts/guji_font_sweep.py <first rough composition> --top 20 --output shape-sweep-B.json --sheet sweep-B",
+  "query_images": {
+   "rough-first": "queries/rough-first.png = rough-first/rough.png: the first composition of tools/fonts/ids_font_compose.py for ⿰氵𦊴 (both parts as standalone outlines, 氵 from plane0 and 𦊴 from plane2, squeezed to fit; nothing adjusted by hand)"
+  }
+ }
+}

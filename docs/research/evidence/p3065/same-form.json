@@ -1,0 +1,71 @@
+{
+ "candidate": {
+  "code": "U+F7D39",
+  "font": "guji-planef.ttf",
+  "found_by": "checkpoint B (the first rough composition as query), rank 2 of 42,520",
+  "sweep_score": 1.97,
+  "contours": 10,
+  "points": 160,
+  "bounds": [
+   35,
+   -114,
+   1008,
+   824
+  ]
+ },
+ "target": {
+  "ids": "⿰氵𦊴",
+  "slot_not_opened": "U+E741",
+  "right_part": "U+262B4 (plane2 font glyph, 8 contours)"
+ },
+ "readings": {
+  "left": "氵: a dot, a dot and the rising stroke — as the font draws the water on the left of its ⿰氵X compounds",
+  "top": "罒: a box with two inner verticals (three cells), flat top — as the top of the plane2 \\U000262B4",
+  "middle": "㇒ and ㇏ from one apex under the net, a horizontal bar from the ㇒ into the ㇏ — as the middle of \\U000262B4",
+  "bottom": "口 — as the bottom of \\U000262B4",
+  "verdict": "same form as ⿰氵\\U000262B4: every part and the structure agree; proportions and stroke shapes differ only as one typeface's compounds do"
+ },
+ "measurements": {
+  "whole_against_rough": {
+   "chamfer": 1.881
+  },
+  "whole_against_print": {
+   "chamfer": 2.282,
+   "note": "woodblock against type: only a trip-wire, not evidence of identity"
+  },
+  "split": {
+   "water_components": 3,
+   "right_components": 3,
+   "rule": "connected components: centre in the left 40% of the glyph width = water",
+   "left_box": [
+    103,
+    114,
+    234,
+    501
+   ]
+  },
+  "right_part_against_plane2_U+262B4_squeezed": {
+   "box": [
+    201,
+    113,
+    521,
+    515
+   ],
+   "size": [
+    320,
+    402
+   ],
+   "standalone_size": [
+    423,
+    415
+   ],
+   "width_ratio": 0.757,
+   "chamfer": 0.804,
+   "iou": 0.3865
+  },
+  "left_part_against_plane0_standalone_water": {
+   "chamfer": 0.95,
+   "note": "the standalone 氵 is not squeezed: a reading aid only"
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "event": "p3065",
+ "generated_at": "2026-12-07T22:41:31+08:00",
+ "page": 3065,
+ "file": "datasets/kangxi-gold/annotations/3065.gj",
+ "status": "draft",
+ "authorization": "pending: the user has not yet decided between the vendor's code and a project slot (spec §3.1)",
+ "planned_choice": {
+  "code": "U+F7D39",
+  "what": "the vendor's code of the same-form glyph (planef), adopted — no glyph written",
+  "font_that_draws_it": "guji-planef.ttf",
+  "fonts_of_the_app_stack_that_map_it": [
+   "guji-planef.ttf"
+  ]
+ },
+ "event_name": "script.descriptive-chars",
+ "before_sha256": "0addb4b1f36f6c8262e7f549620ec419f0a2c92fffdc3958044ca9346a29f9ab",
+ "after_sha256": "f5f03de59788bd55e806d26954ca2f3f577e674dd23d0075b29333c361958ad8",
+ "bytes_before": 1476,
+ "bytes_after": 1467,
+ "chars_before": 544,
+ "chars_after": 541,
+ "replacement": {
+  "line_1based": 29,
+  "column_1based": 7,
+  "before": "〈氵𦊴〉",
+  "after": "󷴹",
+  "codepoint": "U+F7D39",
+  "ids": "⿰氵𦊴",
+  "before_display": "〈氵𦊴〉",
+  "after_display": "U+F7D39",
+  "lines_before": [
+   "切，𠀤音䎎。〈氵𦊴〉𣹵，"
+  ],
+  "lines_after": [
+   "切，𠀤音䎎。󷴹𣹵，"
+  ]
+ },
+ "ops": [
+  {
+   "from": 412,
+   "to": 417,
+   "insert": "󷴹"
+  }
+ ],
+ "lines_kept": "one (the token is on one line)",
+ "history": {
+  "file": "datasets/kangxi-gold/edit-history/3065.jsonl",
+  "exists": true,
+  "records": 6,
+  "last_hash": "0addb4b1f36f6c8262e7f549620ec419f0a2c92fffdc3958044ca9346a29f9ab",
+  "chain_matches_file": true,
+  "last_events": [
+   "baseline",
+   "delete.backward",
+   "input.ring-confirm",
+   "input.star-confirm",
+   "text",
+   "input.format-truncate"
+  ]
+ }
+}
