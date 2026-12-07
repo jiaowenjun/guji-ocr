@@ -1,0 +1,31 @@
+{
+  "question": "B 扫查 large 次名 U+3D31 㴱（Unihan kDefinition「ancient form of 深」）与目标 U+23E27 𣸧 是否同形——视觉模型两次判「右部件逐笔相同」，须客观定谳",
+  "method": "墨迹归一（256 px，纵横各拉满）叠图 IoU。定标尺＝同源同稿的「同字」与「异字」各测一组；站方 SVG 自成一系（康熙傳承版同源描摹），站方对站方即为同源对照",
+  "same_lineage": {
+    "station_shen_vs_station_23e27_target": null,
+    "station_23e27_vs_station_3d31_3059": 0.438,
+    "station_shen_vs_station_fu_crosschar": 0.285,
+    "station_svg_vs_own_glyph_anchors": [
+      0.965,
+      0.963,
+      0.973,
+      0.962,
+      0.947
+    ],
+    "station_svg_vs_own_glyph_source": "五锚字（㴉深𣶑淲淳）站方 SVG 对 guji-large 自家字形（本轮校准表：同字、传承版同源两套笔画重量）"
+  },
+  "cross_style_same_char": {
+    "station_23e27_vs_plane2_23e27_song": 0.269,
+    "large_3d31_vs_plane0_3d31": 0.228
+  },
+  "target_vs_large_3d31": 0.436,
+  "contours": {
+    "target_svg": 13,
+    "station_3d31_svg": 8
+  },
+  "station_treatment": "站方把 㴱 收作独立字头（@3059 ord1，entry_no 14584，3000s/3059-01-14584-3D31.svg），与 深条 guwen 𣸧 分立两字；站方在线 SVG 冻结件＝tools/fonts/font-sources/u23e27-3014/kin-3059-01-3D31.svg（sha256 见下）",
+  "vision_endpoint": "本轮视觉端点可用（前几轮持续 400）；两次调用于复核图 500 px 均判「右部件九笔逐一相同」——与叠图定谳矛盾，按既往教训（视觉判同形两次出错）以客观通道为准，两次判词如实记录在此",
+  "conclusion": "㴱（U+3D31）与 𣸧（U+23E27）不同形：同源对照 0.438 落在异字区段（同字 0.95＋、异字同部 0.285、跨字体同字 0.23–0.27），轮廓数 13 vs 8 亦不同（站方㴱 8 轮廓与 guji-large 的 3D31 同为 8，同源一致）；两字同为深系古文但各是各的字（站方分立字头）。U+3D31 记为近亲、非同形命中。",
+  "generated_at": "2026-12-07T14:12:04+08:00",
+  "kin_svg_sha256": "f9a1237aa7574a636ab9f7fbfb9d9b8e628ecefe8b03d5948de8d421b4effd25"
+}
