@@ -400,5 +400,17 @@
   "browser": {
     "ran_at": "2026-12-07T14:27:56+08:00",
     "conclusion": "@3014 只读验收：GujiLarge 单族探针 target_GujiLarge=true——U+23E27 真墨 2688 px／bbox 82×88（空码位对照 U+E7FF 同法 671 px 豆腐框；plane2 同码宋体 2025 px 旁参）；大字行＝㴉、深、⟨23E27⟩、𣶑、淲、淳（整页六字头，目标在位）；字头 深 2807 px、同页另一古文 𤂸 2947 px；编辑器第 23 行含目标（字头族栈）；页面头「与数据集一致」、重置钮灰、零运行时错误；3014.gj sha256 验收前后一致（只读自证）。"
+  },
+  "git_commits": {
+    "font_and_evidence": "b140412329298fa27086f6a0cac1499dae7b79b0",
+    "message": "feat(font): add U+23E27 𣸧 from the station's K0000 head SVG",
+    "backfill": "本回填提交（按惯例不自引）",
+    "pushed": false
+  },
+  "engineering_regression": {
+    "workspace_snapshot": "tsc／oxlint 0 错误（6 条既有警告）；vitest 16,238 项中 16,232 过——未过＝comment-out @1111／@1604／@1740 基点既有＋@2862（并行会话未入库新页）＋head-continuation-bar 2 条（并行在途改动，候选树上不出现）",
+    "candidate_tree": "git archive d7bb3c1a＋仅本次改动：vitest 13,770 项中 13,767 过（未过仅同三基点既有）；tsc／构建过，dist 内 guji-large.ttf sha256＝生产 24daf5f1…",
+    "tools_tests": "scan-grid venv（unittest，仓库根在 PYTHONPATH）626 条全过；git diff --check 通过",
+    "baseline_note": "回归跑在 d7bb3c1a 基点；提交时基点已被并行会话推进到 af9f3ca9（改编辑器工具栏与测试，不涉字体／index.css／本轮文档路径），app README 的「HEAD＋仅自己改动」blob 按新基点重制"
   }
 }
