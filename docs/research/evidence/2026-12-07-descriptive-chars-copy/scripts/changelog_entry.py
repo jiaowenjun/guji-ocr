@@ -6,7 +6,7 @@
                                                 (for a commit that leaves out what another session has in flight in them)
 Needs patch-verification.json, browser.json, regression.json, annotation.json, app-check-compare.json and
 app-check-2200.json. Refuses to run twice. The event is #51 in the register: #50 is another session's U+23E27 of the
-same day (its lines are not touched; they are not in HEAD yet, so the working tree and the HEAD blob differ only by them)."""
+same day (its lines are not touched)."""
 import json
 import re
 import subprocess

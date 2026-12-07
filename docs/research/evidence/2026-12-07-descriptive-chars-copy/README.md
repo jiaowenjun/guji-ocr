@@ -55,4 +55,5 @@
 - 系統的 `python3`（3.9.6）運行含超過約 1024 字節中文長行的腳本，不加編碼聲明會誤報 `Non-UTF-8 code`：長中文的腳本第一行寫 `# -*- coding: utf-8 -*-`。
 - `apply_text.py` 的 `--verify` 曾覆蓋 `annotation.json` 的寫入記錄（已修，記錄從歷史文件推回）。
 - 語料在加頁期間是活的：清單每幾秒重寫一次，全清單解析會撞上，`regression.py` 改在快照副本上跑；盤點之後新加的頁裏還會冒出新的描述式（這天下午就有 5 處），`placeholders-left.json` 記的是生成報告那一刻的。
+- 導出樹上跑應用測試時，被忽略的本地輸入要照樣補齊：`guji-preview-grid/public/dataset/` 的四個軟鏈（annotations 指向導出樹自己的副本）、ids-font-tools 的 `web/public/glyphs.json` 與 `fonts/` 等生成物——少了後者，`core.test.ts` 整個文件加載失敗，而匯總裏其餘 6 條全過，看着像通過了。
 - 共享的 Changelog 與登記簿：本事件的條目寫進工作區之後，另一個會話把這兩份文件整份提交了（`b1404123`），條目先於實物入庫，HEAD 有一段時間「登記在前、實物在後」。共享文件裏的插入要及時連同實物一起提交。

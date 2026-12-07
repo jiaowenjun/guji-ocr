@@ -40,7 +40,7 @@ def main():
     # the commit must be the one that holds this event's font
     font_in_commit = hashlib.sha256(git('show', f'{commit}:{FONT}')).hexdigest()
     assert font_in_commit == verify['sha256_after'], ('the font in that commit is not the one this event verified', font_in_commit)
-    git('show', f'{commit}:{REPORT}')                                   # the report is in it as well
+    git('show', f'{commit}:docs/{REPORT}')                              # the report is in it as well
 
     changed = []
     entered = (verify.get('git_commits') or {}).get('font_and_evidence')
