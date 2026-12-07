@@ -29,8 +29,8 @@
 }
 @font-face {
     font-family: "GujiPlane2";
-    /* U+313BC 〈亻革〉（Ext-G/TIP，首个 plane-3 标准码位；@523 𠎹条引荀子），compose 自 plane0 佮亻+愅革部；U+2EC1F v1〈⿱亦土〉（@1057）、U+32797 v1〈⿰山鬳〉（@1535）、U+304AB v1〈⿹戈旾〉（@1978）、U+31674 v1〈⿰女歡〉（@2741）、U+31ECB v1〈⿰羊毛〉（@2841）：草稿页描述式生僻字 C 类 5 个标准码位，2026-12-05，不入 PUA 注册表。 */
-    src: url("/fonts/guji-plane2.ttf?v=u313bc-1-u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1") format("truetype"),
+    /* U+313BC 〈亻革〉（Ext-G/TIP，首个 plane-3 标准码位；@523 𠎹条引荀子），compose 自 plane0 佮亻+愅革部；U+2EC1F v1〈⿱亦土〉（@1057）、U+32797 v1〈⿰山鬳〉（@1535）、U+304AB v1〈⿹戈旾〉（@1978）、U+31674 v1〈⿰女歡〉（@2741）、U+31ECB v1〈⿰羊毛〉（@2841）：草稿页描述式生僻字 C 类 5 个标准码位，2026-12-05；U+32746 v1〈⿰山不〉（@1473）、U+317AB v1〈⿰忄柬〉（@1945）、U+30007 v1〈⿰丂丂〉（@2766）：同批 C 类里另有同形字的 3 个，2026-12-07 按用户决定整字复制自 planef U+F0017／plane2 U+2F8A4／planef U+F708C。均不入 PUA 注册表。 */
+    src: url("/fonts/guji-plane2.ttf?v=u313bc-1-u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1-u32746-1-u317ab-1-u30007-1") format("truetype"),
         local("FZSONG_ZHSJ_02--GB1-5"), local("中华书局宋体02平面");
     font-display: swap;
 }

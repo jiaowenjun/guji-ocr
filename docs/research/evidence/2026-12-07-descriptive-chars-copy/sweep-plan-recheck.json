@@ -1,0 +1,38 @@
+{
+  "checkpoint": "recheck before the copy (2026-12-07)",
+  "fonts": [
+    "guji-plane0.ttf",
+    "guji-plane2.ttf",
+    "guji-planef.ttf"
+  ],
+  "top": 10,
+  "queries": {
+    "32746": {
+      "key": "p1473-0",
+      "ids": "⿰山不",
+      "crop": "tools/fonts/sources/32746-scan-original.png",
+      "rough": "docs/research/evidence/2026-12-04-descriptive-chars-sim/packages/p1473-0/rough.png",
+      "same_form": {
+        "U+32746": "guji-planef.ttf U+F0017 (1.5)"
+      }
+    },
+    "317ab": {
+      "key": "p1945-0",
+      "ids": "⿰忄柬",
+      "crop": "tools/fonts/sources/317ab-scan-original.png",
+      "rough": "docs/research/evidence/2026-12-04-descriptive-chars-sim/packages/p1945-0/rough.png",
+      "same_form": {
+        "U+317AB": "guji-plane2.ttf U+2F8A4 (1.15)"
+      }
+    },
+    "30007": {
+      "key": "p2766-0",
+      "ids": "⿰丂丂",
+      "crop": "tools/fonts/sources/30007-scan-original.png",
+      "rough": "docs/research/evidence/2026-12-04-descriptive-chars-sim/packages/p2766-0/rough.png",
+      "same_form": {
+        "U+30007": "guji-planef.ttf U+F708C (0.72)"
+      }
+    }
+  }
+}

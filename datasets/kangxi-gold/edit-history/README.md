@@ -5,7 +5,8 @@
 自动校对模型——带上下文的「错字 → 订正」逐处样本、一次校对的改动序列、点提示补字的正例。
 
 写入方是 `apps/guji-preview-grid/scripts/dataset-save-plugin.ts`：编辑器里每次改动都会自动保存，
-保存时把改动逐条追加进来。读取与校验用 `datasets/kangxi-gold/scripts/edit_history.py`。
+保存时把改动逐条追加进来。脚本在编辑器之外改 `.gj` 时，由脚本自己把过程追加进来（见「脚本改动」）。
+读取与校验用 `datasets/kangxi-gold/scripts/edit_history.py`。
 
 ## 入库
 
@@ -22,7 +23,7 @@
 | `t` | 毫秒时间戳。`edit` 取编辑器里改动发生的时刻，其余取服务端写下的时刻 |
 | `hash` | 施行这条记录之后全文的 SHA-256（对 UTF-8 字节），十六进制 |
 | `text` | `baseline` / `text` 的全文 |
-| `event` | `edit` 的来源，即 CodeMirror 的 userEvent |
+| `event` | `edit` 的来源：编辑器里是 CodeMirror 的 userEvent，脚本写的是 `script.<名字>` |
 | `ops` | `edit` 的改动，见下 |
 | `reason` | `text` 的来源，见下 |
 
@@ -40,10 +41,30 @@
   `input.format-truncate` 点「格式化」时截去排不进版面的页尾（排在整篇的 `format` 之后，一步一条：把第 9 大列起的
   内容换成留下来的页尾注释行）；
   自定义键位的改动没有事件名，记 `null`。
+  脚本自己追加的 `edit` 记 `script.<名字>`（见「脚本改动」）。
 - **text**：没有逐处改动的整篇改写，直接给出改写后的全文。`reason` 取值：
   `format` 点了「格式化」；`restore` 恢复了上次离开页面时没写盘的改动；
   `unverified` 送来的改动与磁盘上的文本对不上（通常是另一个标签页先写过）；
   `replace` 没送改动，也没说明来源。
+
+## 脚本改动
+
+脚本在编辑器之外改 `.gj` 时，把过程也记下来，而不是只给应用留下一个新的 `baseline`：
+
+1. 动手之前读这一页的历史，取最后一条记录的 `hash`。
+2. 先替换 `.gj`（写临时文件、`fsync`、改名），随后在历史末尾追加：最后一条的 `hash` 不等于替换前
+   文件的 SHA-256（或还没有历史）时，先追加一条 `baseline`（替换前的全文），再追加一条 `edit`——
+   `event` 记 `script.<名字>`，`ops` 按同一格式逐处给出改动（UTF-16 偏移，按顺序施行），
+   `hash` 是替换后全文的 SHA-256。
+3. 文件在先、历史在后：两步之间中断，最坏是这次改动在历史里退化成一个没有过程的 `baseline`
+   （应用下次保存时会补上）；反过来则历史里会有一条与文件对不上的 `edit`。
+4. 写完用 `edit_history.py --pages N` 重放核对。`ops` 与 `hash` 直接用它的 `utf16`、`apply_ops`、
+   `text_hash` 来算，位置才不会在扩展区汉字之后错位。
+5. 脚本改过一页之后，开着这一页的编辑器标签页要重新载入；否则下一次改动会把编辑器里的旧全文
+   写回磁盘（历史里是一条 `unverified` 的 `text`），脚本的改动要从历史里找回。
+
+第一次这样记的是 2026-12-07 把 44 页里的描述式生僻字换成字位（`script.descriptive-chars`，
+一页一条、逐处 `ops`）：`docs/research/evidence/2026-12-07-descriptive-chars-copy/scripts/apply_text.py`。
 
 ## 读法
 

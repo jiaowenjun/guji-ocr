@@ -1,0 +1,1773 @@
+{
+ "event": "2026-12-07-descriptive-chars-copy",
+ "generated_at": "2026-12-07T13:52:16+08:00",
+ "source_index": "docs/research/evidence/2026-12-04-descriptive-chars-sim/gj/patch-index.json",
+ "authorization": "用户 2026-12-07：「2. 正文更換字位，頁面上显示新字」",
+ "event_name": "script.descriptive-chars",
+ "glyph_font": {
+  "U+2BA02": "guji-plane2.ttf",
+  "U+E720": "guji-plane0.ttf",
+  "U+E721": "guji-plane0.ttf",
+  "U+E722": "guji-plane0.ttf",
+  "U+E723": "guji-plane0.ttf",
+  "U+E724": "guji-plane0.ttf",
+  "U+E725": "guji-plane0.ttf",
+  "U+E726": "guji-plane0.ttf",
+  "U+2EC1F": "guji-plane2.ttf",
+  "U+212E5": "guji-plane2.ttf",
+  "U+E727": "guji-plane0.ttf",
+  "U+E728": "guji-plane0.ttf",
+  "U+E729": "guji-plane0.ttf",
+  "U+32746": "guji-plane2.ttf",
+  "U+2D5B1": "guji-plane2.ttf",
+  "U+E72A": "guji-plane0.ttf",
+  "U+32797": "guji-plane2.ttf",
+  "U+2D635": "guji-plane2.ttf",
+  "U+2D8FD": "guji-plane2.ttf",
+  "U+E72B": "guji-plane0.ttf",
+  "U+E72C": "guji-plane0.ttf",
+  "U+E72D": "guji-plane0.ttf",
+  "U+E72E": "guji-plane0.ttf",
+  "U+317AB": "guji-plane2.ttf",
+  "U+E72F": "guji-plane0.ttf",
+  "U+E730": "guji-plane0.ttf",
+  "U+304AB": "guji-plane2.ttf",
+  "U+E731": "guji-plane0.ttf",
+  "U+E732": "guji-plane0.ttf",
+  "U+2D1C5": "guji-plane2.ttf",
+  "U+2D946": "guji-plane2.ttf",
+  "U+E733": "guji-plane0.ttf",
+  "U+2D448": "guji-plane2.ttf",
+  "U+E734": "guji-plane0.ttf",
+  "U+2E0FC": "guji-plane2.ttf",
+  "U+E735": "guji-plane0.ttf",
+  "U+31674": "guji-plane2.ttf",
+  "U+E736": "guji-plane0.ttf",
+  "U+2BA2C": "guji-plane2.ttf",
+  "U+E737": "guji-plane0.ttf",
+  "U+E738": "guji-plane0.ttf",
+  "U+30007": "guji-plane2.ttf",
+  "U+2D5FF": "guji-plane2.ttf",
+  "U+31ECB": "guji-plane2.ttf",
+  "U+E739": "guji-plane0.ttf"
+ },
+ "pages": [
+  {
+   "page": 744,
+   "file": "datasets/kangxi-gold/annotations/0744.gj",
+   "status": "draft",
+   "before_sha256": "521be55f55da4b60c78ab944cc99d9169772fa7b902ccb09c5a6f0c77230872b",
+   "after_sha256": "5d713729af799da9dacfff3c431b42861fcdcb254d798b77b176e91d83c8abd5",
+   "bytes_before": 1490,
+   "bytes_after": 1479,
+   "chars_before": 553,
+   "chars_after": 549,
+   "replacements": [
+    {
+     "line": 31,
+     "column": 10,
+     "before": "〈厂下巾〉",
+     "after": "𫨂",
+     "codepoint": "U+2BA02",
+     "category": "B",
+     "ids": "⿸厂巾",
+     "context_after": "【廣韻】木節，亦作𫨂。又【玉篇】厄果"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 298,
+     "to": 303,
+     "insert": "𫨂"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/0744.jsonl",
+    "exists": true,
+    "records": 5,
+    "last_hash": "521be55f55da4b60c78ab944cc99d9169772fa7b902ccb09c5a6f0c77230872b",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 762,
+   "file": "datasets/kangxi-gold/annotations/0762.gj",
+   "status": "draft",
+   "before_sha256": "c84e89d24d00ad49e7b088cb08bb9d70ddcb3f0534dbf5079e3d9dcfb64cffb9",
+   "after_sha256": "d4ae0796d79039b25dcb13b126a43a6526d8000ccc1f535c6edc7becff8ef04a",
+   "bytes_before": 1474,
+   "bytes_after": 1464,
+   "chars_before": 586,
+   "chars_after": 583,
+   "replacements": [
+    {
+     "line": 4,
+     "column": 1,
+     "before": "〈𠘭几〉",
+     "after": "",
+     "codepoint": "U+E720",
+     "category": "D",
+     "ids": "⿰𠘭几",
+     "context_after": "。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 9,
+     "to": 14,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/0762.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 775,
+   "file": "datasets/kangxi-gold/annotations/0775.gj",
+   "status": "draft",
+   "before_sha256": "31098e8bd8b48d999f9ddd96827b0f037374029a7851129ef1133bb1b044b268",
+   "after_sha256": "a6a92287469324b7c554abf0600bb240596b15815b45c240ad4d42544cb9f1ce",
+   "bytes_before": 1630,
+   "bytes_after": 1621,
+   "chars_before": 653,
+   "chars_after": 650,
+   "replacements": [
+    {
+     "line": 31,
+     "column": 3,
+     "before": "〈出叕〉",
+     "after": "",
+     "codepoint": "U+E721",
+     "category": "D",
+     "ids": "⿰出叕",
+     "context_after": "亦作。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 204,
+     "to": 208,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/0775.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 897,
+   "file": "datasets/kangxi-gold/annotations/0897.gj",
+   "status": "draft",
+   "before_sha256": "1d66c6dfcafa40b136a9e6f9bdcbc101e5e77ef0be1d320001999dfc58774a26",
+   "after_sha256": "3b6659c47a3817da2455b3653807b94f413dedbf3771cd17d6c896dfa242423a",
+   "bytes_before": 1691,
+   "bytes_after": 1678,
+   "chars_before": 607,
+   "chars_after": 603,
+   "replacements": [
+    {
+     "line": 39,
+     "column": 10,
+     "before": "〈𣪫下心〉",
+     "after": "",
+     "codepoint": "U+E722",
+     "category": "D",
+     "ids": "⿱𣪫心",
+     "context_after": "【集韻】本作𣪍，同𣣈。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 444,
+     "to": 450,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/0897.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 902,
+   "file": "datasets/kangxi-gold/annotations/0902.gj",
+   "status": "draft",
+   "before_sha256": "63436ab14017666a3141f4221a55ac3aeb2889542f834e9658c1bd81c52ff9de",
+   "after_sha256": "7dfa0c860a226ecf62c1f2567fed208200949a78c16257307ea757f9fd174afb",
+   "bytes_before": 1519,
+   "bytes_after": 1510,
+   "chars_before": 538,
+   "chars_after": 535,
+   "replacements": [
+    {
+     "line": 38,
+     "column": 10,
+     "before": "〈虫亨〉",
+     "after": "",
+     "codepoint": "U+E723",
+     "category": "D",
+     "ids": "⿰虫亨",
+     "context_after": "【集韻】亨孟切，音。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 510,
+     "to": 514,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/0902.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 918,
+   "file": "datasets/kangxi-gold/annotations/0918.gj",
+   "status": "draft",
+   "before_sha256": "a26a3976a95605b61a24f77b2809198fbc379c867f6fc2be87565b5c69ba558a",
+   "after_sha256": "bd4fca18abd57b1e29867b40274f21ff3432f3e5cd104c2222b6ae110d2729a7",
+   "bytes_before": 1791,
+   "bytes_after": 1779,
+   "chars_before": 661,
+   "chars_after": 657,
+   "replacements": [
+    {
+     "line": 33,
+     "column": 13,
+     "before": "〈炙下肉〉",
+     "after": "",
+     "codepoint": "U+E724",
+     "category": "D",
+     "ids": "⿱炙肉",
+     "context_after": "以匈奴之饑，飯羹㗖膹，喗𣿧多飲酒。　又【"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 283,
+     "to": 288,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/0918.jsonl",
+    "exists": true,
+    "records": 2,
+    "last_hash": "a26a3976a95605b61a24f77b2809198fbc379c867f6fc2be87565b5c69ba558a",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 945,
+   "file": "datasets/kangxi-gold/annotations/0945.gj",
+   "status": "draft",
+   "before_sha256": "f1c77e0b00ef7d8efcad8d15462370570b540d028550f161448e8206b2208aeb",
+   "after_sha256": "6456d1c8114ba56ced59319bd0cbe3e8b946946e341fdf84f38e26385ac420f5",
+   "bytes_before": 1646,
+   "bytes_after": 1637,
+   "chars_before": 595,
+   "chars_after": 592,
+   "replacements": [
+    {
+     "line": 4,
+     "column": 33,
+     "before": "〈氵造〉",
+     "after": "",
+     "codepoint": "U+E725",
+     "category": "D",
+     "ids": "⿰氵造",
+     "context_after": "先侯切，音摗。或作𠻛。又"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 79,
+     "to": 83,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/0945.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 983,
+   "file": "datasets/kangxi-gold/annotations/0983.gj",
+   "status": "draft",
+   "before_sha256": "6030ffc728f654dd6fe57914266b886d4030bd3bfa410da3d1701117edc349eb",
+   "after_sha256": "dcc415e44bce84ddeaa647ef8021a7345a02c339022d5a37c39f9f124cc5ea86",
+   "bytes_before": 1516,
+   "bytes_after": 1498,
+   "chars_before": 558,
+   "chars_after": 552,
+   "replacements": [
+    {
+     "line": 13,
+     "column": 9,
+     "before": "〈口默〉",
+     "after": "",
+     "codepoint": "U+E726",
+     "category": "D",
+     "ids": "⿰口默",
+     "context_after": "【楚辭·卜居】作。"
+    },
+    {
+     "line": 13,
+     "column": 13,
+     "before": "〈口默〉",
+     "after": "",
+     "codepoint": "U+E726",
+     "category": "D",
+     "ids": "⿰口默",
+     "context_after": "辭·卜居】作。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 187,
+     "to": 191,
+     "insert": ""
+    },
+    {
+     "from": 183,
+     "to": 187,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/0983.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1057,
+   "file": "datasets/kangxi-gold/annotations/1057.gj",
+   "status": "draft",
+   "before_sha256": "1bd76378ac2b8297ff52d185d53b3e046837d3a745e4b88a10b85434e5013f1c",
+   "after_sha256": "fd45c81a4c99e0c9418876c4ecb74a1c5f7c8fddc219a36a2ecb6da584ee39b2",
+   "bytes_before": 1700,
+   "bytes_after": 1689,
+   "chars_before": 623,
+   "chars_after": 619,
+   "replacements": [
+    {
+     "line": 39,
+     "column": 11,
+     "before": "〈亦下土〉",
+     "after": "𮰟",
+     "codepoint": "U+2EC1F",
+     "category": "C",
+     "ids": "⿱亦土",
+     "context_after": "掃除也。與𥻎𡐢𡏙坋𡏰𮰟坴同。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 352,
+     "to": 357,
+     "insert": "𮰟"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1057.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1226,
+   "file": "datasets/kangxi-gold/annotations/1226.gj",
+   "status": "draft",
+   "before_sha256": "8958451bccf82438d7018bcd5eccb11536e9d723538eb675ed1b3eb0f7e00101",
+   "after_sha256": "16b959aa1a972eb075640ab30059fd0ada074fd813e0f24effe5f004508c6747",
+   "bytes_before": 1635,
+   "bytes_after": 1627,
+   "chars_before": 613,
+   "chars_after": 610,
+   "replacements": [
+    {
+     "line": 11,
+     "column": 12,
+     "before": "〈土吉〉",
+     "after": "𡋥",
+     "codepoint": "U+212E5",
+     "category": "B",
+     "ids": "⿰土吉",
+     "context_after": "鐘鼎文】作𡜩。或作吉𡋥郅。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 121,
+     "to": 125,
+     "insert": "𡋥"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1226.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1327,
+   "file": "datasets/kangxi-gold/annotations/1327.gj",
+   "status": "draft",
+   "before_sha256": "891b232617393edae705c98a0cbd482e21f3ba2903b1b1144ddd6d549e56717a",
+   "after_sha256": "2bf4ed2d68e464112189618541074b399513a4508de13675d2602b7ce2cf8f82",
+   "bytes_before": 1525,
+   "bytes_after": 1516,
+   "chars_before": 544,
+   "chars_after": 541,
+   "replacements": [
+    {
+     "line": 35,
+     "column": 9,
+     "before": "〈重孚〉",
+     "after": "",
+     "codepoint": "U+E727",
+     "category": "D",
+     "ids": "⿰重孚",
+     "context_after": "種。乳汁也。亦作𠄉。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 396,
+     "to": 400,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1327.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1329,
+   "file": "datasets/kangxi-gold/annotations/1329.gj",
+   "status": "draft",
+   "before_sha256": "d7710868656f03b8ba60b142ab1f66cc38cd9e520b227b4a1fc198646ab5d823",
+   "after_sha256": "fcf07630699b5bddba6593422485f2ef418225a9172fe2751a9ad23e574acdda",
+   "bytes_before": 824,
+   "bytes_after": 814,
+   "chars_before": 300,
+   "chars_after": 297,
+   "replacements": [
+    {
+     "line": 9,
+     "column": 4,
+     "before": "〈嘼𡥉〉",
+     "after": "",
+     "codepoint": "U+E728",
+     "category": "D",
+     "ids": "⿰嘼𡥉",
+     "context_after": "从嘼作，或書作𡦳。//：又"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 90,
+     "to": 95,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1329.jsonl",
+    "exists": true,
+    "records": 2,
+    "last_hash": "d7710868656f03b8ba60b142ab1f66cc38cd9e520b227b4a1fc198646ab5d823",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 1369,
+   "file": "datasets/kangxi-gold/annotations/1369.gj",
+   "status": "draft",
+   "before_sha256": "99a2358608943827e85ecfd49e3d0fe9ad42a07224966f7f9d2a7df249661798",
+   "after_sha256": "57010b9d2d2d8960d194e132f189c12c2fba769fb4b4241d2df3c67ad40c4b8e",
+   "bytes_before": 1568,
+   "bytes_after": 1556,
+   "chars_before": 575,
+   "chars_after": 571,
+   "replacements": [
+    {
+     "line": 11,
+     "column": 3,
+     "before": "〈宷下火〉",
+     "after": "",
+     "codepoint": "U+E729",
+     "category": "D",
+     "ids": "⿱宷火",
+     "context_after": "亦作。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 66,
+     "to": 71,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1369.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1473,
+   "file": "datasets/kangxi-gold/annotations/1473.gj",
+   "status": "draft",
+   "before_sha256": "203ef0040f00fbfe511f7b351a429f5cb460e5f8519309dd39fa2f607c6ff7f9",
+   "after_sha256": "63755fedfb4d56dc241eef0d310a303c7d656d1304677e14ed3711e439714908",
+   "bytes_before": 1583,
+   "bytes_after": 1575,
+   "chars_before": 568,
+   "chars_after": 565,
+   "replacements": [
+    {
+     "line": 41,
+     "column": 4,
+     "before": "〈山不〉",
+     "after": "𲝆",
+     "codepoint": "U+32746",
+     "category": "C",
+     "ids": "⿰山不",
+     "context_after": "或作𠂾𲝆。又㞸。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 452,
+     "to": 456,
+     "insert": "𲝆"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1473.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1491,
+   "file": "datasets/kangxi-gold/annotations/1491.gj",
+   "status": "draft",
+   "before_sha256": "6687a72ef6a5e3b76b07732539f23a06da04cf1def654cb0d08ec37a41e2b664",
+   "after_sha256": "099aeeed30437f7b010e8f80b8fb34be74509ccf2ba6cffbbf4d00ed5910fdf1",
+   "bytes_before": 1646,
+   "bytes_after": 1635,
+   "chars_before": 597,
+   "chars_after": 593,
+   "replacements": [
+    {
+     "line": 24,
+     "column": 7,
+     "before": "〈山下居〉",
+     "after": "𭖱",
+     "codepoint": "U+2D5B1",
+     "category": "B",
+     "ids": "⿱山居",
+     "context_after": "【集韻】或作𭖱。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 183,
+     "to": 188,
+     "insert": "𭖱"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1491.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1520,
+   "file": "datasets/kangxi-gold/annotations/1520.gj",
+   "status": "draft",
+   "before_sha256": "f44043483d349ecc3a1116619a2e3aa4e8c294c09bec84a6577aa82a3682c71f",
+   "after_sha256": "fc847a219f67e0f492a0c850664d8702dd4a37d346a7147fe0d3c643260f4796",
+   "bytes_before": 1639,
+   "bytes_after": 1626,
+   "chars_before": 591,
+   "chars_after": 587,
+   "replacements": [
+    {
+     "line": 31,
+     "column": 2,
+     "before": "〈𡷈下甫〉",
+     "after": "",
+     "codepoint": "U+E72A",
+     "category": "D",
+     "ids": "⿱𡷈甫",
+     "context_after": "作。《字彙》作𡼘，引薛"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 302,
+     "to": 308,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1520.jsonl",
+    "exists": true,
+    "records": 2,
+    "last_hash": "f44043483d349ecc3a1116619a2e3aa4e8c294c09bec84a6577aa82a3682c71f",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 1535,
+   "file": "datasets/kangxi-gold/annotations/1535.gj",
+   "status": "draft",
+   "before_sha256": "00ac3e6ff28b6cb534d0346d172fc5062f54eea35fb78efd028514f54e7e806d",
+   "after_sha256": "67aa617bdf60f1357e571663dc1233123173a1de3619a7107219a3e45663b24f",
+   "bytes_before": 1202,
+   "bytes_after": 1194,
+   "chars_before": 440,
+   "chars_after": 437,
+   "replacements": [
+    {
+     "line": 13,
+     "column": 11,
+     "before": "〈山鬳〉",
+     "after": "𲞗",
+     "codepoint": "U+32797",
+     "category": "C",
+     "ids": "⿰山鬳",
+     "context_after": "【正字通】六書故省作𲞗，非。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 140,
+     "to": 144,
+     "insert": "𲞗"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1535.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1595,
+   "file": "datasets/kangxi-gold/annotations/1595.gj",
+   "status": "draft",
+   "before_sha256": "fab8f03cf8ba45176164cd73033b6e826d3319093ebe4f26ae668e2b5f8e6bd5",
+   "after_sha256": "0b6243e7d1a2356b8f365dcb511549b67a1254fd24e5ee1053b88331d0fb93a9",
+   "bytes_before": 1590,
+   "bytes_after": 1582,
+   "chars_before": 564,
+   "chars_after": 561,
+   "replacements": [
+    {
+     "line": 23,
+     "column": 20,
+     "before": "〈巾貴〉",
+     "after": "𭘵",
+     "codepoint": "U+2D635",
+     "category": "B",
+     "ids": "⿰巾貴",
+     "context_after": "【正韻】古外切，𠀤音𭘵。義同。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 278,
+     "to": 282,
+     "insert": "𭘵"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1595.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1624,
+   "file": "datasets/kangxi-gold/annotations/1624.gj",
+   "status": "draft",
+   "before_sha256": "44109686c699c3e25318fa70e077c11c5148338373715e8211094afa3d32dae1",
+   "after_sha256": "c91234da2a6bb6afe43d941c93f31ff6e3e6df52050d7259e1864b9faa405a68",
+   "bytes_before": 1061,
+   "bytes_after": 1053,
+   "chars_before": 387,
+   "chars_after": 384,
+   "replacements": [
+    {
+     "line": 16,
+     "column": 1,
+     "before": "〈盾支〉",
+     "after": "𭣽",
+     "codepoint": "U+2D8FD",
+     "category": "B",
+     "ids": "⿰盾攴",
+     "context_after": "𭣽，或謂之干，關西謂之"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 172,
+     "to": 176,
+     "insert": "𭣽"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1624.jsonl",
+    "exists": true,
+    "records": 8,
+    "last_hash": "44109686c699c3e25318fa70e077c11c5148338373715e8211094afa3d32dae1",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 1708,
+   "file": "datasets/kangxi-gold/annotations/1708.gj",
+   "status": "draft",
+   "before_sha256": "efe8c6c55827f2528ceefbb41926a73246de924b9008419718406487f3e15c66",
+   "after_sha256": "4d31429572a2842534dd0e88a7b352047825ef9a63e8982a5c374ac589048e08",
+   "bytes_before": 1507,
+   "bytes_after": 1495,
+   "chars_before": 548,
+   "chars_after": 544,
+   "replacements": [
+    {
+     "line": 52,
+     "column": 7,
+     "before": "〈丸下弓〉",
+     "after": "",
+     "codepoint": "U+E72B",
+     "category": "D",
+     "ids": "⿰丸弓",
+     "context_after": "【玉篇】亦作。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 476,
+     "to": 481,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1708.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1776,
+   "file": "datasets/kangxi-gold/annotations/1776.gj",
+   "status": "draft",
+   "before_sha256": "49b6c2a8732cbd296cf8b5606c7172a8df83e6e91d83ecdf9b9cead4335a5f6f",
+   "after_sha256": "2cb4584d8434c356c5fc53fd0873ebec7e09a88e65edd7adcce29bc70fd839b2",
+   "bytes_before": 1528,
+   "bytes_after": 1518,
+   "chars_before": 557,
+   "chars_after": 554,
+   "replacements": [
+    {
+     "line": 10,
+     "column": 7,
+     "before": "〈足𢾿〉",
+     "after": "",
+     "codepoint": "U+E72C",
+     "category": "D",
+     "ids": "⿰足𢾿",
+     "context_after": "【集韻】或作。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 122,
+     "to": 127,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1776.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1877,
+   "file": "datasets/kangxi-gold/annotations/1877.gj",
+   "status": "draft",
+   "before_sha256": "003add9b530f419672332674705d3319367064b700c497eecd3732c909c27d56",
+   "after_sha256": "47131a3bce39aa64715b3d9f01850414bcef33ed27bc9451784e63f058170608",
+   "bytes_before": 1701,
+   "bytes_after": 1689,
+   "chars_before": 632,
+   "chars_after": 628,
+   "replacements": [
+    {
+     "line": 46,
+     "column": 20,
+     "before": "〈卻下心〉",
+     "after": "",
+     "codepoint": "U+E72D",
+     "category": "D",
+     "ids": "⿱卻心",
+     "context_after": "𧮭。*【正字通】一作。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 639,
+     "to": 644,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1877.jsonl",
+    "exists": true,
+    "records": 9,
+    "last_hash": "003add9b530f419672332674705d3319367064b700c497eecd3732c909c27d56",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 1917,
+   "file": "datasets/kangxi-gold/annotations/1917.gj",
+   "status": "draft",
+   "before_sha256": "323f748cf704ac70a37d9f3f09f78e087cb7fbc9c340033c2928706640359bf2",
+   "after_sha256": "29ba32c7954328e822962a9329ae6a0913fb5bb21d38b7f65aee2e2a79942e42",
+   "bytes_before": 1581,
+   "bytes_after": 1568,
+   "chars_before": 574,
+   "chars_after": 570,
+   "replacements": [
+    {
+     "line": 31,
+     "column": 16,
+     "before": "〈𢞎下心〉",
+     "after": "",
+     "codepoint": "U+E72E",
+     "category": "D",
+     "ids": "⿱𢞎心",
+     "context_after": "事也。王肅讀。*別作。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 341,
+     "to": 347,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1917.jsonl",
+    "exists": true,
+    "records": 9,
+    "last_hash": "323f748cf704ac70a37d9f3f09f78e087cb7fbc9c340033c2928706640359bf2",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 1945,
+   "file": "datasets/kangxi-gold/annotations/1945.gj",
+   "status": "draft",
+   "before_sha256": "e6038ee4d957a3f08f04f3dff3f5c0f9060f98eb1acc363466fb8a8c98c7a77e",
+   "after_sha256": "85b78f0547a77466a63b81be8b799dad31e88dbf9ac58302ebc3548f05397ce8",
+   "bytes_before": 1466,
+   "bytes_after": 1458,
+   "chars_before": 551,
+   "chars_after": 548,
+   "replacements": [
+    {
+     "line": 5,
+     "column": 16,
+     "before": "〈忄柬〉",
+     "after": "𱞫",
+     "codepoint": "U+317AB",
+     "category": "C",
+     "ids": "⿰忄柬",
+     "context_after": "怠也。一曰臥也。亦作𱞫㦨孏。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 47,
+     "to": 51,
+     "insert": "𱞫"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1945.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 1947,
+   "file": "datasets/kangxi-gold/annotations/1947.gj",
+   "status": "draft",
+   "before_sha256": "baffdc5daba54184c099becb161b2a4eed24632c0ada891a821736bf4c737705",
+   "after_sha256": "cf80b1d5a6011cc0625a213e0ca474f56cfbf16e5e2448b9eba8f71619014775",
+   "bytes_before": 1557,
+   "bytes_after": 1548,
+   "chars_before": 595,
+   "chars_after": 592,
+   "replacements": [
+    {
+     "line": 59,
+     "column": 9,
+     "before": "〈忄兾〉",
+     "after": "",
+     "codepoint": "U+E72F",
+     "category": "D",
+     "ids": "⿰忄兾",
+     "context_after": "任俠爲姦。*俗作，非。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 463,
+     "to": 467,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1947.jsonl",
+    "exists": true,
+    "records": 8,
+    "last_hash": "baffdc5daba54184c099becb161b2a4eed24632c0ada891a821736bf4c737705",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 1970,
+   "file": "datasets/kangxi-gold/annotations/1970.gj",
+   "status": "draft",
+   "before_sha256": "41a449aa0657c7499284ee65d37d92c8c789ea2a3da008e40a5b9a491ca0a3d6",
+   "after_sha256": "2f15d6d3115065f2b8c1b94ca24f432d3d654cc98907c0f5b37b6b8d0dc0b953",
+   "bytes_before": 1618,
+   "bytes_after": 1609,
+   "chars_before": 582,
+   "chars_after": 579,
+   "replacements": [
+    {
+     "line": 37,
+     "column": 21,
+     "before": "〈牛戎〉",
+     "after": "",
+     "codepoint": "U+E730",
+     "category": "D",
+     "ids": "⿰牛戎",
+     "context_after": "我戎。*本作𢦦。俗作。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 574,
+     "to": 578,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1970.jsonl",
+    "exists": true,
+    "records": 4,
+    "last_hash": "41a449aa0657c7499284ee65d37d92c8c789ea2a3da008e40a5b9a491ca0a3d6",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 1978,
+   "file": "datasets/kangxi-gold/annotations/1978.gj",
+   "status": "draft",
+   "before_sha256": "1ce4dcc9edc3e45d63c2b5201520a809da9fc7788ec51b8d1c4da832257f8fe1",
+   "after_sha256": "764825417a3b1552b662c3263e626f42b911e4404780ffaeedf1348ac4bf8bf4",
+   "bytes_before": 1572,
+   "bytes_after": 1561,
+   "chars_before": 576,
+   "chars_after": 572,
+   "replacements": [
+    {
+     "line": 42,
+     "column": 17,
+     "before": "〈戈下旾〉",
+     "after": "𰒫",
+     "codepoint": "U+304AB",
+     "category": "C",
+     "ids": "⿹戈旾",
+     "context_after": "同蠢。◎按集韻蠢或作𰒫。从旾从戈，旾卽春字"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 382,
+     "to": 387,
+     "insert": "𰒫"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/1978.jsonl",
+    "exists": true,
+    "records": 4,
+    "last_hash": "1ce4dcc9edc3e45d63c2b5201520a809da9fc7788ec51b8d1c4da832257f8fe1",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 2081,
+   "file": "datasets/kangxi-gold/annotations/2081.gj",
+   "status": "draft",
+   "before_sha256": "e0c50a2b3fccd7b9590d1c133a54c9c211d2b39f63c8b72f9352b8037a04ce3a",
+   "after_sha256": "60ad86cd105db61288a42ee1ea0064fb955af6367424a911ee0aec8d45ed9aa4",
+   "bytes_before": 1648,
+   "bytes_after": 1638,
+   "chars_before": 587,
+   "chars_after": 584,
+   "replacements": [
+    {
+     "line": 8,
+     "column": 7,
+     "before": "〈扌𠂹〉",
+     "after": "",
+     "codepoint": "U+E731",
+     "category": "D",
+     "ids": "⿰扌𠂹",
+     "context_after": "本作𢴹，省作。通作搥。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 180,
+     "to": 185,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2081.jsonl",
+    "exists": true,
+    "records": 2,
+    "last_hash": "e0c50a2b3fccd7b9590d1c133a54c9c211d2b39f63c8b72f9352b8037a04ce3a",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 2102,
+   "file": "datasets/kangxi-gold/annotations/2102.gj",
+   "status": "draft",
+   "before_sha256": "5d462054a9f71c6097e9f1adc4b39df07717f2b0177f857dc7d9d076cfb7c904",
+   "after_sha256": "12e3719bb84e4e31f0efdbf8cf8518b3b09d4b63a886e4c12ea9b10f8c594fd0",
+   "bytes_before": 1587,
+   "bytes_after": 1576,
+   "chars_before": 580,
+   "chars_after": 577,
+   "replacements": [
+    {
+     "line": 25,
+     "column": 1,
+     "before": "〈𢪓𢪓〉",
+     "after": "",
+     "codepoint": "U+E732",
+     "category": "D",
+     "ids": "⿰𢪓𢪓",
+     "context_after": "。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 196,
+     "to": 202,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2102.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2246,
+   "file": "datasets/kangxi-gold/annotations/2246.gj",
+   "status": "draft",
+   "before_sha256": "7f6d939b62be81c05746df75608b9701f5313fbfcd44bded20a5983d14b9c7d7",
+   "after_sha256": "40f8ba155446686d8d2f2366118e813a4da471fb72d1f069a27f2746a92185df",
+   "bytes_before": 1694,
+   "bytes_after": 1686,
+   "chars_before": 623,
+   "chars_after": 620,
+   "replacements": [
+    {
+     "line": 27,
+     "column": 8,
+     "before": "〈口攴〉",
+     "after": "𭇅",
+     "codepoint": "U+2D1C5",
+     "category": "B",
+     "ids": "⿰口攴",
+     "context_after": "行喘息也，或作𭇅。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 182,
+     "to": 186,
+     "insert": "𭇅"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2246.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2272,
+   "file": "datasets/kangxi-gold/annotations/2272.gj",
+   "status": "draft",
+   "before_sha256": "e7b96d1bf419efe3680ff3ca7eab6cae04d4c26b17d1687f6f5e7bab0fa15b17",
+   "after_sha256": "32f717362b42dc908c240495d52b421c323493eb68324922375add970fbd5298",
+   "bytes_before": 1793,
+   "bytes_after": 1785,
+   "chars_before": 644,
+   "chars_after": 641,
+   "replacements": [
+    {
+     "line": 34,
+     "column": 20,
+     "before": "〈方亶〉",
+     "after": "𭥆",
+     "codepoint": "U+2D946",
+     "category": "B",
+     "ids": "⿰方亶",
+     "context_after": "　又【儀禮·聘禮】斂𭥆。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 398,
+     "to": 402,
+     "insert": "𭥆"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2272.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2289,
+   "file": "datasets/kangxi-gold/annotations/2289.gj",
+   "status": "draft",
+   "before_sha256": "08f0c62d26de72c22fddf0297e4e54385ca536eaab388ebbf70ee852890e6a0c",
+   "after_sha256": "caa84189cde2ddbaed4b876cf045202775242d367ba4959263080fc786878eda",
+   "bytes_before": 1608,
+   "bytes_after": 1599,
+   "chars_before": 610,
+   "chars_after": 607,
+   "replacements": [
+    {
+     "line": 16,
+     "column": 1,
+     "before": "〈各戈〉",
+     "after": "",
+     "codepoint": "U+E733",
+     "category": "D",
+     "ids": "⿰各戈",
+     "context_after": "。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 142,
+     "to": 146,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2289.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2497,
+   "file": "datasets/kangxi-gold/annotations/2497.gj",
+   "status": "draft",
+   "before_sha256": "808cea8f81893dd6d15efb0772fe812a9f1ab1e6a976d502c731c78854477b6a",
+   "after_sha256": "6a7d247594d46c122b99f6a2505b1ab0dad8775a21ae602cecc234fbd860afaf",
+   "bytes_before": 1660,
+   "bytes_after": 1652,
+   "chars_before": 591,
+   "chars_after": 588,
+   "replacements": [
+    {
+     "line": 33,
+     "column": 24,
+     "before": "〈天天〉",
+     "after": "𭑈",
+     "codepoint": "U+2D448",
+     "category": "B",
+     "ids": "⿰天天",
+     "context_after": "，斫其枝爲道記識也。𭑈蓋其斫"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 371,
+     "to": 375,
+     "insert": "𭑈"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2497.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2656,
+   "file": "datasets/kangxi-gold/annotations/2656.gj",
+   "status": "draft",
+   "before_sha256": "8ec9ad6b765ee20dc648bfe1ad04a3b5488afcdc36d379332f24440d3babb32d",
+   "after_sha256": "c8cacbc4afad81bdb9f1d519409848d4c539f19a7f7fb607aa55b3e398536a3f",
+   "bytes_before": 1561,
+   "bytes_after": 1552,
+   "chars_before": 581,
+   "chars_after": 578,
+   "replacements": [
+    {
+     "line": 5,
+     "column": 3,
+     "before": "〈木䕏〉",
+     "after": "",
+     "codepoint": "U+E734",
+     "category": "D",
+     "ids": "⿰木䕏",
+     "context_after": "本作，俗省作檥。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 38,
+     "to": 42,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2656.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2725,
+   "file": "datasets/kangxi-gold/annotations/2725.gj",
+   "status": "draft",
+   "before_sha256": "7bd8096b6274422014bf1324ffd53ab2125888fe4774e3cf320d83f7d689dc0b",
+   "after_sha256": "58e8b00861662c3334c102aae65d0eb47979744f03d22bdc81152d24d32c08f8",
+   "bytes_before": 1548,
+   "bytes_after": 1537,
+   "chars_before": 566,
+   "chars_after": 562,
+   "replacements": [
+    {
+     "line": 6,
+     "column": 14,
+     "before": "〈穴下臼〉",
+     "after": "𮃼",
+     "codepoint": "U+2E0FC",
+     "category": "B",
+     "ids": "⿱穴臼",
+     "context_after": "惰。　又【博雅】欿，𮃼坑也。同坎。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 55,
+     "to": 60,
+     "insert": "𮃼"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2725.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2734,
+   "file": "datasets/kangxi-gold/annotations/2734.gj",
+   "status": "draft",
+   "before_sha256": "6ded20c77cbe4ee1a9839631c6ffc31873547bcacc882a37d4ab690e38a87957",
+   "after_sha256": "47087f10a0112e61db4917faeddaa8aa95d68b530a022adf6c728b3b9815875e",
+   "bytes_before": 1633,
+   "bytes_after": 1623,
+   "chars_before": 590,
+   "chars_after": 587,
+   "replacements": [
+    {
+     "line": 40,
+     "column": 7,
+     "before": "〈𡏳欠〉",
+     "after": "",
+     "codepoint": "U+E735",
+     "category": "D",
+     "ids": "⿰𡏳欠",
+     "context_after": "【說文】本作。籀文作"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 425,
+     "to": 430,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2734.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2741,
+   "file": "datasets/kangxi-gold/annotations/2741.gj",
+   "status": "draft",
+   "before_sha256": "26802e9fd60e705ced18b532c9c75b40fadd45a5a055e2223691ee1057916473",
+   "after_sha256": "5d11f40b25e38f669f644dfb1f8f59d7e32a409935dea155094d1586e8548295",
+   "bytes_before": 1688,
+   "bytes_after": 1680,
+   "chars_before": 634,
+   "chars_after": 631,
+   "replacements": [
+    {
+     "line": 49,
+     "column": 5,
+     "before": "〈女歡〉",
+     "after": "𱙴",
+     "codepoint": "U+31674",
+     "category": "C",
+     "ids": "⿰女歡",
+     "context_after": "孉。亦作𱙴。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 585,
+     "to": 589,
+     "insert": "𱙴"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2741.jsonl",
+    "exists": true,
+    "records": 14,
+    "last_hash": "26802e9fd60e705ced18b532c9c75b40fadd45a5a055e2223691ee1057916473",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 2749,
+   "file": "datasets/kangxi-gold/annotations/2749.gj",
+   "status": "draft",
+   "before_sha256": "176c63e393a896e0d82339bc544224db554856b5e5276ab3db8b49630f6443ea",
+   "after_sha256": "8d27dfbc7e357e3b5628b55162d3d341ae071f90940c43607de65351b4aa91ee",
+   "bytes_before": 1624,
+   "bytes_after": 1612,
+   "chars_before": 585,
+   "chars_after": 581,
+   "replacements": [
+    {
+     "line": 16,
+     "column": 3,
+     "before": "〈牛下匕〉",
+     "after": "",
+     "codepoint": "U+E736",
+     "category": "D",
+     "ids": "⿱牛匕",
+     "context_after": "亦作。○按𣥅卽此"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 143,
+     "to": 148,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2749.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2765,
+   "file": "datasets/kangxi-gold/annotations/2765.gj",
+   "status": "draft",
+   "before_sha256": "4a202b42eb2d119b7d8885971b1ff231c7e3969950fb0b896bec3cf5b865090c",
+   "after_sha256": "105efa5f80ef30366af4e96d742b1e7fdd2c05803d28f020af19f9649f419cf8",
+   "bytes_before": 762,
+   "bytes_after": 732,
+   "chars_before": 283,
+   "chars_after": 273,
+   "replacements": [
+    {
+     "line": 26,
+     "column": 2,
+     "before": "〈去來〉",
+     "after": "𫨬",
+     "codepoint": "U+2BA2C",
+     "category": "B",
+     "ids": "⿰去來",
+     "context_after": "作𫨬。"
+    },
+    {
+     "line": 26,
+     "column": 6,
+     "before": "〈𠂤來〉",
+     "after": "",
+     "codepoint": "U+E737",
+     "category": "D",
+     "ids": "⿰𠂤來",
+     "context_after": "作𫨬。"
+    },
+    {
+     "line": 33,
+     "column": 1,
+     "before": "〈䜌下正〉",
+     "after": "",
+     "codepoint": "U+E738",
+     "category": "D",
+     "ids": "⿱䜌正",
+     "context_after": "。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 270,
+     "to": 275,
+     "insert": ""
+    },
+    {
+     "from": 226,
+     "to": 231,
+     "insert": ""
+    },
+    {
+     "from": 222,
+     "to": 226,
+     "insert": "𫨬"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2765.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2766,
+   "file": "datasets/kangxi-gold/annotations/2766.gj",
+   "status": "draft",
+   "before_sha256": "7f310c8eeb4721e33a8bb7b712c3077c8000f91c46b022c50c16dc333dd73220",
+   "after_sha256": "9c03d434c25141f24568074dbb2499e02c13632a83ecf1d4d79ce4c093b66cb1",
+   "bytes_before": 1584,
+   "bytes_after": 1576,
+   "chars_before": 603,
+   "chars_after": 600,
+   "replacements": [
+    {
+     "line": 60,
+     "column": 8,
+     "before": "〈丂丂〉",
+     "after": "𰀇",
+     "codepoint": "U+30007",
+     "category": "C",
+     "ids": "⿰丂丂",
+     "context_after": "【楊愼外集】作𰀇塗，誤。　又【集韻】"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 604,
+     "to": 608,
+     "insert": "𰀇"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2766.jsonl",
+    "exists": true,
+    "records": 10,
+    "last_hash": "7f310c8eeb4721e33a8bb7b712c3077c8000f91c46b022c50c16dc333dd73220",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 2768,
+   "file": "datasets/kangxi-gold/annotations/2768.gj",
+   "status": "draft",
+   "before_sha256": "4adac44002ba585db47961d02433e6e4722aeea212d14c1661b08e63d43cda74",
+   "after_sha256": "25b26a640d0de923a220c16d7203cd7c82d0097bac7880ceefbf5d1cb70e3005",
+   "bytes_before": 1548,
+   "bytes_after": 1537,
+   "chars_before": 566,
+   "chars_after": 562,
+   "replacements": [
+    {
+     "line": 32,
+     "column": 6,
+     "before": "〈巛下歺〉",
+     "after": "𭗿",
+     "codepoint": "U+2D5FF",
+     "category": "B",
+     "ids": "⿱巛歺",
+     "context_after": "【集韻】作𭗿，逆乙"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 258,
+     "to": 263,
+     "insert": "𭗿"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2768.jsonl",
+    "exists": true,
+    "records": 3,
+    "last_hash": "4adac44002ba585db47961d02433e6e4722aeea212d14c1661b08e63d43cda74",
+    "chain_matches_file": true
+   }
+  },
+  {
+   "page": 2803,
+   "file": "datasets/kangxi-gold/annotations/2803.gj",
+   "status": "draft",
+   "before_sha256": "84fb66b6692aed1409a4b0f9b3425e53f79f0b85d4b6644e4542800693cf14dc",
+   "after_sha256": "44d1b4312600527dbb30ea2ba3863f75effa4433c95735d93571489bdf54debd",
+   "bytes_before": 1764,
+   "bytes_after": 1751,
+   "chars_before": 653,
+   "chars_after": 649,
+   "replacements": [
+    {
+     "line": 26,
+     "column": 7,
+     "before": "〈𣪫下心〉",
+     "after": "",
+     "codepoint": "U+E722",
+     "category": "D",
+     "ids": "⿱𣪫心",
+     "context_after": "【集韻】或作、𣣈。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 314,
+     "to": 320,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2803.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2841,
+   "file": "datasets/kangxi-gold/annotations/2841.gj",
+   "status": "draft",
+   "before_sha256": "f0b3f67a36397d889b3e3779bd42545fa55142f38623f3bd5fda5049b262409b",
+   "after_sha256": "0a382fefe6f34fefc5d36700a78cb2147feae5ae10495cff75a6aa0203cbb3da",
+   "bytes_before": 1596,
+   "bytes_after": 1588,
+   "chars_before": 596,
+   "chars_after": 593,
+   "replacements": [
+    {
+     "line": 13,
+     "column": 4,
+     "before": "〈羊毛〉",
+     "after": "𱻋",
+     "codepoint": "U+31ECB",
+     "category": "C",
+     "ids": "⿰羊毛",
+     "context_after": "音箋。𱻋屬。"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 124,
+     "to": 128,
+     "insert": "𱻋"
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2841.jsonl",
+    "exists": false,
+    "records": 0,
+    "last_hash": null,
+    "chain_matches_file": false
+   }
+  },
+  {
+   "page": 2937,
+   "file": "datasets/kangxi-gold/annotations/2937.gj",
+   "status": "draft",
+   "before_sha256": "619d6777d240022dc799ba8473681b3efbf8cb7c8e4d86357a6bbbc8a5ca96a1",
+   "after_sha256": "d9597c5cada117ed985526162b4d848e846bcd0dc9bad41b3d288164269e13b3",
+   "bytes_before": 1748,
+   "bytes_after": 1739,
+   "chars_before": 650,
+   "chars_after": 647,
+   "replacements": [
+    {
+     "line": 25,
+     "column": 21,
+     "before": "〈氵㕣〉",
+     "after": "",
+     "codepoint": "U+E739",
+     "category": "D",
+     "ids": "⿰氵⿱八口",
+     "context_after": "　又【集韻】沇，古作，卽沿"
+    }
+   ],
+   "relocated": [],
+   "ops": [
+    {
+     "from": 299,
+     "to": 303,
+     "insert": ""
+    }
+   ],
+   "history": {
+    "file": "datasets/kangxi-gold/edit-history/2937.jsonl",
+    "exists": true,
+    "records": 2,
+    "last_hash": "619d6777d240022dc799ba8473681b3efbf8cb7c8e4d86357a6bbbc8a5ca96a1",
+    "chain_matches_file": true
+   }
+  }
+ ]
+}

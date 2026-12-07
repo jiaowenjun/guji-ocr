@@ -1,0 +1,229 @@
+{
+ "rows": [
+  {
+   "cp": 206662,
+   "family": "GujiPlane2",
+   "single": {
+    "24": {
+     "ink_px": 133,
+     "bbox_wh": [
+      22,
+      23
+     ],
+     "bits": null
+    },
+    "40": {
+     "ink_px": 386,
+     "bbox_wh": [
+      38,
+      38
+     ],
+     "bits": null
+    },
+    "72": {
+     "ink_px": 1065,
+     "bbox_wh": [
+      66,
+      67
+     ],
+     "bits": null
+    },
+    "220": {
+     "ink_px": 8386,
+     "bbox_wh": [
+      202,
+      203
+     ]
+    }
+   },
+   "stacked": {
+    "ink_px": 386,
+    "bbox_wh": [
+     38,
+     38
+    ],
+    "bits": null
+   },
+   "loaded": [
+    "loaded"
+   ],
+   "expected_iou_220": 0.8892,
+   "expected_chamfer_220": 0.058,
+   "stack_equals_single_40": true,
+   "page_ink": {
+    "vertical_40": 370,
+    "horizontal_40": 386,
+    "horizontal_220": 8390
+   },
+   "pass": true
+  },
+  {
+   "cp": 202667,
+   "family": "GujiPlane2",
+   "single": {
+    "24": {
+     "ink_px": 183,
+     "bbox_wh": [
+      24,
+      23
+     ],
+     "bits": null
+    },
+    "40": {
+     "ink_px": 518,
+     "bbox_wh": [
+      39,
+      39
+     ],
+     "bits": null
+    },
+    "72": {
+     "ink_px": 1408,
+     "bbox_wh": [
+      70,
+      71
+     ],
+     "bits": null
+    },
+    "220": {
+     "ink_px": 10988,
+     "bbox_wh": [
+      214,
+      213
+     ]
+    }
+   },
+   "stacked": {
+    "ink_px": 518,
+    "bbox_wh": [
+     39,
+     39
+    ],
+    "bits": null
+   },
+   "loaded": [
+    "loaded"
+   ],
+   "expected_iou_220": 0.8037,
+   "expected_chamfer_220": 0.113,
+   "stack_equals_single_40": true,
+   "page_ink": {
+    "vertical_40": 457,
+    "horizontal_40": 517,
+    "horizontal_220": 10989
+   },
+   "pass": true
+  },
+  {
+   "cp": 196615,
+   "family": "GujiPlane2",
+   "single": {
+    "24": {
+     "ink_px": 105,
+     "bbox_wh": [
+      22,
+      20
+     ],
+     "bits": null
+    },
+    "40": {
+     "ink_px": 297,
+     "bbox_wh": [
+      38,
+      34
+     ],
+     "bits": null
+    },
+    "72": {
+     "ink_px": 877,
+     "bbox_wh": [
+      68,
+      61
+     ],
+     "bits": null
+    },
+    "220": {
+     "ink_px": 6709,
+     "bbox_wh": [
+      207,
+      184
+     ]
+    }
+   },
+   "stacked": {
+    "ink_px": 297,
+    "bbox_wh": [
+     38,
+     34
+    ],
+    "bits": null
+   },
+   "loaded": [
+    "loaded"
+   ],
+   "expected_iou_220": 0.7131,
+   "expected_chamfer_220": 0.199,
+   "stack_equals_single_40": true,
+   "page_ink": {
+    "vertical_40": 303,
+    "horizontal_40": 299,
+    "horizontal_220": 6714
+   },
+   "pass": true
+  }
+ ],
+ "faces": [
+  [
+   "GujiLarge",
+   "unloaded"
+  ],
+  [
+   "GujiPlane0",
+   "loaded"
+  ],
+  [
+   "GujiPlane2",
+   "loaded"
+  ],
+  [
+   "GujiPlaneF",
+   "unloaded"
+  ]
+ ],
+ "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+ "platform": "MacIntel",
+ "page": {
+  "v": [
+   370,
+   457,
+   303
+  ],
+  "h": [
+   386,
+   517,
+   299
+  ],
+  "b": [
+   8390,
+   10989,
+   6714
+  ],
+  "size": [
+   3000,
+   1300
+  ],
+  "devicePixelRatio": 1
+ },
+ "check": {
+  "stack": "\"GujiPlane0\", \"GujiPlane2\", \"GujiPlaneF\", \"中华书局宋体00平面\", \"中华书局宋体02平面\", \"中华书局宋体15平面\", \"HanaMinA\", serif",
+  "cache_stamps": [
+   "001026-2bd6e-2e85-2023f-23c9d-201dd-20aa5-2c1cc-2174f-21d4f-21d13-24548-2845f-e816-2356a-22ff9",
+   "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1",
+   "u313bc-1-u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1-u32746-1-u317ab-1-u30007-1",
+   null
+  ],
+  "passed": 3,
+  "total": 3,
+  "errors": []
+ }
+}

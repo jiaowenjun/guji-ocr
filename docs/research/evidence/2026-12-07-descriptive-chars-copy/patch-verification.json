@@ -1,0 +1,304 @@
+{
+ "event": "2026-12-07-descriptive-chars-copy",
+ "spec": "docs/font-replenishment-spec.md §4.3",
+ "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+ "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane2.ttf.e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd.ttf",
+ "targets": {},
+ "all_passed": true,
+ "sha256_after": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+ "bytes_after": 39850136,
+ "cmap_before": 61234,
+ "cmap_after": 61237,
+ "glyph_order_before": 61235,
+ "glyph_order_after": 61238,
+ "added_code_points": [
+  "U+30007",
+  "U+317AB",
+  "U+32746"
+ ],
+ "added_are_exactly_the_targets": true,
+ "glyph_order_is_old_plus_new_names": true,
+ "appended_glyph_names_in_write_order": [
+  "u32746",
+  "u317AB",
+  "u30007"
+ ],
+ "existing_glyphs_byte_identical": true,
+ "existing_metrics_identical": true,
+ "existing_cmap_entries_kept": true,
+ "tables_unchanged": true,
+ "units_per_em": 1024,
+ "num_glyphs_equals_order": true,
+ "new_glyphs": {
+  "U+32746": {
+   "name": "u32746",
+   "ids": "⿰山不",
+   "donor": "guji-planef.ttf U+F0017",
+   "donor_glyph_name": "uF0017",
+   "contours": 3,
+   "points": 100,
+   "instruction_bytes": 22,
+   "box": [
+    41,
+    -118,
+    984,
+    826
+   ],
+   "hmtx": [
+    1024,
+    41
+   ],
+   "glyph_sha256": "95de751376c39120e919db39af0744d356fc92e511fb135b1841f711746925bd",
+   "donor_glyph_sha256": "95de751376c39120e919db39af0744d356fc92e511fb135b1841f711746925bd",
+   "byte_identical_to_donor_glyph": true,
+   "replay_from_recipe_identical": true,
+   "metrics_as_recipe_and_donor": true,
+   "frozen_recipe_equals_package": true,
+   "chamfer": 1.908,
+   "chamfer_gate": 2.5,
+   "gate_held": true
+  },
+  "U+317AB": {
+   "name": "u317AB",
+   "ids": "⿰忄柬",
+   "donor": "guji-plane2.ttf U+2F8A4",
+   "donor_glyph_name": "u2F8A4",
+   "contours": 8,
+   "points": 182,
+   "instruction_bytes": 38,
+   "box": [
+    11,
+    -136,
+    1011,
+    855
+   ],
+   "hmtx": [
+    1024,
+    11
+   ],
+   "glyph_sha256": "2e309736bf9d04a1905dd48bea4db5e2c7a03f44dc2e2fc803e6f7ed0fb3f713",
+   "donor_glyph_sha256": "2e309736bf9d04a1905dd48bea4db5e2c7a03f44dc2e2fc803e6f7ed0fb3f713",
+   "byte_identical_to_donor_glyph": true,
+   "replay_from_recipe_identical": true,
+   "metrics_as_recipe_and_donor": true,
+   "frozen_recipe_equals_package": true,
+   "chamfer": 1.51,
+   "chamfer_gate": 2.0,
+   "gate_held": true
+  },
+  "U+30007": {
+   "name": "u30007",
+   "ids": "⿰丂丂",
+   "donor": "guji-planef.ttf U+F708C",
+   "donor_glyph_name": "uF708C",
+   "contours": 2,
+   "points": 84,
+   "instruction_bytes": 18,
+   "box": [
+    29,
+    -85,
+    990,
+    771
+   ],
+   "hmtx": [
+    1024,
+    29
+   ],
+   "glyph_sha256": "ffdda9f327fdfd5f2dd96f32d95a52ac735ed2459de8f6fc70d5656d6613ba60",
+   "donor_glyph_sha256": "ffdda9f327fdfd5f2dd96f32d95a52ac735ed2459de8f6fc70d5656d6613ba60",
+   "byte_identical_to_donor_glyph": true,
+   "replay_from_recipe_identical": true,
+   "metrics_as_recipe_and_donor": true,
+   "frozen_recipe_equals_package": true,
+   "chamfer": 2.799,
+   "chamfer_gate": 3.5,
+   "gate_held": true
+  }
+ },
+ "every_new_glyph_is_its_donor_glyph": true,
+ "final_file_is_the_last_write": true,
+ "writes_in_page_order": true,
+ "passed": true,
+ "tool_results": {
+  "dry-run": [
+   {
+    "name": "32746",
+    "code": "U+32746",
+    "ids": "⿰山不",
+    "page": 1473,
+    "mode": "dry-run",
+    "cmd": "python3 tools/fonts/guji_std_patch.py --cp 32746 --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u32746-songti-v1.json --cache-version 32746-1-317ab-1-30007-1 --dry-run",
+    "returncode": 0,
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u32746-songti-v1.json",
+     "sha256_before": "e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd",
+     "sha256_after": "e56ef10cfcccda233af6062975a0d4c1167f8fde1be7bd9f534ad751e37cfcc0",
+     "bytes_before": 39848872,
+     "bytes_after": 39849224,
+     "chamfer": 1.908,
+     "chamfer_gate": 2.5,
+     "cmap_before": 61234,
+     "cmap_after": 61235,
+     "other_glyphs_and_metrics_unchanged": true,
+     "code": "U+32746"
+    },
+    "tail": [
+     "{\"font\": \"apps/guji-preview-grid/public/fonts/guji-plane2.ttf\", \"scheme\": \"compose\", \"source\": \"tools/fonts/sources/u32746-songti-v1.json\", \"cp\": \"U+32746\", \"sha256_before\": \"e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd\", \"sha256_after\": \"e56ef10cfcccda233af6062975a0d4c1167f8fde1be7bd9f534ad751e37cfcc0\", \"bytes_before\": 39848872, \"bytes_after\": 39849224, \"chamfer\": 1.908, \"chamfer_gate\": 2.5, \"cmap_before\": 61234, \"cmap_after\": 61235, \"other_glyphs_and_metrics_unchanged\": true}",
+     "干跑通过；字体与流水均未写入。"
+    ],
+    "stderr": "'created' timestamp out of range; ignoring top bytes\n'created' timestamp seems very low; regarding as unix timestamp"
+   },
+   {
+    "name": "317ab",
+    "code": "U+317AB",
+    "ids": "⿰忄柬",
+    "page": 1945,
+    "mode": "dry-run",
+    "cmd": "python3 tools/fonts/guji_std_patch.py --cp 317AB --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u317ab-songti-v1.json --cache-version 32746-1-317ab-1-30007-1 --dry-run",
+    "returncode": 0,
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u317ab-songti-v1.json",
+     "sha256_before": "e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd",
+     "sha256_after": "56de00ac95a229a97c32e8003b52885640bc4d4d66d68bc897a035ae2883a3b5",
+     "bytes_before": 39848872,
+     "bytes_after": 39849480,
+     "chamfer": 1.51,
+     "chamfer_gate": 2.0,
+     "cmap_before": 61234,
+     "cmap_after": 61235,
+     "other_glyphs_and_metrics_unchanged": true,
+     "code": "U+317AB"
+    },
+    "tail": [
+     "{\"font\": \"apps/guji-preview-grid/public/fonts/guji-plane2.ttf\", \"scheme\": \"compose\", \"source\": \"tools/fonts/sources/u317ab-songti-v1.json\", \"cp\": \"U+317AB\", \"sha256_before\": \"e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd\", \"sha256_after\": \"56de00ac95a229a97c32e8003b52885640bc4d4d66d68bc897a035ae2883a3b5\", \"bytes_before\": 39848872, \"bytes_after\": 39849480, \"chamfer\": 1.51, \"chamfer_gate\": 2.0, \"cmap_before\": 61234, \"cmap_after\": 61235, \"other_glyphs_and_metrics_unchanged\": true}",
+     "干跑通过；字体与流水均未写入。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "30007",
+    "code": "U+30007",
+    "ids": "⿰丂丂",
+    "page": 2766,
+    "mode": "dry-run",
+    "cmd": "python3 tools/fonts/guji_std_patch.py --cp 30007 --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u30007-songti-v1.json --cache-version 32746-1-317ab-1-30007-1 --dry-run",
+    "returncode": 0,
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u30007-songti-v1.json",
+     "sha256_before": "e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd",
+     "sha256_after": "a4350a2d8f688d49cfcc36950b20f7cf084f07d7d71cfb6198477a3eef00c332",
+     "bytes_before": 39848872,
+     "bytes_after": 39849176,
+     "chamfer": 2.799,
+     "chamfer_gate": 3.5,
+     "cmap_before": 61234,
+     "cmap_after": 61235,
+     "other_glyphs_and_metrics_unchanged": true,
+     "code": "U+30007"
+    },
+    "tail": [
+     "{\"font\": \"apps/guji-preview-grid/public/fonts/guji-plane2.ttf\", \"scheme\": \"compose\", \"source\": \"tools/fonts/sources/u30007-songti-v1.json\", \"cp\": \"U+30007\", \"sha256_before\": \"e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd\", \"sha256_after\": \"a4350a2d8f688d49cfcc36950b20f7cf084f07d7d71cfb6198477a3eef00c332\", \"bytes_before\": 39848872, \"bytes_after\": 39849176, \"chamfer\": 2.799, \"chamfer_gate\": 3.5, \"cmap_before\": 61234, \"cmap_after\": 61235, \"other_glyphs_and_metrics_unchanged\": true}",
+     "干跑通过；字体与流水均未写入。"
+    ],
+    "stderr": "'created' timestamp out of range; ignoring top bytes\n'created' timestamp seems very low; regarding as unix timestamp"
+   }
+  ],
+  "patch-results": [
+   {
+    "name": "32746",
+    "code": "U+32746",
+    "ids": "⿰山不",
+    "page": 1473,
+    "mode": "write",
+    "cmd": "python3 tools/fonts/guji_std_patch.py --cp 32746 --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u32746-songti-v1.json --cache-version 32746-1-317ab-1-30007-1",
+    "returncode": 0,
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u32746-songti-v1.json",
+     "sha256_before": "e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd",
+     "sha256_after": "e56ef10cfcccda233af6062975a0d4c1167f8fde1be7bd9f534ad751e37cfcc0",
+     "bytes_before": 39848872,
+     "bytes_after": 39849224,
+     "chamfer": 1.908,
+     "chamfer_gate": 2.5,
+     "cmap_before": 61234,
+     "cmap_after": 61235,
+     "other_glyphs_and_metrics_unchanged": true,
+     "code": "U+32746"
+    },
+    "tail": [
+     "{\"font\": \"apps/guji-preview-grid/public/fonts/guji-plane2.ttf\", \"scheme\": \"compose\", \"source\": \"tools/fonts/sources/u32746-songti-v1.json\", \"cp\": \"U+32746\", \"sha256_before\": \"e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd\", \"sha256_after\": \"e56ef10cfcccda233af6062975a0d4c1167f8fde1be7bd9f534ad751e37cfcc0\", \"bytes_before\": 39848872, \"bytes_after\": 39849224, \"chamfer\": 1.908, \"chamfer_gate\": 2.5, \"cmap_before\": 61234, \"cmap_after\": 61235, \"other_glyphs_and_metrics_unchanged\": true}",
+     "已写入 apps/guji-preview-grid/public/fonts/guji-plane2.ttf（标准码位 U+32746）；机器流水已追加。"
+    ],
+    "stderr": "'created' timestamp out of range; ignoring top bytes\n'created' timestamp seems very low; regarding as unix timestamp"
+   },
+   {
+    "name": "317ab",
+    "code": "U+317AB",
+    "ids": "⿰忄柬",
+    "page": 1945,
+    "mode": "write",
+    "cmd": "python3 tools/fonts/guji_std_patch.py --cp 317AB --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u317ab-songti-v1.json --cache-version 32746-1-317ab-1-30007-1",
+    "returncode": 0,
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u317ab-songti-v1.json",
+     "sha256_before": "e56ef10cfcccda233af6062975a0d4c1167f8fde1be7bd9f534ad751e37cfcc0",
+     "sha256_after": "976c723894f49055cfb019f0692e66d5a4a8e99c7b9fec97d670927f244e740c",
+     "bytes_before": 39849224,
+     "bytes_after": 39849832,
+     "chamfer": 1.51,
+     "chamfer_gate": 2.0,
+     "cmap_before": 61235,
+     "cmap_after": 61236,
+     "other_glyphs_and_metrics_unchanged": true,
+     "code": "U+317AB"
+    },
+    "tail": [
+     "{\"font\": \"apps/guji-preview-grid/public/fonts/guji-plane2.ttf\", \"scheme\": \"compose\", \"source\": \"tools/fonts/sources/u317ab-songti-v1.json\", \"cp\": \"U+317AB\", \"sha256_before\": \"e56ef10cfcccda233af6062975a0d4c1167f8fde1be7bd9f534ad751e37cfcc0\", \"sha256_after\": \"976c723894f49055cfb019f0692e66d5a4a8e99c7b9fec97d670927f244e740c\", \"bytes_before\": 39849224, \"bytes_after\": 39849832, \"chamfer\": 1.51, \"chamfer_gate\": 2.0, \"cmap_before\": 61235, \"cmap_after\": 61236, \"other_glyphs_and_metrics_unchanged\": true}",
+     "已写入 apps/guji-preview-grid/public/fonts/guji-plane2.ttf（标准码位 U+317AB）；机器流水已追加。"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "30007",
+    "code": "U+30007",
+    "ids": "⿰丂丂",
+    "page": 2766,
+    "mode": "write",
+    "cmd": "python3 tools/fonts/guji_std_patch.py --cp 30007 --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --source tools/fonts/sources/u30007-songti-v1.json --cache-version 32746-1-317ab-1-30007-1",
+    "returncode": 0,
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/u30007-songti-v1.json",
+     "sha256_before": "976c723894f49055cfb019f0692e66d5a4a8e99c7b9fec97d670927f244e740c",
+     "sha256_after": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+     "bytes_before": 39849832,
+     "bytes_after": 39850136,
+     "chamfer": 2.799,
+     "chamfer_gate": 3.5,
+     "cmap_before": 61236,
+     "cmap_after": 61237,
+     "other_glyphs_and_metrics_unchanged": true,
+     "code": "U+30007"
+    },
+    "tail": [
+     "{\"font\": \"apps/guji-preview-grid/public/fonts/guji-plane2.ttf\", \"scheme\": \"compose\", \"source\": \"tools/fonts/sources/u30007-songti-v1.json\", \"cp\": \"U+30007\", \"sha256_before\": \"976c723894f49055cfb019f0692e66d5a4a8e99c7b9fec97d670927f244e740c\", \"sha256_after\": \"b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b\", \"bytes_before\": 39849832, \"bytes_after\": 39850136, \"chamfer\": 2.799, \"chamfer_gate\": 3.5, \"cmap_before\": 61236, \"cmap_after\": 61237, \"other_glyphs_and_metrics_unchanged\": true}",
+     "已写入 apps/guji-preview-grid/public/fonts/guji-plane2.ttf（标准码位 U+30007）；机器流水已追加。"
+    ],
+    "stderr": "'created' timestamp out of range; ignoring top bytes\n'created' timestamp seems very low; regarding as unix timestamp"
+   }
+  ]
+ },
+ "sha256_before": "e50f2189c871929a687e4e64ce630f90ac90354a202fbad6967a02c2b03496cd",
+ "bytes_before": 39848872
+}
