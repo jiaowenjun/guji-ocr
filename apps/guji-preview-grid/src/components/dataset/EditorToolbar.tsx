@@ -2,7 +2,7 @@
 import { CheckCheck, Heading, MessageSquareText, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function EditorToolbar({ loaded, canFormat, canReset, onFormat, onAdvance, onComment, onInsertHeading, onReset }: {
+export function EditorToolbar({ loaded, canFormat, canReset, onFormat, onAdvance, onComment, onTitleMarks, onInsertHeading, onReset }: {
   /** 本页文本已取到 */
   loaded: boolean;
   /** 写盘在途、加页相关的步骤在跑时，格式化的两个入口都停用 */
@@ -11,6 +11,7 @@ export function EditorToolbar({ loaded, canFormat, canReset, onFormat, onAdvance
   onFormat: () => void;
   onAdvance: () => void;
   onComment: () => void;
+  onTitleMarks: () => void;
   /** 只在真能插标题行时给（页首第一个字头是部首、前面还没有标题行），否则不显示按钮 */
   onInsertHeading?: () => void;
   onReset: () => void;
@@ -46,6 +47,15 @@ export function EditorToolbar({ loaded, canFormat, canReset, onFormat, onAdvance
       >
         <MessageSquareText data-icon="inline-start" />
         注释
+      </Button>
+      <Button
+        size="sm"
+        variant="outline"
+        disabled={!loaded}
+        onClick={onTitleMarks}
+        title="书名号归一化：把本页成对的 《书名》 换成标准写法 【书名】（站点转录把书名写作《》，原书里是黑框）。整页一起换，注释里的不动；撤销一步还原。【】框里的、没有配对另一半的书名号不算成对，不动，提示里报数。「格式化」不做这一步"
+      >
+        《》→【】
       </Button>
       {onInsertHeading ? (
         <Button

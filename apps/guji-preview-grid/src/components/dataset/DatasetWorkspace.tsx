@@ -35,6 +35,7 @@ import { ScanImage } from "./ScanImage";
 import { ScanRingLayer } from "./ScanRingLayer";
 import { StarHintedMatrix } from "./StarHintedMatrix";
 import { tailKey, type TailHint } from "./tail-hint";
+import { planTitleMarks } from "./title-marks";
 import { layoutText, usePagePreviews } from "./use-page-previews";
 import { useScanGrid } from "./use-scan-grid";
 
@@ -171,6 +172,20 @@ export function DatasetWorkspace({
     }
     editor.insertTextAt(plan.inserts, COMMENT_MARK, plan.caret, "input.comment");
   };
+  // 工具栏「《》→【】」（书名号归一化）：本页成对的书名号换成书名框（逐处方案见 title-marks.ts；不成对的不动，提示里报数）。
+  // 全文取编辑器此刻的状态；走编辑器事务，整页一次换完、撤销一次还原。光标留在原处。没有可换的只提示
+  const titleMarks = () => {
+    const editor = editorRef.current;
+    const snap = editor?.snapshot();
+    if (!editor || !snap) return;
+    const plan = planTitleMarks(snap.doc);
+    if (plan.kind === "skip") {
+      toast(`@${page} ${plan.reason}`);
+      return;
+    }
+    editor.replaceAt(plan.ops, "input.title-marks");
+    toast.success(`@${page} 《》→【】 ${plan.count} 处${plan.left ? `；${plan.left} 个不成对的《》没换` : ""}`);
+  };
   // 插入部题行：按钮只在真能插时出现（页首第一个字头是部首、前面还没有标题行），点击即插入
   const heading = text !== undefined ? planHeadingInsertion(text) : null;
   const insertHeading = heading?.kind === "insert"
@@ -305,6 +320,7 @@ export function DatasetWorkspace({
             onFormat={format}
             onAdvance={advance}
             onComment={comment}
+            onTitleMarks={titleMarks}
             onInsertHeading={insertHeading}
             onReset={onReset}
           />

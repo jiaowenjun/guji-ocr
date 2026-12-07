@@ -5,6 +5,7 @@ import { EditorView, keymap } from "@codemirror/view";
 import { Transaction } from "@codemirror/state";
 import { syntaxHighlighting } from "@codemirror/language";
 import { changesOf, type DocChange } from "./changes";
+import type { EditOp } from "./edit-ops";
 import { gujiHighlight, gujiLanguage } from "./guji-language";
 import { gujiKeymap } from "./keymap";
 import { gujiInlineHints, inlineHintsOf, type InlineHint } from "./inline-hints";
@@ -24,6 +25,9 @@ export interface GujiEditorHandle {
   /** 在若干位置各插入同一段文本：一次改动，撤销一步还原；位置按当前文档范围截取，同一处只插一次。
    *  caret 是做完后光标的位置（按改后的文本算）；event 是这次改动的事件名 */
   insertTextAt(positions: readonly number[], text: string, caret: number, event: string): void;
+  /** 在若干处各做一次替换：一次改动，撤销一步还原。ops 的位置都按当前文档算、互不重叠，先后无关；
+   *  光标留在原处、视口不滚（整页的改动与光标在哪无关）。event 是这次改动的事件名 */
+  replaceAt(ops: readonly EditOp[], event: string): void;
 }
 
 export function GujiEditor({
@@ -99,6 +103,16 @@ export function GujiEditor({
         selection: { anchor: Math.max(0, Math.min(caret, limit + at.length * text.length)) },
         scrollIntoView: true,
       });
+      view.focus();
+    },
+    replaceAt(ops, event) {
+      const view = codeMirrorRef.current?.view;
+      if (!view || !ops.length) return;
+      const limit = view.state.doc.length;
+      const clamp = (pos: number) => Math.max(0, Math.min(pos, limit));
+      // 位置按当前文档范围截取
+      const changes = ops.map(({ from, to, insert }) => ({ from: clamp(from), to: Math.max(clamp(from), clamp(to)), insert }));
+      view.dispatch({ changes, annotations: Transaction.userEvent.of(event) });
       view.focus();
     },
   }), []);

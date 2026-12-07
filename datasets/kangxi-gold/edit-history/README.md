@@ -34,6 +34,7 @@
   `delete.*` 删除、`paste` 粘贴、`undo` / `redo`、`input.hint` 点提示补 `*` 或圈注、
   `input.heading` 点工具栏「插入标题行」（在页首第一个字头前插入 `#**X部$`）、
   `input.comment` 点工具栏「注释」（在光标处，或选区首行的选区起点与其后各行行首插入 `//：`；一次点击记一条）、
+  `input.title-marks` 点工具栏「《》→【】」（书名号归一化：把本页成对的 `《书名》` 逐处换成 `【书名】`，每处换一个字符；一次点击记一条）、
   `input.ring-confirm`、`input.star-confirm` 点「格式化」时自动补上的预览（先于格式化逐处补圈注 `#(标签)`、缺的 `*`，
   每处一条；逐个左键确认的仍记 `input.hint`）、
   `input.format-truncate` 点「格式化」时截去排不进版面的页尾（排在整篇的 `format` 之后，一步一条：把第 9 大列起的
