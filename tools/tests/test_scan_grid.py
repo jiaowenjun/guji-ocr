@@ -1415,6 +1415,97 @@ class ScanGridTests(unittest.TestCase):
                 self.assertAlmostEqual(grid['bands'][0][3], bottom, delta=0.5)
                 self.assertAlmostEqual(grid['bands'][-1][0], 108)
 
+    def test_frame_off_rules_reads_a_frame_against_the_nearest_measured_pair(self):
+        # In small rows, the farther of the frame's top and bottom; the nearest pair counts; none
+        # without a pair.
+        import original_grid
+        line = lambda y: {'a': 0.0, 'b': y}
+        pair = lambda top, bottom: ([line(top)], [line(bottom)])
+        frame = {'top': line(100.0), 'bottom': line(1300.0)}
+        self.assertEqual(original_grid.frame_off_rules(frame, [pair(100.0, 1300.0)], 500.0), 0.0)
+        self.assertAlmostEqual(original_grid.frame_off_rules({'top': line(100.0), 'bottom': line(1200.0)}, [pair(100.0, 1300.0)], 500.0), 2.0)
+        self.assertAlmostEqual(original_grid.frame_off_rules({'top': line(200.0), 'bottom': line(1300.0)}, [pair(100.0, 1300.0)], 500.0), 2.0)
+        self.assertAlmostEqual(original_grid.frame_off_rules(frame, [pair(104.0, 1335.0), pair(300.0, 1200.0)], 500.0), 35 / (1231 / 24))
+        self.assertIsNone(original_grid.frame_off_rules(frame, [], 500.0))
+
+    def test_original_a_kept_baseline_takes_no_rows_from_a_frame_off_the_page_s_rules(self):
+        # @3512: the frame's columns are not the printed ones (kept by the baseline's lines), and its
+        # bottom is a line of text 1.6 small rows above the rule, narrow enough to pass for a thin
+        # one. Printed alone it lent its rows, and the bottom of the page moved up with them; where
+        # the contrast mask measures the page's rules, a frame more than half a row off them is not
+        # resting on them and lends none: the baseline's rows stand. Within half a row it lends as before.
+        sx = 1893 / 1130
+        line = lambda y: {'a': 0.0, 'b': y / sx, 'y': y / sx, 'support': 1.0, 'score': 1.0, 'extent': 3, 'lesser': False}
+        frame_x, baseline_x, tilt = (91, 1708), (108, 1704), 82 / (2918 - 682)
+        for name, bottom_y, axes, bottom, frame_rows in (
+                ('1.7 rows above the bottom rule', 2766, '', 3150, None),
+                ('within half a row of the rules', 2900, 'y', 2918, list(range(8)))):
+            with self.subTest(name=name):
+                import original_frame
+                zeros = np.zeros((int(3280 / sx), 1130), np.uint8)
+                with patch.object(original_frame, 'ink_mask', lambda gray, mode, delta=18: zeros), \
+                        patch.object(original_frame, 'horizontal_bundles',
+                                     lambda mask, H, W: ([[line(682)]], [[line(bottom_y)]])):
+                    grid, calls = self._scan_original_with(3150, frame_x, baseline_x, frame_x, tilt=tilt, baseline_lines=12,
+                                                           frame_lines=0, detail_best=True, extents=(3, 3))
+                diagnostics = grid['frame']['diagnostics']
+                self.assertEqual(diagnostics['rescued']['kept_baseline'], [0, 12])
+                self.assertEqual(diagnostics['repaired_axes'], axes)
+                self.assertEqual(diagnostics.get('frame_rows'), frame_rows)
+                self.assertAlmostEqual(grid['bands'][0][3], bottom, delta=0.5)
+                if frame_rows is None:
+                    self.assertGreater(diagnostics['rescued']['frame_off_rules'], 1)
+                else:
+                    self.assertNotIn('frame_off_rules', diagnostics['rescued'])
+
+    def test_original_3512_keeps_the_baseline_s_rows_when_the_frame_is_off_the_page_s_rules(self):
+        # The frame is found in the 版心's shadow: its left rule lies in the first column (the
+        # baseline's columns are kept by their lines, 10 of 17 on valleys) and its bottom is a line of
+        # text 1.6 small rows above the bottom rule, narrow enough to pass for a thin one. Its rows
+        # took the bottom of the page up with them (a row of 87px to the rules' 94). The contrast mask
+        # measures the page's rules 1.7 rows below the frame's bottom: the frame lends no rows, and
+        # the baseline's rows stand.
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        path, _ = scan_source.resolve_source(3512, allow_unlisted=True)
+        with Image.open(path) as image:
+            image = image.convert('RGB')
+            grid = original_grid.scan_original(image)
+        diagnostics = grid['frame']['diagnostics']
+        self.assertEqual(diagnostics['rescued']['kept_baseline'], [0, 10])
+        self.assertGreater(diagnostics['rescued']['frame_off_rules'], 1)
+        self.assertEqual((diagnostics['repaired_axes'], diagnostics.get('frame_rows')), ('', None))
+        # the baseline's own rows: on the rules at the middle, 8px under the bottom rule at the right
+        self.assertAlmostEqual(np.mean([band[1] for band in grid['bands']]), 648, delta=5)
+        self.assertAlmostEqual(np.mean([band[3] for band in grid['bands']]), 2907, delta=5)
+        xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
+        self.assertAlmostEqual(xs[0], 87, delta=4)
+        self.assertAlmostEqual(xs[-1], 1598, delta=4)
+
+    def test_original_3520_keeps_the_baseline_s_rows_when_the_frame_is_off_the_page_s_rules(self):
+        # The same page as @3512: the frame leans (0.033), so the baseline's columns stay, and its
+        # bottom is 0.8 small row above the bottom rule; printed and thin, it lent its rows (a row of
+        # 90px to the rules' 93) and the bottom of the page moved up with them.
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        path, _ = scan_source.resolve_source(3520, allow_unlisted=True)
+        with Image.open(path) as image:
+            image = image.convert('RGB')
+            grid = original_grid.scan_original(image)
+        diagnostics = grid['frame']['diagnostics']
+        self.assertEqual(diagnostics['rescued']['kept_baseline'], [2, 14])
+        self.assertTrue(0.5 < diagnostics['rescued']['frame_off_rules'] < 1)
+        self.assertEqual((diagnostics['repaired_axes'], diagnostics.get('frame_rows')), ('', None))
+        self.assertAlmostEqual(np.mean([band[1] for band in grid['bands']]), 666, delta=6)
+        self.assertAlmostEqual(np.mean([band[3] for band in grid['bands']]), 2903, delta=6)
+        xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
+        self.assertAlmostEqual(xs[0], 108.5, delta=4)
+        self.assertAlmostEqual(xs[-1], 1645, delta=4)
+
     def test_original_a_parallel_frame_still_moves_the_columns_however_few_lines_its_fit_finds(self):
         # @616: the frame is right and its fit reads 0 of 17 lines on valleys (the valley fit inside
         # it lands more than half a pitch from the rules, is discarded, and the frame is divided

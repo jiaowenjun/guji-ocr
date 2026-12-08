@@ -447,6 +447,26 @@ def printed_rules(frame):
     return frame["top"], frame["bottom"]
 
 
+def frame_off_rules(frame, pairs, x):
+    """How far a frame's top and bottom rule lie from the nearest pair of printed rules the contrast
+    mask finds (``rule_pairs``), in small rows: the farther of the two, both read at normalized x.
+    None without such a pair."""
+    top, bottom = frame["top"], frame["bottom"]
+    near = None
+    for top_bundle, bottom_bundle in pairs:
+        rule_top, rule_bottom = top_bundle[0], bottom_bundle[0]
+        row = ((rule_bottom["a"] * x + rule_bottom["b"]) - (rule_top["a"] * x + rule_top["b"])) / 24
+        if row <= 0:
+            continue
+        off = max(
+            abs((top["a"] * x + top["b"]) - (rule_top["a"] * x + rule_top["b"])),
+            abs((bottom["a"] * x + bottom["b"]) - (rule_bottom["a"] * x + rule_bottom["b"])),
+        ) / row
+        if near is None or off < near:
+            near = off
+    return near
+
+
 def rule_rows(rules, box, sx, sy):
     """A measured frame's top and bottom rule where they cross a band's centre, in page pixels: the
     rules' centre lines, where the row lattice runs rule to rule. (The frame's quad is the rules'
@@ -853,8 +873,22 @@ def _scan_original(image, *, rings=False):
                 if rule_tilt(quad) > RULE_TILT:
                     evidence["rescued"]["rule_tilt"] = round(rule_tilt(quad), 4)
                 best = detail.get("best")
-                frame, grid = assemble(quad, evidence, fitted, lines, keep_columns=True, rules=frame_rules(best),
-                                       rows=best is None or printed_rules(best) is not None)
+                # Rows are lent by a frame that rests on printed rules, and on the page's own: where
+                # the contrast mask finds a pair, the frame's top and bottom have to lie within half a
+                # row of it (@3512: the frame found in the 版心's shadow ends on a line of text 1.6
+                # rows above the bottom rule, narrow enough to pass for a thin rule, and its rows took
+                # the bottom of the page up with them; the baseline's own rows were on the rule).
+                on_rules = printed_rules(best) is not None
+                if on_rules:
+                    pairs = rule_pairs(original_frame.ink_mask(normalized_gray, "contrast"))
+                    x = (best["left"]["x"] + best["right"]["x"]) / 2
+                    off = frame_off_rules(best, pairs, x)
+                    if off is not None and off > 0.55:
+                        on_rules = False
+                        evidence["rescued"]["frame_off_rules"] = round(off, 2)
+                frame, grid = assemble(quad, evidence, fitted, lines, keep_columns=True,
+                                       rules=frame_rules(best) if on_rules else None,
+                                       rows=best is None or on_rules)
             else:
                 # No frame decides: the caller may still fall back to the baseline's columns.
                 raise
