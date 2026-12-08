@@ -104,7 +104,7 @@
 - @4158「竊」古文，Unicode 扩展 B。用站方 `4158-11-K0000.svg` 整字描摹，以同页𥩂定标。
 - `guji-large.ttf` 从 `45ec4d95…` 到 `d8114c7d…`，46,639,000 → 46,639,984 B，cmap 49,425 → 49,426。chamfer 0.052，闸值 0.15。缓存戳追加 `-22fdd`。
 - 保护检查覆盖既有 49,428 个字形与度量。Chrome 确认第 4158 页大字格和编辑器以仓库大字字体绘制 𢿝。
-- 字体提交待回填。[详报与回滚](research/2026-12-08-U+22FDD𢿝补录报告.md) · [写入核验](research/evidence/u22fdd/patch-verification.json)
+- 字体提交 c036e4934efd264f37ac3d2d79ffebbc5b9fa7cf，本次文档回填另行提交。[详报与回滚](research/2026-12-08-U+22FDD𢿝补录报告.md) · [写入核验](research/evidence/u22fdd/patch-verification.json)
 
 ### 2026-12-08 18:00:13 — 新增 U+25922〈𥤢〉大字（@4124）
 
