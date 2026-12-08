@@ -1,5 +1,9 @@
 # 资料核查证据说明
 
+補錄與修復證據：**[第 3569 頁後草稿生僻字補錄與修復](../2026-12-08-3569頁後草稿生僻字補錄與修復.md)**。新增 U+E743–E748、U+303D4、U+30980，修復 10 頁正文。[寫入流水](2026-12-08-post3569-replenishment/patch-verification.json) · [正文替換](2026-12-08-post3569-replenishment/annotation.json) · [應用核對](2026-12-08-post3569-replenishment/app-check.json)
+
+同形字搜尋（**未補錄·採用現成碼位**）：@3579 `〈叀瓦〉` 採用 U+F1D7E（兩處），@3689 `〈扌㝁〉` 採用 U+F0B73。 [原刻與廠商字位對照](../figures/2026-12-08-post3569-descriptive-chars/sameform.png)
+
 新增字体证据：**[U+22FDD 𢿝 补录报告](../2026-12-08-U+22FDD𢿝补录报告.md)**（@4158 竊字头古文）。[原页局部](../figures/u22fdd/page-context.png) · [字形对照](../figures/u22fdd/comparison.png) · [补前审计](u22fdd/audit.json) · [同形字复核](u22fdd/sweep-review.json) · [写入核验](u22fdd/patch-verification.json) · [浏览器验收](u22fdd/browser.json)
 
 新增字体证据：**[U+25922 𥤢 补录报告](../2026-12-08-U+25922𥤢补录报告.md)**（@4124 穴字头古文）。[原页局部](../figures/u25922/page-context.png) · [字形对照](../figures/u25922/comparison.png) · [补前快照](u25922/audit.json) · [同形字复核](u25922/sweep-review.json) · [写入核验](u25922/patch-verification.json) · [浏览器验收](u25922/browser.json)
