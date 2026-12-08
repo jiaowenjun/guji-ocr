@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-08T17:52:19+08:00",
+  "target": "U+25922",
+  "source_structure": "框顶一竖，外框右下有钩，框内为撇和竖弯钩",
+  "reviews": [
+    {
+      "checkpoint": "A",
+      "font": "guji-planef.ttf",
+      "query": "source",
+      "swept": 42520,
+      "ranks_reviewed": [
+        1,
+        5
+      ],
+      "alternate_codepoint_same_form_found": false
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-plane0.ttf",
+      "query": "coarse",
+      "swept": 29047,
+      "ranks_reviewed": [
+        1,
+        20
+      ],
+      "alternate_codepoint_same_form_found": false
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-plane2.ttf",
+      "query": "coarse",
+      "swept": 61128,
+      "ranks_reviewed": [
+        1,
+        20
+      ],
+      "alternate_codepoint_same_form_found": false
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-planef.ttf",
+      "query": "coarse",
+      "swept": 42520,
+      "ranks_reviewed": [
+        1,
+        20
+      ],
+      "alternate_codepoint_same_form_found": false
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-large.ttf",
+      "query": "coarse",
+      "swept": 49417,
+      "ranks_reviewed": [
+        1,
+        20
+      ],
+      "alternate_codepoint_same_form_found": false
+    }
+  ],
+  "review_count": 85,
+  "closest_large_candidates": [
+    {
+      "codepoint": "U+2054D",
+      "difference": "同样有框顶竖和右钩，框内多一横，并多一处折转；Unihan 归冂部 6 画，kKangXi 0129.110。"
+    },
+    {
+      "codepoint": "U+79B8",
+      "difference": "框内为斜折和末点，顶上的斜笔穿入框内。"
+    },
+    {
+      "codepoint": "U+8089",
+      "difference": "框内两层人形，末笔为点或捺。"
+    },
+    {
+      "codepoint": "U+2592C",
+      "difference": "框内上段近似目标，下段多一组开形笔画；Unihan 8 画。"
+    },
+    {
+      "codepoint": "U+5411",
+      "difference": "顶为斜撇，框内为口。"
+    },
+    {
+      "codepoint": "U+56DF",
+      "difference": "底部闭合，框内交叉。"
+    }
+  ],
+  "closest_small_candidates": [
+    {
+      "codepoint": "U+F125F",
+      "difference": "圆框无右钩，框内左右两弧相连。"
+    },
+    {
+      "codepoint": "U+5185",
+      "difference": "框内人形与中竖相连。"
+    },
+    {
+      "codepoint": "U+2F814",
+      "difference": "框内人形的捺伸向右，无竖弯钩。"
+    }
+  ],
+  "existing_target_codepoint": "guji-plane2.ttf 已映射同码位，小字宋体正是 U+25922，另行与 SVG 对照。目标大字字形按用户指定 SVG 写入同一标准字位。",
+  "conclusion": "在 A 和 B 的已复核名次内未发现可替代的另一字位，尤其目标大字字体前 20 均非同形。"
+}

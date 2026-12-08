@@ -1,0 +1,133 @@
+{
+  "at": "2026-12-08T18:00:13+08:00",
+  "font": "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+  "before_sha256": "249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff",
+  "candidate_sha256": "45ec4d95aa8d6f396509cc843a41b7459d445056eef082c447199f5502d66441",
+  "before_git_blob": "0fe3a15a861edd608a74a40d8f73197c4f09b94f",
+  "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-large.ttf.249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff.ttf",
+  "cache_version": "001026-2bd6e-2e85-2023f-23c9d-201dd-20aa5-2c1cc-2174f-21d4f-21d13-24548-2845f-e816-2356a-22ff9-23e27-28af9-25922",
+  "gate": 0.15,
+  "tool": {
+    "path": "tools/fonts/kangxi_font_patch.py",
+    "fontTools": "4.69.1"
+  },
+  "patch": {
+    "cp": "U+25922",
+    "glyph": "u25922",
+    "scale": 0.865,
+    "bbox": [
+      135,
+      -148,
+      895,
+      753
+    ],
+    "advance": 1024,
+    "chamfer": 0.047,
+    "bytes_before": 46638484,
+    "bytes_after": 46639000
+  },
+  "protection": {
+    "glyph_order_before": 49427,
+    "glyph_order_after": 49428,
+    "existing_glyphs_and_hmtx_preserved": 49427,
+    "cmap_before": 49424,
+    "cmap_after": 49425,
+    "cmap_subtables": [
+      {
+        "platform": 0,
+        "encoding": 3,
+        "format": 4,
+        "before": 24859,
+        "after": 24859,
+        "added_target": false
+      },
+      {
+        "platform": 0,
+        "encoding": 4,
+        "format": 12,
+        "before": 49424,
+        "after": 49425,
+        "added_target": true
+      },
+      {
+        "platform": 1,
+        "encoding": 0,
+        "format": 6,
+        "before": 11,
+        "after": 11,
+        "added_target": false
+      },
+      {
+        "platform": 3,
+        "encoding": 1,
+        "format": 4,
+        "before": 24859,
+        "after": 24859,
+        "added_target": false
+      },
+      {
+        "platform": 3,
+        "encoding": 10,
+        "format": 12,
+        "before": 49424,
+        "after": 49425,
+        "added_target": true
+      }
+    ],
+    "changed_tables": [
+      "cmap",
+      "glyf",
+      "head",
+      "hmtx",
+      "loca",
+      "maxp",
+      "post"
+    ],
+    "vmtx_present": false,
+    "upem": 1024,
+    "contours": 2,
+    "points": 167,
+    "hmtx": [
+      1024,
+      135
+    ]
+  },
+  "replay": {
+    "method": "从补前哈希备份独立重建两次，比较所有表的字节",
+    "differing_tables": [
+      "head"
+    ]
+  },
+  "installed_sha256": "45ec4d95aa8d6f396509cc843a41b7459d445056eef082c447199f5502d66441",
+  "engineering_regression": {
+    "vitest_baseline": {
+      "pass": 14616,
+      "fail": 3
+    },
+    "vitest_candidate": {
+      "pass": 14616,
+      "fail": 3,
+      "max_workers": 4,
+      "test_timeout_ms": 15000
+    },
+    "baseline_failures": [
+      "test/comment-out.spec.ts > 语料页上任意位置注释之后 > 1111.gj 第 20 行第 1 字处",
+      "test/comment-out.spec.ts > 语料页上任意位置注释之后 > 1604.gj 第 32 行第 2 字处",
+      "test/comment-out.spec.ts > 语料页上任意位置注释之后 > 1740.gj 第 22 行第 2 字处"
+    ],
+    "isolated_retry_passed": {
+      "test/format-document.spec.ts": 2516,
+      "test/head-continuation-bar.spec.ts": 7
+    },
+    "python_unittest": {
+      "pass": 647,
+      "fail": 0
+    },
+    "pnpm_build": "passed",
+    "build_font_sha256": "45ec4d95aa8d6f396509cc843a41b7459d445056eef082c447199f5502d66441",
+    "pnpm_lint": {
+      "warnings": 6,
+      "errors": 0
+    }
+  }
+}

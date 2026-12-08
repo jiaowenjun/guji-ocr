@@ -1,0 +1,228 @@
+{
+  "at": "2026-12-08T17:51:57+08:00",
+  "page": 4124,
+  "character": "𥤢",
+  "codepoint": "U+25922",
+  "unicode_block": "CJK Unified Ideographs Extension B",
+  "site": {
+    "db": "var/crawl/kangxi-crawl.sqlite3",
+    "page_chars": [
+      {
+        "page": 4124,
+        "ord": 0,
+        "page_seq": 1,
+        "entry_no": "20635",
+        "k_code": null,
+        "codepoint": 31348,
+        "char": "穴",
+        "svg": "4000s/4124-01-20635-7A74.svg"
+      },
+      {
+        "page": 4124,
+        "ord": 1,
+        "page_seq": 2,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "4000s/4124-02-K0000.svg"
+      }
+    ],
+    "entry": {
+      "sword": "穴",
+      "guwen": "𥤢",
+      "fetched_at": "2026-11-15T09:49:44"
+    }
+  },
+  "ctext": {
+    "url": "https://ctext.org/dictionary.pl?if=gb&char=%E7%A9%B4",
+    "excerpt": "穴：〔古文〕𥤢"
+  },
+  "unihan": {
+    "kKangXi": "0862.210",
+    "kMorohashi": "49412",
+    "kMojiJoho": "MJ043379",
+    "kIRG_GSource": "GKX-0862.21",
+    "kIRG_JSource": "JMJ-043379",
+    "kIRG_TSource": "T6-2337",
+    "kRSUnicode": "116.0",
+    "kTotalStrokes": "5",
+    "kJapanese": "ケツ"
+  },
+  "chise_rows_in_local_snapshot": [],
+  "source": {
+    "path": "tools/fonts/font-sources/u25922-4124/4124-02-K0000.svg",
+    "sha256": "1c4a3f514fd75433a2427171eb51dbace86a9a78571ea83304cb0f25a54ca856",
+    "url": "http://localhost:5173/dataset/head-svg/4000s/4124-02-K0000.svg",
+    "path_bounds_y_up": [
+      210.49516484727855,
+      107.5154167958595,
+      1079.0636611329792,
+      1129.0
+    ],
+    "svg_path_count": 1
+  },
+  "anchor": {
+    "path": "tools/fonts/font-sources/u25922-4124/4124-01-20635-7A74.svg",
+    "sha256": "d1b556fb3bd2637727ce287e97077735218483bf7e020f91a2941df578ef7c3c",
+    "url": "https://www.kangxizidian.com/kxzt/4000s/4124-01-20635-7A74.svg",
+    "codepoint": "U+7A74",
+    "font_bbox": [
+      89,
+      -128,
+      947,
+      743
+    ],
+    "hmtx": [
+      1024,
+      89
+    ],
+    "path_bounds_y_up": [
+      150.84030680526624,
+      110.22728662138066,
+      1141.826143447896,
+      1118.169603387111
+    ],
+    "svg_font_chamfer": 0.046,
+    "sx": 0.8658045032276408,
+    "sy": 0.8641367521852354,
+    "scale_tx_ty": [
+      0.8649706277064382,
+      -41.47243486078287,
+      -223.3433652992731
+    ]
+  },
+  "scan": {
+    "path": "apps/guji-preview-grid/public/dataset/images/4124.jpg",
+    "sha256": "10b3b057ea7a4e8e2271aeba9bbea8be466063b9f5b76f21cbb0145e028bba1a",
+    "template_match": [
+      {
+        "codepoint": "U+7A74",
+        "svg": "4124-01-20635-7A74.svg",
+        "ncc_peak": 0.9422,
+        "svg_ink_wh": [
+          99,
+          101
+        ],
+        "print_ink_wh": [
+          97,
+          101
+        ],
+        "print_ink_bbox": [
+          810,
+          164,
+          907,
+          265
+        ]
+      },
+      {
+        "codepoint": "U+25922",
+        "svg": "4124-02-K0000.svg",
+        "ncc_peak": 0.9386,
+        "svg_ink_wh": [
+          87,
+          102
+        ],
+        "print_ink_wh": [
+          86,
+          102
+        ],
+        "print_ink_bbox": [
+          813,
+          402,
+          899,
+          504
+        ]
+      }
+    ],
+    "context_crop": [
+      724,
+      129,
+      970,
+      565
+    ]
+  },
+  "annotation": {
+    "path": "datasets/kangxi-gold/annotations/4124.gj",
+    "sha256": "32f618008172037eceb0d7ddc983d94361bf2870b06cd7708de7d5088ae026ef",
+    "line": 7,
+    "target_count": 1
+  },
+  "coverage": {
+    "guji-large.ttf": {
+      "sha256": "249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff",
+      "size_bytes": 46638484,
+      "cmap_count": 49424,
+      "glyph_count": 49427,
+      "target": null,
+      "unicode_variation_mappings": [],
+      "hidden_target_names": [],
+      "has_GSUB": true,
+      "unmapped_glyphs": [
+        ".notdef",
+        ".null",
+        "nonmarkingreturn"
+      ]
+    },
+    "guji-plane0.ttf": {
+      "sha256": "109fb5531cf3e6c89189309950adda3b47752e31e3a3f909bf77b03fd6902b60",
+      "size_bytes": 17281304,
+      "cmap_count": 30758,
+      "glyph_count": 30854,
+      "target": null,
+      "unicode_variation_mappings": [],
+      "hidden_target_names": [],
+      "has_GSUB": true
+    },
+    "guji-plane2.ttf": {
+      "sha256": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+      "size_bytes": 39850136,
+      "cmap_count": 61237,
+      "glyph_count": 61238,
+      "target": "u25922",
+      "unicode_variation_mappings": [],
+      "hidden_target_names": [],
+      "has_GSUB": false
+    },
+    "guji-planef.ttf": {
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "size_bytes": 26189728,
+      "cmap_count": 42620,
+      "glyph_count": 42621,
+      "target": null,
+      "unicode_variation_mappings": [],
+      "hidden_target_names": [],
+      "has_GSUB": false
+    },
+    "KX_47043_14.ttf": {
+      "sha256": "7d916ab6e4bcc935894cd372997ebc7536e315a1e8ae7270d39e53e2dbb9c4fa",
+      "size_bytes": 46623752,
+      "cmap_count": 49408,
+      "glyph_count": 49411,
+      "target": null,
+      "unicode_variation_mappings": [],
+      "hidden_target_names": [],
+      "has_GSUB": true
+    },
+    "HanaMinA.ttf": {
+      "sha256": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7",
+      "size_bytes": 22761228,
+      "cmap_count": 41494,
+      "glyph_count": 52008,
+      "target": null,
+      "unicode_variation_mappings": [],
+      "hidden_target_names": [],
+      "has_GSUB": true
+    },
+    "HanaMinB.ttf": {
+      "sha256": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+      "size_bytes": 30739236,
+      "cmap_count": 60418,
+      "glyph_count": 60421,
+      "target": "u25922",
+      "unicode_variation_mappings": [],
+      "hidden_target_names": [],
+      "has_GSUB": false
+    }
+  }
+}
