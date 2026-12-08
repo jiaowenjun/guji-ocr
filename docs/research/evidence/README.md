@@ -1,5 +1,7 @@
 # 资料核查证据说明
 
+盤點證據：**[全庫未初校草稿生僻字盤點](../2026-12-08-全庫未初校草稿生僻字盤點.md)**。掃描 170 頁的角括號與全形問號，對照原刻、站方字形及現有字庫。[逐處清單](2026-12-08-all-draft-markers/inventory.json)
+
 補錄與修復證據：**[第 3569 頁後草稿生僻字補錄與修復](../2026-12-08-3569頁後草稿生僻字補錄與修復.md)**。新增 U+E743–E748、U+303D4、U+30980，修復 10 頁正文。[寫入流水](2026-12-08-post3569-replenishment/patch-verification.json) · [正文替換](2026-12-08-post3569-replenishment/annotation.json) · [應用核對](2026-12-08-post3569-replenishment/app-check.json)
 
 同形字搜尋（**未補錄·採用現成碼位**）：@3579 `〈叀瓦〉` 採用 U+F1D7E（兩處），@3689 `〈扌㝁〉` 採用 U+F0B73。 [原刻與廠商字位對照](../figures/2026-12-08-post3569-descriptive-chars/sameform.png)
