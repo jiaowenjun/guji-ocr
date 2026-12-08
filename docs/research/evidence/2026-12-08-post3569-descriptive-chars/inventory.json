@@ -1,0 +1,793 @@
+{
+  "generated_at": "2026-12-08T17:30:55+08:00",
+  "manifest": "datasets/kangxi-gold/manifest.json",
+  "manifest_sha256": "bdfe6977e84bfac02c349a35cc2219f5a11e42ad92a6fe45325f69eddd349824",
+  "pages_after_3569": 469,
+  "end_page": 4038,
+  "draft_hashes": {
+    "3570": "062b8734f81327ef30f61569c80674a0e9e9b1e5a64b0b98407e9d72dae12c3a",
+    "3579": "8e64a571f925210f7c118c0ec8052fe0a7636e7fc844e3252c5bf7219fb0edd2",
+    "3593": "085339702c70c3973caef7406ef86cdcdeff12e979f20f61c41648c836c9c228",
+    "3682": "6c9e67f8a9dc3a2702e19364805bd0c7865fa5802b7501213656e5460b5705ef",
+    "3689": "c342aca0623223fede5e27c3fb2d42627b25e6c7b35c0edd0e98c8b5a4c84c7e",
+    "3747": "1f436dc2cc93c38b7f7f13d436679e7ceb6c532063b7bbb4a3267907eefc7223",
+    "3778": "be8b344810a2ac70eba1465aa207fdc2f9120cbfbfed1fa6b832a5709e190f49",
+    "3793": "655ba6a0b44de676f9c3c3c9c1b90146737a30aea5723adbac263827a2ad54af",
+    "3812": "2d3bd1b2a7ec05aabfdfb37dcee053ccc3df402b6cb32f0f436eab4f0d899496",
+    "3856": "db8409ce3b8179c138105930eb0a9d0355e84816eddc2d535240c07d19580e29",
+    "3857": "05d4c74f6a68eaa0a40acfb82bbb31a320ea836b626bd3e5c10e4e799214a4a6",
+    "3867": "13ae2e607fbd007ae1c86b2254eb7cab9b64b102dab8c50842f2c21cb009a1fe",
+    "3889": "4b4cbd6649f1db1542f25745492078c077dc452fb4780e119312d5803e8893ea",
+    "3904": "edcbca144d2b8bd479fdee5f76ef78fb6f0c1282921f7e63da71bee61d44b507",
+    "3978": "d0c6f9247481567fb05776e5c729543d41e900f939cd16753e822ba2c8e0d0af",
+    "3996": "7ff0be7ac181242787bc264dbb4573e39583764505cf1caa9806018ddf7c1262",
+    "4038": "9e4178b5ced5e7419cfe55d914cc5ca75f6f0ba0e443350e34f5e8b344b46d27"
+  },
+  "rows": [
+    {
+      "page": 3570,
+      "file": "datasets/kangxi-gold/annotations/3570.gj",
+      "line": 14,
+      "column": 9,
+      "end_line": 14,
+      "token": "〈㼌下䖵〉",
+      "headword": "㼖",
+      "headword_page": 3570,
+      "ids": "⿱㼌䖵",
+      "classification": "existing-project-pua",
+      "codepoint": "U+E742",
+      "donor": null,
+      "context": [
+        "是以蟲殻代瓜匏用也。故㼖字取義",
+        "兼之。古音叢目作〈㼌下䖵〉。又瓥。",
+        "#(增)𤬣"
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0057_L.jpg",
+        "band_from_right": 3,
+        "small_column": "left",
+        "row_from_top": 11,
+        "cell_box_xyxy": [
+          1052,
+          1606,
+          1146,
+          1698
+        ],
+        "crop": "scan-cells/3570-1.png"
+      },
+      "station_paragraph": "【丹鉛錄】今閩廣之地以鱟魚䐨爲瓢，江淮閒或用螺之大者爲瓢，是以蟲殻代瓜匏用也。故㼖字取義兼之。古音叢目作〈㼌下䖵〉。又瓥。"
+    },
+    {
+      "page": 3579,
+      "file": "datasets/kangxi-gold/annotations/3579.gj",
+      "line": 10,
+      "column": 8,
+      "end_line": 10,
+      "token": "〈叀瓦〉",
+      "headword": "𤭔",
+      "headword_page": 3579,
+      "ids": "⿰叀瓦",
+      "classification": "existing-vendor-pua",
+      "codepoint": "U+F1D7E",
+      "donor": null,
+      "context": [
+        "【字彙】蒲明切，音甁。罌屬。*【正字",
+        "通】一說甎或作〈叀瓦〉，𤭔卽",
+        ""
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0062_R.jpg",
+        "band_from_right": 2,
+        "small_column": "left",
+        "row_from_top": 19,
+        "cell_box_xyxy": [
+          1389,
+          2341,
+          1482,
+          2433
+        ],
+        "crop": "scan-cells/3579-1.png"
+      },
+      "station_paragraph": "【正字通】一說甎或作〈叀瓦〉，𤭔卽〈叀瓦〉字之譌。"
+    },
+    {
+      "page": 3579,
+      "file": "datasets/kangxi-gold/annotations/3579.gj",
+      "line": 12,
+      "column": 1,
+      "end_line": 12,
+      "token": "〈叀瓦〉",
+      "headword": "𤭔",
+      "headword_page": 3579,
+      "ids": "⿰叀瓦",
+      "classification": "existing-vendor-pua",
+      "codepoint": "U+F1D7E",
+      "donor": null,
+      "context": [
+        "",
+        "〈叀瓦〉",
+        "字之譌。"
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0062_R.jpg",
+        "band_from_right": 2,
+        "small_column": "left",
+        "row_from_top": 22,
+        "cell_box_xyxy": [
+          1389,
+          2617,
+          1482,
+          2709
+        ],
+        "crop": "scan-cells/3579-2.png"
+      },
+      "station_paragraph": "【正字通】一說甎或作〈叀瓦〉，𤭔卽〈叀瓦〉字之譌。"
+    },
+    {
+      "page": 3593,
+      "file": "datasets/kangxi-gold/annotations/3593.gj",
+      "line": 32,
+      "column": 16,
+      "end_line": 32,
+      "token": "〈革產〉",
+      "headword": "𤮜",
+      "headword_page": 3593,
+      "ids": "⿰革產",
+      "classification": "unconfirmed-unicode-form",
+      "codepoint": null,
+      "donor": null,
+      "context": [
+        "【廣韻】【集韻】𠀤時戰切，音善。瓦器緣也。",
+        "或作𦉕。　又【集韻】尺戰切，音〈革產〉。義同。",
+        "#㽇"
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0069_R.jpg",
+        "band_from_right": 5,
+        "small_column": "left",
+        "row_from_top": 16,
+        "cell_box_xyxy": [
+          817,
+          2080,
+          912,
+          2172
+        ],
+        "crop": "scan-cells/3593-1.png"
+      },
+      "station_paragraph": "【廣韻】【集韻】𠀤時戰切，音善。瓦器緣也。或作𦉕。　又【集韻】尺戰切，音〈革產〉。義同。"
+    },
+    {
+      "page": 3689,
+      "file": "datasets/kangxi-gold/annotations/3689.gj",
+      "line": 4,
+      "column": 24,
+      "end_line": 4,
+      "token": "〈扌㝁〉",
+      "headword": "疥",
+      "headword_page": 3688,
+      "ids": "⿰扌㝁",
+      "classification": "existing-vendor-pua",
+      "codepoint": "U+F0B73",
+      "donor": null,
+      "context": [
+        "之，時稱三絕。師見曰：何為疥吾壁，命加堊。*又人名。*【史記·酈",
+        "生陸賈傳】酈食其子酈疥數將兵。【前漢·功臣表】〈扌㝁〉頃侯",
+        ""
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0117_R.jpg",
+        "band_from_right": 1,
+        "small_column": "left",
+        "row_from_top": 18,
+        "cell_box_xyxy": [
+          1598,
+          2252,
+          1692,
+          2347
+        ],
+        "crop": "scan-cells/3689-1.png"
+      },
+      "station_paragraph": "【前漢·功臣表】〈扌㝁〉頃侯溫疥。　又與痎同。兩日一發瘧也。"
+    },
+    {
+      "page": 3747,
+      "file": "datasets/kangxi-gold/annotations/3747.gj",
+      "line": 21,
+      "column": 11,
+      "end_line": 22,
+      "token": "〈巾亢\n〉",
+      "headword": "𤼍",
+      "headword_page": 3747,
+      "ids": "⿰巾亢",
+      "classification": "standard-codepoint-needs-mapping",
+      "codepoint": "U+303D4",
+      "donor": "U+F5DDA",
+      "context": [
+        "#𤼍",
+        "【字彙補】呼則切，音〈巾亢",
+        "〉。聲也。見原病集釋音。",
+        "#(十八)癯"
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0146_R.jpg",
+        "band_from_right": 4,
+        "small_column": "right",
+        "row_from_top": 18,
+        "cell_box_xyxy": [
+          1090,
+          2254,
+          1185,
+          2346
+        ],
+        "crop": "scan-cells/3747-1.png"
+      },
+      "station_paragraph": "【字彙補】呼則切，音〈巾亢〉。聲也。見原病集釋音。"
+    },
+    {
+      "page": 3778,
+      "file": "datasets/kangxi-gold/annotations/3778.gj",
+      "line": 30,
+      "column": 9,
+      "end_line": 30,
+      "token": "〈木遠〉",
+      "headword": "𤾮",
+      "headword_page": 3778,
+      "ids": "⿰木遠",
+      "classification": "unconfirmed-unicode-form",
+      "codepoint": null,
+      "donor": null,
+      "context": [
+        "【字彙補】音未詳。船底木也。見𨻰",
+        "侃使琉球錄。或作〈木遠〉。",
+        "#(十五)𤾴"
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0161_L.jpg",
+        "band_from_right": 4,
+        "small_column": "left",
+        "row_from_top": 18,
+        "cell_box_xyxy": [
+          838,
+          2255,
+          940,
+          2348
+        ],
+        "crop": "scan-cells/3778-1.png"
+      },
+      "station_paragraph": "【字彙補】音未詳。船底木也。見𨻰侃使琉球錄。或作〈木遠〉。"
+    },
+    {
+      "page": 3793,
+      "file": "datasets/kangxi-gold/annotations/3793.gj",
+      "line": 26,
+      "column": 6,
+      "end_line": 26,
+      "token": "〈幵下皿〉",
+      "headword": "㿼",
+      "headword_page": 3793,
+      "ids": "⿱幵皿",
+      "classification": "inline-comment",
+      "codepoint": null,
+      "donor": null,
+      "context": [
+        "#㿼",
+        "俗㿼//:〈幵下皿〉3800頁",
+        "字。"
+      ],
+      "scan": null,
+      "station_paragraph": null
+    },
+    {
+      "page": 3812,
+      "file": "datasets/kangxi-gold/annotations/3812.gj",
+      "line": 39,
+      "column": 10,
+      "end_line": 39,
+      "token": "〈目𧆨〉",
+      "headword": "盧",
+      "headword_page": 3811,
+      "ids": "⿰目𧆨",
+      "classification": "unconfirmed-unicode-form",
+      "codepoint": null,
+      "donor": null,
+      "context": [
+        "【註】盧，目童子也。",
+        "【文選】作矑。本作〈目𧆨〉。　又與獹",
+        ""
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0178_L.jpg",
+        "band_from_right": 6,
+        "small_column": "left",
+        "row_from_top": 20,
+        "cell_box_xyxy": [
+          470,
+          2419,
+          565,
+          2513
+        ],
+        "crop": "scan-cells/3812-1.png"
+      },
+      "station_paragraph": "【文選】作矑。本作〈目𧆨〉。　又與獹通。良犬名。"
+    },
+    {
+      "page": 3856,
+      "file": "datasets/kangxi-gold/annotations/3856.gj",
+      "line": 7,
+      "column": 13,
+      "end_line": 7,
+      "token": "〈目尒〉",
+      "headword": "眯",
+      "headword_page": 3855,
+      "ids": "⿰目尒",
+      "classification": "unconfirmed-exact-variant",
+      "codepoint": null,
+      "donor": null,
+      "context": [
+        "篇】彼不得夢，必且數眯焉。【註】眯，魘夢也。*又，【集韻】民",
+        "𤰞切，音彌──眇目也。與〈目尒〉𥌃*同。【集韻】或作𥅼。",
+        "#𥅟"
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0200_L.jpg",
+        "band_from_right": 2,
+        "small_column": "left",
+        "row_from_top": 10,
+        "cell_box_xyxy": [
+          1228,
+          1508,
+          1323,
+          1602
+        ],
+        "crop": "scan-cells/3856-1.png"
+      },
+      "station_paragraph": "《唐韻》、《正韻》莫禮切；《集韻》、《韻會》母禮切，𡘋音米。《說文》艸入目中也。《廣韻》物入目中也。又，塵粃迷視也。《莊子・天運篇》播糠眯目。《文子・上德篇》蒙塵而欲無眯，不可得絜。又，《集韻》母鄙切，音美──義同。又，《集韻》蜜二切，音寐──與𡬍同。《博雅》厭也。《莊子・天運篇》彼不得夢，必且數眯焉。〔註〕眯，魘夢也。又，《集韻》民𤰞切，音彌──眇目也。與（目尒）𥌃同。《集韻》或作𥅼。"
+    },
+    {
+      "page": 3889,
+      "file": "datasets/kangxi-gold/annotations/3889.gj",
+      "line": 7,
+      "column": 12,
+      "end_line": 7,
+      "token": "〈盾叐〉",
+      "headword": "瞂",
+      "headword_page": 3888,
+      "ids": "⿰盾叐",
+      "classification": "unconfirmed-unicode-form",
+      "codepoint": null,
+      "donor": null,
+      "context": [
+        "引《詩》作瞂。",
+        "【說文】从盾犮聲。俗作〈盾叐〉，非。",
+        "#𥈚"
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0217_R.jpg",
+        "band_from_right": 1,
+        "small_column": "left",
+        "row_from_top": 14,
+        "cell_box_xyxy": [
+          1562,
+          1875,
+          1658,
+          1969
+        ],
+        "crop": "scan-cells/3889-1.png"
+      },
+      "station_paragraph": "【說文】从盾犮聲。俗作〈盾叐〉，非。"
+    },
+    {
+      "page": 3904,
+      "file": "datasets/kangxi-gold/annotations/3904.gj",
+      "line": 61,
+      "column": 16,
+      "end_line": 61,
+      "token": "〈目眷〉",
+      "headword": "䒅",
+      "headword_page": 3904,
+      "ids": "⿰目眷",
+      "classification": "standard-codepoint-needs-mapping",
+      "codepoint": "U+30980",
+      "donor": null,
+      "context": [
+        "誤。",
+        "【集韻】【正韻】𠀤作膡。俗譌作〈目眷〉，非。",
+        "#𥊲"
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0224_L.jpg",
+        "band_from_right": 8,
+        "small_column": "left",
+        "row_from_top": 13,
+        "cell_box_xyxy": [
+          80,
+          1804,
+          176,
+          1898
+        ],
+        "crop": "scan-cells/3904-1.png"
+      },
+      "station_paragraph": "【集韻】【正韻】𠀤作膡。俗譌作〈目眷〉，非。"
+    },
+    {
+      "page": 3978,
+      "file": "datasets/kangxi-gold/annotations/3978.gj",
+      "line": 60,
+      "column": 21,
+      "end_line": 60,
+      "token": "〈友下月〉",
+      "headword": "𥒯",
+      "headword_page": 3978,
+      "ids": "⿱友月",
+      "classification": "unconfirmed-unicode-form",
+      "codepoint": null,
+      "donor": null,
+      "context": [
+        "【正字通】",
+        "按：𥒯與煉義難通。如《漢𥓓》致作？，肴作〈友下月〉，載",
+        ""
+      ],
+      "scan": {
+        "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0261_L.jpg",
+        "band_from_right": 7,
+        "small_column": "left",
+        "row_from_top": 23,
+        "cell_box_xyxy": [
+          279,
+          2729,
+          367,
+          2823
+        ],
+        "crop": "scan-cells/3978-1.png"
+      },
+      "station_paragraph": "【正字通】按：𥒯與煉義難通。如《漢𥓓》致作？，肴作〈友下月〉，載在《焦竑·略記字始》，以爲此皆古字之通用者。然據《六書正義》考之，非譌卽妄，皆可刪。"
+    }
+  ],
+  "fonts": {
+    "guji-large.ttf": {
+      "sha256": "249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff",
+      "cmapEntries": 49424,
+      "format14": false,
+      "coverage": {
+        "U+E742": null,
+        "U+F1D7E": null,
+        "U+F0B73": null,
+        "U+F5DDA": null,
+        "U+303D4": null,
+        "U+24B54": "uni24B54",
+        "U+750E": "uni750E",
+        "U+32C1F": null,
+        "U+24B9C": "uni24B9C",
+        "U+24F0D": "uni24F0D",
+        "U+24FAE": "uni24FAE",
+        "U+3FFC": "uni3FFC",
+        "U+2F93E": "uni2F93E",
+        "U+77D1": "uni77D1",
+        "U+2AFA6": null,
+        "U+25158": "uni25158",
+        "U+25303": "uni25303",
+        "U+53C0": "uni53C0",
+        "U+3741": "uni3741",
+        "U+5C12": "uni5C12",
+        "U+271A8": "uni271A8",
+        "U+7782": "uni7782",
+        "U+76FE": "uni76FE",
+        "U+53D0": "uni53D0",
+        "U+72AE": "uni72AE",
+        "U+30980": null,
+        "U+4485": "uni4485",
+        "U+81A1": "uni81A1",
+        "U+7737": "uni7737",
+        "U+80B4": "uni80B4",
+        "U+53CB": "uni53CB",
+        "U+6708": "uni6708"
+      }
+    },
+    "guji-plane0.ttf": {
+      "sha256": "109fb5531cf3e6c89189309950adda3b47752e31e3a3f909bf77b03fd6902b60",
+      "cmapEntries": 30758,
+      "format14": false,
+      "coverage": {
+        "U+E742": "uniE742",
+        "U+F1D7E": null,
+        "U+F0B73": null,
+        "U+F5DDA": null,
+        "U+303D4": null,
+        "U+24B54": null,
+        "U+750E": "uni750E",
+        "U+32C1F": null,
+        "U+24B9C": null,
+        "U+24F0D": null,
+        "U+24FAE": null,
+        "U+3FFC": "uni3FFC",
+        "U+2F93E": null,
+        "U+77D1": "uni77D1",
+        "U+2AFA6": null,
+        "U+25158": null,
+        "U+25303": null,
+        "U+53C0": "uni53C0",
+        "U+3741": "uni3741",
+        "U+5C12": "uni5C12",
+        "U+271A8": null,
+        "U+7782": "uni7782",
+        "U+76FE": "uni76FE",
+        "U+53D0": "uni53D0",
+        "U+72AE": "uni72AE",
+        "U+30980": null,
+        "U+4485": "uni4485",
+        "U+81A1": "uni81A1",
+        "U+7737": "uni7737",
+        "U+80B4": "uni80B4",
+        "U+53CB": "uni53CB",
+        "U+6708": "uni6708"
+      }
+    },
+    "guji-plane2.ttf": {
+      "sha256": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+      "cmapEntries": 61237,
+      "format14": false,
+      "coverage": {
+        "U+E742": null,
+        "U+F1D7E": null,
+        "U+F0B73": null,
+        "U+F5DDA": null,
+        "U+303D4": null,
+        "U+24B54": "u24B54",
+        "U+750E": null,
+        "U+32C1F": null,
+        "U+24B9C": "u24B9C",
+        "U+24F0D": "u24F0D",
+        "U+24FAE": "u24FAE",
+        "U+3FFC": null,
+        "U+2F93E": "u2F93E",
+        "U+77D1": null,
+        "U+2AFA6": "u2AFA6",
+        "U+25158": "u25158",
+        "U+25303": "u25303",
+        "U+53C0": null,
+        "U+3741": null,
+        "U+5C12": null,
+        "U+271A8": "u271A8",
+        "U+7782": null,
+        "U+76FE": null,
+        "U+53D0": null,
+        "U+72AE": null,
+        "U+30980": null,
+        "U+4485": null,
+        "U+81A1": null,
+        "U+7737": null,
+        "U+80B4": null,
+        "U+53CB": null,
+        "U+6708": null
+      }
+    },
+    "guji-planef.ttf": {
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "cmapEntries": 42620,
+      "format14": false,
+      "coverage": {
+        "U+E742": null,
+        "U+F1D7E": "uF1D7E",
+        "U+F0B73": "uF0B73",
+        "U+F5DDA": "uF5DDA",
+        "U+303D4": null,
+        "U+24B54": null,
+        "U+750E": null,
+        "U+32C1F": null,
+        "U+24B9C": null,
+        "U+24F0D": null,
+        "U+24FAE": null,
+        "U+3FFC": null,
+        "U+2F93E": null,
+        "U+77D1": null,
+        "U+2AFA6": null,
+        "U+25158": null,
+        "U+25303": null,
+        "U+53C0": null,
+        "U+3741": null,
+        "U+5C12": null,
+        "U+271A8": null,
+        "U+7782": null,
+        "U+76FE": null,
+        "U+53D0": null,
+        "U+72AE": null,
+        "U+30980": null,
+        "U+4485": null,
+        "U+81A1": null,
+        "U+7737": null,
+        "U+80B4": null,
+        "U+53CB": null,
+        "U+6708": null
+      }
+    }
+  },
+  "index_results": {
+    "⿰叀瓦": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰巾亢": {
+      "index": [
+        [
+          "303D4",
+          0
+        ]
+      ],
+      "fallback": [
+        "303D4"
+      ],
+      "registered_pua": []
+    },
+    "⿰手㝁": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰扌㝁": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰木遠": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰目⿱人小": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰目⿸虍田": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰目卢": {
+      "index": [
+        [
+          "2AFA6",
+          1
+        ]
+      ],
+      "fallback": [
+        "2AFA6"
+      ],
+      "registered_pua": []
+    },
+    "⿰目尒": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰目尓": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰目尔": {
+      "index": [
+        [
+          "25158",
+          1
+        ]
+      ],
+      "fallback": [
+        "25158"
+      ],
+      "registered_pua": []
+    },
+    "⿰目盧": {
+      "index": [
+        [
+          "77D1",
+          1
+        ]
+      ],
+      "fallback": [
+        "77D1"
+      ],
+      "registered_pua": []
+    },
+    "⿰目眷": {
+      "index": [
+        [
+          "30980",
+          0
+        ]
+      ],
+      "fallback": [
+        "30980"
+      ],
+      "registered_pua": []
+    },
+    "⿰目𧆨": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰盾叐": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰革产": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰革產": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿰革産": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿱㼌䖵": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": [
+        "E742"
+      ]
+    },
+    "⿱叀瓦": {
+      "index": [
+        [
+          "32C1F",
+          0
+        ]
+      ],
+      "fallback": [
+        "32C1F"
+      ],
+      "registered_pua": []
+    },
+    "⿱友月": {
+      "index": [],
+      "fallback": [],
+      "registered_pua": []
+    },
+    "⿱幵皿": {
+      "index": [
+        [
+          "2F93E",
+          1
+        ]
+      ],
+      "fallback": [
+        "2F93E"
+      ],
+      "registered_pua": []
+    }
+  },
+  "comment_reference": {
+    "page": 3800,
+    "codepoint": "U+2F93E",
+    "source_scan": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0172_L.jpg",
+    "scan_box_xyxy": [
+      1244,
+      630,
+      1427,
+      820
+    ],
+    "crop": "scan-cells/3800-1.png"
+  },
+  "sources": {
+    "standard_3747": "apps/ids-font-tools/references/chise-ids/IDS-UCS-Ext-G.txt",
+    "unihan": "apps/ids-font-tools/references/unihan/Unihan_IRGSources.txt",
+    "variant_database": "apps/ids-font-tools/references/unicopedia-sinica/renderer/lib/unicode/IVD/IVD_Sequences.txt",
+    "character_charts": {
+      "U+303D4": "Local Unicopedia CJK charts 17.0, symbol 𰏔_S from U303BE..U3040D.svg",
+      "U+25158": "Local Unicopedia CJK charts 17.0, symbols 𥅘_G/T/J/V from U25137..U25166.svg"
+    },
+    "standard_3904": "CHISE IDS-UCS-Ext-G.txt, U+30980; local Unicode charts 17.0 U3095C..U309AB.svg symbols 𰦀_K and 𰦀_B",
+    "variant_glyphs_3856": [
+      "https://glyphwiki.org/wiki/u25158-ue0100",
+      "https://glyphwiki.org/wiki/u25158-ue0101"
+    ]
+  }
+}

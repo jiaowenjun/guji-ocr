@@ -1,0 +1,160 @@
+{
+  "tool": "tools/fonts/guji_font_sweep.py",
+  "tool_sha256": "8914abf61547aa79c603920cd4d3c0cbc654acdcbb356949e5884941716ea915",
+  "generated_at": "2026-12-08T17:27:22+08:00",
+  "ruler": {
+    "ink": "guji_pua_patch.norm_ink (128 grid, long side 120, centred)",
+    "distance": "guji_pua_patch.chamfer",
+    "render": {
+      "font_px": 220,
+      "canvas_px": 440,
+      "ink_below": 128
+    },
+    "from_codepoint": "U+2E80"
+  },
+  "queries": [
+    {
+      "name": "3978-1",
+      "ink_box": [
+        84,
+        87
+      ],
+      "path": "scan-cells/3978-1.png",
+      "sha256": "6305e7cbecd6980b16739ab30534bfaba7daf27de428885804183230dd1a0a56"
+    },
+    {
+      "name": "donor-U+53CB",
+      "ink_box": [
+        207,
+        213
+      ],
+      "char": "友",
+      "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf"
+    },
+    {
+      "name": "donor-U+6708",
+      "ink_box": [
+        156,
+        205
+      ],
+      "char": "月",
+      "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "guji-planef.ttf",
+      "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "swept": 42520,
+      "blank": 5,
+      "seconds": 86.3,
+      "top": {
+        "3978-1": [
+          {
+            "cp": "U+F4CB1",
+            "char": "󴲱",
+            "glyph": "uF4CB1",
+            "score": 1.7437
+          },
+          {
+            "cp": "U+F1DFB",
+            "char": "󱷻",
+            "glyph": "uF1DFB",
+            "score": 1.8858
+          },
+          {
+            "cp": "U+F4F09",
+            "char": "󴼉",
+            "glyph": "uF4F09",
+            "score": 1.9001
+          },
+          {
+            "cp": "U+F0DF2",
+            "char": "󰷲",
+            "glyph": "uF0DF2",
+            "score": 1.9055
+          },
+          {
+            "cp": "U+F103F",
+            "char": "󱀿",
+            "glyph": "uF103F",
+            "score": 1.9178
+          }
+        ],
+        "donor-U+53CB": [
+          {
+            "cp": "U+F10EB",
+            "char": "󱃫",
+            "glyph": "uF10EB",
+            "score": 0.6081
+          },
+          {
+            "cp": "U+F1394",
+            "char": "󱎔",
+            "glyph": "uF1394",
+            "score": 1.2567
+          },
+          {
+            "cp": "U+F88F3",
+            "char": "󸣳",
+            "glyph": "uF88F3",
+            "score": 2.17
+          },
+          {
+            "cp": "U+F0011",
+            "char": "󰀑",
+            "glyph": "uF0011",
+            "score": 2.2163
+          },
+          {
+            "cp": "U+F0E32",
+            "char": "󰸲",
+            "glyph": "uF0E32",
+            "score": 2.5071
+          }
+        ],
+        "donor-U+6708": [
+          {
+            "cp": "U+F59B4",
+            "char": "󵦴",
+            "glyph": "uF59B4",
+            "score": 0.7268
+          },
+          {
+            "cp": "U+F0CE1",
+            "char": "󰳡",
+            "glyph": "uF0CE1",
+            "score": 0.745
+          },
+          {
+            "cp": "U+F0B37",
+            "char": "󰬷",
+            "glyph": "uF0B37",
+            "score": 0.788
+          },
+          {
+            "cp": "U+F12B9",
+            "char": "󱊹",
+            "glyph": "uF12B9",
+            "score": 1.373
+          },
+          {
+            "cp": "U+F6049",
+            "char": "󶁉",
+            "glyph": "uF6049",
+            "score": 1.6739
+          }
+        ]
+      }
+    }
+  ],
+  "review_sheets": [],
+  "seconds": 86.3,
+  "note": "A ranking only. Each listed candidate needs review at large size, part by part, against the target; an empty result is \"not found in this sweep\", never proof of absence.",
+  "sheets": [
+    "figures/2026-12-08-post3569-descriptive-chars/search-A/late-review-3978-1.png",
+    "figures/2026-12-08-post3569-descriptive-chars/search-A/late-review-donor-U+53CB.png",
+    "figures/2026-12-08-post3569-descriptive-chars/search-A/late-review-donor-U+6708.png"
+  ]
+}

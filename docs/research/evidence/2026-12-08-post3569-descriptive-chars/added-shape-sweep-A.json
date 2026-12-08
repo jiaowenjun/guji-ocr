@@ -1,0 +1,299 @@
+{
+  "tool": "tools/fonts/guji_font_sweep.py",
+  "tool_sha256": "8914abf61547aa79c603920cd4d3c0cbc654acdcbb356949e5884941716ea915",
+  "generated_at": "2026-12-08T17:07:49+08:00",
+  "ruler": {
+    "ink": "guji_pua_patch.norm_ink (128 grid, long side 120, centred)",
+    "distance": "guji_pua_patch.chamfer",
+    "render": {
+      "font_px": 220,
+      "canvas_px": 440,
+      "ink_below": 128
+    },
+    "from_codepoint": "U+2E80"
+  },
+  "queries": [
+    {
+      "name": "3889-1",
+      "ink_box": [
+        83,
+        82
+      ],
+      "path": "scan-cells/3889-1.png",
+      "sha256": "c8b14ed2c9e8c0e49e28fbb944e0c787e87d1d156f085958f10531a93dd5d393"
+    },
+    {
+      "name": "3904-1",
+      "ink_box": [
+        89,
+        94
+      ],
+      "path": "scan-cells/3904-1.png",
+      "sha256": "59eb915ee35581688e57f01d80dab04edd33600b1765fe41a50ba838fd2e5c89"
+    },
+    {
+      "name": "donor-U+76FE",
+      "ink_box": [
+        213,
+        212
+      ],
+      "char": "盾",
+      "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf"
+    },
+    {
+      "name": "donor-U+53D0",
+      "ink_box": [
+        202,
+        214
+      ],
+      "char": "叐",
+      "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf"
+    },
+    {
+      "name": "donor-U+76EE",
+      "ink_box": [
+        145,
+        193
+      ],
+      "char": "目",
+      "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf"
+    },
+    {
+      "name": "donor-U+7737",
+      "ink_box": [
+        213,
+        210
+      ],
+      "char": "眷",
+      "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "guji-planef.ttf",
+      "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "swept": 42520,
+      "blank": 5,
+      "seconds": 61.8,
+      "top": {
+        "3889-1": [
+          {
+            "cp": "U+F0D89",
+            "char": "󰶉",
+            "glyph": "uF0D89",
+            "score": 1.7195
+          },
+          {
+            "cp": "U+F5B34",
+            "char": "󵬴",
+            "glyph": "uF5B34",
+            "score": 1.7243
+          },
+          {
+            "cp": "U+F103F",
+            "char": "󱀿",
+            "glyph": "uF103F",
+            "score": 1.7323
+          },
+          {
+            "cp": "U+F43ED",
+            "char": "󴏭",
+            "glyph": "uF43ED",
+            "score": 1.7452
+          },
+          {
+            "cp": "U+F147C",
+            "char": "󱑼",
+            "glyph": "uF147C",
+            "score": 1.7719
+          }
+        ],
+        "3904-1": [
+          {
+            "cp": "U+F2895",
+            "char": "󲢕",
+            "glyph": "uF2895",
+            "score": 2.0787
+          },
+          {
+            "cp": "U+FC87A",
+            "char": "󼡺",
+            "glyph": "uFC87A",
+            "score": 2.0987
+          },
+          {
+            "cp": "U+F1C9B",
+            "char": "󱲛",
+            "glyph": "uF1C9B",
+            "score": 2.1628
+          },
+          {
+            "cp": "U+F8B25",
+            "char": "󸬥",
+            "glyph": "uF8B25",
+            "score": 2.1723
+          },
+          {
+            "cp": "U+F872B",
+            "char": "󸜫",
+            "glyph": "uF872B",
+            "score": 2.2014
+          }
+        ],
+        "donor-U+76FE": [
+          {
+            "cp": "U+F7A6C",
+            "char": "󷩬",
+            "glyph": "uF7A6C",
+            "score": 0.8002
+          },
+          {
+            "cp": "U+FCEC8",
+            "char": "󼻈",
+            "glyph": "uFCEC8",
+            "score": 1.2915
+          },
+          {
+            "cp": "U+F0AE0",
+            "char": "󰫠",
+            "glyph": "uF0AE0",
+            "score": 1.3381
+          },
+          {
+            "cp": "U+F8CF6",
+            "char": "󸳶",
+            "glyph": "uF8CF6",
+            "score": 1.5913
+          },
+          {
+            "cp": "U+F6D6E",
+            "char": "󶵮",
+            "glyph": "uF6D6E",
+            "score": 1.671
+          }
+        ],
+        "donor-U+53D0": [
+          {
+            "cp": "U+F845C",
+            "char": "󸑜",
+            "glyph": "uF845C",
+            "score": 0.3192
+          },
+          {
+            "cp": "U+F709F",
+            "char": "󷂟",
+            "glyph": "uF709F",
+            "score": 0.3309
+          },
+          {
+            "cp": "U+F7BAD",
+            "char": "󷮭",
+            "glyph": "uF7BAD",
+            "score": 0.734
+          },
+          {
+            "cp": "U+F75DC",
+            "char": "󷗜",
+            "glyph": "uF75DC",
+            "score": 1.6743
+          },
+          {
+            "cp": "U+F1394",
+            "char": "󱎔",
+            "glyph": "uF1394",
+            "score": 2.1035
+          }
+        ],
+        "donor-U+76EE": [
+          {
+            "cp": "U+F1168",
+            "char": "󱅨",
+            "glyph": "uF1168",
+            "score": 0.8491
+          },
+          {
+            "cp": "U+F2CF6",
+            "char": "󲳶",
+            "glyph": "uF2CF6",
+            "score": 1.0232
+          },
+          {
+            "cp": "U+F88AA",
+            "char": "󸢪",
+            "glyph": "uF88AA",
+            "score": 1.7173
+          },
+          {
+            "cp": "U+F2CF5",
+            "char": "󲳵",
+            "glyph": "uF2CF5",
+            "score": 1.99
+          },
+          {
+            "cp": "U+FC651",
+            "char": "󼙑",
+            "glyph": "uFC651",
+            "score": 2.0019
+          }
+        ],
+        "donor-U+7737": [
+          {
+            "cp": "U+F81ED",
+            "char": "󸇭",
+            "glyph": "uF81ED",
+            "score": 1.6591
+          },
+          {
+            "cp": "U+F064F",
+            "char": "󰙏",
+            "glyph": "uF064F",
+            "score": 1.6929
+          },
+          {
+            "cp": "U+F1226",
+            "char": "󱈦",
+            "glyph": "uF1226",
+            "score": 1.7464
+          },
+          {
+            "cp": "U+F2CF3",
+            "char": "󲳳",
+            "glyph": "uF2CF3",
+            "score": 1.8276
+          },
+          {
+            "cp": "U+F6E94",
+            "char": "󶺔",
+            "glyph": "uF6E94",
+            "score": 1.8301
+          }
+        ]
+      }
+    }
+  ],
+  "review_sheets": [
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-3889-1-1.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-3889-1-2.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-3904-1-1.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-3904-1-2.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-donor-U+76FE-1.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-donor-U+76FE-2.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-donor-U+53D0-1.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-donor-U+53D0-2.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-donor-U+76EE-1.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-donor-U+76EE-2.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-donor-U+7737-1.png",
+    "/private/tmp/guji-post3569-audit/c-a/a-guji-planef-donor-U+7737-2.png"
+  ],
+  "seconds": 62.1,
+  "note": "A ranking only. Each listed candidate needs review at large size, part by part, against the target; an empty result is \"not found in this sweep\", never proof of absence.",
+  "sheets": [
+    "figures/2026-12-08-post3569-descriptive-chars/search-A/added-review-3889-1.png",
+    "figures/2026-12-08-post3569-descriptive-chars/search-A/added-review-3904-1.png",
+    "figures/2026-12-08-post3569-descriptive-chars/search-A/added-review-donor-U+53D0.png",
+    "figures/2026-12-08-post3569-descriptive-chars/search-A/added-review-donor-U+76EE.png",
+    "figures/2026-12-08-post3569-descriptive-chars/search-A/added-review-donor-U+76FE.png",
+    "figures/2026-12-08-post3569-descriptive-chars/search-A/added-review-donor-U+7737.png"
+  ]
+}
