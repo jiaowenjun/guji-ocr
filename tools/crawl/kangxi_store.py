@@ -10,8 +10,11 @@
   二次运行对已有数据零网络请求；
 - 采纳（adopt）：磁盘上已有的旧缓存（NNNN.html / NNNN.jpg / {码位}.json）
   可直接登记入库，不重新联网；
+- 定论（entry_gaps）：缩略图列有此字头、详情端点却答「查無資料」的码位。
+  记下后 coded_chars_missing_entries 不再把它算作缺，二次运行同样零网络；
+  --force 重查拿到卡即删行；
 - WAL + 每操作短连接，可被演示服务器多线程共用；
-- fetch_log 记录每次动作（fetch/adopt/skip-db/update），可审计重复抓取。
+- fetch_log 记录每次动作（fetch/adopt/skip-db/update/no-data），可审计重复抓取。
 
 被 scripts/fetch_kangxi_page.py、fetch_kangxi_entry.py、kangxi_crawl_demo.py 共用。
 仅依赖标准库。
@@ -74,12 +77,18 @@ CREATE INDEX IF NOT EXISTS idx_page_chars_codepoint ON page_chars(codepoint);
 CREATE INDEX IF NOT EXISTS idx_pages_scan_sha ON pages(scan_sha256);
 CREATE INDEX IF NOT EXISTS idx_pages_has_reading ON pages(reading_html IS NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_entries_has_raw_html ON entries(raw_html IS NOT NULL);
+CREATE TABLE IF NOT EXISTS entry_gaps (     -- 站点查無資料的码位：缩略图列有此字头，详情库没有它的卡
+  codepoint   INTEGER PRIMARY KEY,          -- Unicode 码位整数
+  sword       TEXT NOT NULL,
+  checked_at  TEXT NOT NULL,                -- 最近一次得到「查無資料」应答的时间
+  body_sha256 TEXT NOT NULL                 -- 该应答正文的指纹
+);
 CREATE TABLE IF NOT EXISTS fetch_log (
   id     INTEGER PRIMARY KEY AUTOINCREMENT,
   at     TEXT NOT NULL,
   kind   TEXT NOT NULL,                      -- page / entry
   key    TEXT NOT NULL,
-  action TEXT NOT NULL                       -- fetch / adopt / skip-db / update
+  action TEXT NOT NULL                       -- fetch / adopt / skip-db / update / no-data
 );
 """
 
@@ -90,6 +99,15 @@ THUMB_PAIR_RE = re.compile(
 
 def sha256_of(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def _has_table(c: sqlite3.Connection, name: str) -> bool:
+    """只读连接建不了表：加表之前建的旧库里没有它，读的一方按「还没有这类记录」处理。"""
+    return c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)).fetchone() is not None
+
+
+# entry_gaps 还没建的旧库上，这条子句不能出现（见 _has_table）
+_NOT_SITE_GAP = "AND NOT EXISTS (SELECT 1 FROM entry_gaps g WHERE g.codepoint = pc.codepoint)"
 
 
 def _now() -> str:
@@ -191,18 +209,21 @@ class KangxiStore:
         """全部页的采集/预取状态汇总（单连接批量，供预取调试视图一次拉取）。
 
         每行：page / has_reading / scan_sha256 / scan_file / chars_n / entries_missing_n。
-        entries_missing_n 只计有码位而无详情者（与 coded_chars_missing_entries 同口径）。
+        entries_missing_n 只计有码位而无详情者（与 coded_chars_missing_entries 同口径）；
+        站点查無資料的（entry_gaps）是定论，不计。
         """
         with self._conn() as c:
+            not_gap = _NOT_SITE_GAP if _has_table(c, "entry_gaps") else ""
             rows = c.execute(
-                """SELECT p.page,
+                f"""SELECT p.page,
                           p.reading_html IS NOT NULL AS has_reading,
                           p.scan_sha256, p.scan_file,
                           (SELECT COUNT(*) FROM page_chars pc WHERE pc.page = p.page) AS chars_n,
                           (SELECT COUNT(*) FROM page_chars pc WHERE pc.page = p.page
                              AND pc.codepoint IS NOT NULL
                              AND NOT EXISTS (SELECT 1 FROM entries e
-                                             WHERE e.codepoint = pc.codepoint)) AS entries_missing_n
+                                             WHERE e.codepoint = pc.codepoint)
+                             {not_gap}) AS entries_missing_n
                    FROM pages p ORDER BY p.page"""
             ).fetchall()
         return [dict(r) for r in rows]
@@ -239,12 +260,16 @@ class KangxiStore:
         return (rng or random).choice([r[0] for r in rows])
 
     def coded_chars_missing_entries(self, page: int) -> list[str]:
-        """该页有码位、但 entries 表尚无详情的字头（增量抓详情用）。"""
+        """该页有码位、但 entries 表尚无详情的字头（增量抓详情用）。
+
+        站点已答「查無資料」的（entry_gaps）不算缺：那是查过的定论，再问也不会有卡。"""
         with self._conn() as c:
+            not_gap = _NOT_SITE_GAP if _has_table(c, "entry_gaps") else ""
             rows = c.execute(
-                """SELECT pc.char FROM page_chars pc
+                f"""SELECT pc.char FROM page_chars pc
                    WHERE pc.page=? AND pc.codepoint IS NOT NULL
                      AND NOT EXISTS (SELECT 1 FROM entries e WHERE e.codepoint=pc.codepoint)
+                     {not_gap}
                    ORDER BY pc.ord""",
                 (page,),
             ).fetchall()
@@ -395,6 +420,56 @@ class KangxiStore:
             return sword
         except (OSError, json.JSONDecodeError, KeyError, TypeError):
             return None
+
+    # ---- entry_gaps：站点查無資料的定论 ----
+    # 「缺」与「定论」互为补集：查到卡的码位（entries 里有行）不再算定论，哪怕旧行还没清
+
+    def get_entry_gap(self, codepoint: int) -> dict | None:
+        """该码位是否已查明「站点查無資料」；是则返回行（sword／checked_at／body_sha256）。"""
+        with self._conn() as c:
+            if not _has_table(c, "entry_gaps"):
+                return None
+            row = c.execute(
+                """SELECT g.* FROM entry_gaps g
+                   WHERE g.codepoint=? AND NOT EXISTS (SELECT 1 FROM entries e WHERE e.codepoint=g.codepoint)""",
+                (codepoint,),
+            ).fetchone()
+            return dict(row) if row else None
+
+    def entry_gaps(self, codepoints: list[int]) -> dict[int, dict]:
+        """给定码位里已查明「站点查無資料」的那些：{码位: 行}。"""
+        codepoints = [cp for cp in codepoints if cp is not None]
+        if not codepoints:
+            return {}
+        with self._conn() as c:
+            if not _has_table(c, "entry_gaps"):
+                return {}
+            rows = c.execute(
+                f"""SELECT g.* FROM entry_gaps g
+                   WHERE g.codepoint IN ({','.join('?' * len(codepoints))})
+                     AND NOT EXISTS (SELECT 1 FROM entries e WHERE e.codepoint=g.codepoint)""",
+                codepoints,
+            ).fetchall()
+        return {row["codepoint"]: dict(row) for row in rows}
+
+    def save_entry_gap(self, sword: str, body: bytes) -> None:
+        """记下定论：详情端点对 sword 答的是「查無資料」（body＝那条应答的正文）。"""
+        codepoint = ord(sword)
+        with self._conn() as c:
+            c.execute(
+                """INSERT INTO entry_gaps (codepoint, sword, checked_at, body_sha256) VALUES (?,?,?,?)
+                   ON CONFLICT(codepoint) DO UPDATE SET
+                     sword=excluded.sword,
+                     checked_at=excluded.checked_at,
+                     body_sha256=excluded.body_sha256""",
+                (codepoint, sword, _now(), sha256_of(body)),
+            )
+        self.log("entry", f"U+{codepoint:04X}", "no-data")
+
+    def clear_entry_gap(self, codepoint: int) -> None:
+        """--force 重查拿到了卡：定论作废。"""
+        with self._conn() as c:
+            c.execute("DELETE FROM entry_gaps WHERE codepoint=?", (codepoint,))
 
 
 if __name__ == "__main__":  # 简易检查：python3 kangxi_store.py [db]

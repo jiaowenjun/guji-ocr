@@ -12,6 +12,9 @@
 - 侧栏「歡迎光臨/古今人名/康熙頻道」等 #cornerbody1 块为随机轮换广告位，勿爬；
 - sword 须为单个 Unicode 可表示字符；缩略图链接为破损实体 &#x 的真·未编码字
   无法经此端点查询（--pages 模式会跳过并计数）。
+- 详情端点对个别字头答「查無資料」（缩略图列有它、详情库没有它的卡）：这是
+  站方数据缺口的定论，不是抓取失败——记入 entry_gaps（kangxi_store），不计进
+  失败清单；--force 重查，拿到了卡就删掉这条定论。
 
 输出：结构化记录与详情页原始 HTML 经 kangxi_store 入 SQLite（entries 表，
 主键为查询 Unicode 码位，record 内保存 cards；二次运行零网络请求）；磁盘旧 JSON 自动采纳
@@ -57,6 +60,8 @@ HEADERS = {
 }
 RETRY_DELAYS = [5, 15, 45]
 PARA_SEP = "\ueab1"  # 站点释文段落分隔符（PUA）
+# 详情端点检索无结果时的固定提示：「抱歉，查無資料....請重試！」（约 0.5KB，没有字頭卡）
+NO_DATA_RE = re.compile(r"抱歉[，,]\s*查無資料")
 
 
 def http_get(url: str, timeout: float = 60.0) -> tuple[bytes, str]:
@@ -134,6 +139,12 @@ def fetch_entry(sword: str, out_dir: Path, store: kangxi_store.KangxiStore,
         kangxi_log.emit("entry_skip", sword=sword, codepoint=f"U+{ord(sword):04X}", reason="db")
         print(f"[{sword}] {fname} 数据库已有，跳过（--force 重下）")
         return True
+    gap = None if force else store.get_entry_gap(ord(sword))
+    if gap:
+        # 站点已答「查無資料」：定论，不再为它联网
+        kangxi_log.emit("entry_skip", sword=sword, codepoint=f"U+{ord(sword):04X}", reason="no-data")
+        print(f"[{sword}] {fname} 站点查無資料（{gap['checked_at']} 已查明），跳过（--force 重查）")
+        return True
 
     # 磁盘旧 JSON 采纳入库（不联网；损坏文件照常走网络重抓）
     if not force and path.exists():
@@ -150,6 +161,12 @@ def fetch_entry(sword: str, out_dir: Path, store: kangxi_store.KangxiStore,
         (out_dir / f"{ord(sword):04X}.html").write_bytes(body)
 
     rec = parse_detail(html, sword)
+    if rec is None and NO_DATA_RE.search(html):
+        # 站方数据缺口的定论：记下，往后不再重查；草稿只有字头，正文须对照原图补录
+        store.save_entry_gap(sword, body)
+        kangxi_log.emit("entry_no_data", sword=sword, codepoint=f"U+{ord(sword):04X}", bytes=len(body))
+        print(f"[{sword}] {fname} 站点查無資料（{len(body)}B）：已查明，不再重查（--force 重查）", flush=True)
+        return True
     if rec is None:
         kangxi_log.emit("entry_error", sword=sword, codepoint=f"U+{ord(sword):04X}",
                         error="no card (字頭 missing)")
@@ -157,6 +174,8 @@ def fetch_entry(sword: str, out_dir: Path, store: kangxi_store.KangxiStore,
         return False
     rec["html_sha256"] = hashlib.sha256(body).hexdigest()
     store.save_entry(sword, rec, raw_html=html, source_url=url)
+    if force:
+        store.clear_entry_gap(ord(sword))  # 重查找回了卡：此前记下的定论作废
     try:
         path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     except OSError as e:
@@ -255,6 +274,10 @@ def main() -> int:
     summary = f"完成：{ok}/{len(chars)} 字 -> {args.out} | 库 {args.db}"
     if skipped_unencoded:
         summary += f"；另有 {skipped_unencoded} 个真·未编码字（破损实体）无法经详情端点查询"
+    gap_rows = store.entry_gaps([ord(c) for c in chars])
+    if gap_rows:
+        names = [c for c in chars if ord(c) in gap_rows]
+        summary += f"；站点查無資料 {len(names)} 个：{names}（已记为定论；草稿只有字头，正文须对照原图补录）"
     if failures:
         summary += f"；失败：{failures}"
     print(summary)

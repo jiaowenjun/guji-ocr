@@ -33,6 +33,8 @@ class TestDraftContinuation(unittest.TestCase):
             store = mock.Mock()
             store.page_missing.return_value = False
             store.coded_chars_missing_entries.return_value = []
+            store.entry_gaps.return_value = {}  # 本页没有站点查無資料的字头
+            store.get_entry_gap.return_value = None
             store.get_page.return_value = {
                 "scan_file": str(scan), "scan_sha256": "fixture", "scan_bytes": 0,
                 "scan_width": 1130, "scan_height": 1674,

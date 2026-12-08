@@ -87,7 +87,7 @@ import sys
 from datetime import date
 from importlib import metadata
 from pathlib import Path
-from typing import NamedTuple
+from typing import AbstractSet, NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "crawl"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -353,6 +353,8 @@ def continuation_from_prev(
     「古文」变体无详情，溢出的是宿主字头）；前页是纯延续页（无字头标记，
     如 @332 整页是 @331「中」的续文）则逐页向前找宿主页，尾部 = 宿主页
     该字头之后 + 其后相邻页到 page-1 的全文拼接（已放置文本跨页累计）。
+    页末字头在站点查無資料之列的（entry_gaps）到此为止：它的正文只能对照
+    原图补录，续文没有库文可续，宿主不往前找。
 
     跨页书名靠 per-page 语义边界自然衔接：前页未闭合书名渲染为下开口，
     本页行首的孤儿】延续渲染为上开口（无需跨文件机制）。
@@ -368,17 +370,26 @@ def continuation_from_prev(
         return [], info
 
     def host_in(raw_text: str, source_page: int):
-        """在单页文本中找最后一个有库内详情的主字头；返回 (head, detail, tail_raw)。
-        标记解析走 find_host_marks（纯），库内详情查询在此（I/O）。"""
+        """在单页文本中找最后一个有库内详情的主字头；返回 (head, detail, tail_raw, no_data)。
+        标记解析走 find_host_marks（纯），库内详情查询在此（I/O）。
+        no_data：页末字头在站点查無資料之列——它没有库文，续文无从算起，宿主不能往前找。"""
         for cand, end in reversed(find_host_marks(raw_text)):
             e = entry_detail(ord(cand), store, page=source_page) if len(cand) == 1 else None
             if e is not None:
-                return cand, e, raw_text[end:]
-        return None, None, ""
+                return cand, e, raw_text[end:], None
+            if len(cand) == 1 and store.get_entry_gap(ord(cand)):
+                return None, None, "", cand
+        return None, None, "", None
+
+    def skip_no_data(at: int, head: str) -> tuple[list[str], dict]:
+        info["skipped"] = f"第 {at} 页末字头「{head}」站点查無資料，续文没有库文可续，请对照原图补录"
+        return [], info
 
     raw = raw_prev
-    head, detail, tail_raw = host_in(raw, page - 1)
+    head, detail, tail_raw, no_data = host_in(raw, page - 1)
     info["host_page"] = page - 1
+    if no_data:
+        return skip_no_data(page - 1, no_data)
     if detail is None:
         # 前页是纯延续页：逐页向前找宿主页，边回溯边累计纯延续页全文（正序），
         # 尾部 = 宿主页字头后文本 + 其后各页（含前页）全文拼接——支持任意长延续链
@@ -389,7 +400,9 @@ def continuation_from_prev(
             if not cand_gj.exists():
                 break  # 数据集不连续，回溯终止
             cand_raw = cand_gj.read_text(encoding="utf-8")
-            h, e, t = host_in(cand_raw, back)
+            h, e, t, no_data = host_in(cand_raw, back)
+            if no_data:
+                return skip_no_data(back, no_data)
             if e is not None:
                 head, detail = h, e
                 tail_raw = t + "\n" + "\n".join(reversed(chained))
@@ -735,6 +748,8 @@ def page_prefetch_state(page: int, store: kangxi_store.KangxiStore | None = None
     missing = s.page_missing(page, ("reading", "scan"))
     chars = page_heads(page, s)
     miss_entries = s.coded_chars_missing_entries(page)
+    # 缺详情不含站点查無資料的（定论，见 kangxi_store.save_entry_gap）；它们在这里单列
+    no_data = "".join(c["char"] for c in chars if c.get("codepoint") in _site_gaps(chars, s))
     snapshot = ocr_cache_snapshot(page)
     ocr = {k: v for k, v in snapshot.items() if k != "markdown"}
     wanted = [c["svg"] for c in chars if c["codepoint"] is None and c.get("svg")]
@@ -753,7 +768,8 @@ def page_prefetch_state(page: int, store: kangxi_store.KangxiStore | None = None
                       "detail": "阅读页+原图齐全" if not missing else f"缺 {sorted(missing)}"},
             "entries": {"ok": not miss_entries,
                         "detail": (f"字头 {len(chars)}，缺详情 {len(miss_entries)}"
-                                   + (f"（{''.join(miss_entries[:8])}…）" if miss_entries else ""))},
+                                   + (f"（{''.join(miss_entries[:8])}…）" if miss_entries else "")
+                                   + (f"；站点查無資料 {len(no_data)}（{no_data}）" if no_data else ""))},
             "ocr": {"ok": ocr["state"] == "valid", "detail": ocr_detail},
             "svg": {"ok": have == len(wanted),
                     "detail": (f"未编码字形 svg {have}/{len(wanted)}" if wanted
@@ -890,6 +906,13 @@ def _page_entry_details(chars: list[dict], page: int, store) -> dict:
     return {item.get("svg") or item["codepoint"]:
             entry_detail(item["codepoint"], store, page=page, svg=item.get("svg"))
             for item in chars if item["char"]}
+
+
+def _site_gaps(chars: list[dict], store: kangxi_store.KangxiStore | None) -> dict[int, dict]:
+    """本页字头里站点查無資料的（store.entry_gaps，{码位: 行}）；没有带码位的字头时不查库。
+    这样的字头没有库文：草稿只有字头行，正文须对照原图补录。"""
+    codes = [c.get("codepoint") for c in chars if c.get("codepoint") is not None]
+    return store.entry_gaps(codes) if codes else {}
 
 
 # 同一张图连续没得到可用结果后，重试间隔逐次拉长（秒），到头就一天一次。识别服务按图像内容去重，
@@ -1949,8 +1972,12 @@ def _draft_bands(
     continuation: list[str] | None = None,
     skip_head: str | None = None,
     scan_text: str | None = None,
+    gaps: AbstractSet[int] = frozenset(),
 ) -> tuple[list[list[str]], dict]:
     """chars + 预取注入的字头详情 → band 序列（纯函数，可单测）。
+
+    gaps 是站点查無資料的码位（_site_gaps）：这样的字头没有库文，字头行下加一行
+    // 注释提示对照原图补录，counts["site_gaps"] 计数。
 
     scan_text 是本页原图 OCR（glyph_notes.scan_text 归一化过的全文）：给了才处理站点字形按语——
     词条最后一段段末的按语（原图 OCR 里读不到的）拆成同一大行里的 //： 注释行（glyph_notes.py），
@@ -1988,6 +2015,9 @@ def _draft_bands(
         head_band = [f"#{item['char']}"]
         bands.append(head_band)
         counts["chars"] += 1
+        if item["codepoint"] in gaps:
+            bands.append([f"// 站点查無資料：字头「{item['char']}」的正文须对照原图补录"])
+            counts["site_gaps"] = counts.get("site_gaps", 0) + 1
         detail = details.get(item.get("svg")) or details.get(item["codepoint"])
         ex = extra.get(item["ord"]) or {}
         for c in ex.get("companions") or []:
@@ -2119,10 +2149,15 @@ def build_draft_gj(
 
     with run_timing.stage("draft.details", page=page, heads=len(chars)):
         details = _page_entry_details(chars, page, store)
+        gaps = _site_gaps(chars, store)
     md_text = _ocr_cache_read(page, store)
     scan_text = glyph_notes.scan_text("".join(_ocr_groups(md_text))) if md_text else None
-    bands, counts = _draft_bands(chars, details, continuation, skip_head, scan_text)
+    bands, counts = _draft_bands(chars, details, continuation, skip_head, scan_text, set(gaps))
     notes = [d["selection_note"] for d in details.values() if d and d.get("selection_note")]
+    if counts.get("site_gaps"):
+        no_data = "".join(c["char"] for c in chars if c.get("codepoint") in gaps)
+        notes.append(f"站点查無資料 {counts['site_gaps']} 个（{no_data}）："
+                     "草稿只有字头行，正文请对照原图补录")
     if counts.get("glyph_notes"):
         notes.append(f"站点字形按语：{counts['glyph_notes']} 处已拆成 //： 注释（原图 OCR 无此文）；"
                      "若渲染图在那里出现红格，说明是原文，删掉 //： 即可")
@@ -2555,7 +2590,8 @@ def cmd_pipeline_replay(page: int) -> dict:
     # ③ 草稿构建四态演化（拆开 build_draft_gj 内部调用以保留中间产物；
     # 空白页同 build_draft_gj 跳过尾裁/折行/重组——零内容提示语反会误导）
     details = _page_entry_details(chars, page, store)
-    bands0, counts = _draft_bands(chars, details, cont or None, info.get("head"))
+    bands0, counts = _draft_bands(
+        chars, details, cont or None, info.get("head"), gaps=set(_site_gaps(chars, store)))
     if not chars and not cont:
         counts["blank"] = True
         note = "空白页：正文留空"
@@ -2850,16 +2886,23 @@ def cmd_add(page: int, set_status: tuple[int, str] | None = None) -> dict:
         if step is not None:
             step["heads"] = len(chars)
     with run_timing.stage("add.entry_details", page=page) as step:
+        # 站点查無資料的是查过的定论（entry_gaps）：没有库文，也不再为它起抓取脚本
+        gaps = _site_gaps(chars, store)
         missing_entries = [
             c["char"] for c in chars
             if c["char"] and entry_detail(c["codepoint"], store) is None
+            and c["codepoint"] not in gaps
         ]
         if step is not None:
             step["missing"] = len(missing_entries)
     if chars and missing_entries:
         summaries.append(run_fetch("fetch_kangxi_entry.py", page, "字头详情"))
     elif chars:
-        summaries.append(f"字头详情：库中已有 {len(chars) - len(missing_entries)}/{len(chars)}，未联网")
+        # 站点查無資料的算在「未联网」里单列：它们不在库中，也不再抓
+        no_data = sum(1 for c in chars if c["codepoint"] in gaps)
+        have = len(chars) - len(missing_entries) - no_data
+        summaries.append(f"字头详情：库中已有 {have}/{len(chars)}，未联网"
+                         + (f"；站点查無資料 {no_data} 个" if no_data else ""))
 
     # 字头 svg 回补：未编码字形图随加随缓存（校对时可离线对照原图）；
     # 失败降级为一句话，绝不杀 add 流程（同 kangxi_crawl_next 的挂钩韧性）
