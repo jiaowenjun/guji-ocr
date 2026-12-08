@@ -1,0 +1,1529 @@
+{
+  "captured_at": "2026-12-08T10:34:06+08:00",
+  "purpose": "U+28AF9 补录前的身份、同形字搜索复核、字体覆盖与校准快照（查询动因：用户要求补录；@3514 琴 古文行五形之第二形；站方/ctext 同序定 𨫹、草稿误用 𤫍 由用户裁定不采纳；同线四兄弟全在库）",
+  "identity": {
+    "char": "𨫹",
+    "codepoint": "U+28AF9",
+    "unicode_status": "standard-codepoint-confirmed",
+    "structure": "本地 CHISE 无行；刻形读法＝上部件 玨（双王）中贯一竖（竖顶带点）、双王之上再盖一道短横＝11 画，下部件 金＝8 画，共 19 画（kRSUnicode 167.11＝金部十一画、kTotalStrokes 19）",
+    "block": "CJK Ext B（U+20000–U+2A6DF）",
+    "page": 3514,
+    "site_headword": "3000s/3514-06-K0000.svg",
+    "station_index": "K0000（codepoint 列为空）；@3514 ord6＝琴 古文行五枚 K0000 缩略图（ord4–8）之第二枚；本页三个编码字头 SVG 自站方图床补抓、五枚 K0000 自已服务副本复制后冻结",
+    "station_detail_guwen": "站方 琴 词条 record_json 的 guwen 字段＝「𨪖、𨫹、𤫍、珡、𩰔」（五形，序次与 ord4–8 对应，目标第二）；站方全库仅琴条一处用本字",
+    "ctext_kangxi": {
+      "url": "https://ctext.org/dictionary.pl?if=gb&char=琴",
+      "text": "琴：〔古文〕𨪖𨫹𤫍珡𩰔【唐韻】巨今切……",
+      "note": "ctext 的「琴」条〔古文〕五形与站方 guwen 字段逐字同序（𨪖𨫹𤫍珡𩰔）；条末无考證按语（以《說文》「本作珡，禁也。象形」段收尾后接反切释义，2026-12-08 抓原始页面逐字核对）。**转录分歧一例**：草稿曾把本位误用第三形 𤫍 U+24ACD 的码位，用户 2026-12-08 裁定不采纳——站方与 ctext 两源五形同序，本位＝第二形 𨫹 U+28AF9。"
+    },
+    "unihan": {
+      "U+73E1": {
+        "kIRG_GSource": "GE-4236",
+        "kIRG_KSource": "K2-476D",
+        "kRSUnicode": "96.6",
+        "kTotalStrokes": "10",
+        "kHanYu": "21109.100",
+        "kKangXi": "0731.010",
+        "kMorohashi": "20957"
+      },
+      "U+7434": {
+        "kIRG_GSource": "G0-4759",
+        "kIRG_KSource": "K0-5056",
+        "kRSUnicode": "96.8",
+        "kTotalStrokes": "12",
+        "kHanYu": "21119.070",
+        "kKangXi": "0735.110",
+        "kMorohashi": "21079 21079:E0101"
+      },
+      "U+24ACD": {
+        "kIRG_GSource": "GKX-0745.23",
+        "kRSUnicode": "96.17",
+        "kTotalStrokes": "21",
+        "kHanYu": "21145.240",
+        "kKangXi": "0745.230",
+        "kMorohashi": "21354"
+      },
+      "U+28A96": {
+        "kIRG_GSource": "GKX-1318.27",
+        "kRSUnicode": "167.10",
+        "kTotalStrokes": "18",
+        "kHanYu": "64237.030",
+        "kKangXi": "1318.270",
+        "kMorohashi": "40752"
+      },
+      "U+28AF9": {
+        "kIRG_GSource": "GHZ-64246.03",
+        "kRSUnicode": "167.11",
+        "kTotalStrokes": "19",
+        "kHanYu": "64246.030",
+        "kKangXi": "1321.071",
+        "kMorohashi": "49825"
+      },
+      "U+29C14": {
+        "kIRG_GSource": "GKX-1457.39",
+        "kRSUnicode": "191.8",
+        "kTotalStrokes": "18",
+        "kHanYu": "74516.050",
+        "kKangXi": "1457.390",
+        "kMorohashi": "45646"
+      },
+      "IDS": {
+        "U+73E1": {
+          "char": "珡",
+          "IDS": "⿱玨𠆢"
+        },
+        "U+7434": {
+          "char": "琴",
+          "IDS": "⿱玨今"
+        }
+      },
+      "IDS_files": [
+        {
+          "file": "IDS-UCS-Basic.txt",
+          "rows": 20992
+        },
+        {
+          "file": "IDS-UCS-Ext-B-1.txt",
+          "rows": 8192
+        },
+        {
+          "file": "IDS-UCS-Ext-B-2.txt",
+          "rows": 8192
+        },
+        {
+          "file": "IDS-UCS-Ext-B.txt",
+          "rows": 0
+        },
+        {
+          "file": "IDS-UCS-Ext-Bcd.txt",
+          "rows": 0
+        }
+      ]
+    },
+    "guwen_siblings_in_guji_large": {
+      "U+28A96": true,
+      "U+28AF9": false,
+      "U+24ACD": true,
+      "U+73E1": true,
+      "U+29C14": true
+    },
+    "ext_b_coverage_before": {
+      "guji-large": {
+        "ext_b_codepoints": 24466,
+        "around_target": {
+          "U+28AF5": false,
+          "U+28AF6": false,
+          "U+28AF7": false,
+          "U+28AF8": false,
+          "U+28AF9": false,
+          "U+28AFA": false,
+          "U+28AFB": true,
+          "U+28AFC": false,
+          "U+28AFD": true
+        },
+        "guwen_line": {
+          "U+28A96": true,
+          "U+28AF9": false,
+          "U+24ACD": true,
+          "U+73E1": true,
+          "U+29C14": true
+        }
+      },
+      "guji-plane0": {
+        "ext_b_codepoints": 0
+      },
+      "guji-plane2": {
+        "ext_b_codepoints": 42713
+      },
+      "guji-planef": {
+        "ext_b_codepoints": 0
+      }
+    },
+    "hidden_glyph_check": {
+      "cmap_subtables": [
+        {
+          "subtable": [
+            0,
+            3,
+            4
+          ],
+          "entries": 24859,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            0,
+            4,
+            12
+          ],
+          "entries": 49423,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            1,
+            0,
+            6
+          ],
+          "entries": 11,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            3,
+            1,
+            4
+          ],
+          "entries": 24859,
+          "has_target": false
+        },
+        {
+          "subtable": [
+            3,
+            10,
+            12
+          ],
+          "entries": 49423,
+          "has_target": false
+        }
+      ],
+      "unmapped_glyphs": [
+        ".notdef",
+        ".null",
+        "nonmarkingreturn"
+      ],
+      "has_format_14": false,
+      "has_GSUB": true
+    },
+    "kin_review": "evidence/u28af9/kin-review.json（B 前三名 28A3E／4945／4946 的逐笔甄别＋跨页同字带 0.50 的方法新知）",
+    "conclusion": "琴 古文行五形之第二形：站方 琴 词条 guwen 字段＝「𨪖、𨫹、𤫍、珡、𩰔」（序次与本页 ord4–8 五枚 K0000 缩略图对应，目标为第二枚 ord6＝3514-06-K0000），ctext 五形逐字同序（条末无考證按语）；Unihan kKangXi 1321.071（古文位本身；琴 为 0735.110）、kIRG_GSource GHZ-64246.03（漢語大字典）、kRSUnicode 167.11、kTotalStrokes 19；本地 CHISE 无行；刻形读法＝上部件 玨（双王）中贯一竖（竖顶带点）、双王之上再盖一道短横＝11 画，下部件 金＝8 画，共 19 画（kRSUnicode 167.11＝金部十一画、kTotalStrokes 19）。**转录分歧一例（用户 2026-12-08 裁定）**：草稿曾把本位误用第三形 𤫍 U+24ACD 的码位、不采纳——站方与 ctext 两源五形同序都写 𨫹，且 4945／4946 等近亲是站方自己的在库字头（@6311），若本位是它们站方无理由另写 𨫹。语料 3514.gj 古文行本位现为全角「？」占位（U+28AF9 出现 0 次），本轮补字体后替换。guji-large 古文行五形中四形在库（U+28A96、U+24ACD、U+73E1、U+29C14），唯缺目标＝本行收尾的个案缺口。"
+  },
+  "shape_sweep": {
+    "spec": "docs/font-replenishment-spec.md v2 §3.1",
+    "checkpoint_A": {
+      "when": "动手分析之前",
+      "query": "站方 SVG 栅格（440 px，白底）",
+      "evidence": "shape-sweep-A.json",
+      "sheets": [
+        "/private/tmp/u3514/sweep/sheet-A-guji-planef-query-A-1.png",
+        "/private/tmp/u3514/sweep/sheet-A-guji-planef-query-A-2.png",
+        "/private/tmp/u3514/sweep/sheet-A-guji-planef-query-A-3.png",
+        "/private/tmp/u3514/sweep/sheet-A-guji-planef-query-A-4.png",
+        "/private/tmp/u3514/sweep/sheet-A-guji-planef-query-A-5.png"
+      ],
+      "generated_at": "2026-12-08T10:17:31+08:00",
+      "seconds": 156.8,
+      "fonts": [
+        {
+          "font": "guji-planef.ttf",
+          "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "query": "query-A",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+F1693",
+              "distance": 1.2375
+            },
+            {
+              "rank": 2,
+              "cp": "U+F103F",
+              "distance": 1.2596
+            },
+            {
+              "rank": 3,
+              "cp": "U+F2CF3",
+              "distance": 1.348
+            },
+            {
+              "rank": 4,
+              "cp": "U+F1236",
+              "distance": 1.475
+            },
+            {
+              "rank": 5,
+              "cp": "U+F438E",
+              "distance": 1.4793
+            },
+            {
+              "rank": 6,
+              "cp": "U+FC86E",
+              "distance": 1.4815
+            },
+            {
+              "rank": 7,
+              "cp": "U+F1419",
+              "distance": 1.4943
+            },
+            {
+              "rank": 8,
+              "cp": "U+F57E0",
+              "distance": 1.5043
+            },
+            {
+              "rank": 9,
+              "cp": "U+F05AC",
+              "distance": 1.5192
+            },
+            {
+              "rank": 10,
+              "cp": "U+FC712",
+              "distance": 1.5268
+            },
+            {
+              "rank": 11,
+              "cp": "U+FC674",
+              "distance": 1.533
+            },
+            {
+              "rank": 12,
+              "cp": "U+F39F0",
+              "distance": 1.5351
+            },
+            {
+              "rank": 13,
+              "cp": "U+F53A0",
+              "distance": 1.5368
+            },
+            {
+              "rank": 14,
+              "cp": "U+F0D76",
+              "distance": 1.5439
+            },
+            {
+              "rank": 15,
+              "cp": "U+F46E0",
+              "distance": 1.5537
+            },
+            {
+              "rank": 16,
+              "cp": "U+FCA61",
+              "distance": 1.5585
+            },
+            {
+              "rank": 17,
+              "cp": "U+F13CD",
+              "distance": 1.5652
+            },
+            {
+              "rank": 18,
+              "cp": "U+F4C6A",
+              "distance": 1.5695
+            },
+            {
+              "rank": 19,
+              "cp": "U+F4F26",
+              "distance": 1.5785
+            },
+            {
+              "rank": 20,
+              "cp": "U+F43A6",
+              "distance": 1.5834
+            }
+          ]
+        }
+      ]
+    },
+    "checkpoint_B": {
+      "when": "第一版粗字形之后、任何校准之前",
+      "query": "rough-query.png（/tmp 字体副本上按同线四兄弟高度归一临时校准转出的字形，220 px／440 画布；chamfer 0.026；比例与最终标尺同法）",
+      "evidence": "shape-sweep-B.json",
+      "sheets": [
+        "/private/tmp/u3514/sweep/sheet-B-guji-plane0-query-B-1.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-plane0-query-B-2.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-plane0-query-B-3.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-plane0-query-B-4.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-plane0-query-B-5.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-plane2-query-B-1.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-plane2-query-B-2.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-plane2-query-B-3.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-plane2-query-B-4.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-plane2-query-B-5.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-planef-query-B-1.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-planef-query-B-2.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-planef-query-B-3.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-planef-query-B-4.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-planef-query-B-5.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-large-query-B-1.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-large-query-B-2.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-large-query-B-3.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-large-query-B-4.png",
+        "/private/tmp/u3514/sweep/sheet-B-guji-large-query-B-5.png"
+      ],
+      "generated_at": "2026-12-08T10:23:53+08:00",
+      "seconds": 201.9,
+      "fonts": [
+        {
+          "font": "guji-plane0.ttf",
+          "path": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "sha256": "17ff5107ec2e8e0248ba8e95d3feeea447430f2fe500e4a91a4378ad4fa58081",
+          "swept": 29045,
+          "query": "query-B",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+FE52",
+              "distance": 1.4596
+            },
+            {
+              "rank": 2,
+              "cp": "U+FF0E",
+              "distance": 1.4596
+            },
+            {
+              "rank": 3,
+              "cp": "U+41AF",
+              "distance": 1.5026
+            },
+            {
+              "rank": 4,
+              "cp": "U+37FA",
+              "distance": 1.5381
+            },
+            {
+              "rank": 5,
+              "cp": "U+494C",
+              "distance": 1.6204
+            },
+            {
+              "rank": 6,
+              "cp": "U+45D9",
+              "distance": 1.6296
+            },
+            {
+              "rank": 7,
+              "cp": "U+4963",
+              "distance": 1.6391
+            },
+            {
+              "rank": 8,
+              "cp": "U+9406",
+              "distance": 1.6449
+            },
+            {
+              "rank": 9,
+              "cp": "U+9EA0",
+              "distance": 1.659
+            },
+            {
+              "rank": 10,
+              "cp": "U+4CF8",
+              "distance": 1.6593
+            },
+            {
+              "rank": 11,
+              "cp": "U+41BD",
+              "distance": 1.6716
+            },
+            {
+              "rank": 12,
+              "cp": "U+7AB6",
+              "distance": 1.6892
+            },
+            {
+              "rank": 13,
+              "cp": "U+4946",
+              "distance": 1.6953
+            },
+            {
+              "rank": 14,
+              "cp": "U+59BB",
+              "distance": 1.6957
+            },
+            {
+              "rank": 15,
+              "cp": "U+4952",
+              "distance": 1.6989
+            },
+            {
+              "rank": 16,
+              "cp": "U+3BF1",
+              "distance": 1.7062
+            },
+            {
+              "rank": 17,
+              "cp": "U+70FE",
+              "distance": 1.7357
+            },
+            {
+              "rank": 18,
+              "cp": "U+871C",
+              "distance": 1.7408
+            },
+            {
+              "rank": 19,
+              "cp": "U+4190",
+              "distance": 1.7454
+            },
+            {
+              "rank": 20,
+              "cp": "U+3810",
+              "distance": 1.751
+            }
+          ]
+        },
+        {
+          "font": "guji-plane2.ttf",
+          "path": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+          "sha256": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+          "swept": 61128,
+          "query": "query-B",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+115BD",
+              "distance": 1.3498
+            },
+            {
+              "rank": 2,
+              "cp": "U+115C0",
+              "distance": 1.4338
+            },
+            {
+              "rank": 3,
+              "cp": "U+28A3E",
+              "distance": 1.5569
+            },
+            {
+              "rank": 4,
+              "cp": "U+21AFF",
+              "distance": 1.5777
+            },
+            {
+              "rank": 5,
+              "cp": "U+269A6",
+              "distance": 1.593
+            },
+            {
+              "rank": 6,
+              "cp": "U+264B8",
+              "distance": 1.605
+            },
+            {
+              "rank": 7,
+              "cp": "U+222A8",
+              "distance": 1.606
+            },
+            {
+              "rank": 8,
+              "cp": "U+25824",
+              "distance": 1.6086
+            },
+            {
+              "rank": 9,
+              "cp": "U+2455A",
+              "distance": 1.6117
+            },
+            {
+              "rank": 10,
+              "cp": "U+2A2F1",
+              "distance": 1.6191
+            },
+            {
+              "rank": 11,
+              "cp": "U+22EDB",
+              "distance": 1.6208
+            },
+            {
+              "rank": 12,
+              "cp": "U+28B7B",
+              "distance": 1.623
+            },
+            {
+              "rank": 13,
+              "cp": "U+22FB6",
+              "distance": 1.6298
+            },
+            {
+              "rank": 14,
+              "cp": "U+2BD0C",
+              "distance": 1.6299
+            },
+            {
+              "rank": 15,
+              "cp": "U+28A53",
+              "distance": 1.6415
+            },
+            {
+              "rank": 16,
+              "cp": "U+28BAA",
+              "distance": 1.6422
+            },
+            {
+              "rank": 17,
+              "cp": "U+250C0",
+              "distance": 1.6492
+            },
+            {
+              "rank": 18,
+              "cp": "U+23788",
+              "distance": 1.6499
+            },
+            {
+              "rank": 19,
+              "cp": "U+2170C",
+              "distance": 1.6513
+            },
+            {
+              "rank": 20,
+              "cp": "U+22A58",
+              "distance": 1.6603
+            }
+          ]
+        },
+        {
+          "font": "guji-planef.ttf",
+          "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+          "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+          "swept": 42520,
+          "query": "query-B",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+F1693",
+              "distance": 1.2463
+            },
+            {
+              "rank": 2,
+              "cp": "U+F103F",
+              "distance": 1.2514
+            },
+            {
+              "rank": 3,
+              "cp": "U+F2CF3",
+              "distance": 1.3465
+            },
+            {
+              "rank": 4,
+              "cp": "U+F1236",
+              "distance": 1.4636
+            },
+            {
+              "rank": 5,
+              "cp": "U+F438E",
+              "distance": 1.4733
+            },
+            {
+              "rank": 6,
+              "cp": "U+FC86E",
+              "distance": 1.4842
+            },
+            {
+              "rank": 7,
+              "cp": "U+F1419",
+              "distance": 1.492
+            },
+            {
+              "rank": 8,
+              "cp": "U+F57E0",
+              "distance": 1.5022
+            },
+            {
+              "rank": 9,
+              "cp": "U+F05AC",
+              "distance": 1.5129
+            },
+            {
+              "rank": 10,
+              "cp": "U+FC712",
+              "distance": 1.528
+            },
+            {
+              "rank": 11,
+              "cp": "U+FC674",
+              "distance": 1.5295
+            },
+            {
+              "rank": 12,
+              "cp": "U+F53A0",
+              "distance": 1.5298
+            },
+            {
+              "rank": 13,
+              "cp": "U+F39F0",
+              "distance": 1.5312
+            },
+            {
+              "rank": 14,
+              "cp": "U+F46E0",
+              "distance": 1.5452
+            },
+            {
+              "rank": 15,
+              "cp": "U+F0D76",
+              "distance": 1.5467
+            },
+            {
+              "rank": 16,
+              "cp": "U+FCA61",
+              "distance": 1.5499
+            },
+            {
+              "rank": 17,
+              "cp": "U+F4C6A",
+              "distance": 1.5578
+            },
+            {
+              "rank": 18,
+              "cp": "U+F43A6",
+              "distance": 1.565
+            },
+            {
+              "rank": 19,
+              "cp": "U+F13CD",
+              "distance": 1.5683
+            },
+            {
+              "rank": 20,
+              "cp": "U+F4F26",
+              "distance": 1.5692
+            }
+          ]
+        },
+        {
+          "font": "guji-large.ttf",
+          "path": "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+          "sha256": "24daf5f15f468ce14e1f255ddd909617cc4184b9f7225178c3e61b3cda85b99e",
+          "swept": 49416,
+          "query": "query-B",
+          "reviewed": 20,
+          "candidates": [
+            {
+              "rank": 1,
+              "cp": "U+28A3E",
+              "distance": 0.627
+            },
+            {
+              "rank": 2,
+              "cp": "U+4945",
+              "distance": 0.6295
+            },
+            {
+              "rank": 3,
+              "cp": "U+4946",
+              "distance": 0.7078
+            },
+            {
+              "rank": 4,
+              "cp": "U+28B96",
+              "distance": 0.9785
+            },
+            {
+              "rank": 5,
+              "cp": "U+28BDE",
+              "distance": 0.9948
+            },
+            {
+              "rank": 6,
+              "cp": "U+93E7",
+              "distance": 1.0228
+            },
+            {
+              "rank": 7,
+              "cp": "U+9405",
+              "distance": 1.0313
+            },
+            {
+              "rank": 8,
+              "cp": "U+274A1",
+              "distance": 1.0587
+            },
+            {
+              "rank": 9,
+              "cp": "U+938F",
+              "distance": 1.0599
+            },
+            {
+              "rank": 10,
+              "cp": "U+27045",
+              "distance": 1.064
+            },
+            {
+              "rank": 11,
+              "cp": "U+934C",
+              "distance": 1.0714
+            },
+            {
+              "rank": 12,
+              "cp": "U+4950",
+              "distance": 1.0801
+            },
+            {
+              "rank": 13,
+              "cp": "U+41B8",
+              "distance": 1.0814
+            },
+            {
+              "rank": 14,
+              "cp": "U+21689",
+              "distance": 1.0837
+            },
+            {
+              "rank": 15,
+              "cp": "U+496D",
+              "distance": 1.0992
+            },
+            {
+              "rank": 16,
+              "cp": "U+933E",
+              "distance": 1.1044
+            },
+            {
+              "rank": 17,
+              "cp": "U+93E8",
+              "distance": 1.1044
+            },
+            {
+              "rank": 18,
+              "cp": "U+5BF7",
+              "distance": 1.1114
+            },
+            {
+              "rank": 19,
+              "cp": "U+4962",
+              "distance": 1.1149
+            },
+            {
+              "rank": 20,
+              "cp": "U+25A54",
+              "distance": 1.1188
+            }
+          ]
+        }
+      ]
+    },
+    "conclusion": "未发现同形字。A 扫了 planef 42,520 个码位、复核前 20 名，头名 U+F1693 1.24（领先 0.02，厂商 PUA 区无 IDS 行）。B 一条命令扫了 plane0 29,045、plane2 61,128、planef 42,520、large 49,416 个码位，各复核前 20 名。plane2 前 20 无同码位（其宋体形排不进）。**大字前三名是本轮的看点**：U+28A3E（0.63）、U+4945 䥅（0.63）、U+4946 䥆（0.71）全是「上部件＋金底」的玨-金族近亲（U+4945／U+4946 的 Unihan kDefinition 还是 「ancient form of 琴」）——整字叠图落在 0.51–0.55，但**跨页同字带也只有 0.50–0.51（珡、𨪖 各自的古文位 vs 别页字头位实测，站方 SVG 是逐刻迹非统一字系，整字 IoU 在跨页比较中失去判别力——方法新知，修正 U+23E27 轮「站方对站方＝同源 0.95+」的适用范围）**；判据落在笔画数（Unihan 19/17/18/18 互异）与 500 px 逐笔读法（目标顶＝玨＋中贯竖带点＋双王上盖短横＝11 画；4945／4946 少短横＝10 画；28A3E 连点也无＝9 画），上半部件叠图（0.41–0.50）亦低于同字跨位定标 0.559——**差一至二笔，各是各的字**（甄别全记录 evidence/u28af9/kin-review.json）。其后 ⿱殸金／⿱敝金／⿱流金 等水到渠成的金部远亲不再赘。排名不是穷尽证明。本次写入的是大字字体的康熙刻形，属标准码位，不涉及另开字位。"
+  },
+  "site_records": {
+    "page_chars": [
+      {
+        "page": 3514,
+        "ord": 0,
+        "page_seq": 1,
+        "entry_no": "17077",
+        "k_code": null,
+        "codepoint": 29746,
+        "char": "琲",
+        "svg": "3000s/3514-01-17077-7432.svg"
+      },
+      {
+        "page": 3514,
+        "ord": 1,
+        "page_seq": 2,
+        "entry_no": "17078",
+        "k_code": null,
+        "codepoint": 29747,
+        "char": "琳",
+        "svg": "3000s/3514-02-17078-7433.svg"
+      },
+      {
+        "page": 3514,
+        "ord": 2,
+        "page_seq": 3,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "3000s/3514-03-K0000.svg"
+      },
+      {
+        "page": 3514,
+        "ord": 3,
+        "page_seq": 4,
+        "entry_no": "17079",
+        "k_code": null,
+        "codepoint": 29748,
+        "char": "琴",
+        "svg": "3000s/3514-04-17079-7434.svg"
+      },
+      {
+        "page": 3514,
+        "ord": 4,
+        "page_seq": 5,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "3000s/3514-05-K0000.svg"
+      },
+      {
+        "page": 3514,
+        "ord": 5,
+        "page_seq": 6,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "3000s/3514-06-K0000.svg"
+      },
+      {
+        "page": 3514,
+        "ord": 6,
+        "page_seq": 7,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "3000s/3514-07-K0000.svg"
+      },
+      {
+        "page": 3514,
+        "ord": 7,
+        "page_seq": 8,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "3000s/3514-08-K0000.svg"
+      },
+      {
+        "page": 3514,
+        "ord": 8,
+        "page_seq": 9,
+        "entry_no": null,
+        "k_code": "K0000",
+        "codepoint": null,
+        "char": null,
+        "svg": "3000s/3514-09-K0000.svg"
+      }
+    ],
+    "headword": {
+      "sword": "琴",
+      "unicode": "U+7434",
+      "guwen": "𨪖、𨫹、𤫍、珡、𩰔",
+      "pua_other": [],
+      "wuying_edition": {
+        "page": 3514,
+        "nth_char": 4
+      },
+      "fetched_at": "2026-11-20T16:41:44"
+    },
+    "entry_for_target": 0,
+    "page_chars_for_target": 0
+  },
+  "source": {
+    "target_svg": "tools/fonts/font-sources/u28af9-3514/target-3514-06-K0000.svg",
+    "target_sha256": "5cecbf230ffd1989b4fc22da86a08161f84cb37c99e4e0e59795bf6dc93e7896",
+    "served_copy": "apps/guji-preview-grid/public/dataset/head-svg/3000s/3514-06-K0000.svg",
+    "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/3514.jpg",
+    "page_sha256": "db7824f03129e4f69d43455c4f8cf4940594cce9388c300fc97cad53f785062a",
+    "anchor_sources": "本页三件编码字头 SVG 自站方图床（kxzt/3000s/…）补抓、五枚 K0000（目标＋四兄弟）自已服务副本复制、近亲甄别件（28A3E／4945／4946／28B96／28BDE 的别页字头 SVG 与珡／𨪖 的跨页同字定标件）自站方图床补抓——全部冻结在 font-sources/u28af9-3514"
+  },
+  "fonts_before": [
+    {
+      "path": "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+      "sha256": "24daf5f15f468ce14e1f255ddd909617cc4184b9f7225178c3e61b3cda85b99e",
+      "bytes": 46637220,
+      "cmap": 49423,
+      "glyph_order": 49426,
+      "num_glyphs": 49426,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 3
+    },
+    {
+      "path": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+      "sha256": "17ff5107ec2e8e0248ba8e95d3feeea447430f2fe500e4a91a4378ad4fa58081",
+      "bytes": 17279652,
+      "cmap": 30756,
+      "glyph_order": 30852,
+      "num_glyphs": 30852,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 96
+    },
+    {
+      "path": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "sha256": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+      "bytes": 39850136,
+      "cmap": 61237,
+      "glyph_order": 61238,
+      "num_glyphs": 61238,
+      "covers_target": true,
+      "target_glyph": "u28AF9",
+      "unmapped_count": 1
+    },
+    {
+      "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728,
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "num_glyphs": 42621,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 1
+    },
+    {
+      "path": "~/Library/Fonts/KX_47043_14.ttf",
+      "sha256": "7d916ab6e4bcc935894cd372997ebc7536e315a1e8ae7270d39e53e2dbb9c4fa",
+      "bytes": 46623752,
+      "cmap": 49408,
+      "glyph_order": 49411,
+      "num_glyphs": 49411,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 3
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinA.ttf",
+      "sha256": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7",
+      "bytes": 22761228,
+      "cmap": 41494,
+      "glyph_order": 52008,
+      "num_glyphs": 52008,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 10514
+    },
+    {
+      "path": "~/Library/Fonts/HanaMinB.ttf",
+      "sha256": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+      "bytes": 30739236,
+      "cmap": 60418,
+      "glyph_order": 60421,
+      "num_glyphs": 60421,
+      "covers_target": true,
+      "target_glyph": "u28AF9",
+      "unmapped_count": 3
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Songti.ttc",
+      "sha256": "dd2f0628d302f322a2e9c3cf3253d5e73f418275e1f1421c84a7c65ce5a87777",
+      "bytes": 66902744,
+      "covers_target": false,
+      "faces": [
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "STSong",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti SC",
+          "covers_target": false
+        },
+        {
+          "name": "Songti TC",
+          "covers_target": false
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Fonts/STHeiti Light.ttc",
+      "sha256": "c2ce69631a8100d77e8174da0f719ceff8c6196b9b2abba35e8feb4114138cc5",
+      "bytes": 55775164,
+      "covers_target": false,
+      "faces": [
+        {
+          "name": "Heiti TC",
+          "covers_target": false
+        },
+        {
+          "name": "Heiti SC",
+          "covers_target": false
+        }
+      ]
+    },
+    {
+      "path": "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+      "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec",
+      "bytes": 23278008,
+      "cmap": 38917,
+      "glyph_order": 50377,
+      "num_glyphs": 50377,
+      "covers_target": false,
+      "target_glyph": null,
+      "unmapped_count": 11460
+    }
+  ],
+  "rendering_before": {
+    "matrix_large_cells": ".m-large / .m-ring：GujiLarge → 康熙傳承版 → HanaMinA → serif，栈内无 plane2，补前落系统回退（豆腐框）",
+    "headword_strip": "GujiLarge 判缺后按设计改显站点 SVG 图片（3514-06-K0000.svg 在库）",
+    "editor_large_char": ".cm-guji-large-char 栈含 GujiPlane2；语料本位现为全角「？」占位，补前 editor 显示问号、非字形"
+  },
+  "calibration": {
+    "method": "print_measure 互相关定位（本页 8 个字形）；同档规则筛三锚字为零；回退＝同线兄弟高度归一——line_sib_rows 对四个在库兄弟逐一量 print 尺寸与字体字形，四比例取中位定标、四字体中心取中位定位",
+    "class_rule": "同档＝原刻宽高都与目标相差不超过 5%，且 shape_chamfer ≤ 0.1、横纵 scale 相对差 ≤ 3%；主锚＝同档里 scale 居中；同档为零且同行有在库古文→同行高度归一（#42；本行四兄弟全在库＝四比例中位，强于 @1392 的单兄弟；离散度较 @2798 大，中位稳）",
+    "anchors": {
+      "7432": {
+        "char": "琲",
+        "svg": "anchor-3514-01-17077-7432.svg",
+        "svg_sha256": "3d39b29d6104d7db414c626cdff30c8deed3be54e29bc31388720c32a5f40990",
+        "contours": 3,
+        "specks": [
+          [
+            770.0,
+            373.5904600363636,
+            790.0,
+            390.0
+          ]
+        ],
+        "svg_wh_raw": [
+          999,
+          1009
+        ],
+        "svg_wh_ink": [
+          999,
+          1009
+        ],
+        "print_wh": [
+          100,
+          101
+        ],
+        "font_bbox": [
+          34,
+          -166,
+          977,
+          779
+        ],
+        "font_wh": [
+          943,
+          945
+        ],
+        "font_center": [
+          505.5,
+          306.5
+        ],
+        "scale_raw_tool": 0.9404,
+        "scale_x": 0.9443,
+        "scale_y": 0.9365,
+        "anisotropy": 0.0083,
+        "scale_ink": 0.9404,
+        "translate_ink": [
+          -116.47,
+          -269.45
+        ],
+        "target_bbox_if_used": [
+          -4,
+          -160,
+          968,
+          850
+        ],
+        "shape_chamfer": 0.028,
+        "reliable": true
+      },
+      "7433": {
+        "char": "琳",
+        "svg": "anchor-3514-02-17078-7433.svg",
+        "svg_sha256": "c686a9b6b56f21831d723eb43db176b1c456962c694913f40a9feb3378e6eb77",
+        "contours": 2,
+        "specks": [],
+        "svg_wh_raw": [
+          1079,
+          959
+        ],
+        "svg_wh_ink": [
+          1079,
+          959
+        ],
+        "print_wh": [
+          107,
+          96
+        ],
+        "font_bbox": [
+          36,
+          -110,
+          1005,
+          723
+        ],
+        "font_wh": [
+          969,
+          833
+        ],
+        "font_center": [
+          520.5,
+          306.5
+        ],
+        "scale_raw_tool": 0.8833,
+        "scale_x": 0.8981,
+        "scale_y": 0.8686,
+        "anisotropy": 0.0335,
+        "scale_ink": 0.8833,
+        "translate_ink": [
+          -61.04,
+          -207.17
+        ],
+        "target_bbox_if_used": [
+          45,
+          -104,
+          957,
+          844
+        ],
+        "shape_chamfer": 0.067,
+        "reliable": false
+      },
+      "7434": {
+        "char": "琴",
+        "svg": "anchor-3514-04-17079-7434.svg",
+        "svg_sha256": "5265d20fd56dd7755fb74637388f3929487c4d77903f41a3877176ad9d9574a1",
+        "contours": 4,
+        "specks": [
+          [
+            943.5904600363637,
+            830.0,
+            960.0,
+            850.0
+          ]
+        ],
+        "svg_wh_raw": [
+          1081,
+          1017
+        ],
+        "svg_wh_ink": [
+          1081,
+          1017
+        ],
+        "print_wh": [
+          93,
+          101
+        ],
+        "font_bbox": [
+          43,
+          -136,
+          990,
+          761
+        ],
+        "font_wh": [
+          947,
+          897
+        ],
+        "font_center": [
+          516.5,
+          312.5
+        ],
+        "scale_raw_tool": 0.879,
+        "scale_x": 0.8758,
+        "scale_y": 0.8821,
+        "anisotropy": 0.0072,
+        "scale_ink": 0.879,
+        "translate_ink": [
+          -43.76,
+          -235.45
+        ],
+        "target_bbox_if_used": [
+          62,
+          -133,
+          970,
+          811
+        ],
+        "shape_chamfer": 0.044,
+        "reliable": true
+      }
+    },
+    "target": {
+      "raw": [
+        120.0,
+        116.3,
+        1152.8,
+        1190.0
+      ],
+      "ink": [
+        120.0,
+        116.3,
+        1152.8,
+        1190.0
+      ],
+      "specks": [],
+      "contours": 5,
+      "print_wh": [
+        96,
+        107
+      ]
+    },
+    "print_measure": [
+      {
+        "codepoint": "U+7432",
+        "svg": "anchor-3514-01-17077-7432.svg",
+        "ncc_peak": 0.928,
+        "svg_ink_wh": [
+          100,
+          101
+        ],
+        "print_ink_wh": [
+          100,
+          101
+        ],
+        "print_ink_bbox": [
+          676,
+          477,
+          776,
+          578
+        ]
+      },
+      {
+        "codepoint": "U+7433",
+        "svg": "anchor-3514-02-17078-7433.svg",
+        "ncc_peak": 0.9097,
+        "svg_ink_wh": [
+          108,
+          96
+        ],
+        "print_ink_wh": [
+          107,
+          96
+        ],
+        "print_ink_bbox": [
+          429,
+          359,
+          536,
+          455
+        ]
+      },
+      {
+        "codepoint": "U+7434",
+        "svg": "anchor-3514-04-17079-7434.svg",
+        "ncc_peak": 0.8827,
+        "svg_ink_wh": [
+          108,
+          102
+        ],
+        "print_ink_wh": [
+          93,
+          101
+        ],
+        "print_ink_bbox": [
+          190,
+          1010,
+          283,
+          1111
+        ]
+      },
+      {
+        "codepoint": "U+28A96",
+        "svg": "sib-3514-05-K0000.svg",
+        "ncc_peak": 0.9238,
+        "svg_ink_wh": [
+          83,
+          97
+        ],
+        "print_ink_wh": [
+          83,
+          98
+        ],
+        "print_ink_bbox": [
+          192,
+          1244,
+          275,
+          1342
+        ]
+      },
+      {
+        "codepoint": "U+24ACD",
+        "svg": "sib-3514-07-K0000.svg",
+        "ncc_peak": 0.85,
+        "svg_ink_wh": [
+          108,
+          110
+        ],
+        "print_ink_wh": [
+          108,
+          109
+        ],
+        "print_ink_bbox": [
+          178,
+          1477,
+          286,
+          1586
+        ]
+      },
+      {
+        "codepoint": "U+73E1",
+        "svg": "sib-3514-08-K0000.svg",
+        "ncc_peak": 0.7581,
+        "svg_ink_wh": [
+          94,
+          88
+        ],
+        "print_ink_wh": [
+          84,
+          88
+        ],
+        "print_ink_bbox": [
+          78,
+          188,
+          162,
+          276
+        ]
+      },
+      {
+        "codepoint": "U+29C14",
+        "svg": "sib-3514-09-K0000.svg",
+        "ncc_peak": 0.907,
+        "svg_ink_wh": [
+          80,
+          95
+        ],
+        "print_ink_wh": [
+          79,
+          96
+        ],
+        "print_ink_bbox": [
+          81,
+          304,
+          160,
+          400
+        ]
+      },
+      {
+        "codepoint": "U+28AF9",
+        "svg": "target-3514-06-K0000.svg",
+        "ncc_peak": 0.9012,
+        "svg_ink_wh": [
+          103,
+          107
+        ],
+        "print_ink_wh": [
+          96,
+          107
+        ],
+        "print_ink_bbox": [
+          189,
+          1358,
+          285,
+          1465
+        ]
+      }
+    ],
+    "same_print_class": [],
+    "primary": null,
+    "class_rule_applied": "no same-class anchor: line-mate height normalization",
+    "line_siblings": {
+      "28A96": {
+        "char": "𨪖",
+        "svg": "sib-3514-05-K0000.svg",
+        "print_wh": [
+          83,
+          98
+        ],
+        "font_wh": [
+          843,
+          953
+        ],
+        "font_center": [
+          508.5,
+          308.5
+        ],
+        "ratio": 9.7245,
+        "shape_chamfer": 0.605
+      },
+      "24ACD": {
+        "char": "𤫍",
+        "svg": "sib-3514-07-K0000.svg",
+        "print_wh": [
+          108,
+          109
+        ],
+        "font_wh": [
+          952,
+          880
+        ],
+        "font_center": [
+          514.0,
+          306.0
+        ],
+        "ratio": 8.0734,
+        "shape_chamfer": 0.927
+      },
+      "73E1": {
+        "char": "珡",
+        "svg": "sib-3514-08-K0000.svg",
+        "print_wh": [
+          84,
+          88
+        ],
+        "font_wh": [
+          934,
+          940
+        ],
+        "font_center": [
+          511.0,
+          307.0
+        ],
+        "ratio": 10.6818,
+        "shape_chamfer": 0.927
+      },
+      "29C14": {
+        "char": "𩰔",
+        "svg": "sib-3514-09-K0000.svg",
+        "print_wh": [
+          79,
+          96
+        ],
+        "font_wh": [
+          850,
+          954
+        ],
+        "font_center": [
+          509.0,
+          313.0
+        ],
+        "ratio": 9.9375,
+        "shape_chamfer": 1.293
+      }
+    },
+    "transform": {
+      "scale": 0.9797,
+      "translate": [
+        -113.49,
+        -332.15
+      ],
+      "ink_center_convention": [
+        510.0,
+        307.75
+      ],
+      "ratios_sorted": [
+        8.0734,
+        9.7245,
+        9.9375,
+        10.6818
+      ],
+      "median_ratio": 9.831,
+      "projected_wh": [
+        1012,
+        1052
+      ],
+      "rule": "line-mate height normalization over all four in-font siblings (zero same-class anchor)"
+    },
+    "conclusion": "SVG 坐标系与原刻一致：8 个字形在原页扫描上各命中一处（相关峰 0.76–0.93），SVG 尺寸与原刻墨迹大体吻合，例外（相差超过 5 px，站方矢量墨框比页上测得略宽，定位与墨迹框测量不受影响）是 琴（U+7434）、𨪖（同线兄弟，U+28A96）、𤫍（同线兄弟，U+24ACD）、珡（同线兄弟，U+73E1）、𩰔（同线兄弟，U+29C14）、𨫹（目标，U+28AF9）。本页三个编码字头里 琲、琴 可靠（chamfer 琲 0.028、琳 0.067、琴 0.044；琳 横纵 scale 相对差超 3% 不入档），但同档（宽高都与目标 96×107 相差不超过 5%）为零（琲 高差 5.9%、琴 高差 6.0%）。回退＝**同线兄弟高度归一，且四兄弟全在库**（本行五形中其余四形 guji-large 已收录，各字 SVG 即 @3514 的另四枚 K0000 缩略图）：𤫍 U+24ACD（108×109，chamfer 0.927）、𨪖 U+28A96（83×98，chamfer 0.605）、𩰔 U+29C14（79×96，chamfer 1.293）、珡 U+73E1（84×88，chamfer 0.927）。注意：四兄弟的站方 SVG 与 large 自家字形写法不同稿（chamfer 𤫍 0.927、𨪖 0.605、𩰔 1.293、珡 0.927——此前各轮从各自 SVG 描摹的刻形与站方矢量本就两套笔画重量），**高度归一走 print 高→字高比例通道、与写法无关**，差异如实入档。print 高→字高比例 珡 940/88=10.6818、𩰔 954/96=9.9375、𨪖 953/98=9.7245、𤫍 880/109=8.0734——离散度较 @2798（8.14–9.33）大（𤫍 字体形扁宽 880 高、珡 字体形瘦高 940 高是两端），中位数稳在 9.831 定标，四兄弟字体中心的中位 (510.0, 307.75) 定位；scale 0.9797，预计宽×高 1012×1052，宽落在同线兄弟字体宽（843–952）内、高略超兄弟高带（880–954）——目标原刻 107 px 是五形第二高，如实入档。字头 琴 的高度比例 8.88（897/101）另证「原刻刻得小的字比例大」——古文行的字与字头不同档。"
+  },
+  "annotation": {
+    "path": "datasets/kangxi-gold/annotations/3514.gj",
+    "exists": true,
+    "sha256": "cf0acbbde4d15e1b092170834607247fa7040761e962b464a4aaac7a1625868c",
+    "tracked": false,
+    "head_blob": null,
+    "target_occurrences": 0,
+    "edit_history_exists": true,
+    "edit_history_records": 6,
+    "note": "该页为加页流程新页、尚未入库；正文古文行本位现为全角「？」占位（U+28AF9 出现 0 次）；字体补成后在盘上把「？」替换为本码位（不随本事件提交，留给加页批次）"
+  },
+  "rollback": {
+    "git_head": "056e6a57e25635e18bc09b77af2467a2bc1a1cef",
+    "font_git_blob": "65a4900a6f48e654610abf64b23c79fd4e7d2902",
+    "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-large.ttf.24daf5f15f468ce14e1f255ddd909617cc4184b9f7225178c3e61b3cda85b99e.ttf（按补前哈希命名，gitignore 内）"
+  }
+}
