@@ -536,7 +536,7 @@ class ScanGridTests(unittest.TestCase):
                             reselect=None, text=0.0, alternates=(), alt_lines=None, structure_test=None,
                             detail_best=False, small=(200, 12), large_rows=None, inked=False,
                             dense=False, no_frame=False, no_baseline=False, tilt=0.0, extents=None,
-                            rule_scores=(1.0, 1.0)):
+                            rule_scores=(1.0, 1.0), lattice_test=None, baseline_top=690):
         # Defaults are 1717's geometry: legacy baseline columns 268–1757 (rightmost 0.33
         # small column short of the rule); frame-guided columns reach 1785.
         # baseline_lines / frame_lines: lines on ink valleys of the legacy baseline and of the fit
@@ -554,6 +554,9 @@ class ScanGridTests(unittest.TestCase):
         # detail_best; at most nine is a thin rule, and only a frame resting on thin rules lends its rows.
         # rule_scores: the ridge scores of that frame's top and bottom rule; below 0.6 one is no printed
         # rule (@3075: a line of text), and a frame kept from the columns lends no rows either.
+        # lattice_test(left, right): lines on valleys in any frame by its rules in normalized x, read
+        # before alt_lines (the sweep for a side rule missing from the scan). baseline_top: where the
+        # legacy rows begin (690 by default).
         import original_grid, original_frame
         width, height = 1893, 3280
         sx = width / 1130
@@ -565,7 +568,7 @@ class ScanGridTests(unittest.TestCase):
 
         def bands(left, right, bottom):
             edges = np.linspace(right, left, 9)
-            return [[edges[i + 1], 690, edges[i], bottom] for i in range(8)]
+            return [[edges[i + 1], baseline_top, edges[i], bottom] for i in range(8)]
 
         def frame_of(left, right, top, bottom):
             rule = lambda x: {'a': 0.0, 'b': x / sx, 'x': x / sx, 'support': 1.0, 'score': 1.0}
@@ -603,6 +606,8 @@ class ScanGridTests(unittest.TestCase):
 
         def frame_lattice(dark, measured, ratio):
             left, right = measured[0][0], measured[1][0]
+            if lattice_test is not None:
+                return bands(left, right, 2916), lattice_test(left / sx, right / sx)
             # An alternate frame is known by its rules, the corners' 3px inset undone.
             found = (alt_lines or {}).get((round(left / sx - 3), round(right / sx + 3)))
             if found is None:
@@ -1673,14 +1678,13 @@ class ScanGridTests(unittest.TestCase):
             self._scan_original_with(2916, no_frame=True, no_baseline=True)
 
     def test_original_3072_3075_3080_3088_and_3118_grid_by_the_baseline_s_columns_on_the_original_pages(self):
-        # 06_午集: the rule beside the 版心 is lost or wrong and no other frame is decisive. @3072
+        # 06_巳集: the rule beside the 版心 is lost or wrong and no other frame is decisive. @3072
         # reads as a 部封面 inside the wrong frame (thirteen small cells beside large rows in six
         # bands) though 1929 strokes of small text cover the page; its baseline's twelve lines keep
         # their columns, and the frame now found agrees with them. @3075's frame is found in the
         # spine's shadow: its side rules lean, its bottom is a line of text; the baseline's columns
         # and rows stay. On @3080 the baseline's own lines are too few to keep it by evidence and its
-        # columns stand alone; on @3088 and @3118 the frame agrees with the baseline. @2995 has
-        # neither a frame nor a baseline: the rejection stands.
+        # columns stand alone; on @3088 and @3118 the frame agrees with the baseline.
         import original_grid, original_frame, scan_source
         from crawl.kangxi_page_map import ORIGINAL_DIR
         if not ORIGINAL_DIR.is_dir():
@@ -1701,9 +1705,239 @@ class ScanGridTests(unittest.TestCase):
                 xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
                 self.assertAlmostEqual(xs[0], left, delta=6)
                 self.assertAlmostEqual(xs[-1], right, delta=6)
+    def _completion_page(self, left, separators, implausible=False, unprinted=False, bottom_y=2918):
+        """The contrast mask's top and bottom rules, and the side rules either mask finds, for a page
+        whose rule beside the 版心 is not in the scan: left rules and right separators as (x, score) in
+        page pixels. implausible: no frame of these rules has a plausible width. unprinted: the top rule
+        is neither narrow nor strong. bottom_y: where the bottom rule lies."""
+        from contextlib import ExitStack
+        import original_frame
+        sx = 1893 / 1130
+        line = lambda y: {'a': 0.0, 'b': y / sx, 'y': y / sx, 'support': 1.0, 'score': 1.0, 'extent': 3, 'lesser': False}
+        rule = lambda x, score: {'a': 0.0, 'b': x / sx, 'x': x / sx, 'support': score, 'flanks': [0.0, 0.0],
+                                 'score': score, 'extent': 3}
+        top, bottom = line(682), line(bottom_y)
+        if unprinted:
+            top = {**top, 'extent': 40, 'score': 0.3}
+        bundles = ([[top]], [[bottom]])
+
+        def candidate_frame(l, r, top_bundle, bottom_bundle, mask, support_mask, H, W):
+            if implausible:
+                return None
+            return {'top': top_bundle[0], 'bottom': bottom_bundle[0], 'left': l, 'right': r, 'aspect': 1.4, 'score': 3.0,
+                    'horizontal_support': [1.0, 1.0], 'partner': False, 'height': bottom['y'] - top['y'],
+                    'width': r['x'] - l['x'], 'top_bundle': top_bundle, 'bottom_bundle': bottom_bundle}
+
+        stack = ExitStack()
+        for name, value in (('ink_mask', lambda gray, mode, delta=18: np.zeros(gray.shape, np.uint8)),
+                            ('horizontal_bundles', lambda mask, H, W: bundles),
+                            ('side_rules', lambda ink, top_, bottom_, span=None, **_: ([rule(*v) for v in left], [rule(*v) for v in separators])),
+                            ('candidate_frame', candidate_frame)):
+            stack.enter_context(patch.object(original_frame, name, value))
+        return stack
+
+    def test_original_a_frame_is_completed_where_its_missing_side_rule_stood(self):
+        # @2995: the right inner rule is not in the scan. No baseline; the frame found pairs the true top
+        # and bottom rules with the column separator 1.5 small columns inside the text, and the grid
+        # refitted there crosses it. The side is swept over every plausible width from the left rule: at
+        # one position clearly the most of the 17 lines sit on ink valleys (15 against 5 elsewhere), and
+        # the frame completed there is assembled under every check, its rows on the rules.
+        sx = 1893 / 1130
+        right, other = 1787 / sx - 3, 1750 / sx - 3      # completed positions less the corners' inset
+
+        def lattice(left, r):
+            # the left rule's own completion, and a lesser one for a separator taken for a left rule
+            peak, x = (15, right) if abs(left - (236 / sx + 3)) < 1 else (13, other)
+            return peak if abs(r - x) <= 8 else 5
+
+        with self._completion_page(((236, 1.0), (300, 0.8)), ((1646, 0.9),)):
+            grid, calls = self._scan_original_with(
+                2916, no_baseline=True, lattice_test=lattice,
+                structure_test=lambda bands: self.CROSS if abs(bands[0][2] - 1785) < 1 else None)
+        diagnostics = grid['frame']['diagnostics']
+        completed = diagnostics['rescued']['completed']
+        self.assertEqual((completed['side'], completed['valley_lines'], completed['elsewhere']), ('right', 15, 5))
+        self.assertAlmostEqual(completed['x'], 1787 / sx, delta=12)
+        self.assertEqual((diagnostics['mask_mode'], diagnostics['repaired_axes']), ('contrast', 'xy'))
+        self.assertEqual(diagnostics['frame_rows'], list(range(8)))
+        self.assertAlmostEqual(grid['bands'][0][2] / sx, completed['x'], delta=6)
+        self.assertAlmostEqual(grid['bands'][-1][0] / sx, 236 / sx, delta=6)
+
+    def test_original_a_frame_is_completed_only_where_the_column_lines_clearly_decide(self):
+        # No contrast rules to stand on, a peak short of ten lines, one with a rival half a small column
+        # away, a completed frame of implausible width, rules of a height no frame of this page has, or
+        # an unprinted rule: nothing is completed, and the page reports what stopped it (no frame). A
+        # completed frame whose refitted grid crosses the text is rejected for that.
+        import original_frame
+        sx = 1893 / 1130
+        right = 1787 / sx - 3
+        with self.subTest(name='no contrast rules'):
+            with self.assertRaisesRegex(original_frame.Reject, self.NO_FRAME):
+                self._scan_original_with(2916, no_baseline=True, no_frame=True)
+        for name, lattice, implausible, unprinted, bottom_y in (
+                ('nine lines', lambda l, r: 9 if abs(r - right) <= 8 else 5, False, False, 2918),
+                ('a rival half a small column away', lambda l, r: 15 if abs(r - right) <= 8 else 12, False, False, 2918),
+                ('implausible width', lambda l, r: 15 if abs(r - right) <= 8 else 5, True, False, 2918),
+                # a decisive peak inside the sweep's range for the short pair: only the height stops it
+                ('rules of an implausible height', lambda l, r: 15 if abs(r - (236 / sx + 584)) <= 8 else 5, False, False, 2100),
+                ('an unprinted top rule', lambda l, r: 15 if abs(r - right) <= 8 else 5, False, True, 2918)):
+            with self.subTest(name=name):
+                with self._completion_page(((236, 1.0),), ((1646, 0.9),), implausible=implausible, unprinted=unprinted,
+                                           bottom_y=bottom_y):
+                    with self.assertRaisesRegex(original_frame.Reject, self.NO_FRAME):
+                        self._scan_original_with(2916, no_baseline=True, no_frame=True, lattice_test=lattice)
+        with self.subTest(name='the completed grid crosses the text'):
+            with self._completion_page(((236, 1.0),), ((1646, 0.9),)):
+                with self.assertRaisesRegex(original_frame.Reject, self.CROSS):
+                    self._scan_original_with(
+                        2916, no_baseline=True, no_frame=True, lattice_test=lambda l, r: 15 if abs(r - right) <= 8 else 5,
+                        structure_test=lambda bands: self.CROSS)
+
+    def test_original_a_left_rule_missing_from_the_scan_is_completed_from_the_right_one(self):
+        # A left page whose rule beside the 版心 (its left one) is not in the scan: the sweep runs
+        # from the right rule leftwards and stands the missing rule where the column lines sit on
+        # valleys (15 against 5 elsewhere).
+        sx = 1893 / 1130
+        left = 236 / sx + 3
+        with self._completion_page((), ((1787, 0.9),)):
+            grid, calls = self._scan_original_with(
+                2916, no_baseline=True, no_frame=True, lattice_test=lambda l, r: 15 if abs(l - left) <= 8 else 5)
+        completed = grid['frame']['diagnostics']['rescued']['completed']
+        self.assertEqual((completed['side'], completed['valley_lines'], completed['elsewhere']), ('left', 15, 5))
+        self.assertAlmostEqual(completed['x'], 236 / sx, delta=12)
+
+    def test_original_a_sound_baseline_stands_before_a_frame_is_completed(self):
+        # With a baseline whose columns pass the ink check, they stand: the completion is for pages
+        # that have no baseline, or none that holds (@2995 has none).
+        sx = 1893 / 1130
+        right = 1787 / sx - 3
+        with self._completion_page(((236, 1.0),), ((1646, 0.9),)):
+            grid, calls = self._scan_original_with(
+                2916, (236, 1787), (200, 1757), (268, 1785), lattice_test=lambda l, r: 15 if abs(r - right) <= 8 else 5,
+                structure_test=lambda bands: self.CROSS if abs(bands[0][2] - 1785) < 1 else None)
+        self.assertEqual(grid['frame']['diagnostics']['rescued'], {'baseline_only': None, 'frame_rejected': self.CROSS})
+        self.assertAlmostEqual(grid['bands'][0][2], 1757)
+
+    def test_original_2995_is_gridded_by_its_completed_frame_on_the_original_page(self):
+        # The right inner rule is not in the scan at all: between the last column and the 版心 the paper
+        # is bare. The contrast mask has the top and bottom rules and no right rule to pair them with;
+        # the absolute mask pairs them with the column separator behind the first two columns and a
+        # line of text three rows above the bottom rule, and the grid refitted in that frame stops short
+        # of it. No baseline either. The side is swept from the left rule: at one position fifteen of
+        # the seventeen lines sit on valleys (five at most elsewhere), and the frame completed there
+        # carries the whole page, rows on the rules.
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
         path, _ = scan_source.resolve_source(2995, allow_unlisted=True)
-        with Image.open(path) as image, self.assertRaisesRegex(original_frame.Reject, '字格未覆盖实测版框'):
-            original_grid.scan_original(image.convert('RGB'))
+        with Image.open(path) as image:
+            image = image.convert('RGB')
+            grid = original_grid.scan_original(image)
+            small = sum(f['small_cells'] for f in original_grid.small_evidence(image, grid))
+        diagnostics = grid['frame']['diagnostics']
+        completed = diagnostics['rescued']['completed']
+        self.assertEqual(completed['side'], 'right')
+        self.assertGreaterEqual(completed['valley_lines'], 10)
+        self.assertLessEqual(completed['elsewhere'] + 4, completed['valley_lines'])
+        self.assertEqual((diagnostics['mask_mode'], diagnostics['repaired_axes']), ('contrast', 'xy'))
+        self.assertEqual(diagnostics['frame_rows'], list(range(8)))
+        xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
+        self.assertAlmostEqual(xs[0], 240.0, delta=6)
+        self.assertAlmostEqual(xs[-1], 1776.0, delta=6)
+        self.assertGreaterEqual(small, 250)
+
+    def test_original_a_baseline_whose_rows_are_off_the_page_s_rules_yields_to_the_completed_frame(self):
+        # @3027: the rule beside the 版心 is not in the scan, and the legacy fit, finding no bottom,
+        # ran two rows past the bottom rule. A grid on its columns alone passes every check with every
+        # row two rows low, so the baseline does not stand first: more than half a row off the page's
+        # own top and bottom rules, it yields to a completed frame.
+        sx = 1893 / 1130
+        right = 1787 / sx - 3
+        with self._completion_page(((236, 1.0),), ((1646, 0.9),)):
+            for name, bottom, top in (('two rows under the bottom rule', 3100, 690), ('two rows under the top rule', 2916, 876)):
+                with self.subTest(name=name):
+                    grid, calls = self._scan_original_with(
+                        bottom, no_frame=True, baseline_top=top, lattice_test=lambda l, r: 15 if abs(r - right) <= 8 else 5)
+                    diagnostics = grid['frame']['diagnostics']
+                    completed = diagnostics['rescued']['completed']
+                    self.assertEqual((completed['side'], completed['valley_lines'], completed['elsewhere']), ('right', 15, 5))
+                    self.assertEqual((diagnostics['mask_mode'], diagnostics['repaired_axes']), ('contrast', 'xy'))
+                    self.assertEqual(diagnostics['frame_rows'], list(range(8)))
+                    self.assertAlmostEqual(grid['bands'][0][1], 682, delta=0.5)
+                    self.assertAlmostEqual(grid['bands'][0][3], 2918, delta=0.5)
+
+    def test_original_without_a_completion_the_page_s_rules_lend_their_rows_to_the_baseline_s_columns(self):
+        # The same page where no position of the missing rule clearly decides: the columns stay the
+        # baseline's, the rows are the rules'. The sweep decides from ten lines on valleys and four more
+        # than anywhere half a small column away: nine lines, a rival two lines short of the peak, and
+        # nothing anywhere are none.
+        sx = 1893 / 1130
+        right = 1787 / sx - 3
+        for name, lattice in (
+                ('nine lines at the peak', lambda l, r: 9 if abs(r - right) <= 8 else 5),
+                ('a rival two lines short of the peak', lambda l, r: 15 if abs(r - right) <= 8 else 12),
+                ('nothing anywhere', lambda l, r: 4)):
+            with self.subTest(name=name):
+                with self._completion_page(((236, 1.0),), ((1646, 0.9),)):
+                    grid, calls = self._scan_original_with(3100, no_frame=True, inked=True, lattice_test=lattice)
+                diagnostics = grid['frame']['diagnostics']
+                self.assertEqual(diagnostics['mask_mode'], 'baseline')
+                self.assertEqual(diagnostics['rescued'], {'baseline_only': None, 'frame_rejected': self.NO_FRAME, 'rows': 'rules'})
+                self.assertEqual((diagnostics['repaired_axes'], diagnostics['frame_rows']), ('y', list(range(8))))
+                self.assertEqual((calls[0] is None, calls[1] is not None), (True, True))
+                self.assertAlmostEqual(grid['bands'][0][2], 1757)
+                self.assertAlmostEqual(grid['bands'][-1][0], 268)
+                self.assertAlmostEqual(grid['bands'][0][1], 682, delta=0.5)
+                self.assertAlmostEqual(grid['bands'][0][3], 2918, delta=0.5)
+
+    def test_original_a_baseline_within_half_a_row_of_the_rules_stands_before_any_completion(self):
+        # Rows on the rules: the baseline's columns stand as before, and nothing is completed.
+        sx = 1893 / 1130
+        right = 1787 / sx - 3
+        with self._completion_page(((236, 1.0),), ((1646, 0.9),)):
+            grid, calls = self._scan_original_with(
+                2916, no_frame=True, lattice_test=lambda l, r: 15 if abs(r - right) <= 8 else 5)
+        diagnostics = grid['frame']['diagnostics']
+        self.assertEqual((diagnostics['mask_mode'], diagnostics['repaired_axes']), ('baseline', ''))
+        self.assertEqual(diagnostics['rescued'], {'baseline_only': None, 'frame_rejected': self.NO_FRAME})
+        self.assertEqual(calls, [None])
+        self.assertAlmostEqual(grid['bands'][0][3], 2916)
+
+    def test_original_rules_of_another_row_than_the_columns_are_no_frame_for_the_baseline(self):
+        # Rules whose row is a fifth shorter than the grid's small column belong to no frame of it
+        # (a table's inner rules): the baseline stands as before, two rows low or not.
+        with self._completion_page(((236, 1.0),), ((1646, 0.9),), bottom_y=2450):
+            grid, calls = self._scan_original_with(
+                3100, no_frame=True, lattice_test=lambda l, r: 15 if abs(r - 1787 / (1893 / 1130) + 3) <= 8 else 5)
+        self.assertEqual(grid['frame']['diagnostics']['rescued'], {'baseline_only': None, 'frame_rejected': self.NO_FRAME})
+        self.assertEqual(calls, [None])
+        self.assertAlmostEqual(grid['bands'][0][3], 3100)
+
+    def test_original_3027_takes_its_rows_from_the_completed_frame_on_the_original_page(self):
+        # The right inner rule is not in the scan, as on @2995, but there is a baseline: the legacy
+        # fit, finding no bottom, ran two small rows past the bottom rule (a row of 103px to the
+        # rules' 95), and a grid on its columns alone passed every check with every row two rows low.
+        # More than half a row off the page's own rules, the baseline yields: the frame completed
+        # where fourteen of the seventeen column lines sit on valleys carries the page, rows on the
+        # rules.
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        path, _ = scan_source.resolve_source(3027, allow_unlisted=True)
+        with Image.open(path) as image:
+            image = image.convert('RGB')
+            grid = original_grid.scan_original(image)
+        diagnostics = grid['frame']['diagnostics']
+        self.assertEqual(diagnostics['rescued']['completed']['side'], 'right')
+        self.assertEqual((diagnostics['mask_mode'], diagnostics['repaired_axes']), ('contrast', 'xy'))
+        self.assertEqual(diagnostics['frame_rows'], list(range(8)))
+        self.assertAlmostEqual(np.mean([band[1] for band in grid['bands']]), 645, delta=6)
+        self.assertAlmostEqual(np.mean([band[3] for band in grid['bands']]), 2920, delta=6)
+        xs = sorted({round(v, 1) for band in grid['bands'] for v in (band[0], band[2])})
+        self.assertAlmostEqual(xs[0], 242, delta=6)
+        self.assertAlmostEqual(xs[-1], 1761, delta=6)
 
     def test_original_unframed_page_is_an_endpaper_or_a_cover_by_the_centre_of_the_page(self):
         import original_grid

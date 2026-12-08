@@ -196,6 +196,149 @@ def settle_competing(image, dark, detail, sx, sy, error):
     return evidence
 
 
+def missing_rule(x):
+    """A side rule that is not in the scan, standing where the column lines put it: upright in the
+    normalized page, with no ink, support or score of its own."""
+    return {"a": 0.0, "b": float(x), "x": float(x), "support": 0.0, "flanks": [0.0, 0.0], "score": 0.0}
+
+
+def rule_pairs(ink):
+    """The contrast mask's (top bundle, bottom bundle) pairs whose inner lines are printed rules of
+    one frame of a plausible height, inner first: the frames of a page whose side rule is not in the
+    scan, and the rows a grid of it runs between."""
+    H, W = ink.shape
+    try:
+        tops, bottoms = original_frame.horizontal_bundles(ink, H, W)
+    except Reject:
+        return []
+    return [
+        (top_bundle, bottom_bundle)
+        for top_bundle in tops
+        for bottom_bundle in bottoms
+        if 0.5 * H < bottom_bundle[0]["y"] - top_bundle[0]["y"] < 0.82 * H
+        and original_frame.printed(top_bundle[0])
+        and original_frame.printed(bottom_bundle[0])
+    ]
+
+
+def rules_here(bands, rules, sx, sy):
+    """Two measured rules where they cross the middle of a grid, in page pixels: (top, bottom)."""
+    x = float(np.mean([(box[0] + box[2]) / 2 for box in bands])) / sx
+    return tuple((rule["a"] * x + rule["b"]) * sy for rule in rules)
+
+
+def rows_off(bands, rules, sx, sy):
+    """How far a grid's rows lie from two measured rules, in small rows: the farther of its top and
+    its bottom. None where the rules' row is not within a fifth of the grid's small column: rules
+    of another height are not this grid's frame."""
+    top, bottom = rules_here(bands, rules, sx, sy)
+    row = (bottom - top) / 24
+    column = (max(box[2] for box in bands) - min(box[0] for box in bands)) / 16
+    if abs(row / column - 1) > 0.2:
+        return None
+    return max(
+        abs(float(np.mean([box[1] for box in bands])) - top),
+        abs(float(np.mean([box[3] for box in bands])) - bottom),
+    ) / row
+
+
+def complete_frame(dark, normalized, sx, sy):
+    """The frame of a page whose rule beside the 版心 is not in the scan at all (@2995: the right inner
+    rule has left no trace between the two corners; the contrast mask has the top and bottom rules and
+    no right one to pair them with, and the absolute mask pairs them with a column separator and a
+    line of text, a frame that cuts off the first two columns and the last three rows). The top and
+    bottom rules are the contrast mask's; a side rule is whichever either mask finds, wherever it lies;
+    the other side is swept over every width a frame of this height can have, and a position where
+    clearly the most of the 17 column lines sit on ink valleys (ten and more, four more than anywhere
+    half a small column away) stands for the missing rule. Of several, the one with the most lines is
+    taken. Returns that frame, marked ``completed``, else None. The caller assembles it under every
+    check as any other frame."""
+    H, W = normalized.shape
+    inks = {"contrast": original_frame.ink_mask(normalized, "contrast"), "absolute": original_frame.ink_mask(normalized, "absolute")}
+    pairs = rule_pairs(inks["contrast"])
+    support_mask = cv2.dilate(inks["contrast"], np.ones((5, 1), np.uint8))
+    best = None
+    # At most six rules are swept, the best-scoring first: a page ruled as a table (@226, @287) offers
+    # dozens, and a frame missing one side rule is found among the first few or not at all.
+    sweeps, limit = 0, 6
+    for top_bundle, bottom_bundle in pairs:
+        if sweeps >= limit:
+            break
+        top, bottom = top_bundle[0], bottom_bundle[0]
+        height = bottom["y"] - top["y"]
+        span = original_frame.search_span(top_bundle, bottom_bundle)
+        found = {"left": [], "right": []}
+        for ink in inks.values():
+            for tolerance in ({}, {"core_width": 5, "weakest": 0.2}):
+                lefts, rights = original_frame.side_rules(ink, top, bottom, span=span, **tolerance)
+                found["left"] += lefts
+                found["right"] += rights
+        # One record per physical rule: the best-scoring path within 3px, at most four a side.
+        for side, rules in found.items():
+            kept = []
+            for rule in sorted(rules, key=lambda r: -r["score"]):
+                if len(kept) < 4 and all(abs(rule["x"] - k["x"]) > 3 for k in kept):
+                    kept.append(rule)
+            found[side] = kept
+
+        def lines_at(fixed, side, x):
+            """Column lines on ink valleys in the frame of the known rule and a missing one at x."""
+            missing = missing_rule(x)
+            sides = {"left": fixed, "right": missing} if side == "left" else {"left": missing, "right": fixed}
+            quad = [[px * sx, py * sy] for px, py in original_frame.corners({**sides, "top": top, "bottom": bottom})]
+            return frame_lattice(dark, quad, sx)[1]
+
+        def sweep(fixed, side):
+            """(lines at the peak, the most lines half a small column away from it, the peak's x): the
+            other side swept for one known rule, every fourth position first and the peak's
+            neighbourhood one by one; None where the side has nowhere plausible to lie."""
+            near, far = height / 1.59, height / 1.33
+            step = 1 if side == "left" else -1
+            xs = np.arange(fixed["x"] + step * near, fixed["x"] + step * far, 4.0 * step)
+            xs = xs[(xs > 4) & (xs < W - 4)]
+            if len(xs) < 10:
+                return None
+            counts = np.array([lines_at(fixed, side, x) for x in xs])
+            k = int(counts.argmax())
+            fine = np.arange(xs[k] - 4, xs[k] + 4.5, 1.0)
+            fine = fine[(fine > 4) & (fine < W - 4)]
+            fine_counts = np.array([lines_at(fixed, side, x) for x in fine])
+            j = int(fine_counts.argmax())
+            pitch = abs(fine[j] - fixed["x"]) / 16
+            away = np.concatenate(
+                [counts[np.abs(xs - xs[k]) > 0.5 * pitch], fine_counts[np.abs(fine - fine[j]) > 0.5 * pitch]]
+            )
+            close = np.abs(fine - fine[j]) <= 4
+            return (
+                int(fine_counts[j]),
+                int(away.max()) if away.size else 0,
+                float(fine[close][fine_counts[close] >= fine_counts[j] - 1].mean()),
+            )
+
+        for side, completed in (("left", "right"), ("right", "left")):
+            for fixed in found[side]:
+                if sweeps >= limit:
+                    break
+                sweeps += 1
+                swept = sweep(fixed, side)
+                if not swept or swept[0] < 10 or swept[0] < swept[1] + 4:
+                    continue
+                rank = (swept[0], -swept[1], fixed["support"])
+                if best is None or rank > best[0]:
+                    best = (rank, side, completed, fixed, swept[2], swept, top_bundle, bottom_bundle)
+    if best is None:
+        return None
+    _, side, completed, fixed, x, swept, top_bundle, bottom_bundle = best
+    sides = {"left": fixed, "right": missing_rule(x)} if side == "left" else {"left": missing_rule(x), "right": fixed}
+    frame = original_frame.candidate_frame(
+        sides["left"], sides["right"], top_bundle, bottom_bundle, inks["contrast"], support_mask, H, W
+    )
+    if not frame:
+        return None
+    frame["completed"] = {"side": completed, "x": round(x, 1), "valley_lines": swept[0], "elsewhere": swept[1]}
+    return frame
+
+
 def rescue_frame(image, dark, normalized, evidence, detail, sx, sy):
     """The grid built inside the chosen frame failed the ink/valley check, and the frame may be the
     one that is wrong (@481: the right rule lies in the shadow at the paper's edge, and the frame
@@ -717,28 +860,65 @@ def _scan_original(image, *, rings=False):
                 raise
         return frame, grid
 
-    def baseline_only(error):
+    def baseline_only(error, rules=None):
         """The measured frame is wrong, weak or missing altogether and no other frame is decisive:
         the legacy baseline's columns stand on their own, held by assemble() to the same ink and
         small-text checks as any grid (@3080, @3088 and @3118: the frame's fit found no valley to
         stand on and the baseline's own lines are too few to keep it by evidence). Without a baseline
-        the rejection stands."""
+        the rejection stands. With rules, the page's measured top and bottom rule, the columns stay
+        the baseline's and the rows are theirs (@3027: the legacy fit, finding no bottom, ran two rows
+        past the bottom rule)."""
         if not baseline:
             raise error
         boxes = baseline["bands"]
-        top, bottom = float(np.mean([b[1] for b in boxes])), float(np.mean([b[3] for b in boxes]))
+        top, bottom = rules_here(boxes, rules, sx, sy) if rules else (
+            float(np.mean([b[1] for b in boxes])), float(np.mean([b[3] for b in boxes]))
+        )
         quad = [[boxes[-1][0], top], [boxes[0][2], top], [boxes[0][2], bottom], [boxes[-1][0], bottom]]
         body_frame.validate_quad(quad, gray.shape)
         evidence = {
             "mask_mode": "baseline",
             "rescued": {"baseline_only": valley_lines(located), "frame_rejected": str(error)},
         }
-        return assemble(quad, evidence, [], 0, keep_columns=True)
+        if rules:
+            evidence["rescued"]["rows"] = "rules"
+        return assemble(quad, evidence, [], 0, keep_columns=True, rules=rules)
+
+    def completed(error):
+        """No frame decides and the baseline cannot stand, or there is none (@2995 has neither): the
+        frame may be completed where its missing rule stood, and is then assembled under every check as
+        any other. Without a completion the rejection stands."""
+        found = complete_frame(dark, normalized_gray, sx, sy)
+        if not found:
+            raise error
+        evidence = original_frame.frame_evidence(found, "contrast", 1)
+        evidence["rescued"] = {"completed": found["completed"]}
+        quad = [[x * sx, y * sy] for x, y in evidence.pop("quad")]
+        body_frame.validate_quad(quad, gray.shape)
+        fitted, lines = frame_lattice(dark, quad, sx)
+        return assemble(quad, evidence, fitted, lines, False, False, frame_rules(found))
 
     try:
         frame, grid = measured()
     except Reject as error:
-        frame, grid = baseline_only(error)
+        pairs = rule_pairs(original_frame.ink_mask(normalized_gray, "contrast")) if baseline else []
+        rules = (pairs[0][0][0], pairs[0][1][0]) if pairs else None
+        off = rows_off(baseline["bands"], rules, sx, sy) if rules else None
+        if off is not None and off > 0.55:
+            # The legacy bounds lie more than half a row off the page's own top and bottom rules
+            # (@3027: two rows under the bottom rule, and every row of the grid with them), so they
+            # cannot stand as they are. A completed frame decides where the column lines say the
+            # missing rule stood; without one the rules lend their rows to the baseline's columns.
+            try:
+                frame, grid = completed(error)
+            except Reject:
+                frame, grid = baseline_only(error, rules)
+        else:
+            try:
+                frame, grid = baseline_only(error)
+            except Reject as from_baseline:
+                # Without a completion the page reports what stopped the baseline, when there was one.
+                frame, grid = completed(from_baseline if baseline else error)
     grid["frame"] = frame.public()
     if rings:
         scaled, bands, scale = image_at_detection_scale(
