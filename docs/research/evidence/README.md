@@ -1,5 +1,7 @@
 # 资料核查证据说明
 
+新增字体证据：**[U+22FDD 𢿝 补录报告](../2026-12-08-U+22FDD𢿝补录报告.md)**（@4158 竊字头古文）。[原页局部](../figures/u22fdd/page-context.png) · [字形对照](../figures/u22fdd/comparison.png) · [补前审计](u22fdd/audit.json) · [同形字复核](u22fdd/sweep-review.json) · [写入核验](u22fdd/patch-verification.json) · [浏览器验收](u22fdd/browser.json)
+
 新增字体证据：**[U+25922 𥤢 补录报告](../2026-12-08-U+25922𥤢补录报告.md)**（@4124 穴字头古文）。[原页局部](../figures/u25922/page-context.png) · [字形对照](../figures/u25922/comparison.png) · [补前快照](u25922/audit.json) · [同形字复核](u25922/sweep-review.json) · [写入核验](u25922/patch-verification.json) · [浏览器验收](u25922/browser.json)
 
 盘点证据：**[草稿页描述式生僻字符盘点](../2026-12-03-草稿頁描述式生僻字符盤點.md)**（141 个草稿页里 49 处 `〈…〉` 描述式、45 页；按原刻结构判为 A 2／B 11／C 8／D 28 处（26 字），只读盘点、未改 `.gj`／字体／注册表；2026-12-04 先后更正四批——逐处复核 4 处（@1226 改 B、@897／@2803／@1877 改上下式）、@1978 原图字格框错改正定位（框到下一条的字头 戠）、用户按页序审阅后指出 7 处把描述式混同于字头或形近的已编码字（@762／@775／@1917／@1947／@2289 是与字头不同的异体字，改为另补；@2246→𭇅）并定 @2494 可忽略、再指出 @2937 是八上口下（沿是几上口下、𣲵 是口上八下，同页字头可证），改为另补；站方的结构记法、部件次序与所指的字都没有写错，错在助手把外形不同的字合成一个），证据在 [2026-12-03-descriptive-chars/](2026-12-03-descriptive-chars/README.md)：[tokens.json](2026-12-03-descriptive-chars/tokens.json)（49 条记录）、[字格表](2026-12-03-descriptive-chars/cells-1.png)、[上下文条](2026-12-03-descriptive-chars/context-1.jpg)、审计图 `audit/`（原刻裁片｜判定码位的字体字形｜字头字形）、复核图 `audit2/`（原刻｜二值化＋中心十字｜字体或模拟字形，更正过的 12 处原尺寸另存，`user-*.jpg` 7 张是用户第二批指正的对照，`head-2937.jpg` 是同页三种右半的对照，`position-1978.jpg` 是 @1978 定位改正的整带对照）、planef 同形字粗扫 `sweep/`、IDS 检索输出 `ids-search/`（含按用户指正重查的 `search5-user.txt`）、格线与最终位置 `grids.json`／`final_boxes.json`、脚本 `scripts/`。

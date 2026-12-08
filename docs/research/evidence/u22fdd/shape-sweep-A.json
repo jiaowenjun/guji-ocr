@@ -1,0 +1,76 @@
+{
+  "tool": "tools/fonts/guji_font_sweep.py",
+  "tool_sha256": "8914abf61547aa79c603920cd4d3c0cbc654acdcbb356949e5884941716ea915",
+  "generated_at": "2026-12-08T18:06:37+08:00",
+  "ruler": {
+    "ink": "guji_pua_patch.norm_ink (128 grid, long side 120, centred)",
+    "distance": "guji_pua_patch.chamfer",
+    "render": {
+      "font_px": 220,
+      "canvas_px": 440,
+      "ink_below": 128
+    },
+    "from_codepoint": "U+2E80"
+  },
+  "queries": [
+    {
+      "name": "source",
+      "ink_box": [
+        359,
+        402
+      ],
+      "path": "docs/research/figures/u22fdd/source.png",
+      "sha256": "5500e9cf6b19e1d785053cd23e72a1327e2c68aa2d7da0fb56cc0cf838c0423a"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "guji-planef.ttf",
+      "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "swept": 42520,
+      "blank": 5,
+      "seconds": 81.3,
+      "top": {
+        "source": [
+          {
+            "cp": "U+F28B7",
+            "char": "󲢷",
+            "glyph": "uF28B7",
+            "score": 1.5496
+          },
+          {
+            "cp": "U+FC6FB",
+            "char": "󼛻",
+            "glyph": "uFC6FB",
+            "score": 1.5806
+          },
+          {
+            "cp": "U+F31B0",
+            "char": "󳆰",
+            "glyph": "uF31B0",
+            "score": 1.6355
+          },
+          {
+            "cp": "U+F5627",
+            "char": "󵘧",
+            "glyph": "uF5627",
+            "score": 1.672
+          },
+          {
+            "cp": "U+F4A57",
+            "char": "󴩗",
+            "glyph": "uF4A57",
+            "score": 1.6765
+          }
+        ]
+      }
+    }
+  ],
+  "review_sheets": [
+    "docs/research/figures/u22fdd/sweep-A-guji-planef-source-1.png",
+    "docs/research/figures/u22fdd/sweep-A-guji-planef-source-2.png"
+  ],
+  "seconds": 81.4,
+  "note": "A ranking only. Each listed candidate needs review at large size, part by part, against the target; an empty result is \"not found in this sweep\", never proof of absence."
+}

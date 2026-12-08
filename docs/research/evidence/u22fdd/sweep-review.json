@@ -1,0 +1,124 @@
+{
+  "at": "2026-12-08T18:15:32+08:00",
+  "target": "U+22FDD",
+  "source_structure": "⿰⿳⺊𠔿⿵冂厶攴（CHISE）",
+  "reviews": [
+    {
+      "checkpoint": "A",
+      "font": "guji-planef.ttf",
+      "query": "source",
+      "swept": 42520,
+      "ranks_reviewed": [
+        1,
+        5
+      ],
+      "alternate_codepoint_same_form_found": false
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-plane0.ttf",
+      "query": "coarse",
+      "swept": 29047,
+      "ranks_reviewed": [
+        1,
+        20
+      ],
+      "alternate_codepoint_same_form_found": false
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-plane2.ttf",
+      "query": "coarse",
+      "swept": 61128,
+      "ranks_reviewed": [
+        1,
+        20
+      ],
+      "alternate_codepoint_same_form_found": false
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-planef.ttf",
+      "query": "coarse",
+      "swept": 42520,
+      "ranks_reviewed": [
+        1,
+        20
+      ],
+      "alternate_codepoint_same_form_found": false
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-large.ttf",
+      "query": "coarse",
+      "swept": 49418,
+      "ranks_reviewed": [
+        1,
+        20
+      ],
+      "alternate_codepoint_same_form_found": false
+    }
+  ],
+  "review_count": 85,
+  "closest_large_candidates": [
+    {
+      "codepoint": "U+22FD1",
+      "distance": 0.7033,
+      "ids": "⿰禼攴",
+      "difference": "同为攴旁，且同为 15 画。左半上方的框内，𢿑 为相叉两笔，目标为竖折形；左下框内𢿑 的笔画连入上部，目标下框内为厶。两枚站方 SVG 放大后可见差异。",
+      "svg": "tools/fonts/font-sources/u22fdd-4158/2269-01-10615-22FD1.svg",
+      "svg_sha256": "50919582618d5dd7e9c4cae6d6fcabc673adb31992085f01244d6c32f3b03331",
+      "source_url": "https://www.kangxizidian.com/kxzt/2000s/2269-01-10615-22FD1.svg",
+      "its_own_svg_vs_large_chamfer": 0.045,
+      "kKangXi": "0475.070"
+    },
+    {
+      "codepoint": "U+22FFF",
+      "distance": 0.8019,
+      "ids": "⿰嗇攴",
+      "difference": "左半是嗇，框内口形完整，顶部是两个人形夹土。"
+    },
+    {
+      "codepoint": "U+6572",
+      "distance": 0.8416,
+      "ids": "⿰高攴",
+      "difference": "左半是高，有独立的口。"
+    },
+    {
+      "codepoint": "U+3A8E",
+      "distance": 0.8607,
+      "difference": "左半为夾，无左侧上下两框。"
+    },
+    {
+      "codepoint": "U+22FE3",
+      "distance": 0.8766,
+      "difference": "左半多道横画，下为斜撇与折笔，无下框。"
+    },
+    {
+      "codepoint": "U+22F83",
+      "distance": 0.903,
+      "ids": "⿰𠧪攴",
+      "difference": "左半只有一个外框，框内下段有斜笔和点，外框没有另起冂。"
+    }
+  ],
+  "closest_small_candidates": [
+    {
+      "codepoint": "U+F28B7",
+      "difference": "左侧曲笔盘绕，右侧三竖张开，下有交叉。"
+    },
+    {
+      "codepoint": "U+FC6FB",
+      "difference": "右半似攴，左半为封闭椭圆形内一竖。"
+    },
+    {
+      "codepoint": "U+3AA8",
+      "difference": "左半为善、下为口。"
+    },
+    {
+      "codepoint": "U+2BEF4",
+      "difference": "右侧戈带点，左半为上下横与貝形。"
+    }
+  ],
+  "existing_target_codepoint": "guji-plane2.ttf 已映射同码小字字形。按用户给定的原刻 SVG 为大字字体补同一标准码位。",
+  "conclusion": "A、B 已复核名次内未发现以其他码位映射的同形字。"
+}
