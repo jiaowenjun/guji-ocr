@@ -1,0 +1,525 @@
+{
+  "tool": "tools/fonts/guji_font_sweep.py",
+  "tool_sha256": "8914abf61547aa79c603920cd4d3c0cbc654acdcbb356949e5884941716ea915",
+  "generated_at": "2026-12-08T21:58:22+08:00",
+  "ruler": {
+    "ink": "guji_pua_patch.norm_ink (128 grid, long side 120, centred)",
+    "distance": "guji_pua_patch.chamfer",
+    "render": {
+      "font_px": 220,
+      "canvas_px": 440,
+      "ink_below": 128
+    },
+    "from_codepoint": "U+2E80"
+  },
+  "queries": [
+    {
+      "name": "1420-1-mask",
+      "ink_box": [
+        83,
+        84
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/1420-1-mask.png",
+      "sha256": "34775aeb8b9fe9524e9e5dcb9e3038fd1fcc339bd6e13996c4888ecc433b16b7"
+    },
+    {
+      "name": "1504-1-mask",
+      "ink_box": [
+        87,
+        75
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/1504-1-mask.png",
+      "sha256": "b4a3efe06d5e8550940b9b28851ebcb1f6685a40b206ceb3fa1ad418fa13a9eb"
+    },
+    {
+      "name": "1518-1-mask",
+      "ink_box": [
+        85,
+        78
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/1518-1-mask.png",
+      "sha256": "5251f90f12d667804827cc780ec968afb7d094a535d941bfa1f23659c1e6c32b"
+    },
+    {
+      "name": "1878-1-mask",
+      "ink_box": [
+        65,
+        76
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/1878-1-mask.png",
+      "sha256": "13aa4700f3697fbea56f06e4fcf7a83ac82c78948e4b3d36fa7302cd45376523"
+    },
+    {
+      "name": "2268-3-mask",
+      "ink_box": [
+        82,
+        72
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/2268-3-mask.png",
+      "sha256": "d83b98cb6c5cd033a08b7dd6d09279793f5ae1b89d82f54790f2ab2ff181cf89"
+    },
+    {
+      "name": "2407-1-mask",
+      "ink_box": [
+        76,
+        72
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/2407-1-mask.png",
+      "sha256": "a7bf193141dc2fe187cf9e3b406991354d4648596a56ea1992ec2810495c9bda"
+    },
+    {
+      "name": "3301-1-mask",
+      "ink_box": [
+        74,
+        71
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/3301-1-mask.png",
+      "sha256": "bb6e71deb63577ec1be304469cd35d6e9855f520a67efd2a2a6af9dc807e2b1a"
+    },
+    {
+      "name": "3354-1-mask",
+      "ink_box": [
+        81,
+        90
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/3354-1-mask.png",
+      "sha256": "d51a52c4ed2a3a6a152df190a5d5d4d1e2ba3b3c4afcc5337a37ea2735b4fa08"
+    },
+    {
+      "name": "3396-1-mask",
+      "ink_box": [
+        71,
+        72
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/3396-1-mask.png",
+      "sha256": "cceb3ad365120ba1b5d3c8d694fdda1cb3b0eeec7bdc468bd323deed51056052"
+    },
+    {
+      "name": "3978-1-mask",
+      "ink_box": [
+        72,
+        79
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/3978-1-mask.png",
+      "sha256": "7f44e73706dac3aeb46ebff86f31c974d5d39a72f574dc2b0d37c83dea38f875"
+    },
+    {
+      "name": "4073-1-mask",
+      "ink_box": [
+        76,
+        67
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/4073-1-mask.png",
+      "sha256": "73efe18e58be1143ebfa1ef8d2ff3271a6723a33b817b8a60b295edbf168309f"
+    },
+    {
+      "name": "4175-1-mask",
+      "ink_box": [
+        68,
+        81
+      ],
+      "path": "docs/research/evidence/2026-12-08-all-draft-markers/queries/scan-sweep/4175-1-mask.png",
+      "sha256": "f91545a8b0c137baab1b4cf6009af1681ad2b3b07f2582d61f07c1fb6abdbb76"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "guji-planef.ttf",
+      "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "swept": 42520,
+      "blank": 5,
+      "seconds": 89.5,
+      "top": {
+        "1504-1-mask": [
+          {
+            "cp": "U+F2CFB",
+            "char": "󲳻",
+            "glyph": "uF2CFB",
+            "score": 1.9053
+          },
+          {
+            "cp": "U+F1435",
+            "char": "󱐵",
+            "glyph": "uF1435",
+            "score": 1.9533
+          },
+          {
+            "cp": "U+F2CF3",
+            "char": "󲳳",
+            "glyph": "uF2CF3",
+            "score": 2.1817
+          },
+          {
+            "cp": "U+F103F",
+            "char": "󱀿",
+            "glyph": "uF103F",
+            "score": 2.2234
+          },
+          {
+            "cp": "U+F399B",
+            "char": "󳦛",
+            "glyph": "uF399B",
+            "score": 2.2286
+          }
+        ],
+        "1518-1-mask": [
+          {
+            "cp": "U+F109E",
+            "char": "󱂞",
+            "glyph": "uF109E",
+            "score": 2.5455
+          },
+          {
+            "cp": "U+FCDB1",
+            "char": "󼶱",
+            "glyph": "uFCDB1",
+            "score": 2.5938
+          },
+          {
+            "cp": "U+F1843",
+            "char": "󱡃",
+            "glyph": "uF1843",
+            "score": 2.6182
+          },
+          {
+            "cp": "U+FC6BA",
+            "char": "󼚺",
+            "glyph": "uFC6BA",
+            "score": 2.6593
+          },
+          {
+            "cp": "U+F1059",
+            "char": "󱁙",
+            "glyph": "uF1059",
+            "score": 2.7128
+          }
+        ],
+        "1878-1-mask": [
+          {
+            "cp": "U+F1488",
+            "char": "󱒈",
+            "glyph": "uF1488",
+            "score": 1.8229
+          },
+          {
+            "cp": "U+F3A13",
+            "char": "󳨓",
+            "glyph": "uF3A13",
+            "score": 1.9029
+          },
+          {
+            "cp": "U+FC58D",
+            "char": "󼖍",
+            "glyph": "uFC58D",
+            "score": 1.9567
+          },
+          {
+            "cp": "U+F52BD",
+            "char": "󵊽",
+            "glyph": "uF52BD",
+            "score": 1.9673
+          },
+          {
+            "cp": "U+F5468",
+            "char": "󵑨",
+            "glyph": "uF5468",
+            "score": 1.9958
+          }
+        ],
+        "2407-1-mask": [
+          {
+            "cp": "U+F0D60",
+            "char": "󰵠",
+            "glyph": "uF0D60",
+            "score": 2.1315
+          },
+          {
+            "cp": "U+F4373",
+            "char": "󴍳",
+            "glyph": "uF4373",
+            "score": 2.2332
+          },
+          {
+            "cp": "U+F2CFB",
+            "char": "󲳻",
+            "glyph": "uF2CFB",
+            "score": 2.2529
+          },
+          {
+            "cp": "U+F0F6E",
+            "char": "󰽮",
+            "glyph": "uF0F6E",
+            "score": 2.277
+          },
+          {
+            "cp": "U+F5B34",
+            "char": "󵬴",
+            "glyph": "uF5B34",
+            "score": 2.287
+          }
+        ],
+        "3301-1-mask": [
+          {
+            "cp": "U+F147E",
+            "char": "󱑾",
+            "glyph": "uF147E",
+            "score": 2.1528
+          },
+          {
+            "cp": "U+F05BC",
+            "char": "󰖼",
+            "glyph": "uF05BC",
+            "score": 2.1884
+          },
+          {
+            "cp": "U+F9717",
+            "char": "󹜗",
+            "glyph": "uF9717",
+            "score": 2.23
+          },
+          {
+            "cp": "U+F2056",
+            "char": "󲁖",
+            "glyph": "uF2056",
+            "score": 2.2368
+          },
+          {
+            "cp": "U+F9674",
+            "char": "󹙴",
+            "glyph": "uF9674",
+            "score": 2.2434
+          }
+        ],
+        "3354-1-mask": [
+          {
+            "cp": "U+F4033",
+            "char": "󴀳",
+            "glyph": "uF4033",
+            "score": 1.8225
+          },
+          {
+            "cp": "U+F103F",
+            "char": "󱀿",
+            "glyph": "uF103F",
+            "score": 2.0502
+          },
+          {
+            "cp": "U+F43A3",
+            "char": "󴎣",
+            "glyph": "uF43A3",
+            "score": 2.1186
+          },
+          {
+            "cp": "U+F3E06",
+            "char": "󳸆",
+            "glyph": "uF3E06",
+            "score": 2.1768
+          },
+          {
+            "cp": "U+F3930",
+            "char": "󳤰",
+            "glyph": "uF3930",
+            "score": 2.1773
+          }
+        ],
+        "3396-1-mask": [
+          {
+            "cp": "U+F2CF3",
+            "char": "󲳳",
+            "glyph": "uF2CF3",
+            "score": 1.7373
+          },
+          {
+            "cp": "U+F5966",
+            "char": "󵥦",
+            "glyph": "uF5966",
+            "score": 1.9408
+          },
+          {
+            "cp": "U+F103F",
+            "char": "󱀿",
+            "glyph": "uF103F",
+            "score": 2.0117
+          },
+          {
+            "cp": "U+F0F8F",
+            "char": "󰾏",
+            "glyph": "uF0F8F",
+            "score": 2.0355
+          },
+          {
+            "cp": "U+F234E",
+            "char": "󲍎",
+            "glyph": "uF234E",
+            "score": 2.0379
+          }
+        ],
+        "3978-1-mask": [
+          {
+            "cp": "U+F2CF3",
+            "char": "󲳳",
+            "glyph": "uF2CF3",
+            "score": 1.8274
+          },
+          {
+            "cp": "U+F1228",
+            "char": "󱈨",
+            "glyph": "uF1228",
+            "score": 1.9361
+          },
+          {
+            "cp": "U+F103F",
+            "char": "󱀿",
+            "glyph": "uF103F",
+            "score": 1.9632
+          },
+          {
+            "cp": "U+F46A9",
+            "char": "󴚩",
+            "glyph": "uF46A9",
+            "score": 1.9786
+          },
+          {
+            "cp": "U+F5966",
+            "char": "󵥦",
+            "glyph": "uF5966",
+            "score": 1.9878
+          }
+        ],
+        "4073-1-mask": [
+          {
+            "cp": "U+F55FF",
+            "char": "󵗿",
+            "glyph": "uF55FF",
+            "score": 2.06
+          },
+          {
+            "cp": "U+F108D",
+            "char": "󱂍",
+            "glyph": "uF108D",
+            "score": 2.0622
+          },
+          {
+            "cp": "U+F5610",
+            "char": "󵘐",
+            "glyph": "uF5610",
+            "score": 2.0841
+          },
+          {
+            "cp": "U+F147E",
+            "char": "󱑾",
+            "glyph": "uF147E",
+            "score": 2.0882
+          },
+          {
+            "cp": "U+F36A6",
+            "char": "󳚦",
+            "glyph": "uF36A6",
+            "score": 2.1042
+          }
+        ],
+        "4175-1-mask": [
+          {
+            "cp": "U+F103F",
+            "char": "󱀿",
+            "glyph": "uF103F",
+            "score": 1.4436
+          },
+          {
+            "cp": "U+F43ED",
+            "char": "󴏭",
+            "glyph": "uF43ED",
+            "score": 1.501
+          },
+          {
+            "cp": "U+F4C5A",
+            "char": "󴱚",
+            "glyph": "uF4C5A",
+            "score": 1.5493
+          },
+          {
+            "cp": "U+F1220",
+            "char": "󱈠",
+            "glyph": "uF1220",
+            "score": 1.5863
+          },
+          {
+            "cp": "U+F43C4",
+            "char": "󴏄",
+            "glyph": "uF43C4",
+            "score": 1.5872
+          }
+        ],
+        "2268-3-mask": [
+          {
+            "cp": "U+F147E",
+            "char": "󱑾",
+            "glyph": "uF147E",
+            "score": 1.9956
+          },
+          {
+            "cp": "U+F95CF",
+            "char": "󹗏",
+            "glyph": "uF95CF",
+            "score": 2.0246
+          },
+          {
+            "cp": "U+F7385",
+            "char": "󷎅",
+            "glyph": "uF7385",
+            "score": 2.0272
+          },
+          {
+            "cp": "U+F8542",
+            "char": "󸕂",
+            "glyph": "uF8542",
+            "score": 2.0374
+          },
+          {
+            "cp": "U+F2716",
+            "char": "󲜖",
+            "glyph": "uF2716",
+            "score": 2.0426
+          }
+        ],
+        "1420-1-mask": [
+          {
+            "cp": "U+F28AC",
+            "char": "󲢬",
+            "glyph": "uF28AC",
+            "score": 1.8864
+          },
+          {
+            "cp": "U+F489C",
+            "char": "󴢜",
+            "glyph": "uF489C",
+            "score": 2.0836
+          },
+          {
+            "cp": "U+F53D9",
+            "char": "󵏙",
+            "glyph": "uF53D9",
+            "score": 2.0998
+          },
+          {
+            "cp": "U+F3EDF",
+            "char": "󳻟",
+            "glyph": "uF3EDF",
+            "score": 2.1221
+          },
+          {
+            "cp": "U+F397F",
+            "char": "󳥿",
+            "glyph": "uF397F",
+            "score": 2.1277
+          }
+        ]
+      }
+    }
+  ],
+  "review_sheets": [],
+  "seconds": 130.6,
+  "note": "A ranking only. Each listed candidate needs review at large size, part by part, against the target; an empty result is \"not found in this sweep\", never proof of absence.",
+  "source": "docs/research/evidence/2026-12-08-all-draft-markers/scan-sweep.json"
+}

@@ -1,0 +1,149 @@
+{
+  "baseline": "2e2d6a788ae99ece762d372d13c780fd922b2e10",
+  "build": {
+    "command": "npm run build",
+    "result": "passed",
+    "dist_fonts_match": true,
+    "dist_cache_stamps_match": true
+  },
+  "corpus_tests": {
+    "command": "npm test",
+    "before": {
+      "passed": 22162,
+      "failed": 4
+    },
+    "after": {
+      "passed": 22161,
+      "failed": 5
+    },
+    "baseline_comment_out_failures": [
+      "1111.gj 第 20 行第 1 字处",
+      "1604.gj 第 32 行第 2 字处",
+      "1740.gj 第 22 行第 2 字处",
+      "2862.gj 第 17 行第 2 字处"
+    ],
+    "isolated_rerun": {
+      "test": "format-document.spec.ts > 样例 17 页全文",
+      "result": "passed",
+      "duration": "2.05s"
+    }
+  },
+  "recipe_tests": {
+    "command": "python -m unittest tools.tests.test_ids_font_compose",
+    "passed": 11
+  },
+  "registry": {
+    "new_pua": 11,
+    "standard_outside_registry": [
+      "U+32B95"
+    ]
+  },
+  "rendered": [
+    {
+      "page": 1420,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 1504,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 1509,
+      "added": 1,
+      "detected": 2
+    },
+    {
+      "page": 1518,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 1878,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 2107,
+      "added": 1,
+      "detected": 2
+    },
+    {
+      "page": 2268,
+      "added": 3,
+      "detected": 3
+    },
+    {
+      "page": 2407,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 2860,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 3209,
+      "added": 2,
+      "detected": 2
+    },
+    {
+      "page": 3221,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 3301,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 3354,
+      "added": 2,
+      "detected": 4
+    },
+    {
+      "page": 3380,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 3396,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 3978,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 4073,
+      "added": 1,
+      "detected": 1
+    },
+    {
+      "page": 4175,
+      "added": 1,
+      "detected": 1
+    }
+  ],
+  "staged_manifest": {
+    "sha256": "16d8628195ebc1e2934fdfd181783fd65e71def6c4527d7dac8a2c1d44568832",
+    "added_draft_pages": [
+      2860,
+      3209,
+      3221,
+      3301,
+      3354,
+      3380,
+      3396,
+      3978,
+      4073,
+      4175
+    ],
+    "changed_existing_pages": []
+  }
+}

@@ -63,6 +63,7 @@ guji-ocr/
 - [文档导航](docs/README.md) · [.gj 语法学习手册](docs/gj-syntax-guide.md)
 - [中文竖排古籍 OCR 综合调研](docs/research/README.md) · [参考文献](docs/research/references.md) · [资源索引](docs/research/resources.json)
 - [页面版框识别](docs/development/kangxi-page-frame-recognition.md) · [正文框提供器](docs/development/body-frame-providers.md)
+- [全庫未初校草稿生僻字補錄](docs/research/2026-12-08-全庫未初校草稿生僻字補錄報告.md)
 - [字体补录规范](docs/font-replenishment-spec.md) · [字体 Changelog](docs/font-changelog.md) · [字体操作登记簿](docs/font-operations.md)
 - [康熙字典网勘误](docs/research/康熙字典网勘误.md) · [核查证据说明](docs/research/evidence/README.md)
 

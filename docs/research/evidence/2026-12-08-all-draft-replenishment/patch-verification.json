@@ -1,0 +1,362 @@
+{
+  "at": "2026-12-08T23:23:43+08:00",
+  "baseline": {
+    "fonts": {
+      "apps/guji-preview-grid/public/fonts/guji-large.ttf": {
+        "sha256": "d8114c7d09d2be87309d151b15bd3c52e0ecd2fc84fa782953fb47ff7ccd77bb",
+        "bytes": 46639984,
+        "cmap": 49426,
+        "glyph_order": 49429,
+        "git_blob": "64a50e9e760709ca124ba70ad6d56928babdd898"
+      },
+      "apps/guji-preview-grid/public/fonts/guji-plane0.ttf": {
+        "sha256": "f1c9726bbbcdf3b45ab440d617b19f78d656ac8d911e7bcee2a315263013910a",
+        "bytes": 17284644,
+        "cmap": 30764,
+        "glyph_order": 30860,
+        "git_blob": "daeb9a686295f733941bd6294d92bd0651786718"
+      },
+      "apps/guji-preview-grid/public/fonts/guji-plane2.ttf": {
+        "sha256": "55938b381b11674e5d4e2a0d92cc626bece2ff6d5b0589f78d71938799ceff3a",
+        "bytes": 39851092,
+        "cmap": 61239,
+        "glyph_order": 61240,
+        "git_blob": "166d2583211c29c8e30efc46133305c602df3f17"
+      },
+      "apps/guji-preview-grid/public/fonts/guji-planef.ttf": {
+        "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+        "bytes": 26189728,
+        "cmap": 42620,
+        "glyph_order": 42621,
+        "git_blob": "1aef87b38981f464f3289e1b44028a48c7957919"
+      }
+    },
+    "files": {
+      "apps/guji-preview-grid/src/pua-registry.json": "33aaef9e41b24f37142dfa909254007b0d72947d609b3d878622a1a1fed97ff9",
+      "apps/guji-preview-grid/src/index.css": "b3d9ef446ee3866c4658e3bf8752978b0bc7492e5f5fb7aa8b96c1ac40f27c6e"
+    },
+    "stamps": {
+      "guji-plane0.ttf": [
+        "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1",
+        "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+      ],
+      "guji-plane2.ttf": [
+        "u313bc-1-u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1-u32746-1-u317ab-1-u30007-1-u303d4-1-u30980-1",
+        "u313bc-1-u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1-u32746-1-u317ab-1-u30007-1-u303d4-1-u30980-1-u32b95-1"
+      ]
+    }
+  },
+  "after": {
+    "guji-plane0.ttf": {
+      "sha256": "3624ade2122fd0dafd40cf3591480735f64309b54daa621a48c4f632b5b79a8f",
+      "bytes": 17292440,
+      "cmap": 30775,
+      "glyph_order": 30871,
+      "git_blob": "1f6190d2e70afd4edbf470459707ce4479d60187"
+    },
+    "guji-plane2.ttf": {
+      "sha256": "09c43dcbabcb775951303bba3a1c720e1b96a656513960fcc91c83c7d662caa4",
+      "bytes": 39851608,
+      "cmap": 61240,
+      "glyph_order": 61241,
+      "git_blob": "ef1bdd706b39bb3ee679dd2b51e95b8ce070de69"
+    }
+  },
+  "records": [
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E749",
+      "version": 1,
+      "at": "2026-12-08T23:11:30+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e749-songti-v1.json",
+          "sha256_before": "f1c9726bbbcdf3b45ab440d617b19f78d656ac8d911e7bcee2a315263013910a",
+          "sha256_after": "ac69e3ddd6e6083c287f5e2d6195c60de910b35a918a6578315b9b36cae8c4a6",
+          "bytes_before": 17284644,
+          "bytes_after": 17285760,
+          "chamfer": 0.058,
+          "chamfer_gate": 0.5,
+          "cmap_before": 30764,
+          "cmap_after": 30765,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.f1c9726bbbcdf3b45ab440d617b19f78d656ac8d911e7bcee2a315263013910a.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    },
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E74A",
+      "version": 1,
+      "at": "2026-12-08T23:12:14+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e74a-songti-v1.json",
+          "sha256_before": "ac69e3ddd6e6083c287f5e2d6195c60de910b35a918a6578315b9b36cae8c4a6",
+          "sha256_after": "8a3e9ce1ac4277a9be091a31957ce9b93b5bf249d410b087cff4d3d03782db58",
+          "bytes_before": 17285760,
+          "bytes_after": 17286732,
+          "chamfer": 0.067,
+          "chamfer_gate": 0.5,
+          "cmap_before": 30765,
+          "cmap_after": 30766,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.ac69e3ddd6e6083c287f5e2d6195c60de910b35a918a6578315b9b36cae8c4a6.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    },
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E74B",
+      "version": 1,
+      "at": "2026-12-08T23:12:59+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e74b-songti-v1.json",
+          "sha256_before": "8a3e9ce1ac4277a9be091a31957ce9b93b5bf249d410b087cff4d3d03782db58",
+          "sha256_after": "d0ab34d1b1c5daaa10798caf86c18104381932b91d021c7cb26e314af2169965",
+          "bytes_before": 17286732,
+          "bytes_after": 17287676,
+          "chamfer": 0.051,
+          "chamfer_gate": 0.5,
+          "cmap_before": 30766,
+          "cmap_after": 30767,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.8a3e9ce1ac4277a9be091a31957ce9b93b5bf249d410b087cff4d3d03782db58.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    },
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E74C",
+      "version": 1,
+      "at": "2026-12-08T23:13:44+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e74c-songti-v1.json",
+          "sha256_before": "d0ab34d1b1c5daaa10798caf86c18104381932b91d021c7cb26e314af2169965",
+          "sha256_after": "4a7c3a1303f8e40479c3123f105db2bd0f60362eb8059a98862bd7af17662f6b",
+          "bytes_before": 17287676,
+          "bytes_after": 17288220,
+          "chamfer": 3.956,
+          "chamfer_gate": 4.5,
+          "cmap_before": 30767,
+          "cmap_after": 30768,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.d0ab34d1b1c5daaa10798caf86c18104381932b91d021c7cb26e314af2169965.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    },
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E74D",
+      "version": 1,
+      "at": "2026-12-08T23:14:28+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e74d-songti-v1.json",
+          "sha256_before": "4a7c3a1303f8e40479c3123f105db2bd0f60362eb8059a98862bd7af17662f6b",
+          "sha256_after": "af6db5ddd9d6f1eacfc92205c75e05ce8545ee65b3400da1c7990e474626dad5",
+          "bytes_before": 17288220,
+          "bytes_after": 17288900,
+          "chamfer": 2.364,
+          "chamfer_gate": 3.0,
+          "cmap_before": 30768,
+          "cmap_after": 30769,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.4a7c3a1303f8e40479c3123f105db2bd0f60362eb8059a98862bd7af17662f6b.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    },
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E74E",
+      "version": 1,
+      "at": "2026-12-08T23:15:13+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e74e-songti-v1.json",
+          "sha256_before": "af6db5ddd9d6f1eacfc92205c75e05ce8545ee65b3400da1c7990e474626dad5",
+          "sha256_after": "9bd85b8c3017c649389132afe530daad7509f085a1b62aec6336e0b5ebc8cc8d",
+          "bytes_before": 17288900,
+          "bytes_after": 17289236,
+          "chamfer": 3.504,
+          "chamfer_gate": 4.0,
+          "cmap_before": 30769,
+          "cmap_after": 30770,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.af6db5ddd9d6f1eacfc92205c75e05ce8545ee65b3400da1c7990e474626dad5.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    },
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E74F",
+      "version": 1,
+      "at": "2026-12-08T23:15:57+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e74f-songti-v1.json",
+          "sha256_before": "9bd85b8c3017c649389132afe530daad7509f085a1b62aec6336e0b5ebc8cc8d",
+          "sha256_after": "b6a6c799210d28f4895c011820e12c10686d9b7f17cb05f4267061ca7cc84493",
+          "bytes_before": 17289236,
+          "bytes_after": 17289596,
+          "chamfer": 3.562,
+          "chamfer_gate": 4.0,
+          "cmap_before": 30770,
+          "cmap_after": 30771,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.9bd85b8c3017c649389132afe530daad7509f085a1b62aec6336e0b5ebc8cc8d.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    },
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E750",
+      "version": 1,
+      "at": "2026-12-08T23:17:04+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e750-songti-v1.json",
+          "sha256_before": "b6a6c799210d28f4895c011820e12c10686d9b7f17cb05f4267061ca7cc84493",
+          "sha256_after": "6069ccf334685a9892dae8901f6ced2d2e722aa9be02736171f3df578acac5c8",
+          "bytes_before": 17289596,
+          "bytes_after": 17290180,
+          "chamfer": 4.55,
+          "chamfer_gate": 5.0,
+          "cmap_before": 30771,
+          "cmap_after": 30772,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.b6a6c799210d28f4895c011820e12c10686d9b7f17cb05f4267061ca7cc84493.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    },
+    {
+      "tool": "guji_std_patch",
+      "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+      "scheme": "compose",
+      "source": "tools/fonts/sources/u32b95-songti-v1.json",
+      "cp": "U+32B95",
+      "sha256_before": "55938b381b11674e5d4e2a0d92cc626bece2ff6d5b0589f78d71938799ceff3a",
+      "sha256_after": "09c43dcbabcb775951303bba3a1c720e1b96a656513960fcc91c83c7d662caa4",
+      "bytes_before": 39851092,
+      "bytes_after": 39851608,
+      "chamfer": 2.611,
+      "chamfer_gate": 3.5,
+      "cmap_before": 61239,
+      "cmap_after": 61240,
+      "other_glyphs_and_metrics_unchanged": true,
+      "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane2.ttf.55938b381b11674e5d4e2a0d92cc626bece2ff6d5b0589f78d71938799ceff3a.ttf",
+      "at": "2026-12-08T23:18:18+08:00",
+      "operation": "insert-standard-cp",
+      "cache_version": "u313bc-1-u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1-u32746-1-u317ab-1-u30007-1-u303d4-1-u30980-1-u32b95-1"
+    },
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E751",
+      "version": 1,
+      "at": "2026-12-08T23:19:32+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e751-songti-v1.json",
+          "sha256_before": "6069ccf334685a9892dae8901f6ced2d2e722aa9be02736171f3df578acac5c8",
+          "sha256_after": "bd0f6557fd5767f944bfdbedf99059eef6b5efaab6237134db36fabad2ebe77d",
+          "bytes_before": 17290180,
+          "bytes_after": 17291340,
+          "chamfer": 0.069,
+          "chamfer_gate": 0.5,
+          "cmap_before": 30772,
+          "cmap_after": 30773,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.6069ccf334685a9892dae8901f6ced2d2e722aa9be02736171f3df578acac5c8.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    },
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E752",
+      "version": 1,
+      "at": "2026-12-08T23:20:16+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e752-songti-v1.json",
+          "sha256_before": "bd0f6557fd5767f944bfdbedf99059eef6b5efaab6237134db36fabad2ebe77d",
+          "sha256_after": "47da9d2860f65f849635dcdd01cf508f7d3b890d2c64e73c41b04ff5a9d48833",
+          "bytes_before": 17291340,
+          "bytes_after": 17291800,
+          "chamfer": 3.517,
+          "chamfer_gate": 4.0,
+          "cmap_before": 30773,
+          "cmap_after": 30774,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.bd0f6557fd5767f944bfdbedf99059eef6b5efaab6237134db36fabad2ebe77d.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    },
+    {
+      "tool": "guji_pua_patch",
+      "cp": "U+E753",
+      "version": 1,
+      "at": "2026-12-08T23:21:01+08:00",
+      "operation": "insert",
+      "results": [
+        {
+          "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+          "scheme": "compose",
+          "source": "tools/fonts/sources/e753-songti-v1.json",
+          "sha256_before": "47da9d2860f65f849635dcdd01cf508f7d3b890d2c64e73c41b04ff5a9d48833",
+          "sha256_after": "3624ade2122fd0dafd40cf3591480735f64309b54daa621a48c4f632b5b79a8f",
+          "bytes_before": 17291800,
+          "bytes_after": 17292440,
+          "chamfer": 3.41,
+          "chamfer_gate": 4.0,
+          "cmap_before": 30774,
+          "cmap_after": 30775,
+          "other_glyphs_and_metrics_unchanged": true,
+          "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.47da9d2860f65f849635dcdd01cf508f7d3b890d2c64e73c41b04ff5a9d48833.ttf"
+        }
+      ],
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1"
+    }
+  ]
+}

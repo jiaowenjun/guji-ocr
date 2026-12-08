@@ -1,0 +1,301 @@
+{
+  "font_paths": {
+    "apps/guji-preview-grid/public/fonts/guji-plane0.ttf": {
+      "before_sha256": "f1c9726bbbcdf3b45ab440d617b19f78d656ac8d911e7bcee2a315263013910a",
+      "after_sha256": "3624ade2122fd0dafd40cf3591480735f64309b54daa621a48c4f632b5b79a8f",
+      "cmap": [
+        30764,
+        30775
+      ],
+      "glyph_order": [
+        30860,
+        30871
+      ],
+      "preserved_glyphs": 30860,
+      "bytes": [
+        17284644,
+        17292440
+      ]
+    },
+    "apps/guji-preview-grid/public/fonts/guji-plane2.ttf": {
+      "before_sha256": "55938b381b11674e5d4e2a0d92cc626bece2ff6d5b0589f78d71938799ceff3a",
+      "after_sha256": "09c43dcbabcb775951303bba3a1c720e1b96a656513960fcc91c83c7d662caa4",
+      "cmap": [
+        61239,
+        61240
+      ],
+      "glyph_order": [
+        61240,
+        61241
+      ],
+      "preserved_glyphs": 61240,
+      "bytes": [
+        39851092,
+        39851608
+      ]
+    }
+  },
+  "targets": {
+    "U+E749": {
+      "glyph": "uniE749",
+      "recipe": "tools/fonts/sources/e749-songti-v1.json",
+      "glyph_sha256": "98735a2a8231ae5dd55d3db71eee8e3f2698eba8ad2c921cdcf48a36f10b26c1",
+      "contours": 10,
+      "points": 416,
+      "bbox": [
+        112,
+        -117,
+        912,
+        831
+      ],
+      "hmtx": [
+        1024,
+        112
+      ],
+      "vmtx": [
+        1024,
+        39
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+E74A": {
+      "glyph": "uniE74A",
+      "recipe": "tools/fonts/sources/e74a-songti-v1.json",
+      "glyph_sha256": "5c10f56867a298368b17fbd269b34e73db111db90b2682e48be644786e0c1bdd",
+      "contours": 8,
+      "points": 358,
+      "bbox": [
+        56,
+        -37,
+        968,
+        751
+      ],
+      "hmtx": [
+        1024,
+        56
+      ],
+      "vmtx": [
+        1024,
+        119
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+E74B": {
+      "glyph": "uniE74B",
+      "recipe": "tools/fonts/sources/e74b-songti-v1.json",
+      "glyph_sha256": "b350d7e1880b0cfced7e3b69360afe2da26531ca98fc23945ef49093f7d93f07",
+      "contours": 4,
+      "points": 355,
+      "bbox": [
+        111,
+        -117,
+        913,
+        831
+      ],
+      "hmtx": [
+        1024,
+        111
+      ],
+      "vmtx": [
+        1024,
+        39
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+E74C": {
+      "glyph": "uniE74C",
+      "recipe": "tools/fonts/sources/e74c-songti-v1.json",
+      "glyph_sha256": "ce0f34648e6fdfceb3987f204d9a1c28cd20dc009b00d26c179cf1411c445509",
+      "contours": 9,
+      "points": 175,
+      "bbox": [
+        33,
+        -130,
+        1001,
+        848
+      ],
+      "hmtx": [
+        1024,
+        33
+      ],
+      "vmtx": [
+        1024,
+        22
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+E74D": {
+      "glyph": "uniE74D",
+      "recipe": "tools/fonts/sources/e74d-songti-v1.json",
+      "glyph_sha256": "82225a810e120206ee736599b285db993aaecdf6ea5cf4539e27d9a488f52d0f",
+      "contours": 7,
+      "points": 268,
+      "bbox": [
+        42,
+        -112,
+        982,
+        831
+      ],
+      "hmtx": [
+        1024,
+        42
+      ],
+      "vmtx": [
+        1024,
+        39
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+E74E": {
+      "glyph": "uniE74E",
+      "recipe": "tools/fonts/sources/e74e-songti-v1.json",
+      "glyph_sha256": "21395b950590863c0bc6ecf9cda2d1d153930a43bbcd9e82acc9df143a12f7b0",
+      "contours": 5,
+      "points": 105,
+      "bbox": [
+        36,
+        -124,
+        1005,
+        824
+      ],
+      "hmtx": [
+        1024,
+        36
+      ],
+      "vmtx": [
+        1024,
+        46
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+E74F": {
+      "glyph": "uniE74F",
+      "recipe": "tools/fonts/sources/e74f-songti-v1.json",
+      "glyph_sha256": "e9f81e30429057321d86016dfdb4bfff9aa7bf5c416b0de2c4eaf17621676163",
+      "contours": 4,
+      "points": 118,
+      "bbox": [
+        36,
+        -115,
+        1004,
+        836
+      ],
+      "hmtx": [
+        1024,
+        36
+      ],
+      "vmtx": [
+        1024,
+        34
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+E750": {
+      "glyph": "uniE750",
+      "recipe": "tools/fonts/sources/e750-songti-v1.json",
+      "glyph_sha256": "a70f65e623b68da47f2e465a4e44b3482fecb603024bbed21f793dab42281c95",
+      "contours": 6,
+      "points": 190,
+      "bbox": [
+        36,
+        -123,
+        1004,
+        844
+      ],
+      "hmtx": [
+        1024,
+        36
+      ],
+      "vmtx": [
+        1024,
+        26
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+E751": {
+      "glyph": "uniE751",
+      "recipe": "tools/fonts/sources/e751-songti-v1.json",
+      "glyph_sha256": "05eb14896a6c3c267ebffab65b41e35b27e01401d0d335e9c18f9a19ce1a19f0",
+      "contours": 7,
+      "points": 434,
+      "bbox": [
+        80,
+        -117,
+        944,
+        831
+      ],
+      "hmtx": [
+        1024,
+        80
+      ],
+      "vmtx": [
+        1024,
+        39
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+E752": {
+      "glyph": "uniE752",
+      "recipe": "tools/fonts/sources/e752-songti-v1.json",
+      "glyph_sha256": "f76d93c59e63a9b77b42a05fd31f4babcb8fc351dccaf718fea3977905e5ab6e",
+      "contours": 4,
+      "points": 146,
+      "bbox": [
+        36,
+        -115,
+        1004,
+        840
+      ],
+      "hmtx": [
+        1024,
+        36
+      ],
+      "vmtx": [
+        1024,
+        30
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+E753": {
+      "glyph": "uniE753",
+      "recipe": "tools/fonts/sources/e753-songti-v1.json",
+      "glyph_sha256": "a6382ab02ad3fb14bb461ac59d9a0d5fdde2320f161fc8fea30049bbd9cf9042",
+      "contours": 12,
+      "points": 225,
+      "bbox": [
+        36,
+        -134,
+        1012,
+        840
+      ],
+      "hmtx": [
+        1024,
+        36
+      ],
+      "vmtx": [
+        1024,
+        30
+      ],
+      "equals_frozen_recipe": true
+    },
+    "U+32B95": {
+      "glyph": "u32B95",
+      "recipe": "tools/fonts/sources/u32b95-songti-v1.json",
+      "glyph_sha256": "469862a01fc19583f1b39cfaa1cefa48cb30886fc95e64f0cb83acc1ca173b0d",
+      "contours": 4,
+      "points": 171,
+      "bbox": [
+        36,
+        -108,
+        1004,
+        814
+      ],
+      "hmtx": [
+        1024,
+        36
+      ],
+      "vmtx": null,
+      "equals_frozen_recipe": true
+    }
+  }
+}

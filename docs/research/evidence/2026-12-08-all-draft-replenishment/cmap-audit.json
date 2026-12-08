@@ -1,0 +1,643 @@
+{
+  "fonts": {
+    "guji-plane0.ttf": {
+      "cmap": 30764,
+      "glyph_order": 30860,
+      "unmapped_excluding_notdef": 95,
+      "format14": false,
+      "gsub": [
+        "vert"
+      ],
+      "hidden_vertical_substitutions": {
+        "emdash": "glyph30731",
+        "uni2016": "glyph30732",
+        "quoteleft": "glyph30733",
+        "quoteright": "glyph30734",
+        "quotedblleft": "glyph30735",
+        "quotedblright": "glyph30736",
+        "twodotenleader": "glyph30737",
+        "ellipsis": "glyph30738",
+        "arrowleft": "glyph30739",
+        "arrowup": "glyph30740",
+        "arrowright": "glyph30741",
+        "arrowdown": "glyph30742",
+        "uni2225": "glyph30743",
+        "uni3001": "glyph30744",
+        "uni3002": "glyph30745",
+        "uni3008": "glyph30746",
+        "uni3009": "glyph30747",
+        "uni300A": "glyph30748",
+        "uni300B": "glyph30749",
+        "uni300C": "glyph30750",
+        "uni300D": "glyph30751",
+        "uni300E": "glyph30752",
+        "uni300F": "glyph30753",
+        "uni3010": "glyph30754",
+        "uni3011": "glyph30755",
+        "uni3013": "glyph30756",
+        "uni3014": "glyph30757",
+        "uni3015": "glyph30758",
+        "uni3016": "glyph30759",
+        "uni3017": "glyph30760",
+        "uni3041": "glyph30761",
+        "uni3043": "glyph30762",
+        "uni3045": "glyph30763",
+        "uni3047": "glyph30764",
+        "uni3049": "glyph30765",
+        "uni3063": "glyph30766",
+        "uni3083": "glyph30767",
+        "uni3085": "glyph30768",
+        "uni3087": "glyph30769",
+        "uni308E": "glyph30770",
+        "uni30A1": "glyph30771",
+        "uni30A3": "glyph30772",
+        "uni30A5": "glyph30773",
+        "uni30A7": "glyph30774",
+        "uni30A9": "glyph30775",
+        "uni30C3": "glyph30776",
+        "uni30E3": "glyph30777",
+        "uni30E5": "glyph30778",
+        "uni30E7": "glyph30779",
+        "uni30EE": "glyph30780",
+        "uni30F5": "glyph30781",
+        "uni30F6": "glyph30782",
+        "uni30FC": "glyph30783",
+        "uniFF01": "glyph30784",
+        "uniFF08": "glyph30785",
+        "uniFF09": "glyph30786",
+        "uniFF0C": "glyph30787",
+        "uniFF0D": "glyph30788",
+        "uniFF0E": "glyph30789",
+        "uniFF1A": "glyph30790",
+        "uniFF1B": "glyph30791",
+        "uniFF1D": "glyph30792",
+        "uniFF1F": "glyph30793",
+        "uniFF3B": "glyph30794",
+        "uniFF3D": "glyph30795",
+        "uniFF3F": "glyph30796",
+        "uniFF5B": "glyph30797",
+        "uniFF5C": "glyph30798",
+        "uniFF5D": "glyph30799",
+        "uniFF5E": "glyph30800",
+        "uniFFE3": "glyph30801"
+      },
+      "mapped_targets": {
+        "2107-1": "uni3A0C",
+        "3209-1": "uni70FC",
+        "3209-2": "uni7091"
+      }
+    },
+    "guji-plane2.ttf": {
+      "cmap": 61239,
+      "glyph_order": 61240,
+      "unmapped_excluding_notdef": 0,
+      "format14": false,
+      "gsub": [],
+      "hidden_vertical_substitutions": {},
+      "mapped_targets": {
+        "1509-1": "u2F87E",
+        "2268-2": "u22FF0",
+        "3221-1": "u242F2",
+        "3354-first": "u2465E",
+        "3380-1": "u24732"
+      }
+    },
+    "guji-planef.ttf": {
+      "cmap": 42620,
+      "glyph_order": 42621,
+      "unmapped_excluding_notdef": 0,
+      "format14": false,
+      "gsub": [],
+      "hidden_vertical_substitutions": {},
+      "mapped_targets": {
+        "2268-1": "uF762A",
+        "2860-1": "uF8446"
+      }
+    },
+    "guji-large.ttf": {
+      "cmap": 49426,
+      "glyph_order": 49429,
+      "unmapped_excluding_notdef": 2,
+      "format14": false,
+      "gsub": [
+        "vert"
+      ],
+      "hidden_vertical_substitutions": {},
+      "mapped_targets": {
+        "1509-1": "uni2F87E",
+        "2107-1": "uni3A0C",
+        "3209-1": "uni70FC",
+        "3209-2": "uni7091",
+        "3354-first": "uni2465E",
+        "3380-1": "uni24732"
+      }
+    }
+  },
+  "plane0_rendered": 95,
+  "plane0_hidden_nearest": {
+    "1420-1": [
+      [
+        2.6623,
+        "glyph30789"
+      ],
+      [
+        3.3933,
+        "glyph30756"
+      ],
+      [
+        4.0646,
+        "glyph01359"
+      ],
+      [
+        4.4547,
+        "glyph30761"
+      ],
+      [
+        4.488,
+        "glyph00229"
+      ],
+      [
+        4.681,
+        "glyph01623"
+      ],
+      [
+        4.8194,
+        "glyph30787"
+      ],
+      [
+        4.9808,
+        "glyph00479"
+      ],
+      [
+        5.1652,
+        "glyph01206"
+      ],
+      [
+        5.3431,
+        "glyph30779"
+      ]
+    ],
+    "1504-1": [
+      [
+        2.0899,
+        "glyph30789"
+      ],
+      [
+        3.9093,
+        "glyph01623"
+      ],
+      [
+        4.0248,
+        "glyph01618"
+      ],
+      [
+        4.0484,
+        "glyph30756"
+      ],
+      [
+        4.4706,
+        "glyph30761"
+      ],
+      [
+        4.9627,
+        "glyph30787"
+      ],
+      [
+        4.9751,
+        "glyph30768"
+      ],
+      [
+        5.1257,
+        "glyph30770"
+      ],
+      [
+        5.2061,
+        "glyph00479"
+      ],
+      [
+        5.2351,
+        "glyph00316"
+      ]
+    ],
+    "1518-1": [
+      [
+        2.8691,
+        "glyph30789"
+      ],
+      [
+        3.9441,
+        "glyph30769"
+      ],
+      [
+        4.0693,
+        "glyph00279"
+      ],
+      [
+        4.1278,
+        "glyph30787"
+      ],
+      [
+        4.3205,
+        "glyph00479"
+      ],
+      [
+        4.3729,
+        "glyph01206"
+      ],
+      [
+        4.5189,
+        "glyph30761"
+      ],
+      [
+        4.629,
+        "glyph00231"
+      ],
+      [
+        4.6347,
+        "glyph30764"
+      ],
+      [
+        4.7225,
+        "glyph01359"
+      ]
+    ],
+    "1878-1": [
+      [
+        2.5723,
+        "glyph30789"
+      ],
+      [
+        3.4829,
+        "glyph30756"
+      ],
+      [
+        4.1183,
+        "glyph30761"
+      ],
+      [
+        4.5838,
+        "glyph30779"
+      ],
+      [
+        4.6046,
+        "glyph01359"
+      ],
+      [
+        4.8795,
+        "glyph30765"
+      ],
+      [
+        4.9458,
+        "glyph30787"
+      ],
+      [
+        4.9981,
+        "glyph00746"
+      ],
+      [
+        5.0401,
+        "glyph00479"
+      ],
+      [
+        5.0567,
+        "glyph00229"
+      ]
+    ],
+    "2268-3": [
+      [
+        2.184,
+        "glyph30789"
+      ],
+      [
+        3.8117,
+        "glyph01618"
+      ],
+      [
+        3.8701,
+        "glyph30756"
+      ],
+      [
+        4.3783,
+        "glyph01623"
+      ],
+      [
+        4.7425,
+        "glyph30765"
+      ],
+      [
+        4.8209,
+        "glyph30761"
+      ],
+      [
+        4.9744,
+        "glyph00229"
+      ],
+      [
+        5.126,
+        "glyph30774"
+      ],
+      [
+        5.1547,
+        "glyph30768"
+      ],
+      [
+        5.3069,
+        "glyph01359"
+      ]
+    ],
+    "2407-1": [
+      [
+        2.3078,
+        "glyph30789"
+      ],
+      [
+        4.176,
+        "glyph30761"
+      ],
+      [
+        4.4804,
+        "glyph30756"
+      ],
+      [
+        4.5602,
+        "glyph01618"
+      ],
+      [
+        4.5799,
+        "glyph01623"
+      ],
+      [
+        5.0748,
+        "glyph30765"
+      ],
+      [
+        5.2064,
+        "glyph30774"
+      ],
+      [
+        5.2837,
+        "glyph30770"
+      ],
+      [
+        5.371,
+        "glyph30787"
+      ],
+      [
+        5.4295,
+        "glyph30768"
+      ]
+    ],
+    "3301-1": [
+      [
+        2.7311,
+        "glyph30789"
+      ],
+      [
+        3.4911,
+        "glyph30756"
+      ],
+      [
+        4.0295,
+        "glyph30761"
+      ],
+      [
+        4.0656,
+        "glyph30765"
+      ],
+      [
+        4.314,
+        "glyph00316"
+      ],
+      [
+        4.6253,
+        "glyph00229"
+      ],
+      [
+        4.9118,
+        "glyph30779"
+      ],
+      [
+        4.9149,
+        "glyph00746"
+      ],
+      [
+        4.9742,
+        "glyph01623"
+      ],
+      [
+        5.2868,
+        "glyph01618"
+      ]
+    ],
+    "3354-1": [
+      [
+        2.5464,
+        "glyph30789"
+      ],
+      [
+        4.0784,
+        "glyph30756"
+      ],
+      [
+        4.6963,
+        "glyph01623"
+      ],
+      [
+        4.8294,
+        "glyph30761"
+      ],
+      [
+        4.9149,
+        "glyph30781"
+      ],
+      [
+        5.0373,
+        "glyph00741"
+      ],
+      [
+        5.0796,
+        "glyph00220"
+      ],
+      [
+        5.0942,
+        "glyph00229"
+      ],
+      [
+        5.1149,
+        "glyph30765"
+      ],
+      [
+        5.1483,
+        "glyph30055"
+      ]
+    ],
+    "3396-1": [
+      [
+        1.7128,
+        "glyph30789"
+      ],
+      [
+        3.6169,
+        "glyph30756"
+      ],
+      [
+        3.7376,
+        "glyph00746"
+      ],
+      [
+        4.2002,
+        "glyph30779"
+      ],
+      [
+        4.3305,
+        "glyph00744"
+      ],
+      [
+        4.4863,
+        "glyph30768"
+      ],
+      [
+        4.5428,
+        "glyph01623"
+      ],
+      [
+        4.6282,
+        "glyph00741"
+      ],
+      [
+        4.8381,
+        "glyph30765"
+      ],
+      [
+        4.921,
+        "glyph00229"
+      ]
+    ],
+    "3978-1": [
+      [
+        1.7718,
+        "glyph30789"
+      ],
+      [
+        3.4643,
+        "glyph30756"
+      ],
+      [
+        4.4015,
+        "glyph01623"
+      ],
+      [
+        4.518,
+        "glyph00746"
+      ],
+      [
+        4.5462,
+        "glyph30765"
+      ],
+      [
+        4.5473,
+        "glyph30768"
+      ],
+      [
+        4.6426,
+        "glyph30779"
+      ],
+      [
+        4.7383,
+        "glyph30781"
+      ],
+      [
+        4.777,
+        "glyph00229"
+      ],
+      [
+        5.0474,
+        "glyph01618"
+      ]
+    ],
+    "4073-1": [
+      [
+        2.1593,
+        "glyph30789"
+      ],
+      [
+        4.0193,
+        "glyph01618"
+      ],
+      [
+        4.5286,
+        "glyph30756"
+      ],
+      [
+        4.7424,
+        "glyph01623"
+      ],
+      [
+        4.8538,
+        "glyph30774"
+      ],
+      [
+        4.8605,
+        "glyph30768"
+      ],
+      [
+        5.267,
+        "glyph30787"
+      ],
+      [
+        5.3658,
+        "glyph00229"
+      ],
+      [
+        5.4526,
+        "glyph00746"
+      ],
+      [
+        5.5103,
+        "glyph30761"
+      ]
+    ],
+    "4175-1": [
+      [
+        1.7234,
+        "glyph30789"
+      ],
+      [
+        3.135,
+        "glyph30756"
+      ],
+      [
+        4.0402,
+        "glyph00746"
+      ],
+      [
+        4.1685,
+        "glyph30761"
+      ],
+      [
+        4.3553,
+        "glyph30765"
+      ],
+      [
+        4.394,
+        "glyph30779"
+      ],
+      [
+        4.4269,
+        "glyph30768"
+      ],
+      [
+        4.4891,
+        "glyph01623"
+      ],
+      [
+        4.6755,
+        "glyph00316"
+      ],
+      [
+        4.7194,
+        "glyph00741"
+      ]
+    ]
+  }
+}
