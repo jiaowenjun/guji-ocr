@@ -1,0 +1,5005 @@
+{
+ "target": {
+  "code": "U+E741",
+  "ids": "⿰火𢀩",
+  "page": 3209
+ },
+ "spec": "docs/font-replenishment-spec.md §3.1",
+ "tool": "tools/fonts/guji_font_sweep.py",
+ "order": "A, then the first rough composition, then B — one after the other, before any component was looked at; nothing refined before B. B50 was run after the review of A and B had found nothing nearer than 2.1: the ranking was read 50 deep on the two fonts that carry the obscure forms",
+ "checkpoints": {
+  "A": {
+   "fonts": {
+    "guji-planef.ttf": 42520
+   },
+   "queries": [
+    "user-crop",
+    "occ1-scan-original",
+    "occ2-scan-original",
+    "donor-U+706B",
+    "donor-U+22029"
+   ],
+   "seconds": 65.7,
+   "generated_at": "2026-12-08T09:34:50+08:00",
+   "review_sheets": 10,
+   "candidates": [
+    {
+     "query": "user-crop",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F2CF3",
+     "score": 1.8021,
+     "ids": [],
+     "reading": "a solid disk",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "user-crop",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F1411",
+     "score": 1.8598,
+     "ids": [],
+     "reading": "a dense seal-script tangle (no readable parts)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "user-crop",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F1220",
+     "score": 1.8824,
+     "ids": [],
+     "reading": "a dense seal-script glyph with a framed net-like top",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "user-crop",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F4C5A",
+     "score": 1.9293,
+     "ids": [],
+     "reading": "seal script: a vase-like part on the left, a flute-like part with long teeth on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "user-crop",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F234E",
+     "score": 1.9434,
+     "ids": [],
+     "reading": "a concentric target symbol",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F4C5A",
+     "score": 1.5914,
+     "ids": [],
+     "reading": "seal script: a vase-like part on the left, a flute-like part with long teeth on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F2CF3",
+     "score": 1.623,
+     "ids": [],
+     "reading": "a solid disk",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F3923",
+     "score": 1.648,
+     "ids": [],
+     "reading": "seal script: three curved strokes beside a framed box",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F1220",
+     "score": 1.6506,
+     "ids": [],
+     "reading": "a dense seal-script glyph with a framed net-like top",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F438E",
+     "score": 1.6798,
+     "ids": [],
+     "reading": "seal script: a vase-like part on the left, a comb-like part with long teeth on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F28B7",
+     "score": 1.7248,
+     "ids": [],
+     "reading": "a cursive glyph of two curled parts",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F180D",
+     "score": 1.7288,
+     "ids": [],
+     "reading": "a grass-like top with a loop over a 凵-like bottom",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F2CF3",
+     "score": 1.7355,
+     "ids": [],
+     "reading": "a solid disk",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+FC6BA",
+     "score": 1.7745,
+     "ids": [],
+     "reading": "a solid blob with one hole",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F1220",
+     "score": 1.797,
+     "ids": [],
+     "reading": "a dense seal-script glyph with a framed net-like top",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+706B",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F21AB",
+     "score": 1.8244,
+     "ids": [],
+     "reading": "火 in a heavy face: fire alone",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+706B",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F02EB",
+     "score": 1.8501,
+     "ids": [],
+     "reading": "火 with its two dots drawn as short bars: fire alone",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+706B",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F92B0",
+     "score": 2.1356,
+     "ids": [],
+     "reading": "火 crossed by a long horizontal",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+706B",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F1479",
+     "score": 2.5271,
+     "ids": [],
+     "reading": "fire between two angle brackets with dots",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+706B",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F9052",
+     "score": 2.5436,
+     "ids": [],
+     "reading": "a 韦-like form: no fire",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+22029",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F1E30",
+     "score": 1.3849,
+     "ids": [],
+     "reading": "the top of the right part over 鬼 (with the 儿 legs): the bottom is not ⿸丆工 — not the right part",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "donor-U+22029",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F632F",
+     "score": 1.4746,
+     "ids": [],
+     "reading": "the top of the right part over a 口-like box: no 丆, no 工 — not the right part",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "donor-U+22029",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F6D1A",
+     "score": 1.5073,
+     "ids": [],
+     "reading": "the top of the right part over a horizontal with a left-falling stroke and 土: one horizontal fewer than the 工 of the right part — near, not the same; and no fire",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "donor-U+22029",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F96DE",
+     "score": 1.7939,
+     "ids": [],
+     "reading": "a long 髟-like top over a 壬-like bottom",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "donor-U+22029",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F1228",
+     "score": 1.9354,
+     "ids": [],
+     "reading": "a solid symbol: uprights over an oval",
+     "same_form": false,
+     "nearest": false
+    }
+   ],
+   "role": "checkpoint A: planef only, the print crops, the user's crop and the two parts as queries, top 5",
+   "rows": 25,
+   "reviewed": 25,
+   "code_points": 20
+  },
+  "B": {
+   "fonts": {
+    "guji-plane0.ttf": 29045,
+    "guji-plane2.ttf": 61128,
+    "guji-planef.ttf": 42520
+   },
+   "queries": [
+    "rough"
+   ],
+   "seconds": 99.9,
+   "generated_at": "2026-12-08T09:36:46+08:00",
+   "review_sheets": 15,
+   "candidates": [
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 1,
+     "cp": "U+7159",
+     "score": 2.1133,
+     "ids": [
+      "⿰火垔"
+     ],
+     "reading": "fire on the left; the right part has a 覀-like top over 土 — not the form; the nearest of plane0 (2.11)",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 2,
+     "cp": "U+714B",
+     "score": 2.1896,
+     "ids": [
+      "⿰火星"
+     ],
+     "reading": "fire on the left, 星 on the right (煋)",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 3,
+     "cp": "U+4C2B",
+     "score": 2.2,
+     "ids": [
+      "⿺鬼堯"
+     ],
+     "reading": "IDS bottomleft(鬼 堯): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 4,
+     "cp": "U+71A4",
+     "score": 2.2565,
+     "ids": [
+      "⿰火翌"
+     ],
+     "reading": "fire on the left, 翌 on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 5,
+     "cp": "U+9B50",
+     "score": 2.2634,
+     "ids": [
+      "⿺鬼兼"
+     ],
+     "reading": "IDS bottomleft(鬼 兼): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 6,
+     "cp": "U+45C3",
+     "score": 2.2738,
+     "ids": [
+      "⿰虫戔"
+     ],
+     "reading": "IDS lr(虫 戔): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 7,
+     "cp": "U+9D06",
+     "score": 2.2997,
+     "ids": [
+      "⿰冘鳥"
+     ],
+     "reading": "IDS lr(冘 鳥): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 8,
+     "cp": "U+9D02",
+     "score": 2.3203,
+     "ids": [
+      "⿰夬鳥"
+     ],
+     "reading": "IDS lr(夬 鳥): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 9,
+     "cp": "U+47CF",
+     "score": 2.3412,
+     "ids": [
+      "⿺走樂"
+     ],
+     "reading": "IDS bottomleft(走 樂): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 10,
+     "cp": "U+4CB4",
+     "score": 2.3508,
+     "ids": [
+      "⿰火鳥"
+     ],
+     "reading": "IDS lr(火 鳥): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 11,
+     "cp": "U+9D3A",
+     "score": 2.3521,
+     "ids": [
+      "⿰夷鳥"
+     ],
+     "reading": "IDS lr(夷 鳥): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 12,
+     "cp": "U+9FBD",
+     "score": 2.3619,
+     "ids": [
+      "⿰火魚"
+     ],
+     "reading": "IDS lr(火 魚): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 13,
+     "cp": "U+FFED",
+     "score": 2.3641,
+     "ids": [],
+     "reading": "a solid square (a fullwidth blank form): no character",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 14,
+     "cp": "U+97D1",
+     "score": 2.3686,
+     "ids": [
+      "⿺光韋"
+     ],
+     "reading": "IDS bottomleft(光 韋): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 15,
+     "cp": "U+4C23",
+     "score": 2.3726,
+     "ids": [
+      "⿺鬼网"
+     ],
+     "reading": "IDS bottomleft(鬼 网): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 16,
+     "cp": "U+3DD3",
+     "score": 2.3758,
+     "ids": [
+      "⿰火怱"
+     ],
+     "reading": "IDS lr(火 怱): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 17,
+     "cp": "U+7FC5",
+     "score": 2.3829,
+     "ids": [
+      "⿺支羽"
+     ],
+     "reading": "IDS bottomleft(支 羽): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 18,
+     "cp": "U+7144",
+     "score": 2.4003,
+     "ids": [
+      "⿰火重"
+     ],
+     "reading": "fire on the left, 重 on the right (煄)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 19,
+     "cp": "U+7143",
+     "score": 2.4092,
+     "ids": [
+      "⿰火奎"
+     ],
+     "reading": "fire on the left, 奎-like strokes on the right (煃)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane0.ttf",
+     "rank": 20,
+     "cp": "U+86E1",
+     "score": 2.4132,
+     "ids": [
+      "⿰虫羽"
+     ],
+     "reading": "IDS lr(虫 羽): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 1,
+     "cp": "U+2E2C4",
+     "score": 1.9434,
+     "ids": [
+      "⿰夾羽"
+     ],
+     "reading": "no fire: 夾 on the left, 羽 on the right; the nearest of plane2 (1.94)",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 2,
+     "cp": "U+241F6",
+     "score": 2.0184,
+     "ids": [
+      "⿰火丞"
+     ],
+     "reading": "fire on the left, 丞 on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 3,
+     "cp": "U+29220",
+     "score": 2.0744,
+     "ids": [
+      "⿺⿱丿⑤面"
+     ],
+     "reading": "IDS bottomleft(tb(丿 ⑤) 面): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 4,
+     "cp": "U+2429B",
+     "score": 2.1162,
+     "ids": [
+      "⿰火⿱丑丑"
+     ],
+     "reading": "fire on the left, two 丑-like forms one over the other on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 5,
+     "cp": "U+2885B",
+     "score": 2.1307,
+     "ids": [
+      "⿺⿱甶儿酉"
+     ],
+     "reading": "IDS bottomleft(tb(甶 儿) 酉): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 6,
+     "cp": "U+24337",
+     "score": 2.1464,
+     "ids": [
+      "⿰火恚"
+     ],
+     "reading": "fire on the left; the right part is 恚-like — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 7,
+     "cp": "U+29CE9",
+     "score": 2.1531,
+     "ids": [
+      "⿺鬼𥝢"
+     ],
+     "reading": "IDS bottomleft(鬼 𥝢): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 8,
+     "cp": "U+29CD3",
+     "score": 2.1587,
+     "ids": [
+      "⿺鬼里"
+     ],
+     "reading": "IDS bottomleft(鬼 里): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 9,
+     "cp": "U+29D04",
+     "score": 2.1593,
+     "ids": [
+      "⿺鬼扁"
+     ],
+     "reading": "IDS bottomleft(鬼 扁): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 10,
+     "cp": "U+2BBF0",
+     "score": 2.1644,
+     "ids": [
+      "⿰夫重"
+     ],
+     "reading": "IDS lr(夫 重): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 11,
+     "cp": "U+2A380",
+     "score": 2.1848,
+     "ids": [
+      "⿰麥𢀩"
+     ],
+     "reading": "IDS lr(麥 𢀩): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 12,
+     "cp": "U+2BC03",
+     "score": 2.1899,
+     "ids": [
+      "⿰夾業"
+     ],
+     "reading": "IDS lr(夾 業): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 13,
+     "cp": "U+242E8",
+     "score": 2.1944,
+     "ids": [
+      "⿰火⿱左丑"
+     ],
+     "reading": "fire on the left, 左-like and 丑-like forms on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 14,
+     "cp": "U+271F2",
+     "score": 2.1975,
+     "ids": [
+      "⿰光虗"
+     ],
+     "reading": "IDS lr(光 虗): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 15,
+     "cp": "U+29CF5",
+     "score": 2.198,
+     "ids": [
+      "⿺鬼狊"
+     ],
+     "reading": "IDS bottomleft(鬼 狊): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 16,
+     "cp": "U+29CF9",
+     "score": 2.2173,
+     "ids": [
+      "⿺鬼廼"
+     ],
+     "reading": "IDS bottomleft(鬼 廼): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 17,
+     "cp": "U+29962",
+     "score": 2.2261,
+     "ids": [
+      "⿺鬼馬"
+     ],
+     "reading": "IDS bottomleft(鬼 馬): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 18,
+     "cp": "U+29CEA",
+     "score": 2.2367,
+     "ids": [
+      "⿺鬼昇"
+     ],
+     "reading": "IDS bottomleft(鬼 昇): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 19,
+     "cp": "U+2EB1A",
+     "score": 2.2393,
+     "ids": [
+      "⿰魚彌"
+     ],
+     "reading": "IDS lr(魚 彌): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 20,
+     "cp": "U+29CD7",
+     "score": 2.2411,
+     "ids": [
+      "⿺鬼⿱又未"
+     ],
+     "reading": "IDS bottomleft(鬼 tb(又 未)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F8859",
+     "score": 2.1131,
+     "ids": [],
+     "reading": "⿰火室-like: fire on the left, a cover over 至-like strokes on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F9728",
+     "score": 2.2923,
+     "ids": [],
+     "reading": "fire on the left, 丷 over 业-like strokes on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F030B",
+     "score": 2.2937,
+     "ids": [],
+     "reading": "⿰火亘: fire on the left, 一 over 日 on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F206D",
+     "score": 2.3021,
+     "ids": [],
+     "reading": "fire on the left, a 美-like form (丷, bars, 大) on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F6178",
+     "score": 2.3106,
+     "ids": [],
+     "reading": "⿰火重",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 6,
+     "cp": "U+F1528",
+     "score": 2.3229,
+     "ids": [],
+     "reading": "魁: 鬼 on the left, 斗 on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 7,
+     "cp": "U+F10B9",
+     "score": 2.3283,
+     "ids": [],
+     "reading": "a small cursive two-part glyph",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 8,
+     "cp": "U+F2A85",
+     "score": 2.3576,
+     "ids": [],
+     "reading": "⿰鬼 with 㡭-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 9,
+     "cp": "U+F1ABB",
+     "score": 2.3627,
+     "ids": [],
+     "reading": "⿰鬼 with 刁-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 10,
+     "cp": "U+F2114",
+     "score": 2.3788,
+     "ids": [],
+     "reading": "a 禾-like top over 鬼 (魏-like)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 11,
+     "cp": "U+F0591",
+     "score": 2.3791,
+     "ids": [],
+     "reading": "⿰火煮",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 12,
+     "cp": "U+F85F1",
+     "score": 2.4145,
+     "ids": [],
+     "reading": "鬻-like: two 弓 flanking a 鬲-like form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 13,
+     "cp": "U+F67DA",
+     "score": 2.4157,
+     "ids": [],
+     "reading": "⿰户隹-like with a 卩 on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 14,
+     "cp": "U+F2325",
+     "score": 2.4415,
+     "ids": [],
+     "reading": "⿱廿⿰口口: the top of 燕",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 15,
+     "cp": "U+F2406",
+     "score": 2.4442,
+     "ids": [],
+     "reading": "two 合-like forms, one heavy, one cursive",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 16,
+     "cp": "U+F8835",
+     "score": 2.4535,
+     "ids": [],
+     "reading": "金 on the left, 业-like strokes on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 17,
+     "cp": "U+F1C76",
+     "score": 2.4577,
+     "ids": [],
+     "reading": "⿰鬼 with 㒸-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 18,
+     "cp": "U+F7BCE",
+     "score": 2.4584,
+     "ids": [],
+     "reading": "⿰鬼斗: 魁 as the vendor draws it",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 19,
+     "cp": "U+F1882",
+     "score": 2.4622,
+     "ids": [],
+     "reading": "⿰鬼 with dense 維-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 20,
+     "cp": "U+F01B2",
+     "score": 2.4626,
+     "ids": [],
+     "reading": "fire on the left, a 喬-like form on the right",
+     "same_form": false,
+     "nearest": true
+    }
+   ],
+   "role": "checkpoint B: the three small fonts, the first rough composition, top 20",
+   "rows": 60,
+   "reviewed": 60,
+   "code_points": 60
+  },
+  "B50": {
+   "fonts": {
+    "guji-planef.ttf": 42520,
+    "guji-plane2.ttf": 61128
+   },
+   "queries": [
+    "rough",
+    "occ1-scan-original",
+    "occ2-scan-original"
+   ],
+   "seconds": 98.8,
+   "generated_at": "2026-12-08T09:40:33+08:00",
+   "review_sheets": 78,
+   "candidates": [
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F8859",
+     "score": 2.1131,
+     "ids": [],
+     "reading": "⿰火室-like: fire on the left, a cover over 至-like strokes on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F9728",
+     "score": 2.2923,
+     "ids": [],
+     "reading": "fire on the left, 丷 over 业-like strokes on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F030B",
+     "score": 2.2937,
+     "ids": [],
+     "reading": "⿰火亘: fire on the left, 一 over 日 on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F206D",
+     "score": 2.3021,
+     "ids": [],
+     "reading": "fire on the left, a 美-like form (丷, bars, 大) on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F6178",
+     "score": 2.3106,
+     "ids": [],
+     "reading": "⿰火重",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 6,
+     "cp": "U+F1528",
+     "score": 2.3229,
+     "ids": [],
+     "reading": "魁: 鬼 on the left, 斗 on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 7,
+     "cp": "U+F10B9",
+     "score": 2.3283,
+     "ids": [],
+     "reading": "a small cursive two-part glyph",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 8,
+     "cp": "U+F2A85",
+     "score": 2.3576,
+     "ids": [],
+     "reading": "⿰鬼 with 㡭-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 9,
+     "cp": "U+F1ABB",
+     "score": 2.3627,
+     "ids": [],
+     "reading": "⿰鬼 with 刁-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 10,
+     "cp": "U+F2114",
+     "score": 2.3788,
+     "ids": [],
+     "reading": "a 禾-like top over 鬼 (魏-like)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 11,
+     "cp": "U+F0591",
+     "score": 2.3791,
+     "ids": [],
+     "reading": "⿰火煮",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 12,
+     "cp": "U+F85F1",
+     "score": 2.4145,
+     "ids": [],
+     "reading": "鬻-like: two 弓 flanking a 鬲-like form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 13,
+     "cp": "U+F67DA",
+     "score": 2.4157,
+     "ids": [],
+     "reading": "⿰户隹-like with a 卩 on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 14,
+     "cp": "U+F2325",
+     "score": 2.4415,
+     "ids": [],
+     "reading": "⿱廿⿰口口: the top of 燕",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 15,
+     "cp": "U+F2406",
+     "score": 2.4442,
+     "ids": [],
+     "reading": "two 合-like forms, one heavy, one cursive",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 16,
+     "cp": "U+F8835",
+     "score": 2.4535,
+     "ids": [],
+     "reading": "金 on the left, 业-like strokes on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 17,
+     "cp": "U+F1C76",
+     "score": 2.4577,
+     "ids": [],
+     "reading": "⿰鬼 with 㒸-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 18,
+     "cp": "U+F7BCE",
+     "score": 2.4584,
+     "ids": [],
+     "reading": "⿰鬼斗: 魁 as the vendor draws it",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 19,
+     "cp": "U+F1882",
+     "score": 2.4622,
+     "ids": [],
+     "reading": "⿰鬼 with dense 維-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 20,
+     "cp": "U+F01B2",
+     "score": 2.4626,
+     "ids": [],
+     "reading": "fire on the left, a 喬-like form on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 21,
+     "cp": "U+F602E",
+     "score": 2.4795,
+     "ids": [],
+     "reading": "four 月-like shapes side by side",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 22,
+     "cp": "U+F0D56",
+     "score": 2.4797,
+     "ids": [],
+     "reading": "甶 over 几 (a 鬼-like form)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 23,
+     "cp": "U+F15D3",
+     "score": 2.4819,
+     "ids": [],
+     "reading": "a 襃-like form: a cover-like top over 衣",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 24,
+     "cp": "U+FC6DD",
+     "score": 2.4831,
+     "ids": [],
+     "reading": "⿰火容: fire on the left, 容 on the right (熔)",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 25,
+     "cp": "U+F1053",
+     "score": 2.4868,
+     "ids": [],
+     "reading": "a cursive two-part glyph with a 火-like left: not legible as the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 26,
+     "cp": "U+F1484",
+     "score": 2.4891,
+     "ids": [],
+     "reading": "米 on the left, 攵-like strokes over 又 on the right (a 敉-like form)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 27,
+     "cp": "U+F11E7",
+     "score": 2.4906,
+     "ids": [],
+     "reading": "⿰車龜",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 28,
+     "cp": "U+FCEF6",
+     "score": 2.4922,
+     "ids": [],
+     "reading": "女 with 罒-like strokes on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 29,
+     "cp": "U+F74B7",
+     "score": 2.4931,
+     "ids": [],
+     "reading": "⿰九鳥-like (鳩)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 30,
+     "cp": "U+F026D",
+     "score": 2.4976,
+     "ids": [],
+     "reading": "fire on the left, a cover over 大-like strokes on the right (奐-like)",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 31,
+     "cp": "U+F1981",
+     "score": 2.5015,
+     "ids": [],
+     "reading": "⿰夫見 (規-like)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 32,
+     "cp": "U+F28D8",
+     "score": 2.5063,
+     "ids": [],
+     "reading": "⿰鬼 with a 罒-like top on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 33,
+     "cp": "U+F1AB8",
+     "score": 2.5073,
+     "ids": [],
+     "reading": "⿰亲見 (親-like)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 34,
+     "cp": "U+F8697",
+     "score": 2.5085,
+     "ids": [],
+     "reading": "fire on the left, ⿱小冖口 (尚-like) on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 35,
+     "cp": "U+F9A6A",
+     "score": 2.5297,
+     "ids": [],
+     "reading": "金 on the left, ⿰氵皿-like strokes on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 36,
+     "cp": "U+F2CF3",
+     "score": 2.5356,
+     "ids": [],
+     "reading": "a solid disk",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 37,
+     "cp": "U+F2240",
+     "score": 2.5368,
+     "ids": [],
+     "reading": "a 虍-like top over 鳥-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 38,
+     "cp": "U+F597A",
+     "score": 2.5369,
+     "ids": [],
+     "reading": "a 牛-like left part, 毎-like strokes on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 39,
+     "cp": "U+F9999",
+     "score": 2.5381,
+     "ids": [],
+     "reading": "⿰大單",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 40,
+     "cp": "U+F27B4",
+     "score": 2.5423,
+     "ids": [],
+     "reading": "a dense stacked form: 車 under a 髟-like top",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 41,
+     "cp": "U+F121F",
+     "score": 2.5437,
+     "ids": [],
+     "reading": "馬 in a heavy face",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 42,
+     "cp": "U+F20AB",
+     "score": 2.5439,
+     "ids": [],
+     "reading": "麥 with a ⺈-like part on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 43,
+     "cp": "U+F2234",
+     "score": 2.544,
+     "ids": [],
+     "reading": "户 with 冊-like strokes below",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 44,
+     "cp": "U+F7B26",
+     "score": 2.5471,
+     "ids": [],
+     "reading": "⿰走羽-like (翹-like)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 45,
+     "cp": "U+F15D5",
+     "score": 2.5472,
+     "ids": [],
+     "reading": "⿰鬼攵: 鬼 on the left, 攵 on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 46,
+     "cp": "U+F5C81",
+     "score": 2.548,
+     "ids": [],
+     "reading": "⿰火莫-like: fire on the left, 莫 on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 47,
+     "cp": "U+F1209",
+     "score": 2.5488,
+     "ids": [],
+     "reading": "a solid symbol: three uprights over an oval",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 48,
+     "cp": "U+F1870",
+     "score": 2.5504,
+     "ids": [],
+     "reading": "⿰走 with 畢-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 49,
+     "cp": "U+F8A76",
+     "score": 2.5566,
+     "ids": [],
+     "reading": "⿰鬼異",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-planef.ttf",
+     "rank": 50,
+     "cp": "U+F1843",
+     "score": 2.5571,
+     "ids": [],
+     "reading": "a small heavy glyph: slanting strokes over a 目-like form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F4C5A",
+     "score": 1.5914,
+     "ids": [],
+     "reading": "seal script: a vase-like part on the left, a flute-like part with long teeth on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F2CF3",
+     "score": 1.623,
+     "ids": [],
+     "reading": "a solid disk",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F3923",
+     "score": 1.648,
+     "ids": [],
+     "reading": "seal script: three curved strokes beside a framed box",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+F1220",
+     "score": 1.6506,
+     "ids": [],
+     "reading": "a dense seal-script glyph with a framed net-like top",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F438E",
+     "score": 1.6798,
+     "ids": [],
+     "reading": "seal script: a vase-like part on the left, a comb-like part with long teeth on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 6,
+     "cp": "U+F28B7",
+     "score": 1.7171,
+     "ids": [],
+     "reading": "a cursive glyph of two curled parts",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 7,
+     "cp": "U+F3939",
+     "score": 1.7319,
+     "ids": [],
+     "reading": "seal script: curved strokes beside a framed box (as U+F3923)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 8,
+     "cp": "U+F5B34",
+     "score": 1.736,
+     "ids": [],
+     "reading": "a heavy 木-like form with four radiating strokes and a 丷 top",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 9,
+     "cp": "U+F1411",
+     "score": 1.7412,
+     "ids": [],
+     "reading": "a dense seal-script tangle (no readable parts)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 10,
+     "cp": "U+FC6BA",
+     "score": 1.7432,
+     "ids": [],
+     "reading": "a solid blob with one hole",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 11,
+     "cp": "U+F53A0",
+     "score": 1.7516,
+     "ids": [],
+     "reading": "seal script: curved strokes beside a dense flute-like part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 12,
+     "cp": "U+F0D60",
+     "score": 1.756,
+     "ids": [],
+     "reading": "a small 荚-like form: 艹 over 大 with two loops",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 13,
+     "cp": "U+F1228",
+     "score": 1.7671,
+     "ids": [],
+     "reading": "a solid symbol: uprights over an oval",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 14,
+     "cp": "U+F3EDF",
+     "score": 1.7703,
+     "ids": [],
+     "reading": "seal script: a vase-like left part beside a flute-like part with long teeth",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 15,
+     "cp": "U+F36A6",
+     "score": 1.7743,
+     "ids": [],
+     "reading": "seal script: a 卅/冊-like form with curled ends",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 16,
+     "cp": "U+F470B",
+     "score": 1.7806,
+     "ids": [],
+     "reading": "seal script: a dense 金-like left part beside a flute-like right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 17,
+     "cp": "U+F46DA",
+     "score": 1.7851,
+     "ids": [],
+     "reading": "seal script: 人 over 冊 (侖-like)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 18,
+     "cp": "U+F46A9",
+     "score": 1.7884,
+     "ids": [],
+     "reading": "seal script: 入 over 冊 with extra strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 19,
+     "cp": "U+F46E0",
+     "score": 1.7901,
+     "ids": [],
+     "reading": "seal script: a 侖-like left part beside long teeth",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 20,
+     "cp": "U+F3EDE",
+     "score": 1.7915,
+     "ids": [],
+     "reading": "seal script: a dense 鑿-like form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 21,
+     "cp": "U+F43ED",
+     "score": 1.8067,
+     "ids": [],
+     "reading": "seal script: two stacked framed boxes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 22,
+     "cp": "U+F121F",
+     "score": 1.8105,
+     "ids": [],
+     "reading": "馬 in a heavy face",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 23,
+     "cp": "U+F4C64",
+     "score": 1.8119,
+     "ids": [],
+     "reading": "seal script: a dense framed form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 24,
+     "cp": "U+F4C75",
+     "score": 1.8177,
+     "ids": [],
+     "reading": "seal script: two framed parts with teeth",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 25,
+     "cp": "U+F103F",
+     "score": 1.821,
+     "ids": [],
+     "reading": "a solid cup-shaped blob",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 26,
+     "cp": "U+F3CE7",
+     "score": 1.8221,
+     "ids": [],
+     "reading": "seal script: 示-like",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 27,
+     "cp": "U+F950E",
+     "score": 1.8235,
+     "ids": [],
+     "reading": "a 合-like left part over a 齒-like right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 28,
+     "cp": "U+F234E",
+     "score": 1.8262,
+     "ids": [],
+     "reading": "a concentric target symbol",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 29,
+     "cp": "U+F4C6D",
+     "score": 1.8267,
+     "ids": [],
+     "reading": "seal script: a dense framed form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 30,
+     "cp": "U+F43DA",
+     "score": 1.8284,
+     "ids": [],
+     "reading": "seal script: two stacked parts with 由-like boxes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 31,
+     "cp": "U+F1488",
+     "score": 1.831,
+     "ids": [],
+     "reading": "an ancient-script form: a man-like top over four dots",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 32,
+     "cp": "U+F4C35",
+     "score": 1.8322,
+     "ids": [],
+     "reading": "seal script: a 侖-like left part beside a flute-like right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 33,
+     "cp": "U+FC712",
+     "score": 1.833,
+     "ids": [],
+     "reading": "a small 卄-like symbol with two dots",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 34,
+     "cp": "U+F43A6",
+     "score": 1.8331,
+     "ids": [],
+     "reading": "seal script: a vase-like left part beside a 齒-like right part with teeth",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 35,
+     "cp": "U+F53DA",
+     "score": 1.8342,
+     "ids": [],
+     "reading": "seal script: a dense framed form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 36,
+     "cp": "U+F4E22",
+     "score": 1.8482,
+     "ids": [],
+     "reading": "seal script: 侖-like",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 37,
+     "cp": "U+F53A1",
+     "score": 1.8495,
+     "ids": [],
+     "reading": "seal script: curved strokes beside a dense flute-like part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 38,
+     "cp": "U+F4A61",
+     "score": 1.8507,
+     "ids": [],
+     "reading": "seal script: a 合-like left part over a 齒-like right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 39,
+     "cp": "U+F55E6",
+     "score": 1.8566,
+     "ids": [],
+     "reading": "seal script: a 金-like dense form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 40,
+     "cp": "U+F53F0",
+     "score": 1.8641,
+     "ids": [],
+     "reading": "seal script: two parts with 由-like boxes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 41,
+     "cp": "U+F37B4",
+     "score": 1.8654,
+     "ids": [],
+     "reading": "seal script: a tree-like left part beside a 曲-like framed box",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 42,
+     "cp": "U+F4DA2",
+     "score": 1.8668,
+     "ids": [],
+     "reading": "seal script: a dense framed form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 43,
+     "cp": "U+F3794",
+     "score": 1.8684,
+     "ids": [],
+     "reading": "seal script: ⿰木星-like (木 beside 日 over 生)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 44,
+     "cp": "U+F538E",
+     "score": 1.8705,
+     "ids": [],
+     "reading": "seal script: curved strokes beside a dense part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 45,
+     "cp": "U+F43C3",
+     "score": 1.8705,
+     "ids": [],
+     "reading": "seal script: 函-like (a framed 亡-like form)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 46,
+     "cp": "U+F39E5",
+     "score": 1.8741,
+     "ids": [],
+     "reading": "seal script: a dense framed form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 47,
+     "cp": "U+F3CD5",
+     "score": 1.8747,
+     "ids": [],
+     "reading": "seal script: ⺾ over 示 (宗-like)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 48,
+     "cp": "U+F53E7",
+     "score": 1.8817,
+     "ids": [],
+     "reading": "seal script: two dense framed parts",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 49,
+     "cp": "U+F4615",
+     "score": 1.8838,
+     "ids": [],
+     "reading": "seal script: curved strokes beside a framed 㐅",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 50,
+     "cp": "U+F5377",
+     "score": 1.885,
+     "ids": [],
+     "reading": "seal script: curved strokes beside framed boxes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 1,
+     "cp": "U+F28B7",
+     "score": 1.7248,
+     "ids": [],
+     "reading": "a cursive glyph of two curled parts",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 2,
+     "cp": "U+F180D",
+     "score": 1.7288,
+     "ids": [],
+     "reading": "a grass-like top with a loop over a 凵-like bottom",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 3,
+     "cp": "U+F2CF3",
+     "score": 1.7355,
+     "ids": [],
+     "reading": "a solid disk",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 4,
+     "cp": "U+FC6BA",
+     "score": 1.7745,
+     "ids": [],
+     "reading": "a solid blob with one hole",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 5,
+     "cp": "U+F1220",
+     "score": 1.797,
+     "ids": [],
+     "reading": "a dense seal-script glyph with a framed net-like top",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 6,
+     "cp": "U+F1228",
+     "score": 1.8018,
+     "ids": [],
+     "reading": "a solid symbol: uprights over an oval",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 7,
+     "cp": "U+F1489",
+     "score": 1.8233,
+     "ids": [],
+     "reading": "a 山-like top with curled strokes over a long base line",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 8,
+     "cp": "U+F46A4",
+     "score": 1.8243,
+     "ids": [],
+     "reading": "seal script: 人 over 冊 with 釆-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 9,
+     "cp": "U+F438E",
+     "score": 1.8274,
+     "ids": [],
+     "reading": "seal script: a vase-like part on the left, a comb-like part with long teeth on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 10,
+     "cp": "U+F4C5A",
+     "score": 1.8392,
+     "ids": [],
+     "reading": "seal script: a vase-like part on the left, a flute-like part with long teeth on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 11,
+     "cp": "U+F53A0",
+     "score": 1.8455,
+     "ids": [],
+     "reading": "seal script: curved strokes beside a dense flute-like part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 12,
+     "cp": "U+F470B",
+     "score": 1.849,
+     "ids": [],
+     "reading": "seal script: a dense 金-like left part beside a flute-like right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 13,
+     "cp": "U+F7ED2",
+     "score": 1.852,
+     "ids": [],
+     "reading": "a dense cursive glyph of several parts",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 14,
+     "cp": "U+F13CD",
+     "score": 1.8827,
+     "ids": [],
+     "reading": "a 巾-like frame with crossed strokes inside",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 15,
+     "cp": "U+F92D3",
+     "score": 1.9018,
+     "ids": [],
+     "reading": "a cursive glyph: a 犭-like left part with 勹-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 16,
+     "cp": "U+F0D60",
+     "score": 1.9062,
+     "ids": [],
+     "reading": "a small 荚-like form: 艹 over 大 with two loops",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 17,
+     "cp": "U+F0D52",
+     "score": 1.909,
+     "ids": [],
+     "reading": "a ㇒/刀-like top over a 糸-like bottom",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 18,
+     "cp": "U+F1952",
+     "score": 1.9242,
+     "ids": [],
+     "reading": "a 釆-like left part with strokes over a 皿-like bottom",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 19,
+     "cp": "U+F250A",
+     "score": 1.9375,
+     "ids": [],
+     "reading": "a heavy 聖-like form (耳 and 又 over 土)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 20,
+     "cp": "U+F103F",
+     "score": 1.9419,
+     "ids": [],
+     "reading": "a solid cup-shaped blob",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 21,
+     "cp": "U+F5966",
+     "score": 1.9431,
+     "ids": [],
+     "reading": "a solid disk with a question mark: a placeholder sign",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 22,
+     "cp": "U+F1226",
+     "score": 1.9511,
+     "ids": [],
+     "reading": "a solid symbol: uprights over an oval",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 23,
+     "cp": "U+FC712",
+     "score": 1.9512,
+     "ids": [],
+     "reading": "a small 卄-like symbol with two dots",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 24,
+     "cp": "U+FC6DD",
+     "score": 1.9613,
+     "ids": [],
+     "reading": "⿰火容: fire on the left, 容 on the right (熔)",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 25,
+     "cp": "U+F44D4",
+     "score": 1.9703,
+     "ids": [],
+     "reading": "a cursive form with three 口-like loops in a row",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 26,
+     "cp": "U+F045E",
+     "score": 1.9832,
+     "ids": [],
+     "reading": "麗-like: two hill-like tops over 鹿",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 27,
+     "cp": "U+F6E84",
+     "score": 1.9853,
+     "ids": [],
+     "reading": "⺌-like strokes over 鹿-like strokes",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 28,
+     "cp": "U+F195A",
+     "score": 1.9854,
+     "ids": [],
+     "reading": "an arch over a 皿 with uprights (a 合-like symbol)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 29,
+     "cp": "U+F0D6A",
+     "score": 1.9867,
+     "ids": [],
+     "reading": "two 人-like forms over 木: no fire, nothing of the right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 30,
+     "cp": "U+F1844",
+     "score": 1.9868,
+     "ids": [],
+     "reading": "a 釆-like left part with a 毋-like right part (繁-like)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 31,
+     "cp": "U+F1950",
+     "score": 1.9889,
+     "ids": [],
+     "reading": "an arch over a 皿 with uprights, as U+F195A",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 32,
+     "cp": "U+FCDA0",
+     "score": 1.9898,
+     "ids": [],
+     "reading": "a 走-like bottom with 生-like strokes on top",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 33,
+     "cp": "U+F121F",
+     "score": 1.9913,
+     "ids": [],
+     "reading": "馬 in a heavy face",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 34,
+     "cp": "U+F234E",
+     "score": 1.9955,
+     "ids": [],
+     "reading": "a concentric target symbol",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 35,
+     "cp": "U+F1693",
+     "score": 2.0,
+     "ids": [],
+     "reading": "a 襾-like top over 皿 (需-like)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 36,
+     "cp": "U+F950E",
+     "score": 2.0067,
+     "ids": [],
+     "reading": "a 合-like left part over a 齒-like right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 37,
+     "cp": "U+F1843",
+     "score": 2.0093,
+     "ids": [],
+     "reading": "a small heavy glyph: slanting strokes over a 目-like form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 38,
+     "cp": "U+F56A2",
+     "score": 2.0105,
+     "ids": [],
+     "reading": "seal script: curved strokes beside a 齒-like part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 39,
+     "cp": "U+F17B9",
+     "score": 2.0129,
+     "ids": [],
+     "reading": "a 走-like bottom with a 寅-like right part",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 40,
+     "cp": "U+F0F27",
+     "score": 2.0131,
+     "ids": [],
+     "reading": "a 旌-like form (a slanting man-like stroke and 方-like strokes beside a 氏-like part)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 41,
+     "cp": "U+F53D0",
+     "score": 2.015,
+     "ids": [],
+     "reading": "seal script: a vase-like left part beside a 齒-like right part with teeth",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 42,
+     "cp": "U+F46E0",
+     "score": 2.0169,
+     "ids": [],
+     "reading": "seal script: a 侖-like left part beside long teeth",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 43,
+     "cp": "U+F495D",
+     "score": 2.0172,
+     "ids": [],
+     "reading": "seal script: a 侖-like left part beside long teeth",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 44,
+     "cp": "U+F463B",
+     "score": 2.0193,
+     "ids": [],
+     "reading": "seal script: a framed 壺-like form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 45,
+     "cp": "U+F57E0",
+     "score": 2.0196,
+     "ids": [],
+     "reading": "seal script: a framed dense form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 46,
+     "cp": "U+F07C8",
+     "score": 2.0238,
+     "ids": [],
+     "reading": "a dense cursive glyph",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 47,
+     "cp": "U+F4BBD",
+     "score": 2.0239,
+     "ids": [],
+     "reading": "a cursive glyph (絲-like)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 48,
+     "cp": "U+F9659",
+     "score": 2.0241,
+     "ids": [],
+     "reading": "a 耂-like top over four dots",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 49,
+     "cp": "U+F4C64",
+     "score": 2.0282,
+     "ids": [],
+     "reading": "seal script: a dense framed form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-planef.ttf",
+     "rank": 50,
+     "cp": "U+F43C7",
+     "score": 2.0296,
+     "ids": [],
+     "reading": "seal script: two dense framed parts",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 1,
+     "cp": "U+2E2C4",
+     "score": 1.9434,
+     "ids": [
+      "⿰夾羽"
+     ],
+     "reading": "no fire: 夾 on the left, 羽 on the right; the nearest of plane2 (1.94)",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 2,
+     "cp": "U+241F6",
+     "score": 2.0184,
+     "ids": [
+      "⿰火丞"
+     ],
+     "reading": "fire on the left, 丞 on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 3,
+     "cp": "U+29220",
+     "score": 2.0744,
+     "ids": [
+      "⿺⿱丿⑤面"
+     ],
+     "reading": "IDS bottomleft(tb(丿 ⑤) 面): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 4,
+     "cp": "U+2429B",
+     "score": 2.1162,
+     "ids": [
+      "⿰火⿱丑丑"
+     ],
+     "reading": "fire on the left, two 丑-like forms one over the other on the right",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 5,
+     "cp": "U+2885B",
+     "score": 2.1307,
+     "ids": [
+      "⿺⿱甶儿酉"
+     ],
+     "reading": "IDS bottomleft(tb(甶 儿) 酉): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 6,
+     "cp": "U+24337",
+     "score": 2.1464,
+     "ids": [
+      "⿰火恚"
+     ],
+     "reading": "fire on the left; the right part is 恚-like — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 7,
+     "cp": "U+29CE9",
+     "score": 2.1531,
+     "ids": [
+      "⿺鬼𥝢"
+     ],
+     "reading": "IDS bottomleft(鬼 𥝢): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 8,
+     "cp": "U+29CD3",
+     "score": 2.1587,
+     "ids": [
+      "⿺鬼里"
+     ],
+     "reading": "IDS bottomleft(鬼 里): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 9,
+     "cp": "U+29D04",
+     "score": 2.1593,
+     "ids": [
+      "⿺鬼扁"
+     ],
+     "reading": "IDS bottomleft(鬼 扁): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 10,
+     "cp": "U+2BBF0",
+     "score": 2.1644,
+     "ids": [
+      "⿰夫重"
+     ],
+     "reading": "IDS lr(夫 重): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 11,
+     "cp": "U+2A380",
+     "score": 2.1848,
+     "ids": [
+      "⿰麥𢀩"
+     ],
+     "reading": "IDS lr(麥 𢀩): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 12,
+     "cp": "U+2BC03",
+     "score": 2.1899,
+     "ids": [
+      "⿰夾業"
+     ],
+     "reading": "IDS lr(夾 業): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 13,
+     "cp": "U+242E8",
+     "score": 2.1944,
+     "ids": [
+      "⿰火⿱左丑"
+     ],
+     "reading": "fire on the left, 左-like and 丑-like forms on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 14,
+     "cp": "U+271F2",
+     "score": 2.1975,
+     "ids": [
+      "⿰光虗"
+     ],
+     "reading": "IDS lr(光 虗): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 15,
+     "cp": "U+29CF5",
+     "score": 2.198,
+     "ids": [
+      "⿺鬼狊"
+     ],
+     "reading": "IDS bottomleft(鬼 狊): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 16,
+     "cp": "U+29CF9",
+     "score": 2.2173,
+     "ids": [
+      "⿺鬼廼"
+     ],
+     "reading": "IDS bottomleft(鬼 廼): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 17,
+     "cp": "U+29962",
+     "score": 2.2261,
+     "ids": [
+      "⿺鬼馬"
+     ],
+     "reading": "IDS bottomleft(鬼 馬): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 18,
+     "cp": "U+29CEA",
+     "score": 2.2367,
+     "ids": [
+      "⿺鬼昇"
+     ],
+     "reading": "IDS bottomleft(鬼 昇): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 19,
+     "cp": "U+2EB1A",
+     "score": 2.2393,
+     "ids": [
+      "⿰魚彌"
+     ],
+     "reading": "IDS lr(魚 彌): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 20,
+     "cp": "U+29CD7",
+     "score": 2.2411,
+     "ids": [
+      "⿺鬼⿱又未"
+     ],
+     "reading": "IDS bottomleft(鬼 tb(又 未)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 21,
+     "cp": "U+29CCE",
+     "score": 2.2619,
+     "ids": [
+      "⿺鬼孚"
+     ],
+     "reading": "IDS bottomleft(鬼 孚): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 22,
+     "cp": "U+24383",
+     "score": 2.2632,
+     "ids": [
+      "⿰火𥒐"
+     ],
+     "reading": "fire on the left; a tall right part with a 竹-like top over a frame — not the form",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 23,
+     "cp": "U+29D07",
+     "score": 2.276,
+     "ids": [
+      "⿺鬼殺"
+     ],
+     "reading": "IDS bottomleft(鬼 殺): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 24,
+     "cp": "U+29CED",
+     "score": 2.279,
+     "ids": [
+      "⿺鬼⿱襾厶"
+     ],
+     "reading": "IDS bottomleft(鬼 tb(襾 厶)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 25,
+     "cp": "U+2BBEB",
+     "score": 2.2797,
+     "ids": [
+      "⿰大畐"
+     ],
+     "reading": "IDS lr(大 畐): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 26,
+     "cp": "U+27541",
+     "score": 2.2905,
+     "ids": [
+      "⿰虫⿳一𠱠⿱一𠀎"
+     ],
+     "reading": "IDS lr(虫 tmb(一 𠱠 tb(一 𠀎))): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 27,
+     "cp": "U+2441F",
+     "score": 2.2926,
+     "ids": [
+      "⿰火⿱有冏"
+     ],
+     "reading": "fire on the left, a 有-like form over 冏 on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 28,
+     "cp": "U+20591",
+     "score": 2.2945,
+     "ids": [
+      "⿺冘亘"
+     ],
+     "reading": "IDS bottomleft(冘 亘): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 29,
+     "cp": "U+2E2C3",
+     "score": 2.3021,
+     "ids": [
+      "⿺克羽"
+     ],
+     "reading": "IDS bottomleft(克 羽): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 30,
+     "cp": "U+25401",
+     "score": 2.3023,
+     "ids": [
+      "⿰矢菐"
+     ],
+     "reading": "IDS lr(矢 菐): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 31,
+     "cp": "U+29D2F",
+     "score": 2.3038,
+     "ids": [
+      "⿺鬼豦"
+     ],
+     "reading": "IDS bottomleft(鬼 豦): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 32,
+     "cp": "U+29D19",
+     "score": 2.3041,
+     "ids": [
+      "⿺鬼深"
+     ],
+     "reading": "IDS bottomleft(鬼 深): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 33,
+     "cp": "U+24266",
+     "score": 2.3064,
+     "ids": [
+      "⿰火委"
+     ],
+     "reading": "IDS lr(火 委): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 34,
+     "cp": "U+29D34",
+     "score": 2.3126,
+     "ids": [
+      "⿰鬼𡏳"
+     ],
+     "reading": "IDS lr(鬼 𡏳): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 35,
+     "cp": "U+24252",
+     "score": 2.3165,
+     "ids": [
+      "⿰火豸"
+     ],
+     "reading": "fire on the left, 豸-like strokes on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 36,
+     "cp": "U+2CE04",
+     "score": 2.3203,
+     "ids": [
+      "⿰龙鸟"
+     ],
+     "reading": "IDS lr(龙 鸟): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 37,
+     "cp": "U+29CEB",
+     "score": 2.3213,
+     "ids": [
+      "⿺鬼⿱又米"
+     ],
+     "reading": "IDS bottomleft(鬼 tb(又 米)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 38,
+     "cp": "U+2424A",
+     "score": 2.3221,
+     "ids": [
+      "⿰火𭥐"
+     ],
+     "reading": "IDS lr(火 𭥐): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 39,
+     "cp": "U+29D14",
+     "score": 2.3226,
+     "ids": [
+      "⿺鬼庸"
+     ],
+     "reading": "IDS bottomleft(鬼 庸): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 40,
+     "cp": "U+2445A",
+     "score": 2.3239,
+     "ids": [
+      "⿰火瑩"
+     ],
+     "reading": "fire on the left, 瑩-like strokes on the right",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 41,
+     "cp": "U+29D3C",
+     "score": 2.3323,
+     "ids": [
+      "⿰鬼畾",
+      "⿺鬼畾"
+     ],
+     "reading": "IDS lr(鬼 畾) / bottomleft(鬼 畾): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 42,
+     "cp": "U+24312",
+     "score": 2.3376,
+     "ids": [
+      "⿰火罣"
+     ],
+     "reading": "fire on the left; the right part has a 罒-like top — not the form",
+     "same_form": false,
+     "nearest": true
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 43,
+     "cp": "U+2A678",
+     "score": 2.3409,
+     "ids": [
+      "⿰齒𢀩"
+     ],
+     "reading": "IDS lr(齒 𢀩): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 44,
+     "cp": "U+28AB0",
+     "score": 2.3412,
+     "ids": [
+      "⿰金埀"
+     ],
+     "reading": "IDS lr(金 埀): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 45,
+     "cp": "U+2A4DA",
+     "score": 2.3427,
+     "ids": [
+      "⿰冉黽"
+     ],
+     "reading": "IDS lr(冉 黽): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 46,
+     "cp": "U+2DD7D",
+     "score": 2.3496,
+     "ids": [
+      "⿰火煮"
+     ],
+     "reading": "IDS lr(火 煮): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 47,
+     "cp": "U+2742B",
+     "score": 2.3535,
+     "ids": [
+      "⿰虫⿱夗虫",
+      "⿰虫䖤"
+     ],
+     "reading": "IDS lr(虫 tb(夗 虫)) / lr(虫 䖤): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 48,
+     "cp": "U+29D2B",
+     "score": 2.3573,
+     "ids": [
+      "⿺⿱甶儿單"
+     ],
+     "reading": "IDS bottomleft(tb(甶 儿) 單): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 49,
+     "cp": "U+204CA",
+     "score": 2.3604,
+     "ids": [
+      "⿺光單"
+     ],
+     "reading": "IDS bottomleft(光 單): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "rough",
+     "font": "guji-plane2.ttf",
+     "rank": 50,
+     "cp": "U+29D0E",
+     "score": 2.362,
+     "ids": [
+      "⿺鬼脊"
+     ],
+     "reading": "IDS bottomleft(鬼 脊): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 1,
+     "cp": "U+27123",
+     "score": 1.8206,
+     "ids": [
+      "⿱焱草"
+     ],
+     "reading": "IDS tb(焱 草): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 2,
+     "cp": "U+2DA12",
+     "score": 1.9004,
+     "ids": [
+      "⿱日羅"
+     ],
+     "reading": "IDS tb(日 羅): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 3,
+     "cp": "U+115BD",
+     "score": 1.9182,
+     "ids": [],
+     "reading": "a single dot (a Siddham sign that plane2 maps): no character — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 4,
+     "cp": "U+2714F",
+     "score": 1.9585,
+     "ids": [
+      "⿴𦬠黎",
+      "⿱藜廾"
+     ],
+     "reading": "IDS surround(𦬠 黎) / tb(藜 廾): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 5,
+     "cp": "U+258AE",
+     "score": 1.9894,
+     "ids": [
+      "⿱⿱士双秝",
+      "⿳士双秝"
+     ],
+     "reading": "IDS tb(tb(士 双) 秝) / tmb(士 双 秝): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 6,
+     "cp": "U+29074",
+     "score": 1.9924,
+     "ids": [
+      "⿱雥匊"
+     ],
+     "reading": "IDS tb(雥 匊): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 7,
+     "cp": "U+28403",
+     "score": 1.9972,
+     "ids": [
+      "⿱鑫車"
+     ],
+     "reading": "IDS tb(鑫 車): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 8,
+     "cp": "U+27B68",
+     "score": 1.9993,
+     "ids": [
+      "⿱𠂹⿸厂⿱工言",
+      "⿸⿱𠂹厂⿱工言"
+     ],
+     "reading": "IDS tb(𠂹 topleft(厂 tb(工 言))) / topleft(tb(𠂹 厂) tb(工 言)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 9,
+     "cp": "U+23857",
+     "score": 2.0022,
+     "ids": [
+      "⿱果𣛕"
+     ],
+     "reading": "IDS tb(果 𣛕): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 10,
+     "cp": "U+22DA7",
+     "score": 2.0063,
+     "ids": [
+      "⿰扌亷"
+     ],
+     "reading": "IDS lr(扌 亷): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 11,
+     "cp": "U+29364",
+     "score": 2.0109,
+     "ids": [
+      "⿱嗀革"
+     ],
+     "reading": "IDS tb(嗀 革): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 12,
+     "cp": "U+27181",
+     "score": 2.0209,
+     "ids": [
+      "⿴𦬠叢",
+      "⿱䕺廾"
+     ],
+     "reading": "IDS surround(𦬠 叢) / tb(䕺 廾): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 13,
+     "cp": "U+27195",
+     "score": 2.0314,
+     "ids": [
+      "⿱艹⿻田⿱秝秝"
+     ],
+     "reading": "IDS tb(艹 overlap(田 tb(秝 秝))): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 14,
+     "cp": "U+283DE",
+     "score": 2.0355,
+     "ids": [
+      "⿱頻車"
+     ],
+     "reading": "IDS tb(頻 車): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 15,
+     "cp": "U+20658",
+     "score": 2.0373,
+     "ids": [
+      "⿵几⿱⺌⿻𠕋丨"
+     ],
+     "reading": "IDS below3(几 tb(⺌ overlap(𠕋 丨))): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 16,
+     "cp": "U+283AF",
+     "score": 2.0378,
+     "ids": [
+      "⿱𠂹厙"
+     ],
+     "reading": "IDS tb(𠂹 厙): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 17,
+     "cp": "U+2385A",
+     "score": 2.0386,
+     "ids": [
+      "⿱果賴"
+     ],
+     "reading": "IDS tb(果 賴): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 18,
+     "cp": "U+2B6CD",
+     "score": 2.0517,
+     "ids": [
+      "⿰𥘿鳥"
+     ],
+     "reading": "IDS lr(𥘿 鳥): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 19,
+     "cp": "U+27193",
+     "score": 2.0568,
+     "ids": [
+      "⿱艹麤"
+     ],
+     "reading": "IDS tb(艹 麤): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 20,
+     "cp": "U+2891A",
+     "score": 2.0604,
+     "ids": [
+      "⿱釆冓"
+     ],
+     "reading": "IDS tb(釆 冓): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 21,
+     "cp": "U+2A2FA",
+     "score": 2.0674,
+     "ids": [
+      "⿸鹿𩴶"
+     ],
+     "reading": "IDS topleft(鹿 𩴶): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 22,
+     "cp": "U+261DA",
+     "score": 2.0701,
+     "ids": [
+      "⿱彐⿰⿱米廾素",
+      "⿱彐⿰𥸭素"
+     ],
+     "reading": "IDS tb(彐 lr(tb(米 廾) 素)) / tb(彐 lr(𥸭 素)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 23,
+     "cp": "U+2A387",
+     "score": 2.072,
+     "ids": [
+      "⿱𣫞麥"
+     ],
+     "reading": "IDS tb(𣫞 麥): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 24,
+     "cp": "U+236BA",
+     "score": 2.0752,
+     "ids": [
+      "⿰末⿱成母"
+     ],
+     "reading": "IDS lr(末 tb(成 母)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 25,
+     "cp": "U+2C268",
+     "score": 2.0752,
+     "ids": [
+      "⿱量泉"
+     ],
+     "reading": "IDS tb(量 泉): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 26,
+     "cp": "U+21CFB",
+     "score": 2.0863,
+     "ids": [
+      "⿱𭕘⿰𭕘𭕘"
+     ],
+     "reading": "IDS tb(𭕘 lr(𭕘 𭕘)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 27,
+     "cp": "U+283C7",
+     "score": 2.0868,
+     "ids": [
+      "⿱⿱𠂹一⿸厂車",
+      "⿱⿱𠂹一厙"
+     ],
+     "reading": "IDS tb(tb(𠂹 一) topleft(厂 車)) / tb(tb(𠂹 一) 厙): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 28,
+     "cp": "U+29075",
+     "score": 2.0876,
+     "ids": [
+      "⿱雥淵"
+     ],
+     "reading": "IDS tb(雥 淵): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 29,
+     "cp": "U+2D198",
+     "score": 2.0888,
+     "ids": [
+      "⿸鴈真"
+     ],
+     "reading": "IDS topleft(鴈 真): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 30,
+     "cp": "U+263F1",
+     "score": 2.089,
+     "ids": [
+      "⿱羗⿰羗羗"
+     ],
+     "reading": "IDS tb(羗 lr(羗 羗)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 31,
+     "cp": "U+2904B",
+     "score": 2.0896,
+     "ids": [
+      "⿰豦隹"
+     ],
+     "reading": "IDS lr(豦 隹): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 32,
+     "cp": "U+219AC",
+     "score": 2.0904,
+     "ids": [
+      "⿳日⿱⿱亠口回子",
+      "⿱日𩫃"
+     ],
+     "reading": "IDS tmb(日 tb(tb(亠 口) 回) 子) / tb(日 𩫃): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 33,
+     "cp": "U+29D47",
+     "score": 2.0917,
+     "ids": [
+      "⿱鬼羅"
+     ],
+     "reading": "IDS tb(鬼 羅): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 34,
+     "cp": "U+2A2EF",
+     "score": 2.0919,
+     "ids": [
+      "⿸鹿需"
+     ],
+     "reading": "IDS topleft(鹿 需): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 35,
+     "cp": "U+2A5B8",
+     "score": 2.0927,
+     "ids": [
+      "⿰⿸虍且鼻",
+      "⿰虘鼻"
+     ],
+     "reading": "IDS lr(topleft(虍 且) 鼻) / lr(虘 鼻): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 36,
+     "cp": "U+25EF0",
+     "score": 2.0932,
+     "ids": [
+      "⿱米冓"
+     ],
+     "reading": "IDS tb(米 冓): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 37,
+     "cp": "U+2E6B0",
+     "score": 2.0933,
+     "ids": [
+      "⿱負⿰負負"
+     ],
+     "reading": "IDS tb(負 lr(負 負)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 38,
+     "cp": "U+2A528",
+     "score": 2.0944,
+     "ids": [
+      "⿱鼓革"
+     ],
+     "reading": "IDS tb(鼓 革): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 39,
+     "cp": "U+2634A",
+     "score": 2.0947,
+     "ids": [
+      "⿹𦌱革",
+      "⿱网⿰革馽"
+     ],
+     "reading": "IDS topright(𦌱 革) / tb(网 lr(革 馽)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 40,
+     "cp": "U+2A381",
+     "score": 2.0953,
+     "ids": [
+      "⿱龍麥"
+     ],
+     "reading": "IDS tb(龍 麥): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 41,
+     "cp": "U+2A2CE",
+     "score": 2.0962,
+     "ids": [
+      "⿸鹿幽"
+     ],
+     "reading": "IDS topleft(鹿 幽): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 42,
+     "cp": "U+221D6",
+     "score": 2.0978,
+     "ids": [
+      "⿳𢆶㐫⿲犭夭③"
+     ],
+     "reading": "IDS tmb(𢆶 㐫 lmr(犭 夭 ③)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 43,
+     "cp": "U+23777",
+     "score": 2.0989,
+     "ids": [
+      "⿱壽木"
+     ],
+     "reading": "IDS tb(壽 木): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 44,
+     "cp": "U+23345",
+     "score": 2.0992,
+     "ids": [
+      "⿰表曲"
+     ],
+     "reading": "IDS lr(表 曲): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 45,
+     "cp": "U+2AAC7",
+     "score": 2.1013,
+     "ids": [
+      "⿱彑頪"
+     ],
+     "reading": "IDS tb(彑 頪): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 46,
+     "cp": "U+2A29C",
+     "score": 2.1017,
+     "ids": [
+      "⿸鹿本"
+     ],
+     "reading": "IDS topleft(鹿 本): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 47,
+     "cp": "U+26609",
+     "score": 2.1018,
+     "ids": [
+      "⿱銽耳"
+     ],
+     "reading": "IDS tb(銽 耳): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 48,
+     "cp": "U+270E2",
+     "score": 2.1025,
+     "ids": [
+      "⿱艹𧇽"
+     ],
+     "reading": "IDS tb(艹 𧇽): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 49,
+     "cp": "U+2387C",
+     "score": 2.1041,
+     "ids": [
+      "⿱𠨋木"
+     ],
+     "reading": "IDS tb(𠨋 木): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ1-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 50,
+     "cp": "U+27172",
+     "score": 2.105,
+     "ids": [
+      "⿱艹𡈹"
+     ],
+     "reading": "IDS tb(艹 𡈹): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 1,
+     "cp": "U+115BD",
+     "score": 1.7735,
+     "ids": [],
+     "reading": "a single dot (a Siddham sign that plane2 maps): no character — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 2,
+     "cp": "U+27F8F",
+     "score": 1.8224,
+     "ids": [
+      "⿺走僉"
+     ],
+     "reading": "IDS bottomleft(走 僉): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 3,
+     "cp": "U+27FA1",
+     "score": 1.8844,
+     "ids": [
+      "⿺走廛"
+     ],
+     "reading": "IDS bottomleft(走 廛): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 4,
+     "cp": "U+27F79",
+     "score": 1.8934,
+     "ids": [
+      "⿺走萠"
+     ],
+     "reading": "IDS bottomleft(走 萠): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 5,
+     "cp": "U+115C0",
+     "score": 1.8944,
+     "ids": [],
+     "reading": "a single dot (a Siddham sign that plane2 maps): no character — not the form",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 6,
+     "cp": "U+27F9E",
+     "score": 1.9333,
+     "ids": [
+      "⿺走𢧤"
+     ],
+     "reading": "IDS bottomleft(走 𢧤): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 7,
+     "cp": "U+2A2F1",
+     "score": 1.9457,
+     "ids": [
+      "⿸鹿⿱𦥑豕"
+     ],
+     "reading": "IDS topleft(鹿 tb(𦥑 豕)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 8,
+     "cp": "U+27F77",
+     "score": 1.9577,
+     "ids": [
+      "⿺走肅"
+     ],
+     "reading": "IDS bottomleft(走 肅): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 9,
+     "cp": "U+2DB34",
+     "score": 1.9621,
+     "ids": [
+      "⿱林廉"
+     ],
+     "reading": "IDS tb(林 廉): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 10,
+     "cp": "U+2B3BA",
+     "score": 1.9633,
+     "ids": [
+      "⿺走参"
+     ],
+     "reading": "IDS bottomleft(走 参): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 11,
+     "cp": "U+2DA12",
+     "score": 1.9663,
+     "ids": [
+      "⿱日羅"
+     ],
+     "reading": "IDS tb(日 羅): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 12,
+     "cp": "U+2C999",
+     "score": 1.9725,
+     "ids": [
+      "⿺走𠦪"
+     ],
+     "reading": "IDS bottomleft(走 𠦪): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 13,
+     "cp": "U+2E6C0",
+     "score": 1.9732,
+     "ids": [
+      "⿺走廣"
+     ],
+     "reading": "IDS bottomleft(走 廣): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 14,
+     "cp": "U+27F7F",
+     "score": 1.9796,
+     "ids": [
+      "⿺走童"
+     ],
+     "reading": "IDS bottomleft(走 童): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 15,
+     "cp": "U+27F6B",
+     "score": 1.9821,
+     "ids": [
+      "⿺走⿹⿶戈口日"
+     ],
+     "reading": "IDS bottomleft(走 topright(below4(戈 口) 日)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 16,
+     "cp": "U+21580",
+     "score": 1.9824,
+     "ids": [
+      "几⿰止巳夊",
+      "⿱爫⿸尸⿱⿲止几巳夊"
+     ],
+     "reading": "IDS 几lr 止巳夊 / tb(爫 topleft(尸 tb(lmr(止 几 巳) 夊))): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 17,
+     "cp": "U+27F55",
+     "score": 1.9882,
+     "ids": [
+      "⿺走秦"
+     ],
+     "reading": "IDS bottomleft(走 秦): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 18,
+     "cp": "U+27F65",
+     "score": 1.9988,
+     "ids": [
+      "⿺走鹿"
+     ],
+     "reading": "IDS bottomleft(走 鹿): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 19,
+     "cp": "U+2A2FA",
+     "score": 2.004,
+     "ids": [
+      "⿸鹿𩴶"
+     ],
+     "reading": "IDS topleft(鹿 𩴶): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 20,
+     "cp": "U+27F7A",
+     "score": 2.0087,
+     "ids": [
+      "⿺走厤"
+     ],
+     "reading": "IDS bottomleft(走 厤): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 21,
+     "cp": "U+27F63",
+     "score": 2.011,
+     "ids": [
+      "⿺走章"
+     ],
+     "reading": "IDS bottomleft(走 章): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 22,
+     "cp": "U+25F84",
+     "score": 2.0153,
+     "ids": [
+      "⿱𠨋米"
+     ],
+     "reading": "IDS tb(𠨋 米): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 23,
+     "cp": "U+27B68",
+     "score": 2.0209,
+     "ids": [
+      "⿱𠂹⿸厂⿱工言",
+      "⿸⿱𠂹厂⿱工言"
+     ],
+     "reading": "IDS tb(𠂹 topleft(厂 tb(工 言))) / topleft(tb(𠂹 厂) tb(工 言)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 24,
+     "cp": "U+27F90",
+     "score": 2.0223,
+     "ids": [
+      "⿺走敫"
+     ],
+     "reading": "IDS bottomleft(走 敫): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 25,
+     "cp": "U+2B6CD",
+     "score": 2.0228,
+     "ids": [
+      "⿰𥘿鳥"
+     ],
+     "reading": "IDS lr(𥘿 鳥): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 26,
+     "cp": "U+2C994",
+     "score": 2.0253,
+     "ids": [
+      "⿺走𦍒"
+     ],
+     "reading": "IDS bottomleft(走 𦍒): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 27,
+     "cp": "U+21583",
+     "score": 2.0259,
+     "ids": [
+      "⿱夏⿰夏夏"
+     ],
+     "reading": "IDS tb(夏 lr(夏 夏)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 28,
+     "cp": "U+25D8C",
+     "score": 2.0284,
+     "ids": [
+      "⿱竹慮"
+     ],
+     "reading": "IDS tb(竹 慮): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 29,
+     "cp": "U+27FB6",
+     "score": 2.0291,
+     "ids": [
+      "⿺走⿱䖝⿰䖝䖝"
+     ],
+     "reading": "IDS bottomleft(走 tb(䖝 lr(䖝 䖝))): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 30,
+     "cp": "U+285CB",
+     "score": 2.0301,
+     "ids": [
+      "⿺辶⿰⿳⺊日七殳"
+     ],
+     "reading": "IDS bottomleft(辶 lr(tmb(⺊ 日 七) 殳)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 31,
+     "cp": "U+27195",
+     "score": 2.0345,
+     "ids": [
+      "⿱艹⿻田⿱秝秝"
+     ],
+     "reading": "IDS tb(艹 overlap(田 tb(秝 秝))): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 32,
+     "cp": "U+2453F",
+     "score": 2.0345,
+     "ids": [
+      "⿱爫⿸尸⿱⿲止⿰丨丨巳夂"
+     ],
+     "reading": "IDS tb(爫 topleft(尸 tb(lmr(止 lr(丨 丨) 巳) 夂))): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 33,
+     "cp": "U+2E423",
+     "score": 2.035,
+     "ids": [
+      "⿱艹⿸虍处",
+      "⿱艹⿸⑥处"
+     ],
+     "reading": "IDS tb(艹 topleft(虍 处)) / tb(艹 topleft(⑥ 处)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 34,
+     "cp": "U+2C15B",
+     "score": 2.0415,
+     "ids": [
+      "⿱林麗"
+     ],
+     "reading": "IDS tb(林 麗): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 35,
+     "cp": "U+27F2F",
+     "score": 2.0423,
+     "ids": [
+      "⿺走俞"
+     ],
+     "reading": "IDS bottomleft(走 俞): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 36,
+     "cp": "U+285A7",
+     "score": 2.0425,
+     "ids": [
+      "⿱毛速"
+     ],
+     "reading": "IDS tb(毛 速): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 37,
+     "cp": "U+2649A",
+     "score": 2.0435,
+     "ids": [
+      "⿰羽敞"
+     ],
+     "reading": "IDS lr(羽 敞): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 38,
+     "cp": "U+2407A",
+     "score": 2.0435,
+     "ids": [
+      "⿰氵𢀩"
+     ],
+     "reading": "IDS lr(氵 𢀩): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 39,
+     "cp": "U+2CE25",
+     "score": 2.0485,
+     "ids": [
+      "⿰舂鸟"
+     ],
+     "reading": "IDS lr(舂 鸟): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 40,
+     "cp": "U+23B14",
+     "score": 2.0488,
+     "ids": [
+      "⿱𭯍吏"
+     ],
+     "reading": "IDS tb(𭯍 吏): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 41,
+     "cp": "U+27F35",
+     "score": 2.0493,
+     "ids": [
+      "⿺走矦"
+     ],
+     "reading": "IDS bottomleft(走 矦): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 42,
+     "cp": "U+24388",
+     "score": 2.0497,
+     "ids": [
+      "⿰火⿱⿱𠂊𠔿犮"
+     ],
+     "reading": "IDS lr(火 tb(tb(𠂊 𠔿) 犮)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 43,
+     "cp": "U+28BA0",
+     "score": 2.0541,
+     "ids": [
+      "⿺光⿱金明"
+     ],
+     "reading": "IDS bottomleft(光 tb(金 明)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 44,
+     "cp": "U+232CD",
+     "score": 2.0555,
+     "ids": [
+      "⿳日罒肥"
+     ],
+     "reading": "IDS tmb(日 罒 肥): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 45,
+     "cp": "U+261DA",
+     "score": 2.0565,
+     "ids": [
+      "⿱彐⿰⿱米廾素",
+      "⿱彐⿰𥸭素"
+     ],
+     "reading": "IDS tb(彐 lr(tb(米 廾) 素)) / tb(彐 lr(𥸭 素)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 46,
+     "cp": "U+235E1",
+     "score": 2.0584,
+     "ids": [
+      "⿱林⿸厂巴"
+     ],
+     "reading": "IDS tb(林 topleft(厂 巴)): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 47,
+     "cp": "U+2CA3E",
+     "score": 2.0623,
+     "ids": [
+      "⿺辶乘"
+     ],
+     "reading": "IDS bottomleft(辶 乘): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 48,
+     "cp": "U+22D39",
+     "score": 2.0633,
+     "ids": [
+      "⿰扌𡍮"
+     ],
+     "reading": "IDS lr(扌 𡍮): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 49,
+     "cp": "U+27F95",
+     "score": 2.0642,
+     "ids": [
+      "⿺走睢"
+     ],
+     "reading": "IDS bottomleft(走 睢): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    },
+    {
+     "query": "occ2-scan-original",
+     "font": "guji-plane2.ttf",
+     "rank": 50,
+     "cp": "U+2794D",
+     "score": 2.065,
+     "ids": [
+      "⿰角麃"
+     ],
+     "reading": "IDS lr(角 麃): the parts are not fire and the right part (read on the labelled sheet)",
+     "same_form": false,
+     "nearest": false
+    }
+   ],
+   "role": "extension (the assistant's): planef and plane2, top 50 of the rough composition and of the two print crops",
+   "rows": 300,
+   "reviewed": 300,
+   "code_points": 272
+  }
+ },
+ "figures": {
+  "tool_sheets": "figures/ue741/sweep-*.png (the tool's 380 px sheets of A and B, copied from the scratch directory the tool wrote to); of B50 not kept",
+  "labelled_sheets": "figures/ue741/review-*.png (every candidate of a font and query in one picture, its IDS spelled out; review_sheet.py)",
+  "nearest": "figures/ue741/kin-1.png … kin-7.png (the nearest 28 at 360 px beside the carving, the right part and fire)"
+ },
+ "reading_check": {
+  "planef_code_points": 138,
+  "pairs_one_character_apart": [
+   [
+    "U+F0D52",
+    "U+F0D56"
+   ],
+   [
+    "U+F0D60",
+    "U+F0D6A"
+   ],
+   [
+    "U+F10B9",
+    "U+F17B9"
+   ],
+   [
+    "U+F1220",
+    "U+F1226"
+   ],
+   [
+    "U+F1220",
+    "U+F1228"
+   ],
+   [
+    "U+F1226",
+    "U+F1228"
+   ],
+   [
+    "U+F1228",
+    "U+F1528"
+   ],
+   [
+    "U+F1479",
+    "U+F1489"
+   ],
+   [
+    "U+F1484",
+    "U+F1488"
+   ],
+   [
+    "U+F1484",
+    "U+F1489"
+   ],
+   [
+    "U+F1488",
+    "U+F1489"
+   ],
+   [
+    "U+F15D3",
+    "U+F15D5"
+   ],
+   [
+    "U+F1843",
+    "U+F1844"
+   ],
+   [
+    "U+F1950",
+    "U+F1952"
+   ],
+   [
+    "U+F1950",
+    "U+F195A"
+   ],
+   [
+    "U+F1952",
+    "U+F195A"
+   ],
+   [
+    "U+F1AB8",
+    "U+F1ABB"
+   ],
+   [
+    "U+F20AB",
+    "U+F21AB"
+   ],
+   [
+    "U+F27B4",
+    "U+F37B4"
+   ],
+   [
+    "U+F3794",
+    "U+F37B4"
+   ],
+   [
+    "U+F3EDE",
+    "U+F3EDF"
+   ],
+   [
+    "U+F438E",
+    "U+F538E"
+   ],
+   [
+    "U+F43C3",
+    "U+F43C7"
+   ],
+   [
+    "U+F43DA",
+    "U+F46DA"
+   ],
+   [
+    "U+F43DA",
+    "U+F53DA"
+   ],
+   [
+    "U+F46A4",
+    "U+F46A9"
+   ],
+   [
+    "U+F4C35",
+    "U+F4C75"
+   ],
+   [
+    "U+F4C64",
+    "U+F4C6D"
+   ],
+   [
+    "U+F5377",
+    "U+F53E7"
+   ],
+   [
+    "U+F53A0",
+    "U+F53A1"
+   ],
+   [
+    "U+F53A0",
+    "U+F53D0"
+   ],
+   [
+    "U+F53A0",
+    "U+F53F0"
+   ],
+   [
+    "U+F53D0",
+    "U+F53DA"
+   ],
+   [
+    "U+F53D0",
+    "U+F53F0"
+   ]
+  ],
+  "checked": 49,
+  "sheets": [
+   {
+    "file": "check-1.png",
+    "code_points": [
+     "U+F0D52",
+     "U+F0D56",
+     "U+F0D60",
+     "U+F0D6A",
+     "U+F10B9",
+     "U+F1220",
+     "U+F1226",
+     "U+F1228",
+     "U+F1479",
+     "U+F1484",
+     "U+F1488",
+     "U+F1489",
+     "U+F1528",
+     "U+F15D3",
+     "U+F15D5",
+     "U+F17B9",
+     "U+F1843",
+     "U+F1844",
+     "U+F1950",
+     "U+F1952"
+    ],
+    "size": [
+     1530,
+     1410
+    ]
+   },
+   {
+    "file": "check-2.png",
+    "code_points": [
+     "U+F195A",
+     "U+F1AB8",
+     "U+F1ABB",
+     "U+F20AB",
+     "U+F21AB",
+     "U+F27B4",
+     "U+F3794",
+     "U+F37B4",
+     "U+F3EDE",
+     "U+F3EDF",
+     "U+F438E",
+     "U+F43C3",
+     "U+F43C7",
+     "U+F43DA",
+     "U+F46A4",
+     "U+F46A9",
+     "U+F46DA",
+     "U+F4C35",
+     "U+F4C64",
+     "U+F4C6D"
+    ],
+    "size": [
+     1530,
+     1410
+    ]
+   },
+   {
+    "file": "check-3.png",
+    "code_points": [
+     "U+F4C75",
+     "U+F5377",
+     "U+F538E",
+     "U+F53A0",
+     "U+F53A1",
+     "U+F53D0",
+     "U+F53DA",
+     "U+F53E7",
+     "U+F53F0"
+    ],
+    "size": [
+     1530,
+     850
+    ]
+   }
+  ]
+ },
+ "scratch_paths": "the tool recorded its queries and sheets under /private/tmp/dc-3209/formal/ and the two print crops under /private/tmp/dc-3209/crops/; the query images are the bytes now kept under <event>/queries/ and tools/fonts/sources/, the sheets of A and B under figures/ue741/",
+ "conclusion": {
+  "verdict": "未发现同形字",
+  "A": "未发现同形字（planef 42,520 个码位；查询：用户截图、原刻两处裁片、部件 火（U+706B）、部件 𢀩（U+22029），各前 5 名，25 行、20 个码位逐个看过）。裁片的前 5 名是篆书字形、实心圆和同心圆符号；部件 火 的前 5 名是 火 的异形（其中 U+F9052 不是火）；部件 𢀩 的前 5 名没有一个是它本身：最近的是 U+F1E30（1.38，上部之下是 鬼）、U+F632F（1.47，上部之下是 口形框）、U+F6D1A（1.51，上部之下是 一、丿和 土，比 工 少一横）。",
+  "B": "未发现同形字（plane0 29,045、plane2 61,128、planef 42,520 个码位，粗组合查询各前 20 名，60 行逐个看过）。最近的是 planef U+F8859（2.11，⿰火室一类）、plane2 U+2E2C4（1.94，⿰夹羽）、plane0 煙 U+7159（2.11，⿰火里）；带 火 的候选右半分别是 里、星、翌、重、丞、室、容、莫——没有一个是目标",
+  "B50": "未发现同形字（planef 42,520、plane2 61,128 个码位；粗组合与两处裁片三个查询各前 50 名，300 行、272 个码位，其中 240 行、221 个码位是 A、B 没列过的（按字体与码位计、不问查询），都在带标签的大图上读过）。planef 第 21–50 名是 ⿰火容、⿰火莫 一类和 鬼、走 旁的密体字，裁片查询的名单是篆书字形和实心符号；plane2 按 IDS 逐个核对，带 火 的（⿰火凶、⿰火里、⿰火豕、⿰火委、⿰火聖、⿰火室）右半都不是目标",
+  "nearest": {
+   "A": [
+    "U+F2CF3（1.80）",
+    "U+F4C5A（1.93）",
+    "U+F4C5A（1.59）",
+    "U+F2CF3（1.62）",
+    "U+F2CF3（1.74）",
+    "U+F1E30（1.38）"
+   ],
+   "B": [
+    "U+7159（2.11）",
+    "U+714B（2.19）",
+    "U+71A4（2.26）",
+    "U+2E2C4（1.94）",
+    "U+241F6（2.02）",
+    "U+242E8（2.19）",
+    "U+F8859（2.11）",
+    "U+F9728（2.29）",
+    "U+F030B（2.29）",
+    "U+F206D（2.30）",
+    "U+F6178（2.31）",
+    "U+F0591（2.38）"
+   ],
+   "B50": [
+    "U+F8859（2.11）",
+    "U+F9728（2.29）",
+    "U+F030B（2.29）",
+    "U+F206D（2.30）",
+    "U+F6178（2.31）",
+    "U+F0591（2.38）",
+    "U+F01B2（2.46）",
+    "U+FC6DD（2.48）",
+    "U+F026D（2.50）",
+    "U+F8697（2.51）",
+    "U+F2CF3（2.54）",
+    "U+F5C81（2.55）"
+   ]
+  },
+  "counts": {
+   "rows": {
+    "A": 25,
+    "B": 60,
+    "B50": 300,
+    "total": 385
+   },
+   "code_points": {
+    "A": 20,
+    "B": 60,
+    "B50": 272,
+    "A_or_B": 80,
+    "all": 301,
+    "new_in_B50": 221
+   },
+   "rows_in_B50_not_listed_by_A_or_B": 240,
+   "per_font_of_B50": {
+    "planef": {
+     "rows": 150,
+     "code_points": 129,
+     "rows_not_listed_by_A_or_B": 110,
+     "code_points_not_listed_by_A_or_B": 98
+    },
+    "plane2": {
+     "rows": 150,
+     "code_points": 143,
+     "rows_not_listed_by_A_or_B": 130,
+     "code_points_not_listed_by_A_or_B": 123
+    }
+   },
+   "without_ids": 199,
+   "with_a_written_reading": 219,
+   "with_an_ids_reading": 166,
+   "definition": "a row or a code point of the extension counts as not listed by A or B when no row of A or B names the same font and code point, whatever its query",
+   "when_the_query_must_also_match": {
+    "rows": 250,
+    "code_points": 229
+   }
+  },
+  "correction": "the assistant first told the user \"245 candidates\"; that count was wrong. The counts here are computed from the three records: 385 rows, 301 distinct code points (A and B 80, new in B50 221). The second count was wrong in its turn: until 2026-12-08 the comparison required the same query and gave 250 rows and 229 code points; by font and code point, whatever the query, it is 240 rows and 221 code points (found while the commit message was being written; the record, the report, the Changelog and the registry entry were regenerated from this definition).",
+  "note": "A ranking is not proof of absence. What the code-point sweep cannot see is in audit.json (hidden_forms); the encoded forms that have no IDS in the index are screened in unihan-screen/."
+ }
+}

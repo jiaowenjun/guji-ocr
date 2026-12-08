@@ -1,0 +1,807 @@
+{
+ "event": "e742",
+ "generated_at": "2026-12-08T15:56:03+08:00",
+ "head": "5e59fb001fd20838c378d8a0fe1dc0ec17cd2c46",
+ "target": {
+  "code": "U+E742",
+  "ids": "⿱㼌䖵",
+  "category": "D (unencoded form → project PUA)",
+  "token_one_line": "〈㼌下䖵〉",
+  "parts": [
+   "㼌",
+   "䖵"
+  ],
+  "page": 3569,
+  "key": "p3569-0",
+  "slot_note": "U+E742 is the assistant's pick: the next free slot after U+E741 of 2026-12-08 (page 3209); page order 3209, then 3569"
+ },
+ "identity": {
+  "reading": "The print shows two 瓜 side by side over two 虫 side by side: ⿱⿰瓜瓜⿰虫虫, which is ⿱㼌䖵 (CHISE reads 㼌 U+3F0C as ⿰瓜瓜 and 䖵 U+45B5 as ⿰虫虫). The station describes the same form as 〈㼌下䖵〉 (its 「下」 says that 㼌 stands above 䖵; the print agrees). Read at ×7 and ×8 on the original scan (figures/p3569/zone-occ1.png, cell-occ1.png and crop-and-mask.png). The encoded forms are shown in figures/p3569/encoded-comparison.png.",
+  "headword": {
+   "char": "瓥",
+   "cp": "U+74E5",
+   "chise_ids": [
+    {
+     "code": "U++74E5",
+     "char": "瓥",
+     "ids": "⿽蟸瓜",
+     "file": "IDS-UCS-Basic.txt"
+    }
+   ],
+   "code": "U+74E5",
+   "index": [
+    "⿱⿰瓜豕䖵",
+    "⿽蟸瓜"
+   ],
+   "fallback": "⿱⿰瓜豕䖵",
+   "note": "printed large at the top of band 7 under a circled 增 (small rows 2–3; the circle takes rows 0–1): 瓜 and 豕 side by side over 䖵 — the near kin, another character"
+  },
+  "top_part": {
+   "char": "㼌",
+   "station_entry": {
+    "sword": "㼌",
+    "unicode": "U+3F0C",
+    "codepoint_column": 16140,
+    "radical": "瓜",
+    "radical_strokes": 5,
+    "extra_strokes": 5,
+    "total_strokes": 10,
+    "pua_other": [],
+    "juan": "〈午集上〉",
+    "wuying_edition": {
+     "page": 3564,
+     "nth_char": 6
+    },
+    "tongwen_edition": {
+     "page": 746,
+     "nth_char": 15
+    },
+    "text_paragraphs": [
+     "【唐韻】以主切【集韻】勇主切，𠀤音庾。",
+     "【說文】本不勝末，微弱也。",
+     "【六書故】㼌，瓜實繁也。故引之有本不勝末之義。　又【玉篇】勞病也。"
+    ],
+    "fetched_at": "2026-11-20"
+   },
+   "chise_ids": [],
+   "code": "U+3F0C",
+   "index": [
+    "⿰瓜瓜"
+   ],
+   "fallback": "⿰瓜瓜"
+  },
+  "bottom_part": {
+   "char": "䖵",
+   "station_entry": {
+    "sword": "䖵",
+    "unicode": "U+45B5",
+    "codepoint_column": 17845,
+    "radical": "虫",
+    "radical_strokes": 6,
+    "extra_strokes": 6,
+    "total_strokes": 12,
+    "pua_other": [],
+    "juan": "〈申集中〉",
+    "wuying_edition": {
+     "page": 5184,
+     "nth_char": 4
+    },
+    "tongwen_edition": {
+     "page": 1082,
+     "nth_char": 22
+    },
+    "text_paragraphs": [
+     "【唐韻】古渾切【韻會】公渾切，𠀤音昆。",
+     "【說文】蟲之總名也，从二虫，凡䖵之類皆从䖵。",
+     "【長箋】二虫與沝、屾、斦、誩同義，有昆弟之象。古人造字有取于象形者，則從二虫同體作䖵。虫䖵蟲三部，若無可分體者。詳略爾。　又【韻會】通昆，《詩》草木昆蟲。師古曰：衆也。又鄭𤣥曰：昆蟲，明蟲也，明蟲得陽則生，得隂則藏。",
+     "【禮·祭統】昆蟲之異。",
+     "【註】溫生寒死之蟲也。",
+     "【集韻】亦作蜫。＠沝字原从二泉。又𤿁灥𤆁。"
+    ],
+    "fetched_at": "2026-11-23"
+   },
+   "chise_ids": [],
+   "code": "U+45B5",
+   "index": [
+    "⿰虫虫"
+   ],
+   "fallback": "⿰虫虫"
+  },
+  "near_kin": [
+   {
+    "code": "U+74E5",
+    "index": [
+     "⿱⿰瓜豕䖵",
+     "⿽蟸瓜"
+    ],
+    "fallback": "⿱⿰瓜豕䖵",
+    "chise_ids": [
+     {
+      "code": "U++74E5",
+      "char": "瓥",
+      "ids": "⿽蟸瓜",
+      "file": "IDS-UCS-Basic.txt"
+     }
+    ],
+    "station_entry": {
+     "sword": "瓥",
+     "unicode": "U+74E5",
+     "codepoint_column": 29925,
+     "radical": "瓜",
+     "radical_strokes": 5,
+     "extra_strokes": 19,
+     "total_strokes": 24,
+     "pua_other": [],
+     "juan": "〈午集上〉",
+     "wuying_edition": {
+      "page": 3569,
+      "nth_char": 7
+     },
+     "tongwen_edition": {
+      "page": 747,
+      "nth_char": 33
+     },
+     "text_paragraphs": [
+      "【字彙補】與㼖同。此字諸本不同，展轉淆誤。字彙作㼖，奇字韻韻會補作〈㼌下䖵〉，劉子政集作瓥，王逸楚辭章句作瓥。任臣按：字書蟸爲蠡字之省。又篇海有𤬤㼖二字，同義。是瓥爲㼖之省文也。瓥字从斤作，不从瓜。"
+     ],
+     "fetched_at": "2026-11-20"
+    },
+    "note": "the headword: ⿰瓜豕 over 䖵 — the top is 瓜豕, not 瓜瓜: another character"
+   }
+  ],
+  "context": "【字彙補】與㼖同。此字諸本不同，展轉淆誤。字彙作㼖，奇字韻韻會補作〈㼌下䖵〉，劉子政集作瓥，王逸",
+  "station_record": {
+   "sword": "瓥",
+   "unicode": "U+74E5",
+   "codepoint_column": 29925,
+   "radical": "瓜",
+   "radical_strokes": 5,
+   "extra_strokes": 19,
+   "total_strokes": 24,
+   "pua_other": [],
+   "juan": "〈午集上〉",
+   "wuying_edition": {
+    "page": 3569,
+    "nth_char": 7
+   },
+   "tongwen_edition": {
+    "page": 747,
+    "nth_char": 33
+   },
+   "text_paragraphs": [
+    "【字彙補】與㼖同。此字諸本不同，展轉淆誤。字彙作㼖，奇字韻韻會補作〈㼌下䖵〉，劉子政集作瓥，王逸楚辭章句作瓥。任臣按：字書蟸爲蠡字之省。又篇海有𤬤㼖二字，同義。是瓥爲㼖之省文也。瓥字从斤作，不从瓜。"
+   ],
+   "fetched_at": "2026-11-20"
+  },
+  "page_chars_of_page": [
+   {
+    "ord": 0,
+    "k_code": null,
+    "codepoint": 150299,
+    "char": "𤬛",
+    "svg": "3000s/3569-01-17384-24B1B.svg"
+   },
+   {
+    "ord": 1,
+    "k_code": null,
+    "codepoint": 150300,
+    "char": "𤬜",
+    "svg": "3000s/3569-02-17385-24B1C.svg"
+   },
+   {
+    "ord": 2,
+    "k_code": null,
+    "codepoint": 150301,
+    "char": "𤬝",
+    "svg": "3000s/3569-03-17386-24B1D.svg"
+   },
+   {
+    "ord": 3,
+    "k_code": null,
+    "codepoint": 29924,
+    "char": "瓤",
+    "svg": "3000s/3569-04-17387-74E4.svg"
+   },
+   {
+    "ord": 4,
+    "k_code": null,
+    "codepoint": 150304,
+    "char": "𤬠",
+    "svg": "3000s/3569-05-17388-24B20.svg"
+   },
+   {
+    "ord": 5,
+    "k_code": null,
+    "codepoint": 150306,
+    "char": "𤬢",
+    "svg": "3000s/3569-06-17389-24B22.svg"
+   },
+   {
+    "ord": 6,
+    "k_code": null,
+    "codepoint": 29925,
+    "char": "瓥",
+    "svg": "3000s/3569-07-17390-74E5.svg"
+   }
+  ],
+  "how_located": "the cell was located from the entry's text read on the original scan (the left minor column of band 7, the leftmost band): 奇字韻韻會補作 [the form] 劉子政集作; not by matching images",
+  "user_request": "「處理3569頁草稿生僻字〈㼌下䖵〉：」with the draft text (2026-12-08)"
+ },
+ "position": {
+  "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0057_R.jpg",
+  "page_image_bytes": 1859428,
+  "page_image_sha256": "0528afa383ca91a6a8dbffb3bb27d3d44a84c996aeb0f71d5930e489e7076c06",
+  "site_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/3569.jpg",
+  "site_image_sha256": "b2340527cca76fbb3c4496606687374c5bc0d1157b4adf6a66cabca768f581bd",
+  "grid": {
+   "file": "grid-3569.json (tools/dataset/scan_grid.scan_grid, source original, no disk cache)",
+   "bands_from_right_0_based": 8,
+   "band_of_the_form": [
+    245.0,
+    710.5,
+    427.0,
+    2934.3
+   ],
+   "large_rows_of_band_7": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "headword": {
+   "band": 7,
+   "detector_rows": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "large_rows": [
+    2,
+    3
+   ],
+   "ink_box_y": [
+    921,
+    1069
+   ],
+   "note": "the headword is printed large at the top of the leftmost band; the circled 增 above it takes the small rows 0-1, the character the rows 2-3"
+  },
+  "occurrences": [
+   {
+    "n": 1,
+    "band": 7,
+    "minor": "left",
+    "row_0_based": 11,
+    "ink_box_on_original": [
+     251,
+     1743,
+     325,
+     1815
+    ],
+    "position_note": "band 7 counting the bands from the right at 0, left minor column, small row 11 of the column counted from the top at 0; the column reads top-down: 奇字韻韻會補作 [the form] 劉子政集作瓥王逸楚辭章句",
+    "gaps_to_neighbours_px": {
+     "left": 9,
+     "right": 25,
+     "above": 15,
+     "below": 18
+    },
+    "extraction": {
+     "window_box": [
+      221,
+      1713,
+      355,
+      1845
+     ],
+     "ink_crop": [
+      248,
+      1740,
+      329,
+      1818
+     ],
+     "crop_size": [
+      81,
+      78
+     ],
+     "kept_px": 1669,
+     "components": 5,
+     "specks_removed_px": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "scan_ink_under_128_inside_the_ink_box": 1670,
+     "lost_inside_px": 2,
+     "otsu_of_window": 118
+    },
+    "batch_rules_would_give": {
+     "cell_box": [
+      241,
+      1736,
+      335,
+      1825
+     ],
+     "kept_px": 1669,
+     "lost_inside_the_ink_box_px": 2,
+     "lost_pieces_of_8_px_or_more": [],
+     "lost_pieces_under_8_px": 2
+    },
+    "scan_original": {
+     "path": "docs/research/evidence/p3569/queries/occ1-scan-original.png",
+     "sha256": "b34a3d6e20a12084d6b096d05a3af4d357e6e0316919933d1175dfa27cc2e20b"
+    },
+    "scan_mask": {
+     "path": "docs/research/evidence/p3569/queries/occ1-scan-mask.png",
+     "sha256": "e6b92e0a85169828ebc9bed453a7cfc0ed12992c765a188ddcc7a558fb31ab8b"
+    }
+   }
+  ],
+  "sources": {
+   "e742-scan-original.png": {
+    "path": "tools/fonts/sources/e742-scan-original.png",
+    "sha256": "b34a3d6e20a12084d6b096d05a3af4d357e6e0316919933d1175dfa27cc2e20b"
+   },
+   "e742-scan-mask.png": {
+    "path": "tools/fonts/sources/e742-scan-mask.png",
+    "sha256": "e6b92e0a85169828ebc9bed453a7cfc0ed12992c765a188ddcc7a558fb31ab8b"
+   }
+  }
+ },
+ "draft": {
+  "file": "datasets/kangxi-gold/annotations/3569.gj",
+  "sha256": "36ff412a63ce38d74c43eb7e56d797f146e70103d9528f383bcfb9adb8c54732",
+  "bytes": 1488,
+  "lines": 45,
+  "status": "draft",
+  "head_line_1based": 42,
+  "headword": "#(增)瓥",
+  "headwords_of_the_page": [
+   {
+    "line_1based": 5,
+    "text": "#(十六)𤬛"
+   },
+   {
+    "line_1based": 17,
+    "text": "#𤬜"
+   },
+   {
+    "line_1based": 20,
+    "text": "#(增)𤬝"
+   },
+   {
+    "line_1based": 26,
+    "text": "#(十七)瓤"
+   },
+   {
+    "line_1based": 35,
+    "text": "#(十八)𤬠"
+   },
+   {
+    "line_1based": 38,
+    "text": "#(十九)𤬢"
+   },
+   {
+    "line_1based": 42,
+    "text": "#(增)瓥"
+   }
+  ],
+  "entry_nth_on_the_page": 7,
+  "occurrences": [
+   {
+    "n": 1,
+    "line_1based": 44,
+    "column_1based": 8,
+    "text": "〈㼌下䖵〉",
+    "spans_two_lines": false,
+    "band_0_based_from_right": 7,
+    "minor_column": "left",
+    "row_0_based": 11,
+    "reading": "奇字韻韻會補作 [the form]",
+    "lines": [
+     {
+      "line_1based": 43,
+      "text": "【字彙補】與㼖同。此字諸本不同，展轉淆誤。字彙作㼖，"
+     },
+     {
+      "line_1based": 44,
+      "text": "奇字韻韻會補作〈㼌下䖵〉，劉子政集作瓥，王逸"
+     },
+     {
+      "line_1based": 45,
+      "text": ""
+     }
+    ]
+   }
+  ],
+  "glyph_note_lines": [],
+  "literal_parts_outside_the_form": {
+   "U+3F0C": 1,
+   "U+45B5": 1
+  },
+  "tracked_in_git": false,
+  "history_file": "datasets/kangxi-gold/edit-history/3569.jsonl",
+  "history_exists": true,
+  "history_records": 10,
+  "last_history_hash_is_the_disk": true
+ },
+ "encoding": {
+  "ids_index": {
+   "path": "apps/ids-font-tools/web/public/ids-unicode-index.json",
+   "unihan_version": "18.0.0",
+   "entries_for_the_ids": [],
+   "hit": false
+  },
+  "raw_chise_equal_to_the_ids": [],
+  "raw_chise_containing_the_ids": [],
+  "raw_chise_files": [
+   "IDS-UCS-Basic.txt",
+   "IDS-UCS-Ext-B-1.txt",
+   "IDS-UCS-Ext-B-2.txt",
+   "IDS-UCS-Ext-B.txt",
+   "IDS-UCS-Ext-Bcd.txt"
+  ],
+  "index_ids_containing_the_top_part": [
+   {
+    "ids": "⿰扌⿱宀⿱瓜㼌",
+    "codes": [
+     "U+2BF9E"
+    ]
+   },
+   {
+    "ids": "⿰扌⿱瓜㼌",
+    "codes": [
+     "U+22E16"
+    ]
+   },
+   {
+    "ids": "⿰扌⿳宀瓜㼌",
+    "codes": [
+     "U+2BF9E"
+    ]
+   },
+   {
+    "ids": "⿰扌⿳穴瓜㼌",
+    "codes": [
+     "U+6528"
+    ]
+   },
+   {
+    "ids": "⿰木⿱瓜㼌",
+    "codes": [
+     "U+2AD12"
+    ]
+   },
+   {
+    "ids": "⿰氵⿱瓜㼌",
+    "codes": [
+     "U+2409C"
+    ]
+   },
+   {
+    "ids": "⿰犭⿳穴瓜㼌",
+    "codes": [
+     "U+248DB"
+    ]
+   },
+   {
+    "ids": "⿱㓁㼌",
+    "codes": [
+     "U+2E28F"
+    ]
+   },
+   {
+    "ids": "⿱㼌瓜",
+    "codes": [
+     "U+24B11"
+    ]
+   },
+   {
+    "ids": "⿱亩㼌",
+    "codes": [
+     "U+20181"
+    ]
+   },
+   {
+    "ids": "⿱宀㼌",
+    "codes": [
+     "U+5BD9"
+    ]
+   },
+   {
+    "ids": "⿱穴㼌",
+    "codes": [
+     "U+7AB3"
+    ]
+   },
+   {
+    "ids": "⿱罒㼌",
+    "codes": [
+     "U+262EF"
+    ]
+   },
+   {
+    "ids": "⿱艹㼌",
+    "codes": [
+     "U+84CF"
+    ]
+   }
+  ],
+  "index_ids_containing_both_parts": [],
+  "fallback_has_the_ids": false,
+  "verdict": "not encoded: no character of IDS ⿱㼌䖵 in the IDS index or its fallback (no structure holds both parts); the raw CHISE files hold the Basic Multilingual Plane and Ext-B only (the index covers the parts from cjkvi-ids); the nearest encoded form, the headword, has another top"
+ },
+ "coverage_before": {
+  "guji-plane0.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+   "sha256": "bc233dc23c0c5ca2d6edb4a4cfc779b54329931305de9b3477a1b3107c7beb96",
+   "sha256_at_head": "17ff5107ec2e8e0248ba8e95d3feeea447430f2fe500e4a91a4378ad4fa58081",
+   "equals_head": false,
+   "bytes": 17280456,
+   "cmap": 30757,
+   "glyph_order": 30853,
+   "units_per_em": 1024,
+   "has_vmtx": true,
+   "has_gsub": true,
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 195
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 30757
+    }
+   ],
+   "maps": {
+    "target": false,
+    "top": true,
+    "bottom": true,
+    "melon": true,
+    "worm": true,
+    "pig": true,
+    "headword": true
+   }
+  },
+  "guji-plane2.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+   "sha256": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+   "sha256_at_head": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+   "equals_head": true,
+   "bytes": 39850136,
+   "cmap": 61237,
+   "glyph_order": 61238,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "has_gsub": false,
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 228
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 173
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 61237
+    }
+   ],
+   "maps": {
+    "target": false,
+    "top": false,
+    "bottom": false,
+    "melon": false,
+    "worm": false,
+    "pig": false,
+    "headword": false
+   }
+  },
+  "guji-planef.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+   "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+   "sha256_at_head": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+   "equals_head": true,
+   "bytes": 26189728,
+   "cmap": 42620,
+   "glyph_order": 42621,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "has_gsub": false,
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 255
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 95
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 42620
+    }
+   ],
+   "maps": {
+    "target": false,
+    "top": false,
+    "bottom": false,
+    "melon": false,
+    "worm": false,
+    "pig": false,
+    "headword": false
+   }
+  },
+  "guji-large.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+   "sha256": "249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff",
+   "sha256_at_head": "249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff",
+   "equals_head": true,
+   "bytes": 46638484,
+   "cmap": 49424,
+   "glyph_order": 49427,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "has_gsub": true,
+   "cmap_subtables": [
+    {
+     "platform": 0,
+     "encoding": 3,
+     "format": 4,
+     "entries": 24859
+    },
+    {
+     "platform": 0,
+     "encoding": 4,
+     "format": 12,
+     "entries": 49424
+    },
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 6,
+     "entries": 11
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 24859
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 49424
+    }
+   ],
+   "maps": {
+    "target": false,
+    "top": true,
+    "bottom": true,
+    "melon": true,
+    "worm": true,
+    "pig": true,
+    "headword": true
+   }
+  }
+ },
+ "hidden_forms": {
+  "guji-plane0.ttf": {
+   "gsub": {
+    "features": [
+     "vert"
+    ],
+    "scripts": [
+     "hani"
+    ],
+    "lookups": 1,
+    "substitutions": 71,
+    "touches_the_parts_or_the_headword": []
+   },
+   "glyphs": 30853,
+   "unmapped": 95,
+   "unmapped_nearest_to_the_print": [
+    {
+     "glyph": "glyph01641",
+     "score": 1.166,
+     "width": 279,
+     "height": 293
+    },
+    {
+     "glyph": "glyph00746",
+     "score": 1.196,
+     "width": 441,
+     "height": 427
+    },
+    {
+     "glyph": "glyph30789",
+     "score": 1.202,
+     "width": 145,
+     "height": 136
+    },
+    {
+     "glyph": "glyph30745",
+     "score": 1.219,
+     "width": 278,
+     "height": 276
+    },
+    {
+     "glyph": "glyph00744",
+     "score": 1.225,
+     "width": 736,
+     "height": 663
+    }
+   ],
+   "unmapped_wider_than_100_units": 91
+  },
+  "guji-plane2.ttf": {
+   "gsub": null,
+   "glyphs": 61238,
+   "unmapped": 0,
+   "unmapped_nearest_to_the_print": [],
+   "unmapped_wider_than_100_units": 0
+  },
+  "guji-planef.ttf": {
+   "gsub": null,
+   "glyphs": 42621,
+   "unmapped": 0,
+   "unmapped_nearest_to_the_print": [],
+   "unmapped_wider_than_100_units": 0
+  },
+  "guji-large.ttf": {
+   "gsub": {
+    "features": [
+     "vert"
+    ],
+    "scripts": [
+     "DFLT"
+    ],
+    "lookups": 1,
+    "substitutions": 22,
+    "touches_the_parts_or_the_headword": []
+   },
+   "glyphs": 49427,
+   "unmapped": 0,
+   "unmapped_nearest_to_the_print": [],
+   "unmapped_wider_than_100_units": 0
+  }
+ },
+ "files_changed_by_another_session": {
+  "fonts": [
+   "guji-plane0.ttf"
+  ],
+  "note": "these working files differ from HEAD although this event has not written anything yet: another session, or this session's earlier event not yet committed, is at work on them (not this event's scope; this event writes plane0 only)"
+ },
+ "unmapped_figures": {
+  "guji-plane0.ttf": "figures/p3569/unmapped-nearest-plane0.png"
+ },
+ "scope": {
+  "write": [
+   "apps/guji-preview-grid/public/fonts/guji-plane0.ttf"
+  ],
+  "not_written": [
+   "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+   "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+   "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+   "system fonts"
+  ]
+ }
+}

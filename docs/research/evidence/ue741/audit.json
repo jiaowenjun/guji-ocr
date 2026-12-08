@@ -1,0 +1,923 @@
+{
+ "event": "e741",
+ "generated_at": "2026-12-08T10:38:16+08:00",
+ "head": "056e6a57e25635e18bc09b77af2467a2bc1a1cef",
+ "target": {
+  "code": "U+E741",
+  "ids": "⿰火𢀩",
+  "category": "D (unencoded form → project PUA)",
+  "token_one_line": "〈火𢀩〉",
+  "parts": [
+   "火",
+   "𢀩"
+  ],
+  "page": 3209,
+  "key": "p3209-0",
+  "slot_note": "U+E741 is the assistant's pick: the next free slot after U+E740 of 2026-12-07 (page 3065 adopted a vendor's code and opened none)"
+ },
+ "identity": {
+  "reading": "The print shows ⿰火𢀩: fire on the left; on the right the top component U+200B9 (a hooked stroke with a central upright and two ticks on either side) over a horizontal with a left-falling stroke and 工. The station writes the same form as 〈火＋the right part〉 twice and has the right part itself as an entry (「差古作…」). The two printings of the page agree stroke for stroke (figures/ue741/identity-*.png, right-*-x10.png).",
+  "headword": {
+   "char": "𤈩",
+   "cp": "U+24229",
+   "chise_ids": [],
+   "note": "printed large in band 1 (small rows 10–11): a 羨-like form with 火 for the water below; the entry whose text holds the form"
+  },
+  "right_part": {
+   "char": "𢀩",
+   "station_entry": {
+    "sword": "𢀩",
+    "unicode": "U+22029",
+    "codepoint_column": 139305,
+    "radical": "工",
+    "radical_strokes": 3,
+    "total_strokes": 15,
+    "pua_other": [],
+    "juan": "〈寅集中〉",
+    "wuying_edition": {
+     "page": 1550,
+     "nth_char": 3
+    },
+    "tongwen_edition": {
+     "page": 326,
+     "nth_char": 6
+    },
+    "text_paragraphs": [
+     "【集韻】差古作𢀩。註詳七畫。"
+    ],
+    "fetched_at": "2026-11-17"
+   },
+   "chise_ids": [
+    {
+     "code": "U+22029",
+     "char": "𢀩",
+     "ids": "⿱𠂹⿸丆工",
+     "file": "IDS-UCS-Ext-B-2.txt"
+    }
+   ],
+   "code": "U+22029",
+   "index": [
+    "⿱𠂹⿸丆工",
+    "⿸⿱𠂹丆工"
+   ],
+   "fallback": "⿸⿱𠂹丆工"
+  },
+  "top_component": {
+   "char": "𠂹",
+   "station_entry": {
+    "sword": "𠂹",
+    "unicode": "U+200B9",
+    "codepoint_column": 131257,
+    "radical": "丿",
+    "radical_strokes": 1,
+    "total_strokes": 10,
+    "pua_other": [],
+    "juan": "〈子集上〉",
+    "wuying_edition": {
+     "page": 351,
+     "nth_char": 1
+    },
+    "tongwen_edition": {
+     "page": 83,
+     "nth_char": 12
+    },
+    "text_paragraphs": [
+     "【玉篇】古文垂字。註詳土部五畫。艸木華葉𠂹也，象手下𠂹。",
+     "俗用𡍮，乃邊𡍮也。"
+    ],
+    "fetched_at": "2026-11-15"
+   },
+   "chise_ids": [
+    {
+     "code": "U+200B9",
+     "char": "𠂹",
+     "ids": "&U-i001+2FF1;亻𠈌",
+     "file": "IDS-UCS-Ext-B-1.txt"
+    }
+   ],
+   "code": "U+200B9",
+   "index": [
+    "⿱丿⿻丨𠈌",
+    "亻𠈌"
+   ],
+   "fallback": "⿱丿⿻丨𠈌"
+  },
+  "vulgar_form_of": {
+   "char": "㷢",
+   "station_entry": {
+    "sword": "㷢",
+    "unicode": "U+3DE2",
+    "codepoint_column": 15842,
+    "radical": "火",
+    "radical_strokes": 4,
+    "total_strokes": 14,
+    "pua_other": [],
+    "juan": "〈巳集中〉",
+    "wuying_edition": {
+     "page": 3239,
+     "nth_char": 6
+    },
+    "tongwen_edition": {
+     "page": 678,
+     "nth_char": 28
+    },
+    "text_paragraphs": [
+     "【唐韻】楚宜切【集韻】叉宜切，𠀤音差。",
+     "【說文】束炭也。　又【集韻】仕知切，音齹。又【玉篇】才和切，音𥰭。義𠀤同。　又【集韻】才支切，音疵。",
+     "【博雅】曝也。　又疾智切，音漬。義同。　又【玉篇】俎下切，音鮓。亦束炭也。〇按五音集韻𤈩同㷢。集韻類篇二字分載。然音義相同，筆畫相近，當是一字。詳𤈩字註。"
+    ],
+    "fetched_at": "2026-11-14"
+   },
+   "chise_ids": [],
+   "note": "the entry's last words: 㷢 is written with the right part, the vulgar form with it over fire — so the target is the side-by-side (⿰) vulgar form of 㷢"
+  },
+  "near_kin": [
+   {
+    "code": "U+243EF",
+    "index": [
+     "⿰火⿱㢴土"
+    ],
+    "fallback": "⿰火⿱㢴土",
+    "chise_ids": [],
+    "station_entry": null,
+    "note": "fire on the left, an enclosure with crossed strokes inside over 土 on the right (figures/ue741/identity-zoom-2.png): another character"
+   }
+  ],
+  "context": "《正字通》云：同〈火𢀩〉，俗省。考說文古㷢不作〈火𢀩〉。",
+  "station_record": {
+   "sword": "𤈩",
+   "unicode": "U+24229",
+   "codepoint_column": 148009,
+   "radical": "火",
+   "radical_strokes": 4,
+   "total_strokes": 11,
+   "pua_other": [],
+   "juan": "〈巳集中〉",
+   "wuying_edition": {
+    "page": 3209,
+    "nth_char": 3
+   },
+   "tongwen_edition": {
+    "page": 672,
+    "nth_char": 2
+   },
+   "text_paragraphs": [
+    "【集韻】側下切，鮓上聲。",
+    "【博雅】曝也。　又一曰束炭。　又【集韻】【類篇】𠀤仕下切，柞上聲。亦束炭也。◎按五音集韻二音俱同㷢。集韻類篇㷢㷢分載，㷢別有平去四音，𤈩止此上聲二音，然其義實相同，當爲一字，而六音各互見也。分爲二字者，非。《正字通》云：同〈火𢀩〉，俗省。考說文古㷢不作〈火𢀩〉。《正字通》亦非。　又字彙於𤈩註卽云楚宜切，音差。而㷢註內僅云同𤈩，不知楚宜切爲㷢字正音，當見于㷢註內。㷢爲本字，𤈩爲省文，不得轉以㷢爲同𤈩也。㷢字从𢀩，作𢀩下火。"
+   ],
+   "fetched_at": "2026-11-20"
+  },
+  "page_chars_of_page": [
+   {
+    "ord": 0,
+    "k_code": null,
+    "codepoint": 28923,
+    "char": "烻",
+    "svg": "3000s/3209-01-15500-70FB.svg"
+   },
+   {
+    "ord": 1,
+    "k_code": null,
+    "codepoint": 28924,
+    "char": "烼",
+    "svg": "3000s/3209-02-15501-70FC.svg"
+   },
+   {
+    "ord": 2,
+    "k_code": null,
+    "codepoint": 148009,
+    "char": "𤈩",
+    "svg": "3000s/3209-03-15502-24229.svg"
+   },
+   {
+    "ord": 3,
+    "k_code": null,
+    "codepoint": 148010,
+    "char": "𤈪",
+    "svg": "3000s/3209-04-15503-2422A.svg"
+   },
+   {
+    "ord": 4,
+    "k_code": null,
+    "codepoint": 28925,
+    "char": "烽",
+    "svg": "3000s/3209-05-15504-70FD.svg"
+   }
+  ],
+  "how_located": "the cell was located from the entry's text read on the original scan (the columns of band 4), not by matching images; the user's crop was not needed for it",
+  "user_request": "「處理3209頁草稿生僻字〈火𢀩〉：」with the draft text and a crop of the print (2026-12-08)"
+ },
+ "position": {
+  "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/06.巳集/06_0168_R.jpg",
+  "page_image_bytes": 1984494,
+  "page_image_sha256": "de9ab3e6928f988e81f044f88375dc37bca50b92079abb3f73ff6a69f99c353e",
+  "site_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/3209.jpg",
+  "site_image_sha256": "3f814cd22d89413edcddc1f0ec86f3bf6afeef76be839826bd3aa85864ef8c4d",
+  "grid": {
+   "file": "grid-3209.json (tools/dataset/scan_grid.scan_grid, source original, no disk cache)",
+   "bands_from_right_0_based": 8,
+   "band_of_the_forms": [
+    827.0,
+    697.0,
+    1017.0,
+    2907.9
+   ],
+   "large_rows_of_band_1": [
+    10,
+    11
+   ],
+   "large_rows_of_band_4": []
+  },
+  "headword": {
+   "band": 1,
+   "large_rows": [
+    10,
+    11
+   ],
+   "ink_box_y": [
+    1638,
+    1787
+   ],
+   "note": "the headword is printed large in the second band from the right; the form stands three bands further left, in the running text of its entry"
+  },
+  "occurrences": [
+   {
+    "n": 1,
+    "band": 4,
+    "minor": "right",
+    "row_0_based": 16,
+    "cell_box_on_original": [
+     915,
+     2162,
+     1013,
+     2261
+    ],
+    "ink_box_on_original": [
+     925,
+     2176,
+     1003,
+     2254
+    ],
+    "box_note": "x: the right minor column of band 4 (the band's box is x 827–1017 by the page's grid; the column's ink runs x 927–1004), so that the character's ink (x 921–1002) stays outside the 15-unit column-segment bands of the extraction rules; y: between the bottom ink of 非 above (y 2154) and the top ink of 俗 below (y 2271); the character's ink is y 2177–2253",
+    "position_note": "band 4 counting the bands from the right at 0, right minor column, small row 16 of the column counted from the top at 0; the column reads top-down: 音各互見也分爲二字者非正字通云同 [the form] 俗省考說文古㷢",
+    "extraction": {
+     "window_box": [
+      846,
+      2093,
+      1082,
+      2330
+     ],
+     "ink_crop": [
+      922,
+      2173,
+      1006,
+      2257
+     ],
+     "crop_size": [
+      84,
+      84
+     ],
+     "kept_px": 1514,
+     "components": 11,
+     "specks_removed_px": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+     ],
+     "solid_line_px_removed": 0,
+     "column_segments_removed_page_x": [],
+     "column_segments_px": 0,
+     "extra_ink_px": 0,
+     "other_ink_dropped_px": 7808,
+     "otsu_of_window": 120
+    },
+    "scan_original": {
+     "path": "docs/research/evidence/ue741/queries/occ1-scan-original.png",
+     "sha256": "71a91e1d138bbe9886d186e8abf2cadb2bda3fdef49456447a4266b6aa8950f5"
+    },
+    "scan_mask": {
+     "path": "docs/research/evidence/ue741/queries/occ1-scan-mask.png",
+     "sha256": "9f5241507aba7b751fcc18ae6f02951b206b5df3c399222b8baf2ba80d45ffab"
+    }
+   },
+   {
+    "n": 2,
+    "band": 4,
+    "minor": "left",
+    "row_0_based": 2,
+    "cell_box_on_original": [
+     817,
+     888,
+     915,
+     984
+    ],
+    "ink_box_on_original": [
+     827,
+     899,
+     905,
+     973
+    ],
+    "box_note": "x: the left minor column of band 4 (the column's ink runs x 829–906; the character's ink x 827–904); y: between the bottom ink of 作 above (y 878) and the top ink of 正 below (y 995); the character's ink is y 899–972",
+    "position_note": "band 4 counting the bands from the right at 0, left minor column, small row 2 of the column counted from the top at 0; the column reads top-down: 不作 [the form] 正字通亦非",
+    "extraction": {
+     "window_box": [
+      748,
+      821,
+      984,
+      1051
+     ],
+     "ink_crop": [
+      824,
+      896,
+      908,
+      976
+     ],
+     "crop_size": [
+      84,
+      80
+     ],
+     "kept_px": 1535,
+     "components": 11,
+     "specks_removed_px": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "solid_line_px_removed": 0,
+     "column_segments_removed_page_x": [],
+     "column_segments_px": 0,
+     "extra_ink_px": 0,
+     "other_ink_dropped_px": 6140,
+     "otsu_of_window": 124
+    },
+    "scan_original": {
+     "path": "docs/research/evidence/ue741/queries/occ2-scan-original.png",
+     "sha256": "ef005e6d1db2efb1b52dd741bcc68de87ec6b0e9eef4ad191ba9e6bd008c1d21"
+    },
+    "scan_mask": {
+     "path": "docs/research/evidence/ue741/queries/occ2-scan-mask.png",
+     "sha256": "377c160d3371ba62097f8cbd820aed6024289d9e7d16e5a8d095358172c190d1"
+    }
+   }
+  ],
+  "sources": {
+   "e741-scan-original.png": {
+    "path": "tools/fonts/sources/e741-scan-original.png",
+    "sha256": "71a91e1d138bbe9886d186e8abf2cadb2bda3fdef49456447a4266b6aa8950f5"
+   },
+   "e741-scan-mask.png": {
+    "path": "tools/fonts/sources/e741-scan-mask.png",
+    "sha256": "9f5241507aba7b751fcc18ae6f02951b206b5df3c399222b8baf2ba80d45ffab"
+   }
+  }
+ },
+ "draft": {
+  "file": "datasets/kangxi-gold/annotations/3209.gj",
+  "sha256": "d495eb5a67850035ddf01543bc19c0ce6a41b0827c51fe61bbb336bdf3290537",
+  "bytes": 1578,
+  "lines": 42,
+  "status": "draft",
+  "head_line_1based": 17,
+  "headword": "#𤈩",
+  "headwords_of_the_page": [
+   {
+    "line_1based": 5,
+    "text": "#烻"
+   },
+   {
+    "line_1based": 11,
+    "text": "#烼"
+   },
+   {
+    "line_1based": 17,
+    "text": "#𤈩"
+   },
+   {
+    "line_1based": 30,
+    "text": "#𤈪"
+   },
+   {
+    "line_1based": 36,
+    "text": "#烽"
+   }
+  ],
+  "entry_nth_on_the_page": 3,
+  "occurrences": [
+   {
+    "n": 1,
+    "line_1based": 24,
+    "column_1based": 16,
+    "text": "〈火𢀩〉",
+    "spans_two_lines": false,
+    "band_0_based_from_right": 4,
+    "minor_column": "right",
+    "row_0_based": 16,
+    "reading": "《正字通》云：同 [the form]，俗省",
+    "lines": [
+     {
+      "line_1based": 24,
+      "text": "爲二字者，非。《正字通》云：同〈火𢀩〉，俗省。考說文古㷢不作〈"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "line_1based": 24,
+    "column_1based": 31,
+    "text": "〈⏎火𢀩〉",
+    "spans_two_lines": true,
+    "band_0_based_from_right": 4,
+    "minor_column": "left",
+    "row_0_based": 2,
+    "reading": "考說文古㷢不作 [the form]。《正字通》亦非",
+    "lines": [
+     {
+      "line_1based": 24,
+      "text": "爲二字者，非。《正字通》云：同〈火𢀩〉，俗省。考說文古㷢不作〈"
+     },
+     {
+      "line_1based": 25,
+      "text": "火𢀩〉。《正字通》亦非。*又字彙於𤈩註卽云楚宜切，音差。而㷢"
+     }
+    ]
+   }
+  ],
+  "glyph_note_lines": [
+   {
+    "line_1based": 29,
+    "text": "//：㷢字从𢀩，作𢀩下火。"
+   }
+  ],
+  "literal_right_part_outside_the_forms": 2,
+  "tracked_in_git": false,
+  "history_file": "datasets/kangxi-gold/edit-history/3209.jsonl",
+  "history_exists": true,
+  "history_records": 15,
+  "last_history_hash_is_the_disk": true
+ },
+ "encoding": {
+  "ids_index": {
+   "path": "apps/ids-font-tools/web/public/ids-unicode-index.json",
+   "unihan_version": "18.0.0",
+   "entries_for_the_ids": [],
+   "hit": false
+  },
+  "raw_chise_equal_to_the_ids": [],
+  "raw_chise_containing_the_ids": [],
+  "raw_chise_files": [
+   "IDS-UCS-Basic.txt",
+   "IDS-UCS-Ext-B-1.txt",
+   "IDS-UCS-Ext-B-2.txt",
+   "IDS-UCS-Ext-B.txt",
+   "IDS-UCS-Ext-Bcd.txt"
+  ],
+  "ids_containing_the_right_part": [
+   {
+    "code": "U+21F91",
+    "char": "𡾑",
+    "ids": "⿰山𢀩",
+    "file": "IDS-UCS-Ext-B-1.txt",
+    "in_index": true
+   },
+   {
+    "code": "U+22DFC",
+    "char": "𢷼",
+    "ids": "⿰扌𢀩",
+    "file": "IDS-UCS-Ext-B-2.txt",
+    "in_index": true
+   },
+   {
+    "code": "U+2379A",
+    "char": "𣞚",
+    "ids": "⿰木𢀩",
+    "file": "IDS-UCS-Ext-B-2.txt",
+    "in_index": true
+   }
+  ],
+  "index_ids_containing_the_right_part": [
+   {
+    "ids": "⿰口𢀩",
+    "codes": [
+     "U+2D2FF"
+    ]
+   },
+   {
+    "ids": "⿰山𢀩",
+    "codes": [
+     "U+21F91"
+    ]
+   },
+   {
+    "ids": "⿰扌𢀩",
+    "codes": [
+     "U+22DFC"
+    ]
+   },
+   {
+    "ids": "⿰木𢀩",
+    "codes": [
+     "U+2379A"
+    ]
+   },
+   {
+    "ids": "⿰氵𢀩",
+    "codes": [
+     "U+2407A"
+    ]
+   },
+   {
+    "ids": "⿰王𢀩",
+    "codes": [
+     "U+24AA9"
+    ]
+   },
+   {
+    "ids": "⿰田𢀩",
+    "codes": [
+     "U+24CF6"
+    ]
+   },
+   {
+    "ids": "⿰糸𢀩",
+    "codes": [
+     "U+261C8"
+    ]
+   },
+   {
+    "ids": "⿰糹𢀩",
+    "codes": [
+     "U+261C8"
+    ]
+   },
+   {
+    "ids": "⿰镸𢀩",
+    "codes": [
+     "U+28CBB"
+    ]
+   },
+   {
+    "ids": "⿰骨𢀩",
+    "codes": [
+     "U+29AB3"
+    ]
+   },
+   {
+    "ids": "⿰鹵𢀩",
+    "codes": [
+     "U+2A288"
+    ]
+   },
+   {
+    "ids": "⿰麥𢀩",
+    "codes": [
+     "U+2A380"
+    ]
+   },
+   {
+    "ids": "⿰齒𢀩",
+    "codes": [
+     "U+2A678"
+    ]
+   },
+   {
+    "ids": "⿰𤣩𢀩",
+    "codes": [
+     "U+24AA9"
+    ]
+   },
+   {
+    "ids": "⿰𧾷𢀩",
+    "codes": [
+     "U+281CF"
+    ]
+   },
+   {
+    "ids": "⿱髟𢀩",
+    "codes": [
+     "U+29BF8"
+    ]
+   },
+   {
+    "ids": "⿸疒𢀩",
+    "codes": [
+     "U+24EF8"
+    ]
+   },
+   {
+    "ids": "⿸𢀩齒",
+    "codes": [
+     "U+2A67C"
+    ]
+   }
+  ],
+  "fallback_has_the_ids": false,
+  "verdict": "not encoded: no character of IDS ⿰火𢀩 in the CHISE snapshot, the raw files, the index or its fallback; every IDS that contains the right part has another left or enclosing part (none with fire); the nearest encoded form differs in its right part"
+ },
+ "coverage_before": {
+  "guji-plane0.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+   "sha256": "17ff5107ec2e8e0248ba8e95d3feeea447430f2fe500e4a91a4378ad4fa58081",
+   "sha256_at_head": "17ff5107ec2e8e0248ba8e95d3feeea447430f2fe500e4a91a4378ad4fa58081",
+   "equals_head": true,
+   "bytes": 17279652,
+   "cmap": 30756,
+   "glyph_order": 30852,
+   "units_per_em": 1024,
+   "has_vmtx": true,
+   "has_gsub": true,
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 195
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 30756
+    }
+   ],
+   "maps": {
+    "target": false,
+    "fire": true,
+    "right_part": false,
+    "top": false,
+    "headword": false,
+    "zha": true,
+    "kin": false
+   }
+  },
+  "guji-plane2.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+   "sha256": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+   "sha256_at_head": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+   "equals_head": true,
+   "bytes": 39850136,
+   "cmap": 61237,
+   "glyph_order": 61238,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "has_gsub": false,
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 228
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 173
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 61237
+    }
+   ],
+   "maps": {
+    "target": false,
+    "fire": false,
+    "right_part": true,
+    "top": true,
+    "headword": true,
+    "zha": false,
+    "kin": true
+   }
+  },
+  "guji-planef.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+   "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+   "sha256_at_head": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+   "equals_head": true,
+   "bytes": 26189728,
+   "cmap": 42620,
+   "glyph_order": 42621,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "has_gsub": false,
+   "cmap_subtables": [
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 0,
+     "entries": 255
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 95
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 42620
+    }
+   ],
+   "maps": {
+    "target": false,
+    "fire": false,
+    "right_part": false,
+    "top": false,
+    "headword": false,
+    "zha": false,
+    "kin": false
+   }
+  },
+  "guji-large.ttf": {
+   "path": "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+   "sha256": "249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff",
+   "sha256_at_head": "24daf5f15f468ce14e1f255ddd909617cc4184b9f7225178c3e61b3cda85b99e",
+   "equals_head": false,
+   "bytes": 46638484,
+   "cmap": 49424,
+   "glyph_order": 49427,
+   "units_per_em": 1024,
+   "has_vmtx": false,
+   "has_gsub": true,
+   "cmap_subtables": [
+    {
+     "platform": 0,
+     "encoding": 3,
+     "format": 4,
+     "entries": 24859
+    },
+    {
+     "platform": 0,
+     "encoding": 4,
+     "format": 12,
+     "entries": 49424
+    },
+    {
+     "platform": 1,
+     "encoding": 0,
+     "format": 6,
+     "entries": 11
+    },
+    {
+     "platform": 3,
+     "encoding": 1,
+     "format": 4,
+     "entries": 24859
+    },
+    {
+     "platform": 3,
+     "encoding": 10,
+     "format": 12,
+     "entries": 49424
+    }
+   ],
+   "maps": {
+    "target": false,
+    "fire": true,
+    "right_part": true,
+    "top": true,
+    "headword": true,
+    "zha": true,
+    "kin": false
+   }
+  }
+ },
+ "hidden_forms": {
+  "guji-plane0.ttf": {
+   "gsub": {
+    "features": [
+     "vert"
+    ],
+    "scripts": [
+     "hani"
+    ],
+    "lookups": 1,
+    "substitutions": 71,
+    "touches_the_parts_or_the_headword": []
+   },
+   "glyphs": 30852,
+   "unmapped": 95,
+   "unmapped_nearest_to_the_print": [
+    {
+     "glyph": "glyph01641",
+     "score": 1.671,
+     "width": 279,
+     "height": 293
+    },
+    {
+     "glyph": "glyph00746",
+     "score": 1.748,
+     "width": 441,
+     "height": 427
+    },
+    {
+     "glyph": "glyph30745",
+     "score": 1.765,
+     "width": 278,
+     "height": 276
+    },
+    {
+     "glyph": "glyph30789",
+     "score": 1.781,
+     "width": 145,
+     "height": 136
+    },
+    {
+     "glyph": "glyph00744",
+     "score": 1.811,
+     "width": 736,
+     "height": 663
+    }
+   ],
+   "unmapped_wider_than_100_units": 91
+  },
+  "guji-plane2.ttf": {
+   "gsub": null,
+   "glyphs": 61238,
+   "unmapped": 0,
+   "unmapped_nearest_to_the_print": [],
+   "unmapped_wider_than_100_units": 0
+  },
+  "guji-planef.ttf": {
+   "gsub": null,
+   "glyphs": 42621,
+   "unmapped": 0,
+   "unmapped_nearest_to_the_print": [],
+   "unmapped_wider_than_100_units": 0
+  },
+  "guji-large.ttf": {
+   "gsub": {
+    "features": [
+     "vert"
+    ],
+    "scripts": [
+     "DFLT"
+    ],
+    "lookups": 1,
+    "substitutions": 22,
+    "touches_the_parts_or_the_headword": []
+   },
+   "glyphs": 49427,
+   "unmapped": 0,
+   "unmapped_nearest_to_the_print": [],
+   "unmapped_wider_than_100_units": 0
+  }
+ },
+ "files_changed_by_another_session": {
+  "fonts": [
+   "guji-large.ttf"
+  ],
+  "note": "these working files differ from HEAD although this event has not written anything yet: another session is at work on them (not this event's scope; this event writes plane0 only)"
+ },
+ "unmapped_figures": {
+  "guji-plane0.ttf": "figures/ue741/unmapped-nearest-plane0.png"
+ },
+ "unmapped_reading": "the two nearest unmapped glyphs of plane0 (glyph01641 1.671, glyph00746 1.748) are geometric symbols — a thick ring, a circle with a bar, a thin ring, a solid disk — no characters; the others are farther (figures/ue741/unmapped-nearest-plane0.png)",
+ "scope": {
+  "write": [
+   "apps/guji-preview-grid/public/fonts/guji-plane0.ttf"
+  ],
+  "not_written": [
+   "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+   "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+   "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+   "system fonts"
+  ]
+ }
+}

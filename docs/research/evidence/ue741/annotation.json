@@ -1,0 +1,133 @@
+{
+ "event": "ue741",
+ "generated_at": "2026-12-08T10:43:55+08:00",
+ "page": 3209,
+ "file": "datasets/kangxi-gold/annotations/3209.gj",
+ "status": "draft",
+ "authorization": "用户 2026-12-08：「處理3209頁草稿生僻字〈火𢀩〉」（附草稿文字与原刻截图）",
+ "event_name": "script.descriptive-chars",
+ "glyph_font": {
+  "U+E741": "guji-plane0.ttf"
+ },
+ "before_sha256": "d495eb5a67850035ddf01543bc19c0ce6a41b0827c51fe61bbb336bdf3290537",
+ "after_sha256": "b4ff68246e5bf322e3c1a3434ac46fc988b327b5ba898be0bf1d07a385ff1cb7",
+ "bytes_before": 1578,
+ "bytes_after": 1558,
+ "chars_before": 560,
+ "chars_after": 554,
+ "replacements": [
+  {
+   "n": 1,
+   "line_1based": 24,
+   "column_1based": 31,
+   "before": "〈火𢀩〉",
+   "after": "",
+   "before_display": "〈火𢀩〉",
+   "after_display": "U+E741",
+   "codepoint": "U+E741",
+   "ids": "⿰火𢀩",
+   "reading": "《正字通》云：同 [the form]，俗省",
+   "lines_before": [
+    "爲二字者，非。《正字通》云：同〈火𢀩〉，俗省。考說文古㷢不作〈"
+   ],
+   "lines_after": [
+    "爲二字者，非。《正字通》云：同，俗省。考說文古㷢不作"
+   ]
+  },
+  {
+   "n": 2,
+   "line_1based": 24,
+   "column_1based": 31,
+   "before": "〈⏎火𢀩〉",
+   "after": "⏎",
+   "before_display": "〈火𢀩〉 (cut by the draft's line break after 「〈」)",
+   "after_display": "line break + U+E741",
+   "codepoint": "U+E741",
+   "ids": "⿰火𢀩",
+   "reading": "考說文古㷢不作 [the form]。《正字通》亦非",
+   "lines_before": [
+    "爲二字者，非。《正字通》云：同〈火𢀩〉，俗省。考說文古㷢不作〈",
+    "火𢀩〉。《正字通》亦非。*又字彙於𤈩註卽云楚宜切，音差。而㷢"
+   ],
+   "lines_after": [
+    "爲二字者，非。《正字通》云：同，俗省。考說文古㷢不作",
+    "。《正字通》亦非。*又字彙於𤈩註卽云楚宜切，音差。而㷢"
+   ]
+  }
+ ],
+ "ops": [
+  {
+   "from": 305,
+   "to": 310,
+   "insert": ""
+  },
+  {
+   "from": 317,
+   "to": 323,
+   "insert": "\n"
+  }
+ ],
+ "lines_kept": "as they were: the second form is cut by a line break, and ⏎ + the code point keeps that break (see the module docstring)",
+ "history": {
+  "file": "datasets/kangxi-gold/edit-history/3209.jsonl",
+  "exists": true,
+  "records": 15,
+  "last_hash": "d495eb5a67850035ddf01543bc19c0ce6a41b0827c51fe61bbb336bdf3290537",
+  "chain_matches_file": true,
+  "last_events": [
+   "baseline",
+   "input.paste",
+   "input.type",
+   "input.type",
+   "input.type",
+   "input.star-confirm",
+   "text",
+   "input.format-truncate",
+   "input.paste",
+   "undo",
+   "input.paste",
+   "input.type",
+   "delete.forward",
+   "input.type",
+   "input.type"
+  ]
+ },
+ "applied": {
+  "at": "2026-12-08T10:44:16+08:00",
+  "records_appended": [
+   "edit"
+  ],
+  "git_status_at_write": [
+   "??",
+   "??"
+  ],
+  "note": "the page and its history are the add workflow's files, not yet in git: they stay in the working tree with this change"
+ },
+ "verification": {
+  "at": "2026-12-08T10:44:17+08:00",
+  "file_equals_plan": true,
+  "history_replays_to_file": true,
+  "records": 16,
+  "script_records": 1,
+  "ops_of_last_script_record": [
+   {
+    "from": 305,
+    "to": 310,
+    "insert": ""
+   },
+   {
+    "from": 317,
+    "to": 323,
+    "insert": "\n"
+   }
+  ],
+  "code_points_in_file": 2,
+  "brackets_left": 0,
+  "edit_history_py": {
+   "command": "python3 -I datasets/kangxi-gold/scripts/edit_history.py --pages 3209",
+   "exit": 0,
+   "output": "@3209  记录 16（基线 1 · 改动 14 · 全文 1）  事件 input.type×6 input.paste×3 input.star-confirm×1 input.format-truncate×1 undo×1 delete.forward×1 script.descriptive-chars×1  插入 10 替换 3 删除 2  全文来源 format×1"
+  },
+  "all_passed": true
+ }
+}

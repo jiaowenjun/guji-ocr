@@ -1,0 +1,179 @@
+{
+ "event": "ue741",
+ "spec": "docs/font-replenishment-spec.md §4.3",
+ "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+ "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.17ff5107ec2e8e0248ba8e95d3feeea447430f2fe500e4a91a4378ad4fa58081.ttf",
+ "target": "U+E741",
+ "ids": "⿰火𢀩",
+ "checks": {
+  "backup_is_the_audited_file": true,
+  "sha256_after": "bc233dc23c0c5ca2d6edb4a4cfc779b54329931305de9b3477a1b3107c7beb96",
+  "sha256_after_is_the_written_one": true,
+  "bytes_before": 17279652,
+  "bytes_after": 17280456,
+  "cmap_before": 30756,
+  "cmap_after": 30757,
+  "glyph_order_before": 30852,
+  "glyph_order_after": 30853,
+  "added_code_points": [
+   "U+E741"
+  ],
+  "added_are_exactly_the_target": true,
+  "glyph_order_is_old_plus_the_new_name": true,
+  "existing_glyphs_byte_identical": true,
+  "existing_metrics_identical": true,
+  "existing_cmap_entries_kept": true,
+  "tables_before_and_after_the_same_set": true,
+  "tables_whose_bytes_changed": [
+   "cmap",
+   "glyf",
+   "head",
+   "hmtx",
+   "loca",
+   "maxp",
+   "vmtx"
+  ],
+  "only_insertion_tables_changed": true,
+  "head_differs_in_checkSumAdjustment_only": true,
+  "cmap_subtables_unchanged_in_kind": true,
+  "num_glyphs_equals_order": true,
+  "units_per_em": 1024,
+  "font_wide_tables_unchanged": true,
+  "glyph_in_font_is_the_frozen_outline": true,
+  "compiled_sha256": "afcf8b8b6f6be3e18f8b27f64cbbb31eaddaf213dbabf3db9813c0aab54142ee",
+  "compiled_bytes_carry_the_frozen_hash": true,
+  "replay_from_backup_and_frozen_recipe_identical": true,
+  "frozen_recipe_is_the_reviewed_package": true,
+  "recipe_describes_the_target": true,
+  "donors": {
+   "plane0 U+3DA4": {
+    "glyph": "uni3DA4",
+    "still_the_hashed_glyph": true
+   },
+   "apps/guji-preview-grid/public/fonts/guji-plane2.ttf": {
+    "font_unchanged_since_the_audit": true,
+    "U+21F91": {
+     "glyph": "u21F91",
+     "still_the_hashed_glyph": true
+    }
+   }
+  },
+  "donors_unchanged": true,
+  "metrics": {
+   "hmtx": [
+    1024,
+    36
+   ],
+   "vmtx": [
+    1024,
+    26
+   ]
+  },
+  "metrics_are_the_recipe_s": true,
+  "dry_run_and_write_made_the_same_bytes": true,
+  "box": [
+   36,
+   -111,
+   1004,
+   844
+  ],
+  "gate": {
+   "chamfer_recomputed": 3.682,
+   "chamfer_by_the_tool": 3.682,
+   "chamfer_gate": 4.0
+  },
+  "gate_held": true,
+  "gate_recomputation_agrees": true,
+  "raster_220": {
+   "font_ink_box": [
+    213,
+    210
+   ],
+   "package_ink_box": [
+    212,
+    210
+   ],
+   "iou_as_cut": 0.8062,
+   "best_iou": 0.9753,
+   "best_shift": [
+    1,
+    0
+   ],
+   "iou_min": 0.95,
+   "shift_max": 2
+  },
+  "raster_220_agrees_with_the_package": true,
+  "registry": {
+   "version": 1,
+   "history_events": 1,
+   "operation": "insert",
+   "history_result_is_the_tool_record": true,
+   "source_is_the_frozen_recipe": true,
+   "verify_image": "tools/fonts/sources/e741-scan-mask.png"
+  },
+  "registry_entry_at_version_1_with_one_insert": true,
+  "entries_sharing_the_font": 51,
+  "their_baselines_point_at_the_new_file": true,
+  "cache_stamp_in_css_is_the_recorded_one": true
+ },
+ "all_passed": true,
+ "tool_results": {
+  "dry_run": [
+   {
+    "name": "e741",
+    "code": "U+E741",
+    "ids": "⿰火𢀩",
+    "mode": "dry-run",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E741 --dry-run",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e741-songti-v1.json",
+     "sha256_before": "17ff5107ec2e8e0248ba8e95d3feeea447430f2fe500e4a91a4378ad4fa58081",
+     "sha256_after": "bc233dc23c0c5ca2d6edb4a4cfc779b54329931305de9b3477a1b3107c7beb96",
+     "bytes_before": 17279652,
+     "bytes_after": 17280456,
+     "chamfer": 3.682,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30756,
+     "cmap_after": 30757,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "干跑通过；字体、注册表和流水均未写入。"
+    ],
+    "stderr": ""
+   }
+  ],
+  "patch_results": [
+   {
+    "name": "e741",
+    "code": "U+E741",
+    "ids": "⿰火𢀩",
+    "mode": "write",
+    "returncode": 0,
+    "cmd": "tools/fonts/guji_pua_patch.py --cp E741 --cache-version e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1",
+    "result": {
+     "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+     "scheme": "compose",
+     "source": "tools/fonts/sources/e741-songti-v1.json",
+     "sha256_before": "17ff5107ec2e8e0248ba8e95d3feeea447430f2fe500e4a91a4378ad4fa58081",
+     "sha256_after": "bc233dc23c0c5ca2d6edb4a4cfc779b54329931305de9b3477a1b3107c7beb96",
+     "bytes_before": 17279652,
+     "bytes_after": 17280456,
+     "chamfer": 3.682,
+     "chamfer_gate": 4.0,
+     "cmap_before": 30756,
+     "cmap_after": 30757,
+     "other_glyphs_and_metrics_unchanged": true
+    },
+    "tail": [
+     "已写入 1 份字体；登记版本 1；机器流水已追加。"
+    ],
+    "stderr": ""
+   }
+  ]
+ },
+ "backup_sha256": "17ff5107ec2e8e0248ba8e95d3feeea447430f2fe500e4a91a4378ad4fa58081"
+}

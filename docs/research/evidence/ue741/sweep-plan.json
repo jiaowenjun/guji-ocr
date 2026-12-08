@@ -1,0 +1,25 @@
+{
+ "A": {
+  "command": "var/venvs/scan-grid/bin/python tools/fonts/guji_font_sweep.py <queries/user-crop.png queries/occ1-scan-original.png queries/occ2-scan-original.png> --donor 火 --donor 𢀩 --top 5 --font apps/guji-preview-grid/public/fonts/guji-planef.ttf --output shape-sweep-A.json --sheet sweep-A --jobs 3",
+  "query_images": {
+   "user_crop": "queries/user-crop.png (the crop the user sent)",
+   "occ1-scan-original": "queries/occ1-scan-original.png = tools/fonts/sources/e741-scan-original.png (prep_crop.py)",
+   "occ2-scan-original": "queries/occ2-scan-original.png (prep_crop.py)",
+   "donors": {
+    "U+706B": "rendered by the tool from guji-plane0.ttf",
+    "U+22029": "rendered by the tool from guji-plane2.ttf"
+   }
+  }
+ },
+ "B": {
+  "command": "var/venvs/scan-grid/bin/python tools/fonts/guji_font_sweep.py <queries/rough-first.png> --top 20 --output shape-sweep-B.json --sheet sweep-B --jobs 3",
+  "query_images": {
+   "rough": "queries/rough-first.png = rough-first/rough.png: the first composition of tools/fonts/ids_font_compose.py for ⿰火𢀩 (both parts as standalone outlines, 火 from plane0 and the right part from plane2, squeezed to fit; nothing adjusted by hand)"
+  }
+ },
+ "B50": {
+  "command": "var/venvs/scan-grid/bin/python tools/fonts/guji_font_sweep.py <queries/rough-first.png queries/occ1-scan-original.png queries/occ2-scan-original.png> --top 50 --font apps/guji-preview-grid/public/fonts/guji-planef.ttf --font apps/guji-preview-grid/public/fonts/guji-plane2.ttf --output shape-sweep-B50.json --sheet sweep-B50 --jobs 3",
+  "query_images": "the same three as A and B",
+  "note": "the assistant's extension, run after the review of A and B; not a checkpoint of the spec"
+ }
+}

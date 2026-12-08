@@ -1,0 +1,170 @@
+{
+ "event": "e741",
+ "page": 3209,
+ "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/06.巳集/06_0168_R.jpg",
+ "page_image_sha256": "de9ab3e6928f988e81f044f88375dc37bca50b92079abb3f73ff6a69f99c353e",
+ "primary": "occ1 (the patcher's verify image)",
+ "sources": {
+  "e741-scan-original.png": {
+   "path": "tools/fonts/sources/e741-scan-original.png",
+   "sha256": "71a91e1d138bbe9886d186e8abf2cadb2bda3fdef49456447a4266b6aa8950f5"
+  },
+  "e741-scan-mask.png": {
+   "path": "tools/fonts/sources/e741-scan-mask.png",
+   "sha256": "9f5241507aba7b751fcc18ae6f02951b206b5df3c399222b8baf2ba80d45ffab"
+  }
+ },
+ "occurrences": [
+  {
+   "n": 1,
+   "name": "occ1",
+   "page": 3209,
+   "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/06.巳集/06_0168_R.jpg",
+   "page_image_sha256": "de9ab3e6928f988e81f044f88375dc37bca50b92079abb3f73ff6a69f99c353e",
+   "box_note": "x: the right minor column of band 4 (the band's box is x 827–1017 by the page's grid; the column's ink runs x 927–1004), so that the character's ink (x 921–1002) stays outside the 15-unit column-segment bands of the extraction rules; y: between the bottom ink of 非 above (y 2154) and the top ink of 俗 below (y 2271); the character's ink is y 2177–2253",
+   "position": "band 4 counting the bands from the right at 0, right minor column, small row 16 of the column counted from the top at 0; the column reads top-down: 音各互見也分爲二字者非正字通云同 [the form] 俗省考說文古㷢",
+   "ink_box_on_original": [
+    925,
+    2176,
+    1003,
+    2254
+   ],
+   "cell_box": [
+    915,
+    2162,
+    1013,
+    2261
+   ],
+   "window_box": [
+    846,
+    2093,
+    1082,
+    2330
+   ],
+   "ink_crop": [
+    922,
+    2173,
+    1006,
+    2257
+   ],
+   "crop_size": [
+    84,
+    84
+   ],
+   "kept_px": 1514,
+   "components": 11,
+   "specks_removed_px": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "solid_line_px_removed": 0,
+   "column_segments_removed_page_x": [],
+   "column_segments_px": 0,
+   "extra_rects_dropped": [],
+   "extra_ink_px": 0,
+   "other_ink_dropped_px": 7808,
+   "otsu_of_window": 120,
+   "scan_original": {
+    "path": "docs/research/evidence/ue741/queries/occ1-scan-original.png",
+    "sha256": "71a91e1d138bbe9886d186e8abf2cadb2bda3fdef49456447a4266b6aa8950f5"
+   },
+   "scan_mask": {
+    "path": "docs/research/evidence/ue741/queries/occ1-scan-mask.png",
+    "sha256": "9f5241507aba7b751fcc18ae6f02951b206b5df3c399222b8baf2ba80d45ffab"
+   }
+  },
+  {
+   "n": 2,
+   "name": "occ2",
+   "page": 3209,
+   "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/06.巳集/06_0168_R.jpg",
+   "page_image_sha256": "de9ab3e6928f988e81f044f88375dc37bca50b92079abb3f73ff6a69f99c353e",
+   "box_note": "x: the left minor column of band 4 (the column's ink runs x 829–906; the character's ink x 827–904); y: between the bottom ink of 作 above (y 878) and the top ink of 正 below (y 995); the character's ink is y 899–972",
+   "position": "band 4 counting the bands from the right at 0, left minor column, small row 2 of the column counted from the top at 0; the column reads top-down: 不作 [the form] 正字通亦非",
+   "ink_box_on_original": [
+    827,
+    899,
+    905,
+    973
+   ],
+   "cell_box": [
+    817,
+    888,
+    915,
+    984
+   ],
+   "window_box": [
+    748,
+    821,
+    984,
+    1051
+   ],
+   "ink_crop": [
+    824,
+    896,
+    908,
+    976
+   ],
+   "crop_size": [
+    84,
+    80
+   ],
+   "kept_px": 1535,
+   "components": 11,
+   "specks_removed_px": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "solid_line_px_removed": 0,
+   "column_segments_removed_page_x": [],
+   "column_segments_px": 0,
+   "extra_rects_dropped": [],
+   "extra_ink_px": 0,
+   "other_ink_dropped_px": 6140,
+   "otsu_of_window": 124,
+   "scan_original": {
+    "path": "docs/research/evidence/ue741/queries/occ2-scan-original.png",
+    "sha256": "ef005e6d1db2efb1b52dd741bcc68de87ec6b0e9eef4ad191ba9e6bd008c1d21"
+   },
+   "scan_mask": {
+    "path": "docs/research/evidence/ue741/queries/occ2-scan-mask.png",
+    "sha256": "377c160d3371ba62097f8cbd820aed6024289d9e7d16e5a8d095358172c190d1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "assembly_log": [
+  "natural extents [440, 685] in room 948",
+  "condensed along x 440→376.0: ink ×0.884, white ×0.2 (stroke-bearing units 421)",
+  "condensed along x 685→572.0: ink ×0.917, white ×0.2 (stroke-bearing units 607)",
+  "split 376|572 chosen among 8 candidates (cost, first part, second part; three best) [(47.1, 376, 572), (47.4, 396, 552), (50.1, 356, 592)]",
+  "gap 20"
+ ],
+ "checks": {
+  "contours": 7,
+  "points": 265,
+  "box": [
+   36,
+   -111,
+   1004,
+   844
+  ],
+  "contour_count_equals_sum_of_parts": true,
+  "inside_preview_box": true,
+  "part_distances": [
+   135.4
+  ],
+  "union_iou": 1.0,
+  "single_part_iou": [
+   0.3502,
+   0.6498
+  ],
+  "chamfer_to_print_gate": 3.707,
+  "chamfer_to_print": 3.606
+ },
+ "verification": {
+  "max_chamfer": 4.0,
+  "chamfer_to_print_gate": 3.707,
+  "note": "与原刻裁片的 chamfer 只作回归绊线（闸值＝本版读数加 0.25 后上取到 0.5），不是字形身份的证明；字形以字体自己的部件形为准，不拟合木刻。"
+ },
+ "components": [
+  {
+   "summary": "左：取 ⿰火夕 的部件形，沿 x 440→376.0",
+   "how": "左：取 ⿰火夕 㶤 U+3DA4（plane0）里这个部件的 2 条轮廓（第 1,2 条，共 3 条），原位原尺寸；同形的有 4 个类比字（试了 5/1060）；沿 x 压缩 440→376.0（承笔画的单位 ×0.884、空白 ×0.2）；平移 (+12, +0)",
+   "box": [
+    36,
+    -105,
+    412,
+    844
+   ],
+   "kind": "form",
+   "source_char": "㶤",
+   "codepoint": "U+3DA4",
+   "source_font": "guji-plane0.ttf",
+   "contours": 2,
+   "analog": {
+    "char": "㶤",
+    "cp": "U+3DA4",
+    "ids": "⿰火夕",
+    "taken": [
+     1,
+     2
+    ],
+    "of": 3,
+    "agreeing": 4
+   }
+  },
+  {
+   "summary": "右：取 ⿰山𢀩 的部件形，沿 x 685→572.0",
+   "how": "右：取 ⿰山𢀩 𡾑 U+21F91（plane2）里这个部件的 5 条轮廓（第 0,2,3,4,5 条，共 6 条），原位原尺寸；同形的有 2 个类比字（试了 14/14）；沿 x 压缩 685→572.0（承笔画的单位 ×0.917、空白 ×0.2）；平移 (+115, +0)",
+   "box": [
+    432,
+    -111,
+    1004,
+    831
+   ],
+   "kind": "form",
+   "source_char": "𡾑",
+   "codepoint": "U+21F91",
+   "source_font": "guji-plane2.ttf",
+   "contours": 5,
+   "analog": {
+    "char": "𡾑",
+    "cp": "U+21F91",
+    "ids": "⿰山𢀩",
+    "taken": [
+     0,
+     2,
+     3,
+     4,
+     5
+    ],
+    "of": 6,
+    "agreeing": 2
+   }
+  }
+ ],
+ "metrics": {
+  "hmtx": [
+   1024,
+   36
+  ],
+  "vmtx": [
+   1024,
+   26
+  ]
+ }
+}

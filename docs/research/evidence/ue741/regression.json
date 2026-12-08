@@ -1,0 +1,371 @@
+{
+ "own_changes": [
+  "apps/guji-preview-grid/public/fonts/guji-plane0.ttf (+1 glyph: U+E741 ⿰火𢀩; 17ff5107… → bc233dc2…)",
+  "apps/guji-preview-grid/src/index.css (cache stamp of plane0, -e741-1; the @font-face comment names the code point)",
+  "apps/guji-preview-grid/src/pua-registry.json (entry U+E741, version 1; the patch tool refreshed the plane0 baseline of the 50 older entries)",
+  "tools/fonts/sources/e741-scan-original.png, e741-scan-mask.png, e741-songti-v1.json",
+  "datasets/kangxi-gold/annotations/3209.gj (an untracked new page of the add workflow; 2 replacements, still a draft)",
+  "datasets/kangxi-gold/edit-history/3209.jsonl (untracked; 1 record appended)",
+  "docs/font-changelog.md, docs/font-operations.md, docs/README.md, docs/research/evidence/README.md, apps/guji-preview-grid/README.md",
+  "docs/research/2026-12-08-U+E741火𢀩补录报告.md, docs/research/evidence/ue741/, docs/research/figures/ue741/",
+  "not touched: manifest.json, the other three fonts, ids-font-tools (its plane0 range U+E701-E864 already covers E741), the app's TypeScript"
+ ],
+ "baseline_failed_pages": [
+  "1111.gj",
+  "1604.gj",
+  "1740.gj"
+ ],
+ "own_page": "3209.gj",
+ "baseline_note": "1111／1604／1740 三页的失败在 HEAD 的导出上同样出现（2026-12-06、2026-12-07 两次 regression.json 记的），是既有问题；点名其他页的失败记在 app_tests.other_pages（加页流程未入库的新页，不是本事件的）。都没有修",
+ "note": "全量回归跑的时候（见 ran_at），工作区里还有另一会话对大字字体的未提交写入（U+28AF9，其后已入库）和加页流程的新页；之后每次重跑在 reruns 里记着当时工作区里不是本事件的已跟踪改动。本事件自己的改动见 own_changes。原始输出在 logs/<event>/。",
+ "json": {
+  "scope": [
+   "apps/guji-preview-grid/src/pua-registry.json",
+   "tools/fonts/sources/*.json",
+   "ue741/**/*.json|jsonl",
+   "datasets/kangxi-gold/edit-history/*.jsonl"
+  ],
+  "files": 2724,
+  "jsonl_records": 15049,
+  "bad": [],
+  "passed": true
+ },
+ "diff_check": {
+  "tracked": {
+   "command": "git diff --check -- . :!*.ttf",
+   "exit": 0,
+   "seconds": 0.1,
+   "log": "logs/ue741/git-diff-check.log"
+  },
+  "untracked_files": 822,
+  "untracked_scope": "scripts, records, figures and documents of the event that are not in git yet, and the edit histories of pages not in git yet (gj/*.diff are diffs and exempt)",
+  "untracked_problems": [],
+  "passed": true
+ },
+ "codepoints": {
+  "strict_files": 46,
+  "non_bmp": {
+   "U+21F91": {
+    "count": 11,
+    "files": [
+     "build-log.json",
+     "e741-songti-v1.json",
+     "pua-registry.json[E741]",
+     "recipe.json"
+    ],
+    "allowed": "this event is about it"
+   },
+   "U+22029": {
+    "count": 77,
+    "files": [
+     "annotation.json",
+     "build-log.json",
+     "dry-run.jsonl",
+     "e741-songti-v1.json",
+     "patch-results.jsonl",
+     "patch-verification.json",
+     "pua-registry.json[E741]",
+     "recipe.json",
+     "regression.json",
+     "request.json",
+     "result.json",
+     "sweep-plan.json"
+    ],
+    "allowed": "this event is about it"
+   },
+   "U+24229": {
+    "count": 10,
+    "files": [
+     "annotation.json",
+     "e741-songti-v1.json",
+     "pua-registry.json[E741]",
+     "recipe.json"
+    ],
+    "allowed": "this event is about it"
+   },
+   "U+243EF": {
+    "count": 3,
+    "files": [
+     "pua-registry.json[E741]"
+    ],
+    "allowed": "this event is about it"
+   }
+  },
+  "unexpected": [],
+  "script_literals": {},
+  "quoting_files": [
+   "audit.json",
+   "forms.json",
+   "shape-sweep-A.json",
+   "shape-sweep-B.json",
+   "shape-sweep-B50.json",
+   "sweep-review.json",
+   "docs_sync.py",
+   "print_views.py"
+  ],
+  "css_names_slot": true,
+  "page": {
+   "file": "3209.gj",
+   "pua_characters": [
+    "U+E741"
+   ],
+   "count": 2,
+   "descriptive_marks_left": 0
+  },
+  "passed": true
+ },
+ "summary": {
+  "tools_tests": true,
+  "app_tests": true,
+  "lint": true,
+  "build": true,
+  "ids_font_tools": true,
+  "dataset_verifier": true,
+  "json": true,
+  "diff_check": true,
+  "codepoints": true
+ },
+ "all_steps_ran": true,
+ "all_passed": true,
+ "reruns": [
+  {
+   "steps": [
+    "json",
+    "diff",
+    "cp"
+   ],
+   "at": "2026-12-08T10:48:44+08:00",
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  },
+  {
+   "steps": [
+    "json",
+    "diff",
+    "cp"
+   ],
+   "at": "2026-12-08T11:22:09+08:00",
+   "other_tracked_changes": [],
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  },
+  {
+   "steps": [
+    "diff",
+    "cp"
+   ],
+   "at": "2026-12-08T11:22:27+08:00",
+   "other_tracked_changes": [],
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  },
+  {
+   "steps": [
+    "cp"
+   ],
+   "at": "2026-12-08T11:23:12+08:00",
+   "other_tracked_changes": [],
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  },
+  {
+   "steps": [
+    "cp"
+   ],
+   "at": "2026-12-08T11:23:43+08:00",
+   "other_tracked_changes": [],
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  },
+  {
+   "steps": [
+    "diff",
+    "cp"
+   ],
+   "at": "2026-12-08T11:30:50+08:00",
+   "other_tracked_changes": [],
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  },
+  {
+   "steps": [
+    "diff",
+    "cp"
+   ],
+   "at": "2026-12-08T11:31:39+08:00",
+   "other_tracked_changes": [],
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  },
+  {
+   "steps": [
+    "diff",
+    "cp"
+   ],
+   "at": "2026-12-08T11:32:43+08:00",
+   "other_tracked_changes": [],
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  },
+  {
+   "steps": [
+    "json",
+    "diff",
+    "cp"
+   ],
+   "at": "2026-12-08T14:19:37+08:00",
+   "other_tracked_changes": [],
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  }
+ ],
+ "ran_at": "2026-12-08T10:49:10+08:00",
+ "tools_tests": {
+  "command": "/Users/jwj/workspace/guji-ocr/var/venvs/scan-grid/bin/python -m unittest discover -s tools/tests",
+  "exit": 0,
+  "seconds": 257.0,
+  "log": "logs/ue741/tools-tests.log",
+  "ran": 631,
+  "result": "OK",
+  "passed": true
+ },
+ "app_tests": {
+  "command": "pnpm --dir apps/guji-preview-grid test",
+  "exit": 1,
+  "seconds": 50.1,
+  "log": "logs/ue741/app-tests.log",
+  "failed": [
+   {
+    "test": "test/comment-out.spec.ts",
+    "case": "语料页上任意位置注释之后 > 1111.gj 第 20 行第 1 字处",
+    "assertion": "AssertionError: expected '@1111\\n\\n【楚語】楚靈王出亡，\\n涓人疇枕之以墣。\\n#墤\\n同\\…' to be '@1111\\n\\n【楚語】楚靈王出亡，\\n涓人疇枕之以墣。\\n#墤\\n同\\…' // Object.is equality"
+   },
+   {
+    "test": "test/comment-out.spec.ts",
+    "case": "语料页上任意位置注释之后 > 1604.gj 第 32 行第 2 字处",
+    "assertion": "AssertionError: expected [ { page: 1604, cols: 18, …(2) } ] to deeply equal [ { page: 1604, cols: 16, …(2) } ]"
+   },
+   {
+    "test": "test/comment-out.spec.ts",
+    "case": "语料页上任意位置注释之后 > 1740.gj 第 22 行第 2 字处",
+    "assertion": "AssertionError: expected [ { page: 1740, cols: 18, …(2) } ] to deeply equal [ { page: 1740, cols: 16, …(2) } ]"
+   },
+   {
+    "test": "test/comment-out.spec.ts",
+    "case": "语料页上任意位置注释之后 > 2862.gj 第 17 行第 2 字处",
+    "assertion": "AssertionError: expected [ { page: 2862, cols: 18, …(2) } ] to deeply equal [ { page: 2862, cols: 16, …(2) } ]"
+   }
+  ],
+  "files": "Test Files  1 failed | 56 passed (57)",
+  "tests": "Tests  4 failed | 18520 passed (18524)",
+  "known_failures": [
+   {
+    "test": "test/comment-out.spec.ts",
+    "case": "语料页上任意位置注释之后 > 1111.gj 第 20 行第 1 字处",
+    "assertion": "AssertionError: expected '@1111\\n\\n【楚語】楚靈王出亡，\\n涓人疇枕之以墣。\\n#墤\\n同\\…' to be '@1111\\n\\n【楚語】楚靈王出亡，\\n涓人疇枕之以墣。\\n#墤\\n同\\…' // Object.is equality"
+   },
+   {
+    "test": "test/comment-out.spec.ts",
+    "case": "语料页上任意位置注释之后 > 1604.gj 第 32 行第 2 字处",
+    "assertion": "AssertionError: expected [ { page: 1604, cols: 18, …(2) } ] to deeply equal [ { page: 1604, cols: 16, …(2) } ]"
+   },
+   {
+    "test": "test/comment-out.spec.ts",
+    "case": "语料页上任意位置注释之后 > 1740.gj 第 22 行第 2 字处",
+    "assertion": "AssertionError: expected [ { page: 1740, cols: 18, …(2) } ] to deeply equal [ { page: 1740, cols: 16, …(2) } ]"
+   }
+  ],
+  "other_pages": [
+   {
+    "test": "test/comment-out.spec.ts",
+    "case": "语料页上任意位置注释之后 > 2862.gj 第 17 行第 2 字处",
+    "assertion": "AssertionError: expected [ { page: 2862, cols: 18, …(2) } ] to deeply equal [ { page: 2862, cols: 16, …(2) } ]"
+   }
+  ],
+  "new_failures": [],
+  "passed": true,
+  "passed_note": "passed = no failure beyond the baseline pages; a timeout of the full-corpus test counts as none when its spec passes rerun alone"
+ },
+ "lint": {
+  "command": "npm --prefix apps/guji-preview-grid run lint",
+  "exit": 0,
+  "seconds": 0.5,
+  "log": "logs/ue741/lint.log",
+  "result": "Found 6 warnings and 0 errors.",
+  "warning_files": [
+   "src/components/dataset/use-scan-grid.ts",
+   "src/components/frame-review/FrameReview.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/use-toolbar-slot.ts"
+  ],
+  "passed": true
+ },
+ "build": {
+  "command": "pnpm --dir apps/guji-preview-grid build",
+  "exit": 0,
+  "seconds": 3.2,
+  "log": "logs/ue741/app-build.log",
+  "dist_css": [
+   "index-Bjy9Bx8L.css"
+  ],
+  "plane0_stamp_in_dist_css": true,
+  "passed": true
+ },
+ "ids_font_tools": {
+  "tests": {
+   "command": "npm --prefix apps/ids-font-tools/web test",
+   "exit": 0,
+   "seconds": 2.3,
+   "log": "logs/ue741/ids-font-tools-test.log"
+  },
+  "build": {
+   "command": "npm --prefix apps/ids-font-tools/web run build",
+   "exit": 0,
+   "seconds": 39.2,
+   "log": "logs/ue741/ids-font-tools-build.log"
+  },
+  "plane0_has_slot": true,
+  "passed": true
+ },
+ "dataset_verifier": {
+  "command": "python3 -I /Users/jwj/workspace/guji-ocr/datasets/kangxi-gold/scripts/verify_dataset.py --root /tmp/dc-3209/ds-snapshot",
+  "exit": 1,
+  "seconds": 65.6,
+  "log": "logs/ue741/verify-dataset-snapshot.log",
+  "snapshot": {
+   "taken_at": "2026-12-08T10:55:09+08:00",
+   "pages": 3218,
+   "listed_without_file": [],
+   "dir": "/tmp/dc-3209/ds-snapshot"
+  },
+  "parser": {
+   "exit": 0,
+   "pages": 3218,
+   "log": "logs/ue741/derive-snapshot.log"
+  },
+  "live_attempts": [
+   {
+    "exit": 0,
+    "pages": 3218,
+    "changed": [],
+    "seconds": 4.6,
+    "log": "logs/ue741/derive-live.log"
+   }
+  ],
+  "failures": 313,
+  "categories": {
+   "empty derived text": 313
+  },
+  "one_line_pages": 313,
+  "other_failures": [],
+  "tail": [
+   "✗ 3461: empty derived text",
+   "✗ 3462: empty derived text",
+   "✗ 3463: empty derived text"
+  ],
+  "passed": true,
+  "passed_note": "passed = the production parser ran over the snapshot of the whole page list and the verifier reports nothing but \"empty derived text\", once per one-line page; the verifier exits 1 for those blank pages"
+ },
+ "vitest_timeout_rerun": {
+  "command": "pnpm --dir apps/guji-preview-grid exec vitest run test/format-document.spec.ts",
+  "exit": 0,
+  "seconds": 36.8,
+  "log": "logs/ue741/vitest-timeout-rerun.log",
+  "tests": "Tests  3241 passed (3241)",
+  "sample_pages_test": [
+   "✓ 样例 17 页全文 1721ms"
+  ],
+  "passed": true
+ }
+}

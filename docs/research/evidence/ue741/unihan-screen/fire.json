@@ -1,0 +1,332 @@
+{
+ "query": "queries/occ1-scan-original.png",
+ "ruler": "guji_pua_patch.norm_ink (128 grid) + chamfer; HanaMin A/B at 220 px",
+ "unihan_file": "var/unihan/Unihan_IRGSources.txt",
+ "unihan_file_sha256": "e2c484cd22b54f7e0ce896ebb02f33e092b92325accf0fd55e0e14e3863869eb",
+ "rule": "left 45% of the ink against the left 45% of the printed cell, normalized with the same ruler",
+ "left_distances_of_the_nearest_40": [
+  2.187,
+  2.198,
+  2.282,
+  2.318,
+  2.357,
+  2.367,
+  2.435,
+  2.469,
+  2.524,
+  2.548,
+  2.548,
+  2.549,
+  2.557,
+  2.56,
+  2.57,
+  2.574,
+  2.63,
+  2.655,
+  2.659,
+  2.67,
+  2.677,
+  2.69,
+  2.698,
+  2.713,
+  2.715,
+  2.731,
+  2.733,
+  2.748,
+  2.749,
+  2.757,
+  2.759,
+  2.762,
+  2.77,
+  2.776,
+  2.78,
+  2.785,
+  2.801,
+  2.803,
+  2.804,
+  2.812
+ ],
+ "drawn": 2293,
+ "top40": [
+  {
+   "code": "U+24208",
+   "rs": 6,
+   "chamfer": 2.581,
+   "left_against_the_printed_fire": 2.187,
+   "rank_by_distance": 104
+  },
+  {
+   "code": "U+070C9",
+   "rs": 6,
+   "chamfer": 2.662,
+   "left_against_the_printed_fire": 2.198,
+   "rank_by_distance": 213
+  },
+  {
+   "code": "U+244EC",
+   "rs": 24,
+   "chamfer": 2.129,
+   "left_against_the_printed_fire": 2.282,
+   "rank_by_distance": 1
+  },
+  {
+   "code": "U+2C29B",
+   "rs": 8,
+   "chamfer": 2.513,
+   "left_against_the_printed_fire": 2.318,
+   "rank_by_distance": 56
+  },
+  {
+   "code": "U+2DD1A",
+   "rs": 5,
+   "chamfer": 3.085,
+   "left_against_the_printed_fire": 2.357,
+   "rank_by_distance": 950
+  },
+  {
+   "code": "U+244EA",
+   "rs": 24,
+   "chamfer": 2.252,
+   "left_against_the_printed_fire": 2.367,
+   "rank_by_distance": 7
+  },
+  {
+   "code": "U+24480",
+   "rs": 16,
+   "chamfer": 2.922,
+   "left_against_the_printed_fire": 2.435,
+   "rank_by_distance": 654
+  },
+  {
+   "code": "U+070CF",
+   "rs": 6,
+   "chamfer": 2.935,
+   "left_against_the_printed_fire": 2.469,
+   "rank_by_distance": 675
+  },
+  {
+   "code": "U+24309",
+   "rs": 10,
+   "chamfer": 2.503,
+   "left_against_the_printed_fire": 2.524,
+   "rank_by_distance": 52
+  },
+  {
+   "code": "U+2C2E0",
+   "rs": 21,
+   "chamfer": 2.206,
+   "left_against_the_printed_fire": 2.548,
+   "rank_by_distance": 4
+  },
+  {
+   "code": "U+03DFC",
+   "rs": 12,
+   "chamfer": 2.763,
+   "left_against_the_printed_fire": 2.548,
+   "rank_by_distance": 361
+  },
+  {
+   "code": "U+243AB",
+   "rs": 12,
+   "chamfer": 2.267,
+   "left_against_the_printed_fire": 2.549,
+   "rank_by_distance": 8
+  },
+  {
+   "code": "U+24405",
+   "rs": 13,
+   "chamfer": 2.515,
+   "left_against_the_printed_fire": 2.557,
+   "rank_by_distance": 58
+  },
+  {
+   "code": "U+24453",
+   "rs": 15,
+   "chamfer": 3.433,
+   "left_against_the_printed_fire": 2.56,
+   "rank_by_distance": 1436
+  },
+  {
+   "code": "U+2C2E1",
+   "rs": 24,
+   "chamfer": 2.143,
+   "left_against_the_printed_fire": 2.57,
+   "rank_by_distance": 2
+  },
+  {
+   "code": "U+03DCA",
+   "rs": 8,
+   "chamfer": 2.786,
+   "left_against_the_printed_fire": 2.574,
+   "rank_by_distance": 399
+  },
+  {
+   "code": "U+2C2D6",
+   "rs": 15,
+   "chamfer": 2.814,
+   "left_against_the_printed_fire": 2.63,
+   "rank_by_distance": 449
+  },
+  {
+   "code": "U+243B4",
+   "rs": 12,
+   "chamfer": 2.795,
+   "left_against_the_printed_fire": 2.655,
+   "rank_by_distance": 410
+  },
+  {
+   "code": "U+24398",
+   "rs": 11,
+   "chamfer": 2.475,
+   "left_against_the_printed_fire": 2.659,
+   "rank_by_distance": 42
+  },
+  {
+   "code": "U+24440",
+   "rs": 14,
+   "chamfer": 2.792,
+   "left_against_the_printed_fire": 2.67,
+   "rank_by_distance": 407
+  },
+  {
+   "code": "U+2AE66",
+   "rs": 11,
+   "chamfer": 2.516,
+   "left_against_the_printed_fire": 2.677,
+   "rank_by_distance": 59
+  },
+  {
+   "code": "U+243F4",
+   "rs": 12,
+   "chamfer": 2.813,
+   "left_against_the_printed_fire": 2.69,
+   "rank_by_distance": 444
+  },
+  {
+   "code": "U+243B5",
+   "rs": 12,
+   "chamfer": 2.646,
+   "left_against_the_printed_fire": 2.698,
+   "rank_by_distance": 189
+  },
+  {
+   "code": "U+2426D",
+   "rs": 8,
+   "chamfer": 2.754,
+   "left_against_the_printed_fire": 2.713,
+   "rank_by_distance": 340
+  },
+  {
+   "code": "U+2DDA7",
+   "rs": 18,
+   "chamfer": 2.704,
+   "left_against_the_printed_fire": 2.715,
+   "rank_by_distance": 258
+  },
+  {
+   "code": "U+24271",
+   "rs": 8,
+   "chamfer": 2.689,
+   "left_against_the_printed_fire": 2.731,
+   "rank_by_distance": 247
+  },
+  {
+   "code": "U+244DE",
+   "rs": 21,
+   "chamfer": 2.765,
+   "left_against_the_printed_fire": 2.733,
+   "rank_by_distance": 362
+  },
+  {
+   "code": "U+2433D",
+   "rs": 10,
+   "chamfer": 2.601,
+   "left_against_the_printed_fire": 2.748,
+   "rank_by_distance": 126
+  },
+  {
+   "code": "U+2446A",
+   "rs": 15,
+   "chamfer": 2.776,
+   "left_against_the_printed_fire": 2.749,
+   "rank_by_distance": 384
+  },
+  {
+   "code": "U+2DD59",
+   "rs": 9,
+   "chamfer": 2.786,
+   "left_against_the_printed_fire": 2.757,
+   "rank_by_distance": 400
+  },
+  {
+   "code": "U+07109",
+   "rs": 7,
+   "chamfer": 2.752,
+   "left_against_the_printed_fire": 2.759,
+   "rank_by_distance": 336
+  },
+  {
+   "code": "U+071AC",
+   "rs": 11,
+   "chamfer": 3.003,
+   "left_against_the_printed_fire": 2.762,
+   "rank_by_distance": 795
+  },
+  {
+   "code": "U+2C2D2",
+   "rs": 14,
+   "chamfer": 2.493,
+   "left_against_the_printed_fire": 2.77,
+   "rank_by_distance": 51
+  },
+  {
+   "code": "U+24342",
+   "rs": 10,
+   "chamfer": 2.753,
+   "left_against_the_printed_fire": 2.776,
+   "rank_by_distance": 338
+  },
+  {
+   "code": "U+2DD3E",
+   "rs": 8,
+   "chamfer": 3.116,
+   "left_against_the_printed_fire": 2.78,
+   "rank_by_distance": 1008
+  },
+  {
+   "code": "U+07207",
+   "rs": 15,
+   "chamfer": 2.848,
+   "left_against_the_printed_fire": 2.785,
+   "rank_by_distance": 504
+  },
+  {
+   "code": "U+2C29F",
+   "rs": 8,
+   "chamfer": 2.579,
+   "left_against_the_printed_fire": 2.801,
+   "rank_by_distance": 101
+  },
+  {
+   "code": "U+244DC",
+   "rs": 21,
+   "chamfer": 2.527,
+   "left_against_the_printed_fire": 2.803,
+   "rank_by_distance": 65
+  },
+  {
+   "code": "U+24360",
+   "rs": 11,
+   "chamfer": 2.839,
+   "left_against_the_printed_fire": 2.804,
+   "rank_by_distance": 492
+  },
+  {
+   "code": "U+242CE",
+   "rs": 9,
+   "chamfer": 2.94,
+   "left_against_the_printed_fire": 2.812,
+   "rank_by_distance": 682
+  }
+ ]
+}
