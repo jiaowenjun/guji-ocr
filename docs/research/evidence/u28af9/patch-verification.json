@@ -427,5 +427,16 @@
   "browser": {
     "ran_at": "2026-12-08T10:38:42+08:00",
     "conclusion": "@3514 只读验收：GujiLarge 单族探针 target_GujiLarge=true——U+28AF9 真墨 3739 px／bbox 96×99（空码位对照 U+E7FF 同法 671 px 豆腐框；plane2 同码宋体 2450 px 旁参）；大字行＝玪、琴、𨪖、⟨28AF9⟩、𤫍、珡、𩰔（整行在位）；字头 琴 2267 px、兄弟 𨪖 3454 px；编辑器第 23 行＝𨪖𨫹𤫍（盘上「？」→U+28AF9 替换已生效）；页面头「与数据集一致」、重置钮灰、零运行时错误；3514.gj sha256 验收前后一致（只读自证）。"
+  },
+  "git_commits": {
+    "font_and_evidence": "40a73ebba4546496e78759703a2fc1b4c7f97bd2",
+    "message": "feat(font): add U+28AF9 𨫹 from the station's K0000 head SVG",
+    "backfill": "本回填提交（按惯例不自引）",
+    "pushed": false
+  },
+  "engineering_regression": {
+    "workspace_snapshot": "tsc／oxlint 0 错误（6 条既有警告）；vitest 18,524 项中 18,520 过——未过＝comment-out @1111／@1604／@1740 基点既有＋@2862（并行会话未入库新页）",
+    "candidate_tree": "git archive HEAD 056e6a57＋仅本次改动：vitest 14,614 项中 14,611 过（未过仅同三基点既有；@2862 不出现＝未跟踪新页）；tsc／构建过，dist 内 guji-large.ttf sha256＝生产 249db1da…",
+    "tools_tests": "scan-grid venv（unittest，仓库根在 PYTHONPATH）631 条全过；git diff --check 通过"
   }
 }
