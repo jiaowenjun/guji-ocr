@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-09T09:51:21+08:00",
+  "page": 910,
+  "source": "datasets/kangxi-gold/annotations/0910.gj",
+  "history": "datasets/kangxi-gold/edit-history/0910.jsonl",
+  "source_before": "1888cfc95d618c51f6068f4754fe5f70a0f0307a2a8e55628862b85257b770ba",
+  "source_after": "49b5b6ca29953858782b5d4ce3d601f9ced2a2527681d41b956b9daf297b2147",
+  "history_before": "468b8622076d35776b686886e16dc5103c3b7a87cba56d6c99d26aaaccf1081f",
+  "history_after": "df900b856ec5d0f7ead69a433bcbdfe5d069475e0981388c145a8cd918aa65b9",
+  "begin_line": 24,
+  "end_line": 25,
+  "before": "書作𠵁。𠵁字作<周\n下口>。",
+  "after": "書作\n。",
+  "reason": "原刻在「書作」後只有一個周下口字格。站方以兩個字頭和描述代錄該字格。",
+  "record": {
+    "v": 1,
+    "k": "edit",
+    "t": 1796781081555,
+    "event": "script.p0910-source-glyph",
+    "ops": [
+      {
+        "from": 154,
+        "to": 167,
+        "insert": "\n"
+      }
+    ],
+    "hash": "49b5b6ca29953858782b5d4ce3d601f9ced2a2527681d41b956b9daf297b2147"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "inputs": {
+    "apps/guji-preview-grid/public/fonts/guji-plane0.ttf": {
+      "sha256": "3624ade2122fd0dafd40cf3591480735f64309b54daa621a48c4f632b5b79a8f",
+      "bytes": 17292440
+    },
+    "apps/guji-preview-grid/public/fonts/guji-planef.ttf": {
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "bytes": 26189728
+    },
+    "apps/guji-preview-grid/public/fonts/guji-plane2.ttf": {
+      "sha256": "09c43dcbabcb775951303bba3a1c720e1b96a656513960fcc91c83c7d662caa4",
+      "bytes": 39851608
+    },
+    "apps/guji-preview-grid/public/fonts/guji-large.ttf": {
+      "sha256": "d8114c7d09d2be87309d151b15bd3c52e0ecd2fc84fa782953fb47ff7ccd77bb",
+      "bytes": 46639984
+    },
+    "apps/guji-preview-grid/src/pua-registry.json": {
+      "sha256": "29d4ac5700d4b65f49689dfc12430cf1ae006f04bba9d7bbcf8d8564a023242b",
+      "bytes": 420279
+    },
+    "apps/guji-preview-grid/src/index.css": {
+      "sha256": "03a9dfd7e7a32349c5b49b350eeb40f0ce68046e43bb7ce602c40412d9649bf2",
+      "bytes": 15013
+    }
+  },
+  "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-1-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1-e754-1",
+  "result": {
+    "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "scheme": "compose",
+    "source": "tools/fonts/sources/e754-songti-v1.json",
+    "sha256_before": "3624ade2122fd0dafd40cf3591480735f64309b54daa621a48c4f632b5b79a8f",
+    "sha256_after": "a7fbaa204fc907d7079dab51267151aac8d590e27da00e066e4d4cb96f4f49a2",
+    "bytes_before": 17292440,
+    "bytes_after": 17292856,
+    "chamfer": 2.846,
+    "chamfer_gate": 3.5,
+    "cmap_before": 30775,
+    "cmap_after": 30776,
+    "other_glyphs_and_metrics_unchanged": true
+  },
+  "glyph": {
+    "glyph": "uniE754",
+    "contours": 6,
+    "points": 136,
+    "bbox": [
+      83,
+      -108,
+      946,
+      842
+    ],
+    "hmtx": [
+      1024,
+      83
+    ],
+    "vmtx": [
+      1024,
+      28
+    ],
+    "glyph_order": [
+      30871,
+      30872
+    ]
+  },
+  "trial_assets": {
+    "guji-plane0.ttf": {
+      "sha256": "a7fbaa204fc907d7079dab51267151aac8d590e27da00e066e4d4cb96f4f49a2",
+      "bytes": 17292856
+    },
+    "pua-registry.json": {
+      "sha256": "33ebf632884a9b5960f74c56c15234c1dae7daeb6b36d0b4357ca02efc309d5f",
+      "bytes": 423168
+    },
+    "index.css": {
+      "sha256": "ce3f5aec00d7f62386201b2f1cca55a129b2bf7b7b707d27847e9fe4e6d5ad0b",
+      "bytes": 15074
+    }
+  }
+}

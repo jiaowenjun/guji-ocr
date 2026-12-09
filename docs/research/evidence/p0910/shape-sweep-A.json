@@ -1,0 +1,162 @@
+{
+  "tool": "tools/fonts/guji_font_sweep.py",
+  "tool_sha256": "8914abf61547aa79c603920cd4d3c0cbc654acdcbb356949e5884941716ea915",
+  "generated_at": "2026-12-09T09:37:18+08:00",
+  "ruler": {
+    "ink": "guji_pua_patch.norm_ink (128 grid, long side 120, centred)",
+    "distance": "guji_pua_patch.chamfer",
+    "render": {
+      "font_px": 220,
+      "canvas_px": 440,
+      "ink_below": 128
+    },
+    "from_codepoint": "U+2E80"
+  },
+  "queries": [
+    {
+      "name": "scan",
+      "ink_box": [
+        65,
+        76
+      ],
+      "path": "docs/research/evidence/p0910/scan.png",
+      "sha256": "fbd506c3411a7a17e7d7b80648ad146fa9fcb2cf07a4da4c3d222fc3efd03973"
+    },
+    {
+      "name": "donor-U+5468",
+      "ink_box": [
+        183,
+        201
+      ],
+      "char": "周",
+      "font": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf"
+    },
+    {
+      "name": "donor-U+20D41",
+      "ink_box": [
+        187,
+        207
+      ],
+      "char": "𠵁",
+      "font": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf"
+    }
+  ],
+  "fonts": [
+    {
+      "font": "guji-planef.ttf",
+      "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+      "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+      "swept": 42520,
+      "blank": 5,
+      "seconds": 59.5,
+      "top": {
+        "scan": [
+          {
+            "cp": "U+F103F",
+            "char": "󱀿",
+            "glyph": "uF103F",
+            "score": 1.9834
+          },
+          {
+            "cp": "U+F4C5A",
+            "char": "󴱚",
+            "glyph": "uF4C5A",
+            "score": 2.0281
+          },
+          {
+            "cp": "U+F4C35",
+            "char": "󴰵",
+            "glyph": "uF4C35",
+            "score": 2.0303
+          },
+          {
+            "cp": "U+F39DB",
+            "char": "󳧛",
+            "glyph": "uF39DB",
+            "score": 2.1535
+          },
+          {
+            "cp": "U+F53A0",
+            "char": "󵎠",
+            "glyph": "uF53A0",
+            "score": 2.1719
+          }
+        ],
+        "donor-U+5468": [
+          {
+            "cp": "U+F8352",
+            "char": "󸍒",
+            "glyph": "uF8352",
+            "score": 0.9679
+          },
+          {
+            "cp": "U+FCA74",
+            "char": "󼩴",
+            "glyph": "uFCA74",
+            "score": 1.1574
+          },
+          {
+            "cp": "U+F2CEB",
+            "char": "󲳫",
+            "glyph": "uF2CEB",
+            "score": 1.2854
+          },
+          {
+            "cp": "U+F19F0",
+            "char": "󱧰",
+            "glyph": "uF19F0",
+            "score": 1.4708
+          },
+          {
+            "cp": "U+F1A03",
+            "char": "󱨃",
+            "glyph": "uF1A03",
+            "score": 1.4708
+          }
+        ],
+        "donor-U+20D41": [
+          {
+            "cp": "U+F8352",
+            "char": "󸍒",
+            "glyph": "uF8352",
+            "score": 0.818
+          },
+          {
+            "cp": "U+F2CEB",
+            "char": "󲳫",
+            "glyph": "uF2CEB",
+            "score": 1.22
+          },
+          {
+            "cp": "U+F7649",
+            "char": "󷙉",
+            "glyph": "uF7649",
+            "score": 1.4592
+          },
+          {
+            "cp": "U+F1466",
+            "char": "󱑦",
+            "glyph": "uF1466",
+            "score": 1.5903
+          },
+          {
+            "cp": "U+F121F",
+            "char": "󱈟",
+            "glyph": "uF121F",
+            "score": 1.6386
+          }
+        ]
+      }
+    }
+  ],
+  "review_sheets": [
+    "var/scratch/p0910/sweep-A-guji-planef-scan-1.png",
+    "var/scratch/p0910/sweep-A-guji-planef-scan-2.png",
+    "var/scratch/p0910/sweep-A-guji-planef-donor-U+5468-1.png",
+    "var/scratch/p0910/sweep-A-guji-planef-donor-U+5468-2.png",
+    "var/scratch/p0910/sweep-A-guji-planef-donor-U+20D41-1.png",
+    "var/scratch/p0910/sweep-A-guji-planef-donor-U+20D41-2.png"
+  ],
+  "seconds": 59.6,
+  "note": "A ranking only. Each listed candidate needs review at large size, part by part, against the target; an empty result is \"not found in this sweep\", never proof of absence."
+}
