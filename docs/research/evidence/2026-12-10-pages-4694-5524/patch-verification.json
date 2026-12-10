@@ -1,0 +1,341 @@
+{
+  "at": "2026-12-10T13:44:33+08:00",
+  "tool": "docs/research/evidence/2026-12-10-pages-4694-5524/build-fonts.py",
+  "fonts": {
+    "guji-plane0.ttf": {
+      "before": {
+        "sha256": "4f5d8b7eb9c01fd6ac7c618acfdc8005abd125981bba2e1811c9661139e5693f",
+        "bytes": 17321336,
+        "cmap": 30808,
+        "glyph_order": 30904
+      },
+      "after": {
+        "sha256": "2d6da63508c5ab21c15a2a16c8c46c862ac4854706861833eb5a4326696e284f",
+        "bytes": 17331352,
+        "cmap": 30818,
+        "glyph_order": 30914
+      },
+      "checked_unchanged": 30904,
+      "identical_rebuild": true,
+      "checks": {
+        "U+E776": {
+          "glyph": "uniE776",
+          "bbox": [
+            58,
+            -90,
+            966,
+            807
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              58
+            ],
+            "vmtx": [
+              1024,
+              63
+            ]
+          },
+          "compiled_sha256": "41bafa330019cfd5203d595fb1165fa444baf7870865f475c92c648eeb5e10b9",
+          "source": "tools/fonts/sources/e776-songti-v1.json",
+          "chamfer": 0.074,
+          "gate": 0.5
+        },
+        "U+E777": {
+          "glyph": "uniE777",
+          "bbox": [
+            68,
+            -116,
+            956,
+            833
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              68
+            ],
+            "vmtx": [
+              1024,
+              37
+            ]
+          },
+          "compiled_sha256": "e31acff707af8cf223bf4ef26ceea1bdf6c8317b2fa675b104dc38e2b9e74d08",
+          "source": "tools/fonts/sources/e777-songti-v1.json",
+          "chamfer": 0.069,
+          "gate": 0.5
+        },
+        "U+E778": {
+          "glyph": "uniE778",
+          "bbox": [
+            80,
+            -116,
+            944,
+            833
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              80
+            ],
+            "vmtx": [
+              1024,
+              37
+            ]
+          },
+          "compiled_sha256": "5a86cb0e42bbaa62b6e445c3f7bc478f459ae50168e7dbbd74b9e4d065703da3",
+          "source": "tools/fonts/sources/e778-songti-v1.json",
+          "chamfer": 0.039,
+          "gate": 0.5
+        },
+        "U+E779": {
+          "glyph": "uniE779",
+          "bbox": [
+            58,
+            -101,
+            966,
+            818
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              58
+            ],
+            "vmtx": [
+              1024,
+              52
+            ]
+          },
+          "compiled_sha256": "3fb2f226a4dad7857557e4acdf3af6c5d34bd71d06c98f1cc1dd8fb127f9f466",
+          "source": "tools/fonts/sources/e779-songti-v1.json",
+          "chamfer": 0.065,
+          "gate": 0.5
+        },
+        "U+E77A": {
+          "glyph": "uniE77A",
+          "bbox": [
+            142,
+            -116,
+            882,
+            833
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              142
+            ],
+            "vmtx": [
+              1024,
+              37
+            ]
+          },
+          "compiled_sha256": "8c53c41c40a89398fabbda13f40b50c78ef20778bdd4db0bcdcd0580330ff245",
+          "source": "tools/fonts/sources/e77a-songti-v1.json",
+          "chamfer": 0.079,
+          "gate": 0.5
+        },
+        "U+E77B": {
+          "glyph": "uniE77B",
+          "bbox": [
+            177,
+            -116,
+            847,
+            833
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              177
+            ],
+            "vmtx": [
+              1024,
+              37
+            ]
+          },
+          "compiled_sha256": "7d7c709a218409baf035978d39c921ae50a16f9aeeb257d876a5de23c58ff2ca",
+          "source": "tools/fonts/sources/e77b-songti-v1.json",
+          "chamfer": 0.063,
+          "gate": 0.5
+        },
+        "U+E77C": {
+          "glyph": "uniE77C",
+          "bbox": [
+            81,
+            -116,
+            943,
+            833
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              81
+            ],
+            "vmtx": [
+              1024,
+              37
+            ]
+          },
+          "compiled_sha256": "6cd734fa8a1feba8246d218c9cc586d2deab0e51cc960abb65e636fa50ef9c33",
+          "source": "tools/fonts/sources/e77c-songti-v1.json",
+          "chamfer": 0.076,
+          "gate": 0.5
+        },
+        "U+E77D": {
+          "glyph": "uniE77D",
+          "bbox": [
+            58,
+            -53,
+            966,
+            770
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              58
+            ],
+            "vmtx": [
+              1024,
+              100
+            ]
+          },
+          "compiled_sha256": "26e1a9056a4dcf57f58a527ca1f62e60b7f1d189d5b5cce416592abc10a06806",
+          "source": "tools/fonts/sources/e77d-songti-v1.json",
+          "chamfer": 0.06,
+          "gate": 0.5
+        },
+        "U+E77E": {
+          "glyph": "uniE77E",
+          "bbox": [
+            58,
+            -101,
+            966,
+            818
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              58
+            ],
+            "vmtx": [
+              1024,
+              52
+            ]
+          },
+          "compiled_sha256": "9f05c447dcf544e1e9eaf1d33e94aa65204a2c95766a95dd4a128b6072968eca",
+          "source": "tools/fonts/sources/e77e-songti-v1.json",
+          "chamfer": 0.077,
+          "gate": 0.5
+        },
+        "U+E77F": {
+          "glyph": "uniE77F",
+          "bbox": [
+            58,
+            -91,
+            966,
+            808
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              58
+            ],
+            "vmtx": [
+              1024,
+              62
+            ]
+          },
+          "compiled_sha256": "87c097c1240e85cc9517d7954b301b20d2a2f4ab6c5f096fcd8ac62508dd5280",
+          "source": "tools/fonts/sources/e77f-songti-v1.json",
+          "chamfer": 0.109,
+          "gate": 0.5
+        }
+      },
+      "cache_version": "e701-4-e704-1-e705-1-e706-1-e707-3-e708-1-e709-1-e710-1-e711-1-e712-1-e713-1-e714-1-e715-1-e716-1-e717-1-e718-1-e719-2-e71a-2-e71b-1-e71c-1-e71d-2-e71e-1-e71f-1-e720-1-e721-1-e722-1-e723-1-e724-1-e725-1-e726-1-e727-1-e728-1-e729-1-e72a-1-e72b-2-e72c-1-e72d-1-e72e-1-e72f-1-e730-1-e731-1-e732-1-e733-1-e734-1-e735-1-e736-1-e737-1-e738-1-e739-1-e740-1-e741-1-e742-1-e743-1-e744-1-e745-1-e746-1-e747-1-e748-1-e749-1-e74a-1-e74b-1-e74c-1-e74d-1-e74e-1-e74f-1-e750-1-e751-1-e752-1-e753-1-e754-1-e755-1-markers4694-1-pages5524-1",
+      "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane0.ttf.4f5d8b7eb9c01fd6ac7c618acfdc8005abd125981bba2e1811c9661139e5693f.ttf"
+    },
+    "guji-plane2.ttf": {
+      "before": {
+        "sha256": "adfd639ed3fd7dcd0743d541bbc84d46d6e0e6a3d935f64c454e82241d51ac46",
+        "bytes": 39857120,
+        "cmap": 61247,
+        "glyph_order": 61248
+      },
+      "after": {
+        "sha256": "e6895958a774d9a9f863a8c1bb85114105add18c3101ef3212d20de4ef9bbb5f",
+        "bytes": 39859448,
+        "cmap": 61250,
+        "glyph_order": 61251
+      },
+      "checked_unchanged": 61248,
+      "identical_rebuild": true,
+      "checks": {
+        "U+332B0": {
+          "glyph": "u332B0",
+          "bbox": [
+            10,
+            -115,
+            1022,
+            846
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              10
+            ]
+          },
+          "compiled_sha256": "c7f941fcefc5e2bc424eb7716f284db689c79ce591f51c0636220d4a397f5a47",
+          "source": "tools/fonts/sources/u332b0-songti-v1.json",
+          "chamfer": 2.604,
+          "gate": 3.0
+        },
+        "U+30C9A": {
+          "glyph": "u30C9A",
+          "bbox": [
+            89,
+            -116,
+            935,
+            833
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              89
+            ]
+          },
+          "compiled_sha256": "3d37c3254d9e6c588b4dd79f5f38242dfdaf82e0fd29c1a0b0faf526d548bacb",
+          "source": "tools/fonts/sources/u30c9a-songti-v1.json",
+          "chamfer": 0.044,
+          "gate": 0.5
+        },
+        "U+30C9D": {
+          "glyph": "u30C9D",
+          "bbox": [
+            111,
+            -116,
+            913,
+            833
+          ],
+          "metrics": {
+            "hmtx": [
+              1024,
+              111
+            ]
+          },
+          "compiled_sha256": "760a78ca924c129b9261870f0d11e736dba166c684a542c2747df3a60222ea7b",
+          "source": "tools/fonts/sources/u30c9d-songti-v1.json",
+          "chamfer": 0.049,
+          "gate": 0.5
+        }
+      },
+      "cache_version": "u313bc-1-u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1-u32746-1-u317ab-1-u30007-1-u303d4-1-u30980-1-u32b95-1-markers4694-1-pages5524-1",
+      "backup": "var/unencoded/kangxi-unencoded/font-backups/guji-plane2.ttf.adfd639ed3fd7dcd0743d541bbc84d46d6e0e6a3d935f64c454e82241d51ac46.ttf"
+    }
+  },
+  "baseline": {
+    "apps/guji-preview-grid/src/pua-registry.json": "a42d99bc7674947cbdf9d98e78e49ae5a7ecadca6afa7eadf69a11601b856bfc",
+    "apps/guji-preview-grid/src/index.css": "8c86807044616372dd880086982ac9c0532e379561906a87eb967a0cf208a143",
+    "apps/guji-preview-grid/public/fonts/guji-plane0.ttf": "4f5d8b7eb9c01fd6ac7c618acfdc8005abd125981bba2e1811c9661139e5693f",
+    "apps/guji-preview-grid/public/fonts/guji-plane2.ttf": "adfd639ed3fd7dcd0743d541bbc84d46d6e0e6a3d935f64c454e82241d51ac46"
+  },
+  "published": true,
+  "font_base_commit": "9eff45e0f7fab0a3cc4db91172636b49d2278ba2"
+}

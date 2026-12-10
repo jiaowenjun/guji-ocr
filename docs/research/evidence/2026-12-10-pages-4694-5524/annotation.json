@@ -1,0 +1,604 @@
+{
+  "first_page": 4694,
+  "last_page": 5524,
+  "generated_at": "2026-12-10T13:43:01+08:00",
+  "pages_scanned": 831,
+  "status_counts": {
+    "first": 815,
+    "draft": 16
+  },
+  "manifest_sha256": "26aa8e397eb4441577b7e2df0411bce4a0eb0800551eaf717c649745448ca05b",
+  "pages": [
+    {
+      "page": 4725,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/4725.gj",
+      "history": "datasets/kangxi-gold/edit-history/4725.jsonl",
+      "sha256_before": "4e2494ccfb55ceb8584d04f5eadca125a3f765aec32c9ddbd8a847675e82305d",
+      "sha256_after": "aed3ab00abe65fd89f1e1f36087d7e912140364020a0f89e0afc09ca8ea59309",
+      "history_sha256_before": null,
+      "git_before_sha256": "4e2494ccfb55ceb8584d04f5eadca125a3f765aec32c9ddbd8a847675e82305d",
+      "git_after_sha256": "aed3ab00abe65fd89f1e1f36087d7e912140364020a0f89e0afc09ca8ea59309",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "4725-1",
+          "line": 36,
+          "column": 29,
+          "marker": "〈音空〉",
+          "after": "𳊰",
+          "codepoint": "U+332B0",
+          "status": "new-glyph",
+          "primary": "4725-1",
+          "ids": "⿰音空",
+          "note": "《正字通》引從音的俗體，對應 Ext-J UK-20379，輪廓取現有同形 U+F1D8C。",
+          "related": "腔",
+          "context": "腸欲充，腔欲小。　又【正字通】俗謂歌曲調曰腔。今俗从音作〈音空〉。　",
+          "original_scan": "08.未集/08_0272_R.jpg",
+          "scan_sha256": "5d9ca8473acef67b2594bdb41bdb0d63c3a88a30480333eb7467c47e16355605",
+          "scan_box": [
+            836,
+            2818,
+            926,
+            2907
+          ],
+          "scan_cell": [
+            4,
+            0,
+            23
+          ],
+          "evidence": "cells/4725-1.png"
+        }
+      ]
+    },
+    {
+      "page": 4796,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/4796.gj",
+      "history": "datasets/kangxi-gold/edit-history/4796.jsonl",
+      "sha256_before": "c532e89995229afc7320a25acb65d04aa10fb300f77707793eab96e2d575c127",
+      "sha256_after": "41a568079f4bd080aa8b87688f62041f00c53de875c9a36ec7b3399b50c0286d",
+      "history_sha256_before": "7da3f081609019976a782ffdf71ac92644ffe9ba8cfbf6c39ae59ce242e27893",
+      "git_before_sha256": "c532e89995229afc7320a25acb65d04aa10fb300f77707793eab96e2d575c127",
+      "git_after_sha256": "41a568079f4bd080aa8b87688f62041f00c53de875c9a36ec7b3399b50c0286d",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "4796-1",
+          "line": 31,
+          "column": 11,
+          "marker": "①",
+          "after": "",
+          "codepoint": "U+E776",
+          "status": "new-glyph",
+          "primary": "4796-1",
+          "ids": "⿳⿱土冖癶至",
+          "note": "依編輯註和原刻，上土、冖，下癶、至。與𦥆頂部有別。",
+          "related": "𦥆",
+          "context": "九畫。〇按字彙補譌作①。",
+          "original_scan": "08.未集/08_0307_L.jpg",
+          "scan_sha256": "2e0bd8ea2690d445881e595e5e1b81dd1ad10507b953e1594617232179d25876",
+          "scan_box": [
+            93,
+            1700,
+            190,
+            1799
+          ],
+          "scan_cell": [
+            7,
+            0,
+            11
+          ],
+          "evidence": "cells/4796-1.png"
+        }
+      ]
+    },
+    {
+      "page": 4826,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/4826.gj",
+      "history": "datasets/kangxi-gold/edit-history/4826.jsonl",
+      "sha256_before": "9815c7c630bbb6049bf046fddb2855c5beb82db35db71db9ec95d9bbc71e7715",
+      "sha256_after": "fd73521b04cab23cb2de9319bced9be536dc58d030177f057129d40be0ce768a",
+      "history_sha256_before": null,
+      "git_before_sha256": "9815c7c630bbb6049bf046fddb2855c5beb82db35db71db9ec95d9bbc71e7715",
+      "git_after_sha256": "fd73521b04cab23cb2de9319bced9be536dc58d030177f057129d40be0ce768a",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "4826-1",
+          "line": 32,
+          "column": 7,
+          "marker": "〈彳瓜〉",
+          "after": "",
+          "codepoint": "U+E777",
+          "status": "new-glyph",
+          "primary": "4826-1",
+          "ids": "⿰彳瓜",
+          "note": "「化…作舟」用雙人旁，現有𠇗是單人旁。",
+          "related": "𠇗",
+          "context": "【物理論】化〈彳瓜〉作舟。",
+          "original_scan": "08.未集/08_0322_L.jpg",
+          "scan_sha256": "01a28a397b769353c3de1a86afbf88cd6801dbc00cdb3b30b04327919f432efb",
+          "scan_box": [
+            777,
+            2173,
+            869,
+            2264
+          ],
+          "scan_cell": [
+            4,
+            1,
+            16
+          ],
+          "evidence": "cells/4826-1.png"
+        }
+      ]
+    },
+    {
+      "page": 4921,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/4921.gj",
+      "history": "datasets/kangxi-gold/edit-history/4921.jsonl",
+      "sha256_before": "fe6c60037336b3a5d2fc53053bf0be4308521cf56dc9049c014aad5b431120d5",
+      "sha256_after": "f682cecd0c424f7f3d8da3ed8a09a295d8cf3b85228d825e2f30c4f94a501285",
+      "history_sha256_before": null,
+      "git_before_sha256": "fe6c60037336b3a5d2fc53053bf0be4308521cf56dc9049c014aad5b431120d5",
+      "git_after_sha256": "f682cecd0c424f7f3d8da3ed8a09a295d8cf3b85228d825e2f30c4f94a501285",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "4921-1",
+          "line": 4,
+          "column": 6,
+          "marker": "〈山兆〉",
+          "after": "",
+          "codepoint": "U+E778",
+          "status": "new-glyph",
+          "primary": "4921-1",
+          "ids": "⿰山兆",
+          "note": "《水經注》「…浦」左山右兆。U+2AA31 字庫形為上山下兆。",
+          "related": "𪨱",
+          "context": "【水經注】〈山兆〉浦逕縣下西",
+          "original_scan": "09.申集/09_0030_R.jpg",
+          "scan_sha256": "e64243070ff175b3a0d3c43ac1fb3bbbc17ee7b28f935771a5321ea0b55a0816",
+          "scan_box": [
+            1660,
+            2007,
+            1756,
+            2092
+          ],
+          "scan_cell": [
+            0,
+            1,
+            14
+          ],
+          "evidence": "cells/4921-1.png"
+        }
+      ]
+    },
+    {
+      "page": 4967,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/4967.gj",
+      "history": "datasets/kangxi-gold/edit-history/4967.jsonl",
+      "sha256_before": "98b95bd2aca347ba20b2c640adda65b296fc6372fbf4566e29744e23314333d0",
+      "sha256_after": "207f3c86b1b484eb427ea7d85643f158c5db16aebb60f0fffc87c38c249db85b",
+      "history_sha256_before": "ef1f2de8f8797781d29105f1a6c4cc2b1c0b204cf7380f90272f53b3179d1dd8",
+      "git_before_sha256": "98b95bd2aca347ba20b2c640adda65b296fc6372fbf4566e29744e23314333d0",
+      "git_after_sha256": "207f3c86b1b484eb427ea7d85643f158c5db16aebb60f0fffc87c38c249db85b",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "4967-1",
+          "line": 26,
+          "column": 1,
+          "marker": "〈艸下狙〉",
+          "after": "",
+          "codepoint": "U+E779",
+          "status": "new-glyph",
+          "primary": "4967-1",
+          "ids": "⿱艹狙",
+          "note": "《玉篇》所引形的草頭下為狙，左側為犭，保留原刻。",
+          "related": "䓚",
+          "context": "〈艸下狙〉。",
+          "original_scan": "09.申集/09_0053_R.jpg",
+          "scan_sha256": "64c6716989369d4f9a40e76cb1af3d7f4df80ccca3eb27dd616c44b5b7690b61",
+          "scan_box": [
+            1088,
+            655,
+            1187,
+            747
+          ],
+          "scan_cell": [
+            3,
+            1,
+            0
+          ],
+          "evidence": "cells/4967-1.png"
+        }
+      ]
+    },
+    {
+      "page": 4991,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/4991.gj",
+      "history": "datasets/kangxi-gold/edit-history/4991.jsonl",
+      "sha256_before": "a28d0d115b2fa30d7e0a5b6b332fc61394588f6b5d787855f5b80e6ba7619ef2",
+      "sha256_after": "64ea133b3c969000fb682c4692ce0049ac92f08c604479d350d1983556061b17",
+      "history_sha256_before": "9310b5be02a0f681979f78be154316226dea944705ecd61b6871c8ecb2ed1d29",
+      "git_before_sha256": "a28d0d115b2fa30d7e0a5b6b332fc61394588f6b5d787855f5b80e6ba7619ef2",
+      "git_after_sha256": "64ea133b3c969000fb682c4692ce0049ac92f08c604479d350d1983556061b17",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "4991-1",
+          "line": 13,
+          "column": 18,
+          "marker": "？",
+          "after": "",
+          "codepoint": "U+E77A",
+          "status": "new-glyph",
+          "primary": "4991-1",
+          "ids": "⿱艹𣴠",
+          "note": "《直音》形有草頭，底從𣴠。口上為𠯑的上半，保留與萿的差異。",
+          "related": "萿",
+          "context": "切，音活。獨萿，藥草。*【直音】作？。",
+          "original_scan": "09.申集/09_0065_R.jpg",
+          "scan_sha256": "494dac3367b4d983b0060475552b24c8eb953862d128a34c12b7111174ea92be",
+          "scan_box": [
+            1372,
+            1734,
+            1462,
+            1822
+          ],
+          "scan_cell": [
+            1,
+            0,
+            11
+          ],
+          "evidence": "cells/4991-1.png"
+        }
+      ]
+    },
+    {
+      "page": 5009,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/5009.gj",
+      "history": "datasets/kangxi-gold/edit-history/5009.jsonl",
+      "sha256_before": "e43e4f0b31e862027dc8bad486c41cd0cae9aadc9afb4b90c518fced8f4e6b6c",
+      "sha256_after": "348edf1bcc9bcd77af91e47bb433aa91006be32f0cf748ce8e9624159a9272dd",
+      "history_sha256_before": null,
+      "git_before_sha256": "e43e4f0b31e862027dc8bad486c41cd0cae9aadc9afb4b90c518fced8f4e6b6c",
+      "git_after_sha256": "348edf1bcc9bcd77af91e47bb433aa91006be32f0cf748ce8e9624159a9272dd",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "5009-1",
+          "line": 88,
+          "column": 14,
+          "marker": "〈艸下閤〉",
+          "after": "",
+          "codepoint": "U+E77B",
+          "status": "new-glyph",
+          "primary": "5009-1",
+          "ids": "⿱艹閤",
+          "note": "《小名錄》所載人名，草頭下有門框，框中為合。",
+          "related": "𦴖",
+          "context": "𦴖。○按《小名錄》孫休子名〈艸下閤〉。又《廣韻》云名",
+          "original_scan": "09.申集/09_0074_R.jpg",
+          "scan_sha256": "56a5ff9bc726a2015dc3d2dbbc6e086761113610c958cf8b592c842a41eaaeca",
+          "scan_box": [
+            236,
+            2357,
+            330,
+            2448
+          ],
+          "scan_cell": [
+            7,
+            0,
+            18
+          ],
+          "evidence": "cells/5009-1.png"
+        }
+      ]
+    },
+    {
+      "page": 5070,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/5070.gj",
+      "history": "datasets/kangxi-gold/edit-history/5070.jsonl",
+      "sha256_before": "3993e091bb10a43b16bb8fec56d42baa2e11b0a6ed4214be92b68b517bfd3091",
+      "sha256_after": "f1358166a5c35c2d220ba13a09bd60e44d32da1428d6c2a2f0ccbf06d2bf1c53",
+      "history_sha256_before": null,
+      "git_before_sha256": "3993e091bb10a43b16bb8fec56d42baa2e11b0a6ed4214be92b68b517bfd3091",
+      "git_after_sha256": "f1358166a5c35c2d220ba13a09bd60e44d32da1428d6c2a2f0ccbf06d2bf1c53",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "5070-1",
+          "line": 67,
+          "column": 6,
+          "marker": "〈艸下𠻮〉",
+          "after": "",
+          "codepoint": "U+E77C",
+          "status": "new-glyph",
+          "primary": "5070-1",
+          "ids": "⿱艹𠻮",
+          "note": "《集韻》所引形的草頭下為𠻮，內含來和回。",
+          "related": "薔",
+          "context": "【集韻】作〈艸下𠻮〉。",
+          "original_scan": "09.申集/09_0104_L.jpg",
+          "scan_sha256": "e9a5a67becc91b1ee83419c2c411c3df7b6349a3b71438a9e5770dab27d52f88",
+          "scan_box": [
+            86,
+            2336,
+            177,
+            2436
+          ],
+          "scan_cell": [
+            7,
+            0,
+            18
+          ],
+          "evidence": "cells/5070-1.png"
+        }
+      ]
+    },
+    {
+      "page": 5142,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/5142.gj",
+      "history": "datasets/kangxi-gold/edit-history/5142.jsonl",
+      "sha256_before": "99cd84ce9083738f52a286b6e344749ada4eab797125fbf22034ecaaa64815f7",
+      "sha256_after": "85d643e0524e79f99418693724dbc1bdf6ad4d8c02a4d5664a836012f6dc202a",
+      "history_sha256_before": "b91fc8e3d4b0671ba793d5d1125441f938181dcaf7daa8ba862724dbf1f98cc9",
+      "git_before_sha256": "99cd84ce9083738f52a286b6e344749ada4eab797125fbf22034ecaaa64815f7",
+      "git_after_sha256": "85d643e0524e79f99418693724dbc1bdf6ad4d8c02a4d5664a836012f6dc202a",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "5142-1",
+          "line": 7,
+          "column": 28,
+          "marker": "①",
+          "after": "𰲚",
+          "codepoint": "U+30C9A",
+          "status": "new-glyph",
+          "primary": "5142-1",
+          "ids": "⿸𠂆⿸虍人",
+          "note": "《直音》第一形從人，對應 Ext-G GHZR-10084.13。",
+          "related": "虒",
+          "context": "如·上林賦】偨池茈虒。【註】茈虒，不齊也。*【直音】作①②。",
+          "original_scan": "09.申集/09_0140_L.jpg",
+          "scan_sha256": "b41789acee45cb0a9a8ecb4616c21bedaa834ceab59aa9dc72da05ad250f8a5f",
+          "scan_box": [
+            1232,
+            2352,
+            1324,
+            2443
+          ],
+          "scan_cell": [
+            1,
+            0,
+            18
+          ],
+          "evidence": "cells/5142-1.png"
+        },
+        {
+          "id": "5142-2",
+          "line": 7,
+          "column": 29,
+          "marker": "②",
+          "after": "𰲝",
+          "codepoint": "U+30C9D",
+          "status": "new-glyph",
+          "primary": "5142-2",
+          "ids": "⿸𠂆𧆞",
+          "note": "《直音》第二形從巾，對應 Ext-G GHZR-10086.16。",
+          "related": "虒",
+          "context": "如·上林賦】偨池茈虒。【註】茈虒，不齊也。*【直音】作①②。",
+          "original_scan": "09.申集/09_0140_L.jpg",
+          "scan_sha256": "b41789acee45cb0a9a8ecb4616c21bedaa834ceab59aa9dc72da05ad250f8a5f",
+          "scan_box": [
+            1232,
+            2444,
+            1324,
+            2535
+          ],
+          "scan_cell": [
+            1,
+            0,
+            19
+          ],
+          "evidence": "cells/5142-2.png"
+        }
+      ]
+    },
+    {
+      "page": 5151,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/5151.gj",
+      "history": "datasets/kangxi-gold/edit-history/5151.jsonl",
+      "sha256_before": "422d0e5838003ab9022ae3e923987129f92b1cc5350a66845e8b74e00c9fd5df",
+      "sha256_after": "9a5aab18bee480db87000ce5f7a2ab07a24c1581d1213dca014a94365ca0d5fd",
+      "history_sha256_before": "bcdc290e01a8e054d7ec7f468672fbb5855147d0578964c13624933aaf6bcd2f",
+      "git_before_sha256": "422d0e5838003ab9022ae3e923987129f92b1cc5350a66845e8b74e00c9fd5df",
+      "git_after_sha256": "9a5aab18bee480db87000ce5f7a2ab07a24c1581d1213dca014a94365ca0d5fd",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "5151-1",
+          "line": 47,
+          "column": 4,
+          "marker": "〈處匀〉",
+          "after": "",
+          "codepoint": "U+E77D",
+          "status": "new-glyph",
+          "primary": "5151-1",
+          "ids": "⿺處勻",
+          "note": "處形的長捺托住右側勻形，字頭𧇤的右部則為白。",
+          "related": "𧇤",
+          "context": "*亦作〈處匀〉。",
+          "original_scan": "09.申集/09_0145_R.jpg",
+          "scan_sha256": "aec41ce3bc822011e05d30656a5be1767637925d8945dee92bb562992cf8ee38",
+          "scan_box": [
+            654,
+            2444,
+            764,
+            2534
+          ],
+          "scan_cell": [
+            5,
+            0,
+            19
+          ],
+          "evidence": "cells/5151-1.png"
+        }
+      ]
+    },
+    {
+      "page": 5428,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/5428.gj",
+      "history": "datasets/kangxi-gold/edit-history/5428.jsonl",
+      "sha256_before": "38505a32a03e4742d209a2a1fa8fddb4497f9282f5bee51bf13d332df4346da2",
+      "sha256_after": "0430f8c1d2bfb398b874aff332fddac4773184f6c5f8b381b1a35fae9453ec76",
+      "history_sha256_before": "2df173f12496d39f27e8d3e5a62d886332eca8a8c99416fa3c15ce7f193b5a56",
+      "git_before_sha256": "38505a32a03e4742d209a2a1fa8fddb4497f9282f5bee51bf13d332df4346da2",
+      "git_after_sha256": "0430f8c1d2bfb398b874aff332fddac4773184f6c5f8b381b1a35fae9453ec76",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "5428-1",
+          "line": 45,
+          "column": 19,
+          "marker": "〈幵皃〉",
+          "after": "𮍩",
+          "codepoint": "U+2E369",
+          "status": "existing-glyph",
+          "primary": "5428-1",
+          "ids": null,
+          "note": "採用現有𮍩。Plane 2 的右旁作有頂撇的皃形，與原刻一致。",
+          "related": null,
+          "context": "𥀏㗩以𤿐䙹。【註】䙹，閉口貌。一本作〈幵皃〉。",
+          "original_scan": "10.酉集/10_0007_L.jpg",
+          "scan_sha256": "2760f432a86df50c1b9ddd842bc39761f03ac58e41d3e9e40fda478641bf3002",
+          "scan_box": [
+            89,
+            2821,
+            186,
+            2908
+          ],
+          "scan_cell": [
+            7,
+            0,
+            23
+          ],
+          "evidence": "cells/5428-1.png"
+        }
+      ]
+    },
+    {
+      "page": 5443,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/5443.gj",
+      "history": "datasets/kangxi-gold/edit-history/5443.jsonl",
+      "sha256_before": "40e9fc3b8ed892704d0bca17a73c11eabab1455bbaeef36a8a19bfb6f4bbab39",
+      "sha256_after": "46afc37fb6ee6a943e109fb534c4231bcff09af5c94ce037f2dc537a9a9ec27a",
+      "history_sha256_before": null,
+      "git_before_sha256": "40e9fc3b8ed892704d0bca17a73c11eabab1455bbaeef36a8a19bfb6f4bbab39",
+      "git_after_sha256": "46afc37fb6ee6a943e109fb534c4231bcff09af5c94ce037f2dc537a9a9ec27a",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "5443-1",
+          "line": 4,
+          "column": 5,
+          "marker": "〈覞下口〉",
+          "after": "",
+          "codepoint": "U+E77E",
+          "status": "new-glyph",
+          "primary": "5443-1",
+          "ids": "⿱覞口",
+          "note": "兩見並列，下從口，和同條的𧢅相對。",
+          "related": "𧢅",
+          "context": "或从口作〈覞下口〉，數之以口也。",
+          "original_scan": "10.酉集/10_0015_R.jpg",
+          "scan_sha256": "2bb64ea30bbdbc6011141dff4859bfaf0efc73c5c375f19c92c9e3380a5d84aa",
+          "scan_box": [
+            1590,
+            1017,
+            1686,
+            1110
+          ],
+          "scan_cell": [
+            0,
+            0,
+            4
+          ],
+          "evidence": "cells/5443-1.png"
+        }
+      ]
+    },
+    {
+      "page": 5507,
+      "edition_status": "draft",
+      "file": "datasets/kangxi-gold/annotations/5507.gj",
+      "history": "datasets/kangxi-gold/edit-history/5507.jsonl",
+      "sha256_before": "449bf3c93633ee18f16e03f0e7a31489952bf32f179803525c4405f066156974",
+      "sha256_after": "7e3a42e1fa6dd5537a575786dc4a11689096902dcf2b145bc2f91f9852ccd2e9",
+      "history_sha256_before": "0e9472d989c3548ed16068b47a7abbcbed64fb2aedca1759ccf699228197680e",
+      "git_before_sha256": "449bf3c93633ee18f16e03f0e7a31489952bf32f179803525c4405f066156974",
+      "git_after_sha256": "7e3a42e1fa6dd5537a575786dc4a11689096902dcf2b145bc2f91f9852ccd2e9",
+      "new_manifest_entry": true,
+      "edits": [
+        {
+          "id": "5507-1",
+          "line": 5,
+          "column": 8,
+          "marker": "〈言𠬸〉",
+          "after": "",
+          "codepoint": "U+E77F",
+          "status": "new-glyph",
+          "primary": "5507-1",
+          "ids": "⿰言𠬸",
+          "note": "《六書故》所引形，左言，右囘下又。",
+          "related": "設",
+          "context": "【六書故】亦作〈言𠬸〉。鋪𨻰詞說也。",
+          "original_scan": "10.酉集/10_0047_R.jpg",
+          "scan_sha256": "8b458cf178f8778f9b09f47901150f0d11104cce0d35d093400b60bd5beaf73f",
+          "scan_box": [
+            1544,
+            1533,
+            1635,
+            1624
+          ],
+          "scan_cell": [
+            0,
+            0,
+            9
+          ],
+          "evidence": "cells/5507-1.png"
+        }
+      ]
+    }
+  ],
+  "manifest_entries_added": [
+    4725,
+    4796,
+    4826,
+    4921,
+    4967,
+    4991,
+    5009,
+    5070,
+    5142,
+    5151,
+    5428,
+    5443,
+    5507
+  ],
+  "marker_count": 14,
+  "history_replay": "verified against worktree and Git-index snapshots"
+}

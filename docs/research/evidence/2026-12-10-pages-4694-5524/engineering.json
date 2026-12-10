@@ -1,0 +1,28 @@
+{
+  "app_pages_verified": 13,
+  "app_replacement_count": 14,
+  "build_passed": true,
+  "frozen_recipes_reproduced": 13,
+  "repository_layout_tests_passed": 5,
+  "dist_font_sha256": {
+    "guji-plane0.ttf": "2d6da63508c5ab21c15a2a16c8c46c862ac4854706861833eb5a4326696e284f",
+    "guji-plane2.ttf": "e6895958a774d9a9f863a8c1bb85114105add18c3101ef3212d20de4ef9bbb5f"
+  },
+  "application_tests": {
+    "command": "pnpm test",
+    "passed_initial": 29726,
+    "failed_initial": 6,
+    "comment_out_reproduced_in_pre_edit_corpus": [
+      "1111.gj 第 20 行第 1 字处",
+      "1604.gj 第 32 行第 2 字处",
+      "1740.gj 第 22 行第 2 字处",
+      "2862.gj 第 17 行第 2 字处",
+      "5157.gj 第 31 行第 1 字处"
+    ],
+    "format_sample_timeout": {
+      "test": "样例 17 页全文",
+      "retry_timeout_ms": 30000,
+      "retry_passed": true
+    }
+  }
+}
