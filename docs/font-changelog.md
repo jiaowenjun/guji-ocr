@@ -112,7 +112,7 @@
 
 - 按原刻修復 46 頁、57 處正文，31 個原刻異體寫入 Plane 0，7 個標準小字寫入 Plane 2。快取戳新增 `markers4694-1`。
 - Plane 0 從 17,293,528 B 增至 17,321,336 B，cmap 30,777 → 30,808。Plane 2 從 39,851,608 B 增至 39,857,120 B，cmap 61,240 → 61,247。隔離重建、保護檢查及 Chrome 字體驗收通過。
-- 提交 見本次提交。[詳報](research/2026-12-10-第4694頁以前生僻字補錄報告.md) · [寫入證據](research/evidence/2026-12-10-marker-replenishment/patch-verification.json)
+- 提交 `3f488b9a12464d876c81362f888506fc93ecf8f9`。[詳報](research/2026-12-10-第4694頁以前生僻字補錄報告.md) · [寫入證據](research/evidence/2026-12-10-marker-replenishment/patch-verification.json)
 
 ### 2026-12-09 11:53–11:54 — 修訂 U+E72B 並新增 U+E755
 
