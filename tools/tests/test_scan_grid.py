@@ -766,6 +766,36 @@ class ScanGridTests(unittest.TestCase):
         self.assertEqual(evidence['reselected']['valley_lines'], [6, 12])
         self.assertEqual(evidence['reselected']['side_rules'][0], [112 * 1.685, 959 * 1.685])
 
+    def test_original_weak_frame_can_move_inward_from_a_shadow_and_outer_rule(self):
+        moved, evidence, quad_for = self._reselect_with([(-0.42, -0.26)])
+        self.assertAlmostEqual(moved[0][0], quad_for((-0.42, -0.26))[0][0] * 1.685)
+        self.assertAlmostEqual(moved[1][0], quad_for((-0.42, -0.26))[1][0] * 1.685)
+        self.assertEqual(evidence['reselected']['valley_lines'], [6, 12])
+        cases = [((-0.2, 0), {}), ((-0.8, 0), {}), ((-0.42, -0.4), {}),
+                 ((-0.42, -0.26), {'found': 10}), ((-0.42, -0.26), {'reach': False}),
+                 ((-0.42, -0.26), {'paired': 70}),
+                 ((-0.42, -0.26), {'reject': 'internal boundaries cross ink'})]
+        for move, kwargs in cases:
+            with self.subTest(move=move, kwargs=kwargs):
+                moved, evidence, _ = self._reselect_with([move], **kwargs)
+                self.assertIsNone(moved)
+                self.assertNotIn('reselected', evidence)
+
+    def test_original_4576_left_edge_follows_the_rule_beside_the_spine(self):
+        import original_grid, scan_source
+        from crawl.kangxi_page_map import ORIGINAL_DIR
+        if not ORIGINAL_DIR.is_dir():
+            self.skipTest('原始扫描图目录未挂载')
+        path, _ = scan_source.resolve_source(4576, allow_unlisted=True)
+        with Image.open(path) as image:
+            grid = original_grid.scan_original(image.convert('RGB'))
+        diagnostics = grid['frame']['diagnostics']
+        self.assertEqual(diagnostics['reselected']['valley_lines'], [4, 9])
+        self.assertEqual(diagnostics['repaired_axes'], 'x')
+        self.assertAlmostEqual(grid['bands'][-1][0], 98, delta=6)
+        self.assertAlmostEqual(grid['bands'][0][2], 1609, delta=6)
+        self.assertEqual(len(grid['bands']), 8)
+
     def test_original_weak_frame_is_kept_unless_one_wider_frame_clearly_outsupports_it(self):
         # Too small or too wide a move, both sides moving, four more lines only, lines that do not
         # reach the new rules, ten more paired rows only, a boundary conflict, or a frame that is

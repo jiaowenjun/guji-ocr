@@ -487,7 +487,10 @@ def reselect_frame(image, dark, normalized, quad, evidence, detail, boxes, lines
     dashed column boundary one small column in, so 16 slots were fitted into 15 columns and the
     first column had no cells). Replace it by the frame one small column wider on one side, from
     either ink mask, whose lines find clearly more support, reach its rules and keep the column
-    boundaries clear. Returns the new quad, else None.
+    boundaries clear. A shadow can instead put the frame outside the printed rules
+    (@4576: left 0.42 column out, right on the thick outer rule). A nearby inward
+    frame may replace it under the same line and paired-row evidence checks.
+    Returns the new quad, else None.
     """
     if lines > 6 or not detail:
         return None
@@ -500,10 +503,16 @@ def reselect_frame(image, dark, normalized, quad, evidence, detail, boxes, lines
         moved = [[x * sx, y * sy] for x, y in frame["quad"]]
         a = np.asarray(moved)
         outward = (left - a[[0, 3], 0].mean(), a[[1, 2], 0].mean() - right) / pitch
-        if not (
+        wider = (
             0.5 <= outward[0] <= 1.5 and abs(outward[1]) < 0.2
             or 0.5 <= outward[1] <= 1.5 and abs(outward[0]) < 0.2
-        ):
+        )
+        inward = -outward
+        narrower = (
+            (inward >= 0).all() and (inward <= 0.75).all()
+            and inward.max() >= 0.3 and inward.min() < 0.3
+        )
+        if not (wider or narrower):
             continue
         try:
             body_frame.validate_quad(moved, dark.shape)
