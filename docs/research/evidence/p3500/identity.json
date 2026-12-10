@@ -1,0 +1,119 @@
+{
+ "event": "p3500",
+ "target": "U+2DE46",
+ "ids": "⿰王任",
+ "print_crop": {
+  "path": "queries/occ1-scan-original.png",
+  "ink_box": [
+   79,
+   76
+  ]
+ },
+ "ruler": "guji_pua_patch.norm_ink (128 grid, long side 120, centred) + chamfer, as guji_font_sweep.py scores candidates",
+ "note": "a distance tells same form and near form apart only together with the pictures (2026-12-07: a same form scored 1.97, a near form 1.59)",
+ "distances": {
+  "guji-plane2 U+2DE46": {
+   "char": "𭹆",
+   "code": "U+2DE46",
+   "what": "the code point, as the production small font draws it (what the app will show)",
+   "font": "guji-plane2.ttf",
+   "chamfer_to_the_print": 3.2911
+  },
+  "HanaMinB U+2DE46": {
+   "char": "𭹆",
+   "code": "U+2DE46",
+   "what": "the code point in the reference font",
+   "font": "HanaMinB.ttf",
+   "chamfer_to_the_print": 2.8717
+  },
+  "vendor-plane2 U+2DE46": {
+   "char": "𭹆",
+   "code": "U+2DE46",
+   "what": "the code point in the vendor's plane-2 font (the upstream of guji-plane2)",
+   "font": "中华书局宋体02平面_20221110.TTF",
+   "chamfer_to_the_print": 3.2911
+  },
+  "guji-plane0 U+73F5": {
+   "char": "珵",
+   "code": "U+73F5",
+   "what": "near kin: the character whose vulgar form the target is said to be (呈 for 任)",
+   "font": "guji-plane0.ttf",
+   "chamfer_to_the_print": 3.4156
+  },
+  "guji-large U+73F5": {
+   "char": "珵",
+   "code": "U+73F5",
+   "what": "near kin, large",
+   "font": "guji-large.ttf",
+   "chamfer_to_the_print": 2.0016
+  },
+  "guji-plane0 U+4EFB": {
+   "char": "任",
+   "code": "U+4EFB",
+   "what": "the right part on its own",
+   "font": "guji-plane0.ttf",
+   "chamfer_to_the_print": 5.2637
+  },
+  "guji-plane0 U+738B": {
+   "char": "王",
+   "code": "U+738B",
+   "what": "the left part on its own",
+   "font": "guji-plane0.ttf",
+   "chamfer_to_the_print": 6.086
+  },
+  "guji-large U+73FD": {
+   "char": "珽",
+   "code": "U+73FD",
+   "what": "the headword of the entry",
+   "font": "guji-large.ttf",
+   "chamfer_to_the_print": 3.4194
+  }
+ },
+ "glyphs": {
+  "guji-plane2": {
+   "glyph": "u2DE46",
+   "contours": 2,
+   "points": 120,
+   "box": [
+    20,
+    -128,
+    1005,
+    847
+   ],
+   "advance": 1024,
+   "has_instructions": true,
+   "compiled_sha256": "7be0ed3cee8e9cd67e0dbe476a3927fa718b804cc17c179b8f0cfb548a9b93ee",
+   "units_per_em": 1024
+  },
+  "HanaMinB": {
+   "glyph": "u2DE46",
+   "contours": 3,
+   "points": 89,
+   "box": [
+    34,
+    -77,
+    980,
+    870
+   ],
+   "advance": 1024,
+   "has_instructions": false,
+   "compiled_sha256": "27bd51c9b141ba1cdd43346507e018dd475114b2a3f6740061d5de1f267fc47c",
+   "units_per_em": 1024
+  },
+  "vendor-plane2": {
+   "glyph": "u2DE46",
+   "contours": 2,
+   "points": 120,
+   "box": [
+    20,
+    -128,
+    1005,
+    847
+   ],
+   "advance": 1024,
+   "has_instructions": true,
+   "compiled_sha256": "7be0ed3cee8e9cd67e0dbe476a3927fa718b804cc17c179b8f0cfb548a9b93ee",
+   "units_per_em": 1024
+  }
+ }
+}

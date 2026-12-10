@@ -1,0 +1,114 @@
+{
+ "event": "p3500",
+ "page": 3500,
+ "script": "docs/research/evidence/p3500/scripts/app_check_compare.py",
+ "comparison_functions": "docs/research/evidence/2026-12-07-descriptive-chars-copy/scripts/app_check_compare.py (imported)",
+ "app_check": {
+  "window": {
+   "width": 3200,
+   "height": 1400,
+   "deviceScaleFactor": 1
+  },
+  "start_title": "跳页（Ctrl+G）· 第 1 / 3219 页",
+  "editor_head": "@3500\n\n\n【集韻】",
+  "title_head": "@3500\n草稿\n添加新页\n字格关\n@3499 "
+ },
+ "method": "字格窗口內的墨跡（亮度低於窗口背景與黑的中點；貼着窗口邊的連通墨跡是畫在字格邊上的框線或圈，不算）與生產字體在截圖比例下渲染出的墨跡，各取墨跡外框、按框的 1.25% 高斯模糊、縮到 96×96，在 ±2 格平移範圍內取歸一化互相關的最大值；與近親、兩個部件單字、字頭、相鄰碼位、同形態的另一個字逐一比，本字必須排第一。字體：瀏覽器自報畫這個字格所用的字體（CSS.getPlatformFontsForNode）須等於按字體棧與 cmap 對字格裏各字預測的結果",
+ "accept": {
+  "min_ncc": 0.8,
+  "min_margin": 0.15,
+  "max_center_offset": 0.12,
+  "max_aspect_deviation": 0.08,
+  "note": "門檻沿用 2026-12-07 複製事件（助手按那一輪的讀數定的）"
+ },
+ "candidates": {
+  "U+2DE46": "U+2DE46 itself",
+  "U+73F5": "near kin: the character whose vulgar form the entry calls the target (an enclosure at the top right)",
+  "U+4EFB": "the right part on its own",
+  "U+738B": "the left part on its own",
+  "U+73FD": "the headword of the entry",
+  "U+2DE45": "the code point before: a wrong code point would show as this",
+  "U+2DE47": "the code point after: a wrong code point would show as this",
+  "U+740B": "the same two-part look (⿰王求), another character"
+ },
+ "occurrences": [
+  {
+   "k": 0,
+   "visible": true,
+   "visible_as_loaded": true,
+   "screenshot": "app-check-3500-U+2DE46-1.png",
+   "scrolled": [],
+   "run": "𭹆",
+   "x": 1282.046875,
+   "y": 532.375,
+   "w": 29.515625,
+   "h": 34,
+   "platform_fonts": [
+    {
+     "familyName": "ZhongHuaSongPlane02",
+     "postScriptName": "FZSONG_ZHSJ_02--GB1-5",
+     "isCustomFont": true,
+     "glyphCount": 1
+    }
+   ],
+   "font_size_css_px": "29.5143px",
+   "image_scale": 7.9983,
+   "background_luminance": 188.0,
+   "ink_pixels": 10029,
+   "ink_touching_edge_dropped": 0,
+   "reference_px": 236,
+   "center_offset": [
+    0.0021,
+    -0.0239
+   ],
+   "ncc": {
+    "U+2DE46": 0.9947,
+    "U+73F5": 0.2291,
+    "U+4EFB": 0.2447,
+    "U+738B": 0.1975,
+    "U+73FD": 0.5399,
+    "U+2DE45": 0.408,
+    "U+2DE47": 0.3942,
+    "U+740B": 0.2944
+   },
+   "reference_ink_box": [
+    226,
+    225
+   ],
+   "ink_box": [
+    227,
+    225
+   ],
+   "aspect": 1.0089,
+   "reference_aspect": 1.0044,
+   "aspect_deviation": 0.0045,
+   "rank": 1,
+   "ncc_own": 0.9947,
+   "best_other": {
+    "codepoint": "U+73FD",
+    "ncc": 0.5399,
+    "what": "the headword of the entry"
+   },
+   "margin": 0.4548,
+   "font_expected": "ZhongHuaSongPlane02",
+   "font_predicted": {
+    "ZhongHuaSongPlane02": 1
+   },
+   "font_reported": {
+    "ZhongHuaSongPlane02": 1
+   },
+   "checks": {
+    "ncc": true,
+    "first": true,
+    "margin": true,
+    "centred": true,
+    "aspect": true,
+    "font": true
+   },
+   "passed": true
+  }
+ ],
+ "errors": [],
+ "expected_occurrences": 1,
+ "all_passed": true
+}

@@ -1,0 +1,91 @@
+{
+ "event": "p3500",
+ "generated_at": "2026-12-08T12:06:58+08:00",
+ "page": 3500,
+ "file": "datasets/kangxi-gold/annotations/3500.gj",
+ "status": "draft",
+ "authorization": "用户 2026-12-08：「處理3500頁草稿生僻字〈王任〉」（附草稿文字与原刻截图）；只换码位、不写字体",
+ "event_name": "script.descriptive-chars",
+ "glyph_font": {
+  "U+2DE46": "guji-plane2.ttf"
+ },
+ "font_written": false,
+ "before_sha256": "9255e692e48189d5d9f8197d3bf7793f1cac9c491f32faa0eeca818975566a2d",
+ "after_sha256": "89a208d7016e778b41d78d139f812e2a21355417aa79e51b09b574b1c1a04d22",
+ "bytes_before": 1523,
+ "bytes_after": 1515,
+ "chars_before": 559,
+ "chars_after": 556,
+ "replacements": [
+  {
+   "n": 1,
+   "line_1based": 29,
+   "column_1based": 9,
+   "before": "〈王任〉",
+   "after": "U+2DE46",
+   "codepoint": "U+2DE46",
+   "ids": "⿰王任",
+   "reading": "毛氏曰：俗作 [the form]，誤",
+   "lines_before": [
+    "珵。毛氏曰：俗作〈王任〉，誤。"
+   ],
+   "lines_after": [
+    "珵。毛氏曰：俗作𭹆，誤。"
+   ]
+  }
+ ],
+ "ops": [
+  {
+   "from": 306,
+   "to": 310,
+   "insert": "𭹆"
+  }
+ ],
+ "lines_kept": "as they were: the form stands whole on one line",
+ "history": {
+  "file": "datasets/kangxi-gold/edit-history/3500.jsonl",
+  "exists": true,
+  "records": 4,
+  "last_hash": "9255e692e48189d5d9f8197d3bf7793f1cac9c491f32faa0eeca818975566a2d",
+  "chain_matches_file": true,
+  "last_events": [
+   "baseline",
+   "input.star-confirm",
+   "text",
+   "input.format-truncate"
+  ]
+ },
+ "applied": {
+  "at": "2026-12-08T12:07:13+08:00",
+  "records_appended": [
+   "edit"
+  ],
+  "git_status_at_write": [
+   "??",
+   "??"
+  ],
+  "note": "the page and its history are the add workflow's files, not yet in git: they stay in the working tree with this change"
+ },
+ "verification": {
+  "at": "2026-12-08T12:07:13+08:00",
+  "file_equals_plan": true,
+  "history_replays_to_file": true,
+  "records": 5,
+  "script_records": 1,
+  "ops_of_last_script_record": [
+   {
+    "from": 306,
+    "to": 310,
+    "insert": "𭹆"
+   }
+  ],
+  "code_points_in_file": 1,
+  "brackets_left": 0,
+  "edit_history_py": {
+   "command": "python3 -I datasets/kangxi-gold/scripts/edit_history.py --pages 3500",
+   "exit": 0,
+   "output": "@3500  记录 5（基线 1 · 改动 3 · 全文 1）  事件 input.star-confirm×1 input.format-truncate×1 script.descriptive-chars×1  插入 1 替换 2  全文来源 format×1"
+  },
+  "all_passed": true
+ }
+}

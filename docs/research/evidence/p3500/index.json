@@ -1,0 +1,10 @@
+{
+ "document": "docs/research/evidence/README.md",
+ "anchor": "新增字体证据：**[U+E741 补录报告]",
+ "inserted": false,
+ "paragraph": "只换码位证据（**未补录·B 类**）：**@3500 `〈王任〉`**（珽 U+73FD 条「【集韻】或作珵。毛氏曰：俗作〈王任〉，誤。」里站方写成描述式的 ⿰王任，用户 2026-12-08：「處理3500頁草稿生僻字〈王任〉」（附草稿文字与原刻截图）；**Unicode 已编码：U+2DE46（𭹆）**，IDS 索引与回退表都是这个结构（Unihan 玉部 6 画、共 10 画，KC-02490），小字 guji-plane2 本来就映射这个码位、字形与原厂第二平面逐字节相同——所以**不写字体、不进注册表、不动缓存戳**，只把草稿的描述式换成码位（盘点口径里的 B 类）。原刻那格（自右数第 5 带的左小列、自上而下第 8 格，墨迹框 [658, 1359, 736, 1435]）与 plane2、HanaMinB、原厂第二平面的字形逐部件相同；近亲 珵 U+73F5 右上是口，是另一个字（距离分不出同形与近亲：大字 珵 对原刻 2.0016，比本字的小字形 3.2911 还近）。真实应用 @3500 一处核对通过（归一化互相关 0.9947，最近的别的字 U+73FD 0.5399，浏览器自报由 ZhongHuaSongPlane02 绘制）；四份字体、注册表与 `index.css` 跟审计时逐字节相同；生产解析器跑过 3,219 页的快照、数据集自检通过。3500 页与它的历史文件是加页流程未入库的新页，这次替换留在工作区。对应 [审计](p3500/audit.json)、[裁片](p3500/crops.json)、[身份比对](p3500/identity.json)、[页面网格](p3500/grid-3500.json)、[替换记录](p3500/annotation.json) 与 [diff](p3500/3500.diff)、[真实应用核对](p3500/app-check-compare.json)、[检查记录](p3500/regression.json)，图在 [figures/p3500](../figures/p3500/)。",
+ "links": 9,
+ "missing": [],
+ "passed": true,
+ "note": "no font was written: the Changelog, the register, the application README and the cache stamps are not touched (spec v2 §5 is about font operations)"
+}

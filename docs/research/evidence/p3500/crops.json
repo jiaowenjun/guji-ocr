@@ -1,0 +1,220 @@
+{
+ "event": "p3500",
+ "page": 3500,
+ "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0022_L.jpg",
+ "page_image_sha256": "0b7fb937e523b0acabb32c14f5dd7f8eecdd9c7c4a50adb9de831c518d0422ee",
+ "target": "U+2DE46",
+ "method": "the ink box from the ink runs of the minor column (measure); the crop is the scan's ink under 128 within the ink box grown by 6 px (cut_cell) — see the module docstring for why the batch's rules were not used",
+ "occurrences": [
+  {
+   "n": 1,
+   "name": "occ1",
+   "page": 3500,
+   "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0022_L.jpg",
+   "page_image_sha256": "0b7fb937e523b0acabb32c14f5dd7f8eecdd9c7c4a50adb9de831c518d0422ee",
+   "ink_on_page": [
+    658,
+    1359,
+    736,
+    1435
+   ],
+   "column_runs": [
+    [
+     715,
+     792
+    ],
+    [
+     810,
+     880
+    ],
+    [
+     908,
+     975
+    ],
+    [
+     998,
+     1070
+    ],
+    [
+     1087,
+     1159
+    ],
+    [
+     1177,
+     1259
+    ],
+    [
+     1270,
+     1345
+    ],
+    [
+     1359,
+     1435
+    ],
+    [
+     1456,
+     1535
+    ],
+    [
+     1654,
+     1762
+    ],
+    [
+     1822,
+     1900
+    ],
+    [
+     1916,
+     1992
+    ],
+    [
+     1998,
+     2081
+    ],
+    [
+     2098,
+     2162
+    ],
+    [
+     2182,
+     2260
+    ],
+    [
+     2295,
+     2418
+    ],
+    [
+     2424,
+     2533
+    ],
+    [
+     2543,
+     2619
+    ],
+    [
+     2635,
+     2719
+    ],
+    [
+     2730,
+     2798
+    ],
+    [
+     2816,
+     2898
+    ]
+   ],
+   "gaps_to_neighbours_px": {
+    "left": 22,
+    "right": 10,
+    "above": 14,
+    "below": 21
+   },
+   "column_pitch_px": 92.0,
+   "headword_runs_after": [
+    [
+     1654,
+     1762
+    ],
+    [
+     1822,
+     1900
+    ]
+   ],
+   "column_x_sampled": [
+    656,
+    741
+   ],
+   "column_mid_x": 747.0,
+   "position": "band 4 counting the bands from the right at 0, left minor column, small row 7 of the column counted from the top at 0; the column reads top-down: 作珵毛氏曰俗作 [the form] 誤",
+   "window_box": [
+    628,
+    1329,
+    766,
+    1465
+   ],
+   "ink_crop": [
+    655,
+    1356,
+    740,
+    1438
+   ],
+   "crop_size": [
+    85,
+    82
+   ],
+   "kept_px": 1580,
+   "components": 1,
+   "specks_removed_px": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    4,
+    4
+   ],
+   "scan_ink_under_128_inside_the_ink_box": 1620,
+   "lost_inside_px": 42,
+   "otsu_of_window": 114,
+   "batch_rules_would_give": {
+    "cell_box": [
+     648,
+     1352,
+     746,
+     1445
+    ],
+    "kept_px": 1491,
+    "lost_inside_the_ink_box_px": 131,
+    "lost_pieces_of_8_px_or_more": [
+     11,
+     20,
+     24,
+     34
+    ],
+    "lost_pieces_under_8_px": 35
+   },
+   "scan_original": {
+    "path": "docs/research/evidence/p3500/queries/occ1-scan-original.png",
+    "sha256": "2394c17cc38b673e5d5d636d813a01bf338706a4c81218e8c38be6634882e4dc"
+   },
+   "scan_mask": {
+    "path": "docs/research/evidence/p3500/queries/occ1-scan-mask.png",
+    "sha256": "0a76fdb5bde59a6e5eb2464a1a0dfd75ea0e6c361e43e6132eb2b4b367773a48"
+   }
+  }
+ ]
+}

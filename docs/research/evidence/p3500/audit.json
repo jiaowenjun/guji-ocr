@@ -1,0 +1,811 @@
+{
+ "event": "p3500",
+ "generated_at": "2026-12-08T12:14:42+08:00",
+ "head": "7243dc774ca39b6b7dcfce2c9b8b6945b1c40760",
+ "target": {
+  "code": "U+2DE46",
+  "ids": "⿰王任",
+  "category": "B (encoded, and the small font guji-plane2 already maps the code point: the draft's descriptive form is replaced by the code point; no font is written)",
+  "token": "〈王任〉",
+  "parts": [
+   "王",
+   "任"
+  ],
+  "page": 3500,
+  "key": "p3500-0"
+ },
+ "identity": {
+  "reading": "The print has the jade form of 王 on the left and 任 on the right (a left-falling stroke turned into a horizontal, beside 壬); no enclosure anywhere. The glyph of U+2DE46 in guji-plane2 (the vendor's plane-2 glyph, the same bytes) and in HanaMinB has the same parts in the same places. The near kin 珵, the character whose vulgar form the entry calls the target, has 口 at the top right instead of that stroke: another character. Figures: identity-sheet.png, identity-zoom.png, halves-print-and-plane2.png; the distances are in identity.json and do not settle the question by themselves.",
+  "headword": {
+   "char": "珽",
+   "cp": "U+73FD",
+   "chise_ids": [
+    {
+     "code": "U+73FD",
+     "char": "珽",
+     "ids": "⿰𤣩廷",
+     "file": "IDS-UCS-Basic.txt"
+    }
+   ],
+   "index_ids": [
+    "⿰王廷",
+    "⿰𤣩廷"
+   ],
+   "fallback": "⿰𤣩廷",
+   "note": "printed large in band 1 (the grid's large rows 5–6); the entry whose last line holds the form"
+  },
+  "vulgar_form_of": {
+   "char": "珵",
+   "cp": "U+73F5",
+   "station_entry": {
+    "sword": "珵",
+    "unicode": "U+73F5",
+    "codepoint_column": 29685,
+    "radical": "玉",
+    "radical_strokes": 5,
+    "total_strokes": 12,
+    "pua_other": [],
+    "juan": "〈午集上〉",
+    "wuying_edition": {
+     "page": 3498,
+     "nth_char": 6
+    },
+    "tongwen_edition": {
+     "page": 732,
+     "nth_char": 6
+    },
+    "text_paragraphs": [
+     "【廣韻】直貞切【集韻】【韻會】馳貞切，𠀤音呈。",
+     "【玉篇】美玉也。埋六寸，光自輝。",
+     "【廣韻】玉名。",
+     "【集韻】佩玉也。珩謂之珵。一曰玉大六寸。",
+     "【相玉書】大六寸，光自照。",
+     "【屈原·離騷】覽察草木其猶未得兮，豈珵美之能當。",
+     "【註】珵，美玉也。音呈。一曰佩珩也。　又【集韻】他頂切。與珽同。大圭長二尺。",
+     "【禮·玉藻】天子搢珽。",
+     "【釋文】珽，他頂反。本又作珵。"
+    ],
+    "fetched_at": "2026-11-20"
+   },
+   "chise_ids": [
+    {
+     "code": "U+73F5",
+     "char": "珵",
+     "ids": "⿰𤣩呈",
+     "file": "IDS-UCS-Basic.txt"
+    }
+   ],
+   "index_ids": [
+    "⿰王呈",
+    "⿰𤣩呈"
+   ],
+   "note": "the entry's last words: 《集韻》 or the character is written 珵; 毛氏 says the vulgar writing is the target, and wrong"
+  },
+  "near_kin": [
+   {
+    "char": "珵",
+    "code": "U+73F5",
+    "what": "⿰王呈 (the index): 口 over 王-like strokes on the right instead of the stroke pair beside 壬 (identity-zoom.png): another character"
+   }
+  ],
+  "context": "【集韻】或作珵。毛氏曰：俗作〈王任〉，誤。",
+  "station_record": {
+   "sword": "珽",
+   "unicode": "U+73FD",
+   "codepoint_column": 29693,
+   "radical": "玉",
+   "radical_strokes": 5,
+   "total_strokes": 12,
+   "pua_other": [],
+   "juan": "〈午集上〉",
+   "wuying_edition": {
+    "page": 3500,
+    "nth_char": 5
+   },
+   "tongwen_edition": {
+    "page": 732,
+    "nth_char": 19
+   },
+   "text_paragraphs": [
+    "【唐韻】他鼎切。",
+    "【韻會】他頂切【正韻】徒鼎切，𠀤音挺。",
+    "【廣韻】玉名。",
+    "【博雅】珽，笏也。",
+    "【左傳·桓二年】袞冕黻珽。",
+    "【註】珽，玉笏也。",
+    "【禮·玉藻】天子搢珽，方正於天下也。",
+    "【註】笏也。珽之言挺然無所屈也。謂之大圭，長三尺，杼上終葵首。終葵首者，於杼上又廣其首，方如椎頭，是謂無所屈，後則恆直。相玉書曰：珽玉六寸，明自照。　又人名。唐有姚珽。　又【集韻】湯丁切，音聽。大圭，長尺二寸。",
+    "【集韻】或作珵。毛氏曰：俗作〈王任〉，誤。"
+   ],
+   "fetched_at": "2026-11-20"
+  },
+  "station_record_of_the_code_point": null,
+  "page_chars_of_page": [
+   {
+    "ord": 0,
+    "k_code": null,
+    "codepoint": 29690,
+    "char": "珺",
+    "svg": "3000s/3500-01-17006-73FA.svg"
+   },
+   {
+    "ord": 1,
+    "k_code": null,
+    "codepoint": 29691,
+    "char": "珻",
+    "svg": "3000s/3500-02-17007-73FB.svg"
+   },
+   {
+    "ord": 2,
+    "k_code": null,
+    "codepoint": 149848,
+    "char": "𤥘",
+    "svg": "3000s/3500-03-17008-24958.svg"
+   },
+   {
+    "ord": 3,
+    "k_code": null,
+    "codepoint": 29692,
+    "char": "珼",
+    "svg": "3000s/3500-04-17009-73FC.svg"
+   },
+   {
+    "ord": 4,
+    "k_code": null,
+    "codepoint": 29693,
+    "char": "珽",
+    "svg": "3000s/3500-05-17010-73FD.svg"
+   },
+   {
+    "ord": 5,
+    "k_code": null,
+    "codepoint": 149849,
+    "char": "𤥙",
+    "svg": "3000s/3500-06-17011-24959.svg"
+   },
+   {
+    "ord": 6,
+    "k_code": null,
+    "codepoint": 16076,
+    "char": "㻌",
+    "svg": "3000s/3500-07-17012-3ECC.svg"
+   },
+   {
+    "ord": 7,
+    "k_code": null,
+    "codepoint": 29694,
+    "char": "現",
+    "svg": "3000s/3500-08-17013-73FE.svg"
+   },
+   {
+    "ord": 8,
+    "k_code": null,
+    "codepoint": 149850,
+    "char": "𤥚",
+    "svg": "3000s/3500-09-17014-2495A.svg"
+   },
+   {
+    "ord": 9,
+    "k_code": null,
+    "codepoint": 29695,
+    "char": "珿",
+    "svg": "3000s/3500-10-17015-73FF.svg"
+   },
+   {
+    "ord": 10,
+    "k_code": null,
+    "codepoint": 29696,
+    "char": "琀",
+    "svg": "3000s/3500-11-17016-7400.svg"
+   }
+  ],
+  "how_located": "the cell was located from the entry's text read on the original scan: the left minor column of band 4 reads 作珵毛氏曰俗作[the form]誤 after the right minor column 大圭長尺二寸【集韻】或 (zone-occ1.png), which is the draft's lines 28–29; the user's crop shows the same cell",
+  "user_request": "「處理3500頁草稿生僻字〈王任〉：」with the draft text and a crop of the print (2026-12-08)",
+  "distances": {
+   "guji-plane2 U+2DE46": {
+    "char": "𭹆",
+    "code": "U+2DE46",
+    "what": "the code point, as the production small font draws it (what the app will show)",
+    "font": "guji-plane2.ttf",
+    "chamfer_to_the_print": 3.2911
+   },
+   "HanaMinB U+2DE46": {
+    "char": "𭹆",
+    "code": "U+2DE46",
+    "what": "the code point in the reference font",
+    "font": "HanaMinB.ttf",
+    "chamfer_to_the_print": 2.8717
+   },
+   "vendor-plane2 U+2DE46": {
+    "char": "𭹆",
+    "code": "U+2DE46",
+    "what": "the code point in the vendor's plane-2 font (the upstream of guji-plane2)",
+    "font": "中华书局宋体02平面_20221110.TTF",
+    "chamfer_to_the_print": 3.2911
+   },
+   "guji-plane0 U+73F5": {
+    "char": "珵",
+    "code": "U+73F5",
+    "what": "near kin: the character whose vulgar form the target is said to be (呈 for 任)",
+    "font": "guji-plane0.ttf",
+    "chamfer_to_the_print": 3.4156
+   },
+   "guji-large U+73F5": {
+    "char": "珵",
+    "code": "U+73F5",
+    "what": "near kin, large",
+    "font": "guji-large.ttf",
+    "chamfer_to_the_print": 2.0016
+   },
+   "guji-plane0 U+4EFB": {
+    "char": "任",
+    "code": "U+4EFB",
+    "what": "the right part on its own",
+    "font": "guji-plane0.ttf",
+    "chamfer_to_the_print": 5.2637
+   },
+   "guji-plane0 U+738B": {
+    "char": "王",
+    "code": "U+738B",
+    "what": "the left part on its own",
+    "font": "guji-plane0.ttf",
+    "chamfer_to_the_print": 6.086
+   },
+   "guji-large U+73FD": {
+    "char": "珽",
+    "code": "U+73FD",
+    "what": "the headword of the entry",
+    "font": "guji-large.ttf",
+    "chamfer_to_the_print": 3.4194
+   }
+  },
+  "glyphs": {
+   "guji-plane2": {
+    "glyph": "u2DE46",
+    "contours": 2,
+    "points": 120,
+    "box": [
+     20,
+     -128,
+     1005,
+     847
+    ],
+    "advance": 1024,
+    "has_instructions": true,
+    "compiled_sha256": "7be0ed3cee8e9cd67e0dbe476a3927fa718b804cc17c179b8f0cfb548a9b93ee",
+    "units_per_em": 1024
+   },
+   "HanaMinB": {
+    "glyph": "u2DE46",
+    "contours": 3,
+    "points": 89,
+    "box": [
+     34,
+     -77,
+     980,
+     870
+    ],
+    "advance": 1024,
+    "has_instructions": false,
+    "compiled_sha256": "27bd51c9b141ba1cdd43346507e018dd475114b2a3f6740061d5de1f267fc47c",
+    "units_per_em": 1024
+   },
+   "vendor-plane2": {
+    "glyph": "u2DE46",
+    "contours": 2,
+    "points": 120,
+    "box": [
+     20,
+     -128,
+     1005,
+     847
+    ],
+    "advance": 1024,
+    "has_instructions": true,
+    "compiled_sha256": "7be0ed3cee8e9cd67e0dbe476a3927fa718b804cc17c179b8f0cfb548a9b93ee",
+    "units_per_em": 1024
+   }
+  }
+ },
+ "position": {
+  "page_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages_original/07.午集/07_0022_L.jpg",
+  "page_image_bytes": 1868141,
+  "page_image_sha256": "0b7fb937e523b0acabb32c14f5dd7f8eecdd9c7c4a50adb9de831c518d0422ee",
+  "site_image": "/Volumes/WD-2T/guji-ocr/raw/kangxizidian/pages/3500.jpg",
+  "site_image_sha256": "ee8a6d83d19208f4509e9d3896a023725065ca36718f785478c6e129f0590afa",
+  "resolved_by": "tools/dataset/scan_source.resolve_source(3500, source=\"original\"): the left half of the spread 07_0022 of 午集",
+  "grid": {
+   "file": "grid-3500.json (tools/dataset/scan_grid.scan_grid, source original, no disk cache)",
+   "bands_from_right_0_based": 8,
+   "band_of_the_form": [
+    650.0,
+    702.5,
+    844.0,
+    2918.2
+   ],
+   "large_rows_of_band_1": [
+    5,
+    6
+   ],
+   "large_rows_of_band_4": [
+    10,
+    11,
+    17,
+    18
+   ]
+  },
+  "occurrence": {
+   "n": 1,
+   "band": 4,
+   "minor": "left",
+   "row_0_based": 7,
+   "ink_box_on_original": [
+    658,
+    1359,
+    736,
+    1435
+   ],
+   "gaps_to_neighbours_px": {
+    "left": 22,
+    "right": 10,
+    "above": 14,
+    "below": 21
+   },
+   "column_runs": [
+    [
+     715,
+     792
+    ],
+    [
+     810,
+     880
+    ],
+    [
+     908,
+     975
+    ],
+    [
+     998,
+     1070
+    ],
+    [
+     1087,
+     1159
+    ],
+    [
+     1177,
+     1259
+    ],
+    [
+     1270,
+     1345
+    ],
+    [
+     1359,
+     1435
+    ],
+    [
+     1456,
+     1535
+    ]
+   ],
+   "column_pitch_px": 92.0,
+   "position": "band 4 counting the bands from the right at 0, left minor column, small row 7 of the column counted from the top at 0; the column reads top-down: 作珵毛氏曰俗作 [the form] 誤",
+   "extraction": {
+    "window_box": [
+     628,
+     1329,
+     766,
+     1465
+    ],
+    "ink_crop": [
+     655,
+     1356,
+     740,
+     1438
+    ],
+    "crop_size": [
+     85,
+     82
+    ],
+    "kept_px": 1580,
+    "components": 1,
+    "scan_ink_under_128_inside_the_ink_box": 1620,
+    "lost_inside_px": 42,
+    "otsu_of_window": 114
+   },
+   "batch_rules_would_give": {
+    "cell_box": [
+     648,
+     1352,
+     746,
+     1445
+    ],
+    "kept_px": 1491,
+    "lost_inside_the_ink_box_px": 131,
+    "lost_pieces_of_8_px_or_more": [
+     11,
+     20,
+     24,
+     34
+    ],
+    "lost_pieces_under_8_px": 35
+   },
+   "scan_original": {
+    "path": "docs/research/evidence/p3500/queries/occ1-scan-original.png",
+    "sha256": "2394c17cc38b673e5d5d636d813a01bf338706a4c81218e8c38be6634882e4dc"
+   },
+   "scan_mask": {
+    "path": "docs/research/evidence/p3500/queries/occ1-scan-mask.png",
+    "sha256": "0a76fdb5bde59a6e5eb2464a1a0dfd75ea0e6c361e43e6132eb2b4b367773a48"
+   }
+  }
+ },
+ "draft": {
+  "file": "datasets/kangxi-gold/annotations/3500.gj",
+  "sha256": "9255e692e48189d5d9f8197d3bf7793f1cac9c491f32faa0eeca818975566a2d",
+  "bytes": 1523,
+  "lines": 57,
+  "status": "draft",
+  "text_source": {
+   "source": "the edit history: the state before this event's script record (the file on disk holds the replaced text)",
+   "file_now": {
+    "sha256": "89a208d7016e778b41d78d139f812e2a21355417aa79e51b09b574b1c1a04d22",
+    "equals_plan": true
+   }
+  },
+  "head_line_1based": 18,
+  "headword": "#珽",
+  "headwords_of_the_page": [
+   {
+    "line_1based": 5,
+    "text": "#珺"
+   },
+   {
+    "line_1based": 8,
+    "text": "#珻"
+   },
+   {
+    "line_1based": 11,
+    "text": "#𤥘"
+   },
+   {
+    "line_1based": 14,
+    "text": "#珼"
+   },
+   {
+    "line_1based": 18,
+    "text": "#珽"
+   },
+   {
+    "line_1based": 30,
+    "text": "#𤥙"
+   },
+   {
+    "line_1based": 33,
+    "text": "#㻌"
+   },
+   {
+    "line_1based": 39,
+    "text": "#現"
+   },
+   {
+    "line_1based": 45,
+    "text": "#𤥚"
+   },
+   {
+    "line_1based": 48,
+    "text": "#珿"
+   },
+   {
+    "line_1based": 54,
+    "text": "#琀"
+   }
+  ],
+  "entry_nth_on_the_page": 5,
+  "occurrences": [
+   {
+    "n": 1,
+    "line_1based": 29,
+    "column_1based": 9,
+    "text": "〈王任〉",
+    "spans_two_lines": false,
+    "band_0_based_from_right": 4,
+    "minor_column": "left",
+    "row_0_based": 7,
+    "reading": "毛氏曰：俗作 [the form]，誤",
+    "line": {
+     "line_1based": 29,
+     "text": "珵。毛氏曰：俗作〈王任〉，誤。"
+    }
+   }
+  ],
+  "tracked_in_git": false,
+  "history_file": "datasets/kangxi-gold/edit-history/3500.jsonl",
+  "history_exists": true,
+  "history_records": 4,
+  "history_events": [
+   "baseline",
+   "input.star-confirm",
+   "text",
+   "input.format-truncate"
+  ],
+  "last_history_hash_is_the_text": true
+ },
+ "encoding": {
+  "ids_index": {
+   "path": "apps/ids-font-tools/web/public/ids-unicode-index.json",
+   "unihan_version": "18.0.0",
+   "entries_for_the_ids": {
+    "⿰王任": [
+     {
+      "code": "U+2DE46",
+      "n": 1,
+      "char": "𭹆"
+     }
+    ],
+    "⿰𤣩任": [
+     {
+      "code": "U+2DE46",
+      "n": 1,
+      "char": "𭹆"
+     }
+    ]
+   },
+   "codes": [
+    "2DE46"
+   ],
+   "note": "1 code point(s) of IDS ⿰王任 in the index (the same one under the jade form of the radical)"
+  },
+  "fallback": {
+   "path": "apps/ids-font-tools/web/public/chise-fallback.json",
+   "ids": "⿰𤣩任",
+   "raw_chise_equal_to_the_ids": [],
+   "raw_chise_lines_of_the_code_point": [],
+   "raw_chise_files": [
+    "IDS-UCS-Basic.txt",
+    "IDS-UCS-Ext-B-1.txt",
+    "IDS-UCS-Ext-B-2.txt",
+    "IDS-UCS-Ext-B.txt",
+    "IDS-UCS-Ext-Bcd.txt"
+   ],
+   "raw_chise_planes": {
+    "basic": "U+4E00–9FFF etc.",
+    "ext_b": "U+20000–2A6DF",
+    "note": "the snapshot holds the Basic block and Ext-B (CD) files only; Ext-F, where the code point lies, is not among them"
+   },
+   "index_ids_of_the_code_point": [
+    "⿰王任",
+    "⿰𤣩任"
+   ]
+  },
+  "unihan": {
+   "fields": {
+    "kIRG_KSource": "KC-02490",
+    "kRSUnicode": "96.6",
+    "kTotalStrokes": "10"
+   },
+   "in_the_assigned_ranges_of_the_index": true,
+   "files_read": [
+    "Unihan_IRGSources.txt",
+    "Unihan_Readings.txt",
+    "Unihan_DictionaryLikeData.txt",
+    "Unihan_Variants.txt",
+    "Unihan_OtherMappings.txt"
+   ],
+   "note": "kRSUnicode 96.6 (radical no. 96, 6 strokes besides); kTotalStrokes 10; IRG sources ['KC-02490']"
+  },
+  "verdict": "encoded: U+2DE46 is the one character of IDS ⿰王任 in the index and in the fallback table; the raw CHISE snapshot does not cover its plane"
+ },
+ "fonts": {
+  "project": {
+   "guji-plane0.ttf": {
+    "path": "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+    "sha256": "bc233dc23c0c5ca2d6edb4a4cfc779b54329931305de9b3477a1b3107c7beb96",
+    "bytes": 17280456,
+    "mapped_code_points": 30757,
+    "units_per_em": 1024,
+    "maps": {
+     "headword": true,
+     "vulgar_of": true,
+     "left": true,
+     "right": true,
+     "target": false
+    },
+    "glyph_of_the_target": null,
+    "sha256_at_head": "17ff5107ec2e8e0248ba8e95d3feeea447430f2fe500e4a91a4378ad4fa58081",
+    "equals_head": false
+   },
+   "guji-plane2.ttf": {
+    "path": "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+    "sha256": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+    "bytes": 39850136,
+    "mapped_code_points": 61237,
+    "units_per_em": 1024,
+    "maps": {
+     "headword": false,
+     "vulgar_of": false,
+     "left": false,
+     "right": false,
+     "target": true
+    },
+    "glyph_of_the_target": "u2DE46",
+    "target_glyph": {
+     "glyph": "u2DE46",
+     "contours": 2,
+     "points": 120,
+     "box": [
+      20,
+      -128,
+      1005,
+      847
+     ],
+     "advance": 1024,
+     "has_instructions": true,
+     "compiled_sha256": "7be0ed3cee8e9cd67e0dbe476a3927fa718b804cc17c179b8f0cfb548a9b93ee"
+    },
+    "sha256_at_head": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+    "equals_head": true
+   },
+   "guji-planef.ttf": {
+    "path": "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+    "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "bytes": 26189728,
+    "mapped_code_points": 42620,
+    "units_per_em": 1024,
+    "maps": {
+     "headword": false,
+     "vulgar_of": false,
+     "left": false,
+     "right": false,
+     "target": false
+    },
+    "glyph_of_the_target": null,
+    "sha256_at_head": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "equals_head": true
+   },
+   "guji-large.ttf": {
+    "path": "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+    "sha256": "249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff",
+    "bytes": 46638484,
+    "mapped_code_points": 49424,
+    "units_per_em": 1024,
+    "maps": {
+     "headword": true,
+     "vulgar_of": true,
+     "left": true,
+     "right": true,
+     "target": false
+    },
+    "glyph_of_the_target": null,
+    "sha256_at_head": "249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff",
+    "equals_head": true
+   }
+  },
+  "reference": {
+   "HanaMinB": {
+    "path": "/Users/jwj/Library/Fonts/HanaMinB.ttf",
+    "sha256": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+    "bytes": 30739236,
+    "mapped_code_points": 60418,
+    "units_per_em": 1024,
+    "maps": {
+     "headword": false,
+     "vulgar_of": false,
+     "left": false,
+     "right": false,
+     "target": true
+    },
+    "glyph_of_the_target": "u2DE46",
+    "target_glyph": {
+     "glyph": "u2DE46",
+     "contours": 3,
+     "points": 89,
+     "box": [
+      34,
+      -77,
+      980,
+      870
+     ],
+     "advance": 1024,
+     "has_instructions": false,
+     "compiled_sha256": "27bd51c9b141ba1cdd43346507e018dd475114b2a3f6740061d5de1f267fc47c"
+    }
+   },
+   "vendor-plane2": {
+    "path": "/Users/jwj/Library/Fonts/中华书局宋体02平面_20221110.TTF",
+    "sha256": "80df094a2e63091b222706696a8b244c9dba45219af866226a097d0fbb2bf28d",
+    "bytes": 42717516,
+    "mapped_code_points": 61228,
+    "units_per_em": 1024,
+    "maps": {
+     "headword": false,
+     "vulgar_of": false,
+     "left": false,
+     "right": false,
+     "target": true
+    },
+    "glyph_of_the_target": "u2DE46",
+    "target_glyph": {
+     "glyph": "u2DE46",
+     "contours": 2,
+     "points": 120,
+     "box": [
+      20,
+      -128,
+      1005,
+      847
+     ],
+     "advance": 1024,
+     "has_instructions": true,
+     "compiled_sha256": "7be0ed3cee8e9cd67e0dbe476a3927fa718b804cc17c179b8f0cfb548a9b93ee"
+    }
+   },
+   "vendor-plane0": {
+    "path": "/Users/jwj/Library/Fonts/中华书局宋体00平面_20211201.TTF",
+    "sha256": "bfd3095240ac6c994e65eec829fe6f269c9609b655fe0904517d6aff19d015e8",
+    "bytes": 18386644,
+    "mapped_code_points": 30706,
+    "units_per_em": 1024,
+    "maps": {
+     "headword": true,
+     "vulgar_of": true,
+     "left": true,
+     "right": true,
+     "target": false
+    },
+    "glyph_of_the_target": null
+   },
+   "vendor-plane15": {
+    "path": "/Users/jwj/Library/Fonts/中华书局宋体15平面_20230105.TTF",
+    "sha256": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "bytes": 26189728,
+    "mapped_code_points": 42620,
+    "units_per_em": 1024,
+    "maps": {
+     "headword": false,
+     "vulgar_of": false,
+     "left": false,
+     "right": false,
+     "target": false
+    },
+    "glyph_of_the_target": null
+   }
+  },
+  "production_font": "guji-plane2.ttf",
+  "production_glyph_is_the_vendor_s": true,
+  "app_font_face": "@font-face {\n    font-family: \"GujiPlane2\";\n    /* U+313BC 〈亻革〉（Ext-G/TIP，首个 plane-3 标准码位；@523 𠎹条引荀子），compose 自 plane0 佮亻+愅革部；U+2EC1F v1〈⿱亦土〉（@1057）、U+32797 v1〈⿰山鬳〉（@1535）、U+304AB v1〈⿹戈旾〉（@1978）、U+31674 v1〈⿰女歡〉（@2741）、U+31ECB v1〈⿰羊毛〉（@2841）：草稿页描述式生僻字 C 类 5 个标准码位，2026-12-05；U+32746 v1〈⿰山不〉（@1473）、U+317AB v1〈⿰忄柬〉（@1945）、U+30007 v1〈⿰丂丂〉（@2766）：同批 C 类里另有同形字的 3 个，2026-12-07 按用户决定整字复制自 planef U+F0017／plane2 U+2F8A4／planef U+F708C。均不入 PUA 注册表。 */\n    src: url(\"/fonts/guji-plane2.ttf?v=u313bc-1-u2ec1f-1-u32797-1-u304ab-1-u31674-1-u31ecb-1-u32746-1-u317ab-1-u30007-1\") format(\"truetype\"),\n        local(\"FZSONG_ZHSJ_02--GB1-5\"), local(\"中华书局宋体02平面\");\n    font-display: swap;\n}",
+  "app_font_face_unicode_range": null,
+  "index_css_sha256": "a31b4f0c4ebfec19c665b42ce67b9a4f47c44036812580a57f59c6a1768bfb77"
+ },
+ "registry": {
+  "path": "apps/guji-preview-grid/src/pua-registry.json",
+  "sha256": "f95e962ec652ff02673f552c034ac62814d8cffb89e20bf71a47504e0d1bd5df",
+  "entries": 51,
+  "names_the_code_point": false,
+  "note": "a standard code point is not entered in the PUA registry; this event adds nothing"
+ },
+ "same_form_search": "not run: spec v2 §3.1 is a step before writing a font, and this event writes none (the production font already maps the code point)",
+ "files_changed_in_the_working_tree_by_other_events": {
+  "fonts": [
+   "guji-plane0.ttf"
+  ],
+  "note": "these working files differ from HEAD although this event has not written anything: the U+E741 event of this session (plane0) or another session"
+ },
+ "scope": {
+  "write": [],
+  "change": [
+   "datasets/kangxi-gold/annotations/3500.gj",
+   "datasets/kangxi-gold/edit-history/3500.jsonl"
+  ],
+  "not_written": [
+   "apps/guji-preview-grid/public/fonts/guji-plane0.ttf",
+   "apps/guji-preview-grid/public/fonts/guji-plane2.ttf",
+   "apps/guji-preview-grid/public/fonts/guji-planef.ttf",
+   "apps/guji-preview-grid/public/fonts/guji-large.ttf",
+   "the registry",
+   "index.css cache stamps",
+   "system fonts"
+  ]
+ }
+}

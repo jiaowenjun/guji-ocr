@@ -1,0 +1,227 @@
+{
+ "page": {
+  "file": "datasets/kangxi-gold/annotations/3500.gj",
+  "sha256": "89a208d7016e778b41d78d139f812e2a21355417aa79e51b09b574b1c1a04d22",
+  "equals_plan": true,
+  "status": "draft",
+  "history_replays_to_file": true,
+  "history_records": 5,
+  "script_records": 1,
+  "target_in_file": 1,
+  "descriptive_marks_in_file": 0,
+  "line_29": "珵。毛氏曰：俗作U+2DE46，誤。",
+  "edit_history_py": {
+   "exit": 0,
+   "output": "@3500  记录 5（基线 1 · 改动 3 · 全文 1）  事件 input.star-confirm×1 input.format-truncate×1 script.descriptive-chars×1  插入 1 替换 2  全文来源 format×1"
+  },
+  "passed": true
+ },
+ "fonts_untouched": {
+  "audited_at": "2026-12-08T12:14:42+08:00",
+  "event_began": "2026-12-08T11:46:47+08:00",
+  "fonts": {
+   "guji-plane0.ttf": {
+    "audit": "bc233dc23c0c5ca2d6edb4a4cfc779b54329931305de9b3477a1b3107c7beb96",
+    "now": "bc233dc23c0c5ca2d6edb4a4cfc779b54329931305de9b3477a1b3107c7beb96",
+    "same": true
+   },
+   "guji-plane2.ttf": {
+    "audit": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+    "now": "b8f3051c8b4dd0336ec6eb3915b119af46aa8a5b5f276371305e881447ac0a5b",
+    "same": true
+   },
+   "guji-planef.ttf": {
+    "audit": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "now": "cfeb8527cfc75fe244b1c773056ed8e8896e67918f368999d12f6bd86dee323b",
+    "same": true
+   },
+   "guji-large.ttf": {
+    "audit": "249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff",
+    "now": "249db1da839dd44d71fb08f55605ec0145724f8d5f9da2e65043e6f0e8fa3bff",
+    "same": true
+   }
+  },
+  "registry_and_index_css": {
+   "apps/guji-preview-grid/src/pua-registry.json": {
+    "sha256": "f95e962ec652ff02673f552c034ac62814d8cffb89e20bf71a47504e0d1bd5df",
+    "modified": 1796697573.3308764,
+    "before_this_event": true,
+    "audit": "f95e962ec652ff02673f552c034ac62814d8cffb89e20bf71a47504e0d1bd5df"
+   },
+   "apps/guji-preview-grid/src/index.css": {
+    "sha256": "a31b4f0c4ebfec19c665b42ce67b9a4f47c44036812580a57f59c6a1768bfb77",
+    "modified": 1796697653.6665757,
+    "before_this_event": true,
+    "audit": "a31b4f0c4ebfec19c665b42ce67b9a4f47c44036812580a57f59c6a1768bfb77"
+   }
+  },
+  "passed": true
+ },
+ "json": {
+  "files": 2599,
+  "jsonl_records": 14504,
+  "bad": [],
+  "passed": true
+ },
+ "diff_check": {
+  "tracked": {
+   "exit": 0,
+   "seconds": 0.0,
+   "log": "logs/p3500/git-diff-check.log"
+  },
+  "untracked_files": 18,
+  "untracked_scope": "the scripts and records of the event",
+  "problems": [],
+  "passed": true
+ },
+ "codepoints": {
+  "scripts": 9,
+  "script_literals": {},
+  "records_non_bmp": {
+   "U+20024": {
+    "count": 2,
+    "files": [
+     "audit.json"
+    ],
+    "allowed": "the station's text for the entry"
+   },
+   "U+203B9": {
+    "count": 1,
+    "files": [
+     "audit.json"
+    ],
+    "allowed": "the @font-face block of index.css"
+   },
+   "U+248E9": {
+    "count": 8,
+    "files": [
+     "audit.json"
+    ],
+    "allowed": "IDS lines of the raw CHISE files"
+   },
+   "U+24958": {
+    "count": 2,
+    "files": [
+     "audit.json"
+    ],
+    "allowed": "page_chars of the station"
+   },
+   "U+24959": {
+    "count": 3,
+    "files": [
+     "3500.diff",
+     "audit.json"
+    ],
+    "allowed": "page_chars of the station"
+   },
+   "U+2495A": {
+    "count": 2,
+    "files": [
+     "audit.json"
+    ],
+    "allowed": "page_chars of the station"
+   },
+   "U+2DE46": {
+    "count": 16,
+    "files": [
+     "3500.diff",
+     "annotation.json",
+     "app-check-compare.json",
+     "app-check.json",
+     "audit.json",
+     "identity.json",
+     "index.json"
+    ],
+    "allowed": "the target"
+   }
+  },
+  "page": {
+   "file": "3500.gj",
+   "target": 1,
+   "descriptive_marks_left": 0
+  },
+  "passed": true
+ },
+ "note": "no source file and no font was touched by this event: the steps of the font events that build and test the app were not run (the last full run is the U+E741 event's regression.json of the same day); the dataset step runs over a snapshot that holds the other sessions' uncommitted pages as well",
+ "summary": {
+  "dataset_verifier": true,
+  "page": true,
+  "fonts_untouched": true,
+  "json": true,
+  "diff_check": true,
+  "codepoints": true
+ },
+ "all_steps_ran": true,
+ "all_passed": true,
+ "reruns": [
+  {
+   "steps": [
+    "page",
+    "fonts",
+    "json",
+    "diff",
+    "cp"
+   ],
+   "at": "2026-12-08T12:15:21+08:00",
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  },
+  {
+   "steps": [
+    "json",
+    "diff",
+    "cp"
+   ],
+   "at": "2026-12-08T12:20:24+08:00",
+   "note": "run again later; the other steps keep the records of the run started at ran_at"
+  }
+ ],
+ "ran_at": "2026-12-08T12:17:22+08:00",
+ "dataset_verifier": {
+  "exit": 1,
+  "seconds": 59.5,
+  "log": "logs/p3500/verify-dataset-snapshot.log",
+  "snapshot": {
+   "taken_at": "2026-12-08T12:17:23+08:00",
+   "pages": 3219,
+   "listed_without_file": [],
+   "dir": "/tmp/dc-3500/ds-snapshot"
+  },
+  "parser": {
+   "exit": 0,
+   "pages": 3219,
+   "log": "logs/p3500/derive-snapshot.log"
+  },
+  "failures": 313,
+  "categories": {
+   "empty derived text": 313
+  },
+  "one_line_pages": 313,
+  "other_failures": [],
+  "tail": [
+   "✗ 3461: empty derived text",
+   "✗ 3462: empty derived text",
+   "✗ 3463: empty derived text"
+  ],
+  "lines_naming_this_page": [],
+  "this_page": {
+   "in_the_parser_output": true,
+   "fields": [
+    "ir",
+    "text"
+   ],
+   "target_in_each_field": {
+    "ir": 1,
+    "text": 1
+   },
+   "descriptive_marks_in_each_field": {
+    "ir": 0,
+    "text": 0
+   },
+   "source_sha256_from_the_parser": "89a208d7016e778b41d78d139f812e2a21355417aa79e51b09b574b1c1a04d22",
+   "source_sha256_of_the_file": "89a208d7016e778b41d78d139f812e2a21355417aa79e51b09b574b1c1a04d22"
+  },
+  "passed": true,
+  "passed_note": "passed = the production parser ran over the snapshot of the whole page list; its output holds this page with the target once in each of its two text fields (ir, text) and no descriptive mark; the verifier reports nothing but \"empty derived text\", once per one-line page (it exits 1 for those blank pages)"
+ },
+ "development_notes": "the first partial run (see reruns) did not pass: diff stopped on a lone space in 3500.diff (an unchanged empty line of a unified diff; .diff files are exempt since), and cp found hand-typed supplementary-plane characters — in the docstrings of common.py and identity.py and in the reading text of audit_pre.py (the top-left stroke of 任, the jade form of the radical); they were replaced by words, the near kin's IDS is taken from the index since, and audit.json was regenerated from the edit history. The first full run's dataset step did not pass for a fault of the check itself: it counted the target over the whole page object, in which the parser holds the text twice (ir and text)"
+}
