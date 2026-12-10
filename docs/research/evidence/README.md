@@ -1,5 +1,7 @@
 # 资料核查证据说明
 
+同形字搜尋（**採用現成碼位**）：第 1220 頁「𡛟」條古文回填 **𡞨（U+217A8）**。原刻與第 1261 頁獨立字頭的校核見[𡞨原刻核對](../2026-12-10-U+217A8𡞨原刻核對.md)。 [同形字複核](u217a8-1220/sweep-review.json) · [正文字位](u217a8-1220/annotation.json)
+
 第 4694 頁以前補錄：**[原刻生僻字補錄與修復](../2026-12-10-第4694頁以前生僻字補錄報告.md)**。[逐處判讀](./2026-12-10-marker-replenishment/annotation.json) · [字體驗收與備份](./2026-12-10-marker-replenishment/patch-verification.json)
 
 全庫補錄證據：**[未初校草稿補錄與修復](../2026-12-08-全庫未初校草稿生僻字補錄報告.md)**。新增 U+E749–E753、U+32B95，校正 18 頁正文。[寫入流水](2026-12-08-all-draft-replenishment/patch-verification.json) · [正文改動](2026-12-08-all-draft-replenishment/annotation.json) · [應用核對](2026-12-08-all-draft-replenishment/app-check.json)

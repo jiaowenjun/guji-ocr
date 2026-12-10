@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-09T10:04:48+08:00",
+  "page": 1220,
+  "path": "datasets/kangxi-gold/annotations/1220.gj",
+  "source": "1000s/1220-07-K0000.svg",
+  "from": "？",
+  "to": "𡞨",
+  "codepoint": "U+217A8",
+  "worktree": {
+    "sha256_before": "4452c35c59d1ee9f8412d480ec8e73a86219756efb1f0417fcbc66426c9ec1ce",
+    "sha256_after": "25cc436dc4b03c7c02dfae4859b5598b71585a77272300cc2f128636a7e26dca",
+    "old_placeholder_count": 1,
+    "target_count": 1
+  },
+  "commit_scope": {
+    "sha256_before": "8417ec44a7160597458953f25b24665e0ec0d88e7dbd0314022613673dccaa46",
+    "sha256_after": "e5367514e3f3c16ee73b872fdd8f02c3b3c6d2880b630eca4eb38bc853c494ab",
+    "includes": "仅补录位置的古文、字位与证据注释；其余此页的版式改动与本地对应历史继续留在工作区。"
+  },
+  "edit_history_local": {
+    "path": "datasets/kangxi-gold/edit-history/1220.jsonl",
+    "replayed": true,
+    "appended": {
+      "v": 1,
+      "k": "edit",
+      "t": 1796781888453,
+      "event": "script.kangxi-svg-transcription",
+      "ops": [
+        {
+          "from": 546,
+          "to": 547,
+          "insert": "𡞨"
+        },
+        {
+          "from": 549,
+          "to": 618,
+          "insert": "// 武英殿本此處刻𡞨（1000s/1220-07-K0000.svg）；《康熙字典》考證指出𡞨本為娀的古文。"
+        }
+      ],
+      "hash": "25cc436dc4b03c7c02dfae4859b5598b71585a77272300cc2f128636a7e26dca"
+    },
+    "record_count": 17
+  }
+}

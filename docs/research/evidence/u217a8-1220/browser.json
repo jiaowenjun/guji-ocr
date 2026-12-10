@@ -1,0 +1,116 @@
+{
+  "header": ".gj 编辑器 · @1220 · 与数据集一致",
+  "targetLarge": {
+    "index": 6,
+    "neighbours": [
+      "她",
+      "毑",
+      "𡛟",
+      "𡞨",
+      "姑"
+    ]
+  },
+  "editor": {
+    "line": "#𡞨",
+    "count": 1,
+    "family": "GujiLarge, GujiPlane2, GujiPlaneF, GujiPlane0, serif",
+    "size": "15px",
+    "box": [
+      1752,
+      985,
+      15,
+      15
+    ],
+    "lineBox": [
+      1737,
+      980,
+      1263,
+      26
+    ]
+  },
+  "platform_fonts": {
+    "large": [
+      {
+        "familyName": "KangXi Font Full Version",
+        "postScriptName": "KangXiFontFullVersion",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ],
+    "editor": [
+      {
+        "familyName": "KangXi Font Full Version",
+        "postScriptName": "KangXiFontFullVersion",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ]
+  },
+  "runtime_errors": [],
+  "resetDisabledAfter": true,
+  "at": "2026-12-10T13:30:36+08:00",
+  "url": "http://localhost:5173/",
+  "codepoint": "U+217A8",
+  "annotation_sha256": "25cc436dc4b03c7c02dfae4859b5598b71585a77272300cc2f128636a7e26dca",
+  "font_sha256": "d8114c7d09d2be87309d151b15bd3c52e0ecd2fc84fa782953fb47ff7ccd77bb",
+  "font_check": "Chrome CDP CSS.getPlatformFontsForNode",
+  "commit_scope_preview": {
+    "header": ".gj 编辑器 · @1220 · 与数据集一致",
+    "targetLarge": {
+      "index": 6,
+      "neighbours": [
+        "她",
+        "毑",
+        "𡛟",
+        "𡞨",
+        "姑"
+      ]
+    },
+    "editor": {
+      "line": "#𡞨",
+      "count": 1,
+      "family": "GujiLarge, GujiPlane2, GujiPlaneF, GujiPlane0, serif",
+      "size": "15px",
+      "box": [
+        1752,
+        1419,
+        15,
+        15
+      ],
+      "lineBox": [
+        1737,
+        1414,
+        1263,
+        26
+      ]
+    },
+    "platform_fonts": {
+      "large": [
+        {
+          "familyName": "KangXi Font Full Version",
+          "postScriptName": "KangXiFontFullVersion",
+          "isCustomFont": true,
+          "glyphCount": 1
+        }
+      ],
+      "editor": [
+        {
+          "familyName": "KangXi Font Full Version",
+          "postScriptName": "KangXiFontFullVersion",
+          "isCustomFont": true,
+          "glyphCount": 1
+        }
+      ]
+    },
+    "runtime_errors": [],
+    "annotation_sha256": "e5367514e3f3c16ee73b872fdd8f02c3b3c6d2880b630eca4eb38bc853c494ab"
+  },
+  "targeted_tests": {
+    "files": [
+      "test/book-layout.spec.ts",
+      "test/matrix-pages.spec.ts"
+    ],
+    "passed": 34,
+    "failed": 0
+  }
+}

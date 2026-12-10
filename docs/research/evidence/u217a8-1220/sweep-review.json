@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-10T13:30:03+08:00",
+  "codepoint": "U+217A8",
+  "scopes": [
+    {
+      "checkpoint": "A",
+      "font": "guji-planef.ttf",
+      "swept": 42520,
+      "ranks_reviewed": [
+        1,
+        5
+      ]
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-plane0.ttf",
+      "swept": 29064,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-plane2.ttf",
+      "swept": 61131,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-planef.ttf",
+      "swept": 42520,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    },
+    {
+      "checkpoint": "B",
+      "font": "guji-large.ttf",
+      "swept": 49419,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    }
+  ],
+  "rank_rows_reviewed": 85,
+  "result": "現有 U+217A8 的女旁與戈內的甲形吻合，沿用現成大字。",
+  "large": [
+    {
+      "rank": 1,
+      "codepoint": "U+216DF",
+      "distance": 0.7405,
+      "notes": "女旁相同，戉內無甲。此為同頁上一個字頭。"
+    },
+    {
+      "rank": 2,
+      "codepoint": "U+217EC",
+      "notes": "右半框內與下部不同。"
+    },
+    {
+      "rank": 3,
+      "codepoint": "U+5A0D",
+      "notes": "右半框內只有口形。"
+    },
+    {
+      "rank": 12,
+      "codepoint": "U+217A8",
+      "distance": 1.0744,
+      "notes": "左女，右戈內為甲，四處框內留白。第 1261 頁獨立字頭的站方 SVG 亦同構。"
+    }
+  ],
+  "distance_source_vs_1261_svg": 0.9211,
+  "distance_source_vs_existing_large": 0.9372,
+  "scope_note": "兩輪逐圖複核，分數表示相似程度；編碼判定依原刻構形、另一頁獨立字頭及考證。"
+}
