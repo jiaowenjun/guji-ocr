@@ -1,0 +1,160 @@
+{
+  "at": "2026-12-10T13:45:34+08:00",
+  "scopes": [
+    {
+      "stage": "A",
+      "font": "guji-planef.ttf",
+      "query": "source-06",
+      "swept": 42520,
+      "ranks_reviewed": [
+        1,
+        5
+      ]
+    },
+    {
+      "stage": "A",
+      "font": "guji-planef.ttf",
+      "query": "source-08",
+      "swept": 42520,
+      "ranks_reviewed": [
+        1,
+        5
+      ]
+    },
+    {
+      "stage": "B",
+      "font": "guji-plane0.ttf",
+      "query": "coarse-06",
+      "swept": 29097,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    },
+    {
+      "stage": "B",
+      "font": "guji-plane0.ttf",
+      "query": "coarse-08",
+      "swept": 29097,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    },
+    {
+      "stage": "B",
+      "font": "guji-plane2.ttf",
+      "query": "coarse-06",
+      "swept": 61138,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    },
+    {
+      "stage": "B",
+      "font": "guji-plane2.ttf",
+      "query": "coarse-08",
+      "swept": 61138,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    },
+    {
+      "stage": "B",
+      "font": "guji-planef.ttf",
+      "query": "coarse-06",
+      "swept": 42520,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    },
+    {
+      "stage": "B",
+      "font": "guji-planef.ttf",
+      "query": "coarse-08",
+      "swept": 42520,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    },
+    {
+      "stage": "B",
+      "font": "guji-large.ttf",
+      "query": "coarse-06",
+      "swept": 49419,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    },
+    {
+      "stage": "B",
+      "font": "guji-large.ttf",
+      "query": "coarse-08",
+      "swept": 49419,
+      "ranks_reviewed": [
+        1,
+        20
+      ]
+    }
+  ],
+  "rank_rows_reviewed": 170,
+  "conclusions": {
+    "U+20D29": "現有大字 uni20D29、0894 獨立字頭和 4240-06 SVG 均為 ⿱口其。本站 0894 SVG 與現有字形 chamfer 0.034，沿用此字。",
+    "U+2C661": "原刻右上、左上框內各有一組交叉，框下為其。U+262CA 的框內是兩條豎，構形有別。plane2 的同一 U+2C661 也是交叉形，小字覆蓋既有，向大字加入同碼原刻。"
+  },
+  "near_forms": [
+    {
+      "query": "06",
+      "font": "guji-large.ttf",
+      "rank": 1,
+      "cp": "U+20D29",
+      "chamfer": 0.676,
+      "structure": "口在其上，與目標同構。"
+    },
+    {
+      "query": "08",
+      "font": "guji-large.ttf",
+      "rank": 1,
+      "cp": "U+20D29",
+      "chamfer": 0.7109,
+      "structure": "上部是口，沒有兩組交筆。"
+    },
+    {
+      "query": "08",
+      "font": "guji-large.ttf",
+      "rank": 2,
+      "cp": "U+231F3",
+      "chamfer": 0.8506,
+      "structure": "上部是日。"
+    },
+    {
+      "query": "08",
+      "font": "guji-large.ttf",
+      "rank": 3,
+      "cp": "U+262CA",
+      "chamfer": 0.9195,
+      "structure": "上部罒的框內為兩豎。"
+    },
+    {
+      "query": "08",
+      "font": "guji-plane2.ttf",
+      "rank": 4,
+      "cp": "U+2C661",
+      "chamfer": 1.7422,
+      "structure": "同一碼位的現有小字宋體。"
+    },
+    {
+      "query": "08",
+      "font": "guji-planef.ttf",
+      "rank": 1,
+      "cp": "U+F8C1F",
+      "chamfer": 1.4485,
+      "structure": "上部敞開且為奴，下部為共。"
+    }
+  ]
+}

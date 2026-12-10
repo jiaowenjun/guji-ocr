@@ -1,0 +1,153 @@
+{
+  "at": "2026-12-10T13:57:21+08:00",
+  "page": 4240,
+  "site": "http://localhost:5173/",
+  "annotation": {
+    "path": "datasets/kangxi-gold/annotations/4240.gj",
+    "sha256": "02a0ba8fd57a6d9b3ee4c8f62030b8c20ae72ad5767f1453a4fab869f7ce0060",
+    "line": 22,
+    "target_line": "#𠀠𠴩䇧𬙡𥫶𠷛𠔋𥫚"
+  },
+  "font_sha256": "345af6833d0b37fb4f750dd0f5f02bbc98da8dcf946a6cdd420397a88426d2c5",
+  "font_check": "Chrome CSS.getPlatformFontsForNode on the existing large cell and editor span.",
+  "before_2c661": {
+    "large": [
+      {
+        "familyName": "HanaMinB",
+        "postScriptName": "HanaMinB",
+        "isCustomFont": false,
+        "glyphCount": 1
+      }
+    ],
+    "editor": [
+      {
+        "familyName": "ZhongHuaSongPlane02",
+        "postScriptName": "FZSONG_ZHSJ_02--GB1-5",
+        "isCustomFont": true,
+        "glyphCount": 1
+      }
+    ]
+  },
+  "after": {
+    "U+20D29": {
+      "header": ".gj 编辑器 · @4240 · 与数据集一致",
+      "editor": {
+        "line": "#𠀠𠴩䇧𬙡𥫶𠷛𠔋𥫚",
+        "count": 1,
+        "family": "GujiLarge, GujiPlane2, GujiPlaneF, GujiPlane0, serif",
+        "size": "15px",
+        "box": [
+          1767,
+          654,
+          15,
+          15
+        ],
+        "lineBox": [
+          1737,
+          649,
+          1263,
+          26
+        ]
+      },
+      "targetLarge": {
+        "index": 5,
+        "neighbours": [
+          "箔",
+          "箕",
+          "𠀠",
+          "𠴩",
+          "䇧",
+          "𬙡",
+          "𥫶"
+        ]
+      },
+      "platform_fonts": {
+        "large": [
+          {
+            "familyName": "KangXi Font Full Version",
+            "postScriptName": "KangXiFontFullVersion",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        "editor": [
+          {
+            "familyName": "KangXi Font Full Version",
+            "postScriptName": "KangXiFontFullVersion",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ]
+      },
+      "runtime_errors": [],
+      "canvas": {
+        "family": "GujiLarge",
+        "ink_px": 2749,
+        "bbox_wh": [
+          83,
+          88
+        ]
+      }
+    },
+    "U+2C661": {
+      "header": ".gj 编辑器 · @4240 · 与数据集一致",
+      "editor": {
+        "line": "#𠀠𠴩䇧𬙡𥫶𠷛𠔋𥫚",
+        "count": 1,
+        "family": "GujiLarge, GujiPlane2, GujiPlaneF, GujiPlane0, serif",
+        "size": "15px",
+        "box": [
+          1797,
+          654,
+          15,
+          15
+        ],
+        "lineBox": [
+          1737,
+          649,
+          1263,
+          26
+        ]
+      },
+      "targetLarge": {
+        "index": 7,
+        "neighbours": [
+          "𠀠",
+          "𠴩",
+          "䇧",
+          "𬙡",
+          "𥫶",
+          "𠷛",
+          "𠔋"
+        ]
+      },
+      "platform_fonts": {
+        "large": [
+          {
+            "familyName": "KangXi Font Full Version",
+            "postScriptName": "KangXiFontFullVersion",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        "editor": [
+          {
+            "familyName": "KangXi Font Full Version",
+            "postScriptName": "KangXiFontFullVersion",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ]
+      },
+      "runtime_errors": [],
+      "canvas": {
+        "family": "GujiLarge",
+        "ink_px": 2647,
+        "bbox_wh": [
+          80,
+          87
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "at": "2026-12-10T13:43:24+08:00",
+  "operation": "隔离副本干跑，生产字体未改",
+  "gate": 0.15,
+  "input_sha256": "d8114c7d09d2be87309d151b15bd3c52e0ecd2fc84fa782953fb47ff7ccd77bb",
+  "output_sha256": "eb5dac3805414cc0c50d3615a688f85d319d2c5c12f71ffcb01092130894dee8",
+  "patch": {
+    "cp": "U+2C661",
+    "glyph": "u2C661",
+    "scale": 0.8927,
+    "bbox": [
+      74,
+      -171,
+      934,
+      757
+    ],
+    "advance": 1024,
+    "chamfer": 0.024,
+    "bytes_before": 46639984,
+    "bytes_after": 46640984
+  },
+  "protection": {
+    "glyph_order_before": 49429,
+    "glyph_order_after": 49430,
+    "existing_glyphs_and_hmtx_preserved": 49429,
+    "cmap_before": 49426,
+    "cmap_after": 49427,
+    "cmap_subtables": [
+      {
+        "platform": 0,
+        "encoding": 3,
+        "format": 4,
+        "before": 24859,
+        "after": 24859,
+        "added_target": false
+      },
+      {
+        "platform": 0,
+        "encoding": 4,
+        "format": 12,
+        "before": 49426,
+        "after": 49427,
+        "added_target": true
+      },
+      {
+        "platform": 1,
+        "encoding": 0,
+        "format": 6,
+        "before": 11,
+        "after": 11,
+        "added_target": false
+      },
+      {
+        "platform": 3,
+        "encoding": 1,
+        "format": 4,
+        "before": 24859,
+        "after": 24859,
+        "added_target": false
+      },
+      {
+        "platform": 3,
+        "encoding": 10,
+        "format": 12,
+        "before": 49426,
+        "after": 49427,
+        "added_target": true
+      }
+    ],
+    "changed_tables": [
+      "cmap",
+      "glyf",
+      "head",
+      "hmtx",
+      "loca",
+      "maxp",
+      "post"
+    ],
+    "vmtx_present": false,
+    "upem": 1024,
+    "contours": 4,
+    "points": 343,
+    "hmtx": [
+      1024,
+      74
+    ]
+  }
+}
