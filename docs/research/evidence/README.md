@@ -1,5 +1,7 @@
 # 资料核查证据说明
 
+第 4694 頁以前補錄：**[原刻生僻字補錄與修復](../2026-12-10-第4694頁以前生僻字補錄報告.md)**。[逐處判讀](./2026-12-10-marker-replenishment/annotation.json) · [字體驗收與備份](./2026-12-10-marker-replenishment/patch-verification.json)
+
 全庫補錄證據：**[未初校草稿補錄與修復](../2026-12-08-全庫未初校草稿生僻字補錄報告.md)**。新增 U+E749–E753、U+32B95，校正 18 頁正文。[寫入流水](2026-12-08-all-draft-replenishment/patch-verification.json) · [正文改動](2026-12-08-all-draft-replenishment/annotation.json) · [應用核對](2026-12-08-all-draft-replenishment/app-check.json)
 
 盤點證據：**[全庫未初校草稿生僻字盤點](../2026-12-08-全庫未初校草稿生僻字盤點.md)**。掃描 170 頁的角括號與全形問號，對照原刻、站方字形及現有字庫。[逐處清單](2026-12-08-all-draft-markers/inventory.json)

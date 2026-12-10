@@ -482,6 +482,8 @@ python3 ../../tools/eval/prefetch_ocr.py  # 可选：预识别近期页（默认
 
 ## 字體
 
+截至第 4694 頁的本批原刻異體使用 U+E756–E76B、U+E76D–E775，七個新收標準字位由 Plane 2 提供。詳見[補錄與修復報告](../../docs/research/2026-12-10-第4694頁以前生僻字補錄報告.md)。
+
 刻本字体已随仓库入库（`public/fonts/`，url() 优先加载，见「已知偏差」），无需本地安装。
 字体来源：大字 `康熙傳承版 KangXiZiDian.com`（[官網](https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=195626)）；
 小字 `中華書局宋體00/02/15平面`（[官網](https://www.ancientbooks.cn/helpcore?font)）。
