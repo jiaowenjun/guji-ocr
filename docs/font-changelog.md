@@ -121,7 +121,7 @@
 
 - 補錄 U+E776–E77F 和 U+30C9A、U+30C9D、U+332B0，修復 13 頁的 14 處正文。快取戳追加 `pages5524-1`。
 - Plane 0 SHA `4f5d8b7e` → `2d6da635`，17,321,336 → 17,331,352 B，cmap 30,808 → 30,818。Plane 2 SHA `adfd639e` → `e6895958`，39,857,120 → 39,859,448 B，cmap 61,247 → 61,250。隔離重建、既有字形保護檢查和 Chrome 字體驗收通過。
-- 提交 見本次提交。[詳報](research/2026-12-10-第4694至5524頁生僻字補錄報告.md) · [寫入證據與備份](research/evidence/2026-12-10-pages-4694-5524/patch-verification.json)
+- 提交 `2aef2b05c415e85cda5b2957c2eea0cf52db386d`。[詳報](research/2026-12-10-第4694至5524頁生僻字補錄報告.md) · [寫入證據與備份](research/evidence/2026-12-10-pages-4694-5524/patch-verification.json)
 
 ### 2026-12-10 10:56:30 — 截至第 4694 頁補錄 38 字
 
